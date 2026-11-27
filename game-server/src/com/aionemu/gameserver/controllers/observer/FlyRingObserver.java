@@ -9,6 +9,7 @@ import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 
@@ -34,7 +35,7 @@ public class FlyRingObserver extends ActionObserver {
 		if (ring.isCrossed(oldPosition, newPosition)) {
 			if (ring.getTemplate().getMap() == 400010000 || isQuestactive() || isInstancetactive()) {
 				SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(265); // Wings of Aether
-				Effect speedUp = new Effect(player, player, skillTemplate, skillTemplate.getLvl());
+				Effect speedUp = new Effect(player, player, skillTemplate, SkillEngine.DEFAULT_SKILL_LEVEL);
 				speedUp.initialize();
 				speedUp.addAllEffectToSucess();
 				speedUp.applyEffect();

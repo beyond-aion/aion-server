@@ -57,7 +57,7 @@ public class SM_CASTSPELL_RESULT extends AionServerPacket {
 			default -> throw new IllegalArgumentException("Cast target type " + targetType + " is never sent");
 		}
 		writeH(skill.getSkillTemplate().getSkillId());
-		writeC(skill.getSkillTemplate().getLvl());
+		writeC(skill.getSkillLevel());
 		writeD(cooldown);
 		writeH(hitTime);
 		writeC(0); // unk

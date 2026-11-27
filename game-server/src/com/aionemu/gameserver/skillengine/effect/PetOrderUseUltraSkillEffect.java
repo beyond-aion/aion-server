@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SUMMON_USESKILL;
+import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -44,11 +45,10 @@ public class PetOrderUseUltraSkillEffect extends EffectTemplate {
 				.warn("Couldn't find summon skill template for ID {} (summon order skill ID {})", petUseSkillId, orderSkillId);
 			return;
 		}
-		int skillLvl = skillTemplate.getLvl();
 		int targetId = effect.getEffected().getObjectId();
 		int hate = effect.getEffectHate() > 1 ? effect.getEffectHate() : 0;
-		effector.getSummon().addSkillOrder(petUseSkillId, skillLvl, effect.getEffected(), hate, release);
-		PacketSendUtility.sendPacket(effector, new SM_SUMMON_USESKILL(effectorId, petUseSkillId, skillLvl, targetId));
+		effector.getSummon().addSkillOrder(petUseSkillId, SkillEngine.DEFAULT_SKILL_LEVEL, effect.getEffected(), hate, release);
+		PacketSendUtility.sendPacket(effector, new SM_SUMMON_USESKILL(effectorId, petUseSkillId, SkillEngine.DEFAULT_SKILL_LEVEL, targetId));
 	}
 
 	@Override

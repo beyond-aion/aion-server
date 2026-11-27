@@ -157,7 +157,7 @@ public class SkillTreeData {
 		List<SkillTemplate> templates = DataManager.SKILL_DATA.getSkillTemplatesByStack(baseTemplate.getStack());
 		if (templates == null)
 			return skillId;
-		SkillTemplate highestSkill = templates.stream().max((template1, template2) -> template1.getLvl() - template2.getLvl()).orElse(baseTemplate);
+		SkillTemplate highestSkill = templates.stream().max((template1, template2) -> template1.getGrade() - template2.getGrade()).orElse(baseTemplate);
 		return highestSkill.getSkillId();
 	}
 

@@ -49,12 +49,12 @@ public class EffectController {
 				lock.unlockRead(stamp);
 			}
 			if (existingEffect != null && existingEffect.isPassive()) {
-				// check stack level
-				if (existingEffect.getSkillStackLvl() > nextEffect.getSkillStackLvl())
+				// a higher grade of the skill wins
+				if (existingEffect.getSkillGrade() > nextEffect.getSkillGrade())
 					return;
 
-				// check skill level (when stack level same)
-				if (existingEffect.getSkillStackLvl() == nextEffect.getSkillStackLvl() && existingEffect.getSkillLevel() > nextEffect.getSkillLevel())
+				// then a higher skill level
+				if (existingEffect.getSkillGrade() == nextEffect.getSkillGrade() && existingEffect.getSkillLevel() > nextEffect.getSkillLevel())
 					return;
 
 				existingEffect.endEffect();

@@ -211,8 +211,11 @@ public class Effect implements StatOwner {
 		return skillLevel;
 	}
 
-	public int getSkillStackLvl() {
-		return skillTemplate.getLvl();
+	/**
+	 * @return The grade of the skill, which decides between passive effects of one stack
+	 */
+	public int getSkillGrade() {
+		return skillTemplate.getGrade();
 	}
 
 	public SkillType getSkillType() {

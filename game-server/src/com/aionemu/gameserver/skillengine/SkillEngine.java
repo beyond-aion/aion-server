@@ -22,6 +22,12 @@ import com.aionemu.gameserver.skillengine.properties.Properties;
 public class SkillEngine {
 
 	/**
+	 * Level of a skill applied without a skill list entry or another source of its level. Skills have no level beyond the first apart from
+	 * stigmas; the grade of a template is a different number.
+	 */
+	public static final int DEFAULT_SKILL_LEVEL = 1;
+
+	/**
 	 * Percent chance that a critical hit of a player adds the stumble or stagger of the weapon
 	 */
 	public static final int CRITICAL_PROC_CHANCE = 20;
@@ -123,7 +129,7 @@ public class SkillEngine {
 
 	public Effect applyEffectDirectly(int skillId, Creature effector, Creature effected) {
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(skillId);
-		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, skillTemplate.getLvl(), null, ForceType.DEFAULT);
+		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, DEFAULT_SKILL_LEVEL, null, ForceType.DEFAULT);
 	}
 
 	/**
@@ -137,7 +143,7 @@ public class SkillEngine {
 	 */
 	public Effect applyEffectDirectly(int skillId, Creature effector, Creature effected, Integer duration, ForceType forceType) {
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(skillId);
-		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, skillTemplate.getLvl(), duration, forceType);
+		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, DEFAULT_SKILL_LEVEL, duration, forceType);
 	}
 
 	public Effect applyEffectDirectly(int skillId, int lvl, Creature effector, Creature effected, Integer duration, ForceType forceType) {
@@ -163,7 +169,7 @@ public class SkillEngine {
 		if (properties != null) // add valid targets in range
 			properties.validateEffectedList(targets, firstTarget, effector, skillTemplate, x, y, z);
 		for (Creature target : targets)
-			applyEffect(effector, target, skillTemplate, skillTemplate.getLvl(), null, forceType);
+			applyEffect(effector, target, skillTemplate, DEFAULT_SKILL_LEVEL, null, forceType);
 		return targets;
 	}
 
@@ -172,7 +178,7 @@ public class SkillEngine {
 	 */
 	public Effect applyEffect(int skillId, Creature effector, Creature effected) {
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(skillId);
-		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, skillTemplate.getLvl(), null, null);
+		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, DEFAULT_SKILL_LEVEL, null, null);
 	}
 
 	private Effect applyEffect(Creature effector, Creature effected, SkillTemplate skillTemplate, int lvl, Integer duration, ForceType forceType) {
@@ -213,7 +219,7 @@ public class SkillEngine {
 
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(id);
 		if (skillTemplate != null) {
-			Effect ef = new Effect(attacker, target, skillTemplate, skillTemplate.getLvl(), null, null, true, null);
+			Effect ef = new Effect(attacker, target, skillTemplate, DEFAULT_SKILL_LEVEL, null, null, true, null);
 			ef.initialize();
 			return ef;
 		}

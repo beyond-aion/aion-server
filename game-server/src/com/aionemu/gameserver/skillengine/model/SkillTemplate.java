@@ -46,7 +46,7 @@ public class SkillTemplate implements L10n {
 	@XmlAttribute
 	private int cooldownId;
 	@XmlAttribute
-	private int lvl;
+	private int grade;
 	@XmlAttribute(name = "skilltype", required = true)
 	private SkillType type = SkillType.NONE;
 	@XmlAttribute(name = "skillsubtype", required = true)
@@ -171,8 +171,12 @@ public class SkillTemplate implements L10n {
 		return group;
 	}
 
-	public int getLvl() {
-		return lvl;
+	/**
+	 * @return The grade of the skill within its chain category, the number its client name ends in (12 for RA_TrueShot_G12). Higher grades of a
+	 *         skill are separate templates, so this is not the level a player casts it at.
+	 */
+	public int getGrade() {
+		return grade;
 	}
 
 	public SkillType getType() {
