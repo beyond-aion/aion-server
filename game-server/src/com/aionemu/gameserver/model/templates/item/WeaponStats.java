@@ -29,6 +29,15 @@ public class WeaponStats {
 	protected int hitCount;
 	@XmlAttribute(name = "reduce_max")
 	protected int reduceMax;
+	@XmlAttribute(name = "ammo_speed")
+	protected int ammoSpeed;
+
+	/**
+	 * @return Meters per second the projectile of an auto attack with this weapon flies, zero if its auto attacks land instantly
+	 */
+	public final int getAmmoSpeed() {
+		return ammoSpeed;
+	}
 
 	public final int getMinDamage() {
 		return minDamage;
