@@ -7,7 +7,7 @@ import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.utils.audit.MotionAuditTrail.Event;
+import com.aionemu.gameserver.utils.audit.MotionAuditTrail.*;
 
 /**
  * Audit entries of the motion gates. They are heuristics that a lagging honest client can trip, so they never punish, and each comes with the state
@@ -22,11 +22,11 @@ public class MotionAudit {
 
 	public static void recordCast(Player player, int skillId, int castMillis, int clientHitTime, int hitTime, long nextSkillInMillis,
 		long nextAutoAttackInMillis) {
-		record(player, Event.CAST, skillId, castMillis, clientHitTime, hitTime, toInt(nextSkillInMillis), toInt(nextAutoAttackInMillis));
+		record(player, new Cast(skillId, castMillis, clientHitTime, hitTime, nextSkillInMillis, nextAutoAttackInMillis));
 	}
 
 	public static void recordSkillTooEarly(Player player, int skillId, long tooEarlyMillis, int previousSkillId) {
-		record(player, Event.SKILL_TOO_EARLY, skillId, toInt(tooEarlyMillis), previousSkillId, 0, 0, 0);
+		record(player, new SkillTooEarly(skillId, tooEarlyMillis, previousSkillId));
 	}
 
 	/**
@@ -37,16 +37,15 @@ public class MotionAudit {
 	 */
 	public static void recordAutoAttack(Player player, long intervalMillis, long headStartMillis, int clientHitTime, int hitTime, int animation,
 		double distance) {
-		record(player, Event.AUTO_ATTACK, toInt(intervalMillis), toInt(headStartMillis), clientHitTime, hitTime, animation,
-			(int) Math.round(distance * 10));
+		record(player, new AutoAttack(intervalMillis, headStartMillis, clientHitTime, hitTime, animation, distance));
 	}
 
 	public static void recordAutoAttackBeforeSkill(Player player, long tooEarlyMillis, int lastSkillId) {
-		record(player, Event.AUTO_ATTACK_BEFORE_SKILL, toInt(tooEarlyMillis), lastSkillId, 0, 0, 0, 0);
+		record(player, new AutoAttackBeforeSkill(tooEarlyMillis, lastSkillId));
 	}
 
 	public static void recordAutoAttackTooFast(Player player, long intervalMillis, long headStartMillis) {
-		record(player, Event.AUTO_ATTACK_TOO_FAST, toInt(intervalMillis), toInt(headStartMillis), 0, 0, 0, 0);
+		record(player, new AutoAttackTooFast(intervalMillis, headStartMillis));
 	}
 
 	/**
@@ -54,13 +53,10 @@ public class MotionAudit {
 	 *          The hit time the damage was scheduled with, or 0 if the attack was dropped
 	 */
 	public static void recordSummonAttack(Player master, long intervalMillis, int clientHitTime, int hitTime, boolean accepted) {
-		record(master, Event.SUMMON_ATTACK, toInt(intervalMillis), clientHitTime, hitTime, accepted ? 1 : 0, 0, 0);
+		record(master, new SummonAttack(intervalMillis, clientHitTime, hitTime, accepted));
 	}
 
-	/**
-	 * The values go in the order of {@link Event}'s value names, unused ones are 0.
-	 */
-	private static void record(Player player, Event event, int value1, int value2, int value3, int value4, int value5, int value6) {
+	private static void record(Player player, Event event) {
 		int flags = 0;
 		if (player.getMoveController().isInMove())
 			flags |= MotionAuditTrail.MOVING;
@@ -68,21 +64,24 @@ public class MotionAudit {
 			flags |= MotionAuditTrail.MECH;
 		if (player.isHitTimeBoosted())
 			flags |= MotionAuditTrail.HIT_TIME_BOOSTED;
-		player.getMotionAuditTrail().add(event, flags, player.getGameStats().getAttackSpeed().getCurrent(), value1, value2, value3, value4, value5,
-			value6);
+		player.getMotionAuditTrail().add(event, flags, player.getGameStats().getAttackSpeed().getCurrent());
 	}
 
-	private static int toInt(long millis) {
-		return Math.clamp(millis, Integer.MIN_VALUE, Integer.MAX_VALUE);
+	public static void recordJump(Player player) {
+		recordMovement(player, Movement.JUMP);
+	}
+
+	public static void recordLanding(Player player) {
+		recordMovement(player, Movement.LAND);
 	}
 
 	/**
 	 * Records a jump or a landing, only for players whose trail exists already, so jumping around in town costs nothing
 	 */
-	public static void recordMovement(Player player, Event event) {
+	private static void recordMovement(Player player, Movement movement) {
 		MotionAuditTrail trail = player.findMotionAuditTrail();
 		if (trail != null)
-			trail.add(event, 0, player.getGameStats().getAttackSpeed().getCurrent(), 0, 0, 0, 0, 0, 0);
+			trail.add(movement, 0, player.getGameStats().getAttackSpeed().getCurrent());
 	}
 
 	public static void log(Player player, String message) {

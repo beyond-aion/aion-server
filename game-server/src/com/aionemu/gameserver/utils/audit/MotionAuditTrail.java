@@ -2,31 +2,155 @@ package com.aionemu.gameserver.utils.audit;
 
 /**
  * The last events of a player that the motion gates check, kept to explain an audit entry afterwards: what came before it, when, and which gate
- * each step set. Primitive arrays, so recording allocates nothing.
+ * each step set.
  */
 public class MotionAuditTrail {
 
 	/**
-	 * Each value is named "name" or "name:unit"; the unit "m" marks a distance stored in decimetres
+	 * One step of the trail. An event is written into a dump only when an audit entry is logged, so it keeps its values as they are and formats
+	 * them then.
 	 */
-	public enum Event {
-		/** a skill cast ended and set the gates */
-		CAST("skill", "cast:ms", "client hit time:ms", "hit time:ms", "next skill in:ms", "next auto attack in:ms"),
-		SKILL_TOO_EARLY("skill", "too early:ms", "previous skill"),
-		/** an auto attack went through, the interval is -1 for the first one */
-		AUTO_ATTACK("interval:ms", "head start:ms", "client hit time:ms", "hit time:ms", "animation", "distance:m"),
-		/** an auto attack arrived before the animation of the last skill allowed it */
-		AUTO_ATTACK_BEFORE_SKILL("too early:ms", "last skill"),
-		AUTO_ATTACK_TOO_FAST("interval:ms", "head start:ms"),
-		SUMMON_ATTACK("interval:ms", "client hit time:ms", "hit time:ms", "accepted"),
+	public sealed interface Event {
+
+		String name();
+
+		default void describe(Values values) {
+		}
+	}
+
+	/** A skill cast ended and set the gates */
+	public record Cast(int skillId, int castMillis, int clientHitTime, int hitTime, long nextSkillInMillis, long nextAutoAttackInMillis)
+		implements Event {
+
+		@Override
+		public String name() {
+			return "CAST";
+		}
+
+		@Override
+		public void describe(Values values) {
+			values.add("skill", skillId).ms("cast", castMillis).ms("client hit time", clientHitTime).ms("hit time", hitTime)
+				.ms("next skill in", nextSkillInMillis).ms("next auto attack in", nextAutoAttackInMillis);
+		}
+	}
+
+	public record SkillTooEarly(int skillId, long tooEarlyMillis, int previousSkillId) implements Event {
+
+		@Override
+		public String name() {
+			return "SKILL_TOO_EARLY";
+		}
+
+		@Override
+		public void describe(Values values) {
+			values.add("skill", skillId).ms("too early", tooEarlyMillis).add("previous skill", previousSkillId);
+		}
+	}
+
+	/**
+	 * An auto attack went through
+	 *
+	 * @param intervalMillis
+	 *          Time since the previous auto attack, -1 for the first one
+	 * @param animation
+	 *          The number of the attack animation the client says it played, or 0 if unknown
+	 */
+	public record AutoAttack(long intervalMillis, long headStartMillis, int clientHitTime, int hitTime, int animation, double distance)
+		implements Event {
+
+		@Override
+		public String name() {
+			return "AUTO_ATTACK";
+		}
+
+		@Override
+		public void describe(Values values) {
+			values.ms("interval", intervalMillis).ms("head start", headStartMillis).ms("client hit time", clientHitTime).ms("hit time", hitTime)
+				.add("animation", animation).meters("distance", distance);
+		}
+	}
+
+	/** An auto attack arrived before the animation of the last skill allowed it */
+	public record AutoAttackBeforeSkill(long tooEarlyMillis, int lastSkillId) implements Event {
+
+		@Override
+		public String name() {
+			return "AUTO_ATTACK_BEFORE_SKILL";
+		}
+
+		@Override
+		public void describe(Values values) {
+			values.ms("too early", tooEarlyMillis).add("last skill", lastSkillId);
+		}
+	}
+
+	public record AutoAttackTooFast(long intervalMillis, long headStartMillis) implements Event {
+
+		@Override
+		public String name() {
+			return "AUTO_ATTACK_TOO_FAST";
+		}
+
+		@Override
+		public void describe(Values values) {
+			values.ms("interval", intervalMillis).ms("head start", headStartMillis);
+		}
+	}
+
+	/**
+	 * @param hitTime
+	 *          The hit time the damage was scheduled with, or 0 if the attack was dropped
+	 */
+	public record SummonAttack(long intervalMillis, int clientHitTime, int hitTime, boolean accepted) implements Event {
+
+		@Override
+		public String name() {
+			return "SUMMON_ATTACK";
+		}
+
+		@Override
+		public void describe(Values values) {
+			values.ms("interval", intervalMillis).ms("client hit time", clientHitTime).ms("hit time", hitTime).add("accepted", accepted ? 1 : 0);
+		}
+	}
+
+	/** A jump, or a landing from a jump or a fall, as far as the movement packets tell. Constants, so recording them allocates nothing. */
+	public enum Movement implements Event {
 		JUMP,
-		/** the player came down from a jump or a fall, as far as the movement packets tell */
-		LAND;
+		LAND
+	}
 
-		private final String[] valueNames;
+	/**
+	 * Writes the values of an event as "name value unit", separated by commas
+	 */
+	public static final class Values {
 
-		Event(String... valueNames) {
-			this.valueNames = valueNames;
+		private final StringBuilder sb;
+		private boolean first = true;
+
+		private Values(StringBuilder sb) {
+			this.sb = sb;
+		}
+
+		Values add(String name, long value) {
+			name(name).append(value);
+			return this;
+		}
+
+		Values ms(String name, long millis) {
+			name(name).append(millis).append(" ms");
+			return this;
+		}
+
+		Values meters(String name, double meters) {
+			name(name).append(Math.round(meters * 10) / 10f).append(" m");
+			return this;
+		}
+
+		private StringBuilder name(String name) {
+			sb.append(first ? ": " : ", ").append(name).append(' ');
+			first = false;
+			return sb;
 		}
 	}
 
@@ -34,33 +158,27 @@ public class MotionAuditTrail {
 	public static final int MOVING = 1, MECH = 2, HIT_TIME_BOOSTED = 4;
 
 	private static final int SIZE = 32;
-	private static final int VALUES = 6;
-	private static final int FIELDS = 3 + VALUES; // event, flags, attack speed, values
 
+	private final Event[] events = new Event[SIZE];
 	private final long[] times = new long[SIZE];
-	private final int[] fields = new int[SIZE * FIELDS];
+	private final int[] attackSpeeds = new int[SIZE];
+	private final byte[] flags = new byte[SIZE];
 	private int next;
 	private int count;
 	private long lastDumpMillis;
 	private long lastJumpMillis;
 	private long lastLandMillis;
 
-	public synchronized void add(Event event, int flags, int attackSpeed, int value1, int value2, int value3, int value4, int value5, int value6) {
-		int i = next * FIELDS;
-		times[next] = System.currentTimeMillis();
-		fields[i] = event.ordinal();
-		fields[i + 1] = flags;
-		fields[i + 2] = attackSpeed;
-		fields[i + 3] = value1;
-		fields[i + 4] = value2;
-		fields[i + 5] = value3;
-		fields[i + 6] = value4;
-		fields[i + 7] = value5;
-		fields[i + 8] = value6;
-		if (event == Event.JUMP)
-			lastJumpMillis = times[next];
-		else if (event == Event.LAND)
-			lastLandMillis = times[next];
+	public synchronized void add(Event event, int flags, int attackSpeed) {
+		long now = System.currentTimeMillis();
+		events[next] = event;
+		times[next] = now;
+		attackSpeeds[next] = attackSpeed;
+		this.flags[next] = (byte) flags;
+		if (event == Movement.JUMP)
+			lastJumpMillis = now;
+		else if (event == Movement.LAND)
+			lastLandMillis = now;
 		next = (next + 1) % SIZE;
 		if (count < SIZE)
 			count++;
@@ -78,27 +196,14 @@ public class MotionAuditTrail {
 		StringBuilder sb = new StringBuilder();
 		for (int n = 0; n < count; n++) {
 			int slot = (next - count + n + SIZE) % SIZE;
-			int i = slot * FIELDS;
-			Event event = Event.values()[fields[i]];
-			sb.append("\n  ").append(times[slot] - now).append(" ms ").append(event).append(event.valueNames.length > 0 ? ":" : "");
-			for (int v = 0; v < event.valueNames.length; v++) {
-				String[] nameAndUnit = event.valueNames[v].split(":");
-				int value = fields[i + 3 + v];
-				sb.append(v == 0 ? " " : ", ").append(nameAndUnit[0]).append(' ');
-				if (nameAndUnit.length == 1)
-					sb.append(value);
-				else if (nameAndUnit[1].equals("m"))
-					sb.append(value / 10f).append(" m");
-				else
-					sb.append(value).append(' ').append(nameAndUnit[1]);
-			}
-			sb.append(" | attack speed ").append(fields[i + 2]).append(" ms");
-			int flags = fields[i + 1];
-			if ((flags & MOVING) != 0)
+			sb.append("\n  ").append(times[slot] - now).append(" ms ").append(events[slot].name());
+			events[slot].describe(new Values(sb));
+			sb.append(" | attack speed ").append(attackSpeeds[slot]).append(" ms");
+			if ((flags[slot] & MOVING) != 0)
 				sb.append(", moving");
-			if ((flags & MECH) != 0)
+			if ((flags[slot] & MECH) != 0)
 				sb.append(", mech");
-			if ((flags & HIT_TIME_BOOSTED) != 0)
+			if ((flags[slot] & HIT_TIME_BOOSTED) != 0)
 				sb.append(", hit time boosted");
 		}
 		return sb.toString();
