@@ -11,6 +11,7 @@ import com.aionemu.gameserver.model.gameobjects.Summon;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.summons.SkillOrder;
+import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplate;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -77,11 +78,29 @@ public class CM_SUMMON_CASTSPELL extends AionClientPacket {
 				summon.getController().useSkill(order, hitTime);
 			}
 		} else {
-			summonOrMercenary.setTarget(target);
-			if (DataManager.PET_SKILL_DATA.petHasSkill(summonOrMercenary.getObjectTemplate().getTemplateId(), skillId))
-				summonOrMercenary.getController().useSkill(skillId, skillLvl, hitTime);
-			else
+			int npcId = summonOrMercenary.getObjectTemplate().getTemplateId();
+			if (!DataManager.PET_SKILL_DATA.petHasSkill(npcId, skillId)) {
 				AuditLogger.log(player, "tried to use invalid mercenary skill " + skillId);
+				return;
+			}
+			int mercenarySkillLevel = findMercenarySkillLevel(npcId, skillId);
+			if (skillLvl != mercenarySkillLevel) {
+				AuditLogger.log(player, "tried to use mercenary skill " + skillId + " at level " + skillLvl + " instead of " + mercenarySkillLevel);
+				return;
+			}
+			summonOrMercenary.setTarget(target);
+			summonOrMercenary.getController().useSkill(skillId, mercenarySkillLevel, hitTime);
 		}
+	}
+
+	/**
+	 * @return The level of the skill in the mercenary's own skill list, which is the only level its client may cast it at, or 0 if the list lacks it
+	 */
+	private static int findMercenarySkillLevel(int npcId, int skillId) {
+		for (NpcSkillTemplate skill : DataManager.NPC_SKILL_DATA.getNpcSkillTemplates(npcId)) {
+			if (skill.getSkillId() == skillId)
+				return skill.getSkillLevel();
+		}
+		return 0;
 	}
 }

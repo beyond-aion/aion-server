@@ -10,7 +10,6 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SUMMON_USESKILL;
-import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -47,8 +46,10 @@ public class PetOrderUseUltraSkillEffect extends EffectTemplate {
 		}
 		int targetId = effect.getEffected().getObjectId();
 		int hate = effect.getEffectHate() > 1 ? effect.getEffectHate() : 0;
-		effector.getSummon().addSkillOrder(petUseSkillId, SkillEngine.DEFAULT_SKILL_LEVEL, effect.getEffected(), hate, release);
-		PacketSendUtility.sendPacket(effector, new SM_SUMMON_USESKILL(effectorId, petUseSkillId, SkillEngine.DEFAULT_SKILL_LEVEL, targetId));
+		// the summon casts at the level of the skill that summoned it, the level of the order skill does not carry over
+		int skillLevel = effector.getSummon().getSkillLevel();
+		effector.getSummon().addSkillOrder(petUseSkillId, skillLevel, effect.getEffected(), hate, release);
+		PacketSendUtility.sendPacket(effector, new SM_SUMMON_USESKILL(effectorId, petUseSkillId, skillLevel, targetId));
 	}
 
 	@Override

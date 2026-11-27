@@ -172,7 +172,7 @@ public class SummonController extends CreatureController<Summon> {
 			// hackers!)
 			return;
 		}
-		Skill skill = SkillEngine.getInstance().getSkill(creature, order.getSkillId(), 1, order.getTarget());
+		Skill skill = SkillEngine.getInstance().getSkill(creature, order.getSkillId(), order.getSkillLevel(), order.getTarget());
 		skill.setHate(order.getHate());
 		skill.setClientHitTime(clientHitTime);
 		if (skill.useSkill() && order.isRelease()) {
