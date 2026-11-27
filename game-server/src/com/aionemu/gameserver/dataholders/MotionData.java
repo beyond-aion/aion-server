@@ -30,6 +30,8 @@ public class MotionData {
 	private static final int MISSING_MOTION_MILLIS = 300;
 	/** Animation length of an NPC skill whose motion has no animation for the NPC */
 	private static final int MISSING_NPC_ANIMATION_MILLIS = 800;
+	/** Recovery after an NPC skill whose animation ends before its motion delay does */
+	private static final int NPC_RECOVERY_WITHOUT_ANIMATION_MILLIS = 2000;
 
 	@XmlElement(name = "motion_time")
 	private List<MotionTime> motionTimes;
@@ -94,13 +96,11 @@ public class MotionData {
 	 *         mercenaries)
 	 */
 	public int calculateClientControlledNpcMinHitTime(Creature npc, NpcTemplate template, Skill skill) {
-		Motion motion = skill.getSkillTemplate().getMotion();
-		int motionDelay = motion == null ? 0 : motion.getDelay();
-		MotionTime motionTime = getMotionTime(skill);
-		int[] hitTimes = motionTime == null ? null : motionTime.getNpcHitTimesMillis(template);
+		int[] hitTimes = getNpcHitTimes(getMotionTime(skill), template);
 		if (hitTimes == null)
-			return motionDelay;
-		return motionDelay + Math.round(hitTimes[0] * motion.getSpeed() / 100f * npc.getGameStats().getAttackSpeedRate());
+			return getMotionDelay(skill);
+		return getMotionDelay(skill)
+			+ Math.round(hitTimes[0] * skill.getSkillTemplate().getMotion().getSpeed() / 100f * npc.getGameStats().getAttackSpeedRate());
 	}
 
 	/**
@@ -108,12 +108,10 @@ public class MotionData {
 	 *         mercenaries)
 	 */
 	public int calculateClientControlledNpcMaxHitTime(NpcTemplate npc, Skill skill) {
-		Motion motion = skill.getSkillTemplate().getMotion();
 		MotionTime motionTime = getMotionTime(skill);
-		int[] hitTimes = motionTime == null ? null : motionTime.getNpcHitTimesMillis(npc);
-		Integer length = motionTime == null ? null : motionTime.getNpcAnimationLengthMillis(npc);
-		int animationMillis = Math.max(hitTimes == null ? 0 : hitTimes[0], length == null ? MISSING_NPC_ANIMATION_MILLIS : length);
-		return (motion == null ? 0 : motion.getDelay()) + animationMillis;
+		int[] hitTimes = getNpcHitTimes(motionTime, npc);
+		int animationMillis = Math.max(hitTimes == null ? 0 : hitTimes[0], getNpcAnimationLength(motionTime, npc));
+		return getMotionDelay(skill) + animationMillis;
 	}
 
 	/**
@@ -159,18 +157,15 @@ public class MotionData {
 	 *         scale it.
 	 */
 	public int calculateNpcHitTime(Npc npc, Skill skill) {
-		Motion motion = skill.getSkillTemplate().getMotion();
-		MotionTime motionTime = getMotionTime(skill);
-		int[] hitTimes = motionTime == null ? null : motionTime.getNpcHitTimesMillis(npc.getObjectTemplate());
-		return (motion == null ? 0 : motion.getDelay()) + (hitTimes == null ? MISSING_MOTION_MILLIS : hitTimes[0]);
+		int[] hitTimes = getNpcHitTimes(getMotionTime(skill), npc.getObjectTemplate());
+		return getMotionDelay(skill) + (hitTimes == null ? MISSING_MOTION_MILLIS : hitTimes[0]);
 	}
 
 	/**
 	 * @return The index of a random attack animation of the NPC's model, or -1 if the model has none
 	 */
 	public int chooseNpcAutoAttackAnimation(Npc npc) {
-		MotionTime motionTime = getMotionTime(AUTO_ATTACK_MOTION);
-		int[] hitTimes = motionTime == null ? null : motionTime.getNpcHitTimesMillis(npc.getObjectTemplate());
+		int[] hitTimes = getNpcAutoAttackHitTimes(npc);
 		return hitTimes == null ? -1 : Rnd.nextInt(hitTimes.length);
 	}
 
@@ -180,13 +175,10 @@ public class MotionData {
 	 * @return Milliseconds until an auto attack of the NPC hits the target, including the flight of its projectile. Attack speed does not scale it.
 	 */
 	public int calculateNpcAutoAttackHitTime(Npc npc, Creature target, int animation) {
-		MotionTime motionTime = getMotionTime(AUTO_ATTACK_MOTION);
-		int[] hitTimes = motionTime == null ? null : motionTime.getNpcHitTimesMillis(npc.getObjectTemplate());
+		int[] hitTimes = getNpcAutoAttackHitTimes(npc);
 		int hitTime = hitTimes == null || animation < 0 || animation >= hitTimes.length ? MISSING_MOTION_MILLIS : hitTimes[animation];
 		int ammoSpeed = npc.getObjectTemplate().getAmmoSpeed();
-		if (ammoSpeed > 0)
-			hitTime += (int) (PositionUtil.getDistance(npc, target) / ammoSpeed * 1000);
-		return hitTime;
+		return ammoSpeed > 0 ? hitTime + PositionUtil.calculateFlightMillis(npc, target, ammoSpeed) : hitTime;
 	}
 
 	/**
@@ -194,11 +186,8 @@ public class MotionData {
 	 *         delay.
 	 */
 	public int calculateNpcSkillRecoveryMillis(Npc npc, Skill skill) {
-		Motion motion = skill.getSkillTemplate().getMotion();
-		MotionTime motionTime = getMotionTime(skill);
-		Integer length = motionTime == null ? null : motionTime.getNpcAnimationLengthMillis(npc.getObjectTemplate());
-		int recovery = (length == null ? MISSING_NPC_ANIMATION_MILLIS : length) - (motion == null ? 0 : motion.getDelay());
-		return recovery > 0 ? recovery : 2000;
+		int recovery = getNpcAnimationLength(getMotionTime(skill), npc.getObjectTemplate()) - getMotionDelay(skill);
+		return recovery > 0 ? recovery : NPC_RECOVERY_WITHOUT_ANIMATION_MILLIS;
 	}
 
 	/**
@@ -206,8 +195,7 @@ public class MotionData {
 	 *         delay.
 	 */
 	public int calculateNpcAutoAttackRecoveryMillis(Npc npc) {
-		MotionTime motionTime = getMotionTime(AUTO_ATTACK_MOTION);
-		int[] hitTimes = motionTime == null ? null : motionTime.getNpcHitTimesMillis(npc.getObjectTemplate());
+		int[] hitTimes = getNpcAutoAttackHitTimes(npc);
 		int latestHit = hitTimes == null ? MISSING_MOTION_MILLIS : Arrays.stream(hitTimes).max().getAsInt();
 		return Math.round(latestHit * npc.getGameStats().getAttackSpeedRate());
 	}
@@ -239,6 +227,27 @@ public class MotionData {
 		int first = Math.round(firstVariant.getMinTime() * 1000 * attackRate);
 		int second = secondVariant == null ? first : Math.round(secondVariant.getMinTime() * 1000 * attackRate);
 		return new AttackHitTimes(Math.min(first, second), Math.max(first, second));
+	}
+
+	private int[] getNpcAutoAttackHitTimes(Npc npc) {
+		return getNpcHitTimes(getMotionTime(AUTO_ATTACK_MOTION), npc.getObjectTemplate());
+	}
+
+	private static int[] getNpcHitTimes(MotionTime motionTime, NpcTemplate npc) {
+		return motionTime == null ? null : motionTime.getNpcHitTimesMillis(npc);
+	}
+
+	/**
+	 * @return The animation length of the motion on the NPC's model, or {@link #MISSING_NPC_ANIMATION_MILLIS} if it has none
+	 */
+	private static int getNpcAnimationLength(MotionTime motionTime, NpcTemplate npc) {
+		Integer length = motionTime == null ? null : motionTime.getNpcAnimationLengthMillis(npc);
+		return length == null ? MISSING_NPC_ANIMATION_MILLIS : length;
+	}
+
+	private static int getMotionDelay(Skill skill) {
+		Motion motion = skill.getSkillTemplate().getMotion();
+		return motion == null ? 0 : motion.getDelay();
 	}
 
 	private float calculateCastSpeedRate(float castSpeedForAnimationBoost) {

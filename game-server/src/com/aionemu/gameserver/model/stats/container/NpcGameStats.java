@@ -23,6 +23,9 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
  */
 public class NpcGameStats extends CreatureGameStats<Npc> {
 
+	/** Attack delay of an NPC whose attack speed is zero */
+	private static final int DEFAULT_ATTACK_DELAY_MILLIS = 2000;
+
 	private long lastAttackTime = 0;
 	private long lastAttackedTime = 0;
 	private long firstAttackTime = 0;
@@ -154,15 +157,17 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 		return true;
 	}
 
+	private int getAttackDelay() {
+		int attackSpeed = getAttackSpeed().getCurrent();
+		return attackSpeed == 0 ? DEFAULT_ATTACK_DELAY_MILLIS : attackSpeed;
+	}
+
 	/**
 	 * @return next possible attack time depending on stats
 	 */
 	public int getNextAttackInterval() {
 		long attackDelay = System.currentTimeMillis() - lastAttackTime;
-		int attackSpeed = getAttackSpeed().getCurrent();
-		if (attackSpeed == 0) {
-			attackSpeed = 2000;
-		}
+		int attackSpeed = getAttackDelay();
 		if (owner.getAi().isLogging()) {
 			AILogger.info(owner.getAi(), "adelay = " + attackDelay + " aspeed = " + attackSpeed);
 		}
@@ -192,8 +197,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	public void onSkillEnd(int recoveryMillis) {
 		long now = System.currentTimeMillis();
 		setAnimationEndTime(now + recoveryMillis);
-		int attackSpeed = getAttackSpeed().getCurrent();
-		nextSkillTime = Math.max(nextSkillTime, now + Math.max(recoveryMillis, attackSpeed == 0 ? 2000 : attackSpeed));
+		nextSkillTime = Math.max(nextSkillTime, now + Math.max(recoveryMillis, getAttackDelay()));
 	}
 
 	/**

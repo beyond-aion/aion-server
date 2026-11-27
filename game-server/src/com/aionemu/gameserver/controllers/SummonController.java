@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.controllers;
 
+import com.aionemu.gameserver.controllers.attack.AttackRateBalance;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.animations.AttackAnimation;
@@ -33,7 +34,7 @@ public class SummonController extends CreatureController<Summon> {
 
 	private static final int EARLIEST_HIT_TIME_DIVISOR = 8; // the earliest animation measured hits at a fifth of the attack interval, so an eighth leaves room
 
-	private long lastAttackMillis = 0;
+	private final AttackRateBalance rateBalance = new AttackRateBalance();
 
 	@Override
 	public void notKnow(VisibleObject object) {
@@ -104,18 +105,17 @@ public class SummonController extends CreatureController<Summon> {
 		if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange) || !GeoService.getInstance().canSee(getOwner(), target))
 			return;
 
-		long now = System.currentTimeMillis();
-		long msSinceLastAttack = now - lastAttackMillis;
 		// Stricter than retail: the retail server keeps a balance of 500 ms (reset every 60 s, capped at 700) that lateness fills and early attacks
-		// drain. If honest summons get dropped here after lag, replace the per-attack tolerance with such a balance.
-		if (msSinceLastAttack < attackSpeed && attackSpeed - msSinceLastAttack > 50) { // 50ms tolerance
-			MotionAudit.recordSummonAttack(getMaster(), msSinceLastAttack, time, 0, false);
-			MotionAudit.log(getMaster(), "possibly used hack to speed up summon auto-attack (" + msSinceLastAttack + "ms instead of " + attackSpeed + ")");
+		// drain. If honest summons get dropped here after lag, raise the head start limit of AttackRateBalance towards that.
+		long interval = rateBalance.takeInterval(System.currentTimeMillis());
+		if (!rateBalance.tryAccept(interval, attackSpeed)) {
+			MotionAudit.recordSummonAttack(getMaster(), interval, time, 0, false);
+			MotionAudit.log(getMaster(), "attacked with " + getOwner().getName() + " after " + interval + " ms at " + attackSpeed + " ms attack speed, "
+				+ rateBalance.getCheckedHeadStartMillis() + " ms ahead in total");
 			return;
 		}
-		lastAttackMillis = now;
 		int hitTime = validateHitTime(time, attackSpeed);
-		MotionAudit.recordSummonAttack(getMaster(), msSinceLastAttack, time, hitTime, true);
+		MotionAudit.recordSummonAttack(getMaster(), interval, time, hitTime, true);
 		super.attackTarget(target, hitTime, clientTypeAnimation, clientAnimation, false);
 	}
 

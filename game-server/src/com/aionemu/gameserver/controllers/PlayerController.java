@@ -394,11 +394,12 @@ public class PlayerController extends CreatureController<Player> {
 	/**
 	 * Handles an auto attack the client announced.
 	 *
-	 * @param type
-	 *          The type byte of CM_ATTACK: the number of the attack animation the client says it played in the lower seven bits, 0 if unknown, and
-	 *          a flag in the highest bit for an attack delay changed in the client's memory
+	 * @param reportedAnimation
+	 *          The number of the attack animation the client says it played, 0 if unknown
+	 * @param attackDelayModified
+	 *          True if the client flagged an attack delay changed in its memory
 	 */
-	public void attackTarget(Creature target, int time, int type) {
+	public void attackTarget(Creature target, int time, int reportedAnimation, boolean attackDelayModified) {
 		if (!PlayerRestrictions.canAttack(getOwner(), target))
 			return;
 
@@ -426,8 +427,7 @@ public class PlayerController extends CreatureController<Player> {
 			return;
 		enterCombat(true);
 
-		int reportedAnimation = type & 0x7F;
-		autoAttackValidator.checkAttackDelayFlag(getOwner(), (type & 0x80) != 0);
+		autoAttackValidator.checkAttackDelayFlag(getOwner(), attackDelayModified);
 		int hitTime = autoAttackValidator.validateHitTime(getOwner(), target, time, reportedAnimation);
 		// clients animate the attack from SM_ATTACK, so it must name the animation whose hit point the reported time belongs to
 		super.attackTarget(target, hitTime, null, AttackAnimation.getById(reportedAnimation), true);
@@ -435,7 +435,7 @@ public class PlayerController extends CreatureController<Player> {
 
 	@Override
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
-		attackTarget(target, time, 0);
+		attackTarget(target, time, 0, false);
 	}
 
 	@Override

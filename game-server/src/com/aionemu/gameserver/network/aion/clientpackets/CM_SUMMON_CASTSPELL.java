@@ -22,6 +22,9 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class CM_SUMMON_CASTSPELL extends AionClientPacket {
 
 	private static final Logger log = LoggerFactory.getLogger(CM_SUMMON_CASTSPELL.class);
+	/** Hard ceiling of the hit time, the corridor in Skill.updateHitTime bounds it further */
+	private static final int MAX_HIT_TIME_MILLIS = 20000;
+
 	private int summonObjId;
 	private int targetObjId;
 	private int skillId;
@@ -38,7 +41,7 @@ public class CM_SUMMON_CASTSPELL extends AionClientPacket {
 		skillId = readUH();
 		skillLvl = readUC();
 		targetObjId = readD();
-		hitTime = Math.clamp(Math.round(readF() * 1000), 0, 20000);
+		hitTime = Math.clamp(Math.round(readF() * 1000), 0, MAX_HIT_TIME_MILLIS);
 	}
 
 	@Override

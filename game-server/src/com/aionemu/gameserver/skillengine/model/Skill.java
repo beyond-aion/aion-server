@@ -64,6 +64,8 @@ public class Skill {
 	private static final Logger log = LoggerFactory.getLogger(Skill.class);
 	/** Positions behind the flight of a summon's projectile may be stale, like a player's */
 	private static final int CLIENT_CONTROLLED_NPC_HIT_TIME_TOLERANCE_MILLIS = 200;
+	/** An NPC finishes a cast up to this long at once instead of on a timer */
+	private static final int NPC_INSTANT_CAST_MILLIS = 100;
 
 	private final List<Creature> effectedList;
 	private Creature firstTarget;
@@ -338,7 +340,7 @@ public class Skill {
 		effector.getAi().onStartUseSkill(skillTemplate, skillLevel);
 		if (skillTemplate.isCharge()) {
 			ThreadPoolManager.getInstance().schedule(this::cancelCurrentSkillCast, castDuration);
-		} else if (castDuration > (effector instanceof Npc ? 100 : 0)) { // an NPC finishes a cast of up to 100 ms at once
+		} else if (castDuration > (effector instanceof Npc ? NPC_INSTANT_CAST_MILLIS : 0)) {
 			ThreadPoolManager.getInstance().schedule(this::endCast, castDuration);
 		} else {
 			endCast();
@@ -444,15 +446,11 @@ public class Skill {
 
 	protected void updateHitTime(boolean checkAnimation) {
 		hitTime = clientHitTime;
-		if (effector instanceof Npc npc && skillMethod == SkillMethod.CAST && !clientHitTimeReported) {
-			// unless the client controls the NPC, nothing reports its hit, so it comes from the animation of its own model
-			hitTime = DataManager.MOTION_DATA.calculateNpcHitTime(npc, this);
-			if (skillTemplate.getAmmoSpeed() != 0 && firstTarget != null && firstTarget != npc)
-				hitTime += (int) (PositionUtil.getDistance(npc, firstTarget) / skillTemplate.getAmmoSpeed() * 1000);
-			return;
-		}
-		if (clientHitTimeReported && skillMethod == SkillMethod.CAST && (effector instanceof Summon || effector instanceof Npc)) {
-			validateClientControlledNpcHitTime();
+		if (skillMethod == SkillMethod.CAST && (effector instanceof Npc || effector instanceof Summon)) {
+			if (clientHitTimeReported)
+				validateClientControlledNpcHitTime();
+			else if (effector instanceof Npc npc) // unless the client controls the NPC, nothing reports its hit, so it comes from its own model
+				hitTime = DataManager.MOTION_DATA.calculateNpcHitTime(npc, this) + calculateFlightMillis();
 			return;
 		}
 		if (!checkAnimation || !(effector instanceof Player player) || skillMethod != SkillMethod.CAST && skillMethod != SkillMethod.ITEM)
@@ -509,9 +507,7 @@ public class Skill {
 	 */
 	private void validateClientControlledNpcHitTime() {
 		NpcTemplate template = (NpcTemplate) effector.getObjectTemplate();
-		int flightMillis = 0;
-		if (skillTemplate.getAmmoSpeed() != 0 && firstTarget != null && firstTarget != effector)
-			flightMillis = (int) (PositionUtil.getDistance(effector, firstTarget) / skillTemplate.getAmmoSpeed() * 1000);
+		int flightMillis = calculateFlightMillis();
 		// Stricter than retail: the retail server takes summon and mercenary skill hit times as sent, so a modified client can make them land at once.
 		// If the audit shows honest summons raised here, drop this floor.
 		boolean instant = skillTemplate.getMotion() != null && skillTemplate.getMotion().isInstantSkill(); // the client reports zero for these
@@ -535,6 +531,15 @@ public class Skill {
 			MotionAudit.log(summon.getMaster(), "sent hit time %d for skill %d of %s, which lands past the end of its animation, capped at %d".formatted(hitTime,
 				getSkillId(), summon.getName(), maxHitTime));
 		hitTime = maxHitTime;
+	}
+
+	/**
+	 * @return Milliseconds the skill's projectile flies from the effector to its first target, zero if it has none
+	 */
+	private int calculateFlightMillis() {
+		if (skillTemplate.getAmmoSpeed() == 0 || firstTarget == null || firstTarget == effector)
+			return 0;
+		return PositionUtil.calculateFlightMillis(effector, firstTarget, skillTemplate.getAmmoSpeed());
 	}
 
 	private float getDistanceTolerance(Player player, Creature target) {
@@ -793,17 +798,14 @@ public class Skill {
 			} else {
 				player.setHitTimeBoost(0, 0);
 			}
-			if (animation != null) { // Math.max because nextSkillUse set from startCast() must not be undercut
+			if (animation != null) { // never shortens the hold, so nextSkillUse set from startCast() is not undercut
 				// the client holds both the next skill and the next auto attack until the last hit point of the animation
 				// Stricter than retail: the retail server gates both on the first hit point (the lowest over the motion ids), the client itself waits
 				// for the last one (skill) and for the end of the animation (auto attack). If the motion audit shows SKILL_TOO_EARLY or
 				// AUTO_ATTACK_BEFORE_SKILL for honest players, switch both to the first hit point (times.getMinTime() in calculateAnimationTimesAfterLastHit).
-				player.setNextSkillUse(Math.max(player.getNextSkillUse(), nowMillis + animation.lastHitMillis()));
-				player.setNextAttackUse(Math.max(player.getNextAttackUse(), nowMillis + animation.lastHitMillis()));
+				player.holdActionsUntil(nowMillis + animation.lastHitMillis());
 			} else if (skillMethod == SkillMethod.CAST) {
-				int missingMotionMillis = DataManager.MOTION_DATA.calculateMissingMotionMillis(player, this);
-				player.setNextSkillUse(Math.max(player.getNextSkillUse(), nowMillis + missingMotionMillis));
-				player.setNextAttackUse(Math.max(player.getNextAttackUse(), nowMillis + missingMotionMillis));
+				player.holdActionsUntil(nowMillis + DataManager.MOTION_DATA.calculateMissingMotionMillis(player, this));
 			}
 			MotionAudit.recordCast(player, getSkillId(), castDuration, clientHitTime, hitTime, player.getNextSkillUse() - nowMillis,
 				player.getNextAttackUse() - nowMillis);

@@ -1,10 +1,13 @@
 package com.aionemu.gameserver.skillengine.model;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import jakarta.xml.bind.Unmarshaller;
 import jakarta.xml.bind.annotation.*;
@@ -37,14 +40,64 @@ public class MotionTime {
 	@XmlAttribute(required = true)
 	private String name;
 
-	/** Every weapon setup that holds one weapon, or none, as the animation tokens map them */
-	private static final List<WeaponTypeWrapper> SINGLE_WEAPONS = List.of(new WeaponTypeWrapper(ItemGroup.SWORD, null),
-		new WeaponTypeWrapper(ItemGroup.TOOLHOES, null), new WeaponTypeWrapper(ItemGroup.GREATSWORD, null), new WeaponTypeWrapper(ItemGroup.TOOLPICKS, null),
-		new WeaponTypeWrapper(ItemGroup.TOOLRODS, null), new WeaponTypeWrapper(ItemGroup.KEYBLADE, null), new WeaponTypeWrapper(ItemGroup.POLEARM, null),
-		new WeaponTypeWrapper(ItemGroup.DAGGER, null), new WeaponTypeWrapper(ItemGroup.MACE, null), new WeaponTypeWrapper(ItemGroup.STAFF, null),
-		new WeaponTypeWrapper(null, null), new WeaponTypeWrapper(ItemGroup.SPELLBOOK, null), new WeaponTypeWrapper(ItemGroup.ORB, null),
-		new WeaponTypeWrapper(ItemGroup.GUN, null), new WeaponTypeWrapper(ItemGroup.GUN, ItemGroup.GUN), new WeaponTypeWrapper(ItemGroup.CANNON, null),
-		new WeaponTypeWrapper(ItemGroup.BOW, null), new WeaponTypeWrapper(ItemGroup.HARP, null));
+	/**
+	 * The weapon tokens of the animation names, and the weapon setups each one animates
+	 */
+	private enum AnimationWeapon {
+
+		ONE_HAND("1hand", single(ItemGroup.SWORD), single(ItemGroup.TOOLHOES)),
+		TWO_HAND("2hand", single(ItemGroup.GREATSWORD), single(ItemGroup.TOOLPICKS), single(ItemGroup.TOOLRODS)),
+		KEYBLADE("keyblade", single(ItemGroup.KEYBLADE)),
+		POLEARM("polearm", single(ItemGroup.POLEARM)),
+		DAGGER("dagger", single(ItemGroup.DAGGER)),
+		MACE("mace", single(ItemGroup.MACE)),
+		STAFF("staff", single(ItemGroup.STAFF)),
+		// the other dual setups need no entry, the WeaponTypeWrapper constructor folds them into these
+		DUAL("2weapon", dual(ItemGroup.DAGGER), dual(ItemGroup.SWORD), dual(ItemGroup.MACE)),
+		NO_WEAPON("noweapon", single(null)),
+		BOOK("book", single(ItemGroup.SPELLBOOK)),
+		ORB("orb", single(ItemGroup.ORB)),
+		GUN("1gun", single(ItemGroup.GUN)),
+		DUAL_GUN("2gun", dual(ItemGroup.GUN)),
+		CANNON("cannon", single(ItemGroup.CANNON)),
+		BOW("bow", single(ItemGroup.BOW)),
+		HARP("harp", single(ItemGroup.HARP));
+
+		private static final Map<String, AnimationWeapon> BY_TOKEN = Arrays.stream(values()).collect(Collectors.toMap(w -> w.token, w -> w));
+
+		private final String token;
+		private final List<WeaponTypeWrapper> setups;
+
+		AnimationWeapon(String token, WeaponTypeWrapper... setups) {
+			this.token = token;
+			this.setups = List.of(setups);
+		}
+
+		private static WeaponTypeWrapper single(ItemGroup weapon) {
+			return new WeaponTypeWrapper(weapon, null);
+		}
+
+		private static WeaponTypeWrapper dual(ItemGroup weapon) {
+			return new WeaponTypeWrapper(weapon, weapon);
+		}
+
+		static AnimationWeapon ofToken(String token) {
+			AnimationWeapon weapon = BY_TOKEN.get(token);
+			if (weapon == null)
+				throw new IllegalArgumentException(token + " is not implemented");
+			return weapon;
+		}
+
+		/**
+		 * @return The token whose animation a weapon in the main hand plays, null for an item that has none
+		 */
+		static AnimationWeapon ofMainHand(ItemGroup weapon) {
+			for (AnimationWeapon animationWeapon : values())
+				if (animationWeapon != NO_WEAPON && animationWeapon.setups.contains(single(weapon)))
+					return animationWeapon;
+			return null;
+		}
+	}
 
 	public String getName() {
 		return name;
@@ -105,27 +158,12 @@ public class MotionTime {
 		NpcEquippedGear equipment = npc.getEquipment();
 		ItemTemplate mainHand = equipment == null ? null : equipment.getItem(ItemSlot.MAIN_HAND);
 		ItemTemplate offHand = equipment == null ? null : equipment.getItem(ItemSlot.SUB_HAND);
-		String token = mainHand == null || !mainHand.isWeapon() ? null : switch (mainHand.getItemGroup()) {
-			case SWORD, TOOLHOES -> "1hand";
-			case DAGGER -> "dagger";
-			case MACE -> "mace";
-			case GREATSWORD, TOOLPICKS, TOOLRODS -> "2hand";
-			case POLEARM -> "polearm";
-			case STAFF -> "staff";
-			case KEYBLADE -> "keyblade";
-			case HARP -> "harp";
-			case ORB -> "orb";
-			case SPELLBOOK -> "book";
-			case GUN -> "1gun";
-			case CANNON -> "cannon";
-			case BOW -> "bow";
-			default -> null;
-		};
-		if (token == null)
-			return "noweapon";
+		AnimationWeapon weapon = mainHand == null || !mainHand.isWeapon() ? null : AnimationWeapon.ofMainHand(mainHand.getItemGroup());
+		if (weapon == null)
+			return AnimationWeapon.NO_WEAPON.token;
 		if (offHand != null && offHand.isWeapon())
-			return mainHand.getItemGroup() == ItemGroup.GUN ? "2gun" : "2weapon";
-		return token;
+			return (weapon == AnimationWeapon.GUN ? AnimationWeapon.DUAL_GUN : AnimationWeapon.DUAL).token;
+		return weapon.token;
 	}
 
 	/**
@@ -149,38 +187,13 @@ public class MotionTime {
 	}
 
 	public Times getTimesFor(Player player, int id) {
-		WeaponTypeWrapper weapons = player.isInRobotMode() ? null : new WeaponTypeWrapper(player.getEquipment().getMainHandWeaponType(), player.getEquipment().getOffHandWeaponType());
-		for (int i = id; i > 0; i--) {
-			if (player.isInRobotMode()) {
-				if (robotTimes.get(i) != null) {
-					return robotTimes.get(i);
-				}
-			} else {
-				HashMap<Integer, Times> times = null;
-				switch (player.getRace()) {
-					case ASMODIANS:
-						if (player.getGender() == Gender.FEMALE) {
-							times = asmodianFemaleTimeForWeaponType.get(weapons);
-
-						} else {
-							times = asmodianMaleTimeForWeaponType.get(weapons);
-						}
-						break;
-					case ELYOS:
-						if (player.getGender() == Gender.FEMALE) {
-							times = elyosFemaleTimeForWeaponType.get(weapons);
-
-						} else {
-							times = elyosMaleTimeForWeaponType.get(weapons);
-						}
-						break;
-				}
-				if (times != null) {
-					Times time = times.get(i);
-					if (time != null)
-						return time;
-				}
-			}
+		HashMap<Integer, Times> times = player.isInRobotMode() ? robotTimes : getTimesForWeapons(player);
+		if (times == null)
+			return null;
+		for (int i = id; i > 0; i--) { // a variant the animation lacks falls back to the one before it
+			Times time = times.get(i);
+			if (time != null)
+				return time;
 		}
 		return null;
 	}
@@ -224,15 +237,17 @@ public class MotionTime {
 	 * checks. Dual wielding is left alone, a motion without it falls back to the default hit time.
 	 */
 	private void inheritMissingWeapons(HashMap<WeaponTypeWrapper, HashMap<Integer, Times>> map) {
+		List<WeaponTypeWrapper> heirs = Arrays.stream(AnimationWeapon.values()).filter(w -> w != AnimationWeapon.DUAL)
+			.flatMap(w -> w.setups.stream()).toList();
 		HashMap<Integer, Times> slowest = new HashMap<>();
-		for (WeaponTypeWrapper weapon : SINGLE_WEAPONS) {
+		for (WeaponTypeWrapper weapon : heirs) {
 			HashMap<Integer, Times> times = map.get(weapon);
 			if (times != null)
 				times.forEach((id, t) -> slowest.merge(id, t, (a, b) -> b.getMinTime() > a.getMinTime() ? b : a));
 		}
 		if (slowest.isEmpty())
 			return;
-		for (WeaponTypeWrapper weapon : SINGLE_WEAPONS)
+		for (WeaponTypeWrapper weapon : heirs)
 			map.computeIfAbsent(weapon, k -> {
 				HashMap<Integer, Times> borrowed = new HashMap<>(slowest);
 				inheritedTimes.add(borrowed);
@@ -241,70 +256,10 @@ public class MotionTime {
 	}
 
 	private void parseTimesFrom(List<Times> times, HashMap<WeaponTypeWrapper, HashMap<Integer, Times>> map) {
-		if (times == null) {
+		if (times == null)
 			return;
-		}
-		for (Times t : times) {
-			WeaponTypeWrapper wrapper;
-			switch (t.getWeapon()) {
-				case "1hand":
-					wrapper = new WeaponTypeWrapper(ItemGroup.SWORD, null);
-					map.computeIfAbsent(new WeaponTypeWrapper(ItemGroup.TOOLHOES, null), k -> new HashMap<>()).put(t.getId(), t);
-					break;
-				case "2hand":
-					wrapper = new WeaponTypeWrapper(ItemGroup.GREATSWORD, null);
-					map.computeIfAbsent(new WeaponTypeWrapper(ItemGroup.TOOLPICKS, null), k -> new HashMap<>()).put(t.getId(), t);
-					map.computeIfAbsent(new WeaponTypeWrapper(ItemGroup.TOOLRODS, null), k -> new HashMap<>()).put(t.getId(), t);
-					break;
-				case "keyblade":
-					wrapper = new WeaponTypeWrapper(ItemGroup.KEYBLADE, null);
-					break;
-				case "polearm":
-					wrapper = new WeaponTypeWrapper(ItemGroup.POLEARM, null);
-					break;
-				case "dagger":
-					wrapper = new WeaponTypeWrapper(ItemGroup.DAGGER, null);
-					break;
-				case "mace":
-					wrapper = new WeaponTypeWrapper(ItemGroup.MACE, null);
-					break;
-				case "staff":
-					wrapper = new WeaponTypeWrapper(ItemGroup.STAFF, null);
-					break;
-				case "2weapon":
-					wrapper = new WeaponTypeWrapper(ItemGroup.DAGGER, ItemGroup.DAGGER);
-					map.computeIfAbsent(new WeaponTypeWrapper(ItemGroup.SWORD, ItemGroup.SWORD), k -> new HashMap<>()).put(t.getId(), t);
-					map.computeIfAbsent(new WeaponTypeWrapper(ItemGroup.MACE, ItemGroup.MACE), k -> new HashMap<>()).put(t.getId(), t);
-					// other combinations don't need to be added, as the WeaponTypeWrapper constructor already limits them
-					break;
-				case "noweapon":
-					wrapper = new WeaponTypeWrapper(null, null);
-					break;
-				case "book":
-					wrapper = new WeaponTypeWrapper(ItemGroup.SPELLBOOK, null);
-					break;
-				case "orb":
-					wrapper = new WeaponTypeWrapper(ItemGroup.ORB, null);
-					break;
-				case "1gun":
-					wrapper = new WeaponTypeWrapper(ItemGroup.GUN, null);
-					break;
-				case "2gun":
-					wrapper = new WeaponTypeWrapper(ItemGroup.GUN, ItemGroup.GUN);
-					break;
-				case "cannon":
-					wrapper = new WeaponTypeWrapper(ItemGroup.CANNON, null);
-					break;
-				case "bow":
-					wrapper = new WeaponTypeWrapper(ItemGroup.BOW, null);
-					break;
-				case "harp":
-					wrapper = new WeaponTypeWrapper(ItemGroup.HARP, null);
-					break;
-				default:
-					throw new IllegalArgumentException(t.getWeapon() + " is not implemented");
-			}
-			map.computeIfAbsent(wrapper, k -> new HashMap<>()).put(t.getId(), t);
-		}
+		for (Times t : times)
+			for (WeaponTypeWrapper setup : AnimationWeapon.ofToken(t.getWeapon()).setups)
+				map.computeIfAbsent(setup, k -> new HashMap<>()).put(t.getId(), t);
 	}
 }

@@ -1200,6 +1200,14 @@ public class Player extends Creature {
 		return motionAuditTrail;
 	}
 
+	/**
+	 * Holds both the next skill and the next auto attack until the given time, unless they are held longer already.
+	 */
+	public void holdActionsUntil(long timeMillis) {
+		nextSkillUse = Math.max(nextSkillUse, timeMillis);
+		nextAttackUse = Math.max(nextAttackUse, timeMillis);
+	}
+
 	public long getNextAttackUse() {
 		return nextAttackUse;
 	}

@@ -25,8 +25,10 @@ public class CM_ATTACK extends AionClientPacket {
 	private int attackno;
 	/** Milliseconds until the auto attack lands, from the animation marker of the equipped weapon plus the flight time of its projectile */
 	private int time;
-	/** Number of the attack animation the client played, 1 or 2. The highest bit is set when the client's attack delay was changed in its memory. */
-	private int type;
+	/** Number of the attack animation the client played, 1 or 2, or 0 if unknown */
+	private int animation;
+	/** Set when the client's attack delay was changed in its memory */
+	private boolean attackDelayModified;
 
 	public CM_ATTACK(int opcode, Set<State> validStates) {
 		super(opcode, validStates);
@@ -37,7 +39,9 @@ public class CM_ATTACK extends AionClientPacket {
 		targetObjectId = readD();
 		attackno = readUC();
 		time = Math.min(readUH(), MAX_HIT_TIME_MILLIS);
-		type = readUC();
+		int type = readUC();
+		animation = type & 0x7F;
+		attackDelayModified = (type & 0x80) != 0;
 	}
 
 	@Override
@@ -51,7 +55,7 @@ public class CM_ATTACK extends AionClientPacket {
 
 		VisibleObject obj = player.getKnownList().getObject(targetObjectId);
 		if (obj instanceof Creature) {
-			player.getController().attackTarget((Creature) obj, time, type);
+			player.getController().attackTarget((Creature) obj, time, animation, attackDelayModified);
 		} else if (obj != null) {
 			log.warn("{} attacking unsupported target {}", player, obj);
 		}

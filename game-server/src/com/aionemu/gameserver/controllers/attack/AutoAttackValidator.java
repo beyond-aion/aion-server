@@ -13,42 +13,43 @@ import com.aionemu.gameserver.utils.audit.MotionAudit;
  * Checks the auto attacks a player's client announces: how often they come, and when the client says they land. The client is trusted with neither,
  * but no single late or early packet is punished either, so every decision rests on a tolerance or on a count over several auto attacks.
  * <p>
- * The rate is checked with a running head start. Every auto attack that arrives earlier than the attack speed allows adds the difference to it, one
- * that arrives later takes it back down (never below zero), and the packet is dropped once the head start passes {@link #MAX_HEAD_START_MILLIS}. Two
- * numbers shape the result: {@link #ALLOWED_OVERSPEED_PERCENT} is the dead band in which rounding and network jitter live, since a client that is at
- * most that much faster than its attack speed never raises the head start at all, and the drop itself spends one interval so a client that never
- * slows down stays at a stable, readable head start instead of one that grows with every packet.
+ * The rate is checked with the running head start of {@link AttackRateBalance}.
  */
 public class AutoAttackValidator {
 
-	/** A client may be this much faster than its attack speed without raising the head start; covers rounding and packet jitter */
-	private static final int ALLOWED_OVERSPEED_PERCENT = 1;
-	/** How much earlier than its attack speed a client may run in total before its auto attacks are dropped */
-	private static final int MAX_HEAD_START_MILLIS = 150;
 	/** A streak this long is worth reporting as a rate that the attack speed does not explain, not as an isolated early packet */
 	private static final int SUSPICION_DROP_STREAK = 5;
-	/** Corridor around the attack animation for weapons with a projectile, whose flight is computed from a position that may be stale */
-	private static final int HIT_TIME_TOLERANCE_MILLIS = 200;
-	/** Corridor around the attack animation for weapons without a projectile, where only an attack speed the client has not seen yet can move it */
-	private static final int MELEE_HIT_TIME_TOLERANCE_MILLIS = 100;
+	/**
+	 * The widest corridor around the attack animation for weapons with a projectile, however far the shooter and the target may have moved
+	 */
+	private static final int MAX_HIT_TIME_TOLERANCE_MILLIS = 200;
+	/**
+	 * Corridor around the attack animation when the attack speed changed since the last auto attack, which the client may not have seen yet when it
+	 * computed the hit time: a 10 % change moves a 1000 ms marker by 100 ms
+	 */
+	private static final int ATTACK_SPEED_CHANGE_TOLERANCE_MILLIS = 100;
+	/** Corridor around the attack animation for rounding, when the client computed with the same attack speed as the server */
+	private static final int ROUNDING_TOLERANCE_MILLIS = 20;
+	/** How long a shooter may already be moving on its client before the server learns of it, as the client sends the move after the attack */
+	private static final int UNREPORTED_MOVE_MILLIS = 200;
+	/** The longest stretch of movement since the last movement packet that is taken into account */
+	private static final int MAX_MOVE_MILLIS = 1000;
+	/** Added to the shooter's round trip for the client's own timing of sending and showing movement */
+	private static final int VIEW_DELAY_MARGIN_MILLIS = 100;
 	/** How far outside the corridor a hit time has to be before it is worth an audit entry, for weapons with a projectile */
 	private static final int HIT_TIME_AUDIT_THRESHOLD_MILLIS = 500;
 	/** The same for weapons without a projectile */
 	private static final int MELEE_HIT_TIME_AUDIT_THRESHOLD_MILLIS = 200;
 
-	/**
-	 * When the client last announced an auto attack, accepted or not. Measuring from the accepted one only would hand a client that alternates a fast
-	 * packet with a dropped one a full interval of credit every time, which is exactly the pattern a raised attack rate produces.
-	 */
-	private long lastSeenMillis;
-	private int lastAttackSpeed;
-	private long headStartMillis;
+	private final AttackRateBalance rateBalance = new AttackRateBalance();
 	private long lastIntervalMillis;
 	private long shortestIntervalMillis;
 	private int totalAutoAttacks;
 	private int droppedTotal;
 	private int droppedAutoAttacks;
 	private boolean attackDelayFlagged;
+	/** Whether the attack speed differs from the one at the previous accepted auto attack */
+	private boolean attackSpeedChanged = true;
 
 	/**
 	 * @return True if the auto attack may go through. One that may not is to be dropped without a response, since SM_ATTACK_RESPONSE.STOP_* makes the
@@ -59,13 +60,15 @@ public class AutoAttackValidator {
 		long interval = takeInterval(now);
 		if (isBlockedByLastSkill(player, target, now))
 			return false;
-		int expectedInterval = expectedInterval(player);
-		long headStart = headStartAfter(interval, expectedInterval);
-		if (headStart > MAX_HEAD_START_MILLIS) {
-			dropTooFast(player, target, interval, expectedInterval, headStart);
+		int attackSpeed = player.getGameStats().getAttackSpeed().getCurrent();
+		boolean speedChanged = attackSpeed != rateBalance.getLastAttackSpeed();
+		if (!rateBalance.tryAccept(interval, attackSpeed)) {
+			dropTooFast(player, target, interval);
 			return false;
 		}
-		accept(interval, headStart, player.getGameStats().getAttackSpeed().getCurrent());
+		attackSpeedChanged = speedChanged;
+		lastIntervalMillis = interval;
+		droppedAutoAttacks = 0;
 		return true;
 	}
 
@@ -74,8 +77,7 @@ public class AutoAttackValidator {
 	 *         packet a client sends is accounted for, including the ones this validator drops.
 	 */
 	private long takeInterval(long now) {
-		long interval = lastSeenMillis == 0 ? -1 : now - lastSeenMillis;
-		lastSeenMillis = now;
+		long interval = rateBalance.takeInterval(now);
 		totalAutoAttacks++;
 		if (interval > 0 && (shortestIntervalMillis == 0 || interval < shortestIntervalMillis))
 			shortestIntervalMillis = interval;
@@ -99,42 +101,13 @@ public class AutoAttackValidator {
 		return true;
 	}
 
-	/**
-	 * @return The interval the client is expected to keep. Right after the attack speed changed, by a buff running out or a weapon swap, the client
-	 *         may still keep its old pace, so the slower of the two is used.
-	 */
-	private int expectedInterval(Player player) {
-		int attackSpeed = player.getGameStats().getAttackSpeed().getCurrent();
-		return lastAttackSpeed == 0 ? attackSpeed : Math.min(attackSpeed, lastAttackSpeed);
-	}
-
-	/**
-	 * @return The head start this packet leaves behind: how much earlier than the allowed interval it came, on top of what earlier packets left.
-	 *         The first auto attack of a session has nothing to be early against, and a late one only pays the head start back.
-	 */
-	private long headStartAfter(long interval, int expectedInterval) {
-		if (interval < 0)
-			return 0;
-		int shortestAllowedInterval = expectedInterval - expectedInterval * ALLOWED_OVERSPEED_PERCENT / 100;
-		return Math.max(0, headStartMillis + shortestAllowedInterval - interval);
-	}
-
-	private void dropTooFast(Player player, Creature target, long interval, int expectedInterval, long headStart) {
+	private void dropTooFast(Player player, Creature target, long interval) {
+		long headStart = rateBalance.getCheckedHeadStartMillis();
 		MotionAudit.recordAutoAttackTooFast(player, interval, headStart);
-		// Spending one interval keeps the head start bounded and readable: a client that never slows down stays blocked, which is the point of the
-		// check, but it does so at a stable value instead of one that grows with every packet.
-		headStartMillis = Math.clamp(headStart - expectedInterval, 0, MAX_HEAD_START_MILLIS);
 		droppedTotal++;
 		droppedAutoAttacks++;
 		MotionAudit.log(player, "auto attacked after " + interval + " ms at " + player.getGameStats().getAttackSpeed().getCurrent() + " ms attack speed, "
 			+ headStart + " ms ahead in total (weapon: " + getWeaponName(player) + ", target: " + target.getName() + ", " + describeRate() + ")");
-	}
-
-	private void accept(long interval, long headStart, int attackSpeed) {
-		lastIntervalMillis = interval;
-		headStartMillis = headStart;
-		lastAttackSpeed = attackSpeed;
-		droppedAutoAttacks = 0;
 	}
 
 	/**
@@ -161,7 +134,7 @@ public class AutoAttackValidator {
 		// Stricter than retail: the retail server never compares the auto attack hit time with the animation, it only caps it at 10000 ms
 		// (CM_ATTACK does that here too). If the audit shows honest hit times corrected, return the raw value instead.
 		int usedHitTime = correctHitTime(player, target, hitTime);
-		MotionAudit.recordAutoAttack(player, lastIntervalMillis, headStartMillis, hitTime, usedHitTime, reportedAnimation,
+		MotionAudit.recordAutoAttack(player, lastIntervalMillis, rateBalance.getCheckedHeadStartMillis(), hitTime, usedHitTime, reportedAnimation,
 			PositionUtil.getDistance(player, target));
 		return usedHitTime;
 	}
@@ -180,8 +153,10 @@ public class AutoAttackValidator {
 		ItemGroup weapon = player.getEquipment().getMainHandWeaponType();
 		int ammoSpeed = weapon == null ? 0 : weapon.getAmmoSpeed();
 		boolean hasFlightTerm = ammoSpeed != 0;
-		int flightMillis = hasFlightTerm ? (int) (1000 * distance / ammoSpeed) : 0;
-		int tolerance = hasFlightTerm ? HIT_TIME_TOLERANCE_MILLIS : MELEE_HIT_TIME_TOLERANCE_MILLIS;
+		int flightMillis = hasFlightTerm ? PositionUtil.calculateFlightMillis(player, target, ammoSpeed) : 0;
+		int tolerance = attackSpeedChanged ? ATTACK_SPEED_CHANGE_TOLERANCE_MILLIS : ROUNDING_TOLERANCE_MILLIS;
+		if (hasFlightTerm)
+			tolerance = Math.min(MAX_HIT_TIME_TOLERANCE_MILLIS, tolerance + calculateFlightToleranceMillis(player, target, ammoSpeed));
 		int minHitTime = Math.max(0, hitTimes.lowestMillis() + flightMillis - tolerance);
 		int maxHitTime = hitTimes.highestMillis() + flightMillis + tolerance;
 		if (hitTime >= minHitTime && hitTime <= maxHitTime)
@@ -192,6 +167,24 @@ public class AutoAttackValidator {
 			MotionAudit.log(player, "sent hit time " + hitTime + " for an auto attack, expected " + minHitTime + " to " + maxHitTime + " (weapon: "
 				+ getWeaponName(player) + ", target: " + target.getName() + " at " + Math.round(distance) + "m, flight: " + flightMillis + " ms)");
 		return correctedHitTime;
+	}
+
+	/**
+	 * @return How much the flight time the client computed may differ from the server's. The client measures the distance when it fires, centre to
+	 *         centre like the server, so the difference is only how far both sides may have moved apart from what each of them knew: the shooter
+	 *         since its last movement packet, the target since its last one plus the time the shooter's client is behind the server, which shows
+	 *         the target where the server had it about one round trip ago. Against a target that stands still, it is next to nothing.
+	 */
+	private static int calculateFlightToleranceMillis(Player player, Creature target, int ammoSpeed) {
+		long now = System.currentTimeMillis();
+		long shooterMoveMillis = now - player.getMoveController().getLastMoveUpdate();
+		float distance = PositionUtil.calculateMaxCoveredDistance(player,
+			Math.min(player.getMoveController().isInMove() ? MAX_MOVE_MILLIS : UNREPORTED_MOVE_MILLIS, shooterMoveMillis));
+		long viewDelayMillis = player.getRoundTripToleranceMillis() + VIEW_DELAY_MARGIN_MILLIS;
+		long targetMoveMillis = now - target.getMoveController().getLastMoveUpdate();
+		if (target.getMoveController().isInMove() || targetMoveMillis < viewDelayMillis) // a target that just stopped still runs on the client
+			distance += PositionUtil.calculateMaxCoveredDistance(target, Math.min(MAX_MOVE_MILLIS, targetMoveMillis) + viewDelayMillis);
+		return (int) Math.ceil(distance * 1000 / ammoSpeed);
 	}
 
 	/**
@@ -209,9 +202,8 @@ public class AutoAttackValidator {
 	 * Forgets everything learned about the client's pace, for a player who just entered the world.
 	 */
 	public void reset() {
-		lastSeenMillis = 0;
-		lastAttackSpeed = 0;
-		headStartMillis = 0;
+		rateBalance.reset();
+		attackSpeedChanged = true;
 		lastIntervalMillis = 0;
 		shortestIntervalMillis = 0;
 		totalAutoAttacks = 0;
