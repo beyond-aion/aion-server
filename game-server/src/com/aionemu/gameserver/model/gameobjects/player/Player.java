@@ -85,7 +85,11 @@ import com.aionemu.gameserver.world.WorldPosition;
  */
 public class Player extends Creature {
 
-	private static final int HIT_TIME_BOOST_ROUND_TRIP_TOLERANCE_MILLIS = 300;
+	/**
+	 * Round trip allowance of {@link #isHitTimeBoostedOnClient} when the network layer cannot measure the connection, and the most it may grow to
+	 * when it can.
+	 */
+	private static final int HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS = 300;
 
 	public volatile RideInfo ride;
 
@@ -1230,7 +1234,21 @@ public class Player extends Creature {
 	 *         trip after the window closed on the server.
 	 */
 	public boolean isHitTimeBoostedOnClient(long receivedMillis) {
-		return isHitTimeBoosted(receivedMillis - HIT_TIME_BOOST_ROUND_TRIP_TOLERANCE_MILLIS);
+		return isHitTimeBoosted(receivedMillis - getRoundTripToleranceMillis());
+	}
+
+	/**
+	 * @return How much later than on the server a client action timed by a server packet may arrive: the measured round trip plus four times its
+	 *         deviation, the bound the kernel itself waits for an acknowledgement, at most {@link #HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS},
+	 *         which also applies when the connection cannot be measured. A fixed allowance would hand every player on a fast connection the
+	 *         difference as a window for claiming the boosted hit time after it ended.
+	 */
+	public int getRoundTripToleranceMillis() {
+		AionConnection connection = getClientConnection();
+		int roundTripMillis = connection == null ? -1 : connection.getRoundTripMillis();
+		if (roundTripMillis < 0)
+			return HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS;
+		return Math.min(roundTripMillis + 4 * connection.getRoundTripDeviationMillis(), HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS);
 	}
 
 	public float getHitTimeBoostCastSpeed() {

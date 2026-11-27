@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
+import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.utils.audit.MotionAuditTrail.Event;
 
 /**
@@ -102,6 +103,12 @@ public class MotionAudit {
 			+ player.getGameStats().getBaseAttackSpeed() + "), casting speed "
 			+ Math.round(player.getGameStats().getReverseStat(StatEnum.BOOST_CASTING_TIME, 1000).getCurrent() / 10f) / 100f
 			+ (player.isHitTimeBoosted() ? ", hit time boosted" : "") + (player.getMoveController().isInMove() ? ", moving" : "")
-			+ (player.isInRobotMode() ? ", mech" : "");
+			+ (player.isInRobotMode() ? ", mech" : "") + describeRoundTrip(player);
+	}
+
+	private static String describeRoundTrip(Player player) {
+		AionConnection connection = player.getClientConnection();
+		int roundTripMillis = connection == null ? -1 : connection.getRoundTripMillis();
+		return roundTripMillis < 0 ? "" : ", round trip " + roundTripMillis + " ms (deviation " + connection.getRoundTripDeviationMillis() + " ms)";
 	}
 }

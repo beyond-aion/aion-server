@@ -55,6 +55,7 @@ class ConnectionHandler extends SimpleChannelInboundHandler<ByteBuf> {
 			ctx.close();
 			return;
 		}
+		connection.sampleRoundTrip();
 		BaseClientPacket<?> packet = connection.createPacket(frame);
 		if (packet == null)
 			return;
