@@ -40,6 +40,7 @@ import com.aionemu.gameserver.model.gameobjects.state.FlyState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.summons.UnsummonType;
+import com.aionemu.gameserver.model.team.TeamMember;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
@@ -69,6 +70,7 @@ import com.aionemu.gameserver.skillengine.model.HopType;
 import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.Skill.SkillMethod;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
+import com.aionemu.gameserver.skillengine.properties.FirstTargetAttribute;
 import com.aionemu.gameserver.skillengine.task.AbstractInteractionTask;
 import com.aionemu.gameserver.taskmanager.tasks.PlayerMoveTaskManager;
 import com.aionemu.gameserver.taskmanager.tasks.TeamMoveUpdater;
@@ -466,7 +468,14 @@ public class PlayerController extends CreatureController<Player> {
 	public void useSkill(SkillTemplate template, CastTargetType targetType, int targetObjectId, float x, float y, float z, int clientHitTime,
 		int skillLevel) {
 		Player player = getOwner();
-		VisibleObject firstTarget = targetType == CastTargetType.PARTY_MEMBER_OUT_OF_SIGHT ? findTeamMember(targetObjectId) : player.getTarget();
+		FirstTargetAttribute firstTargetAttribute = template.getProperties() == null ? null : template.getProperties().getFirstTarget();
+		if ((targetType == CastTargetType.POINT && firstTargetAttribute != FirstTargetAttribute.POINT)
+			|| (targetType == CastTargetType.PARTY_MEMBER_OUT_OF_SIGHT
+				&& (firstTargetAttribute != FirstTargetAttribute.TARGET_MYPARTY_NONVISIBLE || !template.hasRecallInstant()))) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_TARGET_IS_NOT_VALID());
+			return;
+		}
+		VisibleObject firstTarget = targetType == CastTargetType.PARTY_MEMBER_OUT_OF_SIGHT ? findGroupMember(targetObjectId) : player.getTarget();
 		Skill skill = null;
 		if (player.getSkillList().isSkillPresent(template.getSkillId())) {
 			// the client asks for the level in its skill panel, which may be lower than the learned one but not higher
@@ -498,11 +507,12 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * @return the member of the owner's team with the given object id, wherever it is, or null if there is none
+	 * @return the member of the owner's group with the given object id, or null if there is none
 	 */
-	private Player findTeamMember(int objectId) {
-		TemporaryPlayerTeam<?> team = getOwner().getCurrentTeam();
-		return team == null || !team.hasMember(objectId) ? null : team.getMember(objectId).getObject();
+	private Player findGroupMember(int objectId) {
+		TemporaryPlayerTeam<?> group = getOwner().getCurrentGroup();
+		TeamMember<Player> member = group == null ? null : group.getMember(objectId);
+		return member == null ? null : member.getObject();
 	}
 
 	@Override
