@@ -10,6 +10,7 @@ import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.skillengine.model.CastTargetType;
+import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.audit.MotionAudit;
@@ -113,9 +114,11 @@ public class CM_CASTSPELL extends AionClientPacket {
 		long tooEarlyMillis = player.getNextSkillUse() - receiveTime;
 		if (tooEarlyMillis <= 0)
 			return false;
-		int lastSkillId = player.getLastSkill().getSkillId(); // lastSkill cannot be null, as nextSkillUse is zero on the first cast
-		MotionAudit.recordSkillTooEarly(player, skillId, tooEarlyMillis, lastSkillId);
-		MotionAudit.log(player, "tried to use skill " + skillId + " " + tooEarlyMillis + " ms too early. Previous skill: " + lastSkillId);
+		Skill castingSkill = player.getCastingSkill();
+		SkillTemplate blockingSkill = castingSkill == null ? player.getLastSkill() : castingSkill.getSkillTemplate();
+		int blockingSkillId = blockingSkill == null ? 0 : blockingSkill.getSkillId();
+		MotionAudit.recordSkillTooEarly(player, skillId, tooEarlyMillis, blockingSkillId);
+		MotionAudit.log(player, "tried to use skill " + skillId + " " + tooEarlyMillis + " ms too early. Blocking skill: " + blockingSkillId);
 		if (player.getNextSkillUse() <= System.currentTimeMillis()) // the hold ran out while the packet waited for execution
 			return false;
 		sendPacket(SM_SYSTEM_MESSAGE.STR_SKILL_NOT_READY());
