@@ -343,7 +343,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			attackAnimation = AttackAnimation.ANIMATION_1;
 		}
 		if (getOwner() instanceof Npc) {
-			attackAnimation = getOwner().getAi().modifyAttackAnimation(attackAnimation);
+			if (animation == null)
+				attackAnimation = getOwner().getAi().modifyAttackAnimation(attackAnimation);
 			attackTypeAnimation = getOwner().getAi().getAttackTypeAnimation(target);
 		}
 		if (typeAnimation != null)
