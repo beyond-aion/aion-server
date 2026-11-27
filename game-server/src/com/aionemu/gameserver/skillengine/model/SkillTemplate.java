@@ -33,6 +33,8 @@ public class SkillTemplate implements L10n {
 
 	@XmlAttribute(name = "skill_id", required = true)
 	private int skillId;
+	@XmlAttribute(name = "client_checksum")
+	private int clientChecksum;
 	@XmlAttribute(required = true)
 	private String name;
 	@XmlAttribute(required = true)
@@ -138,6 +140,14 @@ public class SkillTemplate implements L10n {
 
 	public Motion getMotion() {
 		return motion;
+	}
+
+	/**
+	 * @return The checksum an unmodified client sends with a cast of this skill, over the client data that decides its timing (cast time, casting
+	 *         while moving, motion, motion speed, cancel by jump), or 0 if unknown
+	 */
+	public int getClientChecksum() {
+		return clientChecksum;
 	}
 
 	public int getSkillId() {

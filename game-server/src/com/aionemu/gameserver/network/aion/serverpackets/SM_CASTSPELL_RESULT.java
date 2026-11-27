@@ -8,6 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.skillengine.model.CastTargetType;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.EffectReserved;
 import com.aionemu.gameserver.skillengine.model.EffectResult;
@@ -27,54 +28,33 @@ public class SM_CASTSPELL_RESULT extends AionServerPacket {
 	private int hitTime;
 	private List<Effect> effects;
 	private int dashStatus;
-	private int targetType;
+	private final CastTargetType targetType;
 	private boolean chainSuccess;
 
-	public SM_CASTSPELL_RESULT(Skill skill, List<Effect> effects, int hitTime, boolean chainSuccess, int dashStatus) {
+	public SM_CASTSPELL_RESULT(Skill skill, List<Effect> effects, int hitTime, boolean chainSuccess, int dashStatus, CastTargetType targetType) {
 		this.skill = skill;
 		this.effector = skill.getEffector();
 		this.target = skill.getFirstTarget();
 		this.effects = effects;
 		this.cooldown = skill.getCooldown();
 		this.chainSuccess = chainSuccess;
-		this.targetType = 0;
+		this.targetType = targetType;
 		this.hitTime = hitTime;
 		this.dashStatus = dashStatus;
-	}
-
-	public SM_CASTSPELL_RESULT(Skill skill, List<Effect> effects, int hitTime, boolean chainSuccess, int dashStatus, int targetType) {
-		this(skill, effects, hitTime, chainSuccess, dashStatus);
-		this.targetType = targetType;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
 		writeD(effector.getObjectId());
-		writeC(targetType);
+		writeC(targetType.getId());
 		switch (targetType) {
-			case 0:
-			case 3:
-			case 4:
-				writeD(target.getObjectId());
-				break;
-			case 1:
+			case TARGET, PARTY_MEMBER_OUT_OF_SIGHT -> writeD(target.getObjectId());
+			case POINT -> {
 				writeF(skill.getX());
 				writeF(skill.getY());
 				writeF(skill.getZ());
-				break;
-			case 2:
-				writeF(skill.getX());
-				writeF(skill.getY());
-				writeF(skill.getZ());
-				writeF(0);// unk1
-				writeF(0);// unk2
-				writeF(0);// unk3
-				writeF(0);// unk4
-				writeF(0);// unk5
-				writeF(0);// unk6
-				writeF(0);// unk7
-				writeF(0);// unk8
-				break;
+			}
+			default -> throw new IllegalArgumentException("Cast target type " + targetType + " is never sent");
 		}
 		writeH(skill.getSkillTemplate().getSkillId());
 		writeC(skill.getSkillTemplate().getLvl());

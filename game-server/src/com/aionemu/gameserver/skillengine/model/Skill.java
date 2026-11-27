@@ -77,7 +77,7 @@ public class Skill {
 	private boolean firstTargetRangeCheck = true;
 	private final ItemTemplate itemTemplate;
 	private int itemObjectId = 0;
-	private int targetType;
+	private CastTargetType targetType = CastTargetType.TARGET;
 	private boolean chainSuccess = true;
 	private boolean isCancelled = false;
 	private boolean blockedPenaltySkill = false;
@@ -222,7 +222,7 @@ public class Skill {
 			return true; // a non-player cast (npc or summon) still goes off, just without a first target it cannot see or that died
 		}
 
-		if (targetType == 0 && effectedList.isEmpty()) { // target selected but no target will be hit
+		if (targetType == CastTargetType.TARGET && effectedList.isEmpty()) { // target selected but no target will be hit
 			if (getTargetRangeAttribute() != TargetRangeAttribute.AREA) { // don't restrict AoE activation
 				if (effector instanceof Player player)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_TARGET_IS_NOT_VALID());
@@ -592,7 +592,7 @@ public class Skill {
 		boolean needsCast = itemTemplate != null && itemTemplate.isCombatActivated();
 		if (skillMethod == SkillMethod.CAST || needsCast) {
 			switch (targetType) {
-				case 0: // PlayerObjectId as Target
+				case TARGET:
 					PacketSendUtility.broadcastPacketAndReceive(effector,
 						new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, targetObjId, castDuration,
 							castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
@@ -600,14 +600,12 @@ public class Skill {
 						ShoutEventHandler.onCast((NpcAI) effector.getAi(), firstTarget);
 					}
 					break;
-
-				case 3: // Target not in sight?
+				case PARTY_MEMBER_OUT_OF_SIGHT:
 					PacketSendUtility.broadcastPacketAndReceive(effector,
 						new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, targetObjId, castDuration,
 							castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
 					break;
-
-				case 1: // XYZ as Target
+				case POINT:
 					PacketSendUtility.broadcastPacketAndReceive(effector,
 						new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, x, y, z, castDuration,
 							castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
@@ -890,18 +888,11 @@ public class Skill {
 				new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(), firstTarget.getObjectId(), itemObjectId, itemTemplate.getTemplateId(), 0, USE_SUCCESS));
 		} else {
 			AIEventType et = skillTemplate.getSubType() == SkillSubType.ATTACK ? AIEventType.CREATURE_NEEDS_HELP : null;
-			switch (targetType) {
-				case 0: // PlayerObjectId as Target
-				case 3: // Target not in sight?
-					PacketSendUtility.broadcastPacketAndReceive(effector, new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus), et);
-					sentCastSpellPacket = true;
-					break;
-				case 1: // XYZ as Target
-					PacketSendUtility.broadcastPacketAndReceive(effector,
-						new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus, targetType), et);
-					sentCastSpellPacket = true;
-					break;
-			}
+			// a party member out of sight is sent as the target
+			CastTargetType resultTargetType = targetType == CastTargetType.POINT ? CastTargetType.POINT : CastTargetType.TARGET;
+			PacketSendUtility.broadcastPacketAndReceive(effector, new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus, resultTargetType),
+				et);
+			sentCastSpellPacket = true;
 		}
 		if (skillMethod == SkillMethod.ITEM && effector instanceof Player player)
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_USE_ITEM(getItemTemplate().getL10n()));
@@ -1119,7 +1110,7 @@ public class Skill {
 		return itemObjectId;
 	}
 
-	public void setTargetType(int targetType, float x, float y, float z) {
+	public void setTargetType(CastTargetType targetType, float x, float y, float z) {
 		this.targetType = targetType;
 		this.x = x;
 		this.y = y;

@@ -40,6 +40,7 @@ import com.aionemu.gameserver.model.gameobjects.state.FlyState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.summons.UnsummonType;
+import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
@@ -62,11 +63,13 @@ import com.aionemu.gameserver.services.summons.SummonsService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
 import com.aionemu.gameserver.skillengine.effect.RebirthEffect;
+import com.aionemu.gameserver.skillengine.model.CastTargetType;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.HopType;
 import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.Skill.SkillMethod;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
+import com.aionemu.gameserver.skillengine.task.AbstractInteractionTask;
 import com.aionemu.gameserver.taskmanager.tasks.PlayerMoveTaskManager;
 import com.aionemu.gameserver.taskmanager.tasks.TeamMoveUpdater;
 import com.aionemu.gameserver.taskmanager.tasks.TeamStatUpdater;
@@ -460,13 +463,22 @@ public class PlayerController extends CreatureController<Player> {
 		getOwner().blockQuitting();
 	}
 
-	public void useSkill(SkillTemplate template, int targetType, float x, float y, float z, int clientHitTime, int skillLevel) {
+	public void useSkill(SkillTemplate template, CastTargetType targetType, int targetObjectId, float x, float y, float z, int clientHitTime,
+		int skillLevel) {
 		Player player = getOwner();
-		Skill skill = SkillEngine.getInstance().getSkillFor(player, template, player.getTarget());
-		if (skill == null && player.isTransformed()) {
+		VisibleObject firstTarget = targetType == CastTargetType.PARTY_MEMBER_OUT_OF_SIGHT ? findTeamMember(targetObjectId) : player.getTarget();
+		Skill skill = null;
+		if (player.getSkillList().isSkillPresent(template.getSkillId())) {
+			// the client asks for the level in its skill panel, which may be lower than the learned one but not higher
+			if (skillLevel <= 0 || skillLevel > player.getSkillList().getSkillLevel(template.getSkillId())) {
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_NOT_LEARNED(template.getL10n()));
+				return;
+			}
+			skill = SkillEngine.getInstance().getSkillFor(player, template, firstTarget, skillLevel);
+		} else if (player.isTransformed()) {
 			SkillPanel panel = DataManager.PANEL_SKILL_DATA.getSkillPanel(player.getTransformModel().getPanelId());
 			if (panel != null && panel.canUseSkill(template.getSkillId(), skillLevel)) {
-				skill = SkillEngine.getInstance().getSkillFor(player, template, player.getTarget(), skillLevel);
+				skill = SkillEngine.getInstance().getSkillFor(player, template, firstTarget, skillLevel);
 			}
 		}
 
@@ -483,6 +495,14 @@ public class PlayerController extends CreatureController<Player> {
 			skill.setClientHitTime(clientHitTime);
 			skill.useSkill();
 		}
+	}
+
+	/**
+	 * @return the member of the owner's team with the given object id, wherever it is, or null if there is none
+	 */
+	private Player findTeamMember(int objectId) {
+		TemporaryPlayerTeam<?> team = getOwner().getCurrentTeam();
+		return team == null || !team.hasMember(objectId) ? null : team.getMember(objectId).getObject();
 	}
 
 	@Override
@@ -635,6 +655,20 @@ public class PlayerController extends CreatureController<Player> {
 		PacketSendUtility.sendPacket(getOwner(), new SM_INVINCIBLE_TIME(PROTECTION_TIME));
 		PacketSendUtility.sendPacket(getOwner(), new SM_PLAYER_STATE(getOwner(), true));
 		addTask(TaskId.PROTECTION_ACTIVE, ThreadPoolManager.getInstance().schedule(this::stopProtectionActiveTask, PROTECTION_TIME));
+	}
+
+	/**
+	 * Stops everything the player is doing, as a cast and the cancel of one do: the current cast, gathering or crafting, the use of an item, and the
+	 * protection after entering the world or reviving.
+	 */
+	public void cancelActions() {
+		cancelCurrentSkill(null);
+		AbstractInteractionTask interaction = getOwner().getInteractionTask();
+		if (interaction != null && interaction.isInProgress())
+			interaction.abort();
+		cancelUseItem();
+		if (getOwner().isProtectionActive())
+			stopProtectionActiveTask();
 	}
 
 	/**
