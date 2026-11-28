@@ -1332,6 +1332,9 @@ public class Player extends Creature {
 
 	@Override
 	public ItemAttackType getAttackType() {
+		ItemAttackType absoluteAttackType = getGameStats().getAbsoluteAttackType();
+		if (absoluteAttackType != null)
+			return absoluteAttackType;
 		Item weapon = getEquipment().getMainHandWeapon();
 		if (weapon != null)
 			return weapon.getItemTemplate().getAttackType();

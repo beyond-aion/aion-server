@@ -8,6 +8,7 @@ import com.aionemu.gameserver.model.SkillElement;
 import com.aionemu.gameserver.model.enchants.EnchantEffect;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Item;
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.items.ManaStone;
 import com.aionemu.gameserver.model.items.RandomBonusEffect;
@@ -34,6 +35,7 @@ public abstract class CreatureGameStats<T extends Creature> {
 
 	private int attackCounter = 0;
 	private int cachedSpeed;
+	private boolean cachedSpeedOverride;
 
 	protected CreatureGameStats(T owner) {
 		this.owner = owner;
@@ -277,8 +279,12 @@ public abstract class CreatureGameStats<T extends Creature> {
 
 	public abstract int getBaseAttackSpeed();
 
+	/**
+	 * @return The current attack delay relative to the base one. An absolute attack delay counts as the base, so it does not scale anything.
+	 */
 	public float getAttackSpeedRate() {
-		return (float) getAttackSpeed().getCurrent() / getBaseAttackSpeed();
+		Stat2 attackSpeed = getAttackSpeed();
+		return attackSpeed.isAbsolute() ? 1f : (float) attackSpeed.getCurrent() / getBaseAttackSpeed();
 	}
 
 	public abstract Stat2 getMovementSpeed();
@@ -339,10 +345,13 @@ public abstract class CreatureGameStats<T extends Creature> {
 	}
 
 	protected boolean checkSpeedStats() {
-		int currentSpeed = getMovementSpeed().getCurrent();
-		if (currentSpeed != cachedSpeed) {
+		Stat2 speed = getMovementSpeed();
+		int currentSpeed = speed.getCurrent();
+		boolean override = owner instanceof Player && speed.hasMovementSpeedOverride();
+		if (currentSpeed != cachedSpeed || override != cachedSpeedOverride) {
 			updateSpeedInfo();
 			cachedSpeed = currentSpeed;
+			cachedSpeedOverride = override;
 			return true;
 		}
 		return false;

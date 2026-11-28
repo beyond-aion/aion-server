@@ -113,6 +113,7 @@ public class PlayerEffectController extends EffectController {
 		Effect effect = new Effect(getOwner(), getOwner(), template, skillLvl, remainingTime, forceType, false, magicalCriticalPositions);
 		put(effect);
 		effect.addAllEffectToSucess();
+		effect.setResumedFromSave(true);
 		effect.startEffect();
 
 		if (effect.getSkillTemplate().getTargetSlot() != SkillTargetSlot.NOSHOW)

@@ -86655,10 +86655,7 @@
 			<statdown duration2="3000" effectid="185832" e="1" noresist="true" element="FIRE">
 				<change stat="PHYSICAL_ACCURACY" func="ADD" value="-200" />
 			</statdown>
-			<absolutesnare duration2="4000" effectid="10188451" e="2" noresist="true" element="WATER" preeffect="1" hoptype="DAMAGE">
-				<change stat="SPEED" func="REPLACE" value="4000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="4000" />
-			</absolutesnare>
+			<absolutesnare duration2="4000" effectid="10188451" e="2" noresist="true" element="WATER" preeffect="1" hoptype="DAMAGE" value="4000" />
 		</effects>
 		<motion name="normalfire" />
 	</skill_template>
@@ -87413,10 +87410,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absolutesnare duration2="4000" effectid="185832" e="1" noresist="true" element="WATER">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="4000" effectid="185832" e="1" noresist="true" element="WATER" value="5000" />
 		</effects>
 		<motion name="normalfire" />
 	</skill_template>
@@ -87432,10 +87426,7 @@
 			<statdown duration2="4000" effectid="185832" e="1" noresist="true" element="FIRE">
 				<change stat="PHYSICAL_ACCURACY" func="PERCENT" value="-50" />
 			</statdown>
-			<absolutesnare duration2="4000" effectid="10188451" e="2" noresist="true" element="WATER" preeffect="1" hoptype="DAMAGE">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="4000" effectid="10188451" e="2" noresist="true" element="WATER" preeffect="1" hoptype="DAMAGE" value="5000" />
 		</effects>
 		<motion name="normalfire" />
 	</skill_template>
@@ -87904,10 +87895,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absolutesnare duration2="4000" effectid="185832" e="1" noresist="true" element="WATER">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="4000" effectid="185832" e="1" noresist="true" element="WATER" value="5000" />
 		</effects>
 		<motion name="normalfire" />
 	</skill_template>
@@ -115038,10 +115026,7 @@
 		<effects>
 			<mpattackinstant value="2000" e="1" noresist="true" element="FIRE" />
 			<fpatkinstant percent="true" value="20" e="2" noresist="true" element="FIRE" preeffect="1" />
-			<absolutesnare duration2="30000" e="3" noresist="true" element="FIRE" preeffect="1">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="30000" e="3" noresist="true" element="FIRE" preeffect="1" value="5000" />
 			<slow duration2="30000" e="4" noresist="true" element="FIRE" preeffect="1">
 				<change stat="ATTACK_SPEED" func="PERCENT" value="-30" />
 			</slow>
@@ -154191,9 +154176,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absoluteslow duration2="10000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE">
-				<change stat="ATTACK_SPEED" func="REPLACE" value="50000" />
-			</absoluteslow>
+			<absoluteslow duration2="10000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE" percent="500" />
 		</effects>
 		<motion name="poweratk" />
 	</skill_template>
@@ -154206,7 +154189,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absoluteslow duration2="10000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE" />
+			<absoluteslow duration2="10000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE" value="5000" />
 		</effects>
 		<motion name="poweratk" />
 	</skill_template>
@@ -154219,10 +154202,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absolutesnare duration2="10000" effectid="10188451" e="1" element="WATER" hoptype="DAMAGE">
-				<change stat="SPEED" func="REPLACE" value="1000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="1000" />
-			</absolutesnare>
+			<absolutesnare duration2="10000" effectid="10188451" e="1" element="WATER" hoptype="DAMAGE" value="1000" />
 		</effects>
 		<motion name="poweratk" />
 	</skill_template>
@@ -177616,9 +177596,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absoluteslow duration2="60000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE">
-				<change stat="ATTACK_SPEED" func="REPLACE" value="1000" />
-			</absoluteslow>
+			<absoluteslow duration2="60000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE" percent="10" />
 		</effects>
 		<motion name="poweratk" />
 	</skill_template>
@@ -177631,9 +177609,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absoluteslow duration2="60000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE">
-				<change stat="ATTACK_SPEED" func="REPLACE" value="50000" />
-			</absoluteslow>
+			<absoluteslow duration2="60000" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE" percent="500" />
 		</effects>
 		<motion name="poweratk" />
 	</skill_template>
@@ -181085,7 +181061,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absstatbuff statsetid="15" duration2="60000" effectid="10188461" e="1" element="WIND" />
+			<absstatbuff statsetid="1" duration2="60000" effectid="10188461" e="1" element="WIND" />
 		</effects>
 		<motion name="poweratk" />
 	</skill_template>
@@ -190665,13 +190641,8 @@
 		</useconditions>
 		<effects>
 			<spellatkinstant value="800" effectid="10188431" e="1" element="WATER" hoptype="DAMAGE" />
-			<absoluteslow duration2="10000" effectid="10188451" e="2" noresist="true" element="WATER" preeffect="1">
-				<change stat="ATTACK_SPEED" func="REPLACE" value="5000" />
-			</absoluteslow>
-			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absoluteslow duration2="10000" effectid="10188451" e="2" noresist="true" element="WATER" preeffect="1" percent="50" />
+			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND" value="5000" />
 		</effects>
 		<motion name="normalfire" />
 	</skill_template>
@@ -190766,10 +190737,7 @@
 		</useconditions>
 		<effects>
 			<spellatkinstant mode="PERCENT" value="25" e="1" element="EARTH" hoptype="DAMAGE" />
-			<absolutesnare duration2="15100" duration1="350" effectid="20007" e="2" element="EARTH" preeffect="1" hoptype="SKILLLV" hopb="60" hopa="60">
-				<change stat="SPEED" func="REPLACE" value="1500" />
-				<change stat="FLY_SPEED" func="REPLACE" value="1500" />
-			</absolutesnare>
+			<absolutesnare duration2="15100" duration1="350" effectid="20007" e="2" element="EARTH" preeffect="1" hoptype="SKILLLV" hopb="60" hopa="60" value="1500" />
 		</effects>
 		<motion name="areafire" delay="200" />
 	</skill_template>
@@ -191810,10 +191778,7 @@
 		<effects>
 			<spellatkinstant value="50000" e="1" noresist="true" element="WATER" hoptype="DAMAGE" />
 			<spellatk checktime="1000" value="10000" duration2="10000" e="2" noresist="true" element="WATER" preeffect="1" />
-			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND" preeffect="2">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND" preeffect="2" value="5000" />
 		</effects>
 		<motion name="normalfire" />
 	</skill_template>
@@ -192560,10 +192525,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absolutesnare duration2="11000" effectid="10217151" e="1" noresist="true" element="WATER">
-				<change stat="SPEED" func="REPLACE" value="7000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="7000" />
-			</absolutesnare>
+			<absolutesnare duration2="11000" effectid="10217151" e="1" noresist="true" element="WATER" value="7000" />
 			<silence duration2="11000" effectid="10217151" e="2" noresist="true" element="WATER" preeffect="1" hoptype="SKILLLV" hopb="60" hopa="60" />
 			<buffbind duration2="11000" effectid="10217151" e="3" noresist="true" element="WATER" preeffect="1" critprobmod1="100" hoptype="SKILLLV" hopb="60" hopa="60" />
 			<shield hitvalue="150000" value="150000" duration2="11000" effectid="10217151" e="4" noresist="true" hittype="EVERYHIT" preeffect="3" />
@@ -193007,10 +192969,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absolutesnare duration2="11000" effectid="10217151" e="1" noresist="true" element="FIRE">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="11000" effectid="10217151" e="1" noresist="true" element="FIRE" value="5000" />
 			<silence duration2="11000" effectid="10217151" e="2" noresist="true" element="WATER" preeffect="1" hoptype="SKILLLV" hopb="60" hopa="60" />
 			<buffbind duration2="11000" effectid="10217151" e="3" noresist="true" element="WATER" preeffect="1" critprobmod1="100" hoptype="SKILLLV" hopb="60" hopa="60" />
 			<shield hitvalue="150000" value="150000" duration2="11000" effectid="10217151" e="4" noresist="true" hittype="EVERYHIT" preeffect="3" />
@@ -193036,10 +192995,7 @@
 			<spellatkinstant mode="PERCENT" e="1" noresist="true" element="FIRE" hoptype="DAMAGE">
 				<subeffect skill_id="8441" />
 			</spellatkinstant>
-			<absolutesnare duration2="6000" effectid="10217151" e="2" noresist="true" element="FIRE" preeffect="1">
-				<change stat="SPEED" func="REPLACE" value="3000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="3000" />
-			</absolutesnare>
+			<absolutesnare duration2="6000" effectid="10217151" e="2" noresist="true" element="FIRE" preeffect="1" value="3000" />
 		</effects>
 		<motion name="stuckatk" />
 	</skill_template>
@@ -194229,10 +194185,7 @@
 			<move_casting allow="false" />
 		</useconditions>
 		<effects>
-			<absolutesnare duration2="11000" effectid="10217151" e="1" noresist="true" element="FIRE">
-				<change stat="SPEED" func="REPLACE" value="9000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="9000" />
-			</absolutesnare>
+			<absolutesnare duration2="11000" effectid="10217151" e="1" noresist="true" element="FIRE" value="9000" />
 		</effects>
 		<motion name="areaatk" />
 	</skill_template>
@@ -194304,10 +194257,7 @@
 		<effects>
 			<skillatk mode="PERCENT" value="115" e="1" noresist="true" accmod2="0" hoptype="DAMAGE" />
 			<stumble duration2="10000" effectid="20000" e="2" basiclvl="200" noresist="true" element="WATER" preeffect="1" />
-			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND" value="5000" />
 		</effects>
 		<motion name="phburst1" />
 	</skill_template>
@@ -194322,10 +194272,7 @@
 		<effects>
 			<skillatk mode="PERCENT" value="115" e="1" noresist="true" accmod2="0" hoptype="DAMAGE" />
 			<openaerial duration2="15000" effectid="20013" e="2" noresist="true" element="EARTH" preeffect="1" hoptype="DAMAGE" />
-			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND">
-				<change stat="SPEED" func="REPLACE" value="5000" />
-				<change stat="FLY_SPEED" func="REPLACE" value="5000" />
-			</absolutesnare>
+			<absolutesnare duration2="10000" e="3" noresist="true" element="WIND" value="5000" />
 		</effects>
 		<motion name="openaerial" />
 	</skill_template>

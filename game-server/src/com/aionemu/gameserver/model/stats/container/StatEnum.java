@@ -30,6 +30,7 @@ public enum StatEnum {
 	HIT_COUNT(35),
 
 	ATTACK_RANGE(38),
+	ATTACK_GAP,
 	ATTACK_SPEED(29, -1),
 	PHYSICAL_ATTACK(25), // Attack
 	PHYSICAL_ACCURACY(30), // Accuracy
@@ -218,7 +219,8 @@ public enum StatEnum {
 	PVP_MAGICAL_HIT_ACCURACY,
 
 	// 4.8
-	BLOCK_PENETRATION;
+	BLOCK_PENETRATION,
+	ATTACK_TYPE;
 
 	// If STAT id = 135 - Shrewd Cloth Set oOo
 	// Checked up to 160 in 3.5

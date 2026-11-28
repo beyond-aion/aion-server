@@ -147,6 +147,13 @@ public abstract class EffectTemplate {
 	}
 
 	/**
+	 * @return True if this effect adds stat functions to the effected creature, which have to be removed again when it ends.
+	 */
+	public boolean hasStatModifiers() {
+		return change != null && !change.isEmpty();
+	}
+
+	/**
 	 * @return the effectid
 	 */
 	public int getEffectId() {
