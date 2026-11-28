@@ -148,13 +148,23 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	}
 
 	/**
-	 * @return True if the auto attack is due, which then counts as done, false if it is not
+	 * @return True if the auto attack is due and no skill was chosen to take its place, so it then counts as done, false otherwise
 	 */
 	public synchronized boolean tryStartAutoAttack() {
-		if (getNextAttackInterval() > 0)
+		if (owner.getAi().isInSubState(AISubState.CAST) || getNextAttackInterval() > 0)
 			return false;
 		lastAttackTime = System.currentTimeMillis();
 		return true;
+	}
+
+	/**
+	 * Chooses a skill to take the place of the next auto attack. Atomic with {@link #tryStartAutoAttack()}: an auto attack either started before,
+	 * and the skill waits for the slot after it, or it gives way to the skill.
+	 *
+	 * @return True if the NPC was not waiting for a chosen skill yet
+	 */
+	public synchronized boolean tryChooseSkill() {
+		return owner.getAi().setSubStateIfNot(AISubState.CAST);
 	}
 
 	private int getAttackDelay() {

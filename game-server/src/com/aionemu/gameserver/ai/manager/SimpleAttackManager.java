@@ -66,8 +66,11 @@ public class SimpleAttackManager {
 				npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 			}
 		} else {
-			if (!npc.getGameStats().tryStartAutoAttack()) { // not due yet, e.g. slowed while waiting, or another attack came first
-				AttackManager.scheduleAttackTimer(npcAI, Math.max(1, npc.getGameStats().getNextAttackInterval()));
+			if (!npc.getGameStats().tryStartAutoAttack()) { // not due yet (e.g. slowed while waiting, or another attack came first), or a skill was chosen
+				if (npcAI.isInSubState(AISubState.CAST))
+					SkillAttackManager.skillActionWhenDue(npcAI);
+				else
+					AttackManager.scheduleAttackTimer(npcAI, Math.max(1, npc.getGameStats().getNextAttackInterval()));
 				return;
 			}
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {

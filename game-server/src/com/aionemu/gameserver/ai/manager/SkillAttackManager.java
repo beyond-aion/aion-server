@@ -39,7 +39,7 @@ public class SkillAttackManager {
 				return;
 			}
 		}
-		if (npcAI.setSubStateIfNot(AISubState.CAST)) {
+		if (npcAI.getOwner().getGameStats().tryChooseSkill()) {
 			if (delay > 0) {
 				AttackManager.scheduleAttackTimer(npcAI, delay);
 			} else {
