@@ -19,11 +19,11 @@ abstract sealed class RoundTripSampler {
 	 * @return A sampler for the channel, or null if its transport cannot measure the round trip time
 	 */
 	static RoundTripSampler of(Channel channel) {
-		if (channel instanceof EpollSocketChannel epollChannel)
-			return new Epoll(epollChannel);
-		if (channel instanceof IoUringSocketChannel ioUringChannel)
-			return new IoUring(ioUringChannel);
-		return null;
+		return switch (channel) {
+			case EpollSocketChannel epollChannel -> new Epoll(epollChannel);
+			case IoUringSocketChannel ioUringChannel -> new IoUring(ioUringChannel);
+			case null, default -> null;
+		};
 	}
 
 	/**
