@@ -65,8 +65,6 @@ public class Skill {
 	private static final int HIT_TIME_CAP_AUDIT_THRESHOLD_MILLIS = 20;
 	/** Positions behind the flight of a summon's projectile may be stale, like a player's */
 	private static final int CLIENT_CONTROLLED_NPC_HIT_TIME_TOLERANCE_MILLIS = 200;
-	/** An NPC finishes a cast up to this long at once instead of on a timer */
-	private static final int NPC_INSTANT_CAST_MILLIS = 100;
 
 	private final List<Creature> effectedList;
 	private Creature firstTarget;
@@ -339,9 +337,12 @@ public class Skill {
 			}
 		}
 		effector.getAi().onStartUseSkill(skillTemplate, skillLevel);
+		// Unlike retail, which also finishes NPC casts of up to 100 ms at once, only casts without a cast time skip the timer: a scripted cast
+		// finished at once can end inside the spawn of its NPC, before any player knows it. Only two NPC skills cast that briefly, the difference
+		// cannot be seen.
 		if (skillTemplate.isCharge()) {
 			ThreadPoolManager.getInstance().schedule(this::cancelCurrentSkillCast, castDuration);
-		} else if (castDuration > (effector instanceof Npc ? NPC_INSTANT_CAST_MILLIS : 0)) {
+		} else if (castDuration > 0) {
 			ThreadPoolManager.getInstance().schedule(this::endCast, castDuration);
 		} else {
 			endCast();
