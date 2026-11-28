@@ -185453,7 +185453,7 @@
 		</effects>
 		<motion name="normalfire2" instant_skill="true" />
 	</skill_template>
-	<skill_template skill_id="21166" name="Rended Space" nameId="2282917" cooldownId="1001" stack="BNWI_TELEPORTMAKER_RUNENOSHOW_SELF" grade="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="NONE" activation="ACTIVE" cooldown="0" duration="50" client_checksum="26133">
+	<skill_template skill_id="21166" name="Rended Space" nameId="2282917" cooldownId="1001" stack="BNWI_TELEPORTMAKER_RUNENOSHOW_SELF" grade="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="NONE" activation="ACTIVE" cooldown="0" duration="2000" client_checksum="26133">
 		<properties first_target="ME" first_target_range="2" target_relation="FRIEND" target_type="ONLYONE" target_maxcount="1" />
 		<useconditions>
 			<move_casting allow="false" />
