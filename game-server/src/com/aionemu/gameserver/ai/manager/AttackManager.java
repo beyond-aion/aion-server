@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.ai.manager;
 
 import com.aionemu.gameserver.ai.AILogger;
+import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.AttackIntention;
 import com.aionemu.gameserver.ai.NpcAI;
@@ -9,6 +10,7 @@ import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
+import com.aionemu.gameserver.model.skill.NpcSkillEntry;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
@@ -53,15 +55,41 @@ public class AttackManager {
 		}
 		switch (attackIntention) {
 			case SIMPLE_ATTACK:
-				SimpleAttackManager.performAttack(npcAI, delay);
+				// the skill chances in npc_skills.xml are rolled once per attack cycle, so the auto attack runs when due without choosing again
+				if (delay > 0)
+					scheduleAttackTimer(npcAI, delay);
+				else
+					SimpleAttackManager.performAttack(npcAI);
 				break;
 			case SKILL_ATTACK:
-				SkillAttackManager.performAttack(npcAI, delay);
+				NpcSkillEntry skill = npcAI.getOwner().getGameStats().getLastSkill();
+				SkillAttackManager.performAttack(npcAI, skill == null ? delay : npcAI.getOwner().getGameStats().getNextSkillInterval(skill));
 				break;
 			case FINISH_ATTACK:
 				npcAI.think();
 				break;
 		}
+	}
+
+	/**
+	 * Wakes the attack cycle of the NPC after the given delay, replacing a pending wake-up. Every wake-up runs {@link #onAttackTimer}, so replacing
+	 * one only moves the time, it never drops a chosen skill.
+	 */
+	static void scheduleAttackTimer(NpcAI npcAI, int delay) {
+		npcAI.getOwner().getGameStats().scheduleAttackTask(() -> onAttackTimer(npcAI), delay);
+	}
+
+	/**
+	 * Acts on the state of the NPC when it wakes up, not on a decision taken when the wake-up was scheduled: the chosen skill if there is one, the
+	 * auto attack otherwise. Each of them waits again if it is not due yet.
+	 */
+	private static void onAttackTimer(NpcAI npcAI) {
+		if (!npcAI.isInState(AIState.FIGHT))
+			return;
+		if (npcAI.isInSubState(AISubState.CAST))
+			SkillAttackManager.skillActionWhenDue(npcAI);
+		else
+			SimpleAttackManager.performAttack(npcAI);
 	}
 
 	public static void targetTooFar(NpcAI npcAI) {

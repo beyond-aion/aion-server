@@ -74,6 +74,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.skillengine.task.AbstractInteractionTask;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.utils.audit.MotionAuditTrail;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldPosition;
 
@@ -83,6 +84,12 @@ import com.aionemu.gameserver.world.WorldPosition;
  * @author -Nemesiss-, SoulKeeper, alexa026, cura
  */
 public class Player extends Creature {
+
+	/**
+	 * Round trip allowance of {@link #isHitTimeBoostedOnClient} when the network layer cannot measure the connection, and the most it may grow to
+	 * when it can.
+	 */
+	private static final int HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS = 300;
 
 	public volatile RideInfo ride;
 
@@ -145,6 +152,8 @@ public class Player extends Creature {
 	private final Cooldowns craftCooldowns;
 	private final Cooldowns houseObjectCooldowns;
 	private long nextSkillUse;
+	private long nextAttackUse;
+	private MotionAuditTrail motionAuditTrail;
 	private SkillTemplate lastSkill;
 	private long hitTimeBoostExpireTimeMillis;
 	private float hitTimeBoostCastSpeed;
@@ -1175,6 +1184,38 @@ public class Player extends Creature {
 		this.nextSkillUse = nextSkillUse;
 	}
 
+	/**
+	 * @return The trail of events the motion gates check, created on first use so players who never fight do not pay for it
+	 */
+	public synchronized MotionAuditTrail getMotionAuditTrail() {
+		if (motionAuditTrail == null)
+			motionAuditTrail = new MotionAuditTrail();
+		return motionAuditTrail;
+	}
+
+	/**
+	 * @return The trail of events the motion gates check, or null if it was never needed
+	 */
+	public synchronized MotionAuditTrail findMotionAuditTrail() {
+		return motionAuditTrail;
+	}
+
+	/**
+	 * Holds both the next skill and the next auto attack until the given time, unless they are held longer already.
+	 */
+	public void holdActionsUntil(long timeMillis) {
+		nextSkillUse = Math.max(nextSkillUse, timeMillis);
+		nextAttackUse = Math.max(nextAttackUse, timeMillis);
+	}
+
+	public long getNextAttackUse() {
+		return nextAttackUse;
+	}
+
+	public void setNextAttackUse(long nextAttackUse) {
+		this.nextAttackUse = nextAttackUse;
+	}
+
 	@Override
 	public void setCasting(Skill castingSkill) {
 		Skill lastSkill = getCastingSkill();
@@ -1193,6 +1234,29 @@ public class Player extends Creature {
 
 	public boolean isHitTimeBoosted(long timeMillis) {
 		return timeMillis <= hitTimeBoostExpireTimeMillis;
+	}
+
+	/**
+	 * @return True if the client may still have played the boosting animation when it sent a cast the server received at the given time. The client
+	 *         starts the animation once SM_CASTSPELL_RESULT reaches it and the cast takes as long again to arrive, so a cast may arrive up to a round
+	 *         trip after the window closed on the server.
+	 */
+	public boolean isHitTimeBoostedOnClient(long receivedMillis) {
+		return isHitTimeBoosted(receivedMillis - getRoundTripToleranceMillis());
+	}
+
+	/**
+	 * @return How much later than on the server a client action timed by a server packet may arrive: the measured round trip plus four times its
+	 *         deviation, the bound the kernel itself waits for an acknowledgement, at most {@link #HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS},
+	 *         which also applies when the connection cannot be measured. A fixed allowance would hand every player on a fast connection the
+	 *         difference as a window for claiming the boosted hit time after it ended.
+	 */
+	public int getRoundTripToleranceMillis() {
+		AionConnection connection = getClientConnection();
+		int roundTripMillis = connection == null ? -1 : connection.getRoundTripMillis();
+		if (roundTripMillis < 0)
+			return HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS;
+		return Math.min(roundTripMillis + 4 * connection.getRoundTripDeviationMillis(), HIT_TIME_BOOST_MAX_ROUND_TRIP_TOLERANCE_MILLIS);
 	}
 
 	public float getHitTimeBoostCastSpeed() {

@@ -11,6 +11,7 @@ import com.aionemu.gameserver.model.gameobjects.Summon;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.summons.SkillOrder;
+import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplate;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -22,12 +23,14 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class CM_SUMMON_CASTSPELL extends AionClientPacket {
 
 	private static final Logger log = LoggerFactory.getLogger(CM_SUMMON_CASTSPELL.class);
+	/** Hard ceiling of the hit time, the corridor in Skill.updateHitTime bounds it further */
+	private static final int MAX_HIT_TIME_MILLIS = 20000;
+
 	private int summonObjId;
 	private int targetObjId;
 	private int skillId;
 	private int skillLvl;
-	@SuppressWarnings("unused")
-	private int unk; // probably related to release
+	private int hitTime;
 
 	public CM_SUMMON_CASTSPELL(int opcode, Set<State> validStates) {
 		super(opcode, validStates);
@@ -39,7 +42,7 @@ public class CM_SUMMON_CASTSPELL extends AionClientPacket {
 		skillId = readUH();
 		skillLvl = readUC();
 		targetObjId = readD();
-		unk = readD();
+		hitTime = Math.clamp(Math.round(readF() * 1000), 0, MAX_HIT_TIME_MILLIS);
 	}
 
 	@Override
@@ -72,14 +75,32 @@ public class CM_SUMMON_CASTSPELL extends AionClientPacket {
 				if (order.getSkillId() != skillId || order.getSkillLevel() != skillLvl)
 					log.warn("{} used summon order with a different skill: skillId {}->{}; skillLvl {}->{}", player, skillId, order.getSkillId(), skillLvl,
 						order.getSkillLevel());
-				summon.getController().useSkill(order);
+				summon.getController().useSkill(order, hitTime);
 			}
 		} else {
-			summonOrMercenary.setTarget(target);
-			if (DataManager.PET_SKILL_DATA.petHasSkill(summonOrMercenary.getObjectTemplate().getTemplateId(), skillId))
-				summonOrMercenary.getController().useSkill(skillId, skillLvl);
-			else
+			int npcId = summonOrMercenary.getObjectTemplate().getTemplateId();
+			if (!DataManager.PET_SKILL_DATA.petHasSkill(npcId, skillId)) {
 				AuditLogger.log(player, "tried to use invalid mercenary skill " + skillId);
+				return;
+			}
+			int mercenarySkillLevel = findMercenarySkillLevel(npcId, skillId);
+			if (skillLvl != mercenarySkillLevel) {
+				AuditLogger.log(player, "tried to use mercenary skill " + skillId + " at level " + skillLvl + " instead of " + mercenarySkillLevel);
+				return;
+			}
+			summonOrMercenary.setTarget(target);
+			summonOrMercenary.getController().useSkill(skillId, mercenarySkillLevel, hitTime);
 		}
+	}
+
+	/**
+	 * @return The level of the skill in the mercenary's own skill list, which is the only level its client may cast it at, or 0 if the list lacks it
+	 */
+	private static int findMercenarySkillLevel(int npcId, int skillId) {
+		for (NpcSkillTemplate skill : DataManager.NPC_SKILL_DATA.getNpcSkillTemplates(npcId)) {
+			if (skill.getSkillId() == skillId)
+				return skill.getSkillLevel();
+		}
+		return 0;
 	}
 }

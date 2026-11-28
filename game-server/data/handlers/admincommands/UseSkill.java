@@ -44,7 +44,7 @@ public class UseSkill extends AdminCommand {
 			}
 			SkillTemplate template = DataManager.SKILL_DATA.getSkillTemplate(Integer.parseInt(params[i++]));
 			if (template != null) {
-				int skillLevel = params.length > i && !params[i].equals("f") ? Integer.parseInt(params[i++]) : template.getLvl();
+				int skillLevel = params.length > i && !params[i].equals("f") ? Integer.parseInt(params[i++]) : SkillEngine.DEFAULT_SKILL_LEVEL;
 				boolean forceUse = params.length > i && params[i].equals("f");
 				if (useSkill(admin, template, skillLevel, targetMode, forceUse))
 					sendInfo(admin, "Used skill: " + template.getL10n());

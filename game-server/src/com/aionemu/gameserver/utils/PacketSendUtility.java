@@ -9,6 +9,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.legion.Legion;
+import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -72,8 +73,9 @@ public class PacketSendUtility {
 	 * Sends a packet to the given player
 	 */
 	public static void sendPacket(Player player, AionServerPacket packet) {
-		if (player.isOnline())
-			player.getClientConnection().sendPacket(packet);
+		AionConnection connection = player.getClientConnection();
+		if (connection != null)
+			connection.sendPacket(packet);
 	}
 
 	/**

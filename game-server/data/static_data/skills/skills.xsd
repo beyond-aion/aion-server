@@ -30,7 +30,7 @@
 		<xs:attribute name="stack" type="xs:string" use="required" />
 		<xs:attribute name="group" type="xs:string" />
 		<xs:attribute name="cooldownId" type="xs:int" />
-		<xs:attribute name="lvl" type="xs:int" />
+		<xs:attribute name="grade" type="xs:int" />
 		<xs:attribute name="skilltype" type="skillType" use="required" />
 		<xs:attribute name="attacktype" type="attackType" />
 		<xs:attribute name="skillsubtype" type="skillSubType" use="required" />
@@ -63,6 +63,7 @@
 		<xs:attribute name="noremoveatdie" type="xs:boolean" />
 		<xs:attribute name="no_save_on_logout" type="xs:boolean" />
 		<xs:attribute name="hostile_type" type="HostileType" default="NONE"/>
+		<xs:attribute name="client_checksum" type="xs:int" />
 	</xs:complexType>
 	<xs:complexType name="Effects">
 		<xs:sequence minOccurs="1" maxOccurs="unbounded">

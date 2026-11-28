@@ -21,6 +21,17 @@ import com.aionemu.gameserver.skillengine.properties.Properties;
  */
 public class SkillEngine {
 
+	/**
+	 * Level of a skill applied without a skill list entry or another source of its level. Skills have no level beyond the first apart from
+	 * stigmas; the grade of a template is a different number.
+	 */
+	public static final int DEFAULT_SKILL_LEVEL = 1;
+
+	/**
+	 * Percent chance that a critical hit of a player adds the stumble or stagger of the weapon
+	 */
+	public static final int CRITICAL_PROC_CHANCE = 20;
+
 	private static final SkillEngine skillEngine = new SkillEngine();
 
 	/**
@@ -118,7 +129,7 @@ public class SkillEngine {
 
 	public Effect applyEffectDirectly(int skillId, Creature effector, Creature effected) {
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(skillId);
-		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, skillTemplate.getLvl(), null, ForceType.DEFAULT);
+		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, DEFAULT_SKILL_LEVEL, null, ForceType.DEFAULT);
 	}
 
 	/**
@@ -132,7 +143,7 @@ public class SkillEngine {
 	 */
 	public Effect applyEffectDirectly(int skillId, Creature effector, Creature effected, Integer duration, ForceType forceType) {
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(skillId);
-		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, skillTemplate.getLvl(), duration, forceType);
+		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, DEFAULT_SKILL_LEVEL, duration, forceType);
 	}
 
 	public Effect applyEffectDirectly(int skillId, int lvl, Creature effector, Creature effected, Integer duration, ForceType forceType) {
@@ -158,7 +169,7 @@ public class SkillEngine {
 		if (properties != null) // add valid targets in range
 			properties.validateEffectedList(targets, firstTarget, effector, skillTemplate, x, y, z);
 		for (Creature target : targets)
-			applyEffect(effector, target, skillTemplate, skillTemplate.getLvl(), null, forceType);
+			applyEffect(effector, target, skillTemplate, DEFAULT_SKILL_LEVEL, null, forceType);
 		return targets;
 	}
 
@@ -167,7 +178,7 @@ public class SkillEngine {
 	 */
 	public Effect applyEffect(int skillId, Creature effector, Creature effected) {
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(skillId);
-		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, skillTemplate.getLvl(), null, null);
+		return skillTemplate == null ? null : applyEffect(effector, effected, skillTemplate, DEFAULT_SKILL_LEVEL, null, null);
 	}
 
 	private Effect applyEffect(Creature effector, Creature effected, SkillTemplate skillTemplate, int lvl, Integer duration, ForceType forceType) {
@@ -187,36 +198,28 @@ public class SkillEngine {
 	}
 
 	/**
-	 * @return the stumble which procs on a critical hit, null if it cannot proc for the given skill or was dodged/resisted
+	 * @return The stumble or stagger that a critical hit of the player adds by the weapon in the main hand, null if the weapon adds none or the target
+	 *         is shielded
 	 */
-	public Effect createCriticalProcEffect(Player attacker, Creature target, int skillId) {
+	public Effect createCriticalProcEffect(Player attacker, Creature target) {
 		if (target.getEffectController().isUnderNormalShield())
 			return null;
-		if (skillId != 0) {
-			SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillId);
-			if (skillTemplate.getType() == SkillType.MAGICAL) // magical skills do not stun
-				return null;
-			if (skillTemplate.hasAnyEffect(true, EffectType.PULLED, EffectType.STUMBLE, EffectType.STAGGER, EffectType.STUN, EffectType.BACKDASH,
-				EffectType.DASH, EffectType.MOVEBEHIND, EffectType.RANDOMMOVELOC, EffectType.RECALLINSTANT)
-				|| !skillTemplate.hasAnyEffect(EffectType.SKILLATKDRAININSTANT, EffectType.SKILLATTACKINSTANT))
-				return null;
-		}
-
-		int id = 0;
-		ItemGroup mainHandWeaponType = attacker.getEquipment().getMainHandWeaponType();
-		if (mainHandWeaponType != null) {
-			switch (mainHandWeaponType) {
-				case POLEARM, STAFF, GREATSWORD -> id = 8218; // stumble
-				case BOW -> id = 8217; // stun
-			}
-		}
-
+		// a player in a siege weapon or vehicle form adds none
+		if (attacker.getEffectController()
+			.hasAbnormalEffect(effect -> effect.getSkillTemplate().hasAnyEffect(EffectType.ABSOLUTESTATTOPCBUFF, EffectType.ABSOLUTESTATTOPCDEBUFF)))
+			return null;
+		ItemGroup weaponType = attacker.getEquipment().getMainHandWeaponType();
+		int id = weaponType == null ? 0 : switch (weaponType) {
+			case POLEARM, STAFF, GREATSWORD -> 8218; // stumble
+			case BOW -> 8217; // stagger
+			default -> 0;
+		};
 		if (id == 0)
 			return null;
 
 		SkillTemplate skillTemplate = checkAndGetSkillTemplate(id);
 		if (skillTemplate != null) {
-			Effect ef = new Effect(attacker, target, skillTemplate, skillTemplate.getLvl(), null, null, true, null);
+			Effect ef = new Effect(attacker, target, skillTemplate, DEFAULT_SKILL_LEVEL, null, null, true, null);
 			ef.initialize();
 			return ef;
 		}

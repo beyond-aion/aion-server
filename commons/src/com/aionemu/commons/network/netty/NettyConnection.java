@@ -34,6 +34,11 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 	 */
 	private static final long CLOSE_TIMEOUT_MILLIS = 2000;
 
+	/**
+	 * How often the round trip time is read from the kernel at most, per connection.
+	 */
+	private static final long ROUND_TRIP_SAMPLE_INTERVAL_NANOS = TimeUnit.SECONDS.toNanos(1);
+
 	private final Channel channel;
 	private final Executor packetExecutor;
 	private volatile InetSocketAddress remoteAddress;
@@ -45,6 +50,15 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 	private volatile boolean disconnected;
 	private final AtomicBoolean disconnectHandled = new AtomicBoolean();
 	private volatile Future<?> disconnectTimeout;
+	/**
+	 * Owned by the I/O thread, null if the transport cannot measure the round trip time
+	 */
+	private RoundTripSampler roundTripSampler;
+	private long nextRoundTripSampleNanos;
+	/**
+	 * The last sample of {@link #roundTripSampler}, packed by {@link RoundTripSampler#pack}, or -1 if there is none
+	 */
+	private volatile long roundTrip = -1;
 
 	protected NettyConnection(Channel channel, Executor packetExecutor) {
 		this.channel = channel;
@@ -126,7 +140,48 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 	final void onChannelActive() {
 		if (remoteAddress == null)
 			remoteAddress = (InetSocketAddress) channel.remoteAddress();
+		roundTripSampler = RoundTripSampler.of(channel);
+		nextRoundTripSampleNanos = System.nanoTime();
 		onConnect();
+	}
+
+	/**
+	 * Takes a new round trip sample if the last one is older than {@link #ROUND_TRIP_SAMPLE_INTERVAL_NANOS}. Called by the I/O thread for every
+	 * received packet, so the sample is fresh whenever a packet is executed, and an idle connection costs nothing.
+	 */
+	final void sampleRoundTrip() {
+		if (roundTripSampler == null)
+			return;
+		long now = System.nanoTime();
+		if (now - nextRoundTripSampleNanos < 0)
+			return;
+		nextRoundTripSampleNanos = now + ROUND_TRIP_SAMPLE_INTERVAL_NANOS;
+		long sample = roundTripSampler.sample();
+		if (sample >= 0)
+			roundTrip = sample;
+	}
+
+	/**
+	 * @return The round trip time to the remote side in milliseconds as the kernel estimates it, rounded up, or -1 if the transport cannot measure
+	 *         it (NIO) or no packet has arrived yet. The estimate is at most {@link #ROUND_TRIP_SAMPLE_INTERVAL_NANOS} old when a packet of this
+	 *         connection is executed.
+	 */
+	public final int getRoundTripMillis() {
+		long roundTrip = this.roundTrip;
+		return roundTrip < 0 ? -1 : microsToMillis(roundTrip >>> 32);
+	}
+
+	/**
+	 * @return The mean deviation of {@link #getRoundTripMillis()} in milliseconds, rounded up, or -1 if the round trip time is unknown. The kernel
+	 *         expects nearly every round trip to stay below the round trip time plus four times this.
+	 */
+	public final int getRoundTripDeviationMillis() {
+		long roundTrip = this.roundTrip;
+		return roundTrip < 0 ? -1 : microsToMillis(roundTrip & 0xFFFFFFFFL);
+	}
+
+	private static int microsToMillis(long micros) {
+		return (int) ((micros + 999) / 1000);
 	}
 
 	/**

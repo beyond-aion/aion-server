@@ -15,6 +15,7 @@ import com.aionemu.gameserver.model.gameobjects.player.FriendList.Status;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.SkillLearnService;
+import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -110,7 +111,7 @@ public class GMService {
 				continue;
 			if (player.getRace() == Race.ELYOS && t.getStack().contains("_DARK"))
 				continue;
-			SkillLearnService.learnTemporarySkill(player, t.getSkillId(), t.getLvl());
+			SkillLearnService.learnTemporarySkill(player, t.getSkillId(), SkillEngine.DEFAULT_SKILL_LEVEL);
 		}
 	}
 

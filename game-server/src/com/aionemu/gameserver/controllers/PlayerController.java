@@ -19,6 +19,8 @@ import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.HTMLConfig;
 import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
+import com.aionemu.gameserver.controllers.attack.AttackUtil;
+import com.aionemu.gameserver.controllers.attack.AutoAttackValidator;
 import com.aionemu.gameserver.controllers.observer.StanceObserver;
 import com.aionemu.gameserver.custom.pvpmap.PvpMapService;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -27,6 +29,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.actions.PlayerMode;
 import com.aionemu.gameserver.model.animations.ActionAnimation;
+import com.aionemu.gameserver.model.animations.AttackAnimation;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
@@ -37,6 +40,8 @@ import com.aionemu.gameserver.model.gameobjects.state.FlyState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.summons.UnsummonType;
+import com.aionemu.gameserver.model.team.TeamMember;
+import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
@@ -59,11 +64,14 @@ import com.aionemu.gameserver.services.summons.SummonsService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
 import com.aionemu.gameserver.skillengine.effect.RebirthEffect;
+import com.aionemu.gameserver.skillengine.model.CastTargetType;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.HopType;
 import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.Skill.SkillMethod;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
+import com.aionemu.gameserver.skillengine.properties.FirstTargetAttribute;
+import com.aionemu.gameserver.skillengine.task.AbstractInteractionTask;
 import com.aionemu.gameserver.taskmanager.tasks.PlayerMoveTaskManager;
 import com.aionemu.gameserver.taskmanager.tasks.TeamMoveUpdater;
 import com.aionemu.gameserver.taskmanager.tasks.TeamStatUpdater;
@@ -86,11 +94,11 @@ public class PlayerController extends CreatureController<Player> {
 
 	private static final Logger log = LoggerFactory.getLogger(PlayerController.class);
 	private static final int PROTECTION_TIME = 60000;
+	private final AutoAttackValidator autoAttackValidator = new AutoAttackValidator();
 	private static final float MAX_FLIGHT_LANDING_DISTANCE = 5;
 	private static final int FLIGHT_LANDING_TIME_TOLERANCE = 1000;
 	private long lastAttackMillis = 0;
 	private long lastAttackedMillis = 0;
-	private long lastAutoAttackMillis = 0;
 	private StanceObserver stanceObserver;
 
 	@Override
@@ -262,13 +270,13 @@ public class PlayerController extends CreatureController<Player> {
 			boolean killedByOpponent = player.isDueling(master);
 			DuelService.getInstance().loseDuel(player);
 			if (killedByOpponent) {
-				if (player.getLifeStats().getHpPercentage() < 33)
+				if (player.getLifeStats().getHpPercentage() <= 33)
 					player.getLifeStats().setCurrentHpPercent(33);
-				if (player.getLifeStats().getMpPercentage() < 33)
+				if (player.getLifeStats().getMpPercentage() <= 33)
 					player.getLifeStats().setCurrentMpPercent(33);
-				if (master.getLifeStats().getHpPercentage() < 33)
+				if (master.getLifeStats().getHpPercentage() <= 33)
 					master.getLifeStats().setCurrentHpPercent(33);
-				if (master.getLifeStats().getMpPercentage() < 33)
+				if (master.getLifeStats().getMpPercentage() <= 33)
 					master.getLifeStats().setCurrentMpPercent(33);
 				return;
 			}
@@ -382,12 +390,21 @@ public class PlayerController extends CreatureController<Player> {
 			getOwner().setState(CreatureState.ACTIVE);
 		}
 		getOwner().setHitTimeBoost(0, 0);
+		getOwner().setNextAttackUse(0);
+		autoAttackValidator.reset();
 		if (getOwner().getPanesterraFaction() != null && !WorldMapType.isPanesterraMap(getOwner().getWorldId()))
 			getOwner().setPanesterraFaction(null);
 	}
 
-	@Override
-	public void attackTarget(Creature target, int time, boolean skipChecks) {
+	/**
+	 * Handles an auto attack the client announced.
+	 *
+	 * @param reportedAnimation
+	 *          The number of the attack animation the client says it played, 0 if unknown
+	 * @param attackDelayModified
+	 *          True if the client flagged an attack delay changed in its memory
+	 */
+	public void attackTarget(Creature target, int time, int reportedAnimation, boolean attackDelayModified) {
 		if (!PlayerRestrictions.canAttack(getOwner(), target))
 			return;
 
@@ -411,19 +428,19 @@ public class PlayerController extends CreatureController<Player> {
 			QuestEngine.getInstance().onAttack(new QuestEnv(target, getOwner(), 0));
 		}
 
-		int attackSpeed = gameStats.getAttackSpeed().getCurrent();
-
-		long now = System.currentTimeMillis();
-		// network ping..
-		if (now - lastAutoAttackMillis + 300 < attackSpeed) {
-			// hack
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_WITHOUT_MESSAGE(gameStats.getAttackCounter()));
+		if (!autoAttackValidator.isAllowed(getOwner(), target))
 			return;
-		}
-		lastAutoAttackMillis = now;
 		enterCombat(true);
 
-		super.attackTarget(target, time, true);
+		autoAttackValidator.checkAttackDelayFlag(getOwner(), attackDelayModified);
+		int hitTime = autoAttackValidator.validateHitTime(getOwner(), target, time, reportedAnimation);
+		// clients animate the attack from SM_ATTACK, so it must name the animation whose hit point the reported time belongs to
+		super.attackTarget(target, hitTime, null, AttackAnimation.getById(reportedAnimation), true);
+	}
+
+	@Override
+	public void attackTarget(Creature target, int time, boolean skipChecks) {
+		attackTarget(target, time, 0, false);
 	}
 
 	@Override
@@ -448,13 +465,29 @@ public class PlayerController extends CreatureController<Player> {
 		getOwner().blockQuitting();
 	}
 
-	public void useSkill(SkillTemplate template, int targetType, float x, float y, float z, int clientHitTime, int skillLevel) {
+	public void useSkill(SkillTemplate template, CastTargetType targetType, int targetObjectId, float x, float y, float z, int clientHitTime,
+		int skillLevel) {
 		Player player = getOwner();
-		Skill skill = SkillEngine.getInstance().getSkillFor(player, template, player.getTarget());
-		if (skill == null && player.isTransformed()) {
+		FirstTargetAttribute firstTargetAttribute = template.getProperties() == null ? null : template.getProperties().getFirstTarget();
+		if ((targetType == CastTargetType.POINT && firstTargetAttribute != FirstTargetAttribute.POINT)
+			|| (targetType == CastTargetType.PARTY_MEMBER_OUT_OF_SIGHT
+				&& (firstTargetAttribute != FirstTargetAttribute.TARGET_MYPARTY_NONVISIBLE || !template.hasRecallInstant()))) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_TARGET_IS_NOT_VALID());
+			return;
+		}
+		VisibleObject firstTarget = targetType == CastTargetType.PARTY_MEMBER_OUT_OF_SIGHT ? findGroupMember(targetObjectId) : player.getTarget();
+		Skill skill = null;
+		if (player.getSkillList().isSkillPresent(template.getSkillId())) {
+			// the client asks for the level in its skill panel, which may be lower than the learned one but not higher
+			if (skillLevel <= 0 || skillLevel > player.getSkillList().getSkillLevel(template.getSkillId())) {
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_NOT_LEARNED(template.getL10n()));
+				return;
+			}
+			skill = SkillEngine.getInstance().getSkillFor(player, template, firstTarget, skillLevel);
+		} else if (player.isTransformed()) {
 			SkillPanel panel = DataManager.PANEL_SKILL_DATA.getSkillPanel(player.getTransformModel().getPanelId());
 			if (panel != null && panel.canUseSkill(template.getSkillId(), skillLevel)) {
-				skill = SkillEngine.getInstance().getSkillFor(player, template, player.getTarget(), skillLevel);
+				skill = SkillEngine.getInstance().getSkillFor(player, template, firstTarget, skillLevel);
 			}
 		}
 
@@ -471,6 +504,15 @@ public class PlayerController extends CreatureController<Player> {
 			skill.setClientHitTime(clientHitTime);
 			skill.useSkill();
 		}
+	}
+
+	/**
+	 * @return the member of the owner's group with the given object id, or null if there is none
+	 */
+	private Player findGroupMember(int objectId) {
+		TemporaryPlayerTeam<?> group = getOwner().getCurrentGroup();
+		TeamMember<Player> member = group == null ? null : group.getMember(objectId);
+		return member == null ? null : member.getObject();
 	}
 
 	@Override
@@ -623,6 +665,20 @@ public class PlayerController extends CreatureController<Player> {
 		PacketSendUtility.sendPacket(getOwner(), new SM_INVINCIBLE_TIME(PROTECTION_TIME));
 		PacketSendUtility.sendPacket(getOwner(), new SM_PLAYER_STATE(getOwner(), true));
 		addTask(TaskId.PROTECTION_ACTIVE, ThreadPoolManager.getInstance().schedule(this::stopProtectionActiveTask, PROTECTION_TIME));
+	}
+
+	/**
+	 * Stops everything the player is doing, as a cast and the cancel of one do: the current cast, gathering or crafting, the use of an item, and the
+	 * protection after entering the world or reviving.
+	 */
+	public void cancelActions() {
+		cancelCurrentSkill(null);
+		AbstractInteractionTask interaction = getOwner().getInteractionTask();
+		if (interaction != null && interaction.isInProgress())
+			interaction.abort();
+		cancelUseItem();
+		if (getOwner().isProtectionActive())
+			stopProtectionActiveTask();
 	}
 
 	/**

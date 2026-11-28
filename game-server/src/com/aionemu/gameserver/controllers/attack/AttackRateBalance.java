@@ -1,0 +1,100 @@
+package com.aionemu.gameserver.controllers.attack;
+
+/**
+ * Holds a client to the attack speed of what it attacks with, on average: every attack that arrives earlier than the attack speed allows adds
+ * the difference to a running head start, one that arrives later takes it back down (never below zero), and an attack is to be dropped once the
+ * head start passes {@link #MAX_HEAD_START_MILLIS}. Network jitter makes one packet early and the next late, which cancels out, so no single
+ * delayed packet costs an honest client an attack, while a client that runs faster than its attack speed keeps adding to the head start.
+ * <p>
+ * Two numbers shape the result: {@link #ALLOWED_OVERSPEED_PERCENT} is the dead band in which rounding and jitter live, since a client that is at
+ * most that much faster than its attack speed never raises the head start at all, which makes it the most a modified client can gain without
+ * being dropped. And a drop spends one interval of the head start, so a client that never slows down stays at a stable, readable head start
+ * instead of one that grows with every packet.
+ */
+public class AttackRateBalance {
+
+	/** A client may be this much faster than its attack speed without raising the head start; covers rounding and packet jitter */
+	private static final int ALLOWED_OVERSPEED_PERCENT = 1;
+	/** How much earlier than its attack speed a client may run in total before its attacks are dropped */
+	static final int MAX_HEAD_START_MILLIS = 150;
+
+	/**
+	 * When the client last announced an attack, accepted or not. Measuring from the accepted one only would hand a client that alternates a fast
+	 * packet with a dropped one a full interval of credit every time, which is exactly the pattern a raised attack rate produces.
+	 */
+	private long lastSeenMillis;
+	private int lastAttackSpeed;
+	private long headStartMillis;
+	private long checkedHeadStartMillis;
+
+	/**
+	 * @return Milliseconds since the previous attack, accepted or not, or -1 for the first one. Every announced attack has to pass through here,
+	 *         including the ones that are dropped for another reason.
+	 */
+	public long takeInterval(long nowMillis) {
+		long interval = lastSeenMillis == 0 ? -1 : nowMillis - lastSeenMillis;
+		lastSeenMillis = nowMillis;
+		return interval;
+	}
+
+	/**
+	 * @return The interval the client is expected to keep. Right after the attack speed changed, by a buff running out or a weapon swap, the client
+	 *         may still keep its old pace, so the faster of the two is used.
+	 */
+	private int expectedInterval(int attackSpeed) {
+		return lastAttackSpeed == 0 ? attackSpeed : Math.min(attackSpeed, lastAttackSpeed);
+	}
+
+	/**
+	 * @return The head start this attack leaves behind: how much earlier than the allowed interval it came, on top of what earlier attacks left.
+	 *         The first attack has nothing to be early against, and a late one only pays the head start back.
+	 */
+	private long headStartAfter(long interval, int expectedInterval) {
+		if (interval < 0)
+			return 0;
+		int shortestAllowedInterval = expectedInterval - expectedInterval * ALLOWED_OVERSPEED_PERCENT / 100;
+		return Math.max(0, headStartMillis + shortestAllowedInterval - interval);
+	}
+
+	/**
+	 * Accepts the attack if the head start it leaves stays within {@link #MAX_HEAD_START_MILLIS}. A dropped attack spends one interval of the head
+	 * start: a client that never slows down stays blocked, which is the point, but at a stable value instead of one that grows with every packet.
+	 *
+	 * @param interval
+	 *          From {@link #takeInterval(long)}
+	 * @return True if the attack may go through
+	 */
+	public boolean tryAccept(long interval, int attackSpeed) {
+		int expectedInterval = expectedInterval(attackSpeed);
+		long headStart = headStartAfter(interval, expectedInterval);
+		checkedHeadStartMillis = headStart;
+		if (headStart > MAX_HEAD_START_MILLIS) {
+			headStartMillis = Math.clamp(headStart - expectedInterval, 0, MAX_HEAD_START_MILLIS);
+			return false;
+		}
+		headStartMillis = headStart;
+		lastAttackSpeed = attackSpeed;
+		return true;
+	}
+
+	/**
+	 * @return The head start the last checked attack would have left, before a drop spent any of it
+	 */
+	public long getCheckedHeadStartMillis() {
+		return checkedHeadStartMillis;
+	}
+
+	/**
+	 * @return The attack speed at the last accepted attack, or 0 if there was none
+	 */
+	public int getLastAttackSpeed() {
+		return lastAttackSpeed;
+	}
+
+	public void reset() {
+		lastSeenMillis = 0;
+		lastAttackSpeed = 0;
+		headStartMillis = 0;
+		checkedHeadStartMillis = 0;
+	}
+}

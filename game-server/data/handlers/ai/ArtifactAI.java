@@ -250,7 +250,7 @@ public class ArtifactAI extends NpcAI {
 								return;
 							break;
 					}
-					SkillEngine.getInstance().applyEffectDirectly(skill, skill.getLvl(), getOwner(), creature);
+					SkillEngine.getInstance().applyEffectDirectly(skill, SkillEngine.DEFAULT_SKILL_LEVEL, getOwner(), creature);
 				}
 			});
 		}
