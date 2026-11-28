@@ -62,6 +62,7 @@ import com.aionemu.gameserver.utils.audit.MotionAudit;
 public class Skill {
 
 	private static final Logger log = LoggerFactory.getLogger(Skill.class);
+	private static final int HIT_TIME_CAP_AUDIT_THRESHOLD_MILLIS = 20;
 	/** Positions behind the flight of a summon's projectile may be stale, like a player's */
 	private static final int CLIENT_CONTROLLED_NPC_HIT_TIME_TOLERANCE_MILLIS = 200;
 	/** An NPC finishes a cast up to this long at once instead of on a timer */
@@ -495,8 +496,9 @@ public class Skill {
 			int maxHitTime = motionDelay + Math.round(maxAnimationTime) + toleranceMillis;
 			if (clientHitTime > maxHitTime) {
 				hitTime = maxHitTime;
-				MotionAudit.log(player, "hit time %d for skill %d lands past the end of its animation, capped at %d%s".formatted(clientHitTime,
-					getSkillId(), maxHitTime, context));
+				if (clientHitTime - maxHitTime > HIT_TIME_CAP_AUDIT_THRESHOLD_MILLIS)
+					MotionAudit.log(player, "hit time %d for skill %d lands past the end of its animation, capped at %d%s".formatted(clientHitTime,
+						getSkillId(), maxHitTime, context));
 			}
 		}
 	}
