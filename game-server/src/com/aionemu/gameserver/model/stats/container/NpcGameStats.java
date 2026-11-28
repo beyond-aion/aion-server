@@ -133,7 +133,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	}
 
 	/**
-	 * Replaces the pending attack decision of the NPC, so it never runs two attack loops at once.
+	 * Replaces the pending wake-up of the NPC's attack cycle, so it never runs two attack loops at once.
 	 */
 	public synchronized void scheduleAttackTask(Runnable task, int delay) {
 		cancelAttackTask();

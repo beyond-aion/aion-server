@@ -2,6 +2,7 @@ package com.aionemu.gameserver.ai.manager;
 
 import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
+import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
@@ -38,6 +39,10 @@ public class SimpleAttackManager {
 		if (!npcAI.isInState(AIState.FIGHT)) {
 			return;
 		}
+		if (npcAI.isInSubState(AISubState.CAST)) { // a skill was chosen in the meantime and takes this attack's place
+			SkillAttackManager.skillActionWhenDue(npcAI);
+			return;
+		}
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "attackAction");
 		}
@@ -62,7 +67,7 @@ public class SimpleAttackManager {
 			}
 		} else {
 			if (!npc.getGameStats().tryStartAutoAttack()) { // not due yet, e.g. slowed while waiting, or another attack came first
-				npc.getGameStats().scheduleAttackTask(() -> attackAction(npcAI), Math.max(1, npc.getGameStats().getNextAttackInterval()));
+				AttackManager.scheduleAttackTimer(npcAI, Math.max(1, npc.getGameStats().getNextAttackInterval()));
 				return;
 			}
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {
