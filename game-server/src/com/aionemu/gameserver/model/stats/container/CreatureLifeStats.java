@@ -19,6 +19,12 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  */
 public abstract class CreatureLifeStats<T extends Creature> {
 
+	/**
+	 * Every hit lands within this time after it was calculated: client hit times are capped at it, computed NPC hit times stay below 10 s. A latch
+	 * whose release got lost (e.g. through an exception between calculation and hit) expires after it, so the creature cannot stay doomed forever.
+	 */
+	private static final int LETHAL_HIT_TIMEOUT_MILLIS = 20000;
+
 	private int currentHp;
 	private int cachedMaxHp;
 	private int currentMp;
@@ -28,6 +34,8 @@ public abstract class CreatureLifeStats<T extends Creature> {
 	 * whatever the outcome.
 	 */
 	private int pendingLethalHits;
+	/** Time until which {@link #pendingLethalHits} is valid, {@link #LETHAL_HIT_TIMEOUT_MILLIS} after the latest latch */
+	private long pendingLethalHitsExpiry;
 	protected final T owner;
 	protected final Object restoreLock = new Object();
 	protected Future<?> lifeRestoreTask;
@@ -75,7 +83,7 @@ public abstract class CreatureLifeStats<T extends Creature> {
 	 *         {@link CustomConfig#DEATH_AT_HITTIME} is enabled.
 	 */
 	public boolean isDoomed() {
-		return pendingLethalHits > 0;
+		return pendingLethalHits > 0 && System.currentTimeMillis() < pendingLethalHitsExpiry;
 	}
 
 	/**
@@ -92,7 +100,11 @@ public abstract class CreatureLifeStats<T extends Creature> {
 		synchronized (this) {
 			if (isDead() || damage < currentHp)
 				return false;
+			long now = System.currentTimeMillis();
+			if (now >= pendingLethalHitsExpiry) // latches which were never released have expired
+				pendingLethalHits = 0;
 			pendingLethalHits++;
+			pendingLethalHitsExpiry = now + LETHAL_HIT_TIMEOUT_MILLIS;
 			return true;
 		}
 	}
