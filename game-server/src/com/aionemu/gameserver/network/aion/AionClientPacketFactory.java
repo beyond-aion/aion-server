@@ -189,7 +189,7 @@ public class AionClientPacketFactory {
 			packets[160] = new PacketInfo<>(CM_LEGION_UPLOAD_INFO.class, State.IN_GAME); // [C_UPLOAD_GUILD_EMBLEM_IMG_BEGIN (UploadGuildEmblemImgBegin)]
 			packets[161] = new PacketInfo<>(CM_LEGION_UPLOAD_EMBLEM.class, State.IN_GAME); // [C_UPLOAD_GUILD_EMBLEM_IMG_DATA (&LAB_1406317e0)]
 			packets[162] = new PacketInfo<>(CM_READ_EXPRESS_MAIL.class, State.IN_GAME); // [C_MAIL_POSTMAN (&LAB_14062af30)]
-			packets[163] = new PacketInfo<>(CM_SUBZONE_CHANGE.class, State.IN_GAME); // [C_ALL_FOG_CLEARED (AllFogClearedPacket)]
+			packets[163] = new PacketInfo<>(CM_ALL_FOG_CLEARED.class, State.IN_GAME); // [C_ALL_FOG_CLEARED (AllFogClearedPacket)]
 			packets[164] = new PacketInfo<>(CM_QUEST_SHARE.class, State.IN_GAME); // [C_SHARE_QUEST (ShareQuestPacket)]
 			// packets[165] = [C_ADD_BUDDY_ANS (&LAB_140633c60)]
 			packets[166] = new PacketInfo<>(CM_BLOCK_ADD.class, State.IN_GAME); // [C_ADD_BLOCK (AddBlockPacket)]
