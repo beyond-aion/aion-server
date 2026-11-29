@@ -1,17 +1,16 @@
 package com.aionemu.chatserver.network.aion.serverpackets;
 
-import com.aionemu.chatserver.network.aion.AbstractServerPacket;
 import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionServerPacket;
 
 /**
  * @author ginho1
  */
-public class SM_CHAT_INI extends AbstractServerPacket {
+public class SM_CHAT_INI extends AionServerPacket {
 
 	private final int msgIndex;
 
 	public SM_CHAT_INI(int msgIndex) {
-		super(0x4031);
 		this.msgIndex = msgIndex;
 	}
 

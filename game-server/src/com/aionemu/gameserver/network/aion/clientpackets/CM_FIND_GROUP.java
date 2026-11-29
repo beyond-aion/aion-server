@@ -1,12 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.findgroup.FindGroupService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
@@ -34,10 +31,6 @@ public class CM_FIND_GROUP extends AionClientPacket {
 	private int instanceMaskId;
 	private int minMembers;
 	private byte instanceApplicationReply;
-
-	public CM_FIND_GROUP(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

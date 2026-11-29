@@ -10,10 +10,6 @@ import com.aionemu.gameserver.network.loginserver.LsClientPacket;
  */
 public class CM_REQUEST_KICK_ACCOUNT extends LsClientPacket {
 
-	public CM_REQUEST_KICK_ACCOUNT(int opCode) {
-		super(opCode);
-	}
-
 	/**
 	 * account id of account that login server request to kick.
 	 */

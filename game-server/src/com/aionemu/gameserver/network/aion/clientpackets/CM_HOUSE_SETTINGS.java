@@ -2,15 +2,12 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import static com.aionemu.gameserver.network.aion.serverpackets.AbstractHouseInfoPacket.SIGN_NOTICE_MAX_LENGTH;
 
-import java.util.Set;
-
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HOUSE_ACQUIRE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -23,10 +20,6 @@ public class CM_HOUSE_SETTINGS extends AionClientPacket {
 	private byte doorState;
 	private boolean showOwnerName;
 	private String signNotice;
-
-	public CM_HOUSE_SETTINGS(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

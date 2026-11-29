@@ -10,7 +10,7 @@ public class SM_LS_CONTROL_RESPONSE extends GsServerPacket {
 
 	private final byte type, param;
 	private final int accountId, adminId;
-	private boolean result;
+	private final boolean result;
 
 	public SM_LS_CONTROL_RESPONSE(byte type, byte param, int accountId, int adminId, boolean result) {
 		this.type = type;
@@ -22,7 +22,6 @@ public class SM_LS_CONTROL_RESPONSE extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(4);
 		writeC(type);
 		writeC(param);
 		writeD(accountId);

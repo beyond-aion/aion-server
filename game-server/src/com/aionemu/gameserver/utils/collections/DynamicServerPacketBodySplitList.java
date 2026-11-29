@@ -1,9 +1,9 @@
 package com.aionemu.gameserver.utils.collections;
 
-import com.aionemu.gameserver.network.aion.AionServerPacket;
-
 import java.util.List;
 import java.util.function.Function;
+
+import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
  * This class is a more specialized version of the {@link DynamicElementCountSplitList}. It will utilize the maximum server packet body byte size to
@@ -26,7 +26,7 @@ public class DynamicServerPacketBodySplitList<Type> extends DynamicElementCountS
 	 */
 	public DynamicServerPacketBodySplitList(List<Type> listToSplit, boolean oneTimeSplitOnEmptyData, int staticBodyByteSize,
 		Function<Type, Integer> byteLengthCalculator) {
-		super(listToSplit, oneTimeSplitOnEmptyData, AionServerPacket.MAX_USABLE_PACKET_BODY_SIZE - staticBodyByteSize, byteLengthCalculator);
+		super(listToSplit, oneTimeSplitOnEmptyData, AionServerPacket.MAX_BODY_SIZE - staticBodyByteSize, byteLengthCalculator);
 	}
 
 }

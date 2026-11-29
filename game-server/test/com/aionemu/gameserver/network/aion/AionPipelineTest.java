@@ -65,7 +65,7 @@ public class AionPipelineTest {
 		assertNotNull(key, "SM_KEY was not sent");
 		int size = key.readUnsignedShortLE();
 		assertEquals(size - 2, key.readableBytes());
-		assertEquals(ServerPacketsOpcodes.getOpcode(SM_KEY.class), (key.readUnsignedShortLE() ^ 0xDF) - 207);
+		assertEquals(new SM_KEY().getOpcode(), (key.readUnsignedShortLE() ^ 0xDF) - 207);
 		assertEquals(0x44, key.readByte(), "SM_KEY is sent unencrypted");
 		key.skipBytes(2);
 		int seed = key.readIntLE();
@@ -140,11 +140,14 @@ public class AionPipelineTest {
 
 	private static class TestPacket extends AionServerPacket {
 
+		static {
+			register(999, TestPacket.class);
+		}
+
 		private final int bodySize;
 		private final boolean fail;
 
 		TestPacket(int bodySize, boolean fail) {
-			super(39);
 			this.bodySize = bodySize;
 			this.fail = fail;
 		}
@@ -163,9 +166,9 @@ public class AionPipelineTest {
 			channel.writeInbound(clientPacket(CM_TIME_CHECK, timeCheckBody(nanoTime)));
 			assertEquals(1, packetTasks.size(), "the packet was not queued for execution");
 			runPackets();
-			assertEquals(ServerPacketsOpcodes.getOpcode(SM_AFTER_TIME_CHECK_4_7_5.class), readServerPacket().opcode());
+			assertEquals(new SM_AFTER_TIME_CHECK_4_7_5().getOpcode(), readServerPacket().opcode());
 			ServerPacket timeCheck = readServerPacket();
-			assertEquals(ServerPacketsOpcodes.getOpcode(SM_TIME_CHECK.class), timeCheck.opcode());
+			assertEquals(new SM_TIME_CHECK(0).getOpcode(), timeCheck.opcode());
 			timeCheck.body().skipBytes(4); // server up time
 			assertEquals(nanoTime, timeCheck.body().readIntLE());
 		}
@@ -175,10 +178,10 @@ public class AionPipelineTest {
 	@Test
 	public void dropsOversizedServerPacketsWithoutLosingTheCipherState() {
 		connection.sendPacket(new TestPacket(AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE, false));
-		connection.sendPacket(new TestPacket(AionServerPacket.MAX_USABLE_PACKET_BODY_SIZE, false));
+		connection.sendPacket(new TestPacket(AionServerPacket.MAX_BODY_SIZE, false));
 		ServerPacket packet = readServerPacket();
-		assertEquals(39, packet.opcode());
-		assertEquals(AionServerPacket.MAX_USABLE_PACKET_BODY_SIZE, packet.body().readableBytes());
+		assertEquals(999, packet.opcode());
+		assertEquals(AionServerPacket.MAX_BODY_SIZE, packet.body().readableBytes());
 		assertNull(channel.readOutbound());
 		assertTrue(channel.isOpen());
 	}

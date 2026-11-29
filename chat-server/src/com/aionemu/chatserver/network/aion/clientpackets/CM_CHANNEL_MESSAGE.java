@@ -11,17 +11,14 @@ import com.aionemu.chatserver.model.ChatClient;
 import com.aionemu.chatserver.model.channel.Channel;
 import com.aionemu.chatserver.model.channel.ChatChannels;
 import com.aionemu.chatserver.model.message.Message;
-import com.aionemu.chatserver.network.aion.AbstractClientPacket;
-import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionClientPacket;
 import com.aionemu.chatserver.network.aion.serverpackets.SM_CHANNEL_MESSAGE;
 import com.aionemu.chatserver.service.BroadcastService;
-
-import io.netty.buffer.ByteBuf;
 
 /**
  * @author ATracer
  */
-public class CM_CHANNEL_MESSAGE extends AbstractClientPacket {
+public class CM_CHANNEL_MESSAGE extends AionClientPacket {
 
 	private static final Logger log = LoggerFactory.getLogger(CM_CHANNEL_MESSAGE.class);
 	/**
@@ -31,10 +28,6 @@ public class CM_CHANNEL_MESSAGE extends AbstractClientPacket {
 
 	private int channelId;
 	private byte[] content;
-
-	public CM_CHANNEL_MESSAGE(ByteBuf buf, AionConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
 
 	@Override
 	protected void readImpl() {

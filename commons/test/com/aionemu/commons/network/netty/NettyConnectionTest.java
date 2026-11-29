@@ -4,10 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntConsumer;
@@ -34,21 +31,26 @@ public class NettyConnectionTest {
 	private EmbeddedChannel channel;
 	private TestConnection connection;
 
-	private static class TestServerPacket extends BaseServerPacket {
+	private static class TestServerPacket extends BaseServerPacket<TestConnection> {
+
+		static {
+			register(1, TestServerPacket.class);
+		}
 
 		private final int bodySize;
 		private final boolean fail;
 
 		TestServerPacket(int bodySize, boolean fail) {
-			super(1);
 			this.bodySize = bodySize;
 			this.fail = fail;
 		}
 
-		void write(ByteBuf out) {
-			setBuf(out);
-			int start = buf.writerIndex();
-			writeH(0);
+		@Override
+		protected void writeOpcode() {
+		}
+
+		@Override
+		protected void writeImpl(TestConnection con) {
 			for (int i = 0; i < bodySize; i++) {
 				writeC(i);
 				if (i % 16 == 0)
@@ -56,16 +58,19 @@ public class NettyConnectionTest {
 			}
 			if (fail)
 				throw new IllegalStateException("test");
-			buf.setShortLE(start, buf.writerIndex() - start);
 		}
 	}
 
 	private static class TestClientPacket extends BaseClientPacket<TestConnection> {
 
+		static {
+			register(1, TestClientPacket.class, Set.of(State.CONNECTED));
+		}
+
 		private int value;
 
-		TestClientPacket(ByteBuf buf, TestConnection testConnection) {
-			super(1, buf, testConnection);
+		TestClientPacket(TestConnection testConnection) {
+			setConnection(testConnection);
 		}
 
 		@Override
@@ -78,14 +83,13 @@ public class NettyConnectionTest {
 			getConnection().packetAction.accept(value);
 			getConnection().executed.add(value);
 		}
-
-		@Override
-		public void run() {
-			runImpl();
-		}
 	}
 
-	private static class TestConnection extends NettyConnection<TestServerPacket> {
+	private enum State {
+		CONNECTED
+	}
+
+	private static class TestConnection extends NettyConnection<TestServerPacket, State> {
 
 		private final Queue<Runnable> tasks;
 		private final List<Integer> executed = new CopyOnWriteArrayList<>();
@@ -99,12 +103,12 @@ public class NettyConnectionTest {
 		private int createdPackets;
 
 		TestConnection(EmbeddedChannel channel, Queue<Runnable> tasks) {
-			super(channel, tasks::add);
+			super(channel, tasks::add, State.CONNECTED);
 			this.tasks = tasks;
 		}
 
 		TestConnection(EmbeddedChannel channel, Executor packetExecutor) {
-			super(channel, packetExecutor);
+			super(channel, packetExecutor, State.CONNECTED);
 			this.tasks = null;
 		}
 
@@ -116,12 +120,7 @@ public class NettyConnectionTest {
 		@Override
 		protected BaseClientPacket<?> createPacket(ByteBuf data) {
 			createdPackets++;
-			return new TestClientPacket(data, this);
-		}
-
-		@Override
-		protected void writePacket(TestServerPacket packet, ByteBuf buffer) {
-			packet.write(buffer);
+			return new TestClientPacket(this);
 		}
 
 		@Override

@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
@@ -14,10 +11,6 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class CM_LEGION_UPLOAD_EMBLEM extends AionClientPacket {
 
 	private byte[] data;
-
-	public CM_LEGION_UPLOAD_EMBLEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

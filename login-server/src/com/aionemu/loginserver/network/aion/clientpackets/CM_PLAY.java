@@ -10,8 +10,6 @@ import com.aionemu.loginserver.network.aion.serverpackets.SM_LOGIN_FAIL;
 import com.aionemu.loginserver.network.aion.serverpackets.SM_PLAY_FAIL;
 import com.aionemu.loginserver.network.aion.serverpackets.SM_PLAY_OK;
 
-import io.netty.buffer.ByteBuf;
-
 /**
  * @author -Nemesiss-
  */
@@ -29,10 +27,6 @@ public class CM_PLAY extends AionClientPacket {
 	 * Id of game server that this client is trying to play on.
 	 */
 	private byte servId;
-
-	public CM_PLAY(ByteBuf buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
 
 	@Override
 	protected void readFields() {

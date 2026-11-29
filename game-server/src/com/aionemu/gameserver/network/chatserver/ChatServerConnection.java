@@ -17,31 +17,17 @@ import io.netty.channel.Channel;
  *
  * @author ATracer, Neon
  */
-public class ChatServerConnection extends NettyConnection<CsServerPacket> {
+public class ChatServerConnection extends NettyConnection<CsServerPacket, ChatServerConnection.State> {
 
 	private static final Logger log = LoggerFactory.getLogger(ChatServerConnection.class);
 
-	/**
-	 * Possible states of CsConnection
-	 */
 	public enum State {
-		/**
-		 * chat server just connected
-		 */
 		CONNECTED,
-		/**
-		 * chat server is authenticated
-		 */
 		AUTHED
 	}
 
-	/**
-	 * Current state of this connection
-	 */
-	private volatile State state = State.CONNECTED;
-
 	public ChatServerConnection(Channel channel) {
-		super(channel, ThreadPoolManager.getInstance());
+		super(channel, ThreadPoolManager.getInstance(), State.CONNECTED);
 	}
 
 	@Override
@@ -53,11 +39,6 @@ public class ChatServerConnection extends NettyConnection<CsServerPacket> {
 	@Override
 	protected BaseClientPacket<?> createPacket(ByteBuf data) {
 		return CsClientPacketFactory.tryCreatePacket(data, this);
-	}
-
-	@Override
-	protected void writePacket(CsServerPacket packet, ByteBuf buffer) {
-		packet.write(this, buffer);
 	}
 
 	@Override
@@ -84,14 +65,6 @@ public class ChatServerConnection extends NettyConnection<CsServerPacket> {
 			return;
 		log.warn("Lost connection with chat server");
 		ChatServer.getInstance().reconnect();
-	}
-
-	public State getState() {
-		return state;
-	}
-
-	public void setState(State state) {
-		this.state = state;
 	}
 
 	@Override
