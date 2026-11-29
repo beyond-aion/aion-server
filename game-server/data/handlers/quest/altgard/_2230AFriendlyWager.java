@@ -26,6 +26,7 @@ public class _2230AFriendlyWager extends AbstractQuestHandler {
 	public void register() {
 		qe.registerQuestNpc(questStartNpcId).addOnQuestStart(questId);
 		qe.registerQuestNpc(questStartNpcId).addOnTalkEvent(questId);
+		qe.registerOnQuestTimerEnd(questId);
 		qe.registerOnLogOut(questId);
 	}
 
@@ -57,26 +58,19 @@ public class _2230AFriendlyWager extends AbstractQuestHandler {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 2375);
 					case SETPRO1:
-						if (player.getController().getQuestTimers().getVisibleQuestId() != questId) { // A new chance starts
-							QuestService.questTimerStart(env, questDurationTime);
-						}
-						return sendQuestSelectionDialog(env);
+						return closeDialogWindow(env);
 					case CHECK_USER_HAS_QUEST_ITEM:
-						// Still time left; check collected items: reward if right number otherwise dialogue to continue
-						if (player.getController().getQuestTimers().getVisibleQuestId() == questId) {
-							if (QuestService.collectItemCheck(env, true)) {
-								qs.setStatus(QuestStatus.REWARD);
-								updateQuestStatus(env);
-								QuestService.questTimerEnd(env);
-								return sendQuestDialog(env, 5);
-							} else {
-								return sendQuestDialog(env, 2716);
-							}
-						} else { // Time ended; remove quest items and ask for new chance;
-							long mosbearTusks = player.getInventory().getItemCountByItemId(questDropItemId);
-							removeQuestItem(env, questDropItemId, mosbearTusks);
-							return sendQuestDialog(env, 3057);
+						if (player.getController().getQuestTimers().getVisibleQuestId() != questId) { // the timer is gone without an expiry event
+							failQuest(env);
+							return closeDialogWindow(env);
 						}
+						if (QuestService.collectItemCheck(env, true)) {
+							qs.setStatus(QuestStatus.REWARD);
+							updateQuestStatus(env);
+							QuestService.questTimerEnd(env);
+							return sendQuestDialog(env, 5);
+						}
+						return sendQuestDialog(env, 2716);
 				}
 			} else if (qs.getStatus() == QuestStatus.REWARD) {
 				return sendQuestEndDialog(env);
@@ -85,18 +79,28 @@ public class _2230AFriendlyWager extends AbstractQuestHandler {
 		return false;
 	}
 
-	// On logout if not in reward status delete quest items and quest itself
+	@Override
+	public boolean onQuestTimerEndEvent(QuestEnv env) {
+		return failQuest(env);
+	}
+
 	@Override
 	public boolean onLogOutEvent(QuestEnv env) {
+		return failQuest(env);
+	}
+
+	/**
+	 * A failed wager drops the quest, a new attempt starts with accepting it again. The collected tusks are taken as well, retail keeps them
+	 * (they are not quest work items there), which would let the next attempt be handed in right after accepting. To match retail, drop the
+	 * {@link #removeQuestItem} call.
+	 */
+	private boolean failQuest(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			long mosbearTusks = player.getInventory().getItemCountByItemId(questDropItemId);
-			removeQuestItem(env, questDropItemId, mosbearTusks);
-			QuestService.abandonQuest(player, questId);
-			return true;
-		}
-		return false;
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return false;
+		removeQuestItem(env, questDropItemId, player.getInventory().getItemCountByItemId(questDropItemId));
+		QuestService.abandonQuest(player, questId);
+		return true;
 	}
 }
