@@ -56,6 +56,11 @@ final class ControlledPlayerFall {
 	private static final float SLOPE_PROBE_DISTANCE = 0.1f;
 	/** A sample farther above or below him than this hit a ledge or a wall next to him rather than the ground under his feet. */
 	private static final float SLOPE_PROBE_HEIGHT = 0.5f;
+	/**
+	 * Where neither sample along an axis finds ground that close, he stands on a face steeper than 78° along it, and the samples look this far
+	 * instead. Otherwise the top of a wall reads as level ground there, he is stood on it, and his client, which sees the wall, drops him off it.
+	 */
+	private static final float STEEP_PROBE_HEIGHT = 2;
 	/** Ground which lies deeper than this next to him is a hole or an edge rather than a slope, and must not be slid onto. */
 	private static final float MAX_SLIDE_DROP = 8;
 	/** A drop with no ground at all this far below it is a crack in the geo data rather than a cliff, as long as the server is the one moving him. */
@@ -257,8 +262,12 @@ final class ControlledPlayerFall {
 	 * @return How much the ground rises per unit along the given axis, 0 if no sample found ground.
 	 */
 	private float getRise(float groundZ, int axisX, int axisY) {
-		float ahead = getProbeZ(groundZ, axisX, axisY);
-		float behind = getProbeZ(groundZ, -axisX, -axisY);
+		float ahead = getProbeZ(groundZ, axisX, axisY, SLOPE_PROBE_HEIGHT);
+		float behind = getProbeZ(groundZ, -axisX, -axisY, SLOPE_PROBE_HEIGHT);
+		if (Float.isNaN(ahead) && Float.isNaN(behind)) {
+			ahead = getProbeZ(groundZ, axisX, axisY, STEEP_PROBE_HEIGHT);
+			behind = getProbeZ(groundZ, -axisX, -axisY, STEEP_PROBE_HEIGHT);
+		}
 		if (!Float.isNaN(ahead) && !Float.isNaN(behind))
 			return (ahead - behind) / (2 * SLOPE_PROBE_DISTANCE);
 		if (!Float.isNaN(ahead))
@@ -268,10 +277,10 @@ final class ControlledPlayerFall {
 		return 0;
 	}
 
-	private float getProbeZ(float groundZ, int axisX, int axisY) {
+	private float getProbeZ(float groundZ, int axisX, int axisY, float height) {
 		float x = player.getX() + axisX * SLOPE_PROBE_DISTANCE;
 		float y = player.getY() + axisY * SLOPE_PROBE_DISTANCE;
-		return GeoService.getInstance().getZ(player.getWorldId(), x, y, groundZ + SLOPE_PROBE_HEIGHT, groundZ - SLOPE_PROBE_HEIGHT, player.getInstanceId());
+		return GeoService.getInstance().getZ(player.getWorldId(), x, y, groundZ + height, groundZ - height, player.getInstanceId());
 	}
 
 	/**
