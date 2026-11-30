@@ -1,5 +1,7 @@
 package com.aionemu.gameserver.skillengine.effect;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ScheduledFuture;
 
 import com.aionemu.commons.utils.Rnd;
@@ -191,7 +193,8 @@ abstract class ForcedMovementTask implements Runnable {
 	 * ground he can stand on all the way. Retail does not do this: its step is always the full second of running or nothing, so a feared player on a
 	 * plateau whose ground falls away within that distance stands still for the whole fear, which at a high speed is the case almost anywhere. Here
 	 * he runs as far as the ground lets him, and stops at an edge or at the top of a slope he would slide down, never beyond: every point of the way
-	 * is ground no steeper than 45°, no point drops more than that slope below the one before, and the end passes the checks of a full step.
+	 * is ground no steeper than 45°, no point drops more than that slope below the one before, and the end passes the checks of a full step; past a
+	 * crest that hides the farther points from him, the last point before it.
 	 *
 	 * @return The point, at least {@link #MIN_SHORT_STEP} away, or null if there is none.
 	 */
@@ -207,7 +210,7 @@ abstract class ForcedMovementTask implements Runnable {
 		float incX = (x - fromX) * width / distance;
 		float incY = (y - fromY) * width / distance;
 		Vector3f prev = new Vector3f(fromX, fromY, fromZ);
-		Vector3f farthest = null;
+		List<Vector3f> candidates = new ArrayList<>();
 		for (float walked = width; walked <= distance; walked += width) {
 			float nextX = prev.getX() + incX, nextY = prev.getY() + incY;
 			float groundZ = geo.getZ(effected.getWorldId(), nextX, nextY, prev.getZ() + MAX_WALK_CLIMB, prev.getZ() - width * MAX_SHORT_STEP_SLOPE,
@@ -219,9 +222,15 @@ abstract class ForcedMovementTask implements Runnable {
 				break;
 			prev = next;
 			if (walked >= MIN_SHORT_STEP && Math.abs(groundZ - fromZ) < MAX_STEP_HEIGHT_DIFFERENCE)
-				farthest = next;
+				candidates.add(next);
 		}
-		return farthest != null && isCapsuleClear(farthest) ? farthest : null;
+		// the straight cast at chest height from where he stands cuts through the crest of ground that rises and falls again, while a nearer point
+		// before the crest is still in sight
+		for (int i = candidates.size() - 1; i >= 0; i--) {
+			if (isCapsuleClear(candidates.get(i)))
+				return candidates.get(i);
+		}
+		return null;
 	}
 
 	/**
