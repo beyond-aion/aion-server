@@ -307,7 +307,7 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		register(289, SM_UNWRAP_ITEM.class); // S_UNPACK_ITEM
 		register(290, SM_QUEST_REPEAT.class); // S_RESET_REPEAT_QUEST
 		// register(291, SM_UNK_4_5.class); // S_REPLY_NP_LOGIN_GAMESVR
-		register(292, SM_AFTER_TIME_CHECK_4_7_5.class); // S_LAUNCHER_ARGS
+		register(292, SM_LAUNCHER_ARGS.class); // S_LAUNCHER_ARGS
 		register(293, SM_AFTER_SIEGE_LOCINFO_475.class); // S_ABYSS_INFO_GAB1_SPEC
 		// register(294, ); // S_REPLY_NP_CONSUME_TOKEN_RESULT
 		// register(295, ); // S_REPLY_NP_AUTH_TOKEN

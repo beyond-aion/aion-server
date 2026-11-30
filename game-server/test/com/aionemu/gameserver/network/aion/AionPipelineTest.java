@@ -15,7 +15,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.aionemu.gameserver.configs.network.NetworkConfig;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_AFTER_TIME_CHECK_4_7_5;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_KEY;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_TIME_CHECK;
 
@@ -166,7 +165,6 @@ public class AionPipelineTest {
 			channel.writeInbound(clientPacket(CM_TIME_CHECK, timeCheckBody(nanoTime)));
 			assertEquals(1, packetTasks.size(), "the packet was not queued for execution");
 			runPackets();
-			assertEquals(new SM_AFTER_TIME_CHECK_4_7_5().getOpcode(), readServerPacket().opcode());
 			ServerPacket timeCheck = readServerPacket();
 			assertEquals(new SM_TIME_CHECK(0).getOpcode(), timeCheck.opcode());
 			timeCheck.body().skipBytes(4); // server up time
