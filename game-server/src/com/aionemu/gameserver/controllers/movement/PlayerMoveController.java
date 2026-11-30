@@ -21,8 +21,13 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	 * the third, or the fourth in fly zones.
 	 */
 	private static final float MIN_FALL_DAMAGE_HEIGHT = 10, LETHAL_FALL_HEIGHT = 50, MAX_MIDAIR_FALL_HEIGHT = 50, MAX_MIDAIR_FALL_HEIGHT_IN_FLY_ZONE = 100;
-	/** The client flies a jump with twice the gravity of a fall on foot. */
-	private static final float JUMP_GRAVITY = 19.62f;
+	/**
+	 * The client flies the arc of a jump with this downward acceleration, until the character is back at the height it took off from. A jump over
+	 * lower ground goes on from there as an ordinary fall, at the speed the arc ended with.
+	 */
+	private static final float JUMP_GRAVITY = 22;
+	/** Downward acceleration of an ordinary fall on foot. */
+	private static final float FALL_GRAVITY = 9.81f;
 	/** No jump lasts longer than this, a jump which seems to is one whose landing went unreported. */
 	private static final float MAX_JUMP_SECONDS = 3;
 
@@ -201,8 +206,16 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		float seconds = (System.currentTimeMillis() - jumpStartMillis) / 1000f;
 		if (seconds > MAX_JUMP_SECONDS)
 			return null;
-		return new Vector3f(jumpStartX + jumpVelocityX * seconds, jumpStartY + jumpVelocityY * seconds,
-			jumpStartZ + jumpVelocityZ * seconds - JUMP_GRAVITY * seconds * seconds / 2);
+		float arcSeconds = Math.max(0, 2 * jumpVelocityZ / JUMP_GRAVITY); // back at the takeoff height
+		float z;
+		if (seconds <= arcSeconds) {
+			z = jumpStartZ + jumpVelocityZ * seconds - JUMP_GRAVITY * seconds * seconds / 2;
+		} else {
+			float fallSeconds = seconds - arcSeconds;
+			z = jumpStartZ - jumpVelocityZ * fallSeconds - FALL_GRAVITY * fallSeconds * fallSeconds / 2;
+		}
+		// the horizontal speed stays the same all the way, the client has no air drag
+		return new Vector3f(jumpStartX + jumpVelocityX * seconds, jumpStartY + jumpVelocityY * seconds, z);
 	}
 
 	/**
