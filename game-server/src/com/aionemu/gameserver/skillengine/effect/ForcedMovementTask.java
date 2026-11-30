@@ -35,6 +35,10 @@ abstract class ForcedMovementTask implements Runnable {
 	private static final float MAX_WALK_CLIMB = 1.5f;
 	/** How deep below the top of the walk rays the ground is looked for: a real track descends far less, deeper than that is a hole in the data. */
 	private static final float WALK_RAY_DEPTH = 32;
+	/** A shorter step than this is not worth taking, the next attempt in another direction may do better. */
+	private static final float MIN_SHORT_STEP = 1;
+	/** Tangent of the steepest ground a shortened step crosses or ends on, 45°: below the 44-46° at which the client starts to slide him. */
+	private static final float MAX_SHORT_STEP_SLOPE = 1;
 
 	protected final Creature effected;
 	/** Only a player can be left in the air or on a slope, the server walks everyone else along ground it found itself. */
@@ -139,6 +143,9 @@ abstract class ForcedMovementTask implements Runnable {
 	protected boolean step(byte baseHeading, byte[] deviations) {
 		// exactly one interval worth of running, so the creature arrives just as the next step is issued
 		float stepDistance = effected.getGameStats().getMovementSpeedFloat() * stepInterval / 1000f;
+		Vector3f shortStep = null;
+		byte shortStepHeading = 0;
+		float shortStepLength = 0;
 		for (byte deviation : deviations) {
 			byte heading = (byte) ((baseHeading + Rnd.get(-deviation, deviation) + 120) % 120);
 			double radians = Math.toRadians(PositionUtil.convertHeadingToAngle(heading));
@@ -147,18 +154,86 @@ abstract class ForcedMovementTask implements Runnable {
 			if (effected.isFlying() && !effected.getWorldMapInstance().isInsideFlyZone(x, y, effected.getZ()))
 				return false;
 			Vector3f destination = findStepDestination(x, y);
-			if (destination == null)
+			if (destination == null) {
+				if (effected instanceof Player) {
+					Vector3f partial = findShortStepDestination(x, y);
+					float length = partial == null ? 0 : (float) PositionUtil.getDistance(effected.getX(), effected.getY(), partial.getX(), partial.getY());
+					if (length > shortStepLength) {
+						shortStep = partial;
+						shortStepHeading = heading;
+						shortStepLength = length;
+					}
+				}
 				continue;
-			if (effected instanceof Npc npc) {
-				npc.getMoveController().moveToPoint(destination.getX(), destination.getY(), destination.getZ());
-			} else {
-				effected.getMoveController().setNewDirection(destination.getX(), destination.getY(), destination.getZ(), heading);
-				effected.getMoveController().startMovingToDestination();
 			}
-			ticksUntilResync = ticksPerStep;
+			moveTo(destination, heading);
+			return true;
+		}
+		if (shortStep != null) {
+			moveTo(shortStep, shortStepHeading);
 			return true;
 		}
 		return false;
+	}
+
+	private void moveTo(Vector3f destination, byte heading) {
+		if (effected instanceof Npc npc) {
+			npc.getMoveController().moveToPoint(destination.getX(), destination.getY(), destination.getZ());
+		} else {
+			effected.getMoveController().setNewDirection(destination.getX(), destination.getY(), destination.getZ(), heading);
+			effected.getMoveController().startMovingToDestination();
+		}
+		ticksUntilResync = ticksPerStep;
+	}
+
+	/**
+	 * Where a player goes when no full step in a direction is possible: the farthest point on the way to it that a full step could end at, and on
+	 * ground he can stand on all the way. Retail does not do this: its step is always the full second of running or nothing, so a feared player on a
+	 * plateau whose ground falls away within that distance stands still for the whole fear, which at a high speed is the case almost anywhere. Here
+	 * he runs as far as the ground lets him, and stops at an edge or at the top of a slope he would slide down, never beyond: every point of the way
+	 * is ground no steeper than 45°, no point drops more than that slope below the one before, and the end passes the checks of a full step.
+	 *
+	 * @return The point, at least {@link #MIN_SHORT_STEP} away, or null if there is none.
+	 */
+	private Vector3f findShortStepDestination(float x, float y) {
+		if (effected.isFlying() || GeoDataConfig.MODE != GeoDataConfig.Mode.ON)
+			return null;
+		GeoService geo = GeoService.getInstance();
+		float fromX = effected.getX(), fromY = effected.getY(), fromZ = effected.getZ();
+		float distance = (float) PositionUtil.getDistance(fromX, fromY, x, y);
+		float width = getBodyWidth();
+		if (distance < MIN_SHORT_STEP)
+			return null;
+		float incX = (x - fromX) * width / distance;
+		float incY = (y - fromY) * width / distance;
+		Vector3f prev = new Vector3f(fromX, fromY, fromZ);
+		Vector3f farthest = null;
+		for (float walked = width; walked <= distance; walked += width) {
+			float nextX = prev.getX() + incX, nextY = prev.getY() + incY;
+			float groundZ = geo.getZ(effected.getWorldId(), nextX, nextY, prev.getZ() + MAX_WALK_CLIMB, prev.getZ() - width * MAX_SHORT_STEP_SLOPE,
+				effected.getInstanceId());
+			if (Float.isNaN(groundZ))
+				break; // an edge, or ground falling away steeper than he could stand on
+			Vector3f next = new Vector3f(nextX, nextY, groundZ);
+			if (isBodySegmentBlocked(prev.getX(), prev.getY(), prev.getZ(), next) || !isStandable(next))
+				break;
+			prev = next;
+			if (walked >= MIN_SHORT_STEP && Math.abs(groundZ - fromZ) < MAX_STEP_HEIGHT_DIFFERENCE)
+				farthest = next;
+		}
+		return farthest != null && isCapsuleClear(farthest) ? farthest : null;
+	}
+
+	/**
+	 * @return True if the face under the point is no steeper than {@link #MAX_SHORT_STEP_SLOPE}, so he stays standing there.
+	 */
+	private boolean isStandable(Vector3f point) {
+		Vector3f normal = GeoService.getInstance().getSurfaceNormal(effected.getWorldId(), point.getX(), point.getY(), point.getZ() + 0.5f,
+			point.getZ() - 0.5f, effected.getInstanceId());
+		if (normal == null || normal.getZ() <= 0)
+			return false;
+		float horizontal = (float) Math.sqrt(normal.getX() * normal.getX() + normal.getY() * normal.getY());
+		return horizontal / normal.getZ() <= MAX_SHORT_STEP_SLOPE;
 	}
 
 	/**
