@@ -1,13 +1,10 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LEGION_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.LegionService;
@@ -30,10 +27,6 @@ public class CM_LEGION extends AionClientPacket {
 	private String newNickname;
 	private String announcement;
 	private String newSelfIntro;
-
-	public CM_LEGION(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

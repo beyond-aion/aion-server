@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.item.ItemMoveService;
 
 /**
@@ -16,10 +13,6 @@ public class CM_REPLACE_ITEM extends AionClientPacket {
 	private int sourceItemObjId;
 	private byte replaceStorageType;
 	private int replaceItemObjId;
-
-	public CM_REPLACE_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

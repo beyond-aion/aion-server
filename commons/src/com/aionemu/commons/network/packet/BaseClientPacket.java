@@ -1,11 +1,13 @@
 package com.aionemu.commons.network.packet;
 
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.commons.network.netty.NettyConnection;
 import com.aionemu.commons.utils.NetworkUtils;
 
 import io.netty.buffer.ByteBuf;
@@ -17,9 +19,10 @@ import io.netty.buffer.ByteBuf;
  * @param <T>
  *          connection - owner of this client packet.
  */
-public abstract class BaseClientPacket<T> extends BasePacket implements Runnable {
+public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends BasePacket implements Runnable {
 
 	private static final Logger log = LoggerFactory.getLogger(BaseClientPacket.class);
+	private static final Map<Class<? extends BaseClientPacket<?>>, PacketRegistration> registrations = new ConcurrentHashMap<>();
 	// by class, since the servers' protocols share opcodes: a warning about one packet must not silence those of another
 	private static final Set<Class<?>> partiallyReadPackets = ConcurrentHashMap.newKeySet();
 	private static final Set<Class<?>> tooShortPackets = ConcurrentHashMap.newKeySet();
@@ -28,33 +31,15 @@ public abstract class BaseClientPacket<T> extends BasePacket implements Runnable
 	 */
 	private T client;
 	/**
-	 * Buffer that contains this packet data. The packet lets go of it after {@link #read()}, because the network layer releases it.
+	 * Buffer that contains this packet data. It is only set while the packet is being read.
 	 */
-	private ByteBuf buf;
+	protected ByteBuf buf;
 
 	/**
-	 * Constructs a new client packet with specified id. The buffer must be later set with setBuffer method.
-	 *
-	 * @param opcode
-	 *          packet opcode.
+	 * Constructs a new client packet, looking up its opcode by class (registered via {@link #register(int, Class, Set)}).
 	 */
-	public BaseClientPacket(int opcode) {
-		this(opcode, null, null);
-	}
-
-	public BaseClientPacket(int opcode, ByteBuf buf, T connection) {
-		super(opcode);
-		this.buf = buf;
-		this.client = connection;
-	}
-
-	/**
-	 * Attach the data buffer to this packet.
-	 *
-	 * @param buf
-	 */
-	public void setBuffer(ByteBuf buf) {
-		this.buf = buf;
+	protected BaseClientPacket() {
+		super(BaseClientPacket::getOpcode);
 	}
 
 	/**
@@ -71,7 +56,8 @@ public abstract class BaseClientPacket<T> extends BasePacket implements Runnable
 	 *
 	 * @return <code>true</code> if reading was successful, otherwise <code>false</code>
 	 */
-	public final boolean read() {
+	public final boolean read(ByteBuf buffer) {
+		buf = buffer;
 		int startPos = buf.readerIndex();
 		try {
 			readImpl();
@@ -214,10 +200,60 @@ public abstract class BaseClientPacket<T> extends BasePacket implements Runnable
 	 */
 	protected abstract void runImpl();
 
+	@Override
+	public final void run() {
+		try {
+			if (isValid()) // run only if packet is still valid (connection state didn't change while queued)
+				runImpl();
+		} catch (Throwable e) {
+			log.error("Could not execute {} from {}", this, client, e);
+		}
+	}
+
+	/**
+	 * Send new AionServerPacket to connection that is owner of this packet. This method is equivalent to: getConnection().sendPacket(msg);
+	 */
+	@SuppressWarnings("unchecked")
+	protected final void sendPacket(BaseServerPacket<T> msg) {
+		((NettyConnection<BaseServerPacket<T>, ?>) client).sendPacket(msg);
+	}
+
 	/**
 	 * @return Connection that is owner of this packet.
 	 */
 	public final T getConnection() {
 		return client;
 	}
+
+	/**
+	 * @return True if packet is still valid for its connection and should be processed.
+	 */
+	@SuppressWarnings("unchecked")
+	public final boolean isValid() {
+		return isValid((Class<? extends BaseClientPacket<T>>) getClass(), client);
+	}
+
+	static <P extends BaseClientPacket<C>, C extends NettyConnection<?, ?>> boolean isValid(Class<? extends P> packetClass, C client) {
+		return getRegistration(packetClass).validStates().contains(client.getState());
+	}
+
+	private static int getOpcode(Class<?> packetClass) {
+		return getRegistration(packetClass).opcode();
+	}
+
+	protected static void register(int opcode, Class<? extends BaseClientPacket<?>> packetClass, Set<? extends Enum<?>> validStates) {
+		PacketRegistration registration = new PacketRegistration(opcode, validStates);
+		PacketRegistration existing = registrations.putIfAbsent(packetClass, registration);
+		if (existing != null && !existing.equals(registration))
+			throw new IllegalArgumentException(packetClass + " is already registered with " + existing);
+	}
+
+	private static PacketRegistration getRegistration(Class<?> packetClass) {
+		PacketRegistration registration = registrations.get(packetClass);
+		if (registration == null)
+			throw new IllegalArgumentException(packetClass + " is not registered");
+		return registration;
+	}
+
+	private record PacketRegistration(int opcode, Set<? extends Enum<?>> validStates) {}
 }

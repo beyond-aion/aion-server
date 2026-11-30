@@ -1,13 +1,10 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
@@ -34,15 +31,6 @@ public class CM_CHAT_MESSAGE_WHISPER extends AionClientPacket {
 	 * Message text
 	 */
 	private String message;
-
-	/**
-	 * Constructs new client packet instance.
-	 * 
-	 * @param opcode
-	 */
-	public CM_CHAT_MESSAGE_WHISPER(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	/**
 	 * Read message

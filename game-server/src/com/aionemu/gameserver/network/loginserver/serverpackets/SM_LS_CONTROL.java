@@ -12,7 +12,6 @@ public class SM_LS_CONTROL extends LsServerPacket {
 	private final int type, param, accountId, adminId;
 
 	public SM_LS_CONTROL(int type, int param, Player player, Player admin) {
-		super(0x05);
 		this.type = type;
 		this.param = param;
 		this.accountId = player.getAccount().getId();

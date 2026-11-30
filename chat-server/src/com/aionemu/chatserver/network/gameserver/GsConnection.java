@@ -15,29 +15,22 @@ import io.netty.util.concurrent.EventExecutor;
 /**
  * @author KID
  */
-public class GsConnection extends NettyConnection<GsServerPacket> {
+public class GsConnection extends NettyConnection<GsServerPacket, GsConnection.State> {
 
 	private static final Logger log = LoggerFactory.getLogger(GsConnection.class);
 
-	private volatile GameServerConnectionState state = GameServerConnectionState.CONNECTED;
-
-	public enum GameServerConnectionState {
+	public enum State {
 		CONNECTED,
 		AUTHED
 	}
 
 	public GsConnection(Channel channel, EventExecutor packetExecutor) {
-		super(channel, packetExecutor);
+		super(channel, packetExecutor, State.CONNECTED);
 	}
 
 	@Override
 	protected BaseClientPacket<?> createPacket(ByteBuf data) {
 		return GsPacketHandlerFactory.handle(data, this);
-	}
-
-	@Override
-	protected void writePacket(GsServerPacket packet, ByteBuf buffer) {
-		packet.write(this, buffer);
 	}
 
 	@Override
@@ -60,26 +53,18 @@ public class GsConnection extends NettyConnection<GsServerPacket> {
 
 	@Override
 	protected void onDisconnect() {
-		if (state == GameServerConnectionState.AUTHED)
+		if (isAuthenticated())
 			GameServerService.getInstance().setOffline(this);
 	}
 
 	@Override
 	protected boolean isAuthenticated() {
-		return state == GameServerConnectionState.AUTHED;
+		return getState() == State.AUTHED;
 	}
 
 	@Override
 	protected long getAuthTimeoutMillis() {
 		return 30_000;
-	}
-
-	public GameServerConnectionState getState() {
-		return state;
-	}
-
-	public void setState(GameServerConnectionState state) {
-		this.state = state;
 	}
 
 	@Override

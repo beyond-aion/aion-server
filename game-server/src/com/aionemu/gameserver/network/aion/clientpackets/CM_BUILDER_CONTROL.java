@@ -1,9 +1,5 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
-import com.aionemu.gameserver.network.aion.AionConnection.State;
-
 /**
  * Sent in the following cases:<br>
  * - Clicking buttons in the GM Panel (Shift + F1) if "Builder control (///)" is selected in the settings tab of the GM Dialog (Shift + G)<br>
@@ -14,7 +10,4 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
  */
 public class CM_BUILDER_CONTROL extends AbstractGmCommandPacket {
 
-	public CM_BUILDER_CONTROL(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 }

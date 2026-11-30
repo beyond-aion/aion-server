@@ -1,9 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_VERSION_CHECK;
 import com.aionemu.gameserver.services.event.EventService;
 
@@ -23,10 +20,6 @@ public class CM_VERSION_CHECK extends AionClientPacket {
 	private int windowsSubVersion;
 	@SuppressWarnings("unused")
 	private int liteInfo;
-
-	public CM_VERSION_CHECK(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

@@ -19,7 +19,6 @@ public class SM_PLAYER_AUTH_RESPONSE extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(1);
 		writeD(playerId);
 		writeC(token.length);
 		writeB(token);

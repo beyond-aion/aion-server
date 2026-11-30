@@ -1,5 +1,11 @@
 package com.aionemu.commons.network.packet;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.netty.buffer.ByteBuf;
 
 /**
@@ -7,7 +13,10 @@ import io.netty.buffer.ByteBuf;
  *
  * @author -Nemesiss-
  */
-public abstract class BaseServerPacket extends BasePacket {
+public abstract class BaseServerPacket<C> extends BasePacket {
+
+	private static final Map<Class<? extends BaseServerPacket<?>>, Integer> opcodes = new ConcurrentHashMap<>();
+	private static final Map<Class<?>, Set<Integer>> registeredOpcodesByProtocol = new HashMap<>();
 
 	/**
 	 * Buffer this packet is being written to. It is only set while the packet is being written.
@@ -15,99 +24,85 @@ public abstract class BaseServerPacket extends BasePacket {
 	protected ByteBuf buf;
 
 	/**
-	 * Constructs a new server packet.<br>
-	 * If this constructor was used, then {@link #setOpcode(int)} must be called
+	 * Constructs a new server packet, looking up its opcode by class (registered via {@link #register(int, Class)}).
 	 */
 	protected BaseServerPacket() {
-		super();
+		super(BaseServerPacket::getOpcode);
+	}
+
+	private static int getOpcode(Class<?> packetClass) {
+		Integer opcode = opcodes.get(packetClass);
+		if (opcode == null)
+			throw new IllegalArgumentException("There is no opcode for " + packetClass + " registered");
+		return opcode;
+	}
+
+	private static Class<?> protocolRoot(Class<?> packetClass) {
+		Class<?> root = packetClass;
+		while (root.getSuperclass() != null && root.getSuperclass() != BaseServerPacket.class)
+			root = root.getSuperclass();
+		return root;
+	}
+
+	protected static synchronized void register(int opcode, Class<? extends BaseServerPacket<?>> packetClass) {
+		if (opcodes.containsKey(packetClass))
+			throw new IllegalArgumentException(packetClass + " is already registered");
+		if (!registeredOpcodesByProtocol.computeIfAbsent(protocolRoot(packetClass), _ -> new HashSet<>()).add(opcode))
+			throw new IllegalArgumentException("Opcode " + opcode + " is already registered");
+		opcodes.put(packetClass, opcode);
 	}
 
 	/**
-	 * Constructs a new server packet with specified id.
-	 *
-	 * @param opCode
-	 *          packet opcode.
+	 * Write this packet data for given connection to the end of the buffer, including its size header and opcode.
 	 */
-	protected BaseServerPacket(int opCode) {
-		super(opCode);
+	public final void write(C con, ByteBuf buffer) {
+		buf = buffer;
+		try {
+			int start = buf.writerIndex();
+			buf.writeShortLE(0);
+			writeOpcode();
+			writeImpl(con);
+			buf.setShortLE(start, buf.writerIndex() - start);
+		} finally {
+			buf = null;
+		}
 	}
 
-	/**
-	 * @param buf
-	 *          the buf to set
-	 */
-	public void setBuf(ByteBuf buf) {
-		this.buf = buf;
+	protected void writeOpcode() {
+		writeC(getOpcode());
 	}
 
-	/**
-	 * Write int to buffer.
-	 *
-	 * @param value
-	 */
+	protected void writeImpl(C con) {
+	}
+
 	protected final void writeD(int value) {
 		buf.writeIntLE(value);
 	}
 
-	/**
-	 * Write short to buffer.
-	 *
-	 * @param value
-	 */
 	protected final void writeH(int value) {
 		buf.writeShortLE(value);
 	}
 
-	/**
-	 * Write byte to buffer.
-	 *
-	 * @param value
-	 */
 	protected final void writeC(int value) {
 		buf.writeByte(value);
 	}
 
-	/**
-	 * Write byte to buffer.
-	 *
-	 * @param value
-	 */
 	protected final void writeC(byte value) {
 		buf.writeByte(value);
 	}
 
-	/**
-	 * Write double to buffer.
-	 *
-	 * @param value
-	 */
 	protected final void writeDF(double value) {
 		buf.writeDoubleLE(value);
 	}
 
-	/**
-	 * Write float to buffer.
-	 *
-	 * @param value
-	 */
 	protected final void writeF(float value) {
 		buf.writeFloatLE(value);
 	}
 
-	/**
-	 * Write long to buffer.
-	 *
-	 * @param value
-	 */
 	protected final void writeQ(long value) {
 		buf.writeLongLE(value);
 	}
 
-	/**
-	 * Write String to buffer
-	 *
-	 * @param text
-	 */
 	protected final void writeS(String text) {
 		if (text != null) {
 			final int len = text.length();
@@ -117,11 +112,6 @@ public abstract class BaseServerPacket extends BasePacket {
 		buf.writeShortLE(0);
 	}
 
-	/**
-	 * Write byte array to buffer.
-	 *
-	 * @param data
-	 */
 	protected final void writeB(byte[] data) {
 		buf.writeBytes(data);
 	}

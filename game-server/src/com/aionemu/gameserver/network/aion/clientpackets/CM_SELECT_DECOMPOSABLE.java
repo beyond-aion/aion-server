@@ -1,7 +1,5 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -10,7 +8,6 @@ import com.aionemu.gameserver.model.templates.item.DecomposableItem;
 import com.aionemu.gameserver.model.templates.item.DecomposableSet;
 import com.aionemu.gameserver.model.templates.item.DecomposedItem;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SELECT_DECOMPOSABLE_RESULT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -28,10 +25,6 @@ public class CM_SELECT_DECOMPOSABLE extends AionClientPacket {
 
 	private int objectId;
 	private int index;
-
-	public CM_SELECT_DECOMPOSABLE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

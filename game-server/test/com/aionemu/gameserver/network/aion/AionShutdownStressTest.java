@@ -99,13 +99,7 @@ public class AionShutdownStressTest {
 					for (int s = 0; s < 4; s++) {
 						senders.execute(() -> {
 							for (int p = 0; p < PACKETS / 4; p++) {
-								AionTransportStressTest.StressPacket packet = new AionTransportStressTest.StressPacket(0, p) {
-
-									@Override
-									protected void writeImpl(AionConnection con) {
-										writeB(new byte[4000]);
-									}
-								};
+								AionServerPacket packet = new DummyPacket();
 								for (AionConnection c : connections)
 									c.sendPacket(packet);
 							}
@@ -131,6 +125,18 @@ public class AionShutdownStressTest {
 				if (!server.isShuttingDown())
 					server.shutdown();
 			}
+		}
+	}
+
+	private static class DummyPacket extends AionServerPacket {
+
+		static {
+			register(997, DummyPacket.class);
+		}
+
+		@Override
+		protected void writeImpl(AionConnection con) {
+			writeB(new byte[4000]);
 		}
 	}
 }

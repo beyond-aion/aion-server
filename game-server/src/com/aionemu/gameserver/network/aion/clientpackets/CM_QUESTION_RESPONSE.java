@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.ExchangeService;
 
 /**
@@ -18,10 +15,6 @@ public class CM_QUESTION_RESPONSE extends AionClientPacket {
 	private int response;
 	@SuppressWarnings("unused")
 	private int senderid;
-
-	public CM_QUESTION_RESPONSE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

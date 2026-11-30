@@ -9,11 +9,10 @@ import com.aionemu.gameserver.network.loginserver.LsServerPacket;
  */
 public class SM_CHANGE_ALLOWED_HDD_SERIAL extends LsServerPacket {
 
-	private int accountId;
-	private String hddSerial;
+	private final int accountId;
+	private final String hddSerial;
 
 	public SM_CHANGE_ALLOWED_HDD_SERIAL(Account playerAccount) {
-		super(11);
 		this.accountId = playerAccount.getId();
 		this.hddSerial = playerAccount.getAllowedHddSerial();
 	}

@@ -1,14 +1,11 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.player.FriendList.Status;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_FRIEND_STATUS;
 
 /**
@@ -19,12 +16,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_FRIEND_STATUS;
 public class CM_FRIEND_STATUS extends AionClientPacket {
 
 	private final Logger log = LoggerFactory.getLogger(CM_FRIEND_STATUS.class);
-	// The users new status
 	private byte status;
-
-	public CM_FRIEND_STATUS(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

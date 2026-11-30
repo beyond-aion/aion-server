@@ -1,42 +1,31 @@
 package com.aionemu.chatserver.network.factories;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.aionemu.chatserver.network.gameserver.GsClientPacket;
 import com.aionemu.chatserver.network.gameserver.GsConnection;
-import com.aionemu.chatserver.network.gameserver.GsConnection.GameServerConnectionState;
+import com.aionemu.chatserver.network.gameserver.GsConnection.State;
 import com.aionemu.chatserver.network.gameserver.clientpackets.CM_CS_AUTH;
 import com.aionemu.chatserver.network.gameserver.clientpackets.CM_PLAYER_AUTH;
 import com.aionemu.chatserver.network.gameserver.clientpackets.CM_PLAYER_GAG;
 import com.aionemu.chatserver.network.gameserver.clientpackets.CM_PLAYER_LOGOUT;
+import com.aionemu.commons.network.packet.ClientPacketFactory;
 
 import io.netty.buffer.ByteBuf;
 
 /**
  * @author -Nemesiss-
  */
-public class GsPacketHandlerFactory {
+public class GsPacketHandlerFactory extends ClientPacketFactory<GsConnection, GsClientPacket> {
 
-	private static final Logger log = LoggerFactory.getLogger(GsPacketHandlerFactory.class);
+	private static final GsPacketHandlerFactory INSTANCE = new GsPacketHandlerFactory();
+
+	private GsPacketHandlerFactory() {
+		register(0, CM_CS_AUTH.class, State.CONNECTED);
+		register(1, CM_PLAYER_AUTH.class, State.AUTHED);
+		register(2, CM_PLAYER_LOGOUT.class, State.AUTHED);
+		register(3, CM_PLAYER_GAG.class, State.AUTHED);
+	}
 
 	public static GsClientPacket handle(ByteBuf data, GsConnection client) {
-		GameServerConnectionState state = client.getState();
-		int opcode = data.readUnsignedByte();
-		GsClientPacket packet = switch (state) {
-			case CONNECTED -> switch (opcode) {
-				case 0x00 -> new CM_CS_AUTH(data, client, opcode);
-				default -> null;
-			};
-			case AUTHED -> switch (opcode) {
-				case 0x01 -> new CM_PLAYER_AUTH(data, client, opcode);
-				case 0x02 -> new CM_PLAYER_LOGOUT(data, client, opcode);
-				case 0x03 -> new CM_PLAYER_GAG(data, client, opcode);
-				default -> null;
-			};
-		};
-		if (packet == null)
-			log.warn("Unknown packet received from Game Server: {} state {}", "0x%02X".formatted(opcode), state);
-		return packet;
+		return INSTANCE.createPacket(data, client);
 	}
 }

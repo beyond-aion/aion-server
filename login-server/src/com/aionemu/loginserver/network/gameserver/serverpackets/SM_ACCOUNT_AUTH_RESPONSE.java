@@ -41,7 +41,6 @@ public class SM_ACCOUNT_AUTH_RESPONSE extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(1);
 		writeD(accountId);
 		writeC(ok ? 1 : 0);
 		if (ok) {
