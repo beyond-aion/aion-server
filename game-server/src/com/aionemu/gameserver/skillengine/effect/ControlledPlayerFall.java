@@ -84,6 +84,13 @@ final class ControlledPlayerFall {
 	 * with his feet this far below, and holds him there until his middle is farther out than the radius.
 	 */
 	private static final float COLLIDER_BOTTOM = 0.5f;
+	/**
+	 * Ground steeper than this (its tangent, 51.7°) holds no character on it at all. The client finds the ground under his centre, while his cylinder
+	 * rests on the slope by the rim of its bottom, so his feet hang above that ground by radius * tan - 0.5: from here on by more than the
+	 * hundredth of the collider that still counts as standing. He is in the air there, and the ground neither slows him down nor pushes him: he
+	 * slides down it without friction, speeding up by g * sin.
+	 */
+	private static final float AIRBORNE_SLOPE = (COLLIDER_BOTTOM + MAX_GROUND_DISTANCE) / COLLIDER_RADIUS;
 	/** How far apart in height the edge and the bottom of the cylinder may be when checking whether he still hangs on it. */
 	private static final float LEDGE_TOLERANCE = 0.05f;
 	/** How long after his last own move packet his position counts as one the server walked him to. */
@@ -313,7 +320,8 @@ final class ControlledPlayerFall {
 	/**
 	 * Slides him down ground he cannot stand on. The client does this on its own, and while it does, the server side position stays up on the slope,
 	 * which is the same desync as a target hanging in the air. To the client he is in the air all the way down, so the slide counts as a fall, and the
-	 * height it ends below where he started falling is what hurts him. The slide does not speed up, see {@link #SLIDE_PUSH}.
+	 * height it ends below where he started falling is what hurts him. Up to {@link #AIRBORNE_SLOPE} the slide does not speed up, see
+	 * {@link #SLIDE_PUSH}, beyond it it does.
 	 */
 	private State slide(float groundZ) {
 		if (!sliding) {
@@ -324,8 +332,13 @@ final class ControlledPlayerFall {
 				stopStep(); // the step which is still running would fight the slide for the position
 		}
 		double inclination = Math.atan(slope);
-		slideSpeed = SLIDE_PUSH * (float) Math.sin(inclination); // horizontal
-		float distance = slideSpeed * TICK_SECONDS;
+		float sin = (float) Math.sin(inclination), cos = (float) Math.cos(inclination);
+		float steadySpeed = SLIDE_PUSH * sin / cos; // along the slope
+		if (slope > AIRBORNE_SLOPE)
+			slideSpeed = Math.max(slideSpeed, steadySpeed) + GRAVITY * sin * TICK_SECONDS;
+		else // the ground takes any speed beyond the steady one within a fraction of a tick
+			slideSpeed = steadySpeed;
+		float distance = slideSpeed * cos * TICK_SECONDS; // horizontal
 		Move move = moveDownhill(groundZ, distance);
 		float edgeX = player.getX() + downhillX * distance, edgeY = player.getY() + downhillY * distance, edgeZ = player.getZ() - distance * slope;
 		// nothing at all below the edge is a crack in our data rather than a cliff, and he must not fall through the world
@@ -340,7 +353,7 @@ final class ControlledPlayerFall {
 			}
 			case NO_GROUND -> { // the ground drops away under him, and he goes on falling from the edge
 				World.getInstance().updatePosition(player, edgeX, edgeY, edgeZ, player.getHeading());
-				fallSpeed = slideSpeed * slope; // how fast he was coming down the slope
+				fallSpeed = slideSpeed * sin; // how fast he was coming down the slope
 				stopSliding();
 				falling = true;
 				mayHang = false; // he slides off with speed, past the edge
