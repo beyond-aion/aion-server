@@ -1,9 +1,10 @@
 package com.aionemu.gameserver.services.reward;
 
-import java.awt.Color;
+import java.awt.*;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.*;
+import java.util.List;
 
 import com.aionemu.gameserver.configs.main.EventsConfig;
 import com.aionemu.gameserver.dao.AdventDAO;
@@ -26,37 +27,35 @@ public class AdventService {
 	private final Map<Integer, List<RewardItem>> rewards = new HashMap<>();
 
 	private AdventService() {
-		addReward(1, 170190034, 1); // [Event] Solorius Cake
-		addReward(2, 125040166, 1); // Solorius Hairpin/Top Hat
-		addReward(3, 186000237, 1000); // Ancient Coin
-		addReward(4, 188051879, 1); // Solorius Furniture Set Box
-		addReward(5, 166100011, 600); // Greater Supplements (Mythic)
+		addReward(1, 160010201, 25); // [Event] Solorius Cookie
+		addReward(2, 125040213, 1); // Solorius Pompom Tuque
+		addReward(3, 186000409, 100); // Daeva's Respite Coin
+		addReward(4, 166020003, 10); // [Event] Empyrean Lord's Enchantment Stone (omega)
+		addReward(5, 188051879, 1); // Solorius Furniture Set Box
 		addReward(6, 190020236, 1); // Mini Hyperion Egg (30 days)
-		addReward(7, 188051297, 1); // 12 Solorius Inquin Form Candy (Elyos)
-		addReward(7, 188051298, 1); // 12 Solorius Inquin Form Candy (Asmodians)
-		addReward(8, 166020003, 10); // [Event] Omega Enchantment Stone
-		addReward(9, 170390016, 1); // Solorius Garden Tree (Elyos)
-		addReward(9, 170395016, 1); // Solorius Garden Tree (Asmodians)
-		addReward(10, 160010201, 25); // [Event] Solorius Cookie
-		addReward(11, 162001057, 5); // Tea of Repose - 100% Recovery
-		addReward(12, 188050004, 5); // Red Solorius Stocking (Elyos)
-		addReward(12, 188050007, 5); // Red Solorius Stocking (Asmodians)
-		addReward(13, 110900665, 1); // Resplendent Jolly Coat
-		addReward(14, 166030007, 5); // [Event] Tempering Solution
-		addReward(15, 188054014, 5); // [Event] Lunahare Kisk Box
-		addReward(16, 164002167, 25); // [Event] Drana Coffee
-		addReward(17, 188051879, 1); // Solorius Furniture Set Box
-		addReward(18, 188051299, 1); // 12 Solorius Tiger Form Candy (Elyos)
-		addReward(18, 188051300, 1); // 12 Solorius Tiger Form Candy (Asmodians)
-		addReward(19, 186000143, 250); // Kahrun's Symbol
-		addReward(20, 162002018, 20); // [Event] Wormwood Dish
-		addReward(21, 188050006, 5); // Green Solorius Stocking (Elyos)
-		addReward(21, 188050009, 5); // Green Solorius Stocking (Asmodians)
-		addReward(22, 166500005, 5); // [Event] Amplification Stone
-		addReward(23, 160010201, 25); // [Event] Solorius Cookie
-		addReward(24, 190020109, 1); // Solorinerk Egg
-		addReward(24, 188053610, 5); // [Event] Level 70 Composite Manastone Bundle
-		addReward(24, 166150019, 5); // Assured Greater Felicitous Socketing (Mythic)
+		addReward(7, 188051293, 1); // [Event] 12 Solorius Polar Bear Form Candy (Elyos)
+		addReward(7, 188051294, 1); // [Event] 12 Solorius Polar Bear Form Candy (Asmodians)
+		addReward(8, 186000237, 1000); // Ancient Coin
+		addReward(9, 169620072, 2); // AP Boost Charm II - 30%
+		addReward(10, 188050006, 5); // Green Solorius Stocking (Elyos)
+		addReward(10, 188050009, 5); // Green Solorius Stocking (Asmodians)
+		addReward(11, 166500005, 5); // [Event] Amplification Stone
+		addReward(12, 170390117, 1); // Solorius Garden Snowman
+		addReward(13, 188050004, 5); // Red Solorius Stocking (Elyos)
+		addReward(13, 188050007, 5); // Red Solorius Stocking (Asmodians)
+		addReward(14, 188053113, 3); // Ahserion's Flight Ancient Manastone Bundle
+		addReward(15, 188053666, 3); // [Event] Ceramium Medal Box
+		addReward(16, 186000236, 100); // Blood Mark
+		addReward(17, 125045339, 1); // Glowing Rudolph Nose
+		addReward(18, 166030007, 5); // [Event] Tempering Solution
+		addReward(19, 164002167, 25); // [Event] Drana Coffee
+		addReward(20, 171130036, 1); // Cozy Winter Camp Wallpaper
+		addReward(20, 171130040, 1); // Cozy Winter Camp Floor
+		addReward(21, 188053610, 5); // [Event] Level 70 Composite Manastone Bundle
+		addReward(22, 188054014, 10); // [Event] Lunahare Kisk Box
+		addReward(23, 166150019, 5); // Assured Greater Felicitous Socketing (Mythic)
+		addReward(24, 190100128, 1); // Snowkissed Aetherboard
+		addReward(24, 188053109, 1); // Ahserion's Equipment Box
 	}
 
 	private void addReward(int day, int itemId, long itemCount) {
