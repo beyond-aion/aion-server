@@ -118,7 +118,7 @@ public class Terrain {
 		if (results != null) {
 			if (results.shouldInvalidateSlopingSurface() && getMaximumZDiff(p1or4, p2, p3) > HEIGHTMAP_UNIT_SIZE) // height diff >2m means >45° elevation
 				contactPoint.setZ(Float.NaN);
-			results.addCollision(new CollisionResult(contactPoint, distance));
+			results.addCollision(new CollisionResult(contactPoint, distance, CollisionResult.upwardNormal(p1or4, p2, p3)));
 		}
 		return true;
 	}

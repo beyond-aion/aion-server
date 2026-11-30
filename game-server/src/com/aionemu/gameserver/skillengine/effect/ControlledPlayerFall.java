@@ -257,10 +257,21 @@ final class ControlledPlayerFall {
 	}
 
 	/**
-	 * Takes the slope of the ground under him from four samples around his feet. Where a sample finds no ground nearby, the one on the other side
-	 * stands in for it.
+	 * Takes the slope of the ground under him from the normal of the face under his feet, like his client, which judges by the face it stands on.
+	 * Samples around his feet would straddle the edge between two faces next to it and read a slope that none of them has: on a 42° face next to a 47°
+	 * one he stands for his client, but would slide for us. Where the face is not known, four samples around his feet stand in for it.
 	 */
 	private void measureSlope(float groundZ) {
+		Vector3f normal = GeoService.getInstance().getSurfaceNormal(player.getWorldId(), player.getX(), player.getY(), groundZ + SLOPE_PROBE_HEIGHT,
+			groundZ - SLOPE_PROBE_HEIGHT, player.getInstanceId());
+		if (normal != null && normal.getZ() > 0) {
+			float horizontal = (float) Math.sqrt(normal.getX() * normal.getX() + normal.getY() * normal.getY());
+			slope = horizontal / normal.getZ();
+			// the normal leans the way the ground falls
+			downhillX = horizontal == 0 ? 0 : normal.getX() / horizontal;
+			downhillY = horizontal == 0 ? 0 : normal.getY() / horizontal;
+			return;
+		}
 		float riseX = getRise(groundZ, 1, 0);
 		float riseY = getRise(groundZ, 0, 1);
 		slope = (float) Math.sqrt(riseX * riseX + riseY * riseY);
