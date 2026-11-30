@@ -234,6 +234,7 @@ final class ControlledPlayerFall {
 			sliding = true;
 			slideSpeed = 0; // the contact takes the speed of the fall, the slide starts over at its own pace
 			fallSpeed = 0;
+			stopStep(); // see land()
 			player.getController().updateZone();
 			return State.MOVING;
 		}
@@ -420,6 +421,9 @@ final class ControlledPlayerFall {
 
 	private void land(float groundZ) {
 		takeoffZ = Float.NaN;
+		// on touching ground his client heads for the last place we sent him, which lies where the fall started. Wanting to move there, it keeps the
+		// speed of the landing on a steep slope instead of stopping, and slides down it far faster than us; on level ground it walks him back up
+		stopStep();
 		falling = false;
 		fallSpeed = 0;
 		player.getMoveController().stopFalling(groundZ);
