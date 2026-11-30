@@ -179,7 +179,7 @@ public class AionClientPacketFactory extends ClientPacketFactory<AionConnection,
 		register(160, CM_LEGION_UPLOAD_INFO.class, State.IN_GAME); // C_UPLOAD_GUILD_EMBLEM_IMG_BEGIN (UploadGuildEmblemImgBegin)
 		register(161, CM_LEGION_UPLOAD_EMBLEM.class, State.IN_GAME); // C_UPLOAD_GUILD_EMBLEM_IMG_DATA (&LAB_1406317e0)
 		register(162, CM_READ_EXPRESS_MAIL.class, State.IN_GAME); // C_MAIL_POSTMAN (&LAB_14062af30)
-		register(163, CM_SUBZONE_CHANGE.class, State.IN_GAME); // C_ALL_FOG_CLEARED (AllFogClearedPacket)
+		register(163, CM_ALL_FOG_CLEARED.class, State.IN_GAME); // C_ALL_FOG_CLEARED (AllFogClearedPacket)
 		register(164, CM_QUEST_SHARE.class, State.IN_GAME); // C_SHARE_QUEST (ShareQuestPacket)
 		// register(165, ); // C_ADD_BUDDY_ANS (&LAB_140633c60)
 		register(166, CM_BLOCK_ADD.class, State.IN_GAME); // C_ADD_BLOCK (AddBlockPacket)
