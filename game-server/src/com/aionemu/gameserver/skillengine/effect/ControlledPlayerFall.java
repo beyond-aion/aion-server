@@ -71,8 +71,8 @@ final class ControlledPlayerFall {
 	 */
 	private static final float STEEP_PROBE_HEIGHT = 2;
 	/**
-	 * Ground which lies this much deeper next to him than the slope he is on leads there is an edge rather than more of the slope: the steady slide
-	 * carries him off it into a fall, it does not put him down there.
+	 * Ground which lies this much deeper next to him than the slope he creeps down leads there is an edge rather than more of the slope, and he is
+	 * not put down there.
 	 */
 	private static final float MAX_SLIDE_DROP = 0.5f;
 	/** A drop with no ground at all this far below it is a crack in the geo data rather than a cliff, as long as the server is the one moving him. */
@@ -107,6 +107,10 @@ final class ControlledPlayerFall {
 	private float slideSpeed;
 	private float gravity;
 	private float fallSpeed;
+	/** Horizontal speed of the hop he is in down ground too steep to stand on, see {@link #slide(float)}. */
+	private float hopVX, hopVY;
+	/** The hop could not go where it headed, a wall or a crack in our data was in the way. */
+	private boolean hopBlocked;
 
 	ControlledPlayerFall(Player player) {
 		this.player = player;
@@ -200,7 +204,7 @@ final class ControlledPlayerFall {
 	 * packet left him.
 	 */
 	void sendFallArc() {
-		PacketSendUtility.broadcastToSightedPlayers(player, new SM_MOVE(player, MovementMask.ARC_MOVE, new Vector3f(0, 0, -fallSpeed)));
+		PacketSendUtility.broadcastToSightedPlayers(player, new SM_MOVE(player, MovementMask.ARC_MOVE, new Vector3f(hopVX, hopVY, -fallSpeed)));
 	}
 
 	private State fall() {
@@ -209,7 +213,10 @@ final class ControlledPlayerFall {
 		float fallDistance = fallSpeed * TICK_SECONDS + gravity * TICK_SECONDS * TICK_SECONDS / 2;
 		fallSpeed += gravity * TICK_SECONDS;
 		float newZ = player.getZ() - fallDistance;
-		float groundZ = GeoService.getInstance().getZ(player.getWorldId(), player.getX(), player.getY(), player.getZ(), newZ, player.getInstanceId());
+		float topZ = player.getZ();
+		if (hopVX != 0 || hopVY != 0)
+			topZ = hop();
+		float groundZ = GeoService.getInstance().getZ(player.getWorldId(), player.getX(), player.getY(), topZ, newZ, player.getInstanceId());
 		// below the edge he left, the cylinder has nothing left to sit down on
 		if (mayHang && fallTopZ - player.getZ() < 2 * COLLIDER_BOTTOM) {
 			float ledgeZ = findLedge(player.getZ() + COLLIDER_BOTTOM, newZ + COLLIDER_BOTTOM);
@@ -229,15 +236,14 @@ final class ControlledPlayerFall {
 		}
 		World.getInstance().updatePosition(player, player.getX(), player.getY(), groundZ, player.getHeading());
 		measureSlope(groundZ);
-		if (slope > PlayableMoveController.MAX_STANDING_SLOPE) { // the client does not stand him on ground this steep, the fall goes on down it
-			falling = false;
-			sliding = true;
-			slideSpeed = 0; // the contact takes the speed of the fall, the slide starts over at its own pace
-			fallSpeed = 0;
-			stopStep(); // see land()
+		if (slope > PlayableMoveController.MAX_STANDING_SLOPE && !hopBlocked) { // the client does not stand him on ground this steep
+			if (!sliding)
+				stopStep(); // see land()
+			startHop();
 			player.getController().updateZone();
 			return State.MOVING;
 		}
+		stopSliding();
 		land(groundZ);
 		return State.LANDED;
 	}
@@ -314,43 +320,55 @@ final class ControlledPlayerFall {
 	/**
 	 * Slides him down ground he cannot stand on. The client does this on its own, and while it does, the server side position stays up on the slope,
 	 * which is the same desync as a target hanging in the air. To the client he is in the air all the way down, so the slide counts as a fall, and the
-	 * height it ends below where he started falling is what hurts him. The slide does not speed up, see {@link #SLIDE_PUSH}.
+	 * height it ends below where he started falling is what hurts him.
+	 * <p>
+	 * The client does not slide him: every time he touches ground steeper than 46°, it takes all his speed and pushes him off it by the horizontal part
+	 * of its normal, and he falls from there until he touches it again. On a gentle slope the hops are short and add up to a steady creep down it
+	 * (0.75 units a second on 46°), on a face of 70° and more the fall carries him far down before he touches it again, often to its foot.
 	 */
 	private State slide(float groundZ) {
-		if (!sliding) {
-			sliding = true;
-			creeping = false;
-			slideSpeed = 0;
-			if (player.getMoveController().isMovingToDestination())
-				stopStep(); // the step which is still running would fight the slide for the position
-		}
+		if (player.getMoveController().isMovingToDestination())
+			stopStep(); // the step which is still running would fight the slide for the position
+		creeping = false;
+		mayHang = false;
+		gravity = GRAVITY;
+		fallTopZ = player.getZ();
+		startHop();
+		return State.MOVING;
+	}
+
+	/**
+	 * Pushes him off ground too steep to stand on, as his client does when he touches it: no speed left but the horizontal part of its normal.
+	 */
+	private void startHop() {
 		double inclination = Math.atan(slope);
 		slideSpeed = SLIDE_PUSH * (float) Math.sin(inclination); // horizontal
-		float distance = slideSpeed * TICK_SECONDS;
-		Move move = moveDownhill(groundZ, distance);
-		float edgeX = player.getX() + downhillX * distance, edgeY = player.getY() + downhillY * distance, edgeZ = player.getZ() - distance * slope;
-		// nothing at all below the edge is a crack in our data rather than a cliff, and he must not fall through the world
-		if (move == Move.NO_GROUND && Float.isNaN(GeoService.getInstance().getZ(player.getWorldId(), edgeX, edgeY, edgeZ, edgeZ - MIN_SUPPORTED_DROP,
-			player.getInstanceId())))
-			move = Move.BLOCKED;
-		switch (move) {
-			case BLOCKED -> { // he comes to rest against whatever stopped him
-				stopSliding();
-				land(player.getZ());
-				return State.LANDED;
-			}
-			case NO_GROUND -> { // the ground drops away under him, and he goes on falling from the edge
-				World.getInstance().updatePosition(player, edgeX, edgeY, edgeZ, player.getHeading());
-				fallSpeed = slideSpeed * slope; // how fast he was coming down the slope
-				stopSliding();
-				falling = true;
-				mayHang = false; // he slides off with speed, past the edge
-				gravity = GRAVITY;
-				sendFallArc();
-				return State.FALL_STARTED;
-			}
+		hopVX = downhillX * slideSpeed;
+		hopVY = downhillY * slideSpeed;
+		hopBlocked = false;
+		fallSpeed = 0;
+		falling = true;
+		sliding = true;
+	}
+
+	/**
+	 * Carries him one tick along the hop he is in. A wall in the way stops the hop where it stands, and so does a drop with no ground at all below it,
+	 * which is a crack in our data rather than a cliff.
+	 *
+	 * @return The height from where to look for the ground under him.
+	 */
+	private float hop() {
+		GeoService geo = GeoService.getInstance();
+		float newX = player.getX() + hopVX * TICK_SECONDS, newY = player.getY() + hopVY * TICK_SECONDS, z = player.getZ();
+		Vector3f blocked = geo.getClosestCollision(player, newX, newY, z, false, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
+		if (blocked.getX() != newX || blocked.getY() != newY
+			|| Float.isNaN(geo.getZ(player.getWorldId(), newX, newY, z + MAX_GROUND_ABOVE, z - MIN_SUPPORTED_DROP, player.getInstanceId()))) {
+			hopVX = hopVY = 0;
+			hopBlocked = true;
+			return z;
 		}
-		return State.MOVING;
+		World.getInstance().updatePosition(player, newX, newY, z, player.getHeading());
+		return z + MAX_GROUND_ABOVE; // ground at the new place may lie a little above him, he must not drop through it
 	}
 
 	/**
@@ -396,6 +414,8 @@ final class ControlledPlayerFall {
 	private void stopSliding() {
 		sliding = false;
 		slideSpeed = 0;
+		hopVX = hopVY = 0;
+		hopBlocked = false;
 	}
 
 	/**
