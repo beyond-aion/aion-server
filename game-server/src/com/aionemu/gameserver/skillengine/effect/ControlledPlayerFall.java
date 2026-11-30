@@ -3,6 +3,7 @@ package com.aionemu.gameserver.skillengine.effect;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.controllers.movement.PlayableMoveController;
+import com.aionemu.gameserver.controllers.movement.PlayerMoveController;
 import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
@@ -99,6 +100,8 @@ final class ControlledPlayerFall {
 	/** The fall started from a standstill, so he can come to rest on the edge he left, and where it started. */
 	private boolean mayHang;
 	private float fallTopZ;
+	/** Height where he last touched the ground before a jump he is still in, or {@link Float#NaN}. Above it his client drops him faster. */
+	private float takeoffZ = Float.NaN;
 	/** Tangent of the ground under him and the horizontal unit vector pointing down it, as of the last check. */
 	private float slope, downhillX, downhillY;
 	private float slideSpeed;
@@ -115,6 +118,7 @@ final class ControlledPlayerFall {
 	 */
 	void catchUpWithJump() {
 		Vector3f jump = player.getMoveController().getJumpPosition();
+		takeoffZ = player.getMoveController().getJumpStartZ();
 		player.getMoveController().onJumpEnded();
 		if (jump == null || GeoDataConfig.MODE != GeoDataConfig.Mode.ON || player.isFlying())
 			return;
@@ -200,6 +204,8 @@ final class ControlledPlayerFall {
 	}
 
 	private State fall() {
+		// above the height he jumped from, his client keeps pulling him down like the arc of the jump, even though it took all his speed
+		float gravity = this.gravity == GRAVITY && player.getZ() > takeoffZ ? PlayerMoveController.JUMP_GRAVITY : this.gravity;
 		float fallDistance = fallSpeed * TICK_SECONDS + gravity * TICK_SECONDS * TICK_SECONDS / 2;
 		fallSpeed += gravity * TICK_SECONDS;
 		float newZ = player.getZ() - fallDistance;
@@ -413,6 +419,7 @@ final class ControlledPlayerFall {
 	}
 
 	private void land(float groundZ) {
+		takeoffZ = Float.NaN;
 		falling = false;
 		fallSpeed = 0;
 		player.getMoveController().stopFalling(groundZ);

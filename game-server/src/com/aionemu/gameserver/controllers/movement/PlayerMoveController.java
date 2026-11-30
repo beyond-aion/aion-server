@@ -22,10 +22,11 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	 */
 	private static final float MIN_FALL_DAMAGE_HEIGHT = 10, LETHAL_FALL_HEIGHT = 50, MAX_MIDAIR_FALL_HEIGHT = 50, MAX_MIDAIR_FALL_HEIGHT_IN_FLY_ZONE = 100;
 	/**
-	 * The client flies the arc of a jump with this downward acceleration, until the character is back at the height it took off from. A jump over
-	 * lower ground goes on from there as an ordinary fall, at the speed the arc ended with.
+	 * The client pulls a character in the air with this downward acceleration as long as he is above the height where he last touched the ground,
+	 * and with {@link #FALL_GRAVITY} below it. So a jump flies its arc with this back to the takeoff height, and a jump over lower ground goes on
+	 * from there as an ordinary fall, at the speed the arc ended with.
 	 */
-	private static final float JUMP_GRAVITY = 22;
+	public static final float JUMP_GRAVITY = 22;
 	/** Downward acceleration of an ordinary fall on foot. */
 	private static final float FALL_GRAVITY = 9.81f;
 	/** No jump lasts longer than this, a jump which seems to is one whose landing went unreported. */
@@ -191,6 +192,13 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		jumpVelocityX = velocityX;
 		jumpVelocityY = velocityY;
 		jumpVelocityZ = velocityZ;
+	}
+
+	/**
+	 * @return The height the jump he started last took off from, or {@link Float#NaN} if he is not jumping.
+	 */
+	public float getJumpStartZ() {
+		return getJumpPosition() == null ? Float.NaN : jumpStartZ;
 	}
 
 	public void onJumpEnded() {
