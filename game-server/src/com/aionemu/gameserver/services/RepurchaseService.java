@@ -21,10 +21,10 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class RepurchaseService {
 
 	/**
-	 * The store remembers the last ten items sold to it, oldest first, across all merchants and sales; when an eleventh one is sold, the oldest is
-	 * destroyed. The client lists the history in the same order.
+	 * Retail keeps the last ten items sold to a merchant, oldest first, across all merchants and sales, destroying the oldest when an eleventh is
+	 * sold; the client lists the history in the same order. Raised above the retail value on purpose.
 	 */
-	private static final int SELL_HISTORY_SIZE = 10;
+	private static final int SELL_HISTORY_SIZE = 40; // retail: 10
 
 	private final Map<Integer, List<Item>> repurchaseItems = new ConcurrentHashMap<>();
 

@@ -28,7 +28,7 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
  */
 public class CM_BUY_ITEM extends AionClientPacket {
 
-	private static final int MAX_ITEM_ROWS = 200; // retail rejects a packet with more rows (0xC8, error 5051)
+	private static final int MAX_ITEM_ROWS = 200;
 
 	private int sellerObjId;
 	private TradeAction tradeAction;
