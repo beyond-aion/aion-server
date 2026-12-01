@@ -22,9 +22,10 @@ public class RepurchaseService {
 
 	/**
 	 * Retail keeps the last ten items sold to a merchant, oldest first, across all merchants and sales, destroying the oldest when an eleventh is
-	 * sold; the client lists the history in the same order. Raised above the retail value on purpose.
+	 * sold; the client lists the history in the same order. The whole history goes out in one packet, which the client caps at 8192 bytes; an entry
+	 * (name, item blob, price) takes 150-310 bytes, so 25 is what fits. Retail keeps 10.
 	 */
-	private static final int SELL_HISTORY_SIZE = 40; // retail: 10
+	private static final int SELL_HISTORY_SIZE = 25;
 
 	private final Map<Integer, List<Item>> repurchaseItems = new ConcurrentHashMap<>();
 
