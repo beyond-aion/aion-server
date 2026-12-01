@@ -20,20 +20,28 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
  */
 public class RepurchaseService {
 
-	private final Map<Integer, Set<Item>> repurchaseItems = new ConcurrentHashMap<>();
+	/**
+	 * The store remembers the last ten items sold to it, oldest first, across all merchants and sales; when an eleventh one is sold, the oldest is
+	 * destroyed. The client lists the history in the same order.
+	 */
+	private static final int SELL_HISTORY_SIZE = 10;
+
+	private final Map<Integer, List<Item>> repurchaseItems = new ConcurrentHashMap<>();
 
 	private RepurchaseService() {
 	}
 
 	/**
-	 * Publishes sales already saved at {@link StorageType#REPURCHASE}, under the player's item save lock.
+	 * Adds sales already saved at {@link StorageType#REPURCHASE} to the buy-back history and destroys the items that no longer fit, under the
+	 * player's item save lock.
 	 */
 	public void addRepurchaseItems(Player player, List<Item> items) {
-		Set<Item> newItems = ConcurrentHashMap.newKeySet();
-		newItems.addAll(items);
-		Set<Item> oldItems = repurchaseItems.put(player.getObjectId(), newItems);
-		if (oldItems != null) // the shop only remembers the latest sale; older items can no longer be bought back
-			deleteItems(player, oldItems);
+		List<Item> history = new ArrayList<>(repurchaseItems.getOrDefault(player.getObjectId(), List.of()));
+		history.addAll(items);
+		int evictedCount = Math.max(0, history.size() - SELL_HISTORY_SIZE);
+		List<Item> evicted = evictedCount == 0 ? List.of() : new ArrayList<>(history.subList(0, evictedCount));
+		repurchaseItems.put(player.getObjectId(), List.copyOf(history.subList(evictedCount, history.size())));
+		deleteItems(player, evicted);
 	}
 
 	/**
@@ -41,14 +49,14 @@ public class RepurchaseService {
 	 */
 	public void removeRepurchaseItems(Player player) {
 		synchronized (player.getItemSaveLock()) {
-			Set<Item> items = repurchaseItems.remove(player.getObjectId());
+			List<Item> items = repurchaseItems.remove(player.getObjectId());
 			if (items != null)
 				deleteItems(player, items);
 		}
 	}
 
-	public Set<Item> getRepurchaseItems(int playerObjectId) {
-		return repurchaseItems.getOrDefault(playerObjectId, Collections.emptySet());
+	public List<Item> getRepurchaseItems(int playerObjectId) {
+		return repurchaseItems.getOrDefault(playerObjectId, List.of());
 	}
 
 	public boolean canRepurchase(Player player, int itemObjectId) {
@@ -59,12 +67,13 @@ public class RepurchaseService {
 		if (!PlayerRestrictions.canTrade(player))
 			return;
 		synchronized (player.getItemSaveLock()) {
-			Set<Item> items = repurchaseItems.get(player.getObjectId());
-			if (items == null)
+			List<Item> history = repurchaseItems.get(player.getObjectId());
+			if (history == null)
 				return;
+			List<Item> remaining = new ArrayList<>(history);
 			Storage inventory = player.getInventory();
 			for (int itemObjectId : repurchaseList.getRepurchaseItems()) {
-				Item item = items.stream().filter(candidate -> candidate.getObjectId() == itemObjectId).findAny().orElse(null);
+				Item item = remaining.stream().filter(candidate -> candidate.getObjectId() == itemObjectId).findAny().orElse(null);
 				if (item == null)
 					continue;
 				if (inventory.isFull(item.getItemTemplate().getExtraInventoryId())) {
@@ -76,10 +85,13 @@ public class RepurchaseService {
 					continue;
 				}
 
-				items.remove(item);
-				if (!inventory.repurchase(player, item))
-					items.add(item);
+				if (inventory.repurchase(player, item))
+					remaining.remove(item);
 			}
+			if (remaining.isEmpty())
+				repurchaseItems.remove(player.getObjectId());
+			else
+				repurchaseItems.put(player.getObjectId(), List.copyOf(remaining));
 		}
 	}
 
