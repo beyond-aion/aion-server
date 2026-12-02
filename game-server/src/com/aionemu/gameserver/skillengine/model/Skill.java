@@ -61,6 +61,11 @@ public class Skill {
 
 	private static final Logger log = LoggerFactory.getLogger(Skill.class);
 
+	/**
+	 * A player's move this soon after the cast start does not cancel the cast.
+	 */
+	public static final int MOVE_CANCEL_GRACE_MILLIS = 100;
+
 	private final List<Creature> effectedList;
 	private Creature firstTarget;
 	protected final Creature effector;
@@ -319,6 +324,8 @@ public class Skill {
 				effector.getAi().setSubStateIfNot(AISubState.CAST);
 		}
 
+		if (effector instanceof Player && (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM))
+			moveListener.ignoreMovesUntil(castStartTime + MOVE_CANCEL_GRACE_MILLIS);
 		effector.getObserveController().attach(moveListener);
 
 		if (effector instanceof Npc npc) {
