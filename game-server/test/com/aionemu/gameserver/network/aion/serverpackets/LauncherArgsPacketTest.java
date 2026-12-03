@@ -52,6 +52,23 @@ class LauncherArgsPacketTest {
 	}
 
 	@Test
+	void neverEncodesWithoutBase64Padding() {
+		for (int length = 0; length <= 747; length++) {
+			String plaintext = "a".repeat(length);
+			String encoded = SM_LAUNCHER_ARGS.encodeArg(plaintext, ';');
+			assertTrue(encoded.endsWith("="), "length " + length + ": " + encoded);
+			assertTrue(encoded.length() <= 1023, "length " + length);
+			String decoded = SM_LAUNCHER_ARGS.decodeArg(encoded);
+			assertTrue(decoded.startsWith(plaintext) && decoded.substring(length).chars().allMatch(c -> c == ';'), "length " + length + ": " + decoded);
+			assertTrue(decoded.length() - length <= 16, "length " + length);
+		}
+		// 40 characters make 3 blocks, which the client could not decode
+		String cvars = "g_ignoreUICoolTime=0;con_auto_complete=1";
+		assertEquals(cvars + ";;;;", SM_LAUNCHER_ARGS.decodeArg(SM_LAUNCHER_ARGS.encodeArg(cvars, ';')));
+		assertEquals(cvars + "    ", SM_LAUNCHER_ARGS.decodeArg(SM_LAUNCHER_ARGS.encodeArg(cvars)));
+	}
+
+	@Test
 	void serializeChatMessages() {
 		SM_LAUNCHER_ARGS packet = SM_LAUNCHER_ARGS.chatMessages("hello", "world");
 		ByteBuf buffer = Unpooled.buffer(128);

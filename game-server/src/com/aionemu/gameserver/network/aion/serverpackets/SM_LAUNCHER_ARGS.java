@@ -32,7 +32,9 @@ public class SM_LAUNCHER_ARGS extends AionServerPacket {
 
 	private SM_LAUNCHER_ARGS(int mode, List<String> args) {
 		this.mode = mode;
-		this.encodedArgs = args.stream().map(SM_LAUNCHER_ARGS::encodeArg).toList();
+		// the client skips empty cvar entries, and trailing spaces in chat don't show
+		char filler = mode == MODE_SET_CVARS ? ';' : ' ';
+		this.encodedArgs = args.stream().map(arg -> encodeArg(arg, filler)).toList();
 	}
 
 	public static SM_LAUNCHER_ARGS chatMessages(String... messages) {
@@ -89,6 +91,20 @@ public class SM_LAUNCHER_ARGS extends AionServerPacket {
 	}
 
 	public static String encodeArg(String plaintext) {
+		return encodeArg(plaintext, ' ');
+	}
+
+	/**
+	 * The client fails to decode an arg whose base64 form ends without '=' padding (ciphertext of 3, 6, 9... blocks): it reads past
+	 * the end of the string, applies nothing and may crash. Such plaintext is lengthened with the filler until it takes one more block.
+	 */
+	static String encodeArg(String plaintext, char filler) {
+		if (encryptedLength(plaintext.length()) % 3 == 0) {
+			int length = plaintext.length();
+			while (encryptedLength(length) % 3 == 0)
+				length++;
+			plaintext += String.valueOf(filler).repeat(length - plaintext.length());
+		}
 		byte[] raw = plaintext.getBytes(StandardCharsets.ISO_8859_1);
 		int sum = 0;
 		for (byte b : raw)
@@ -105,6 +121,10 @@ public class SM_LAUNCHER_ARGS extends AionServerPacket {
 		if (base64.length() > MAX_PART_BYTES)
 			throw new IllegalArgumentException("Encoded arg exceeds " + MAX_PART_BYTES + " bytes: " + base64.length());
 		return base64;
+	}
+
+	private static int encryptedLength(int plaintextLength) {
+		return (4 + plaintextLength + 1 + 15) & ~15; // payload length, text, checksum
 	}
 
 	public static String decodeArg(String encoded) {
