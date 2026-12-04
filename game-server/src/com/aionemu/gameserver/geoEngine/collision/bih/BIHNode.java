@@ -38,7 +38,6 @@ import java.util.ArrayList;
 
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
-import com.aionemu.gameserver.geoEngine.math.FastMath;
 import com.aionemu.gameserver.geoEngine.math.Matrix4f;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
@@ -211,16 +210,13 @@ public final class BIHNode {
 					// fix invisible walls
 					if (worldSpaceDist > r.limit)
 						continue;
+					Vector3f planeNormal = CollisionResult.upwardNormal(v1, v2, v3);
 					if (results.shouldInvalidateSlopingSurface()) {
-						// taken from https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/geometry-of-a-triangle
-						Vector3f planeNormal = v2.subtractLocal(v1).crossLocal(v3.subtractLocal(v1)).normalizeLocal();
 						double elevationAngleRad = planeNormal.angleBetween(Vector3f.UNIT_Z);
-						if (elevationAngleRad > FastMath.HALF_PI) // convert angle >90-180° to 0-90° range
-							elevationAngleRad = Math.PI - elevationAngleRad;
 						if (elevationAngleRad > results.getSlopingSurfaceAngleRad())
 							tempVarsContactPoint.setZ(Float.NaN);
 					}
-					results.addCollision(new CollisionResult(new Vector3f(tempVarsContactPoint), worldSpaceDist));
+					results.addCollision(new CollisionResult(new Vector3f(tempVarsContactPoint), worldSpaceDist, planeNormal));
 					cols++;
 					if (results.isOnlyFirst())
 						break stackloop;
