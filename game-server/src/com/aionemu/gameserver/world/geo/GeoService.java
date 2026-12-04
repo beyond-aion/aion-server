@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.world.geo;
 
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -7,6 +8,7 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
+import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.geoEngine.GeoWorldLoader;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
@@ -15,6 +17,9 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.models.GeoMap;
+import com.aionemu.gameserver.geoEngine.navigation.BlockedNodes;
+import com.aionemu.gameserver.geoEngine.navigation.NavigationLoader;
+import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -24,6 +29,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldPosition;
 
@@ -33,6 +39,8 @@ import com.aionemu.gameserver.world.WorldPosition;
 public class GeoService implements GameEngine {
 
 	private final Map<Integer, GeoMap> geoMaps = new HashMap<>();
+	private final Map<Integer, Graph> navigationGraphs = new HashMap<>();
+	private final Map<Integer, BlockedNodes> blockedNodes = new HashMap<>();
 
 	@Override
 	public void init() {
@@ -45,6 +53,35 @@ public class GeoService implements GameEngine {
 			}
 		}
 		GeoWorldLoader.load(geoMaps.values());
+		if (GeoDataConfig.NAVIGATION_ENABLE && GeoDataConfig.MODE == Mode.ON) {
+			NavigationLoader.loadMaps(geoMaps.values(), Path.of(GeoDataConfig.NAVIGATION_DIRECTORY)).forEach((worldId, navigation) -> {
+				navigationGraphs.put(worldId, navigation.graph());
+				blockedNodes.put(worldId, new BlockedNodes(navigation.blockedNodes(), (type, id, instanceId) -> isDespawnableActive(worldId, type, id, instanceId),
+					instanceId -> World.getInstance().getWorldMap(worldId).getWorldMapInstance(instanceId) != null));
+			});
+		}
+	}
+
+	/**
+	 * @return The navigation graph of the world, or null if it has none (navigation disabled, or its file is missing or broken).
+	 */
+	public Graph getNavigationGraph(int worldId) {
+		return navigationGraphs.get(worldId);
+	}
+
+	/**
+	 * @return The blocked nodes of the world's navigation graph, or null if it has none.
+	 */
+	public BlockedNodes getBlockedNodes(int worldId) {
+		return blockedNodes.get(worldId);
+	}
+
+	/**
+	 * @return True if the despawnable with the baked type and id is active in the instance, see {@link GeoMap#isDespawnableActive}.
+	 */
+	public boolean isDespawnableActive(int worldId, int type, int id, int instanceId) {
+		GeoMap map = geoMaps.get(worldId);
+		return map != null && map.isDespawnableActive(type, id, instanceId);
 	}
 
 	/**
@@ -181,10 +218,12 @@ public class GeoService implements GameEngine {
 
 	public void spawnPlaceableObject(int worldId, int instanceId, int staticId) {
 		geoMaps.get(worldId).spawnPlaceableObject(instanceId, staticId);
+		invalidateBlockedNodes(worldId, instanceId);
 	}
 
 	public void despawnPlaceableObject(int worldId, int instanceId, int staticId) {
 		geoMaps.get(worldId).despawnPlaceableObject(instanceId, staticId);
+		invalidateBlockedNodes(worldId, instanceId);
 	}
 
 	public void updateTown(Race race, int townId, int level) {
@@ -196,10 +235,41 @@ public class GeoService implements GameEngine {
 
 	public void setHouseDoorState(int worldId, int instanceId, int houseAddress, HouseDoorState state) {
 		geoMaps.get(worldId).setHouseDoorState(instanceId, houseAddress, state);
+		invalidateBlockedNodes(worldId, instanceId);
 	}
 
 	public void setDoorState(int worldId, int instanceId, int doorId, boolean open) {
 		geoMaps.get(worldId).setDoorState(instanceId, doorId, open);
+		invalidateBlockedNodes(worldId, instanceId);
+	}
+
+	/**
+	 * Tells the blocked-node cache of the instance that the activity of its despawnable objects changed. Called after each change of the
+	 * despawnable state of one instance, see {@link GeoMap#isDespawnableActive}.
+	 */
+	private void invalidateBlockedNodes(int worldId, int instanceId) {
+		BlockedNodes blocked = blockedNodes.get(worldId);
+		if (blocked != null)
+			blocked.invalidateInstance(instanceId);
+	}
+
+	/**
+	 * Releases the cached state of an instance that was destroyed. Instance ids are never reused, so the released state is never needed again.
+	 */
+	public void removeInstance(int worldId, int instanceId) {
+		BlockedNodes blocked = blockedNodes.get(worldId);
+		if (blocked != null)
+			blocked.removeInstance(instanceId);
+		GeoMap map = geoMaps.get(worldId);
+		if (map != null)
+			map.removeInstance(instanceId);
+	}
+
+	/**
+	 * Invalidates the blocked-node cache of every instance of every world. Used for changes that are not bound to one world, such as the event theme.
+	 */
+	public void invalidateBlockedNodes() {
+		blockedNodes.values().forEach(BlockedNodes::invalidate);
 	}
 
 	public BoundingBox getDoorBounds(int worldId, int doorId) {

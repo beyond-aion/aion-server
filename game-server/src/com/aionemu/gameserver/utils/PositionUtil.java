@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.utils;
 
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
+import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.HouseObject;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -378,6 +379,18 @@ public class PositionUtil {
 		}
 
 		return closestPoint;
+	}
+
+	/**
+	 * The map bounds check: x and y in [0, world size), maximum exclusive.
+	 * The reject test is written the way the original writes it, so a
+	 * NaN coordinate counts as inside. The height is not checked.
+	 *
+	 * @return True if the point lies inside the map.
+	 */
+	public static boolean isInsideMap(int worldId, float x, float y) {
+		int worldSize = DataManager.WORLD_MAPS_DATA.getTemplate(worldId).getWorldSize();
+		return !(x < 0f || worldSize <= x || y < 0f || worldSize <= y);
 	}
 
 	/**

@@ -34,6 +34,18 @@ public class GeoDataConfig {
 	@Property(key = "gameserver.geodata.materials.showdetails", defaultValue = "false")
 	public static boolean GEO_MATERIALS_SHOWDETAILS;
 
+	/**
+	 * Load the navigation graphs ({@code <mapId>.nav}) from {@link #NAVIGATION_DIRECTORY}. Only used when geodata mode is ON.
+	 */
+	@Property(key = "gameserver.navigation.enable", defaultValue = "false")
+	public static boolean NAVIGATION_ENABLE;
+
+	/**
+	 * Directory with the {@code <mapId>.nav} navigation files.
+	 */
+	@Property(key = "gameserver.navigation.directory", defaultValue = "data/navigation")
+	public static String NAVIGATION_DIRECTORY;
+
 	public enum Mode {
 		/**
 		 * Skips loading of geo data entirely, so obstacle detection, terrain checks and environment effects, such as lava damage, fortress shields or EoR recovery zones will not work.<br>

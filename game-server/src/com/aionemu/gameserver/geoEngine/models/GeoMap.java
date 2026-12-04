@@ -21,6 +21,7 @@ import com.aionemu.gameserver.geoEngine.scene.Geometry;
 import com.aionemu.gameserver.geoEngine.scene.Node;
 import com.aionemu.gameserver.geoEngine.scene.Spatial;
 import com.aionemu.gameserver.model.house.HouseDoorState;
+import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.world.RegionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
 
@@ -93,6 +94,10 @@ public class GeoMap extends Node {
 
 	public void setTerrain(Terrain terrain) {
 		this.terrain = terrain;
+	}
+
+	public Terrain getTerrain() {
+		return terrain;
 	}
 
 	private Node getOrCreateChunk(Spatial child) {
@@ -308,6 +313,49 @@ public class GeoMap extends Node {
 				log.warn("Door state 2 not available for door {} in world {}", doorId, mapId);
 			}
 		}
+	}
+
+	/**
+	 * Clears the despawnable states of a destroyed instance. Town objects are not listed, they always use instance 1 of their map.
+	 */
+	public void removeInstance(int instanceId) {
+		for (DespawnableNode node : despawnables.values())
+			node.setActive(instanceId, false);
+		for (DespawnableNode node : despawnableHouseDoors.values())
+			node.setActive(instanceId, false);
+		for (DespawnableNode[] doors : despawnableDoors.values()) {
+			for (DespawnableNode door : doors) {
+				if (door != null)
+					door.setActive(instanceId, false);
+			}
+		}
+	}
+
+	/**
+	 * Whether the despawnable with the baked type and id is active for the instance. The rules are those of
+	 * {@link DespawnableNode#collideWith}: an event is active when its theme is running, a placeable, house door or door state when its
+	 * node is active in the instance. Type and id are the geobuilder's entry type and object id. Unknown ids of objects are not active;
+	 * type ids are checked when the navigation file is loaded.
+	 */
+	public boolean isDespawnableActive(int type, int id, int instanceId) {
+		DespawnableType despawnableType = DespawnableType.getById((byte) type);
+		return switch (despawnableType) {
+			case EVENT -> EventService.getInstance().getEventTheme().getId() == id;
+			case PLACEABLE -> {
+				DespawnableNode placeable = despawnables.get(id);
+				yield placeable != null && placeable.isActive(instanceId);
+			}
+			case HOUSE_DOOR -> {
+				DespawnableNode houseDoor = despawnableHouseDoors.get(id);
+				yield houseDoor != null && houseDoor.isActive(instanceId);
+			}
+			case DOOR_STATE1, DOOR_STATE2 -> {
+				DespawnableNode[] doors = despawnableDoors.get(id);
+				DespawnableNode door = doors == null ? null : doors[despawnableType == DespawnableType.DOOR_STATE1 ? 0 : 1];
+				yield door != null && door.isActive(instanceId);
+			}
+			default -> false;
+		};
 	}
 
 	/**
