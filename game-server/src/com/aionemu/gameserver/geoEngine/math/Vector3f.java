@@ -356,9 +356,11 @@ public final class Vector3f implements Cloneable {
 	}
 
 	public Vector3f project(Vector3f other) {
-		float n = this.dot(other); // A . B
 		float d = other.lengthSquared(); // |B|^2
-		return new Vector3f(other).normalizeLocal().multLocal(n / d);
+		if (d == 0f)
+			return new Vector3f(0, 0, 0);
+		float n = dot(other); // A . B
+		return new Vector3f(other).multLocal(n / d);
 	}
 
 	/**

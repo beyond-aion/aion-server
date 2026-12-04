@@ -112,6 +112,7 @@ public class Mesh {
 		this.collisionTree = null;
 		this.vertices = new float[vertices.limit()];
 		vertices.get(this.vertices);
+		updateBound();
 	}
 
 	public void setIndices(Buffer indices) {

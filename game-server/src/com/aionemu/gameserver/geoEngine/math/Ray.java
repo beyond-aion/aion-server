@@ -174,6 +174,10 @@ public final class Ray implements Cloneable, Collidable {
 	}
 
 	public float intersects(Vector3f v0, Vector3f v1, Vector3f v2) {
+		return intersects(origin, direction, v0, v1, v2);
+	}
+
+	public static float intersects(Vector3f origin, Vector3f direction, Vector3f v0, Vector3f v1, Vector3f v2) {
 		float edge1X = v1.x - v0.x;
 		float edge1Y = v1.y - v0.y;
 		float edge1Z = v1.z - v0.z;

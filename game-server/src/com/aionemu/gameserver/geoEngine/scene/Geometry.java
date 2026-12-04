@@ -101,7 +101,6 @@ public class Geometry extends Spatial {
 	 */
 	@Override
 	public void updateModelBound() {
-		mesh.updateBound();
 		worldBound = getModelBound().transform(cachedWorldMat, worldBound);
 	}
 

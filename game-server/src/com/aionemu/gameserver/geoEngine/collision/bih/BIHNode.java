@@ -116,27 +116,21 @@ public final class BIHNode {
 
 	}
 
-	public final int intersectWhere(Ray r, Matrix4f worldMatrix, BIHTree tree, float sceneMin, float sceneMax, CollisionResults results) {
+	public int intersectWhere(Ray r, Matrix4f worldMatrix, BIHTree tree, float sceneMin, float sceneMax, CollisionResults results) {
 		TempVars vars = TempVars.get();
 		ArrayList<BIHStackData> stack = vars.bihStack;
 		stack.clear();
 
-		Vector3f o = vars.vect1.set(r.getOrigin());
-		Vector3f d = vars.vect2.set(r.getDirection());
-
 		Matrix4f inv = worldMatrix.invert();
 
-		inv.mult(r.getOrigin(), r.getOrigin());
-
+		Vector3f localOrigin = inv.mult(r.getOrigin(), vars.vect1);
 		// Fixes rotation collision bug
-		inv.multNormal(r.getDirection(), r.getDirection());
-		// inv.multNormalAcross(r.getDirection(), r.getDirection());
+		Vector3f localDirection = inv.multNormal(r.getDirection(), vars.vect2);
 
-		float[] origins = { r.getOrigin().x, r.getOrigin().y, r.getOrigin().z };
+		float[] origins = { localOrigin.x, localOrigin.y, localOrigin.z };
+		float[] invDirections = { 1f / localDirection.x, 1f / localDirection.y, 1f / localDirection.z };
 
-		float[] invDirections = { 1f / r.getDirection().x, 1f / r.getDirection().y, 1f / r.getDirection().z };
-
-		r.getDirection().normalizeLocal();
+		localDirection.normalizeLocal();
 
 		Vector3f v1 = vars.vect3, v2 = vars.vect4, v3 = vars.vect5;
 		int cols = 0;
@@ -198,18 +192,19 @@ public final class BIHNode {
 			for (int i = node.leftIndex; i <= node.rightIndex; i++) {
 				tree.getTriangle(i, v1, v2, v3);
 
-				float t = r.intersects(v1, v2, v3);
+				float t = Ray.intersects(localOrigin, localDirection, v1, v2, v3);
 				if (!Float.isInfinite(t)) {
 					worldMatrix.mult(v1, v1);
 					worldMatrix.mult(v2, v2);
 					worldMatrix.mult(v3, v3);
-					float t_world = new Ray(o, d).intersects(v1, v2, v3);
-					t = t_world;
+					t = r.intersects(v1, v2, v3);
+					if (Float.isInfinite(t))
+						continue;
 
-					Vector3f tempVarsContactPoint = vars.vect6.set(d).multLocal(t).addLocal(o);
-					float worldSpaceDist = o.distance(tempVarsContactPoint);
+					Vector3f tempVarsContactPoint = vars.vect6.set(r.getDirection()).multLocal(t).addLocal(r.getOrigin());
+					float worldSpaceDist = r.getOrigin().distance(tempVarsContactPoint);
 					// fix invisible walls
-					if (worldSpaceDist > r.limit)
+					if (!(worldSpaceDist <= r.limit)) // inverted check to catch Infinity/NaN as well
 						continue;
 					if (results.shouldInvalidateSlopingSurface()) {
 						// taken from https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/geometry-of-a-triangle
@@ -228,8 +223,6 @@ public final class BIHNode {
 			}
 		}
 		vars.release();
-		r.setOrigin(o);
-		r.setDirection(d);
 		return cols;
 	}
 }
