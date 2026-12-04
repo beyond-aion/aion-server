@@ -235,9 +235,7 @@ public class BIHTree {
 			if (numTris == 0)
 				return 0;
 			TempVars vars = TempVars.get();
-			geometry.worldToLocalRay(ray, vars.vect1, vars.vect2);
-			vars.vect2.normalizeLocal();
-			int cols = intersectTriangles(mesh, ray, geometry, vars.vect1, vars.vect2, 0, numTris - 1, vars.vect3, vars.vect4, vars.vect5, vars.vect6, results);
+			int cols = intersectTriangles(mesh, ray, geometry, 0, numTris - 1, vars.vect3, vars.vect4, vars.vect5, vars.vect6, results);
 			vars.release();
 			return cols;
 		}
@@ -357,7 +355,7 @@ public class BIHTree {
 			}
 
 			// a leaf
-			cols += intersectTriangles(mesh, r, geometry, localOrigin, localDirection, nodes[node + 1], nodes[node + 2], v1, v2, v3, vars.vect6, results);
+			cols += intersectTriangles(mesh, r, geometry, nodes[node + 1], nodes[node + 2], v1, v2, v3, vars.vect6, results);
 			if (cols > 0 && results.isOnlyFirst())
 				break;
 		}
@@ -365,38 +363,34 @@ public class BIHTree {
 		return cols;
 	}
 
-	private static int intersectTriangles(Mesh mesh, Ray r, Geometry geometry, Vector3f localOrigin, Vector3f localDirection, int leftIndex,
-		int rightIndex, Vector3f v1, Vector3f v2, Vector3f v3, Vector3f tempContactPoint, CollisionResults results) {
+	private static int intersectTriangles(Mesh mesh, Ray r, Geometry geometry, int leftIndex, int rightIndex, Vector3f v1, Vector3f v2, Vector3f v3,
+		Vector3f tempContactPoint, CollisionResults results) {
 		int cols = 0;
 		for (int i = leftIndex; i <= rightIndex; i++) {
 			mesh.getTriangle(i, v1, v2, v3);
+			geometry.transformPoint(v1, v1);
+			geometry.transformPoint(v2, v2);
+			geometry.transformPoint(v3, v3);
+			float t = r.intersects(v1, v2, v3);
+			if (Float.isInfinite(t))
+				continue;
 
-			float t = Ray.intersects(localOrigin, localDirection, v1, v2, v3);
-			if (!Float.isInfinite(t)) {
-				geometry.transformPoint(v1, v1);
-				geometry.transformPoint(v2, v2);
-				geometry.transformPoint(v3, v3);
-				t = r.intersects(v1, v2, v3);
-				if (Float.isInfinite(t))
-					continue;
-
-				tempContactPoint.set(r.getDirection()).multLocal(t).addLocal(r.getOrigin());
-				float worldSpaceDist = r.getOrigin().distance(tempContactPoint);
-				// fix invisible walls
-				if (!(worldSpaceDist <= r.limit)) // inverted check to catch Infinity/NaN as well
-					continue;
-				if (results.shouldInvalidateSlopingSurface()) {
-					// taken from https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/geometry-of-a-triangle
-					Vector3f planeNormal = v2.subtractLocal(v1).crossLocal(v3.subtractLocal(v1)).normalizeLocal();
-					double elevationAngleRad = Math.acos(Math.min(Math.abs(planeNormal.z), 1f));
-					if (elevationAngleRad > results.getSlopingSurfaceAngleRad())
-						tempContactPoint.setZ(Float.NaN);
-				}
-				results.addCollision(new CollisionResult(new Vector3f(tempContactPoint), worldSpaceDist));
-				cols++;
-				if (results.isOnlyFirst())
-					break;
+			tempContactPoint.set(r.getDirection()).multLocal(t).addLocal(r.getOrigin());
+			float worldSpaceDist = r.getOrigin().distance(tempContactPoint);
+			// fix invisible walls
+			if (!(worldSpaceDist <= r.limit)) // inverted check to catch Infinity/NaN as well
+				continue;
+			if (results.shouldInvalidateSlopingSurface()) {
+				// taken from https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/geometry-of-a-triangle
+				Vector3f planeNormal = v2.subtractLocal(v1).crossLocal(v3.subtractLocal(v1)).normalizeLocal();
+				double elevationAngleRad = Math.acos(Math.min(Math.abs(planeNormal.z), 1f));
+				if (elevationAngleRad > results.getSlopingSurfaceAngleRad())
+					tempContactPoint.setZ(Float.NaN);
 			}
+			results.addCollision(new CollisionResult(new Vector3f(tempContactPoint), worldSpaceDist));
+			cols++;
+			if (results.isOnlyFirst())
+				break;
 		}
 		return cols;
 	}
