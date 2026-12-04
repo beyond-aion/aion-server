@@ -97,7 +97,7 @@ public class GeoMap extends Node {
 	}
 
 	private Node getOrCreateChunk(Spatial child) {
-		int chunkId = RegionUtil.get2DRegionId(NODE_CHUNK_SIZE, child.getWorldBound().getCenter().x, child.getWorldBound().getCenter().y);
+		int chunkId = RegionUtil.get2DRegionId(NODE_CHUNK_SIZE, child.getWorldBound().getCenterX(), child.getWorldBound().getCenterY());
 		Node node = chunkById.get(chunkId);
 		if (node == null) {
 			node = new Node("");
@@ -108,7 +108,7 @@ public class GeoMap extends Node {
 	}
 
 	public int getEntityCount() {
-		return chunkById.values().stream().mapToInt(m->m.getChildren().size()).sum();
+		return chunkById.values().stream().mapToInt(Node::getQuantity).sum();
 	}
 
 	/**
@@ -341,8 +341,8 @@ public class GeoMap extends Node {
 		return getGeometries(getChildren());
 	}
 
-	private static Stream<Geometry> getGeometries(List<Spatial> spatials) {
-		return spatials.stream().mapMulti((child, consumer) -> {
+	private static Stream<Geometry> getGeometries(Spatial[] spatials) {
+		return Arrays.stream(spatials).mapMulti((child, consumer) -> {
 			if (child instanceof Geometry geometry)
 				consumer.accept(geometry);
 			else if (child instanceof Node node)

@@ -32,11 +32,12 @@
 
 package com.aionemu.gameserver.geoEngine.scene;
 
+import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
+import com.aionemu.gameserver.geoEngine.math.FastMath;
 import com.aionemu.gameserver.geoEngine.math.Matrix3f;
-import com.aionemu.gameserver.geoEngine.math.Matrix4f;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 
@@ -47,7 +48,10 @@ public class Geometry extends Spatial {
 	 */
 	protected Mesh mesh;
 
-	protected Matrix4f cachedWorldMat = new Matrix4f();
+	// Inlined 3x4 affine world transform (implicit bottom row [0, 0, 0, 1])
+	protected float m00 = 1, m01, m02, m03;
+	protected float m10, m11 = 1, m12, m13;
+	protected float m20, m21, m22 = 1, m23;
 
 	/**
 	 * Do not use this constructor. Serialization purposes only.
@@ -101,11 +105,60 @@ public class Geometry extends Spatial {
 	 */
 	@Override
 	public void updateModelBound() {
-		worldBound = getModelBound().transform(cachedWorldMat, worldBound);
+		BoundingBox modelBound = (BoundingBox) getModelBound();
+		BoundingBox box = worldBound instanceof BoundingBox b ? b : new BoundingBox();
+		float cx = modelBound.getCenterX(), cy = modelBound.getCenterY(), cz = modelBound.getCenterZ();
+		box.setCenter(
+			m00 * cx + m01 * cy + m02 * cz + m03,
+			m10 * cx + m11 * cy + m12 * cz + m13,
+			m20 * cx + m21 * cy + m22 * cz + m23
+		);
+		float xe = modelBound.getXExtent(), ye = modelBound.getYExtent(), ze = modelBound.getZExtent();
+		box.setXExtent(FastMath.abs(m00) * xe + FastMath.abs(m01) * ye + FastMath.abs(m02) * ze);
+		box.setYExtent(FastMath.abs(m10) * xe + FastMath.abs(m11) * ye + FastMath.abs(m12) * ze);
+		box.setZExtent(FastMath.abs(m20) * xe + FastMath.abs(m21) * ye + FastMath.abs(m22) * ze);
+		worldBound = box;
 	}
 
-	public Matrix4f getWorldMatrix() {
-		return cachedWorldMat;
+	public Vector3f transformPoint(Vector3f vec, Vector3f store) {
+		float vx = vec.x, vy = vec.y, vz = vec.z;
+		store.x = m00 * vx + m01 * vy + m02 * vz + m03;
+		store.y = m10 * vx + m11 * vy + m12 * vz + m13;
+		store.z = m20 * vx + m21 * vy + m22 * vz + m23;
+		return store;
+	}
+
+	/**
+	 * Transforms a world-space ray into this geometry's local (model) space by inverting the 3x4 affine world transform.
+	 * {@code localDirection} is not normalized (its length reflects inverse scale).
+	 */
+	public void worldToLocalRay(Ray ray, Vector3f localOrigin, Vector3f localDirection) {
+		float a00 = m11 * m22 - m12 * m21;
+		float a01 = m02 * m21 - m01 * m22;
+		float a02 = m01 * m12 - m02 * m11;
+		float det = m00 * a00 + m10 * a01 + m20 * a02;
+		if (!(FastMath.abs(det) > 0f))
+			throw new ArithmeticException("This matrix cannot be inverted");
+		float invDet = 1.0f / det;
+
+		float a10 = m12 * m20 - m10 * m22;
+		float a11 = m00 * m22 - m02 * m20;
+		float a12 = m02 * m10 - m00 * m12;
+		float a20 = m10 * m21 - m11 * m20;
+		float a21 = m01 * m20 - m00 * m21;
+		float a22 = m00 * m11 - m01 * m10;
+
+		float ox = ray.origin.x - m03;
+		float oy = ray.origin.y - m13;
+		float oz = ray.origin.z - m23;
+		localOrigin.x = (a00 * ox + a01 * oy + a02 * oz) * invDet;
+		localOrigin.y = (a10 * ox + a11 * oy + a12 * oz) * invDet;
+		localOrigin.z = (a20 * ox + a21 * oy + a22 * oz) * invDet;
+
+		float dx = ray.direction.x, dy = ray.direction.y, dz = ray.direction.z;
+		localDirection.x = (a00 * dx + a01 * dy + a02 * dz) * invDet;
+		localDirection.y = (a10 * dx + a11 * dy + a12 * dz) * invDet;
+		localDirection.z = (a20 * dx + a21 * dy + a22 * dz) * invDet;
 	}
 
 	@Override
@@ -122,7 +175,7 @@ public class Geometry extends Spatial {
 		// NOTE: BIHTree in mesh already checks collision with the
 		// mesh's bound
 		int prevSize = results.size();
-		int added = mesh.collideWith(other, cachedWorldMat, worldBound, results);
+		int added = mesh.collideWith(other, this, results);
 		int newSize = results.size();
 		for (int i = prevSize; i < newSize; i++)
 			results.getCollisionDirect(i).setGeometry(this);
@@ -131,10 +184,18 @@ public class Geometry extends Spatial {
 
 	@Override
 	public void setTransform(Matrix3f rotation, Vector3f loc, Vector3f scale) {
-		cachedWorldMat.loadIdentity();
-		cachedWorldMat.setRotationMatrix(rotation);
-		cachedWorldMat.scale(scale);
-		cachedWorldMat.setTranslation(loc);
+		m00 = rotation.get(0, 0) * scale.x;
+		m01 = rotation.get(0, 1) * scale.y;
+		m02 = rotation.get(0, 2) * scale.z;
+		m03 = loc.x;
+		m10 = rotation.get(1, 0) * scale.x;
+		m11 = rotation.get(1, 1) * scale.y;
+		m12 = rotation.get(1, 2) * scale.z;
+		m13 = loc.y;
+		m20 = rotation.get(2, 0) * scale.x;
+		m21 = rotation.get(2, 1) * scale.y;
+		m22 = rotation.get(2, 2) * scale.z;
+		m23 = loc.z;
 	}
 
 	@Override
@@ -160,7 +221,8 @@ public class Geometry extends Spatial {
 	@Override
 	public Geometry clone() throws CloneNotSupportedException {
 		Geometry geometry = (Geometry) super.clone();
-		geometry.cachedWorldMat = cachedWorldMat.clone();
+		geometry.parent = null;
+		geometry.worldBound = null;
 		return geometry;
 	}
 }

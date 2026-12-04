@@ -40,7 +40,6 @@ import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.bih.BIHTree;
-import com.aionemu.gameserver.geoEngine.math.Matrix4f;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.mesh.IndexArray;
 
@@ -51,7 +50,7 @@ public class Mesh {
 	 */
 	private BoundingVolume meshBound = new BoundingBox();
 
-	private CollisionData collisionTree = null;
+	private BIHTree collisionTree = null;
 
 	private float[] vertices;
 	private IndexArray indices;
@@ -91,21 +90,20 @@ public class Mesh {
 	}
 
 	public void createCollisionData() {
-		if (collisionTree != null) {
+		if (collisionTree != null || getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
 			return;
-		}
 		BIHTree tree = new BIHTree(this);
 		tree.construct();
 		collisionTree = tree;
 	}
 
-	public int collideWith(Collidable other, Matrix4f worldMatrix, BoundingVolume worldBound, CollisionResults results) {
-
+	public int collideWith(Collidable other, Geometry geometry, CollisionResults results) {
 		if (collisionTree == null) {
+			if (getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
+				return BIHTree.collideLeaf(this, other, geometry, results);
 			createCollisionData();
 		}
-
-		return collisionTree.collideWith(other, worldMatrix, worldBound, results);
+		return collisionTree.collideWith(other, geometry, results);
 	}
 
 	public void setVertices(FloatBuffer vertices) {
