@@ -38,7 +38,6 @@ import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
-import com.aionemu.gameserver.geoEngine.math.FastMath;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
@@ -334,27 +333,27 @@ public class BoundingBox extends BoundingVolume {
 		float[] fAWxDdU = vars.fAWxDdU;
 
 		fWdU[0] = ray.getDirection().dot(Vector3f.UNIT_X);
-		fAWdU[0] = FastMath.abs(fWdU[0]);
+		fAWdU[0] = Math.abs(fWdU[0]);
 		fDdU[0] = diff.dot(Vector3f.UNIT_X);
-		fADdU[0] = FastMath.abs(fDdU[0]);
+		fADdU[0] = Math.abs(fDdU[0]);
 		if (fADdU[0] > xExtent && fDdU[0] * fWdU[0] >= 0.0) {
 			vars.release();
 			return false;
 		}
 
 		fWdU[1] = ray.getDirection().dot(Vector3f.UNIT_Y);
-		fAWdU[1] = FastMath.abs(fWdU[1]);
+		fAWdU[1] = Math.abs(fWdU[1]);
 		fDdU[1] = diff.dot(Vector3f.UNIT_Y);
-		fADdU[1] = FastMath.abs(fDdU[1]);
+		fADdU[1] = Math.abs(fDdU[1]);
 		if (fADdU[1] > yExtent && fDdU[1] * fWdU[1] >= 0.0) {
 			vars.release();
 			return false;
 		}
 
 		fWdU[2] = ray.getDirection().dot(Vector3f.UNIT_Z);
-		fAWdU[2] = FastMath.abs(fWdU[2]);
+		fAWdU[2] = Math.abs(fWdU[2]);
 		fDdU[2] = diff.dot(Vector3f.UNIT_Z);
-		fADdU[2] = FastMath.abs(fDdU[2]);
+		fADdU[2] = Math.abs(fDdU[2]);
 		if (fADdU[2] > zExtent && fDdU[2] * fWdU[2] >= 0.0) {
 			vars.release();
 			return false;
@@ -362,21 +361,21 @@ public class BoundingBox extends BoundingVolume {
 
 		Vector3f wCrossD = ray.getDirection().cross(diff, vars.vect2);
 
-		fAWxDdU[0] = FastMath.abs(wCrossD.dot(Vector3f.UNIT_X));
+		fAWxDdU[0] = Math.abs(wCrossD.dot(Vector3f.UNIT_X));
 		float rhs = yExtent * fAWdU[2] + zExtent * fAWdU[1];
 		if (fAWxDdU[0] > rhs) {
 			vars.release();
 			return false;
 		}
 
-		fAWxDdU[1] = FastMath.abs(wCrossD.dot(Vector3f.UNIT_Y));
+		fAWxDdU[1] = Math.abs(wCrossD.dot(Vector3f.UNIT_Y));
 		rhs = xExtent * fAWdU[2] + zExtent * fAWdU[0];
 		if (fAWxDdU[1] > rhs) {
 			vars.release();
 			return false;
 		}
 
-		fAWxDdU[2] = FastMath.abs(wCrossD.dot(Vector3f.UNIT_Z));
+		fAWxDdU[2] = Math.abs(wCrossD.dot(Vector3f.UNIT_Z));
 		rhs = xExtent * fAWdU[1] + yExtent * fAWdU[0];
 		if (fAWxDdU[2] > rhs) {
 			vars.release();
@@ -575,9 +574,9 @@ public class BoundingBox extends BoundingVolume {
 		centerX = (max.x + min.x) * 0.5f;
 		centerY = (max.y + min.y) * 0.5f;
 		centerZ = (max.z + min.z) * 0.5f;
-		xExtent = FastMath.abs(max.x - centerX);
-		yExtent = FastMath.abs(max.y - centerY);
-		zExtent = FastMath.abs(max.z - centerZ);
+		xExtent = Math.abs(max.x - centerX);
+		yExtent = Math.abs(max.y - centerY);
+		zExtent = Math.abs(max.z - centerZ);
 	}
 
 	@Override

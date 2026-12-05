@@ -322,19 +322,6 @@ final public class FastMath {
     }
 
     /**
-     * Returns Absolute value of a float.
-     * @param fValue The value to abs.
-     * @return The abs of the value.
-     * @see java.lang.Math#abs(float)
-     */
-    public static float abs(float fValue) {
-        if (fValue < 0) {
-            return -fValue;
-        }
-        return fValue;
-    }
-
-    /**
      * Returns a number rounded down.
      * @param fValue The value to round
      * @return The given number rounded down

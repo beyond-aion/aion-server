@@ -112,15 +112,15 @@ public final class Matrix3f implements Cloneable {
      * Takes the absolute value of all matrix fields locally.
      */
     public void absoluteLocal() {
-        m00 = FastMath.abs(m00);
-        m01 = FastMath.abs(m01);
-        m02 = FastMath.abs(m02);
-        m10 = FastMath.abs(m10);
-        m11 = FastMath.abs(m11);
-        m12 = FastMath.abs(m12);
-        m20 = FastMath.abs(m20);
-        m21 = FastMath.abs(m21);
-        m22 = FastMath.abs(m22);
+        m00 = Math.abs(m00);
+        m01 = Math.abs(m01);
+        m02 = Math.abs(m02);
+        m10 = Math.abs(m10);
+        m11 = Math.abs(m11);
+        m12 = Math.abs(m12);
+        m20 = Math.abs(m20);
+        m21 = Math.abs(m21);
+        m22 = Math.abs(m22);
     }
 
     /**
