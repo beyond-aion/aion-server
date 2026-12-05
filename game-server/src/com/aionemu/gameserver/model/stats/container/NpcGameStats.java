@@ -30,6 +30,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	private long fightStartingTime = 0;
 	private long nextGeoZUpdate;
 	private long lastChangeTarget = 0;
+	private volatile long animationEndTime;
 
 	public NpcGameStats(Npc owner) {
 		super(owner);
@@ -137,6 +138,13 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	}
 
 	/**
+	 * Holds the next auto attack and the next skill until the animation of the current action ends.
+	 */
+	public void setAnimationEndTime(long animationEndTime) {
+		this.animationEndTime = Math.max(this.animationEndTime, animationEndTime);
+	}
+
+	/**
 	 * @return next possible attack time depending on stats
 	 */
 	public int getNextAttackInterval() {
@@ -156,7 +164,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 		if (attackDelay < attackSpeed) {
 			nextAttack = (int) (attackSpeed - attackDelay);
 		}
-		return nextAttack;
+		return (int) Math.max(nextAttack, animationEndTime - System.currentTimeMillis());
 	}
 
 	public void renewLastSkillTime() {
@@ -218,6 +226,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 		nextAttackTime = 0;
 		lastSkillTime = 0;
 		nextSkillDelay = 0;
+		animationEndTime = 0;
 	}
 
 	/**

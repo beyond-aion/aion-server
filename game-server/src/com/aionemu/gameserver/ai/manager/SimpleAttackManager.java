@@ -5,11 +5,11 @@ import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
-import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.animations.AttackAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
+import com.aionemu.gameserver.services.NpcMotionService;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.geo.GeoService;
@@ -85,9 +85,10 @@ public class SimpleAttackManager {
 		} else {
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {
 				npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
-				int animation = DataManager.MOTION_DATA.chooseNpcAutoAttackAnimation(npc);
-				int hitTime = DataManager.MOTION_DATA.calculateNpcAutoAttackHitTime(npc, target, animation);
+				int animation = NpcMotionService.chooseAutoAttackAnimation(npc);
+				int hitTime = NpcMotionService.calculateAutoAttackHitTime(npc, target, animation);
 				npc.getController().attackTarget(target, hitTime, AttackAnimation.getById(animation), true);
+				npc.getGameStats().setAnimationEndTime(System.currentTimeMillis() + NpcMotionService.calculateAutoAttackRecoveryMillis(npc));
 			}
 			npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 		}

@@ -34,6 +34,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
+import com.aionemu.gameserver.services.NpcMotionService;
 import com.aionemu.gameserver.services.RecallService;
 import com.aionemu.gameserver.services.abyss.AbyssService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
@@ -445,6 +446,10 @@ public class Skill {
 
 	protected void updateHitTime(boolean checkAnimation) {
 		hitTime = clientHitTime;
+		if (effector instanceof Npc npc && skillMethod == SkillMethod.CAST) {
+			hitTime = NpcMotionService.calculateSkillHitTime(npc, firstTarget, skillTemplate);
+			return;
+		}
 		if (!checkAnimation || !(effector instanceof Player player) || skillMethod != SkillMethod.CAST && skillMethod != SkillMethod.ITEM)
 			return;
 
@@ -752,6 +757,9 @@ public class Skill {
 			if (lastSkill != null)
 				lastSkill.fireOnEndCastEvents(npc);
 
+			if (skillMethod == SkillMethod.CAST)
+				npc.getGameStats().setAnimationEndTime(
+					System.currentTimeMillis() + NpcMotionService.calculateSkillRecoveryMillis(npc, skillTemplate));
 			SkillAttackManager.afterUseSkill((NpcAI) npc.getAi());
 		}
 

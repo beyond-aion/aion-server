@@ -50,10 +50,10 @@ public class MotionTime {
 	HashMap<Integer, Times> robotTimes = new HashMap<>();
 
 	@XmlTransient
-	private final HashMap<String, int[]> npcHitTimes = new HashMap<>();
+	private final HashMap<String, NpcTimes> npcTimes = new HashMap<>();
 
-	public int[] getNpcHitTimes(String mesh, String weaponCategory) {
-		return mesh == null ? null : npcHitTimes.get(npcKey(mesh, weaponCategory));
+	public NpcTimes getNpcTimes(String mesh, String weaponCategory) {
+		return mesh == null ? null : npcTimes.get(npcKey(mesh, weaponCategory));
 	}
 
 	private static String npcKey(String mesh, String weaponCategory) {
@@ -107,7 +107,7 @@ public class MotionTime {
 		}
 		if (npc != null) {
 			for (NpcTimes times : npc) {
-				npcHitTimes.put(npcKey(times.getMesh(), times.getWeapon()), times.getHitTimes());
+				npcTimes.put(npcKey(times.getMesh(), times.getWeapon()), times);
 			}
 		}
 

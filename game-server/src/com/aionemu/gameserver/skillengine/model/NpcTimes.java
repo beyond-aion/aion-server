@@ -16,6 +16,9 @@ public class NpcTimes {
 	@XmlAttribute(name = "hit_times", required = true)
 	private int[] hitTimes;
 
+	@XmlAttribute
+	private Integer length;
+
 	public String getMesh() {
 		return mesh;
 	}
@@ -26,5 +29,9 @@ public class NpcTimes {
 
 	public int[] getHitTimes() {
 		return hitTimes;
+	}
+
+	public Integer getLength() {
+		return length;
 	}
 }
