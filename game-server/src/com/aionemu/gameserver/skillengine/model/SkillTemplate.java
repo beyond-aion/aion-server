@@ -411,6 +411,19 @@ public class SkillTemplate implements L10n {
 		return null;
 	}
 
+	/**
+	 * @return True if moving cancels the cast of this skill. A skill without {@code move_casting allow="false"} may be cast on the move.
+	 */
+	public boolean isCastCanceledByMove() {
+		if (useconditions != null) {
+			for (Condition c : useconditions.getConditions()) {
+				if (c instanceof PlayerMovedCondition moved && !moved.isAllow())
+					return true;
+			}
+		}
+		return false;
+	}
+
 	public PlayerMovedCondition getMovedCondition() {
 		for (Condition c : startconditions.getConditions())
 			if (c instanceof PlayerMovedCondition) {

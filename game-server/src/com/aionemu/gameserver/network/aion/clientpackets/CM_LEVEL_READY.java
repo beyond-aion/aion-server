@@ -1,7 +1,5 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.configs.main.EventsConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.animations.ArrivalAnimation;
@@ -12,7 +10,6 @@ import com.aionemu.gameserver.model.items.storage.StorageType;
 import com.aionemu.gameserver.model.templates.windstreams.Location2D;
 import com.aionemu.gameserver.model.templates.windstreams.WindstreamTemplate;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.services.SiegeService;
@@ -31,10 +28,6 @@ import com.aionemu.gameserver.world.World;
  * @author -Nemesiss-, Kwazar
  */
 public class CM_LEVEL_READY extends AionClientPacket {
-
-	public CM_LEVEL_READY(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

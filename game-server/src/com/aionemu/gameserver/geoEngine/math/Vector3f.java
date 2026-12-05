@@ -356,9 +356,11 @@ public final class Vector3f implements Cloneable {
 	}
 
 	public Vector3f project(Vector3f other) {
-		float n = this.dot(other); // A . B
 		float d = other.lengthSquared(); // |B|^2
-		return new Vector3f(other).normalizeLocal().multLocal(n / d);
+		if (d == 0f)
+			return new Vector3f(0, 0, 0);
+		float n = dot(other); // A . B
+		return new Vector3f(other).multLocal(n / d);
 	}
 
 	/**
@@ -367,7 +369,7 @@ public final class Vector3f implements Cloneable {
 	 * @return the length or magnitude of the vector.
 	 */
 	public float length() {
-		return FastMath.sqrt(lengthSquared());
+		return (float) Math.sqrt(lengthSquared());
 	}
 
 	/**
@@ -404,7 +406,7 @@ public final class Vector3f implements Cloneable {
 	 * @return the distance between the two vectors.
 	 */
 	public float distance(Vector3f v) {
-		return FastMath.sqrt(distanceSquared(v));
+		return (float) Math.sqrt(distanceSquared(v));
 	}
 
 	/**
@@ -696,7 +698,7 @@ public final class Vector3f implements Cloneable {
 		// return divide(1);
 		float length = x * x + y * y + z * z;
 		if (length != 1f && length != 0f) {
-			length = 1.0f / FastMath.sqrt(length);
+			length = 1.0f / (float) Math.sqrt(length);
 			return new Vector3f(x * length, y * length, z * length);
 		}
 		return clone();
@@ -714,7 +716,7 @@ public final class Vector3f implements Cloneable {
 		// is commonly used.
 		float length = x * x + y * y + z * z;
 		if (length != 1f && length != 0f) {
-			length = 1.0f / FastMath.sqrt(length);
+			length = 1.0f / (float) Math.sqrt(length);
 			x *= length;
 			y *= length;
 			z *= length;
@@ -766,8 +768,7 @@ public final class Vector3f implements Cloneable {
 	 */
 	public float angleBetween(Vector3f otherVector) {
 		float dotProduct = dot(otherVector);
-		float angle = FastMath.acos(dotProduct);
-		return angle;
+		return (float) Math.acos(Math.clamp(dotProduct, -1f, 1f));
 	}
 
 	/**
@@ -832,9 +833,9 @@ public final class Vector3f implements Cloneable {
 	public static void generateComplementBasis(Vector3f u, Vector3f v, Vector3f w) {
 		float fInvLength;
 
-		if (FastMath.abs(w.x) >= FastMath.abs(w.y)) {
+		if (Math.abs(w.x) >= Math.abs(w.y)) {
 			// w.x or w.z is the largest magnitude component, swap them
-			fInvLength = FastMath.invSqrt(w.x * w.x + w.z * w.z);
+			fInvLength = (float) (1.0 / Math.sqrt(w.x * w.x + w.z * w.z));
 			u.x = -w.z * fInvLength;
 			u.y = 0.0f;
 			u.z = +w.x * fInvLength;
@@ -843,7 +844,7 @@ public final class Vector3f implements Cloneable {
 			v.z = -w.y * u.x;
 		} else {
 			// w.y or w.z is the largest magnitude component, swap them
-			fInvLength = FastMath.invSqrt(w.y * w.y + w.z * w.z);
+			fInvLength = (float) (1.0 / Math.sqrt(w.y * w.y + w.z * w.z));
 			u.x = 0.0f;
 			u.y = +w.z * fInvLength;
 			u.z = -w.y * fInvLength;

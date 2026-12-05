@@ -1,7 +1,5 @@
 package com.aionemu.loginserver.network.aion.clientpackets;
 
-import java.nio.ByteBuffer;
-
 import com.aionemu.loginserver.GameServerTable;
 import com.aionemu.loginserver.controller.AccountController;
 import com.aionemu.loginserver.network.aion.AionAuthResponse;
@@ -22,10 +20,6 @@ public class CM_SERVER_LIST extends AionClientPacket {
 	 * loginOk is part of session key - its used for security purposes
 	 */
 	private int loginOk;
-
-	public CM_SERVER_LIST(ByteBuffer buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
 
 	@Override
 	protected void readFields() {

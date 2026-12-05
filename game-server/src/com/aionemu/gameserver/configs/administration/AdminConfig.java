@@ -34,6 +34,8 @@ public class AdminConfig {
 	 */
 	@Property(key = "gameserver.administration.unrestricted_itemtrade", defaultValue = "1")
 	public static byte UNRESTRICTED_ITEMTRADE;
+	@Property(key = "gameserver.administration.console", defaultValue = "9")
+	public static byte CONSOLE;
 	@Property(key = "gameserver.administration.gm_panel", defaultValue = "2")
 	public static byte GM_PANEL;
 	@Property(key = "gameserver.administration.gm_skills", defaultValue = "8")

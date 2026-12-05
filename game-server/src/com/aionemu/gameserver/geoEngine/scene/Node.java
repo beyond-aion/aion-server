@@ -33,8 +33,8 @@
 package com.aionemu.gameserver.geoEngine.scene;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Logger;
 
 import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
@@ -55,12 +55,12 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
  */
 public class Node extends Spatial implements Cloneable {
 
-	private static final Logger logger = Logger.getLogger(Node.class.getName());
+	private static final Spatial[] EMPTY = new Spatial[0];
 
 	/**
 	 * This node's children.
 	 */
-	protected ArrayList<Spatial> children = new ArrayList<>(1);
+	protected Spatial[] children = EMPTY;
 
 	protected byte collisionIntentions;
 	protected byte materialId;
@@ -88,7 +88,7 @@ public class Node extends Spatial implements Cloneable {
 	 * @return the number of children this node maintains.
 	 */
 	public int getQuantity() {
-		return children.size();
+		return children.length;
 	}
 
 	/**
@@ -147,36 +147,12 @@ public class Node extends Spatial implements Cloneable {
 				child.getParent().detachChild(child);
 			}
 			child.setParent(this);
-			children.add(child);
+			Spatial[] updated = Arrays.copyOf(children, children.length + 1);
+			updated[children.length] = child;
+			children = updated;
 		}
 
-		return children.size();
-	}
-
-	/**
-	 * <code>attachChildAt</code> attaches a child to this node at an index. This node becomes the child's parent. The
-	 * current number of children maintained is returned. <br>
-	 * If the child already had a parent it is detached from that former parent.
-	 * 
-	 * @param child
-	 *          the child to attach to this node.
-	 * @return the number of children maintained by this node.
-	 * @throws NullPointerException
-	 *           if child is null.
-	 */
-	public int attachChildAt(Spatial child, int index) {
-		if (child == null)
-			throw new NullPointerException();
-
-		if (child.getParent() != this && child != this) {
-			if (child.getParent() != null) {
-				child.getParent().detachChild(child);
-			}
-			child.setParent(this);
-			children.add(index, child);
-		}
-
-		return children.size();
+		return children.length;
 	}
 
 	/**
@@ -191,11 +167,12 @@ public class Node extends Spatial implements Cloneable {
 			throw new NullPointerException();
 
 		if (child.getParent() == this) {
-			int index = children.indexOf(child);
-			if (index != -1) {
-				detachChildAt(index);
+			for (int i = 0; i < children.length; i++) {
+				if (children[i] == child) {
+					detachChildAt(i);
+					return i;
+				}
 			}
-			return index;
 		}
 
 		return -1;
@@ -213,9 +190,8 @@ public class Node extends Spatial implements Cloneable {
 		if (childName == null)
 			throw new NullPointerException();
 
-		for (int x = 0, max = children.size(); x < max; x++) {
-			Spatial child = children.get(x);
-			if (childName.equals(child.getName())) {
+		for (int x = 0; x < children.length; x++) {
+			if (childName.equals(children[x].getName())) {
 				detachChildAt(x);
 				return x;
 			}
@@ -231,7 +207,15 @@ public class Node extends Spatial implements Cloneable {
 	 * @return the child at the supplied index.
 	 */
 	public Spatial detachChildAt(int index) {
-		Spatial child = children.remove(index);
+		Spatial child = children[index];
+		if (children.length == 1) {
+			children = EMPTY;
+		} else {
+			Spatial[] updated = new Spatial[children.length - 1];
+			System.arraycopy(children, 0, updated, 0, index);
+			System.arraycopy(children, index + 1, updated, index, children.length - index - 1);
+			children = updated;
+		}
 		if (child != null) {
 			child.setParent(null);
 		}
@@ -242,28 +226,11 @@ public class Node extends Spatial implements Cloneable {
 	 * <code>detachAllChildren</code> removes all children attached to this node.
 	 */
 	public void detachAllChildren() {
-		for (int i = children.size() - 1; i >= 0; i--) {
-			detachChildAt(i);
+		for (Spatial child : children) {
+			if (child != null)
+				child.setParent(null);
 		}
-		logger.info("All children removed.");
-	}
-
-	public int getChildIndex(Spatial sp) {
-		return children.indexOf(sp);
-	}
-
-	/**
-	 * More efficient than e.g detaching and attaching as no updates are needed.
-	 * 
-	 * @param index1
-	 * @param index2
-	 */
-	public void swapChildren(int index1, int index2) {
-		Spatial c2 = children.get(index2);
-		Spatial c1 = children.remove(index1);
-		children.add(index1, c2);
-		children.remove(index2);
-		children.add(index2, c1);
+		children = EMPTY;
 	}
 
 	/**
@@ -274,7 +241,7 @@ public class Node extends Spatial implements Cloneable {
 	 * @return the child at a specified index.
 	 */
 	public Spatial getChild(int i) {
-		return children.get(i);
+		return children[i];
 	}
 
 	/**
@@ -309,23 +276,19 @@ public class Node extends Spatial implements Cloneable {
 	 * @return true if the object is contained, false otherwise.
 	 */
 	public boolean hasChild(Spatial spat) {
-		if (children.contains(spat))
-			return true;
-
 		for (Spatial child : children) {
-			if (child instanceof Node && ((Node) child).hasChild(spat))
+			if (child == spat || (child instanceof Node node && node.hasChild(spat)))
 				return true;
 		}
-
 		return false;
 	}
 
 	/**
 	 * Returns all children to this node.
 	 * 
-	 * @return a list containing all children to this node
+	 * @return an array containing all children to this node
 	 */
-	public List<Spatial> getChildren() {
+	public Spatial[] getChildren() {
 		return children;
 	}
 
@@ -458,19 +421,33 @@ public class Node extends Spatial implements Cloneable {
 		}
 	}
 
+	protected void copyChildrenFrom(Node source) throws CloneNotSupportedException {
+		if (source.children.length == 0) {
+			children = EMPTY;
+			return;
+		}
+		Spatial[] copy = new Spatial[source.children.length];
+		for (int i = 0; i < copy.length; i++) {
+			Spatial spatial = source.children[i];
+			Spatial cloned;
+			if (spatial instanceof Geometry geom)
+				cloned = new Geometry(geom.getName(), geom.getMesh());
+			else if (spatial instanceof Node node)
+				cloned = node.clone();
+			else
+				throw new CloneNotSupportedException();
+			cloned.setParent(this);
+			copy[i] = cloned;
+		}
+		children = copy;
+	}
+
 	@Override
 	public Node clone() throws CloneNotSupportedException {
 		Node node = new Node(name);
 		node.collisionIntentions = collisionIntentions;
 		node.materialId = materialId;
-		for (Spatial spatial : children)
-			if (spatial instanceof Geometry) {
-				Geometry geom = new Geometry(spatial.getName(), ((Geometry) spatial).getMesh());
-				node.attachChild(geom);
-			} else if (spatial instanceof Node)
-				node.attachChild(((Node) (spatial)).clone());
-			else
-				throw new CloneNotSupportedException();
+		node.copyChildrenFrom(this);
 		return node;
 	}
 

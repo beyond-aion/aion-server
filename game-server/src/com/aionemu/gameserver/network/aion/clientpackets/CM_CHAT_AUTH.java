@@ -1,9 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.chatserver.ChatServer;
 
 /**
@@ -12,15 +9,6 @@ import com.aionemu.gameserver.network.chatserver.ChatServer;
  * @author Luno
  */
 public class CM_CHAT_AUTH extends AionClientPacket {
-
-	/**
-	 * Constructor
-	 * 
-	 * @param opcode
-	 */
-	public CM_CHAT_AUTH(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

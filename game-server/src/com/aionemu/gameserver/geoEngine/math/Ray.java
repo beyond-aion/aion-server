@@ -47,6 +47,8 @@ import com.aionemu.gameserver.geoEngine.utils.TempVars;
  */
 public final class Ray implements Cloneable, Collidable {
 
+	private static final float FLT_EPSILON = Math.ulp(1f);
+
 	/** The ray's begining point. */
 	public Vector3f origin;
 	/** The direction of the ray. */
@@ -121,9 +123,9 @@ public final class Ray implements Cloneable, Collidable {
 
 		float dirDotNorm = direction.dot(norm);
 		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
+		if (dirDotNorm > FLT_EPSILON) {
 			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
+		} else if (dirDotNorm < -FLT_EPSILON) {
 			sign = -1f;
 			dirDotNorm = -dirDotNorm;
 		} else {
@@ -174,6 +176,10 @@ public final class Ray implements Cloneable, Collidable {
 	}
 
 	public float intersects(Vector3f v0, Vector3f v1, Vector3f v2) {
+		return intersects(origin, direction, v0, v1, v2);
+	}
+
+	public static float intersects(Vector3f origin, Vector3f direction, Vector3f v0, Vector3f v1, Vector3f v2) {
 		float edge1X = v1.x - v0.x;
 		float edge1Y = v1.y - v0.y;
 		float edge1Z = v1.z - v0.z;
@@ -193,9 +199,9 @@ public final class Ray implements Cloneable, Collidable {
 		float diffZ = origin.z - v0.z;
 
 		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
+		if (dirDotNorm > FLT_EPSILON) {
 			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
+		} else if (dirDotNorm < -FLT_EPSILON) {
 			sign = -1f;
 			dirDotNorm = -dirDotNorm;
 		} else {

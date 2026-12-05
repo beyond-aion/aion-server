@@ -11,7 +11,9 @@ import com.aionemu.commons.utils.concurrent.RunnableStatsManager;
 import com.aionemu.commons.utils.concurrent.RunnableStatsManager.SortBy;
 import com.aionemu.gameserver.configs.main.ShutdownConfig;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.NetConnector;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.BrokerService;
 import com.aionemu.gameserver.services.GameTimeService;
 import com.aionemu.gameserver.services.PeriodicSaveService;
 import com.aionemu.gameserver.services.cron.CronService;
@@ -73,11 +75,12 @@ public class ShutdownHook extends Thread {
 			}
 		}
 
-		GameServer.shutdownNioServer(); // shuts down network, disconnects cs/ls/all players and schedules leaveWorld
+		NetConnector.shutdown(); // shuts down network, disconnects cs/ls/all players and schedules leaveWorld
 		PlayerLeaveWorldService.processPendingLeaveWorldTasks();
 
 		RunnableStatsManager.dumpClassStats(SortBy.AVG);
 		PeriodicSaveService.getInstance().onShutdown();
+		BrokerService.getInstance().onShutdown();
 
 		GameTimeService.getInstance().saveGameTime();
 		CronService.getInstance().shutdown();
@@ -110,7 +113,7 @@ public class ShutdownHook extends Thread {
 			minInterval = Math.max(1, remainingSeconds);
 		int interval = remainingSeconds / 2;
 		interval = interval / 5 * 5; // ensure a "clean" interval (dividable by 5, like 5, 10, 15s and so on)
-		return Math.min(maxInterval, Math.max(minInterval, interval));
+		return Math.clamp(interval, minInterval, maxInterval);
 	}
 
 	protected boolean isRunning() {

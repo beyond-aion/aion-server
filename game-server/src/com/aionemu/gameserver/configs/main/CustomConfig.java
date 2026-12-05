@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.configs.main;
 
+import java.util.List;
 import java.util.Set;
 
 import org.quartz.CronExpression;
@@ -11,7 +12,7 @@ public class CustomConfig {
 	/**
 	 * Enables challenge tasks
 	 */
-	@Property(key = "gameserver.challenge.tasks.enabled", defaultValue = "false")
+	@Property(key = "gameserver.challenge.tasks.enabled", defaultValue = "true")
 	public static boolean CHALLENGE_TASKS_ENABLED;
 
 	/**
@@ -295,4 +296,17 @@ public class CustomConfig {
 	 */
 	@Property(key = "gameserver.combat.death_at_hittime", defaultValue = "false")
 	public static boolean DEATH_AT_HITTIME;
+
+	/**
+	 * Don't despawn the pet on death
+	 */
+	@Property(key = "gameserver.pet.keep_on_death", defaultValue = "false")
+	public static boolean KEEP_PET_ON_DEATH;
+
+	/**
+	 * Client cvars sent to all accounts on login (comma-separated, e.g. g_auto_disconnect=0, g_teleportUIDelay=5000)<br>
+	 * Note: The console can be enabled from admin.properties
+	 */
+	@Property(key = "gameserver.client.cvars", defaultValue = "")
+	public static List<String> CLIENT_CVARS;
 }

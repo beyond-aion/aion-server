@@ -9,10 +9,6 @@ import com.aionemu.gameserver.network.loginserver.serverpackets.SM_GS_CHARACTER;
  */
 public class CM_GS_CHARACTER_RESPONSE extends LsClientPacket {
 
-	public CM_GS_CHARACTER_RESPONSE(int opCode) {
-		super(opCode);
-	}
-
 	private int accountId;
 
 	@Override

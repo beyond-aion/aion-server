@@ -53,31 +53,55 @@ public class Terrain {
 		return materials != null;
 	}
 
-	public void collideAtOrigin(Ray r, CollisionResults results) {
+	public boolean collideAtOrigin(Ray r, CollisionResults results) {
 		TempVars vars = TempVars.get();
-		collideNearXY(r.origin.x, r.origin.y, r, vars.vect1, vars.vect2, vars.vect3, results);
+		int cellX = (int) Math.floor(r.origin.x / HEIGHTMAP_UNIT_SIZE);
+		int cellY = (int) Math.floor(r.origin.y / HEIGHTMAP_UNIT_SIZE);
+		boolean collided = collideCell(cellX, cellY, r, vars, results);
 		vars.release();
+		return collided;
 	}
 
 	public boolean collide(Ray ray, float targetX, float targetY, CollisionResults results) {
-		float distanceX = targetX - ray.origin.x;
-		float distanceY = targetY - ray.origin.y;
-		float distance2D = (float) Math.sqrt(distanceX * distanceX + distanceY * distanceY);
-		float checkDistanceLimit = distance2D + HEIGHTMAP_UNIT_SIZE;
+		float startX = ray.origin.x;
+		float startY = ray.origin.y;
+		float dx = targetX - startX;
+		float dy = targetY - startY;
+		if (!Float.isFinite(dx) || !Float.isFinite(dy))
+			return false;
+		int cellX = (int) Math.floor(startX / HEIGHTMAP_UNIT_SIZE);
+		int cellY = (int) Math.floor(startY / HEIGHTMAP_UNIT_SIZE);
+		int endCellX = (int) Math.floor(targetX / HEIGHTMAP_UNIT_SIZE);
+		int endCellY = (int) Math.floor(targetY / HEIGHTMAP_UNIT_SIZE);
+
+		int stepX = dx > 0 ? 1 : (dx < 0 ? -1 : 0);
+		int stepY = dy > 0 ? 1 : (dy < 0 ? -1 : 0);
+		float tDeltaX = stepX != 0 ? Math.abs(HEIGHTMAP_UNIT_SIZE / dx) : Float.POSITIVE_INFINITY;
+		float tDeltaY = stepY != 0 ? Math.abs(HEIGHTMAP_UNIT_SIZE / dy) : Float.POSITIVE_INFINITY;
+		float tMaxX = stepX != 0 ? ((cellX + (stepX > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startX) / dx : Float.POSITIVE_INFINITY;
+		float tMaxY = stepY != 0 ? ((cellY + (stepY > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startY) / dy : Float.POSITIVE_INFINITY;
+
+		boolean onlyFirst = results == null || results.isOnlyFirst();
+		boolean collided = false;
 		TempVars vars = TempVars.get();
-		for (int checkDistance = 0; checkDistance < checkDistanceLimit; checkDistance += HEIGHTMAP_UNIT_SIZE) {
-			float distanceFactor = checkDistance / distance2D;
-			float x = ray.origin.x + distanceX * distanceFactor;
-			float y = ray.origin.y + distanceY * distanceFactor;
-			if (collideNearXY(x, y, ray, vars.vect1, vars.vect2, vars.vect3, results)
-				|| collideNearXY(x + HEIGHTMAP_UNIT_SIZE, y, ray, vars.vect1, vars.vect2, vars.vect3, results)
-				|| collideNearXY(x, y + HEIGHTMAP_UNIT_SIZE, ray, vars.vect1, vars.vect2, vars.vect3, results)) {
-				vars.release();
-				return true;
+		while (true) {
+			if (collideCell(cellX, cellY, ray, vars, results)) {
+				collided = true;
+				if (onlyFirst)
+					break;
+			}
+			if (cellX == endCellX && cellY == endCellY)
+				break;
+			if (cellY == endCellY || (cellX != endCellX && tMaxX < tMaxY)) {
+				cellX += stepX;
+				tMaxX += tDeltaX;
+			} else {
+				cellY += stepY;
+				tMaxY += tDeltaY;
 			}
 		}
 		vars.release();
-		return false;
+		return collided;
 	}
 
 	/**
@@ -85,13 +109,11 @@ public class Terrain {
 	 * <pre>
 	 *    y →       p1 - p4 are terrain points around given x/y. Adjacent points are {@value #HEIGHTMAP_UNIT_SIZE} m apart.
 	 *  x p1  p2    The game renders terrain faces from (p1, p2, p3) and (p2, p3, p4), so these
-	 *  ↓   ◪      faces will be checked against the ray and the first found collision point
-	 *    p3  p4    will be written to the given result vector.
+	 *  ↓   ◪       faces will be checked against the ray and any found collision points
+	 *    p3  p4    within the ray limit will be added to results.
 	 * </pre>
 	 */
-	private boolean collideNearXY(float x, float y, Ray ray, Vector3f p1or4, Vector3f p2, Vector3f p3, CollisionResults results) {
-		int xIndexNorth = (int) (x / HEIGHTMAP_UNIT_SIZE);
-		int yIndexWest = (int) (y / HEIGHTMAP_UNIT_SIZE);
+	private boolean collideCell(int xIndexNorth, int yIndexWest, Ray ray, TempVars vars, CollisionResults results) {
 		int yIndexEast = yIndexWest + 1;
 		float z2 = getZ(xIndexNorth, yIndexEast);
 		if (Float.isNaN(z2))
@@ -106,19 +128,28 @@ public class Terrain {
 		int yWest = yIndexWest * HEIGHTMAP_UNIT_SIZE;
 		int yEast = yWest + HEIGHTMAP_UNIT_SIZE;
 		int xSouth = xNorth + HEIGHTMAP_UNIT_SIZE;
-		p2.set(xNorth, yEast, z2);
-		p3.set(xSouth, yWest, z3);
-		Vector3f contactPoint = new Vector3f();
-		if ((Float.isNaN(z1) || !ray.intersectWhere(p1or4.set(xNorth, yWest, z1), p2, p3, contactPoint))
-			&& (Float.isNaN(z4) || !ray.intersectWhere(p1or4.set(xSouth, yEast, z4), p2, p3, contactPoint)))
+		Vector3f p1or4 = vars.vect1;
+		Vector3f p2 = vars.vect2.set(xNorth, yEast, z2);
+		Vector3f p3 = vars.vect3.set(xSouth, yWest, z3);
+		boolean collided = false;
+		if (!Float.isNaN(z1))
+			collided |= collideTriangle(p1or4.set(xNorth, yWest, z1), p2, p3, vars.vect4, ray, results);
+		if (!Float.isNaN(z4) && (!collided || results != null && !results.isOnlyFirst()))
+			collided |= collideTriangle(p1or4.set(xSouth, yEast, z4), p2, p3, vars.vect4, ray, results);
+		return collided;
+	}
+
+	private boolean collideTriangle(Vector3f p1or4, Vector3f p2, Vector3f p3, Vector3f contactPoint, Ray ray, CollisionResults results) {
+		if (!ray.intersectWhere(p1or4, p2, p3, contactPoint))
 			return false;
 		float distance = contactPoint.distance(ray.origin);
 		if (distance > ray.getLimit())
 			return false;
 		if (results != null) {
+			Vector3f resultPoint = new Vector3f(contactPoint);
 			if (results.shouldInvalidateSlopingSurface() && getMaximumZDiff(p1or4, p2, p3) > HEIGHTMAP_UNIT_SIZE) // height diff >2m means >45° elevation
-				contactPoint.setZ(Float.NaN);
-			results.addCollision(new CollisionResult(contactPoint, distance));
+				resultPoint.setZ(Float.NaN);
+			results.addCollision(new CollisionResult(resultPoint, distance));
 		}
 		return true;
 	}
@@ -154,32 +185,23 @@ public class Terrain {
 	public int getTerrainMaterialAt(float x, float y) {
 		if (materials == null)
 			return 0;
-		int mat1x = (int) (x / HEIGHTMAP_UNIT_SIZE);
-		int mat1y = (int) (y / HEIGHTMAP_UNIT_SIZE);
-		if (mat1x < 0 || mat1y < 0 || mat1x >= materialsXSize || mat1y >= materialsYSize)
+		int mat1x = (int) Math.floor(x / HEIGHTMAP_UNIT_SIZE);
+		int mat1y = (int) Math.floor(y / HEIGHTMAP_UNIT_SIZE);
+		if (mat1x < 0 || mat1y < 0 || mat1x >= materialsXSize - 1 || mat1y >= materialsYSize - 1)
 			return 0;
 		int mat1Index = mat1y + (mat1x * materialsYSize);
 		int mat3Index = mat1Index + materialsYSize;
-		int mat = materials[mat1Index];
-		// check whether triangle points p1, p2, p3 have materials assigned
-		if (mat != 0 && mat == materials[mat1Index + 1] && mat == materials[mat3Index]) {
-			if (isLeft(x + HEIGHTMAP_UNIT_SIZE, y, x, y + HEIGHTMAP_UNIT_SIZE, x, y)) { // check if x, y is in triangle
-				return Byte.toUnsignedInt(materials[mat1Index]);
-			}
-		}
-		if ((mat3Index + 1) < materials.length && (mat = materials[mat3Index + 1]) != 0 && mat == materials[mat3Index] && mat == materials[mat1Index + 1]) { // check whether triangle points p2, p3, p4 have materials assigned
-			if (!isLeft(x + HEIGHTMAP_UNIT_SIZE, y, x, y + HEIGHTMAP_UNIT_SIZE, x, y)) { // check if x, y is in triangle
-				return Byte.toUnsignedInt(materials[mat3Index + 1]);
-			}
+		boolean inFirstTriangle = (x - mat1x * HEIGHTMAP_UNIT_SIZE) + (y - mat1y * HEIGHTMAP_UNIT_SIZE) <= HEIGHTMAP_UNIT_SIZE;
+		if (inFirstTriangle) {
+			byte mat = materials[mat1Index];
+			if (mat != 0 && mat == materials[mat1Index + 1] && mat == materials[mat3Index])
+				return Byte.toUnsignedInt(mat);
+		} else {
+			byte mat = materials[mat3Index + 1];
+			if (mat != 0 && mat == materials[mat3Index] && mat == materials[mat1Index + 1])
+				return Byte.toUnsignedInt(mat);
 		}
 		return 0;
-	}
-
-	/**
-	 * @return True if (targetX, targetY) is left of the line made by (startX, startY) -> (endX, endY)
-	 */
-	private boolean isLeft(float startX, float startY, float endX, float endY, float targetX, float targetY){
-		return (endX - startX) * (targetY - startY) > (endY - startY) * (targetX - startX);
 	}
 
 	private float getMaximumZDiff(Vector3f v1, Vector3f v2, Vector3f v3) {

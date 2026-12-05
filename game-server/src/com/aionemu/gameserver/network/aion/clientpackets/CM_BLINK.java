@@ -1,9 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_BLINK;
 
 /**
@@ -11,10 +8,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_BLINK;
  * only ends the wait for it.
  */
 public class CM_BLINK extends AionClientPacket {
-
-	public CM_BLINK(int opcode, Set<AionConnection.State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

@@ -9,19 +9,9 @@ import com.aionemu.loginserver.network.aion.LoginConnection;
  */
 public class SM_PLAY_FAIL extends AionServerPacket {
 
-	/**
-	 * response - why play fail
-	 */
 	private final AionAuthResponse response;
 
-	/**
-	 * Constructs new instance of <tt>SM_PLAY_FAIL</tt> packet.
-	 * 
-	 * @param response
-	 *          auth response
-	 */
 	public SM_PLAY_FAIL(AionAuthResponse response) {
-		super(0x06);
 		this.response = response;
 	}
 

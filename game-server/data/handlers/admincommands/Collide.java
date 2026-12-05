@@ -1,16 +1,20 @@
 package admincommands;
 
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
-import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_DEBUG_PUT_BEACON;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_RENDER_PATH;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.spawnengine.SpawnEngine;
+import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
 import com.aionemu.gameserver.world.geo.GeoService;
 
@@ -21,106 +25,118 @@ public class Collide extends AdminCommand {
 
 	public Collide() {
 		super("collide", "Geo debugging tool.", """
-			 - Lists collisions between your target and the ground.
-			me - Lists collisions between you and your target.
+			 - Shows collisions between you and your target.
+			ground - Renders ground collisions around you or your target.
+			ground <0-20> - Renders ground collisions around you or your target with the specified radius.
 			""");
 	}
 
 	@Override
 	public void execute(Player admin, String... params) {
-		boolean isMe = false;
-		if (params.length > 0 && !(isMe = "me".equalsIgnoreCase(params[0]))) {
-			sendInfo(admin);
+		PacketSendUtility.sendPacket(admin, SM_DEBUG_PUT_BEACON.clearAll());
+		PacketSendUtility.sendPacket(admin, new SM_RENDER_PATH(List.of()));
+		if (params.length > 0 && "ground".equalsIgnoreCase(params[0])) {
+			Float radius = params.length >= 2 ? Float.parseFloat(params[1]) : null;
+			if (radius != null && (radius < 0 || radius > 20))
+				throw new IllegalArgumentException("Radius must be between 0 and 20");
+			collideWithGround(admin, radius);
 			return;
 		}
 		VisibleObject target = admin.getTarget();
-		if (target == null) {
-			PacketSendUtility.sendPacket(admin, SM_SYSTEM_MESSAGE.STR_INVALID_TARGET());
+		if (target == null || admin.equals(target)) {
+			if (admin.equals(target))
+				PacketSendUtility.sendPacket(admin, SM_SYSTEM_MESSAGE.STR_INVALID_TARGET());
+			else
+				sendInfo(admin);
 			return;
 		}
 
-		final byte intentions = CollisionIntention.PHYSICAL.getId();
-		float x = target.getX();
-		float y = target.getY();
-		float z = target.getZ();
-		float targetX, targetY, targetZ;
+		float targetX = target.getX();
+		float targetY = target.getY();
+		float targetZ = target.getZ();
+		float targetSeeCheckOffset = GeoService.getInstance().getSeeCheckOffset(target);
 
-		if (!isMe) {
-			targetX = x;
-			targetY = y;
-			targetZ = z - 10;
-		} else {
-			targetX = admin.getX();
-			targetY = admin.getY();
-			targetZ = admin.getZ() + admin.getObjectTemplate().getBoundRadius().getUpper() / 6;
-			sendInfo(admin, "From target towards you:");
-		}
+		StringBuilder msg = new StringBuilder();
+		List<Vector3f> vertices = new ArrayList<>();
+		vertices.add(new Vector3f(admin.getX(), admin.getY(), admin.getZ() + GeoService.getInstance().getSeeCheckOffset(admin)));
 
-		sendInfo(admin, "Target: X=" + x + "; Y=" + y + "; Z=" + z);
-
-		CollisionResults results = GeoService.getInstance().getCollisions(target, targetX, targetY, targetZ, intentions, null);
-		CollisionResult closest = results.getClosestCollision();
-
+		CollisionResults results = GeoService.getInstance().getCollisions(admin, targetX, targetY, targetZ + targetSeeCheckOffset);
 		if (results.size() == 0) {
-			sendInfo(admin, "No collisions found.");
-			closest = null;
+			msg.append("No collisions found between you and your target.");
 		} else {
-			listCollisions(admin, results, closest);
+			msg.append("Found ").append(results.size()).append(" collisions between you and ")
+				.append(target instanceof Player p ? ChatUtil.charName(p) : target.getObjectTemplate().getL10n())
+				.append(":");
+			for (CollisionResult result : results) {
+				vertices.add(result.getContactPoint());
+				msg.append('\n').append(formatCollision(admin, result));
+			}
 		}
+		vertices.add(new Vector3f(targetX, targetY, targetZ + targetSeeCheckOffset));
 
-		CollisionResult closestOpposite = null;
+		checkGround(admin, target, msg);
+		PacketSendUtility.sendPacket(admin, new SM_RENDER_PATH(vertices));
+		sendInfo(admin, msg.toString());
+	}
 
-		if (isMe) {
-			sendInfo(admin, "From you towards your target:");
-			sendInfo(admin, "Admin: X=" + admin.getX() + "; Y=" + admin.getY() + "; Z=" + admin.getZ());
-
-			results = GeoService.getInstance().getCollisions(admin, target.getX(), target.getY(),
-				target.getZ() + target.getObjectTemplate().getBoundRadius().getUpper() / 2, intentions, null);
-			closestOpposite = results.getClosestCollision();
-
-			if (results.size() == 0) {
-				sendInfo(admin, "No collisions found.");
-				closestOpposite = null;
+	private static void checkGround(Player admin, VisibleObject target, StringBuilder msg) {
+		float upperZ = target.getZ() + target.getObjectTemplate().getBoundRadius().getUpper();
+		CollisionResults groundResults = GeoService.getInstance().getCollisions(target, upperZ, target.getX(), target.getY(), target.getZ() - 0.1f);
+		List<CollisionResult> unexpectedGroundCollisions = new ArrayList<>();
+		for (CollisionResult result : groundResults) {
+			Vector3f pt = result.getContactPoint();
+			if (pt.z > target.getZ() + 0.1f)
+				unexpectedGroundCollisions.add(result);
+		}
+		if (!unexpectedGroundCollisions.isEmpty()) {
+			msg.append("\nUnexpected ground collisions:");
+			for (CollisionResult result : unexpectedGroundCollisions)
+				msg.append('\n').append(formatCollision(admin, result));
+		} else if (groundResults.size() == 0 && (target.getSpawn() == null || !target.getSpawn().isAerialSpawn())) {
+			float groundZ = GeoService.getInstance().getZ(target, target.getZ(), 0f);
+			if (Float.isNaN(groundZ)) {
+				msg.append("\nTarget is not touching the ground.");
 			} else {
-				listCollisions(admin, results, closestOpposite);
-			}
-		}
-
-		if (!isMe && closest != null && closest.getContactPoint().z + 0.5f < target.getZ()) {
-			sendInfo(admin, "Closest collision is below target's Z coordinate!");
-		} else {
-			if (closest != null) {
-				SpawnTemplate spawn = SpawnEngine.newSpawn(admin.getWorldId(), 200000, closest.getContactPoint().x, closest.getContactPoint().y,
-					closest.getContactPoint().z, (byte) 0, 0);
-				SpawnEngine.spawnObject(spawn, admin.getInstanceId());
-			}
-			if (closestOpposite != null) {
-				SpawnTemplate spawn = SpawnEngine.newSpawn(admin.getWorldId(), 200000, closestOpposite.getContactPoint().x,
-					closestOpposite.getContactPoint().y, closestOpposite.getContactPoint().z, (byte) 0, 0);
-				SpawnEngine.spawnObject(spawn, admin.getInstanceId());
+				msg.append("\nTarget is ").append(String.format(Locale.ROOT, "%.2f", target.getZ() - groundZ)).append("m above the ground.");
 			}
 		}
 	}
 
-	private void listCollisions(Player admin, CollisionResults results, CollisionResult closestOpposite) {
-		int count = 1;
-		int closestId = 0;
-		String description = "";
-
-		for (Iterator<CollisionResult> iter = results.iterator(); iter.hasNext(); count++) {
-			CollisionResult result = iter.next();
-			if (result.equals(closestOpposite))
-				closestId = count;
-			if (result.getGeometry() == null)
-				description += count + ". " + result.getContactPoint().toString() + "\n";
-			else {
-				if (result.getGeometry().getName() == null) {
-					description += count + ". " + result.getContactPoint().toString() + "; parent=" + result.getGeometry().getParent().getName() + "\n";
-				} else
-					description += count + ". " + result.getContactPoint().toString() + "; name=" + result.getGeometry().getName() + "\n";
+	private void collideWithGround(Player admin, Float radius) {
+		VisibleObject target = admin.getTarget() != null ? admin.getTarget() : admin;
+		StringBuilder sb = new StringBuilder();
+		checkGround(admin, target, sb);
+		float centerX = target.getX();
+		float centerY = target.getY();
+		float startZ = target.getZ() + GeoService.getInstance().getSeeCheckOffset(target) * 2;
+		float r = radius == null ? target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide() + 2f : radius;
+		float radiusSq = r * r;
+		int range = (int) r;
+		int count = 0;
+		for (int dx = -range; dx <= range; dx++) {
+			for (int dy = -range; dy <= range; dy++) {
+				if (dx * dx + dy * dy > radiusSq)
+					continue;
+				float x = centerX + dx;
+				float y = centerY + dy;
+				float z = GeoService.getInstance().getZ(target.getWorldId(), x, y, startZ, 0f, target.getInstanceId());
+				if (!Float.isNaN(z)) {
+					PacketSendUtility.sendPacket(admin, new SM_DEBUG_PUT_BEACON(x, y, z, 1f));
+					count++;
+				}
 			}
 		}
-		description += "-----------------------\nClosest: " + closestId + ". Distance: " + closestOpposite.getDistance();
-		sendInfo(admin, description);
+		String targetName = target.equals(admin) ? "you" : target instanceof Player p ? ChatUtil.charName(p) : target.getObjectTemplate().getL10n();
+		if (count == 1)
+			sendInfo(admin, "Rendered a ground marker below %s.%s".formatted(targetName, sb));
+		else
+			sendInfo(admin, "Rendered %d ground markers around %s.%s".formatted(count, targetName, sb));
+	}
+
+	private static String formatCollision(Player admin, CollisionResult result) {
+		Vector3f pt = result.getContactPoint();
+		double distance = PositionUtil.getDistance(admin, pt.x, pt.y, pt.z);
+		String mesh = result.getGeometry() == null ? "terrain" : result.getGeometry().getName();
+		return String.format(Locale.ROOT, "(%.2f, %.2f, %.2f) %.1fm: %s", pt.x, pt.y, pt.z, distance, mesh);
 	}
 }

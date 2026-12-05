@@ -8,7 +8,10 @@ import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.*;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -22,6 +25,7 @@ import com.aionemu.gameserver.GameServerError;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.math.Matrix3f;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
@@ -103,7 +107,7 @@ public class GeoWorldLoader {
 		maps.parallelStream().forEach(map -> loadWorld(map, models, missingMeshes));
 		if (!missingMeshes.isEmpty())
 			log.warn("{} meshes are missing:\n{}", missingMeshes.size(), missingMeshes.stream().sorted().collect(Collectors.joining("\n")));
-		long loadedMaps = maps.stream().filter(m -> !m.getChildren().isEmpty()).count();
+		long loadedMaps = maps.stream().filter(m -> m.getQuantity() > 0).count();
 		if (loadedMaps == 0) {
 			log.warn("No geo maps loaded");
 		} else {
@@ -153,7 +157,7 @@ public class GeoWorldLoader {
 						singleChildMaterialId = m.getMaterialId();
 					node.attachChild(new Geometry(name, m));
 				}
-				if (node.getChildren().isEmpty())
+				if (node.getQuantity() == 0)
 					continue;
 				node.setCollisionIntentions(intentions);
 				node.setMaterialId((byte) singleChildMaterialId);
@@ -217,8 +221,8 @@ public class GeoWorldLoader {
 						}
 						node = despawnableNode;
 					}
-					Node nodeClone = attachToMapAndCreateZones(map, node, matrix3f, loc, scale);
-					if (nodeClone instanceof DespawnableNode townEntity && townEntity.type == DespawnableNode.DespawnableType.TOWN_OBJECT) {
+					Spatial attached = attachToMapAndCreateZones(map, node, matrix3f, loc, scale);
+					if (attached instanceof DespawnableNode townEntity && townEntity.type == DespawnableNode.DespawnableType.TOWN_OBJECT) {
 						// replicate client logic: find .cgfs for higher town levels or reuse current one
 						for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
 							String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
@@ -245,13 +249,18 @@ public class GeoWorldLoader {
 		map.updateModelBound();
 	}
 
-	private static Node attachToMapAndCreateZones(GeoMap map, Node node, Matrix3f matrix3f, Vector3f loc, Vector3f scale) throws CloneNotSupportedException {
-		Node nodeClone = (Node) attachChild(map, node, matrix3f, loc, scale);
-		List<Spatial> children = nodeClone.getChildren();
-		for (int c = 0; c < children.size(); c++) {
-			createZone(children.get(c), map.getMapId(), children.size() == 1 ? 0 : c + 1);
+	private static Spatial attachToMapAndCreateZones(GeoMap map, Node node, Matrix3f matrix3f, Vector3f loc, Vector3f scale) throws CloneNotSupportedException {
+		Spatial target = !(node instanceof DespawnableNode) && node.getQuantity() == 1 ? node.getChild(0) : node;
+		Spatial attached = attachChild(map, target, matrix3f, loc, scale);
+		if (attached instanceof Node nodeClone) {
+			Spatial[] children = nodeClone.getChildren();
+			for (int c = 0; c < children.length; c++) {
+				createZone(children[c], map.getMapId(), children.length == 1 ? 0 : c + 1);
+			}
+		} else {
+			createZone(attached, map.getMapId(), 0);
 		}
-		return nodeClone;
+		return attached;
 	}
 
 	private static Spatial attachChild(GeoMap map, Spatial node, Matrix3f matrix, Vector3f location, Vector3f scale) throws CloneNotSupportedException {
@@ -264,7 +273,8 @@ public class GeoWorldLoader {
 
 	private static void createZone(Spatial geometry, int worldId, int childNumber) {
 		if ((geometry.getCollisionIntentions() & CollisionIntention.MATERIAL.getId()) != 0) {
-			int regionId = getVectorHash(geometry.getWorldBound().getCenter());
+			BoundingVolume wb = geometry.getWorldBound();
+			int regionId = getVectorHash(wb.getCenterX(), wb.getCenterY(), wb.getCenterZ());
 			int index = geometry.getName().lastIndexOf('/');
 			int dotIndex = geometry.getName().lastIndexOf('.');
 			String name = geometry.getName().substring(index + 1, dotIndex).toUpperCase();
@@ -281,10 +291,10 @@ public class GeoWorldLoader {
 	 * <a href="http://stackoverflow.com/questions/5928725/hashing-2d-3d-and-nd-vectors">here</a>.<br>
 	 * Hash table size is 700001. The higher value, the more precision (works most efficiently if it's a prime number).
 	 */
-	private static int getVectorHash(Vector3f location) {
-		long xIntBits = Float.floatToIntBits(location.x);
-		long yIntBits = Float.floatToIntBits(location.y);
-		long zIntBits = Float.floatToIntBits(location.z);
+	private static int getVectorHash(float x, float y, float z) {
+		long xIntBits = Float.floatToIntBits(x);
+		long yIntBits = Float.floatToIntBits(y);
+		long zIntBits = Float.floatToIntBits(z);
 		return (int) ((xIntBits * 73856093 ^ yIntBits * 19349669 ^ zIntBits * 83492791) % 700001);
 	}
 }
