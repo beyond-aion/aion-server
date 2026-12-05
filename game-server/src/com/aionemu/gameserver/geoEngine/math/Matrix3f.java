@@ -47,6 +47,8 @@ import java.util.logging.Logger;
 public final class Matrix3f implements Cloneable {
 
     private static final Logger logger = Logger.getLogger(Matrix3f.class.getName());
+    private static final float FLT_EPSILON = Math.ulp(1f);
+    private static final float ZERO_TOLERANCE = 0.0001f;
 
     protected float m00, m01, m02;
     protected float m10, m11, m12;
@@ -857,7 +859,7 @@ public final class Matrix3f implements Cloneable {
         if (store == null) store = new Matrix3f();
 
         float det = determinant();
-        if ( Math.abs(det) <= FastMath.FLT_EPSILON )
+        if ( Math.abs(det) <= FLT_EPSILON )
             return store.zero();
 
         store.m00 = m11*m22 - m12*m21;
@@ -881,7 +883,7 @@ public final class Matrix3f implements Cloneable {
      */
     public Matrix3f invertLocal() {
         float det = determinant();
-        if ( Math.abs(det) <= FastMath.FLT_EPSILON )
+        if ( Math.abs(det) <= FLT_EPSILON )
             return zero();
 
         float f00 = m11*m22 - m12*m21;
@@ -1125,7 +1127,7 @@ public final class Matrix3f implements Cloneable {
         f = (e < 0) ? -e : e;
 
         // if "from" and "to" vectors are nearly parallel
-        if (f > 1.0f - FastMath.ZERO_TOLERANCE) {
+        if (f > 1.0f - ZERO_TOLERANCE) {
             Vector3f u = new Vector3f();
             Vector3f x = new Vector3f();
             float c1, c2, c3; /* coefficients for later use */

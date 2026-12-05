@@ -768,8 +768,7 @@ public final class Vector3f implements Cloneable {
 	 */
 	public float angleBetween(Vector3f otherVector) {
 		float dotProduct = dot(otherVector);
-		float angle = FastMath.acos(dotProduct);
-		return angle;
+		return (float) Math.acos(Math.clamp(dotProduct, -1f, 1f));
 	}
 
 	/**

@@ -41,7 +41,6 @@ import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
-import com.aionemu.gameserver.geoEngine.math.FastMath;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.Geometry;
@@ -125,7 +124,7 @@ public class BIHTree {
 
 		while (pivot <= j) {
 			mesh.getTriangle(pivot, v1, v2, v3);
-			v1.addLocal(v2).addLocal(v3).multLocal(FastMath.ONE_THIRD);
+			v1.addLocal(v2).addLocal(v3).multLocal(1f / 3f);
 			if (v1.get(axis) > split) {
 				mesh.swapTriangles(pivot, j);
 				--j;
@@ -389,9 +388,7 @@ public class BIHTree {
 				if (results.shouldInvalidateSlopingSurface()) {
 					// taken from https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/geometry-of-a-triangle
 					Vector3f planeNormal = v2.subtractLocal(v1).crossLocal(v3.subtractLocal(v1)).normalizeLocal();
-					double elevationAngleRad = planeNormal.angleBetween(Vector3f.UNIT_Z);
-					if (elevationAngleRad > FastMath.HALF_PI) // convert angle >90-180° to 0-90° range
-						elevationAngleRad = Math.PI - elevationAngleRad;
+					double elevationAngleRad = Math.acos(Math.min(Math.abs(planeNormal.z), 1f));
 					if (elevationAngleRad > results.getSlopingSurfaceAngleRad())
 						tempContactPoint.setZ(Float.NaN);
 				}
