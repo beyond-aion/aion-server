@@ -4,6 +4,7 @@ import static com.aionemu.gameserver.model.stats.container.StatEnum.*;
 
 import java.util.EnumMap;
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -23,11 +24,12 @@ public class StatCapUtil {
 	}
 
 	private static void registerDefaults() {
-		register(MAXHP, creature -> creature instanceof Player ? 100 : 1, CapFunction.UNLIMITED_UPPER);
-		register(MAXMP, creature -> creature instanceof Player ? 1 : 0, CapFunction.UNLIMITED_UPPER);
-		register(SPEED, 0, creature -> creature instanceof Player p && !p.isStaff() ? 12000 : Integer.MAX_VALUE);
-		register(FLY_SPEED, 0, creature -> creature instanceof Player p && !p.isStaff() ? 16000 : Integer.MAX_VALUE);
-		register(ATTACK_SPEED, 500, 10000);
+		register(MAXHP, (creature, _) -> creature instanceof Player ? 100 : 1, CapFunction.UNLIMITED_UPPER);
+		register(MAXMP, (creature, _) -> creature instanceof Player ? 1 : 0, CapFunction.UNLIMITED_UPPER);
+		register(ATTACK_SPEED, StatCapUtil::clampAttackSpeed);
+		register(HIT_COUNT, 1, 8);
+		register(SPEED, StatCapUtil::getMovementSpeedLowerCap, StatCapUtil::getMovementSpeedUpperCap);
+		register(FLY_SPEED, StatCapUtil::getMovementSpeedLowerCap, StatCapUtil::getMovementSpeedUpperCap);
 		register(HEAL_BOOST, -1000, 1000);
 		register(EVASION, 0, CapFunction.UNLIMITED_UPPER, 300);
 		register(PARRY, 0, CapFunction.UNLIMITED_UPPER, 400);
@@ -43,7 +45,7 @@ public class StatCapUtil {
 		for (StatEnum stat : List.of(PHYSICAL_ATTACK, MAGICAL_ATTACK, PHYSICAL_DEFENSE, MAGICAL_DEFEND, PHYSICAL_ACCURACY, MAGICAL_ACCURACY))
 			register(stat, 0, CapFunction.UNLIMITED_UPPER);
 		for (StatEnum stat : List.of(WATER_RESISTANCE, FIRE_RESISTANCE, EARTH_RESISTANCE, WIND_RESISTANCE, DARK_RESISTANCE, LIGHT_RESISTANCE))
-			register(stat, creature -> -getElementalDefenseCapForCreature(creature), StatCapUtil::getElementalDefenseCapForCreature);
+			register(stat, (creature, _) -> -getElementalDefenseCapForCreature(creature), (creature, _) -> getElementalDefenseCapForCreature(creature));
 	}
 
 	public static int getElementalDefenseBaseValue() {
@@ -51,20 +53,19 @@ public class StatCapUtil {
 	}
 
 	public static void calculateBaseValue(Stat2 stat, Creature creature) {
-		int lowerCap = getLowerCap(stat.getStat(), creature);
-		int upperCap = getUpperCap(stat.getStat(), creature);
-
-		cap(stat, lowerCap, upperCap);
-		if (stat.getStat() == ATTACK_SPEED) // attack delay is first capped to [500, 10000] ms and then to [base * 0.5, base * 2]
-			cap(stat, (int) (stat.getBase() * 0.5f), stat.getBase() * 2);
-	}
-
-	public static int getLowerCap(StatEnum stat, Creature creature) {
-		return getRule(stat).lowerCap().apply(creature);
-	}
-
-	public static int getUpperCap(StatEnum stat, Creature creature) {
-		return getRule(stat).upperCap().apply(creature);
+		if (stat.isAbsolute()) {
+			if (stat.getExactCurrent() < 0 && (stat.getStat() == SPEED || stat.getStat() == FLY_SPEED))
+				stat.setCurrent(0);
+			return;
+		}
+		if (stat.getExactCurrent() > stat.getUpperLimit())
+			stat.setCurrent(stat.getUpperLimit());
+		StatCapRule rule = getRule(stat.getStat());
+		rule.adjuster().accept(stat);
+		int upperCap = rule.upperCap().apply(creature, stat);
+		cap(stat, rule.lowerCap(stat, upperCap), upperCap);
+		if (stat.getExactCurrent() < stat.getLowerLimit())
+			stat.setCurrent(stat.getLowerLimit());
 	}
 
 	public static int getElementalDefenseCapForCreature(Creature creature) {
@@ -74,14 +75,38 @@ public class StatCapUtil {
 		return getElementalDefenseBaseValue();
 	}
 
+	private static void clampAttackSpeed(Stat2 stat) { // attack delay is capped to [500, 10000] ms and afterwards to [base * 0.5, base * 2]
+		int attackDelay = Math.clamp(stat.getCurrent(), 500, 10000);
+		attackDelay = Math.clamp(attackDelay, (int) (stat.getBase() * 0.5f), stat.getBase() * 2);
+		if (attackDelay != stat.getCurrent())
+			stat.setCurrent(attackDelay);
+	}
+
+	private static int getMovementSpeedLowerCap(Creature creature, Stat2 stat) {
+		if (isMovementSpeedUncapped(creature))
+			return 0;
+		return Math.max(100, Math.round(stat.getExactCurrentWithoutBonus() / 10));
+	}
+
+	private static int getMovementSpeedUpperCap(Creature creature, Stat2 stat) {
+		if (isMovementSpeedUncapped(creature))
+			return Integer.MAX_VALUE;
+		return Math.min(16000, Math.round(stat.getExactCurrentWithoutBonus() * 2));
+	}
+
+	private static boolean isMovementSpeedUncapped(Creature creature) {
+		return creature instanceof Player player && player.isStaff();
+	}
+
 	public static int getDifferenceLimit(StatEnum stat) {
 		return getRule(stat).diffLimit();
 	}
 
 	public static int clampStatValue(StatEnum stat, Creature creature, int value) {
-		int lower = getLowerCap(stat, creature);
-		int upper = getUpperCap(stat, creature);
-		return Math.clamp(value, lower, upper);
+		Stat2 unmodified = new AdditionStat(stat, value, creature);
+		StatCapRule rule = getRule(stat);
+		int upperCap = rule.upperCap().apply(creature, unmodified);
+		return Math.clamp(value, rule.lowerCap(unmodified, upperCap), upperCap);
 	}
 
 	public static int limitValueForPvpOrPveStat(CombatMode mode, RatioType type, int value) {
@@ -104,35 +129,34 @@ public class StatCapUtil {
 
 	private static void cap(Stat2 stat2, int lowerCap, int upperCap) {
 		float exactCurrent = stat2.getExactCurrent();
-		if (exactCurrent > upperCap) {
-			stat2.setFinalRate(1f);
-			stat2.setBonusRate(1f);
-			stat2.setBonus(upperCap - stat2.getExactCurrentWithoutBonus());
-		} else if (exactCurrent < lowerCap) {
-			stat2.setFinalRate(1f);
-			stat2.setBonusRate(1f);
-			stat2.setBonus(lowerCap - stat2.getExactCurrentWithoutBonus());
-		}
+		if (exactCurrent > upperCap)
+			stat2.setCurrent(upperCap);
+		else if (exactCurrent < lowerCap)
+			stat2.setCurrent(lowerCap);
 	}
 
 	private static void register(StatEnum stat, int lowerCap, int upperCap) {
-		register(stat, _ -> lowerCap, _ -> upperCap, Integer.MAX_VALUE);
+		register(stat, (_, _) -> lowerCap, (_, _) -> upperCap, Integer.MAX_VALUE, _ -> {});
 	}
 
 	private static void register(StatEnum stat, CapFunction lowerCap, CapFunction upperCap) {
-		register(stat, lowerCap, upperCap, Integer.MAX_VALUE);
+		register(stat, lowerCap, upperCap, Integer.MAX_VALUE, _ -> {});
 	}
 
 	private static void register(StatEnum stat, int lowerCap, CapFunction upperCap) {
-		register(stat, _ -> lowerCap, upperCap, Integer.MAX_VALUE);
+		register(stat, (_, _) -> lowerCap, upperCap, Integer.MAX_VALUE, _ -> {});
 	}
 
 	private static void register(StatEnum stat, int lowerCap, CapFunction upperCap, int diffLimit) {
-		register(stat, _ -> lowerCap, upperCap, diffLimit);
+		register(stat, (_, _) -> lowerCap, upperCap, diffLimit, _ -> {});
 	}
 
-	private static void register(StatEnum stat, CapFunction lowerCap, CapFunction upperCap, int diffLimit) {
-		if (limits.putIfAbsent(stat, new StatCapRule(lowerCap, upperCap, diffLimit)) != null)
+	private static void register(StatEnum stat, Consumer<Stat2> adjuster) {
+		register(stat, CapFunction.UNLIMITED_LOWER, CapFunction.UNLIMITED_UPPER, Integer.MAX_VALUE, adjuster);
+	}
+
+	private static void register(StatEnum stat, CapFunction lowerCap, CapFunction upperCap, int diffLimit, Consumer<Stat2> adjuster) {
+		if (limits.putIfAbsent(stat, new StatCapRule(lowerCap, upperCap, diffLimit, adjuster)) != null)
 			throw new IllegalArgumentException("A limit for " + stat + " is already registered");
 	}
 
@@ -142,17 +166,26 @@ public class StatCapUtil {
 
 	private record Cap(int min, int max) {}
 
+	/**
+	 * Upper or lower limit of a stat. Limits which are relative to the stat itself, like movement speed being capped at twice its base, compute it from
+	 * the passed {@link Stat2}.
+	 */
 	@FunctionalInterface
 	private interface CapFunction {
 
-		CapFunction UNLIMITED_LOWER = _ -> Integer.MIN_VALUE;
-		CapFunction UNLIMITED_UPPER = _ -> Integer.MAX_VALUE;
+		CapFunction UNLIMITED_LOWER = (_, _) -> Integer.MIN_VALUE;
+		CapFunction UNLIMITED_UPPER = (_, _) -> Integer.MAX_VALUE;
 
-		int apply(Creature creature);
+		int apply(Creature creature, Stat2 stat);
 	}
 
-	private record StatCapRule(CapFunction lowerCap, CapFunction upperCap, int diffLimit) {
+	private record StatCapRule(CapFunction lowerCap, CapFunction upperCap, int diffLimit, Consumer<Stat2> adjuster) {
 
-		private static final StatCapRule UNLIMITED = new StatCapRule(CapFunction.UNLIMITED_LOWER, CapFunction.UNLIMITED_UPPER, Integer.MAX_VALUE);
+		private int lowerCap(Stat2 stat, int upper) {
+			return Math.min(lowerCap.apply(stat.getOwner(), stat), upper);
+		}
+
+		private static final StatCapRule UNLIMITED = new StatCapRule(CapFunction.UNLIMITED_LOWER, CapFunction.UNLIMITED_UPPER, Integer.MAX_VALUE,
+			_ -> {});
 	}
 }

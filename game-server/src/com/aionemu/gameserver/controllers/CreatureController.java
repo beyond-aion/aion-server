@@ -330,6 +330,9 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			attackResult = AttackUtil.calculateMagAttackResult(getOwner(), target, getOwner().getAttackType().getMagicalElement(), calculationTypes);
 			attackHandAnimation = AttackHandAnimation.OFF_HAND;
 		}
+		if (attackResult.isEmpty())
+			return;
+
 		if (getOwner() instanceof Npc) {
 			attackHandAnimation = getOwner().getAi().modifyAttackHandAnimation(attackHandAnimation);
 			attackTypeAnimation = getOwner().getAi().getAttackTypeAnimation(target);

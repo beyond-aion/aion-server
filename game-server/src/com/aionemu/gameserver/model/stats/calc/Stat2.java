@@ -16,6 +16,10 @@ public abstract class Stat2 {
 	float bonusRate = 1f;
 	float fixedBonusRate;
 	float finalRate = 1f;
+	private boolean absolute;
+	private float naturalSpeed = Float.NaN;
+	private float upperLimit = Float.MAX_VALUE;
+	private float lowerLimit = -Float.MAX_VALUE;
 
 	public Stat2(StatEnum stat, float base, Creature owner) {
 		this.stat = stat;
@@ -79,6 +83,64 @@ public abstract class Stat2 {
 
 	public final void setBonus(float bonus) {
 		this.bonus = bonus;
+	}
+
+	/**
+	 * Overwrites the current value by adjusting the bonus. Bonus and final rates are reset, since the given value already accounts for them.
+	 */
+	public final void setCurrent(float current) {
+		finalRate = 1f;
+		bonusRate = 1f;
+		bonus = current - getExactCurrentWithoutBonus();
+	}
+
+	/**
+	 * Absolute values replace the calculated one entirely and are not subject to any cap.
+	 */
+	public final boolean isAbsolute() {
+		return absolute;
+	}
+
+	public final void replaceWithAbsolute(int value) {
+		if (!absolute && (stat == StatEnum.SPEED || stat == StatEnum.FLY_SPEED)) {
+			StatCapUtil.calculateBaseValue(this, owner);
+			naturalSpeed = getExactCurrent();
+		}
+		base = value;
+		baseRate = bonusRate = finalRate = 1f;
+		bonus = fixedBonusRate = 0;
+		absolute = true;
+	}
+
+	public final boolean hasMovementSpeedOverride() {
+		// Speeds are stored in thousandths of a meter per second.
+		return absolute && Math.abs(naturalSpeed - getCurrent()) >= 0.1f;
+	}
+
+	public final void setAbsolute(boolean absolute) {
+		this.absolute = absolute;
+	}
+
+	/**
+	 * @return The lowest upper cap set by a cap function, enforced before the stat caps.
+	 */
+	public final float getUpperLimit() {
+		return upperLimit;
+	}
+
+	public final void addUpperLimit(float limit) {
+		upperLimit = Math.min(upperLimit, limit);
+	}
+
+	/**
+	 * @return The highest lower cap set by a cap function, enforced after the stat caps.
+	 */
+	public final float getLowerLimit() {
+		return lowerLimit;
+	}
+
+	public final void addLowerLimit(float limit) {
+		lowerLimit = Math.max(lowerLimit, limit);
 	}
 
 	public final float getBonusRate() {
