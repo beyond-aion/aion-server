@@ -59,8 +59,7 @@ public class ChargeInfo extends ActionObserver {
 	 * @return boolean indicating whether the visual charge bar has changed or not
 	 */
 	public synchronized boolean updateChargePoints(int pointsToAdd) {
-		int newChargePoints = chargePoints + pointsToAdd;
-		newChargePoints = Math.max(0, Math.min(newChargePoints, LEVEL2));
+		int newChargePoints = Math.clamp(chargePoints + pointsToAdd, 0, LEVEL2);
 		int currentChargeBarStep = chargePoints / 50000;
 		int newChargeBarStep = newChargePoints / 50000;
 		chargePoints = newChargePoints;

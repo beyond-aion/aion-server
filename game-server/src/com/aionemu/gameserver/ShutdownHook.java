@@ -113,7 +113,7 @@ public class ShutdownHook extends Thread {
 			minInterval = Math.max(1, remainingSeconds);
 		int interval = remainingSeconds / 2;
 		interval = interval / 5 * 5; // ensure a "clean" interval (dividable by 5, like 5, 10, 15s and so on)
-		return Math.min(maxInterval, Math.max(minInterval, interval));
+		return Math.clamp(interval, minInterval, maxInterval);
 	}
 
 	protected boolean isRunning() {

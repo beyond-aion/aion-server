@@ -36,7 +36,6 @@ import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
-import com.aionemu.gameserver.geoEngine.math.FastMath;
 import com.aionemu.gameserver.geoEngine.math.Matrix3f;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
@@ -114,9 +113,9 @@ public class Geometry extends Spatial {
 			m20 * cx + m21 * cy + m22 * cz + m23
 		);
 		float xe = modelBound.getXExtent(), ye = modelBound.getYExtent(), ze = modelBound.getZExtent();
-		box.setXExtent(FastMath.abs(m00) * xe + FastMath.abs(m01) * ye + FastMath.abs(m02) * ze);
-		box.setYExtent(FastMath.abs(m10) * xe + FastMath.abs(m11) * ye + FastMath.abs(m12) * ze);
-		box.setZExtent(FastMath.abs(m20) * xe + FastMath.abs(m21) * ye + FastMath.abs(m22) * ze);
+		box.setXExtent(Math.abs(m00) * xe + Math.abs(m01) * ye + Math.abs(m02) * ze);
+		box.setYExtent(Math.abs(m10) * xe + Math.abs(m11) * ye + Math.abs(m12) * ze);
+		box.setZExtent(Math.abs(m20) * xe + Math.abs(m21) * ye + Math.abs(m22) * ze);
 		worldBound = box;
 	}
 
@@ -137,7 +136,7 @@ public class Geometry extends Spatial {
 		float a01 = m02 * m21 - m01 * m22;
 		float a02 = m01 * m12 - m02 * m11;
 		float det = m00 * a00 + m10 * a01 + m20 * a02;
-		if (!(FastMath.abs(det) > 0f))
+		if (!(Math.abs(det) > 0f))
 			throw new ArithmeticException("This matrix cannot be inverted");
 		float invDet = 1.0f / det;
 

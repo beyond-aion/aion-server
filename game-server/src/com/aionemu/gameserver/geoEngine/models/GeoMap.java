@@ -13,7 +13,6 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
-import com.aionemu.gameserver.geoEngine.math.FastMath;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.DespawnableNode;
@@ -184,7 +183,7 @@ public class GeoMap extends Node {
 		float nextX = targetX;
 		float nextY = targetY;
 		if (distSq > COLLISION_CHECK_Z_OFFSET * COLLISION_CHECK_Z_OFFSET) {
-			float scale = COLLISION_CHECK_Z_OFFSET / FastMath.sqrt(distSq);
+			float scale = COLLISION_CHECK_Z_OFFSET / (float) Math.sqrt(distSq);
 			nextX = origin.x + dx * scale;
 			nextY = origin.y + dy * scale;
 		}
