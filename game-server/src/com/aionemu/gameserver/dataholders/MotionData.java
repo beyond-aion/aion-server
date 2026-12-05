@@ -76,7 +76,7 @@ public class MotionData {
 	}
 
 	private float calculateCastSpeedRate(float castSpeedForAnimationBoost) {
-		castSpeedForAnimationBoost = Math.max(0.5f, Math.min(1f, castSpeedForAnimationBoost)); // these are limits enforced by the game client
+		castSpeedForAnimationBoost = Math.clamp(castSpeedForAnimationBoost, 0.5f, 1f); // these are limits enforced by the game client
 		return castSpeedForAnimationBoost + (1 - castSpeedForAnimationBoost) / 2; // only half of the cast speed can affect animations
 	}
 

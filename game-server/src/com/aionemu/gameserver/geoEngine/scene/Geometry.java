@@ -137,7 +137,7 @@ public class Geometry extends Spatial {
 		float a01 = m02 * m21 - m01 * m22;
 		float a02 = m01 * m12 - m02 * m11;
 		float det = m00 * a00 + m10 * a01 + m20 * a02;
-		if (!(FastMath.abs(det) > 0f))
+		if (!(Math.abs(det) > 0f))
 			throw new ArithmeticException("This matrix cannot be inverted");
 		float invDet = 1.0f / det;
 

@@ -143,7 +143,7 @@ public class ExchangeService {
 		// count amount that was already added to exchange
 		availableCount -= currentExchange.getKinahCount();
 
-		long countToAdd = availableCount > itemCount ? itemCount : availableCount;
+		long countToAdd = Math.min(availableCount, itemCount);
 
 		if (countToAdd > 0) {
 			Player partner = getCurrentParter(activePlayer);
@@ -207,7 +207,7 @@ public class ExchangeService {
 				return;
 
 			long possibleToAdd = item.getItemCount() - exchangeItem.getItemCount();
-			actuallAddCount = itemCount > possibleToAdd ? possibleToAdd : itemCount;
+			actuallAddCount = Math.min(itemCount, possibleToAdd);
 			exchangeItem.addCount(actuallAddCount);
 		}
 

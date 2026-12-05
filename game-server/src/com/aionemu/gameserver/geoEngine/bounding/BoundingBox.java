@@ -429,12 +429,12 @@ public class BoundingBox extends BoundingVolume {
 
 	@Override
 	public boolean contains(Vector3f point) {
-		return FastMath.abs(centerX - point.x) < xExtent && FastMath.abs(centerY - point.y) < yExtent && FastMath.abs(centerZ - point.z) < zExtent;
+		return Math.abs(centerX - point.x) < xExtent && Math.abs(centerY - point.y) < yExtent && Math.abs(centerZ - point.z) < zExtent;
 	}
 
 	@Override
 	public boolean intersects(Vector3f point) {
-		return FastMath.abs(centerX - point.x) <= xExtent && FastMath.abs(centerY - point.y) <= yExtent && FastMath.abs(centerZ - point.z) <= zExtent;
+		return Math.abs(centerX - point.x) <= xExtent && Math.abs(centerY - point.y) <= yExtent && Math.abs(centerZ - point.z) <= zExtent;
 	}
 
 	@Override
@@ -472,7 +472,7 @@ public class BoundingBox extends BoundingVolume {
 		}
 
 		vars.release();
-		return FastMath.sqrt(sqrDistance);
+		return (float) Math.sqrt(sqrDistance);
 	}
 
 	/**

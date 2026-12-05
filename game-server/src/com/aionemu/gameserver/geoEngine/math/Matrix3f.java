@@ -640,8 +640,8 @@ public final class Matrix3f implements Cloneable {
      *            the axis of rotation (already normalized).
      */
     public void fromAngleNormalAxis(float angle, Vector3f axis) {
-        float fCos = FastMath.cos(angle);
-        float fSin = FastMath.sin(angle);
+        float fCos = (float) Math.cos(angle);
+        float fSin = (float) Math.sin(angle);
         float fOneMinusCos = ((float)1.0)-fCos;
         float fX2 = axis.x*axis.x;
         float fY2 = axis.y*axis.y;
@@ -857,7 +857,7 @@ public final class Matrix3f implements Cloneable {
         if (store == null) store = new Matrix3f();
 
         float det = determinant();
-        if ( FastMath.abs(det) <= FastMath.FLT_EPSILON )
+        if ( Math.abs(det) <= FastMath.FLT_EPSILON )
             return store.zero();
 
         store.m00 = m11*m22 - m12*m21;
@@ -881,7 +881,7 @@ public final class Matrix3f implements Cloneable {
      */
     public Matrix3f invertLocal() {
         float det = determinant();
-        if ( FastMath.abs(det) <= FastMath.FLT_EPSILON )
+        if ( Math.abs(det) <= FastMath.FLT_EPSILON )
             return zero();
 
         float f00 = m11*m22 - m12*m21;

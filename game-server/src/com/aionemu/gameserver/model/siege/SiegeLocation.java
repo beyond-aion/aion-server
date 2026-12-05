@@ -138,11 +138,7 @@ public class SiegeLocation implements ZoneHandler {
 	 * @param adjustment
 	 */
 	public void adjustFactionBalance(int adjustment) {
-		factionBalance += Integer.signum(adjustment);
-		if (factionBalance > 9)
-			factionBalance = 9;
-		else if (factionBalance < -9)
-			factionBalance = -9;
+		factionBalance = Math.clamp(factionBalance + Integer.signum(adjustment), -9, 9);
 	}
 
 	public void setFactionBalance(int factionBalance) {

@@ -311,14 +311,6 @@ final public class FastMath {
         return sin2(fValue + HALF_PI);
     }
 
-    public static float cos(float v) {
-        return (float) Math.cos(v);
-    }
-
-    public static float sin(float v) {
-        return (float) Math.sin(v);
-    }
-
     /**
      * Returns E^fValue
      * @param fValue Value to raise to a power.
@@ -350,16 +342,6 @@ final public class FastMath {
      */
     public static float floor(float fValue) {
         return (float) Math.floor(fValue);
-    }
-
-    /**
-     * Returns 1/sqrt(fValue)
-     * @param fValue The value to process.
-     * @return 1/sqrt(fValue)
-     * @see java.lang.Math#sqrt(double)
-     */
-    public static float invSqrt(float fValue) {
-        return (float) (1.0f / Math.sqrt(fValue));
     }
 
     public static float fastInvSqrt(float x) {
@@ -410,16 +392,6 @@ final public class FastMath {
      */
     public static float sqr(float fValue) {
         return fValue * fValue;
-    }
-
-    /**
-     * Returns the square root of a given value.
-     * @param fValue The value to sqrt.
-     * @return The square root of the given value.
-     * @see java.lang.Math#sqrt(double)
-     */
-    public static float sqrt(float fValue) {
-        return (float) Math.sqrt(fValue);
     }
 
     /**
@@ -507,10 +479,10 @@ final public class FastMath {
      */
     public static Vector3f sphericalToCartesian(Vector3f sphereCoords,
             Vector3f store) {
-        store.y = sphereCoords.x * FastMath.sin(sphereCoords.z);
-        float a = sphereCoords.x * FastMath.cos(sphereCoords.z);
-        store.x = a * FastMath.cos(sphereCoords.y);
-        store.z = a * FastMath.sin(sphereCoords.y);
+        store.y = sphereCoords.x * (float) Math.sin(sphereCoords.z);
+        float a = sphereCoords.x * (float) Math.cos(sphereCoords.z);
+        store.x = a * (float) Math.cos(sphereCoords.y);
+        store.z = a * (float) Math.sin(sphereCoords.y);
 
         return store;
     }
@@ -523,7 +495,7 @@ final public class FastMath {
     public static Vector3f cartesianToSpherical(Vector3f cartCoords,
             Vector3f store) {
         float x = cartCoords.x == 0 ? FastMath.FLT_EPSILON : cartCoords.x;
-        store.x = FastMath.sqrt((x * x)
+        store.x = (float) Math.sqrt((x * x)
                 + (cartCoords.y * cartCoords.y)
                 + (cartCoords.z * cartCoords.z));
         store.y = FastMath.atan(cartCoords.z / x);
@@ -540,10 +512,10 @@ final public class FastMath {
      */
     public static Vector3f sphericalToCartesianZ(Vector3f sphereCoords,
             Vector3f store) {
-        store.z = sphereCoords.x * FastMath.sin(sphereCoords.z);
-        float a = sphereCoords.x * FastMath.cos(sphereCoords.z);
-        store.x = a * FastMath.cos(sphereCoords.y);
-        store.y = a * FastMath.sin(sphereCoords.y);
+        store.z = sphereCoords.x * (float) Math.sin(sphereCoords.z);
+        float a = sphereCoords.x * (float) Math.cos(sphereCoords.z);
+        store.x = a * (float) Math.cos(sphereCoords.y);
+        store.y = a * (float) Math.sin(sphereCoords.y);
 
         return store;
     }
@@ -556,7 +528,7 @@ final public class FastMath {
     public static Vector3f cartesianZToSpherical(Vector3f cartCoords,
             Vector3f store) {
         float x = cartCoords.x == 0 ? FastMath.FLT_EPSILON : cartCoords.x;
-        store.x = FastMath.sqrt((x * x)
+        store.x = (float) Math.sqrt((x * x)
                 + (cartCoords.y * cartCoords.y)
                 + (cartCoords.z * cartCoords.z));
         store.z = FastMath.atan(cartCoords.z / x);
