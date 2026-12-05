@@ -26,13 +26,16 @@ public class CM_BLOCK_ADD extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		PlayerCommonData target = PlayerService.getOrLoadPlayerCommonData(Util.convertName(targetName));
-
-		if (player.getName().equalsIgnoreCase(targetName))
+		if (player.getName().equalsIgnoreCase(targetName)) {
 			sendPacket(new SM_BLOCK_RESPONSE(SM_BLOCK_RESPONSE.CANT_BLOCK_SELF, targetName));
-		else if (player.getBlockList().isFull())
+			return;
+		}
+		if (player.getBlockList().isFull()) {
 			sendPacket(new SM_BLOCK_RESPONSE(SM_BLOCK_RESPONSE.LIST_FULL, targetName));
-		else if (target == null)
+			return;
+		}
+		PlayerCommonData target = PlayerService.getOrLoadPlayerCommonData(Util.convertName(targetName));
+		if (target == null)
 			sendPacket(new SM_BLOCK_RESPONSE(SM_BLOCK_RESPONSE.TARGET_NOT_FOUND, targetName));
 		else if (player.getFriendList().getFriend(target.getPlayerObjId()) != null)
 			sendPacket(SM_SYSTEM_MESSAGE.STR_BLOCKLIST_NO_BUDDY());
