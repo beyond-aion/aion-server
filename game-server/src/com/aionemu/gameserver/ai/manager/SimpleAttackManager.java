@@ -5,6 +5,8 @@ import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
+import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.animations.AttackAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
@@ -83,7 +85,9 @@ public class SimpleAttackManager {
 		} else {
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {
 				npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
-				npc.getController().attackTarget(target, 0, true);
+				int animation = DataManager.MOTION_DATA.chooseNpcAutoAttackAnimation(npc);
+				int hitTime = DataManager.MOTION_DATA.calculateNpcAutoAttackHitTime(npc, target, animation);
+				npc.getController().attackTarget(target, hitTime, AttackAnimation.getById(animation), true);
 			}
 			npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 		}

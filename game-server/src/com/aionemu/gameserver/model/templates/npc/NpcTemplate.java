@@ -46,7 +46,7 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlElement(name = "kisk_stats")
 	private KiskStatsTemplate kiskStatsTemplate;
 
-	@XmlElement(name = "ammo_speed")
+	@XmlAttribute(name = "ammo_speed")
 	private int ammoSpeed = 0;
 
 	@XmlAttribute(name = "rank")
@@ -78,6 +78,9 @@ public class NpcTemplate extends CreatureTemplate {
 
 	@XmlAttribute(name = "war_flag")
 	private int warFlagGroupId;
+
+	@XmlAttribute(name = "mesh")
+	private String mesh;
 
 	@XmlAttribute(name = "hpgauge")
 	private int hpGauge;
@@ -211,6 +214,13 @@ public class NpcTemplate extends CreatureTemplate {
 		return castSpeed;
 	}
 
+	/**
+	 * @return Meters per second the projectile of an auto attack of this NPC flies, zero if its attacks land instantly
+	 */
+	public int getAmmoSpeed() {
+		return ammoSpeed;
+	}
+
 	public int getAttackSpeed() {
 		return attackSpeed;
 	}
@@ -317,5 +327,9 @@ public class NpcTemplate extends CreatureTemplate {
 
 	public GroupDropType getGroupDrop() {
 		return groupDrop;
+	}
+
+	public String getMesh() {
+		return mesh;
 	}
 }

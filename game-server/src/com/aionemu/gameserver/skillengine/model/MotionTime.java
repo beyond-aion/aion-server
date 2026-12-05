@@ -24,6 +24,8 @@ public class MotionTime {
 	private List<Times> elyosMale;
 	@XmlElement(name = "robot")
 	private List<Times> robot;
+	@XmlElement(name = "npc")
+	private List<NpcTimes> npc;
 
 	@XmlAttribute(required = true)
 	private String name;
@@ -46,6 +48,17 @@ public class MotionTime {
 
 	@XmlTransient
 	HashMap<Integer, Times> robotTimes = new HashMap<>();
+
+	@XmlTransient
+	private final HashMap<String, int[]> npcHitTimes = new HashMap<>();
+
+	public int[] getNpcHitTimes(String mesh, String weaponCategory) {
+		return mesh == null ? null : npcHitTimes.get(npcKey(mesh, weaponCategory));
+	}
+
+	private static String npcKey(String mesh, String weaponCategory) {
+		return mesh + '/' + weaponCategory;
+	}
 
 	public Times getTimesFor(Player player, int id) {
 		WeaponTypeWrapper weapons = player.isInRobotMode() ? null : new WeaponTypeWrapper(player.getEquipment().getMainHandWeaponType(), player.getEquipment().getOffHandWeaponType());
@@ -92,12 +105,18 @@ public class MotionTime {
 				robotTimes.put(time.getId(), time);
 			}
 		}
+		if (npc != null) {
+			for (NpcTimes times : npc) {
+				npcHitTimes.put(npcKey(times.getMesh(), times.getWeapon()), times.getHitTimes());
+			}
+		}
 
 		asmodianFemale = null;
 		asmodianMale = null;
 		elyosFemale = null;
 		elyosMale = null;
 		robot = null;
+		npc = null;
 	}
 
 	private void parseTimesFrom(List<Times> times, HashMap<WeaponTypeWrapper, HashMap<Integer, Times>> map) {

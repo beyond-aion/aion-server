@@ -1,5 +1,6 @@
 package admincommands;
 
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -120,6 +121,8 @@ public class Info extends AdminCommand {
 			} else if (creature instanceof Npc npc) {
 				sendInfo(admin, "[Template info]\n\tRating: " + npc.getRating() + ", Rank: " + npc.getRank()
 						+ "\n\tTemplateType: " + npc.getNpcTemplateType() + ", AbyssType: " + npc.getAbyssNpcType()
+						+ "\n\tMesh: " + Objects.requireNonNullElse(npc.getObjectTemplate().getMesh(), "-")
+						+ ", AmmoSpeed: " + (npc.getObjectTemplate().getAmmoSpeed() > 0 ? npc.getObjectTemplate().getAmmoSpeed() + " m/s" : "-")
 						+ "\n\tRelative XP reward: " + StatFunctions.calculateExperienceReward(admin.getLevel(), npc));
 				if (npc instanceof SiegeNpc siegeNpc)
 					sendInfo(admin, "[Siege info]\n\tSiegeId: " + siegeNpc.getSiegeId() + ", SiegeRace: " + siegeNpc.getSiegeRace());

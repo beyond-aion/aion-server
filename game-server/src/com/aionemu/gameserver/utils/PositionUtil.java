@@ -287,6 +287,13 @@ public class PositionUtil {
 		return isInRange(attacker, target, range, false);
 	}
 
+	/**
+	 * @return Milliseconds a projectile at the given speed in meters per second flies from one creature to the other, centre to centre
+	 */
+	public static int calculateFlightMillis(Creature from, Creature to, int ammoSpeed) {
+		return (int) (getDistance(from, to) * 1000 / ammoSpeed);
+	}
+
 	public static float calculateMaxCoveredDistance(Creature creature, long movementDurationMillis) {
 		if (movementDurationMillis <= 0)
 			return 0;

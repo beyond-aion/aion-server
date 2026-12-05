@@ -22,7 +22,7 @@ import com.aionemu.gameserver.controllers.observer.TerrainZoneCollisionMaterialA
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.TaskId;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
+import com.aionemu.gameserver.model.animations.AttackAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -306,6 +306,13 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	}
 
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
+		attackTarget(target, time, null, skipChecks);
+	}
+
+	/**
+	 * @param animation the auto attack animation that the hit time belongs to, or null to pick it here
+	 */
+	public void attackTarget(Creature target, int time, AttackAnimation animation, boolean skipChecks) {
 		boolean addAttackObservers = true;
 		if (!skipChecks
 			&& (target == null || getOwner().isDeadOrDoomed() || !getOwner().canAttack() || !getOwner().isSpawned())) {
@@ -317,7 +324,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			player.blockQuitting();
 
 		// Calculate and apply damage
-		AttackHandAnimation attackHandAnimation = AttackHandAnimation.MAIN_HAND;
+		AttackAnimation attackAnimation = AttackAnimation.ANIMATION_0;
 		AttackTypeAnimation attackTypeAnimation = AttackTypeAnimation.MELEE;
 		List<AttackResult> attackResult;
 
@@ -328,10 +335,11 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			attackResult = AttackUtil.calculatePhysAttackResult(getOwner(), target, calculationTypes);
 		else {
 			attackResult = AttackUtil.calculateMagAttackResult(getOwner(), target, getOwner().getAttackType().getMagicalElement(), calculationTypes);
-			attackHandAnimation = AttackHandAnimation.OFF_HAND;
+			attackAnimation = AttackAnimation.ANIMATION_1;
 		}
+		if (animation != null) attackAnimation = animation;
 		if (getOwner() instanceof Npc) {
-			attackHandAnimation = getOwner().getAi().modifyAttackHandAnimation(attackHandAnimation);
+			attackAnimation = getOwner().getAi().modifyAttackAnimation(attackAnimation);
 			attackTypeAnimation = getOwner().getAi().getAttackTypeAnimation(target);
 		}
 
@@ -350,7 +358,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 				criticalProcEffect = null;
 		}
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(),
-			new SM_ATTACK(getOwner(), target, getOwner().getGameStats().getAttackCounter(), time, attackTypeAnimation, attackHandAnimation, attackResult, criticalProcEffect),
+			new SM_ATTACK(getOwner(), target, getOwner().getGameStats().getAttackCounter(), time, attackTypeAnimation, attackAnimation, attackResult, criticalProcEffect),
 			AIEventType.CREATURE_NEEDS_HELP);
 
 		getOwner().getGameStats().increaseAttackCounter();
