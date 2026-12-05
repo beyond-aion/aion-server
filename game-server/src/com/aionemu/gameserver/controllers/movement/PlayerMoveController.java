@@ -35,6 +35,18 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	private WorldPosition lastPositionFromClient;
 	private long lastRandomMoveLocEffectTimeMillis;
 	private volatile long speedInfoSentMillis;
+	private final float[] velocity = new float[3];
+	/**
+	 * True from a click on a point until the client sends a direction or a stop, or the server stops the movement. The position reports of such a move
+	 * carry the absolute flag too, so their direction is the one towards the clicked point, at which the offsets of {@link #getPredictedOffset} are cut.
+	 */
+	private boolean clickMove;
+	/**
+	 * Squared length (about 7 cm) below which the direction the client sent counts as no direction: the velocity is then zero.
+	 * The length is that of the movement vector, or of the clicked point minus the position in a click move. It is not the
+	 * distance the player moved, so a player who pushes against an obstacle still sends a full vector and keeps a velocity.
+	 */
+	private static final float MIN_MOVE_DISTANCE_SQUARED = 0.005f;
 
 	public PlayerMoveController(Player owner) {
 		super(owner);
@@ -61,6 +73,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	 */
 	public void onMoveFromClient() {
 		updateLastMove();
+		updateVelocity();
 		lastMovementMask = getMovementMask();
 		lastPositionFromClientMillis = System.currentTimeMillis();
 		if (lastPositionFromClient == null || lastPositionFromClient.getMapId() != owner.getWorldId())
@@ -68,6 +81,99 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		else
 			lastPositionFromClient.setXYZH(owner.getX(), owner.getY(), owner.getZ(), owner.getHeading());
 		updateMovementModifiers();
+	}
+
+	/**
+	 * The direction is the one the client sends: the movement vector, or the clicked point for a click move. It is not the displacement since the previous
+	 * packet, which still shows the old direction after a turn.
+	 */
+	private void updateVelocity() {
+		byte mask = getMovementMask();
+		MoveRequest request = getMoveRequest(mask);
+		if (request == MoveRequest.POINT) {
+			clickMove = true;
+		} else if (request == MoveRequest.DIRECTION || request == MoveRequest.STOP) {
+			clickMove = false;
+		}
+		float dx = 0, dy = 0, dz = 0;
+		if ((mask & MovementMask.POSITION) == MovementMask.POSITION) {
+			if ((mask & MovementMask.ABSOLUTE) != MovementMask.ABSOLUTE) {
+				dx = vectorX;
+				dy = vectorY;
+				dz = vectorZ;
+			} else if (clickMove) { // false for reports which were still on their way when the server stopped the movement, their target is gone
+				dx = getTargetX2() - owner.getX();
+				dy = getTargetY2() - owner.getY();
+				dz = getTargetZ2() - owner.getZ();
+			}
+		}
+		float lengthSquared = dx * dx + dy * dy + dz * dz;
+		float length = lengthSquared < MIN_MOVE_DISTANCE_SQUARED ? 0 : (float) Math.sqrt(lengthSquared);
+		if (length > 0) {
+			float factor = owner.getGameStats().getMovementSpeedFloat() / length;
+			velocity[0] = dx * factor;
+			velocity[1] = dy * factor;
+			velocity[2] = dz * factor;
+		} else {
+			velocity[0] = velocity[1] = velocity[2] = 0;
+		}
+	}
+
+	/**
+	 * The offset the player covers in the given time at the current velocity, in meters. In a click move the offset is cut at the clicked point, the
+	 * target of the last move packet, so the prediction never overshoots it. Under fear or confusion it follows the flee point of the server instead, see
+	 * {@link #getControlledOffset}.
+	 *
+	 * @param seconds the time to predict, in seconds
+	 * @return the offset (x, y, z), a new array
+	 */
+	public float[] getPredictedOffset(float seconds) {
+		if (isControlled()) {
+			return getControlledOffset(seconds);
+		}
+		float[] offset = {velocity[0] * seconds, velocity[1] * seconds, velocity[2] * seconds};
+		if (!clickMove) {
+			return offset;
+		}
+		return limitOffset(offset, new float[]{owner.getX(), owner.getY(), owner.getZ()}, new float[]{getTargetX2(), getTargetY2(), getTargetZ2()});
+	}
+
+	private float[] getControlledOffset(float seconds) {
+		float[] from = {owner.getX(), owner.getY(), owner.getZ()};
+		float[] to = {targetDestX, targetDestY, targetDestZ};
+		float dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
+		float distance = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+		if (!started.get() || !owner.canPerformMove() || distance < 0.01f) {
+			return new float[3];
+		}
+		float factor = getControlledSpeed() * seconds / distance;
+		return limitOffset(new float[]{dx * factor, dy * factor, dz * factor}, from, to);
+	}
+
+	/**
+	 * Shortens an offset to the distance from {@code from} to {@code to}, keeping its direction. An offset that does not reach {@code to} is returned as it is.
+	 */
+	static float[] limitOffset(float[] offset, float[] from, float[] to) {
+		float rx = to[0] - from[0], ry = to[1] - from[1], rz = to[2] - from[2];
+		float remaining = (float) Math.sqrt(rx * rx + ry * ry + rz * rz);
+		float length = (float) Math.sqrt(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]);
+		if (length <= remaining) {
+			return offset.clone();
+		}
+		float factor = remaining / length;
+		return new float[]{offset[0] * factor, offset[1] * factor, offset[2] * factor};
+	}
+
+	/**
+	 * A stop of the server ends the click move as well, so the next prediction does not run towards the old target.
+	 */
+	@Override
+	public void abortMove() {
+		super.abortMove();
+		clickMove = false;
+		velocity[0] = 0;
+		velocity[1] = 0;
+		velocity[2] = 0;
 	}
 
 	private void updateMovementModifiers() {

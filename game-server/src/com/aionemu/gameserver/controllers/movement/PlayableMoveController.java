@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.controllers.movement;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
 import com.aionemu.gameserver.taskmanager.tasks.PlayerMoveTaskManager;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -50,8 +49,16 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		}
 	}
 
-	private boolean isControlled() {
+	protected boolean isControlled() {
 		return owner.getEffectController().isUnderFear() || owner.getEffectController().isConfused();
+	}
+
+	/**
+	 * Server side controlled movement (fear, confuse) is not affected by the activation and deactivation delays of movement modifiers, since those
+	 * only apply to movement requested by the client. The speed penalty for moving sideways or backwards applies immediately.
+	 */
+	protected float getControlledSpeed() {
+		return StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), owner.getGameStats().getMovementSpeedFloat());
 	}
 
 	private void sendForcedMovePacket() {
@@ -82,9 +89,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		if (dist < 0.01f)
 			return;
 
-		// server side controlled movement (fear, confuse) is not affected by the activation and deactivation delays of movement modifiers, since those
-		// only apply to movement requested by the client. The speed penalty for moving sideways or backwards applies immediately.
-		float currentSpeed = StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), owner.getGameStats().getMovementSpeedFloat());
+		float currentSpeed = getControlledSpeed();
 		long msElapsed = System.currentTimeMillis() - lastMoveUpdate;
 		float futureXYDistPassed = Math.min(currentSpeed * msElapsed / 1000f, dist);
 		float futureZDistPassed = isJumping() ? Math.min(2 * msElapsed / 1000f, dist) : futureXYDistPassed;
