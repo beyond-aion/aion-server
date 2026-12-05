@@ -107,6 +107,21 @@ public class GeoService implements GameEngine {
 	}
 
 	/**
+	 * @return The ground height at the position that is closest to checkZ, see {@link GeoMap#getBestGroundZ}, or {@link Float#NaN} if none.
+	 */
+	public float getBestGroundZ(int worldId, float x, float y, float checkZ, float maxDistance, int instanceId) {
+		return geoMaps.get(worldId).getBestGroundZ(x, y, checkZ, maxDistance, instanceId);
+	}
+
+	/**
+	 * @return The contact point of the nearest hit on the segment, see {@link GeoMap#getNearestCollisionPoint}, or null if the segment is free.
+	 */
+	public Vector3f getNearestCollisionPoint(int worldId, float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId,
+		byte intentions, IgnoreProperties ignoreProperties) {
+		return geoMaps.get(worldId).getNearestCollisionPoint(x, y, z, targetX, targetY, targetZ, instanceId, intentions, ignoreProperties);
+	}
+
+	/**
 	 * @return The surface Z coordinate at the objects position, nearest to the given zMax value, or {@link Float#NaN} if not found / less than zMin /
 	 *         too steep to stand on.
 	 */

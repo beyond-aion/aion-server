@@ -33,6 +33,14 @@ public class GeoMap extends Node {
 	private static final Logger log = LoggerFactory.getLogger(GeoMap.class);
 	public static final float COLLISION_CHECK_Z_OFFSET = 1;
 	private static final float COLLISION_BOUND_OFFSET = 0.5f;
+	/**
+	 * A surface more than this above the check point is penalised.
+	 */
+	private static final float GROUND_ABOVE_TOLERANCE = 0.1f;
+	/**
+	 * Penalty added to a surface more than {@link #GROUND_ABOVE_TOLERANCE} above the check point.
+	 */
+	private static final float GROUND_ABOVE_PENALTY = 10000f;
 	private static final int NODE_CHUNK_SIZE = 256;
 	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
 
@@ -138,6 +146,59 @@ public class GeoMap extends Node {
 			terrain.collideAtOrigin(r, results);
 		CollisionResult closestCollision = results.getClosestCollision();
 		return closestCollision == null ? Float.NaN : closestCollision.getContactPoint().z;
+	}
+
+	/**
+	 * Ground height at (x, y) that is closest to checkZ. The candidates are the terrain height, when it lies within maxDistance of
+	 * checkZ, and every surface that a vertical ray from checkZ + maxDistance down to checkZ - maxDistance hits at (x, y).
+	 * A candidate scores its distance to checkZ. A candidate above checkZ also gets a large penalty when it is more than
+	 * {@link #GROUND_ABOVE_TOLERANCE} above. The candidate with the smallest score wins. On equal scores the earlier candidate wins:
+	 * the terrain first, then the surfaces in hit order.
+	 *
+	 * @return the best height, or {@link Float#NaN} when there is no candidate
+	 */
+	public float getBestGroundZ(float x, float y, float checkZ, float maxDistance, int instanceId) {
+		// Surfaces that let sight through (gratings, bridges) count as ground too, so a physical-only scan is not enough
+		CollisionResults results = new CollisionResults((byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId()), instanceId);
+		Ray r = new Ray(new Vector3f(x, y, checkZ + maxDistance), DOWN);
+		r.setLimit(2 * maxDistance);
+		collideWith(r, results);
+
+		List<Float> candidates = new ArrayList<>();
+		float terrainHeight = terrain == null ? Float.NaN : terrain.getBilinearZAt(x, y);
+		if (!Float.isNaN(terrainHeight) && Math.abs(checkZ - terrainHeight) <= maxDistance)
+			candidates.add(terrainHeight);
+		for (CollisionResult result : results)
+			candidates.add(result.getContactPoint().z);
+
+		float best = Float.NaN;
+		float bestScore = 0f;
+		for (float h : candidates) {
+			float d = checkZ - h;
+			float score = d;
+			if (d < 0) {
+				score = -d;
+				if (score > GROUND_ABOVE_TOLERANCE)
+					score += GROUND_ABOVE_PENALTY;
+			}
+			if (Float.isNaN(best) || score < bestScore) {
+				best = h;
+				bestScore = score;
+			}
+		}
+		return best;
+	}
+
+	/**
+	 * Nearest hit on the segment from (x, y, z) to (targetX, targetY, targetZ). Unlike {@link #getClosestCollision} there is no z offset
+	 * and no step back from the hit. Uses the same collision query as {@link #getCollisions}.
+	 *
+	 * @return the contact point of the nearest hit, or null when the segment is free
+	 */
+	public Vector3f getNearestCollisionPoint(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, byte intentions,
+		IgnoreProperties ignoreProperties) {
+		CollisionResult closestCollision = getCollisions(x, y, z, targetX, targetY, targetZ, instanceId, intentions, ignoreProperties).getClosestCollision();
+		return closestCollision == null ? null : closestCollision.getContactPoint();
 	}
 
 	public Vector3f getClosestCollision(float x, float y, float z, float targetX, float targetY, float targetZ, boolean atNearGroundZ, int instanceId,
