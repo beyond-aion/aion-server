@@ -158,7 +158,7 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		register(140, SM_INSTANCE_STAGE_INFO.class); // S_WORLD_SCENE_STATUS
 		register(141, SM_INSTANCE_INFO.class); // S_INSTANCE_DUNGEON_COOLTIMES
 		register(142, SM_PONG.class); // S_ALIVE
-		// register(143, ); // S_DEBUG_PUT_BEACON
+		register(143, SM_DEBUG_PUT_BEACON.class); // S_DEBUG_PUT_BEACON
 		register(144, SM_KISK_UPDATE.class); // S_PLACEABLE_BINDSTONE_INFO
 		register(145, SM_PRIVATE_STORE_NAME.class); // S_PERSONAL_SHOP
 		register(146, SM_BROKER_SERVICE.class); // S_VENDOR
@@ -282,7 +282,7 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		register(264, SM_OBJECT_USE_UPDATE.class); // S_USE_HOUSING_OBJECT_RESULT
 		// register(265, ); // S_VITAL_POINT
 		register(266, SM_PACKAGE_INFO_NOTIFY.class); // S_BM_PACK_LIST
-		// register(267, ); // S_SERVER_VERTEX_LIST
+		register(267, SM_RENDER_PATH.class); // S_SERVER_VERTEX_LIST
 		register(268, SM_HOUSE_OBJECT.class); // S_SEE_HOUSING_OBJECT
 		register(269, SM_DELETE_HOUSE_OBJECT.class); // S_DONTSEE_HOUSING_OBJECT
 		register(270, SM_HOUSE_OBJECTS.class); // S_HOUSING_MY_OBJECT_LIST
