@@ -6,6 +6,7 @@ package com.aionemu.gameserver.controllers.observer;
 public class StartMovingListener extends ActionObserver {
 
 	private boolean effectorMoved = false;
+	private long ignoreMovesUntilMillis;
 
 	public StartMovingListener() {
 		super(ObserverType.MOVE);
@@ -18,8 +19,13 @@ public class StartMovingListener extends ActionObserver {
 		return effectorMoved;
 	}
 
+	public void ignoreMovesUntil(long millis) {
+		ignoreMovesUntilMillis = millis;
+	}
+
 	@Override
 	public void moved() {
-		effectorMoved = true;
+		if (System.currentTimeMillis() >= ignoreMovesUntilMillis)
+			effectorMoved = true;
 	}
 }

@@ -478,6 +478,17 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStartMove();
 		PlayerMoveTaskManager.getInstance().addPlayer(getOwner());
 		cancelUseItem();
+	}
+
+	/**
+	 * Called for every move packet of the client, a turn in place too.
+	 */
+	public void cancelCastOnMove() {
+		Skill castingSkill = getOwner().getCastingSkill();
+		if (castingSkill == null || !castingSkill.getSkillTemplate().isCastCanceledByMove())
+			return;
+		if (System.currentTimeMillis() - castingSkill.getCastStartTime() < Skill.MOVE_CANCEL_GRACE_MILLIS)
+			return;
 		cancelCurrentSkill(null);
 	}
 
@@ -488,11 +499,18 @@ public class PlayerController extends CreatureController<Player> {
 			TeamMoveUpdater.getInstance().add(getOwner());
 	}
 
+	/**
+	 * A stop forced by an effect, it ends the cast in any case.
+	 */
 	@Override
 	public void onStopMove() {
+		onStopMoveFromClient();
+		cancelCurrentSkill(null);
+	}
+
+	public void onStopMoveFromClient() {
 		super.onStopMove();
 		PlayerMoveTaskManager.getInstance().removePlayer(getOwner());
-		cancelCurrentSkill(null);
 		updateZone();
 	}
 
