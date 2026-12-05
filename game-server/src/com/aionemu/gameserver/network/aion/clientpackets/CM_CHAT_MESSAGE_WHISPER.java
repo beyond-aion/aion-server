@@ -51,6 +51,9 @@ public class CM_CHAT_MESSAGE_WHISPER extends AionClientPacket {
 			return;
 		}
 
+		if (message.length() > SM_MESSAGE.MESSAGE_SIZE_LIMIT) // more than the receivers can show, the chat input produces far less
+			return;
+
 		Player receiver = World.getInstance().getPlayer(realName);
 
 		if (receiver == null) {

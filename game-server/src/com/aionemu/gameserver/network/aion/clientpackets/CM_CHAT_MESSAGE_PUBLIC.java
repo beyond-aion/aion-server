@@ -48,6 +48,9 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 		if (ChatProcessor.getInstance().handleChatCommand(player, message))
 			return;
 
+		if (message.length() > SM_MESSAGE.MESSAGE_SIZE_LIMIT) // more than the receivers can show, the chat input produces far less
+			return;
+
 		if (!PlayerRestrictions.canChat(player))
 			return;
 
