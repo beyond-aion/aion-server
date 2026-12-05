@@ -13,7 +13,7 @@ public class CM_DELETE_MAIL extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
-		mailObjIds = new int[readUH()];
+		mailObjIds = new int[checkCount(readUH(), 5)];
 		for (int i = 0; i < mailObjIds.length; i++) {
 			mailObjIds[i] = readD();
 			readC(); // unk

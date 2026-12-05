@@ -26,7 +26,7 @@ public class CM_BROKER_SEARCH extends AionClientPacket {
 		sortType = readC(); // 1 - name; 2 - level; 4 - totalPrice; 6 - price for piece
 		page = readUH();
 		mask = readUH();
-		int itemCount = readUH();
+		int itemCount = checkCount(readUH(), 4);
 		itemList = new ArrayList<>(itemCount);
 		for (int index = 0; index < itemCount; index++)
 			itemList.add(readD());
