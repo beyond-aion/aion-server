@@ -334,8 +334,8 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 
 	@Override
 	public void updateSpeedInfo() {
-		PacketSendUtility.broadcastToSightedPlayers(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED), true);
 		owner.getMoveController().onSpeedInfoSent();
+		PacketSendUtility.broadcastToSightedPlayers(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED), true);
 	}
 
 	public int getHealthDependentAdditionalHp() {

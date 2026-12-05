@@ -34,7 +34,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	private long lastPositionFromClientMillis;
 	private WorldPosition lastPositionFromClient;
 	private long lastRandomMoveLocEffectTimeMillis;
-	private long speedInfoSentMillis;
+	private volatile long speedInfoSentMillis;
 
 	public PlayerMoveController(Player owner) {
 		super(owner);

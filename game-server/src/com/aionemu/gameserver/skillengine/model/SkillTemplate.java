@@ -412,7 +412,7 @@ public class SkillTemplate implements L10n {
 	}
 
 	/**
-	 * @return True if moving cancels the cast of this skill. A skill without <tt>move_casting allow="false"</tt> may be cast on the move.
+	 * @return True if moving cancels the cast of this skill. A skill without {@code move_casting allow="false"} may be cast on the move.
 	 */
 	public boolean isCastCanceledByMove() {
 		if (useconditions != null) {
