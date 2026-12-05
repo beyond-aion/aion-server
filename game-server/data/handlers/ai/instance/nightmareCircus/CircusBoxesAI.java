@@ -43,7 +43,7 @@ public class CircusBoxesAI extends NpcAI {
 
 	private void cancelspawnJesterTask() {
 		if (spawnJesterTask != null && !spawnJesterTask.isDone()) {
-			spawnJesterTask.cancel(true);
+			spawnJesterTask.cancel(false);
 		}
 	}
 

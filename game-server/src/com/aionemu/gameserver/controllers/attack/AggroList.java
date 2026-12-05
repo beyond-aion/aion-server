@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.controllers.attack;
 
-import java.util.Comparator;
+import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
 import java.util.stream.Stream;
@@ -161,14 +162,43 @@ public class AggroList {
 	 * @return a living creature that is within the given range with no obstacle between it and the owner
 	 */
 	public Creature getTarget(AggroTarget targetType, float range) {
-		Stream<AggroInfo> stream = streamValidTargetInfo(range);
 		return switch (targetType) {
-			case RANDOM -> Rnd.get(stream.map(AggroInfo::getAttacker).toList());
-			case RANDOM_EXCEPT_CURRENT_TARGET -> Rnd.get(stream.map(AggroInfo::getAttacker).filter(c -> !c.equals(owner.getTarget())).toList());
-			case MOST_HATED -> stream.max(Comparator.comparingInt(AggroInfo::getHate)).map(AggroInfo::getAttacker).orElse(null);
-			case SECOND_MOST_HATED -> stream.sorted(Comparator.comparingInt(AggroInfo::getHate).reversed()).limit(2).reduce((_, b) -> b).map(AggroInfo::getAttacker).orElse(null);
-			case THIRD_MOST_HATED -> stream.sorted(Comparator.comparingInt(AggroInfo::getHate).reversed()).limit(3).reduce((_, b) -> b).map(AggroInfo::getAttacker).orElse(null);
+			case RANDOM -> Rnd.get(streamValidTargetInfo(range).map(AggroInfo::getAttacker).toList());
+			case RANDOM_EXCEPT_CURRENT_TARGET -> Rnd.get(streamValidTargetInfo(range).map(AggroInfo::getAttacker).filter(c -> !c.equals(owner.getTarget())).toList());
+			case MOST_HATED -> getHatedTarget(range, 1);
+			case SECOND_MOST_HATED -> getHatedTarget(range, 2);
+			case THIRD_MOST_HATED -> getHatedTarget(range, 3);
 		};
+	}
+
+	/**
+	 * The creature of the given rank by hate (1 is the most hated) among the creatures that are valid targets, except for the sight check. They are
+	 * sorted by hate descending, with ties in their map order, and the sight check runs in that order until the rank-th visible creature is found.
+	 * With fewer visible creatures the last visible one is returned.
+	 */
+	private Creature getHatedTarget(float range, int rank) {
+		List<AggroInfo> candidates = stream().filter(ai -> isValidTargetCandidate(ai, range)).toList();
+		int count = candidates.size();
+		// Hate is read once, so the sort works on fixed values while the hate changes concurrently.
+		int[] hates = new int[count];
+		Integer[] order = new Integer[count];
+		for (int i = 0; i < count; i++) {
+			hates[i] = candidates.get(i).getHate();
+			order[i] = i;
+		}
+		Arrays.sort(order, (a, b) -> Integer.compare(hates[b], hates[a]));
+		Creature target = null;
+		int visible = 0;
+		for (int index : order) {
+			Creature attacker = candidates.get(index).getAttacker();
+			if (GeoService.getInstance().canSee(owner, attacker)) {
+				target = attacker;
+				if (++visible == rank) {
+					break;
+				}
+			}
+		}
+		return target;
 	}
 
 	/**
@@ -179,11 +209,15 @@ public class AggroList {
 	}
 
 	private Stream<AggroInfo> streamValidTargetInfo(float range) {
-		return stream()
-			.filter(ai -> ai.getHate() > 0 && !ai.getAttacker().isDeadOrDoomed()
-				&& owner.getKnownList().sees(ai.getAttacker())
-				&& (range == Integer.MAX_VALUE || PositionUtil.isInRange(owner, ai.getAttacker(), range, false))
-				&& GeoService.getInstance().canSee(owner, ai.getAttacker()));
+		return stream().filter(ai -> isValidTargetCandidate(ai, range)).filter(ai -> GeoService.getInstance().canSee(owner, ai.getAttacker()));
+	}
+
+	/**
+	 * The cheap checks of a valid target. The sight check of {@link #streamValidTargetInfo} comes after them.
+	 */
+	private boolean isValidTargetCandidate(AggroInfo ai, float range) {
+		return ai.getHate() > 0 && !ai.getAttacker().isDeadOrDoomed() && owner.getKnownList().sees(ai.getAttacker())
+			&& PositionUtil.isInRange(owner, ai.getAttacker(), range, false);
 	}
 
 	/**

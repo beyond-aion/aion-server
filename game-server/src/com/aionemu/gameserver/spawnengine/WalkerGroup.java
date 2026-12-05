@@ -12,10 +12,13 @@ import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.manager.WalkManager;
+import com.aionemu.gameserver.configs.main.GeoDataConfig;
+import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
+import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
  * @author vlog, Rolandas
@@ -23,6 +26,8 @@ import com.aionemu.gameserver.model.templates.zone.Point2D;
 public class WalkerGroup {
 
 	private static final Logger log = LoggerFactory.getLogger(WalkerGroup.class);
+	/** Half height of the window in which the ground of a group member is searched, so a member cannot snap to a floor 3 m or more above or below. */
+	private static final float GROUND_SEARCH_RANGE = 3;
 
 	private List<ClusteredNpc> members;
 	private WalkerGroupType type;
@@ -227,7 +232,7 @@ public class WalkerGroup {
 
 	public void spawn() {
 		for (ClusteredNpc snpc : members) {
-			float height = getHeight(snpc.getX(), snpc.getY(), snpc.getNpc().getSpawn());
+			float height = getHeight(snpc);
 			snpc.spawn(height);
 		}
 		isSpawned = true;
@@ -243,7 +248,7 @@ public class WalkerGroup {
 					RouteStep step = snpc.getWalkTemplate().getRouteStep(memberSteps[index]);
 					npc.getMoveController().setWalkerTemplate(snpc.getWalkTemplate(), memberSteps[index]);
 					snpc.setNpc(npc, step);
-					snpc.spawn(step.getZ());
+					snpc.spawn(getGroundZ(npc, npc.getSpawn().getWorldId(), snpc.getInstance(), snpc.getX(), snpc.getY(), step.getZ()));
 				}
 				break;
 			}
@@ -270,11 +275,20 @@ public class WalkerGroup {
 		return null;
 	}
 
-	private float getHeight(float x, float y, SpawnTemplate template) {
-		/*
-		 * if (GeoService.getInstance().isGeoOn()) { return GeoService.getInstance().getZ(template.getWorldId(), x, y, z, ); }
-		 */
-		return template.getZ();
+	private static float getHeight(ClusteredNpc snpc) {
+		SpawnTemplate template = snpc.getNpc().getSpawn();
+		return getGroundZ(snpc.getNpc(), template.getWorldId(), snpc.getInstance(), snpc.getX(), snpc.getY(), template.getZ());
+	}
+
+	/**
+	 * Height of a group member at its own x/y. Searches the ground within {@link #GROUND_SEARCH_RANGE} around z, so the member follows slopes instead of
+	 * keeping the height of the route centre line. Returns z when geo data is not used, when the npc flies or when no ground is found.
+	 */
+	private static float getGroundZ(Npc npc, int worldId, int instanceId, float x, float y, float z) {
+		if (!GeoDataConfig.GEO_NPC_MOVE || GeoDataConfig.MODE != Mode.ON || npc.isInFlyingState())
+			return z;
+		float groundZ = GeoService.getInstance().getZ(worldId, x, y, z + GROUND_SEARCH_RANGE, z - GROUND_SEARCH_RANGE, instanceId);
+		return Float.isNaN(groundZ) ? z : groundZ;
 	}
 
 	public int getPool() {

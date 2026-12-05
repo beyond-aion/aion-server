@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.AIName;
+import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.custom.instance.CustomInstanceService;
 import com.aionemu.gameserver.custom.instance.RoahCustomInstanceHandler;
 import com.aionemu.gameserver.custom.instance.neuralnetwork.PlayerModel;
@@ -151,8 +152,10 @@ public class CustomInstanceBossAI extends GeneralNpcAI {
 
 				castTimeout = ThreadPoolManager.getInstance().schedule(() -> {
 					getEffectController().unsetAbnormal(AbnormalState.SANCTUARY);
-					if (getOwner().getCastingSkill() != null)
-						getOwner().getCastingSkill().cancelCast();
+					if (getOwner().getCastingSkill() != null) {
+						getOwner().getController().abortCast();
+						onGeneralEvent(AIEventType.ATTACK_COMPLETE);
+					}
 
 					// little break after timeout (for walking)
 					castTimeout = ThreadPoolManager.getInstance().schedule(() -> castTimeout = null, 1000);

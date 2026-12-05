@@ -1,6 +1,7 @@
 package admincommands;
 
 import java.lang.reflect.Field;
+import java.util.Arrays;
 
 import org.slf4j.LoggerFactory;
 
@@ -105,10 +106,22 @@ public class Ai extends AdminCommand {
 						npc.getAi().onCreatureEvent(eventType, creature);
 					}
 				} else if (params[0].equalsIgnoreCase("state")) {
-					AIState state = AIState.valueOf(param1.toUpperCase());
+					AIState state;
+					try {
+						state = AIState.valueOf(param1.toUpperCase());
+					} catch (IllegalArgumentException e) {
+						sendInfo(admin, "Unknown AI state " + param1 + ", valid: " + Arrays.toString(AIState.values()));
+						return;
+					}
 					npc.getAi().setStateIfNot(state);
 					if (params.length > 2) {
-						AISubState substate = AISubState.valueOf(params[2]);
+						AISubState substate;
+						try {
+							substate = AISubState.valueOf(params[2].toUpperCase());
+						} catch (IllegalArgumentException e) {
+							sendInfo(admin, "Unknown AI substate " + params[2] + ", valid: " + Arrays.toString(AISubState.values()));
+							return;
+						}
 						npc.getAi().setSubStateIfNot(substate);
 					}
 				}
