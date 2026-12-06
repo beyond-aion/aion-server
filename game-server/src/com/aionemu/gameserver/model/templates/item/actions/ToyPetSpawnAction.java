@@ -23,6 +23,7 @@ import com.aionemu.gameserver.services.KiskService;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.spawnengine.VisibleObjectSpawner;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.zone.ZoneAttributes;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
@@ -114,7 +115,7 @@ public class ToyPetSpawnAction extends AbstractItemAction {
 		float x = player.getX();
 		float y = player.getY();
 		float z = player.getZ();
-		byte heading = (byte) ((player.getHeading() + 60) % 120);
+		byte heading = (byte) ((player.getHeading() + 60) % PositionUtil.HEADING_STEPS_PER_TURN);
 		int worldId = player.getWorldId();
 		int instanceId = player.getInstanceId();
 		SpawnTemplate spawn = SpawnEngine.newSingleTimeSpawn(worldId, npcid, x, y, z, heading);

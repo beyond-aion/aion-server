@@ -12,7 +12,7 @@ import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
  */
 final class PathBuilder {
 
-	// Longest node chain the original accepts (doc §7).
+	// Longest node chain the original accepts.
 	static final int MAX_CHAIN_NODES = 20000;
 
 private PathBuilder() {
@@ -42,7 +42,7 @@ private PathBuilder() {
 	}
 
 	/**
-	 * Removes every point between two points whose connecting segment is walkable (doc §7). The anchor stays where it is, and the
+	 * Removes every point between two points whose connecting segment is walkable. The anchor stays where it is, and the
 	 * new neighbour is tested again.
 	 */
 	private static void smooth(Graph graph, EdgeCost costs, WalkChecks walks, List<float[]> points) {

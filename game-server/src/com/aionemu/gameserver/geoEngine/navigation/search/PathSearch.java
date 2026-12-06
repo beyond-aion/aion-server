@@ -6,7 +6,7 @@ import com.aionemu.gameserver.utils.PositionUtil;
 /**
  * Point-to-point search over a navigation {@link Graph}: A* with its endpoint mapping.
  * Only ground walkers are covered.
- * The link walk ({@link LinkWalk}, doc §6) runs on the same edge costs ({@link EdgeCost}). The movement check comes in through
+ * The link walk ({@link LinkWalk}) runs on the same edge costs ({@link EdgeCost}). The movement check comes in through
  * {@link WalkChecks}, obstacles through {@link EdgeObstacles}.
  */
 public final class PathSearch {
@@ -24,10 +24,8 @@ public final class PathSearch {
 	// An edge that costs CLOSE_COST or more closes the new node, except for the goal.
 	private static final float CLOSE_COST = 2000f;
 	private static final float CENTIMETRES_PER_METRE = 100f;
-	// Start and goal count as the same point within this tolerance on every axis.
-	private static final float SAME_POINT_TOLERANCE = 1e-4f;
-	// A stop point within this distance of the start on every axis is no movement. The 1.5 m of NpcNavigator is a different rule.
-	private static final float STOP_TOLERANCE = 1e-4f;
+	// Two navigation points are the same point when they differ by less than this on every axis.
+	public static final float SAME_POINT_TOLERANCE = 1e-4f;
 	// Diagonal moves as (x direction, y direction) {0,2,0,2} (a direction) and {1,1,3,3} (b direction).
 	// Both chains must succeed: chain 1 goes x first, chain 2 goes y first and its end is the target.
 	private static final int[][] DIAGONALS = {{0, 1}, {2, 1}, {0, 3}, {2, 3}};
@@ -76,7 +74,7 @@ public final class PathSearch {
 	/**
 	 * Finds the route from the start point to the goal point: the node search {@link #find}, then {@link PathBuilder} for a node path.
 	 * A direct walk is a two-point route. A start that does not map to a node and a walk blocked after some progress give a two-point
-	 * route to the stop point (doc §4, step 4). A node path of more than {@link PathBuilder#MAX_CHAIN_NODES} nodes fails with
+	 * route to the stop point. A node path of more than {@link PathBuilder#MAX_CHAIN_NODES} nodes fails with
 	 * {@link SearchStatus#CHAIN_TOO_LONG}.
 	 *
 	 * @return the result with its {@link SearchResult#points()}; they are empty for a failure
@@ -127,7 +125,7 @@ public final class PathSearch {
 	/**
 	 * Start not on the graph, within 100 m of the goal: runs the walk step from start to goal and keeps the point where it stops.
 	 * A clear walk is the direct route. A blocked walk gives the two-point route from start to stop, unless the stop lies
-	 * within {@link #STOP_TOLERANCE} of the start on every axis, which fails. No node search runs from the stop point.
+	 * within {@link #SAME_POINT_TOLERANCE} of the start on every axis, which fails. No node search runs from the stop point.
 	 */
 	private SearchResult unmappedStart() {
 		WalkStop walk = walks.walkStop(start, goal);
@@ -141,8 +139,8 @@ public final class PathSearch {
 	}
 
 	private boolean sameAsStart(float[] point) {
-		return Math.abs(point[0] - start[0]) < STOP_TOLERANCE && Math.abs(point[1] - start[1]) < STOP_TOLERANCE
-				&& Math.abs(point[2] - start[2]) < STOP_TOLERANCE;
+		return Math.abs(point[0] - start[0]) < SAME_POINT_TOLERANCE && Math.abs(point[1] - start[1]) < SAME_POINT_TOLERANCE
+				&& Math.abs(point[2] - start[2]) < SAME_POINT_TOLERANCE;
 	}
 
 	/**

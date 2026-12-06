@@ -11,7 +11,7 @@ final class EdgeCost {
 
 	static final float FOOTPRINT_COST = 200f, CREATURE_COST = 500f;
 	private static final float CENTIMETRES_PER_METRE = 100f;
-	// Directions of the footprint check in the original's order (doc §5, step 2).
+	// Directions of the footprint check in the original's order.
 	private static final int[] FOOTPRINT_DIRECTIONS = {0, 2, 1, 3};
 
 	private final Graph graph;

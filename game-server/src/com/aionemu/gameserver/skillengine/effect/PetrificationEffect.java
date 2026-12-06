@@ -29,14 +29,14 @@ public class PetrificationEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		Creature effected = effect.getEffected();
+		effect.setAbnormal(AbnormalState.PETRIFICATION);
+		effected.getEffectController().setAbnormal(AbnormalState.PETRIFICATION);
 		effected.getMoveController().abortMove();
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		// removes glide
 		if (effected instanceof Player && ((Player) effected).isInGlidingState()) {
 			((Player) effected).getFlyController().onStopGliding();
 		}
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.PETRIFICATION);
-		effect.setAbnormal(AbnormalState.PETRIFICATION);
 	}
 
 	@Override

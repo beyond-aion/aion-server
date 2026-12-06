@@ -515,13 +515,6 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	@Override
-	protected void notifyAIOnMove() {
-		if (getOwner().isUsingFlightTransporterOrWindstream())
-			return;
-		super.notifyAIOnMove();
-	}
-
-	@Override
 	public void cancelCurrentSkill(Creature lastAttacker) {
 		if (getOwner().isCasting())
 			cancelCurrentSkill(lastAttacker, SM_SYSTEM_MESSAGE.STR_SKILL_CANCELED());

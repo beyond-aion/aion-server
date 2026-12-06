@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.spawnengine;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -189,21 +190,33 @@ public class WalkerGroup {
 		return new WalkerGroupShift(dx, dy);
 	}
 
+	/**
+	 * Records the route step of a member. Members call it from their own work queues, so it takes the group lock like {@link #targetReached}.
+	 */
 	public void setStep(Npc member, int step) {
-		int currentStep = 0;
-		for (int i = 0; i < members.size(); i++) {
-			if (memberSteps[i] > currentStep)
-				currentStep = memberSteps[i];
-			if (members.get(i).getNpc().equals(member)) {
-				AILogger.info(members.get(i).getNpc().getAi(), "Setting step to " + step);
-				memberSteps[i] = step;
+		synchronized (members) {
+			int currentStep = 0;
+			for (int i = 0; i < members.size(); i++) {
+				if (memberSteps[i] > currentStep)
+					currentStep = memberSteps[i];
+				if (members.get(i).getNpc().equals(member)) {
+					AILogger.info(members.get(i).getNpc().getAi(), "Setting step to " + step);
+					memberSteps[i] = step;
+				}
 			}
+			if (step > currentStep || step == 0)
+				groupStep = step;
 		}
-		if (step > currentStep || step == 0)
-			groupStep = step;
 	}
 
+	/**
+	 * Called in the work queue of a member that arrived at its route point. Under the group lock it decides which waiting members keep waiting and which walk
+	 * on. Each member then gets its order in its own work queue (the arrived member at once, the others queued if busy), where the member checks that it still
+	 * waits for the group. No member's movement is changed from the work queue of another member.
+	 */
 	public void targetReached(NpcAI npcAI) {
+		List<Npc> keepWaiting = new ArrayList<>();
+		List<Npc> walkOn = new ArrayList<>();
 		synchronized (members) {
 			npcAI.setSubStateIfNot(AISubState.WALK_WAIT_GROUP);
 			boolean allArrived = true;
@@ -218,12 +231,26 @@ public class WalkerGroup {
 				ClusteredNpc snpc = members.get(i);
 				if (!snpc.getNpc().isDead() && snpc.getNpc().getAi().getSubState() == AISubState.WALK_WAIT_GROUP) {
 					if (memberSteps[i] == groupStep && !allArrived)
-						snpc.getNpc().getMoveController().abortMove();
+						keepWaiting.add(snpc.getNpc());
 					else
-						WalkManager.targetReached((NpcAI) (snpc.getNpc().getAi()));
+						walkOn.add(snpc.getNpc());
 				}
 			}
 		}
+		for (Npc npc : keepWaiting)
+			npc.getWorkQueue().run(() -> {
+				if (isWaitingForGroup(npc))
+					npc.getMoveController().abortMove();
+			});
+		for (Npc npc : walkOn)
+			npc.getWorkQueue().run(() -> {
+				if (isWaitingForGroup(npc))
+					WalkManager.targetReached((NpcAI) npc.getAi());
+			});
+	}
+
+	private static boolean isWaitingForGroup(Npc npc) {
+		return !npc.isDead() && npc.getAi().getSubState() == AISubState.WALK_WAIT_GROUP;
 	}
 
 	public boolean isSpawned() {
@@ -284,7 +311,7 @@ public class WalkerGroup {
 	 * Height of a group member at its own x/y. Searches the ground within {@link #GROUND_SEARCH_RANGE} around z, so the member follows slopes instead of
 	 * keeping the height of the route centre line. Returns z when geo data is not used, when the npc flies or when no ground is found.
 	 */
-	private static float getGroundZ(Npc npc, int worldId, int instanceId, float x, float y, float z) {
+	public static float getGroundZ(Npc npc, int worldId, int instanceId, float x, float y, float z) {
 		if (!GeoDataConfig.GEO_NPC_MOVE || GeoDataConfig.MODE != Mode.ON || npc.isInFlyingState())
 			return z;
 		float groundZ = GeoService.getInstance().getZ(worldId, x, y, z + GROUND_SEARCH_RANGE, z - GROUND_SEARCH_RANGE, instanceId);

@@ -32,9 +32,11 @@ public class StumbleEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
-		effected.getController().cancelCurrentSkill(effect.getEffector());
 		effected.getEffectController().removeParalyzeEffects();
 		effected.getEffectController().removeStunEffects();
+		effect.setAbnormal(AbnormalState.STUMBLE);
+		effected.getEffectController().setAbnormal(AbnormalState.STUMBLE);
+		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
@@ -44,8 +46,6 @@ public class StumbleEffect extends EffectTemplate {
 		if (effected instanceof Player)
 			PacketSendUtility.broadcastPacketAndReceive(effected, new SM_FORCED_MOVE(effect.getEffector(), effected.getObjectId(),
 					effect.getTargetX(), effect.getTargetY(), effect.getTargetZ()));
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.STUMBLE);
-		effect.setAbnormal(AbnormalState.STUMBLE);
 	}
 
 	@Override

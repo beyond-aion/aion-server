@@ -37,23 +37,32 @@ public class MovementMask {
 
 	/**
 	 * When changing direction or move state
+	 * Tells the client that data is present (vector or absolute)
 	 */
-	public static final byte MANUAL = (byte) 0x40; // 64
+	public static final byte HAS_DATA = (byte) 0x40; // 64
 
 	/**
 	 * When coords change, but not if heading updates
+	 * Sets 'move' state in client
 	 */
-	public static final byte POSITION = (byte) 0x80; // 128
+	public static final byte MOVE = (byte) 0x80; // 128
 
 	/**
 	 * Movement type reported while following a flight path. The client keeps sending normal move packets along the path, but its
 	 * state packet names the path flight as a position update with the arc flag instead.
 	 */
-	public static final byte PATH_FLY = (byte) (POSITION | ARC); // 130
+	public static final byte PATH_FLY = (byte) (MOVE | ARC); // 130
 
-	public static final byte NPC_WALK_SLOW = (byte) 0xEA;
-	public static final byte NPC_WALK_FAST = (byte) 0xE8;
-	public static final byte NPC_RUN_SLOW = (byte) 0xE4;
-	public static final byte NPC_RUN_FAST = (byte) 0xE2;
-	public static final byte NPC_STARTMOVE = (byte) 0xE0;
+
+	/** The NPC turns on the spot first, then moves (adds 300 ms). */
+	public static final byte NPC_TURN = (byte) 0x02; // 2
+	/** The NPC turns while moving, walking an arc (random walk). */
+	public static final byte NPC_ROTATE = (byte) 0x04; // 4
+	/** The client does not stop at the goal but keeps walking slowly until the next packet (route walk). */
+	public static final byte NPC_CONTINUE = (byte) 0x08; // 8
+	public static final byte NPC_MOVE_TO_GOAL = (byte) (MOVE | HAS_DATA | ABSOLUTE); // 0xE0
+	public static final byte NPC_TURN_MOVE_TO_GOAL = (byte) (NPC_MOVE_TO_GOAL | NPC_TURN); // 0xE2
+	public static final byte NPC_ROTATE_MOVE_TO_GOAL = (byte) (NPC_MOVE_TO_GOAL | NPC_ROTATE); // 0xE4
+	public static final byte NPC_MOVE_TO_GOAL_AND_CONTINUE = (byte) (NPC_MOVE_TO_GOAL | NPC_CONTINUE); // 0xE8
+	public static final byte NPC_TURN_MOVE_TO_GOAL_AND_CONTINUE = (byte) (NPC_MOVE_TO_GOAL_AND_CONTINUE | NPC_TURN); // 0xEA
 }

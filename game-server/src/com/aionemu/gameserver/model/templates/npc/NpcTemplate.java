@@ -100,6 +100,13 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute
 	private boolean floatcorpse;
 
+	@XmlAttribute(name = "follow_unreachable_flying")
+	private boolean followsUnreachableFlying;
+
+	/** Whether the NPC ignores walls: its line of sight is always free, and a flying NPC moves in a straight line through walls. */
+	@XmlAttribute(name = "can_pass_wall")
+	private boolean canPassWall;
+
 	@XmlElement(name = "bound_radius")
 	private BoundRadius boundRadius;
 
@@ -323,6 +330,14 @@ public class NpcTemplate extends CreatureTemplate {
 	 */
 	public boolean isFloatCorpse() {
 		return floatcorpse;
+	}
+
+	public boolean followsUnreachableFlying() {
+		return followsUnreachableFlying;
+	}
+
+	public boolean canPassWall() {
+		return canPassWall;
 	}
 
 	public GroupDropType getGroupDrop() {

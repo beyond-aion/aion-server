@@ -3,6 +3,7 @@ package com.aionemu.gameserver.ai.handler;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.model.DialogAction;
 import com.aionemu.gameserver.model.DialogPage;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -48,6 +49,9 @@ public class TalkEventHandler {
 	public static void onSimpleTalk(NpcAI npcAI, Creature creature) {
 		if (npcAI.getOwner().getObjectTemplate().isDialogNpc()) {
 			npcAI.setSubStateIfNot(AISubState.TALK);
+			// the walk stops before the target is set: the stop packet and the step settle would otherwise overwrite the heading towards the player
+			if (npcAI.isInState(AIState.WALKING) || npcAI.isInState(AIState.FORCED_WALKING))
+				WalkManager.targetReached(npcAI);
 			npcAI.getOwner().setTarget(creature);
 		}
 	}

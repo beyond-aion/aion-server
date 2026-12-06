@@ -27,8 +27,6 @@ public abstract class AbstractPeriodicTaskManager {
 		TemporaryTradeTimeTask.getInstance();
 		TeamStatUpdater.getInstance();
 		TeamMoveUpdater.getInstance();
-		MovementNotifyTask.getInstance();
-		MoveTaskManager.getInstance();
 		PlayerMoveTaskManager.getInstance();
 		ZoneUpdateService.getInstance();
 	}

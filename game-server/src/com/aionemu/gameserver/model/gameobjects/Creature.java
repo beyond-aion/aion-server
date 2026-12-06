@@ -13,6 +13,7 @@ import com.aionemu.gameserver.controllers.attack.AggroList;
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.geoEngine.navigation.movement.AttackSlots;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TribeClass;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -48,7 +49,8 @@ public abstract class Creature extends VisibleObject {
 	private int state = CreatureState.ACTIVE.getId();
 	private int visualState = CreatureVisualState.VISIBLE.getId();
 	private int seeState = CreatureSeeState.NORMAL.getId();
-	private Skill castingSkill;
+	private volatile Skill castingSkill;
+	private final Object castLock = new Object();
 	private Map<Integer, Long> skillCoolDowns;
 	private ObserveController observeController;
 	private TransformModel transformModel;
@@ -56,6 +58,10 @@ public abstract class Creature extends VisibleObject {
 	private final byte[] zoneTypes = new byte[ZoneType.values().length];
 	private int skillNumber;
 	private int attackedCount;
+	/**
+	 * Attackers of this creature as a defender.
+	 */
+	private final AttackSlots attackSlots = new AttackSlots();
 
 	public Creature(int objId, CreatureController<? extends Creature> controller, SpawnTemplate spawnTemplate, CreatureTemplate objectTemplate,
 		WorldPosition position, boolean autoReleaseObjectId) {
@@ -137,9 +143,25 @@ public abstract class Creature extends VisibleObject {
 	 * Set current casting skill or null when skill ends
 	 */
 	public void setCasting(Skill castingSkill) {
-		if (castingSkill != null)
-			skillNumber++;
-		this.castingSkill = castingSkill;
+		synchronized (castLock) {
+			if (castingSkill != null) {
+				skillNumber++;
+			}
+			this.castingSkill = castingSkill;
+		}
+	}
+
+	public boolean clearCasting(Skill expectedSkill) {
+		synchronized (castLock) {
+			if (castingSkill != expectedSkill)
+				return false;
+			castingSkill = null;
+			return true;
+		}
+	}
+
+	public Object getCastLock() {
+		return castLock;
 	}
 
 	public int getCastingSkillId() {
@@ -168,6 +190,13 @@ public abstract class Creature extends VisibleObject {
 
 	public void setSkillNumber(int skillNumber) {
 		this.skillNumber = skillNumber;
+	}
+
+	/**
+	 * Attacker slots of this creature as a defender.
+	 */
+	public AttackSlots getAttackSlots() {
+		return attackSlots;
 	}
 
 	public int getAttackedCount() {

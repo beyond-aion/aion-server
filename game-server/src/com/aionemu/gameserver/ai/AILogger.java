@@ -24,8 +24,12 @@ public class AILogger {
 	 * @param message
 	 */
 	public static void moveinfo(Creature owner, String message) {
-		if (AIConfig.MOVE_DEBUG && owner.getAi().isLogging()) {
+		if (isMoveLogging(owner)) {
 			log.info("[AI] {} - {}", owner.getObjectId(), message);
 		}
+	}
+
+	public static boolean isMoveLogging(Creature owner) {
+		return AIConfig.MOVE_DEBUG && owner.getAi().isLogging();
 	}
 }

@@ -22,11 +22,12 @@ public class EmoteManager {
 	 */
 	public static final void emoteStartAttacking(Npc owner, Creature target) {
 		owner.unsetState(CreatureState.WALK_MODE);
-		if (!owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
+		boolean weaponWasEquipped = owner.isInState(CreatureState.WEAPON_EQUIPPED);
+		if (!weaponWasEquipped)
 			owner.setState(CreatureState.WEAPON_EQUIPPED);
-			PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED, 0, target.getObjectId()));
+		owner.getGameStats().updateSpeedIfChanged(); // fight speed, also when combat interrupted a return; one packet only if the speed changed
+		if (!weaponWasEquipped)
 			PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.ATTACKMODE_IN_MOVE, 0, target.getObjectId()));
-		}
 	}
 
 	/**
@@ -54,12 +55,17 @@ public class EmoteManager {
 	}
 
 	/**
-	 * Npc starts walking (either random or path)
+	 * Npc starts walking (either random or path). A sitting npc stands up first, so the clients show it standing while it walks.
 	 * 
 	 * @param owner
 	 */
 	public static final void emoteStartWalking(Npc owner) {
+		if (CreatureState.isSitting(owner.getState())) {
+			owner.setState((owner.getState() & ~CreatureState.ANY_STANCE.getId()) | CreatureState.ACTIVE.getId());
+			PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.STAND));
+		}
 		owner.setState(CreatureState.WALK_MODE);
+		owner.getGameStats().updateSpeedIfChanged(); // walk speed, one packet only if it differs from the cached speed
 		PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.WALK));
 	}
 
@@ -78,7 +84,9 @@ public class EmoteManager {
 	 * @param owner
 	 */
 	public static final void emoteStartReturning(Npc owner) {
-		PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED, 0, 0));
+		// the return runs at run speed, not in walk mode; emoteStopAttacking has cleared WEAPON_EQUIPPED, so the stats cache sends run speed once (fight speed -> run speed)
+		owner.unsetState(CreatureState.WALK_MODE);
+		owner.getGameStats().updateSpeedIfChanged();
 		PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.NEUTRALMODE_IN_MOVE, 0, 0));
 	}
 
@@ -88,8 +96,7 @@ public class EmoteManager {
 	 * @param owner
 	 */
 	public static final void emoteStartIdling(Npc owner) {
-		owner.setState(CreatureState.WALK_MODE);
-		PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED, 0, 0));
+		owner.setState(CreatureState.WALK_MODE); // the speed packet follows from the caller (ReturningEventHandler.onBackHome) once the state is final
 		PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.NEUTRALMODE_IN_MOVE, 0, 0));
 	}
 }

@@ -166,6 +166,21 @@ public class Summon extends Creature {
 	}
 
 	@Override
+	public float getX() {
+		return moveController instanceof SiegeWeaponMoveController siegeMoveController ? siegeMoveController.currentX() : super.getX();
+	}
+
+	@Override
+	public float getY() {
+		return moveController instanceof SiegeWeaponMoveController siegeMoveController ? siegeMoveController.currentY() : super.getY();
+	}
+
+	@Override
+	public float getZ() {
+		return moveController instanceof SiegeWeaponMoveController siegeMoveController ? siegeMoveController.currentZ() : super.getZ();
+	}
+
+	@Override
 	public Race getRace() {
 		return getMaster().getRace();
 	}

@@ -40,7 +40,7 @@ public class GeneralNpcAI extends NpcAI {
 
 	@Override
 	protected void handleCreatureNotSee(Creature creature) {
-		if (creature.equals(getTarget()) && !getOwner().isCasting()) { // a started cast runs out and checks its target when it ends
+		if (creature.equals(getOwner().getChaseTarget()) && !getOwner().isCasting()) { // a started cast runs out and checks its target when it ends
 			getOwner().getController().abortCast(); // drops a skill that is chosen but not started yet
 			onGeneralEvent(AIEventType.TARGET_TOOFAR);
 		}
@@ -114,26 +114,29 @@ public class GeneralNpcAI extends NpcAI {
 
 	@Override
 	public AttackIntention chooseAttackIntention() {
-		if (!(getTarget() instanceof Creature target) || !getAggroList().isHating(target)) {
+		if (!(getOwner().getChaseTarget() instanceof Creature target) || !getAggroList().isHating(target)) {
 			Creature mostHated = getAggroList().getTarget(AggroTarget.MOST_HATED);
 			if (mostHated == null)
 				return AttackIntention.FINISH_ATTACK;
 			onCreatureEvent(AIEventType.TARGET_CHANGED, mostHated);
+			// TargetEventHandler may defer or reject this change; do not choose an action using the stale target.
+			if (getOwner().getChaseTarget() != mostHated)
+				return AttackIntention.RETRY;
 		}
 
-		if (chooseSkillAttack(getOwner().getObjectTemplate().getAttackRange() == 0))
+		boolean alwaysRandomSkill = getOwner().getObjectTemplate().getAttackRange() == 0;
+		if (chooseSkillAttack(alwaysRandomSkill))
 			return AttackIntention.SKILL_ATTACK;
-
 		return AttackIntention.SIMPLE_ATTACK;
 	}
 
+	/** Compatibility helper used by NPC subclasses that customize their attack intention. */
 	protected final boolean chooseSkillAttack(boolean alwaysRandomSkill) {
 		NpcSkillEntry skill = alwaysRandomSkill ? getOwner().getSkillList().getRandomSkill() : SkillAttackManager.chooseNextSkill(this);
-		if (skill != null) {
-			getOwner().getGameStats().setLastSkill(skill);
-			getOwner().removeNextQueuedSkill(skill);
-			return true;
-		}
-		return false;
+		if (skill == null)
+			return false;
+		getOwner().getGameStats().setLastSkill(skill);
+		getOwner().removeNextQueuedSkill(skill);
+		return true;
 	}
 }

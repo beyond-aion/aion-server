@@ -9,7 +9,7 @@ import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
  */
 public final class LinkWalk {
 
-	// Edge cost from which the link walk gives up (doc §6).
+	// Edge cost from which the link walk gives up.
 	private static final float STOP_COST = 500f;
 
 	private LinkWalk() {
@@ -18,7 +18,7 @@ public final class LinkWalk {
 	/**
 	 * Whether both points map to nodes and the link walk joins the two nodes: the graph part of the shortcut test.
 	 * The direct walk check is not part of it. The footprint of the edge costs is 0: the last argument of the original's link
-	 * walk call is taken as the footprint steps, which is not proven.
+	 * walk call is taken as the footprint steps.
 	 *
 	 * @param obstacles creatures and blocked nodes for the edge costs
 	 */

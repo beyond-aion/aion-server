@@ -4,15 +4,15 @@ import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
-import com.aionemu.gameserver.ai.manager.AttackManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
+import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HEADING_UPDATE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
  * @author ATracer
@@ -36,14 +36,7 @@ public class ThinkEventHandler {
 			if (npcAI.isLogging()) {
 				AILogger.info(npcAI, "think in ai state: " + npcAI.getState());
 			}
-			switch (npcAI.getState()) {
-				case FIGHT:
-					thinkAttack(npcAI);
-					break;
-				case IDLE:
-					thinkIdle(npcAI);
-					break;
-			}
+			npcAI.activeState().think(npcAI);
 		} finally {
 			npcAI.unsetThinking();
 		}
@@ -74,32 +67,47 @@ public class ThinkEventHandler {
 
 	public static void thinkAttack(NpcAI npcAI) {
 		Npc npc = npcAI.getOwner();
-		if (npc.getTarget() instanceof Creature target && npc.getAggroList().isHating(target)) {
-			AttackManager.scheduleNextAttack(npcAI);
-		} else {
-			npcAI.setSubStateIfNot(AISubState.NONE);
-			npc.clearQueuedSkills();
-			npc.getGameStats().setLastSkill(null);
-			npc.getGameStats().resetFightStats();
-			npcAI.onGeneralEvent(AIEventType.ATTACK_FINISH);
-			npcAI.onGeneralEvent(npc.isAtSpawnLocation() ? AIEventType.BACK_HOME : AIEventType.NOT_AT_HOME);
+		// the enemy the NPC fights, not the shown target: after a skill on itself the shown target is the NPC itself
+		if (npc.getChaseTarget() instanceof Creature target && npc.getAggroList().isHating(target)) {
+			npcAI.requestCombatAction();
+			return;
 		}
+		Creature mostHated = npc.getAggroList().getTarget(AggroTarget.MOST_HATED);
+		if (mostHated != null)
+			npcAI.onCreatureEvent(AIEventType.TARGET_CHANGED, mostHated);
+		else
+			finishCombatThink(npcAI);
+	}
+
+	public static void finishCombatThink(NpcAI npcAI) {
+		Npc npc = npcAI.getOwner();
+		npcAI.setSubStateIfNot(AISubState.NONE);
+		npc.clearQueuedSkills();
+		npc.getGameStats().setLastSkill(null);
+		npc.getGameStats().resetFightStats();
+		npcAI.onGeneralEvent(AIEventType.ATTACK_FINISH);
+		npcAI.onGeneralEvent(npc.isAtSpawnLocation() ? AIEventType.BACK_HOME : AIEventType.NOT_AT_HOME);
 	}
 
 	public static void thinkIdle(NpcAI npcAI) {
 		if (npcAI.isMoveSupported() && npcAI.getOwner().isWalker())
 			WalkManager.startWalking(npcAI);
-		else if (shouldResetHeading(npcAI)) {
-			ThreadPoolManager.getInstance().schedule(() -> {
-				if (shouldResetHeading(npcAI)) {
-					npcAI.getPosition().setH(npcAI.getOwner().getSpawn().getHeading());
-					PacketSendUtility.broadcastPacket(npcAI.getOwner(), new SM_HEADING_UPDATE(npcAI.getOwner()));
-				}
-			}, 500);
-		}
+		else if (shouldResetHeading(npcAI))
+			scheduleHeadingReset(npcAI);
 	}
 
-	private static boolean shouldResetHeading(NpcAI npcAI) {
+	public static void scheduleHeadingReset(NpcAI npcAI) {
+		if (npcAI.getWorkQueue().isPending(NpcTimer.HEADING_RESET))
+			return; // the earliest pending reset decides; a think that comes again within 500 ms must not push it back
+		npcAI.getWorkQueue().schedule(NpcTimer.HEADING_RESET, System.currentTimeMillis() + 500, () -> {
+			if (shouldResetHeading(npcAI)) {
+				npcAI.getPosition().setH(npcAI.getOwner().getSpawn().getHeading());
+				PacketSendUtility.broadcastPacket(npcAI.getOwner(), new SM_HEADING_UPDATE(npcAI.getOwner()));
+			}
+		});
+	}
+
+	public static boolean shouldResetHeading(NpcAI npcAI) {
 		SpawnTemplate spawn = npcAI.getOwner().getSpawn();
 		return npcAI.getTarget() == null && spawn != null && !npcAI.getOwner().getMoveController().isInMove() && npcAI.getPosition().getHeading() != spawn.getHeading() && npcAI.getOwner().isAtSpawnLocation();
 	}

@@ -42,6 +42,8 @@ public final class Graph {
 	private static final int MAX_HEIGHT_DIFFERENCE_CM = 69;
 	// RawSector keys keep the layer in their seven low bits.
 	private static final int LAYER_KEY_BITS = 7;
+	private static final int MAX_DIAGNOSTIC_LAYERS = 8;
+	private static final int MAX_DIAGNOSTIC_RECORDS = 4;
 	// Edge-layer markers (any other value is the target layer).
 	private static final byte NO_EDGE_LINK = -1, EXPLICIT_EDGE_LINK = -2;
 	// Sparse link markers (any other value is the delta to the record's own node id).
@@ -344,6 +346,78 @@ public final class Graph {
 			}
 		}
 		return -1;
+	}
+
+	/**
+	 * Explains a lookup without changing the selected cell or height tolerance: the matching node, or why the point has none.
+	 */
+	public String describePoint(float[] point) {
+		if (!Float.isFinite(point[0]) || !Float.isFinite(point[1]) || !Float.isFinite(point[2])) {
+			return "NON_FINITE";
+		}
+		int node = findNodeAtPosition(point);
+		if (node >= 0) {
+			int sector = sectorIndex(node);
+			return "MATCH:id:" + node + ":layer:" + sectors[sector].layer() + ":z:" + height(sector, node - sectorFirstNodeIds[sector]);
+		}
+		return describeMissingPoint(point);
+	}
+
+	/**
+	 * Bounded diagnostic lookup of the exact XY cell, never a full-map nearest-node scan.
+	 */
+	private String describeMissingPoint(float[] point) {
+		if (point[0] < 0 || point[1] < 0 || point[0] >= tiles * SECTOR_SIZE_METRES || point[1] >= tiles * SECTOR_SIZE_METRES) {
+			return "OUTSIDE_MAP";
+		}
+		int x = (int) (point[0] / CELL_SIZE_METRES), y = (int) (point[1] / CELL_SIZE_METRES);
+		long key = NavigationModel.key(x / CELLS_PER_SIDE, y / CELLS_PER_SIDE, 0);
+		int index = Arrays.binarySearch(sectorKeys, key);
+		if (index < 0) {
+			index = -index - 1;
+		}
+		StringBuilder detail = new StringBuilder("NO_MATCH");
+		int layers = 0;
+		for (; index < sectorKeys.length && (sectorKeys[index] >>> LAYER_KEY_BITS) == (key >>> LAYER_KEY_BITS); index++) {
+			if (layers++ >= MAX_DIAGNOSTIC_LAYERS) {
+				detail.append(":moreLayers");
+				break;
+			}
+			var sector = sectors[index];
+			detail.append(":L").append(sector.layer()).append("/kind").append(sector.kind()).append("/z");
+			if (!sector.isSparse()) {
+				detail.append(height(index, (y % CELLS_PER_SIDE) * CELLS_PER_SIDE + x % CELLS_PER_SIDE));
+			} else {
+				int records = sector.cells().length;
+				int low = 0, high = records;
+				while (low < high) {
+					int mid = (low + high) >>> 1;
+					int cmp = Integer.compare(sector.cellX(mid), x);
+					if (cmp == 0) {
+						cmp = Integer.compare(sector.cellY(mid), y);
+					}
+					if (cmp < 0) {
+						low = mid + 1;
+					} else {
+						high = mid;
+					}
+				}
+				int found = 0;
+				for (int j = low; j < records && found < MAX_DIAGNOSTIC_RECORDS; j++) {
+					if (sector.cellX(j) != x || sector.cellY(j) != y) {
+						break;
+					}
+					if (found++ > 0) {
+						detail.append(',');
+					}
+					detail.append(height(index, j));
+				}
+				if (found == 0) {
+					detail.append("NO_XY_RECORD");
+				}
+			}
+		}
+		return layers == 0 ? "NO_SECTOR" : detail.toString();
 	}
 
 	/**

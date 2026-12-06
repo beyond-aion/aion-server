@@ -1,5 +1,7 @@
 package com.aionemu.gameserver.model.gameobjects;
 
+import java.util.concurrent.atomic.AtomicReference;
+
 import com.aionemu.gameserver.controllers.VisibleObjectController;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.templates.VisibleObjectTemplate;
@@ -43,7 +45,7 @@ public abstract class VisibleObject extends AionObject {
 	/**
 	 * Visible object's target
 	 */
-	private VisibleObject target;
+	private final AtomicReference<VisibleObject> target = new AtomicReference<>();
 
 	/**
 	 * Spawn template of this visibleObject.
@@ -111,6 +113,15 @@ public abstract class VisibleObject extends AionObject {
 	 */
 	public float getZ() {
 		return getPosition().getZ();
+	}
+
+	/**
+	 * x, y and z read together; NPCs override this to sample all three at the same instant.
+	 *
+	 * @return new array {x, y, z}
+	 */
+	public float[] getCoordinates() {
+		return new float[]{getX(), getY(), getZ()};
 	}
 
 	/**
@@ -216,14 +227,24 @@ public abstract class VisibleObject extends AionObject {
 	}
 
 	public final VisibleObject getTarget() {
-		return target;
+		return target.get();
 	}
 
 	public final void setTarget(VisibleObject creature) {
-		if (target != creature) {
-			target = creature;
-			getController().onTargetChanged(target, creature);
-		}
+		VisibleObject oldTarget = target.getAndSet(creature);
+		if (oldTarget != creature)
+			getController().onTargetChanged(oldTarget, creature);
+	}
+
+	/**
+	 * Replaces the shown target only if it still is the expected one. Fires NO callback, the caller decides what to notify.
+	 *
+	 * @param expected
+	 * @param newTarget
+	 * @return true if the shown target was replaced
+	 */
+	public final boolean compareAndSetTarget(VisibleObject expected, VisibleObject newTarget) {
+		return target.compareAndSet(expected, newTarget);
 	}
 
 	/**
@@ -231,7 +252,8 @@ public abstract class VisibleObject extends AionObject {
 	 * @return target is object with id equal to objectId
 	 */
 	public boolean isTargeting(int objectId) {
-		return target != null && target.getObjectId() == objectId;
+		VisibleObject currentTarget = getTarget();
+		return currentTarget != null && currentTarget.getObjectId() == objectId;
 	}
 
 	/**

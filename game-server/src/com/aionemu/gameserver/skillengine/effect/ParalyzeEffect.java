@@ -29,13 +29,13 @@ public class ParalyzeEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
+		effect.setAbnormal(AbnormalState.PARALYZE);
+		effected.getEffectController().setAbnormal(AbnormalState.PARALYZE);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getFlyController().onStopGliding();
 			player.getMoveController().abortMove();
 		}
-		effect.setAbnormal(AbnormalState.PARALYZE);
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.PARALYZE);
 
 	}
 

@@ -96,7 +96,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 			clickMove = false;
 		}
 		float dx = 0, dy = 0, dz = 0;
-		if ((mask & MovementMask.POSITION) == MovementMask.POSITION) {
+		if ((mask & MovementMask.MOVE) == MovementMask.MOVE) {
 			if ((mask & MovementMask.ABSOLUTE) != MovementMask.ABSOLUTE) {
 				dx = vectorX;
 				dy = vectorY;
@@ -185,13 +185,13 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	}
 
 	/**
-	 * Only packets with both POSITION and MANUAL carry a new movement request. All others keep the current direction as long as the movement goes on
-	 * (POSITION) or the player is airborne (FALL), so neither turning in mid air nor a plain position update restarts the activation timer.
+	 * Only packets with both MOVE and HAS_DATA carry a new movement request. All others keep the current direction as long as the movement goes on
+	 * (MOVE) or the player is airborne (FALL), so neither turning in mid air nor a plain position update restarts the activation timer.
 	 */
 	static MoveRequest getMoveRequest(byte movementMask) {
-		if ((movementMask & MovementMask.POSITION) == MovementMask.POSITION && (movementMask & MovementMask.MANUAL) == MovementMask.MANUAL)
+		if ((movementMask & MovementMask.MOVE) == MovementMask.MOVE && (movementMask & MovementMask.HAS_DATA) == MovementMask.HAS_DATA)
 			return (movementMask & MovementMask.ABSOLUTE) == MovementMask.ABSOLUTE ? MoveRequest.POINT : MoveRequest.DIRECTION;
-		if ((movementMask & MovementMask.POSITION) == 0 && (movementMask & MovementMask.FALL) == 0)
+		if ((movementMask & MovementMask.MOVE) == 0 && (movementMask & MovementMask.FALL) == 0)
 			return MoveRequest.STOP;
 		return MoveRequest.CONTINUE;
 	}

@@ -53,8 +53,10 @@ public class OpenAerialEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
-		effected.getController().cancelCurrentSkill(effect.getEffector());
 		effect.getEffected().getEffectController().removeParalyzeEffects();
+		effect.setAbnormal(AbnormalState.OPENAERIAL);
+		effected.getEffectController().setAbnormal(AbnormalState.OPENAERIAL);
+		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
@@ -63,8 +65,6 @@ public class OpenAerialEffect extends EffectTemplate {
 		if (effected instanceof Player)
 			PacketSendUtility.broadcastPacketAndReceive(effected, new SM_FORCED_MOVE(effect.getEffector(), effected.getObjectId(),
 					effect.getTargetX(), effect.getTargetY(), effect.getTargetZ()));
-		effect.setAbnormal(AbnormalState.OPENAERIAL);
-		effected.getEffectController().setAbnormal(AbnormalState.OPENAERIAL);
 	}
 
 	@Override

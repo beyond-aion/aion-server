@@ -140,25 +140,53 @@ public class GeoService implements GameEngine {
 	}
 
 	/**
-	 * @return True if object has unobstructed view on its target.
+	 * @return True if object has unobstructed view on its target. An NPC that passes walls ({@link Npc#passesWalls()}) always has one.
 	 */
 	public boolean canSee(VisibleObject object, VisibleObject target) {
+		return canSee(object, object.getX(), object.getY(), object.getZ(), target);
+	}
+
+	/**
+	 * @return True if object would have unobstructed view on its target when standing at the given position, see
+	 *         {@link #canSee(VisibleObject, VisibleObject)}. An NPC that passes walls ({@link Npc#passesWalls()}) always has one.
+	 *         <p>
+	 *         This overload exists for the navigation: before an NPC walks to a point, it asks whether it would see its target from there.
+	 *         The position of the object is therefore not used here, only its size, race, AI settings, map and instance.
+	 */
+	public boolean canSee(VisibleObject object, float objectX, float objectY, float objectZ, VisibleObject target) {
+		if (object instanceof Npc npc && npc.passesWalls())
+			return true;
+		return geoCanSee(object, objectX, objectY, objectZ, target);
+	}
+
+	/**
+	 * Line of sight by the geo data alone: unlike {@link #canSee(VisibleObject, VisibleObject)}, an NPC that passes walls gets no free view.
+	 * <p>
+	 * It exists for the area check of skills, which asks whether a wall lies between the first target and a creature in the area. There the
+	 * object is not the attacker but the center of the area. If that center is an NPC that passes walls, for example one that casts an area
+	 * skill around itself, canSee would let the skill hit everyone behind walls.
+	 */
+	public boolean canSeeWithoutPassWallException(VisibleObject object, VisibleObject target) {
+		return geoCanSee(object, object.getX(), object.getY(), object.getZ(), target);
+	}
+
+	private boolean geoCanSee(VisibleObject object, float objectX, float objectY, float objectZ, VisibleObject target) {
 		if (!GeoDataConfig.CANSEE_ENABLE)
 			return true;
 
-		float objectSeeCheckZ = object.getZ() + getSeeCheckOffset(object);
+		float objectSeeCheckZ = objectZ + getSeeCheckOffset(object);
 		float targetSeeCheckZ = target.getZ() + getSeeCheckOffset(target);
-		float x = object.getX();
-		float y = object.getY();
+		float x = objectX;
+		float y = objectY;
 		float targetX = target.getX();
 		float targetY = target.getY();
 		if (object instanceof Npc npc && npc.getAi().ask(AIQuestion.CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKING)) {
-			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(object, target));
+			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(objectX, objectY, targetX, targetY));
 			x += (float) (Math.cos(rad) * object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
 			y += (float) (Math.sin(rad) * object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
 		}
 		if (target instanceof Npc npc && npc.getAi().ask(AIQuestion.CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKED)) {
-			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(target, object));
+			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(targetX, targetY, objectX, objectY));
 			targetX += (float) (Math.cos(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
 			targetY += (float) (Math.sin(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
 		}
@@ -243,8 +271,12 @@ public class GeoService implements GameEngine {
 
 	public void updateTown(Race race, int townId, int level) {
 		switch (race) {
-			case ELYOS -> geoMaps.get(WorldMapType.ORIEL.getId()).updateTownToLevel(townId, level);
-			case ASMODIANS -> geoMaps.get(WorldMapType.PERNON.getId()).updateTownToLevel(townId, level);
+			case ELYOS -> {
+				geoMaps.get(WorldMapType.ORIEL.getId()).updateTownToLevel(townId, level);
+			}
+			case ASMODIANS -> {
+				geoMaps.get(WorldMapType.PERNON.getId()).updateTownToLevel(townId, level);
+			}
 		}
 	}
 

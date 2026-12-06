@@ -7,6 +7,7 @@ import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.state.NpcUseSkillState;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -17,13 +18,13 @@ import com.aionemu.gameserver.model.skill.NpcSkillList;
 import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTargetAttribute;
 import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTemplate;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
+import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.skillengine.model.SkillType;
 import com.aionemu.gameserver.skillengine.properties.FirstTargetAttribute;
 import com.aionemu.gameserver.skillengine.properties.Properties;
 import com.aionemu.gameserver.skillengine.properties.TargetRangeAttribute;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -31,35 +32,44 @@ import com.aionemu.gameserver.world.geo.GeoService;
  */
 public class SkillAttackManager {
 
-	public static void performAttack(NpcAI npcAI, int delay) {
+	/** The NPC decides again this long after a refused skill. */
+	private static final long REFUSED_SKILL_DECISION_DELAY_MS = 100;
+
+	/** The cooldown of an NPC skill whose NPC skill template has none. */
+	public static final long FALLBACK_SKILL_COOLDOWN_MS = 10000;
+
+	public static void performAttack(NpcAI npcAI) {
+		if (!npcAI.isInState(AIState.FIGHT))
+			return;
 		if (npcAI.getOwner().getObjectTemplate().getAttackRange() == 0) {
-			if (npcAI.getOwner().getTarget() != null
-				&& !PositionUtil.isInRange(npcAI.getOwner(), npcAI.getOwner().getTarget(), npcAI.getOwner().getAggroRange())) {
+			if (npcAI.getOwner().getChaseTarget() != null
+				&& !PositionUtil.isInRange(npcAI.getOwner(), npcAI.getOwner().getChaseTarget(), npcAI.getOwner().getAggroRange())) {
 				npcAI.getOwner().getController().abortCast();
 				npcAI.onGeneralEvent(AIEventType.TARGET_TOOFAR);
 				return;
 			}
 		}
-		if (npcAI.setSubStateIfNot(AISubState.CAST)) {
-			if (delay > 0) {
-				ThreadPoolManager.getInstance().schedule(() -> skillAction(npcAI), delay);
-			} else {
-				skillAction(npcAI);
-			}
-		}
+		if (npcAI.beginSkillUse(skillIdToUse(npcAI)))
+			skillAction(npcAI);
+	}
+
+	/** The skill the NPC decided on (its last chosen skill), or 0 if none is set yet. */
+	private static int skillIdToUse(NpcAI npcAI) {
+		NpcSkillEntry skill = npcAI.getOwner().getGameStats().getLastSkill();
+		return skill == null ? 0 : skill.getSkillId();
 	}
 
 	protected static void skillAction(NpcAI npcAI) {
-		if (npcAI.getSubState() != AISubState.CAST) {
+		if (!npcAI.isUsingSkill()) {
 			if (npcAI.getSubState() == AISubState.NONE && npcAI.getState() == AIState.FIGHT) // cast was interrupted, so resume attacking
 				npcAI.think();
 			return;
 		}
 		Npc owner = npcAI.getOwner();
-		VisibleObject target = owner.getTarget();
+		VisibleObject target = owner.getChaseTarget();
 		NpcSkillEntry skill = owner.getGameStats().getLastSkill();
 		if (!(target instanceof Creature) || ((Creature) target).isDead() || skill == null) {
-			npcAI.setSubStateIfNot(AISubState.NONE);
+			npcAI.endSkillUse();
 			npcAI.onGeneralEvent(AIEventType.TARGET_GIVEUP);
 			return;
 		}
@@ -69,34 +79,23 @@ public class SkillAttackManager {
 			return;
 		}
 		SkillTemplate template = skill.getSkillTemplate();
+		NpcUseSkillState skillUseState = npcAI.currentSkillUseState();
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "Using skill " + skill.getSkillId() + " level: " + skill.getSkillLevel() + " duration: " + template.getDuration());
 		}
 		if (cantUseSkill(skill, owner)) {
-			afterUseSkill(npcAI);
+			afterUseSkill(npcAI, skillUseState);
 		} else {
-			if (template.getProperties().getFirstTarget() == FirstTargetAttribute.ME) {
-				owner.setTarget(owner);
-			} else {
-				NpcSkillTemplate temp = skill.getTemplate();
-				int range = template.getProperties().getFirstTargetRange() == 0 ? Integer.MAX_VALUE : template.getProperties().getFirstTargetRange();
-				VisibleObject newTarget = switch (temp.getTarget()) {
-					case FRIEND -> owner.getKnownList().findObject(o -> o.isVisible() && o.get() instanceof Npc npc && !npc.isDeadOrDoomed() && !owner.isEnemy(npc)
-							&& PositionUtil.isInRange(owner, npc, range, false) && GeoService.getInstance().canSee(owner, npc));
-					case ME -> owner;
-					case MOST_HATED -> owner.getAggroList().getTarget(AggroTarget.MOST_HATED);
-					case SECOND_MOST_HATED -> owner.getAggroList().getTarget(AggroTarget.SECOND_MOST_HATED);
-					case THIRD_MOST_HATED -> owner.getAggroList().getTarget(AggroTarget.THIRD_MOST_HATED);
-					case RANDOM -> owner.getAggroList().getTarget(AggroTarget.RANDOM, range);
-					case RANDOM_EXCEPT_CURRENT_TARGET -> owner.getAggroList().getTarget(AggroTarget.RANDOM_EXCEPT_CURRENT_TARGET, range);
-					case NONE -> null;
-				};
-				if (newTarget != null)
-					owner.setTarget(newTarget);
-			}
-			boolean success = owner.getController().useSkill(skill.getSkillId(), skill.getSkillLevel());
+			// skillTargetOf returns the NPC itself for a first target ME, so the shown target becomes the NPC itself; the enemy it fights stays its combat target (Npc.getCombatTarget)
+			VisibleObject newTarget = skillTargetOf(owner, skill);
+			if (newTarget != null)
+				owner.setTarget(newTarget);
+			boolean success = npcAI.isInState(AIState.FIGHT) && owner.getController().useSkill(skill.getSkillId(), skill.getSkillLevel());
 			if (!success) {
-				afterUseSkill(npcAI);
+				if (!npcAI.endSkillUse(skillUseState))
+					return; // this decision's state was replaced by a newer cast
+				owner.setSkillCoolDown(skill.getSkillId(), System.currentTimeMillis() + skill.getSkillTemplate().getDuration() + cooldownOf(skill));
+				npcAI.requestCombatActionNotBefore(System.currentTimeMillis() + REFUSED_SKILL_DECISION_DELAY_MS);
 			}
 		}
 	}
@@ -108,13 +107,18 @@ public class SkillAttackManager {
 			|| owner.getEffectController().isAbnormalSet(AbnormalState.BIND) && skill.getSkillTemplate().getType() == SkillType.PHYSICAL;
 	}
 
-	public static void afterUseSkill(NpcAI npcAI) {
-		npcAI.setSubStateIfNot(AISubState.NONE);
+	public static void afterUseSkill(NpcAI npcAI, NpcUseSkillState expectedState) {
+		afterUseSkill(npcAI, expectedState, null);
+	}
+
+	public static void afterUseSkill(NpcAI npcAI, NpcUseSkillState expectedState, Skill expectedSkill) {
+		if (!npcAI.finishSkillUse(expectedState, expectedSkill))
+			return;
 		npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 	}
 
 	public static NpcSkillEntry chooseNextSkill(NpcAI npcAI) {
-		if (npcAI.isInSubState(AISubState.CAST)) {
+		if (npcAI.isUsingSkill()) {
 			return null;
 		}
 
@@ -122,13 +126,17 @@ public class SkillAttackManager {
 
 		NpcSkillEntry queuedSkill = owner.getNextQueuedSkill();
 		if (queuedSkill != null && queuedSkill.getNextSkillTime() == 0 && isReady(owner, queuedSkill)) {
-			return getNpcSkillEntryIfNotTooFarAway(owner, queuedSkill);
+			NpcSkillEntry usable = getNpcSkillEntryIfNotTooFarAway(owner, queuedSkill);
+			if (usable != null)
+				return usable;
 		}
 
 		if (((System.currentTimeMillis() - owner.getGameStats().getFightStartingTime()) > owner.getGameStats().getInitialSkillDelay())
 			&& owner.getGameStats().canUseNextSkill()) {
 			if (queuedSkill != null && isReady(owner, queuedSkill)) {
-				return getNpcSkillEntryIfNotTooFarAway(owner, queuedSkill);
+				NpcSkillEntry usable = getNpcSkillEntryIfNotTooFarAway(owner, queuedSkill);
+				if (usable != null)
+					return usable;
 			}
 
 			NpcSkillList skillList = owner.getSkillList();
@@ -143,7 +151,9 @@ public class SkillAttackManager {
 					Collections.shuffle(chainSkillsSortedByPrio);
 				for (NpcSkillEntry entry : chainSkillsSortedByPrio) {
 					if (isReady(owner, entry)) {
-						return getNpcSkillEntryIfNotTooFarAway(owner, entry);
+						NpcSkillEntry usable = getNpcSkillEntryIfNotTooFarAway(owner, entry);
+						if (usable != null)
+							return usable;
 					}
 				}
 			}
@@ -154,7 +164,9 @@ public class SkillAttackManager {
 					Collections.shuffle(skillsByPriority);
 				for (NpcSkillEntry entry : skillsByPriority) {
 					if (entry.getChainId() == 0 && isReady(owner, entry)) {
-						return getNpcSkillEntryIfNotTooFarAway(owner, entry);
+						NpcSkillEntry usable = getNpcSkillEntryIfNotTooFarAway(owner, entry);
+						if (usable != null)
+							return usable;
 					}
 				}
 			}
@@ -171,28 +183,60 @@ public class SkillAttackManager {
 		return entry;
 	}
 
+	private static boolean isChainFollowerOfLastSkill(Npc owner, int skillId, int chainId) {
+		NpcSkillEntry lastSkill = owner.getGameStats().getLastSkill();
+		return chainId != 0 && lastSkill != null && lastSkill.getSkillId() == skillId;
+	}
+
 	// check for bind/silence/fear/stun etc debuffs on npc
 	private static boolean isReady(Npc owner, NpcSkillEntry entry) {
 		if (owner.isDeadOrDoomed())
 			return false;
 		if (cantUseSkill(entry, owner))
 			return false;
-		if (owner.getSkillCoolDown(entry.getSkillId()) > System.currentTimeMillis())
+		if (!isChainFollowerOfLastSkill(owner, entry.getSkillId(), entry.getChainId()) && owner.getSkillCoolDown(entry.getSkillId()) > System.currentTimeMillis())
 			return false;
 		if (!entry.isReady(owner.getLifeStats().getHpPercentage(), System.currentTimeMillis() - owner.getGameStats().getFightStartingTime()))
 			return false;
 		return entry.conditionReady(owner);
 	}
 
+	/** The creature the skill will be aimed at: the NPC itself for a first target ME, otherwise the target of the NPC skill target rule, or null if none is found. */
+	private static VisibleObject skillTargetOf(Npc owner, NpcSkillEntry entry) {
+		SkillTemplate template = entry.getSkillTemplate();
+		if (template.getProperties().getFirstTarget() == FirstTargetAttribute.ME)
+			return owner;
+		NpcSkillTemplate temp = entry.getTemplate();
+		int range = template.getProperties().getFirstTargetRange() == 0 ? Integer.MAX_VALUE : template.getProperties().getFirstTargetRange();
+		return switch (temp.getTarget()) {
+			case FRIEND -> owner.getKnownList().findObject(o -> o.isVisible() && o.get() instanceof Npc npc && !npc.isDeadOrDoomed() && !owner.isEnemy(npc)
+					&& PositionUtil.isInRange(owner, npc, range, false) && GeoService.getInstance().canSee(owner, npc));
+			case ME -> owner;
+			case MOST_HATED -> owner.getAggroList().getTarget(AggroTarget.MOST_HATED);
+			case SECOND_MOST_HATED -> owner.getAggroList().getTarget(AggroTarget.SECOND_MOST_HATED);
+			case THIRD_MOST_HATED -> owner.getAggroList().getTarget(AggroTarget.THIRD_MOST_HATED);
+			case RANDOM -> owner.getAggroList().getTarget(AggroTarget.RANDOM, range);
+			case RANDOM_EXCEPT_CURRENT_TARGET -> owner.getAggroList().getTarget(AggroTarget.RANDOM_EXCEPT_CURRENT_TARGET, range);
+			// no own target rule: the skill needs a target, so it is aimed at the enemy and the shown target changes to it
+			case NONE -> owner.getChaseTarget();
+		};
+	}
+
+	public static long cooldownOf(NpcSkillEntry skill) {
+		long cooldown = skill.getTemplate() == null ? 0 : skill.getTemplate().getCooldown();
+		return cooldown > 0 ? cooldown : FALLBACK_SKILL_COOLDOWN_MS;
+	}
+
 	private static boolean targetTooFar(Npc owner, NpcSkillEntry entry) {
 		Properties prop = entry.getSkillTemplate().getProperties();
 		if (prop.getFirstTarget() != FirstTargetAttribute.ME && entry.getTemplate().getTarget() != NpcSkillTargetAttribute.NONE
-			&& entry.getTemplate().getTarget() != NpcSkillTargetAttribute.MOST_HATED && entry.getTemplate().getTarget() != NpcSkillTargetAttribute.ME) {
-			if (owner.getTarget()instanceof Creature target) {
+			&& entry.getTemplate().getTarget() != NpcSkillTargetAttribute.MOST_HATED && entry.getTemplate().getTarget() != NpcSkillTargetAttribute.ME
+			&& entry.getTemplate().getTarget() != NpcSkillTargetAttribute.FRIEND) {
+			if (owner.getChaseTarget() instanceof Creature target) {
 				if (target.isDead() || !owner.canSee(target)) {
 					return true;
 				}
-				if (prop.getTargetType() != TargetRangeAttribute.AREA) {
+				if (prop.getTargetType() != TargetRangeAttribute.AREA && prop.getFirstTargetRange() != 0) {
 					if (!PositionUtil.isInRange(owner, target, prop.getFirstTargetRange(), false)) {
 						return true;
 					}

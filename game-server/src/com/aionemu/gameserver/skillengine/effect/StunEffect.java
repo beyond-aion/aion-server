@@ -29,13 +29,14 @@ public class StunEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
+		// Publish the attack restriction before canceling the cast: cancellation emits ATTACK_COMPLETE.
+		effect.setAbnormal(AbnormalState.STUN);
+		effected.getEffectController().setAbnormal(AbnormalState.STUN);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getFlyController().onStopGliding();
 			player.getMoveController().abortMove();
 		}
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.STUN);
-		effect.setAbnormal(AbnormalState.STUN);
 	}
 
 	@Override

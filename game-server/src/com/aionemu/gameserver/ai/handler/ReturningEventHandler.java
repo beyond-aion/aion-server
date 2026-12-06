@@ -6,18 +6,34 @@ import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.NpcReturnTrip;
+import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
+import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.skill.NpcSkillEntry;
+import com.aionemu.gameserver.model.templates.walker.RouteStep;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOKATOBJECT;
 import com.aionemu.gameserver.skillengine.SkillEngine;
+import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.skillengine.model.DispelSlotType;
+import com.aionemu.gameserver.skillengine.model.Effect;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * @author ATracer
  */
 public class ReturningEventHandler {
+
+	/**
+	 * Time in milliseconds the NPC stands after it gave up the fight before it starts walking home.
+	 */
+	private static final long RETURN_START_DELAY_MS = 1000;
+	/** Maximum continuous time spent returning before the existing return-goal teleport fallback is applied. */
+	private static final long RETURN_TIMEOUT_MS = 60_000;
 
 	/**
 	 * @param npcAI
@@ -30,27 +46,85 @@ public class ReturningEventHandler {
 			npcAI.onGeneralEvent(AIEventType.BACK_HOME);
 		} else if (npcAI.setStateIfNot(AIState.RETURNING)) {
 			npcAI.setSubStateIfNot(AISubState.NONE);
-			if (npcAI.isLogging()) {
+			if (npcAI.isLogging())
 				AILogger.info(npcAI, "returning and restoring");
-			}
-			Npc npc = npcAI.getOwner();
-			EmoteManager.emoteStartReturning(npc);
-			if (npc.isPathWalker() && WalkManager.startWalking(npcAI))
+			NpcReturnTrip trip = npcAI.beginReturnTrip(RETURN_TIMEOUT_MS);
+			if (trip == null)
 				return;
-			npc.getMoveController().returnToLastStepOrSpawn();
+			EmoteManager.emoteStartReturning(npcAI.getOwner());
+			if (trip.markTimeoutScheduled()) {
+				npcAI.getWorkQueue().schedule(NpcTimer.RETURN_DEADLINE, trip.deadlineAt(), () -> onReturnTimeout(npcAI, trip));
+			}
+			startReturnMovement(npcAI, trip);
 		}
+	}
+
+	/** Reissues only the movement start for an existing return after an explicit restart; the original deadline remains in force. */
+	public static void restartReturnMovement(NpcAI npcAI) {
+		if (!npcAI.isInState(AIState.RETURNING) || !npcAI.isReturningHome())
+			return;
+		NpcReturnTrip trip = npcAI.currentReturnTrip();
+		if (trip != null && !trip.isTimeoutClaimed()) {
+			EmoteManager.emoteStartReturning(npcAI.getOwner());
+			startReturnMovement(npcAI, trip);
+		}
+	}
+
+	private static void startReturnMovement(NpcAI npcAI, NpcReturnTrip trip) {
+		Npc npc = npcAI.getOwner();
+		if (!npcAI.isCurrentReturnTrip(trip) || trip.isTimeoutClaimed())
+			return;
+		if (System.currentTimeMillis() >= trip.deadlineAt()) {
+			onReturnTimeout(npcAI, trip);
+			return;
+		}
+		RouteStep routeStep = WalkManager.findReturnRouteStep(npc); // a path walker goes back to its route point, not to the spawn
+		npc.getMoveController().cancelDeferredStop(); // the NPC stands without a stop packet until its way home starts
+		npcAI.getWorkQueue().schedule(NpcTimer.MOVE_ACTION, System.currentTimeMillis() + RETURN_START_DELAY_MS, () -> {
+			if (npcAI.isCurrentReturnTrip(trip) && !trip.isTimeoutClaimed()) {
+				if (routeStep != null) {
+					npc.getMoveController().returnToRouteStep(routeStep);
+				} else {
+					npc.getMoveController().clearReturningToRoute();
+					npc.getMoveController().returnToSpawn();
+				}
+			}
+		});
+	}
+
+	private static void onReturnTimeout(NpcAI npcAI, NpcReturnTrip trip) {
+		if (!npcAI.isCurrentReturnTrip(trip) || trip.isTimeoutClaimed())
+			return;
+		Npc npc = npcAI.getOwner();
+		RouteStep routeStep = npc.getMoveController().isReturningToRoute() ? null : WalkManager.findReturnRouteStep(npc);
+		if (npcAI.isLogging())
+			AILogger.info(npcAI, "return deadline elapsed, teleporting to return goal");
+		npc.getMoveController().teleportToReturnGoalIfCurrent(routeStep, trip, true);
 	}
 
 	/**
 	 * @param npcAI
 	 */
 	public static void onBackHome(NpcAI npcAI) {
-		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "onBackHome");
+		if (npcAI.hasReturnTripCompletionContext()) {
+			NpcReturnTrip completedTrip = npcAI.consumeReturnTripCompletionContext();
+			if (completedTrip != null && npcAI.isInState(AIState.IDLE) && npcAI.getOwner().isSpawned() && !npcAI.isDead())
+				finishBackHome(npcAI, true, true);
+			return;
 		}
-		npcAI.getOwner().getMoveController().clearBackSteps();
-		if (npcAI.setStateIfNot(AIState.IDLE)) {
+		boolean walkedHome = npcAI.isReturningHome(); // the NPC came back on its own way, not after a fight at the spawn point
+		npcAI.setReturningHome(false);
+		finishBackHome(npcAI, walkedHome, npcAI.setStateIfNot(AIState.IDLE));
+	}
+
+	private static void finishBackHome(NpcAI npcAI, boolean walkedHome, boolean stateChanged) {
+		if (npcAI.isLogging())
+			AILogger.info(npcAI, "onBackHome");
+		npcAI.getOwner().getMoveController().resetMovementMask();
+		if (stateChanged) {
 			npcAI.setSubStateIfNot(AISubState.NONE);
+			if (walkedHome)
+				turnToSpawnHeading(npcAI.getOwner());
 			npcAI.getOwner().getEffectController().removeByDispelSlotType(DispelSlotType.BUFF);
 			EmoteManager.emoteStartIdling(npcAI.getOwner());
 			npcAI.think();
@@ -59,6 +133,58 @@ public class ReturningEventHandler {
 			if (!skills.isEmpty())
 				skills.forEach(s -> SkillEngine.getInstance().getSkill(npc, s.getSkillId(), s.getSkillLevel(), npc).useWithoutPropSkill());
 		}
+		npcAI.getOwner().getGameStats().updateSpeedIfChanged(); // the final state (idle or walk mode) decides the speed sent, one packet only if it changed
 		npcAI.getOwner().getPosition().getWorldMapInstance().getInstanceHandler().onBackHome(npcAI.getOwner());
+		if (stateChanged && npcAI.getOwner().isSpawned() && !npcAI.isDead() && !npcAI.isInState(AIState.FIGHT)) // like the original, which looks around when the return state ends
+			CreatureMoveNotifier.checkKnownCreatures(npcAI.getOwner(), npcAI);
+	}
+
+	/**
+	 * The NPC arrived at its spawn point on its way home: it turns to the spawn heading at once and the clients get the look-at packet. Called after the
+	 * stop packet of the arrival and before the idle walk starts, so the order on the wire is stop, look-at, next walk. Not used for a route point.
+	 *
+	 * @param npc
+	 */
+	private static void turnToSpawnHeading(Npc npc) {
+		if (npc.getSpawn() == null)
+			return;
+		npc.getPosition().setH(npc.getSpawn().getHeading());
+		PacketSendUtility.broadcastPacket(npc, new SM_LOOKATOBJECT(npc));
+	}
+
+	/**
+	 * A movement-restricting effect (see {@link AbnormalState#CANT_MOVE_STATE}) hit a NPC on its way home. The effect is remembered, and the NPC is put
+	 * on its return goal at once, so its way home ends there. Effects that do not restrict movement change nothing.
+	 *
+	 * @param npcAI
+	 * @param effect
+	 */
+	public static void onEffectApplied(NpcAI npcAI, Effect effect) {
+		if (!npcAI.isReturningHome() || (effect.getAbnormals() & AbnormalState.CANT_MOVE_STATE.getId()) == 0)
+			return;
+		if (npcAI.isLogging()) {
+			AILogger.info(npcAI, "restricting effect while returning, teleport to return goal");
+		}
+		npcAI.rememberReturnRestrictingEffect(effect);
+		Npc npc = npcAI.getOwner();
+		RouteStep routeStep = npc.getMoveController().isReturningToRoute() ? null : WalkManager.findReturnRouteStep(npc);
+		npc.getMoveController().teleportToReturnGoal(routeStep);
+	}
+
+	/**
+	 * A movement-restricting effect ends. If it hit the NPC on its way home and the NPC is at home now, the NPC aggroes the effector again and fights
+	 * it, or gives up later like any other chase. If the NPC is still on its way home, nothing happens.
+	 *
+	 * @param npcAI
+	 * @param effect
+	 */
+	public static void onEffectEnd(NpcAI npcAI, Effect effect) {
+		if (!npcAI.forgetReturnRestrictingEffect(effect))
+			return;
+		Npc npc = npcAI.getOwner();
+		Creature effector = effect.getEffector();
+		if (npcAI.isReturningHome() || !npc.isSpawned() || npc.isDead() || !npc.isAtSpawnLocation() || effector == null || effector.isDead())
+			return;
+		npc.getAggroList().addHate(effector, 1); // the ATTACK event of the new hate starts the fight
 	}
 }

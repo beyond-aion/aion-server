@@ -63,8 +63,13 @@ public class Ai extends AdminCommand {
 				return;
 			}
 			if (params[0].equalsIgnoreCase("info")) {
-				sendInfo(admin,
-					"[AI info]\n\tName: " + npc.getAi().getName() + "\n\tState: " + npc.getAi().getState() + "\n\tSubstate: " + npc.getAi().getSubState());
+				String info = "[AI info]\n\tName: " + npc.getAi().getName() + "\n\tState: " + npc.getAi().getState() + "\n\tSubstate: " + npc.getAi().getSubState();
+				if (npc.getAi() instanceof NpcAI npcAI) {
+					info += "\n\tActive state: " + npcAI.describeActiveState();
+					info += "\n\tCombat schedule: " + npcAI.describeCombatSchedule() + "\n\tMovement: " + npcAI.getOwner().getMoveController().describeMovementState();
+					info += "\n\tShown target: " + npc.getTarget() + "\n\tCombat target: " + npcAI.getOwner().getChaseTarget();
+				}
+				sendInfo(admin, info);
 			} else if (params[0].equalsIgnoreCase("log")) {
 				boolean oldValue = npc.getAi().isLogging();
 				npc.getAi().setLogging(!oldValue);

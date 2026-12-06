@@ -53,6 +53,14 @@ public enum CreatureState {
 	}
 
 	/**
+	 * @return true if the raw state value names a sitting stance: resting (active + resting) or sitting on a chair
+	 */
+	public static boolean isSitting(int state) {
+		int stance = state & ANY_STANCE.id;
+		return stance == ACTIVE.id + RESTING.id || stance == CHAIR.id;
+	}
+
+	/**
 	 * @param state
 	 *          the raw state value of a creature
 	 * @return The state naming that creature, meant as a message parameter (for example "You cannot soul-bind an item while %0.")

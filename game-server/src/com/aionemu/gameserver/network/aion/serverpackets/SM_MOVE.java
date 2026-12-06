@@ -36,13 +36,20 @@ public class SM_MOVE extends AionServerPacket {
 	 * same creature.
 	 */
 	public SM_MOVE(Creature creature, byte movementMask) {
+		this(creature, movementMask, creature.getHeading());
+	}
+
+	/**
+	 * The heading is passed in because the packet of a random walk stage carries the heading the creature had before the stage.
+	 */
+	public SM_MOVE(Creature creature, byte movementMask, byte heading) {
 		CreatureMoveController<?> mc = creature.getMoveController();
 		PlayableMoveController<?> pmc = mc instanceof PlayableMoveController ? (PlayableMoveController<?>) mc : null;
 		this.objectId = creature.getObjectId();
 		this.x = creature.getX();
 		this.y = creature.getY();
 		this.z = creature.getZ();
-		this.heading = creature.getHeading();
+		this.heading = heading;
 		this.movementMask = movementMask;
 		this.playable = pmc != null;
 		this.targetX = mc.getTargetX2();
@@ -70,7 +77,7 @@ public class SM_MOVE extends AionServerPacket {
 
 		writeC(movementMask);
 
-		if ((movementMask & MovementMask.POSITION) == MovementMask.POSITION && (movementMask & MovementMask.MANUAL) == MovementMask.MANUAL) {
+		if ((movementMask & MovementMask.MOVE) == MovementMask.MOVE && (movementMask & MovementMask.HAS_DATA) == MovementMask.HAS_DATA) {
 			if (playable && (movementMask & MovementMask.ABSOLUTE) == 0) {
 				writeF(vectorX);
 				writeF(vectorY);

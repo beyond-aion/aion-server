@@ -70,9 +70,9 @@ public class SM_NPC_INFO extends AionServerPacket {
 		writeD(npcTemplate.getL10nId());
 		writeD(npcTemplate.getTitleId());// TODO: implement fortress titles
 
-		writeH(0x00);// unk
-		writeC(0x00);// unk
-		writeD(0x00);// unk
+		writeC(0x00); // stance
+		writeD(0x00); // legion id, 0 for npcs
+		writeS(""); // legion name
 
 		/*
 		 * Creator/Master Info (Summon, Kisk, Etc)
@@ -112,17 +112,11 @@ public class SM_NPC_INFO extends AionServerPacket {
 		writeF(mc.getTargetZ2());
 		writeC(mc.getMovementMask()); // move type
 		writeH(npc.getSpawn() == null ? 0 : npc.getSpawn().getStaticId());
-		writeC(0);
-		writeC(0); // all unknown
-		writeC(0);
-		writeC(0);
-		writeC(0);
-		writeC(0);
-		writeC(0);
-		writeC(0);
+		writeD(0); // flight path id
+		writeD(0); // flight path distance
 		writeC(npc.getVisualState()); // visualState
 		writeH(npc.getNpcObjectType().getId());
-		writeC(0x00); // unk
+		writeC(0); // unk > 1 -> enables loot effect?
 		writeD(npc.getTarget() == null ? 0 : npc.getTarget().getObjectId());
 		writeD(TownService.getInstance().getTownIdByPosition(npc));
 		writeD(0);// unk 4.7.5

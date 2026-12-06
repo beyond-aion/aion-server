@@ -66,9 +66,13 @@ public class LehparCaptainAI extends CrucibleBossAI {
 
 	@Override
 	protected void onFightEnd() {
+		List<Npc> aliveHelpers = new ArrayList<>();
 		synchronized (helpers) {
-			helpers.stream().filter(npc -> !npc.isDead()).forEach(npc -> npc.getController().delete());
+			for (Npc npc : helpers)
+				if (!npc.isDead())
+					aliveHelpers.add(npc);
 			helpers.clear();
 		}
+		aliveHelpers.forEach(npc -> npc.getController().delete());
 	}
 }

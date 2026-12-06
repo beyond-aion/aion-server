@@ -32,8 +32,10 @@ public class StaggerEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
-		effected.getController().cancelCurrentSkill(effect.getEffector());
 		effected.getEffectController().removeParalyzeEffects();
+		effect.setAbnormal(AbnormalState.STAGGER);
+		effected.getEffectController().setAbnormal(AbnormalState.STAGGER);
+		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
@@ -42,8 +44,6 @@ public class StaggerEffect extends EffectTemplate {
 		if (effected instanceof Player)
 			PacketSendUtility.broadcastPacketAndReceive(effected, new SM_FORCED_MOVE(effect.getEffector(), effected.getObjectId(),
 					effect.getTargetX(), effect.getTargetY(), effect.getTargetZ()));
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.STAGGER);
-		effect.setAbnormal(AbnormalState.STAGGER);
 	}
 
 	@Override

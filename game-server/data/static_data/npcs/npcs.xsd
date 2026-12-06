@@ -50,6 +50,8 @@
 		<xs:attribute name="mobile_event" type="xs:int"/>
 		<xs:attribute name="flag_type" type="xs:int"/>
 		<xs:attribute name="war_flag" type="xs:int"/>
+		<xs:attribute name="follow_unreachable_flying" type="xs:boolean" default="false"/>
+		<xs:attribute name="can_pass_wall" type="xs:boolean" default="false"/>
 	</xs:complexType>
 	<xs:complexType name="npcEquipmentList">
 		<xs:sequence>

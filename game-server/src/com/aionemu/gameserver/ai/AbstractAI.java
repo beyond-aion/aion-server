@@ -31,11 +31,11 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	private static final ThreadLocal<Integer> DEPTH = ThreadLocal.withInitial(() -> 0);
 
 	private final T owner;
-	private AIState currentState;
+	private volatile AIState currentState;
 	private AISubState currentSubState;
 	private boolean thinking;
 
-	private boolean logging = false;
+	private volatile boolean logging;
 
 	private volatile AIEventLog eventLog;
 
@@ -49,13 +49,16 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		return eventLog;
 	}
 
+	/**
+	 * The current AI state. All reads of the state go through this method, so subclasses can derive the state from other data (NpcAI does).
+	 */
 	@Override
 	public AIState getState() {
 		return currentState;
 	}
 
 	public final boolean isInState(AIState state) {
-		return currentState == state;
+		return getState() == state;
 	}
 
 	@Override
@@ -64,7 +67,7 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	}
 
 	public final boolean isInSubState(AISubState subState) {
-		return currentSubState == subState;
+		return getSubState() == subState;
 	}
 
 	@Override
@@ -78,9 +81,18 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 			case CREATURE_MOVED:
 			case DIALOG_START:
 			case DIALOG_FINISH:
-				return currentState == AIState.IDLE || currentState == AIState.WALKING;
+				AIState state = getState();
+				return state == AIState.IDLE || state == AIState.WALKING;
 		}
 		return true;
+	}
+
+	/**
+	 * Whether the AI accepts the event now: the state handles it and {@link #canHandleEvent} allows it. A rejected event is discarded, so a caller may skip
+	 * sending it. The events of {@link #onGeneralEvent} and {@link #onCreatureEvent} follow the same rule.
+	 */
+	public boolean canAcceptEvent(AIEventType eventType) {
+		return getState().canHandle(eventType) && canHandleEvent(eventType);
 	}
 
 	public synchronized boolean setStateIfNot(AIState newState) {
@@ -113,43 +125,64 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		return true;
 	}
 
+	/**
+	 * Hook for AIs that order events per creature. The default runs the action at once in the calling thread. Every event of
+	 * {@link #onGeneralEvent}, {@link #onCreatureEvent} and {@link #onCustomEvent} passes through here.
+	 *
+	 * @param event the event type, {@link AIEventType#NONE} for custom events
+	 * @param action the handling of the event, including the state check
+	 */
+	protected void serialize(AIEventType event, Runnable action) {
+		action.run();
+	}
+
 	@Override
 	public final void onGeneralEvent(AIEventType event) {
-		if (currentState.canHandle(event) && canHandleEvent(event)) {
-			if (isLogging()) {
-				AILogger.info(this, "General event " + event);
+		serialize(event, () -> {
+			if (canAcceptEvent(event)) {
+				if (isLogging()) {
+					AILogger.info(this, "General event " + event);
+				}
+				handleGeneralEvent(event);
 			}
-			handleGeneralEvent(event);
-		}
+		});
 	}
 
 	@Override
 	public final void onCreatureEvent(AIEventType event, Creature creature) {
 		Objects.requireNonNull(creature, "Creature must not be null");
-		if (currentState.canHandle(event) && canHandleEvent(event)) {
-			if (isLogging()) {
-				AILogger.info(this, "Creature event " + event + ": " + creature.getObjectTemplate().getTemplateId());
+		serialize(event, () -> {
+			if (canAcceptEvent(event)) {
+				if (isLogging() && event != AIEventType.CREATURE_MOVED) {
+					AILogger.info(this, "Creature event " + event + ": " + creature.getObjectTemplate().getTemplateId());
+				}
+				dispatchCreatureEvent(event, creature);
 			}
-			try {
-				int depth = DEPTH.get();
-				if (depth > 20)
-					throw new StackOverflowError(
-						"Aborted abnormal AI event recursion for " + owner + " with AIEventType." + event + " and target: " + creature + ", most hated: "
-							+ owner.getAggroList().getTarget(AggroTarget.MOST_HATED));
-				DEPTH.set(depth + 1);
-				handleCreatureEvent(event, creature);
-			} finally {
-				DEPTH.set(0);
-			}
+		});
+	}
+
+	private void dispatchCreatureEvent(AIEventType event, Creature creature) {
+		int depth = DEPTH.get();
+		if (depth > 20)
+			throw new StackOverflowError(
+				"Aborted abnormal AI event recursion for " + owner + " with AIEventType." + event + " and target: " + creature + ", most hated: "
+					+ owner.getAggroList().getTarget(AggroTarget.MOST_HATED));
+		DEPTH.set(depth + 1);
+		try {
+			handleCreatureEvent(event, creature);
+		} finally {
+			DEPTH.set(depth);
 		}
 	}
 
 	@Override
 	public final void onCustomEvent(int eventId, Object... args) {
-		if (isLogging()) {
-			AILogger.info(this, "Custom event - id = " + eventId);
-		}
-		handleCustomEvent(eventId, args);
+		serialize(AIEventType.NONE, () -> {
+			if (isLogging()) {
+				AILogger.info(this, "Custom event - id = " + eventId);
+			}
+			handleCustomEvent(eventId, args);
+		});
 	}
 
 	/**
@@ -330,7 +363,7 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		}
 	}
 
-	private void handleCreatureEvent(AIEventType event, Creature creature) {
+	void handleCreatureEvent(AIEventType event, Creature creature) {
 		switch (event) {
 			case ATTACK:
 				handleAttack(creature);

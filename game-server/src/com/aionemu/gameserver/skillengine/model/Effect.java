@@ -842,6 +842,11 @@ public class Effect implements StatOwner {
 		effected.getPosition().getWorldMapInstance().getInstanceHandler().onEndEffect(this);
 	}
 
+	/** True once one end path has claimed this effect, before its abnormal flags are released. */
+	public boolean isEnding() {
+		return hasEnded.get();
+	}
+
 	/**
 	 * Stop all scheduled tasks
 	 */

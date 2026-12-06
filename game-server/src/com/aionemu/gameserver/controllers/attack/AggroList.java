@@ -7,6 +7,8 @@ import java.util.concurrent.Future;
 import java.util.stream.Stream;
 
 import com.aionemu.commons.utils.Rnd;
+import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.configs.main.AIConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.SummonedObject;
@@ -36,7 +38,7 @@ public class AggroList {
 	 * Only add damage from enemies. (Verify this includes summons, traps, pets, and excludes fall damage.)
 	 */
 	public void addDamage(Creature attacker, int damage, boolean notifyAttack, HopType hopType) {
-		if (!isAware(attacker))
+		if (!isAware(attacker) || isIgnoringAggroWhileReturning())
 			return;
 		// If the incoming damage is higher than the rest life it will decreased to the rest life
 		if (damage >= owner.getLifeStats().getCurrentHp()) {
@@ -56,6 +58,8 @@ public class AggroList {
 	 * Hate that is received without dealing damage
 	 */
 	public void addHate(Creature creature, int hate) {
+		if (isIgnoringAggroWhileReturning())
+			return;
 		if (shouldAddHateToMaster(creature))
 			creature = creature.getMaster();
 		if (!isAware(creature))
@@ -71,6 +75,14 @@ public class AggroList {
 		ai.addDamage(damage);
 		ai.addHate(hate);
 		owner.getController().onAddHate(creature, isNewInAggroList);
+	}
+
+	/**
+	 * A NPC on its way home gets no hate at all, like the original server: no damage, skill or assist hate and no hate entry that would wake it up
+	 * later. Only the option gameserver.ai.returning.aggro (AIConfig.AGGRO_WHILE_RETURNING) lifts this.
+	 */
+	private boolean isIgnoringAggroWhileReturning() {
+		return !AIConfig.AGGRO_WHILE_RETURNING && owner.getAi() instanceof NpcAI npcAI && npcAI.isReturningHome();
 	}
 
 	private boolean shouldAddHateToMaster(Creature creature) {

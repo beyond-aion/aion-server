@@ -32,7 +32,7 @@ public class AntiHackService {
 
 		if (SecurityConfig.ABNORMAL) {
 			if (!player.canPerformMove() && !player.getEffectController().isAbnormalSet(AbnormalState.PULLED)
-				&& (type & MovementMask.GLIDE) != MovementMask.GLIDE) {
+					&& (type & MovementMask.GLIDE) != MovementMask.GLIDE) {
 				if (player.abnormalHackCounter > SecurityConfig.ABNORMAL_COUNTER) {
 					return punish(player, false, "possibly performed illegal move action (Anti-Abnormal Hack)");
 				} else
@@ -44,11 +44,11 @@ public class AntiHackService {
 		float speed = player.getGameStats().getMovementSpeedFloat();
 		if (SecurityConfig.SPEEDHACK) {
 			if (type != 0) {
-				if ((type & MovementMask.POSITION) == MovementMask.POSITION) {
+				if ((type & MovementMask.MOVE) == MovementMask.MOVE) {
 					double vector2D = PositionUtil.getDistance(x, y, m.getTargetX2(), m.getTargetY2());
 
 					if (vector2D != 0) {
-						if ((type & MovementMask.MANUAL) == MovementMask.MANUAL && vector2D > 5 && vector2D > speed + 0.001)
+						if ((type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA && vector2D > 5 && vector2D > speed + 0.001)
 							player.speedHackCounter++;
 						else if (vector2D > 37.5 && vector2D > 1.5 * speed * speed + 0.001)
 							player.speedHackCounter++;
@@ -57,14 +57,14 @@ public class AntiHackService {
 
 						if (player.speedHackCounter > SecurityConfig.SPEEDHACK_COUNTER) {
 							return punish(player, false, "possibly used speed hack - SHC:" + player.speedHackCounter + " S:" + speed + " V:"
-								+ Math.rint(1000.0 * vector2D) / 1000.0 + " type:" + type);
+									+ Math.rint(1000.0 * vector2D) / 1000.0 + " type:" + type);
 						}
 					}
 				} else if ((type & MovementMask.ABSOLUTE) == MovementMask.ABSOLUTE && (type & MovementMask.GLIDE) != MovementMask.GLIDE) {
 					double vector = PositionUtil.getDistance(x, y, lastPositionFromClient.getX(), lastPositionFromClient.getY());
 					long timeDiff = System.currentTimeMillis() - m.getLastPositionFromClientMillis();
 
-					if ((type & MovementMask.POSITION) == MovementMask.POSITION) {
+					if ((type & MovementMask.MOVE) == MovementMask.MOVE) {
 						boolean isMoveToTarget = false;
 						if (player.getTarget() != null && player.getTarget() != player) {
 							double distDiff = PositionUtil.getDistance(player.getTarget().getX(), player.getTarget().getY(), m.getTargetX2(), m.getTargetY2());
@@ -85,9 +85,9 @@ public class AntiHackService {
 
 					if (SecurityConfig.PUNISH > 0 && player.speedHackCounter > SecurityConfig.SPEEDHACK_COUNTER + 5) {
 						return punish(player, false,
-							"possibly used speed hack - SHC:" + player.speedHackCounter + " SMS:" + Math.rint(100.0 * (timeDiff * (speed + 0.25) * 0.001)) / 100.0
-								+ " TDF:" + timeDiff + " VTD:" + Math.rint(1000.0 * (timeDiff * (speed + 0.85) * 0.001)) / 1000.0 + " VS:"
-								+ Math.rint(100.0 * vector) / 100.0 + " type:" + type);
+								"possibly used speed hack - SHC:" + player.speedHackCounter + " SMS:" + Math.rint(100.0 * (timeDiff * (speed + 0.25) * 0.001)) / 100.0
+										+ " TDF:" + timeDiff + " VTD:" + Math.rint(1000.0 * (timeDiff * (speed + 0.85) * 0.001)) / 1000.0 + " VS:"
+										+ Math.rint(100.0 * vector) / 100.0 + " type:" + type);
 					} else if (player.speedHackCounter > SecurityConfig.SPEEDHACK_COUNTER) {
 						moveBack(player, false);
 						return false;
@@ -102,7 +102,7 @@ public class AntiHackService {
 
 				if (SecurityConfig.PUNISH > 0 && player.speedHackCounter > SecurityConfig.SPEEDHACK_COUNTER + 5) {
 					return punish(player, false, "possibly used speed hack - SHC:" + player.speedHackCounter + " TD:" + Math.rint(1000.0 * timeDiff) / 1000.0
-						+ " VTD:" + Math.rint(1000.0 * (timeDiff * speed * 0.00075)) / 1000.0 + " VS:" + Math.rint(100.0 * vector) / 100.0 + " type:" + type);
+							+ " VTD:" + Math.rint(1000.0 * (timeDiff * speed * 0.00075)) / 1000.0 + " VS:" + Math.rint(100.0 * vector) / 100.0 + " type:" + type);
 				} else if (player.speedHackCounter > SecurityConfig.SPEEDHACK_COUNTER + 2) {
 					moveBack(player, false);
 					return false;
@@ -145,7 +145,7 @@ public class AntiHackService {
 		else {
 			WorldPosition lastPos = player.getMoveController().getLastPositionFromClient();
 			PacketSendUtility.broadcastPacketAndReceive(player,
-				new SM_FORCED_MOVE(player, player.getObjectId(), lastPos.getX(), lastPos.getY(), lastPos.getZ()));
+					new SM_FORCED_MOVE(player, player.getObjectId(), lastPos.getX(), lastPos.getY(), lastPos.getZ()));
 		}
 		player.getMoveController().updateLastMove();
 		player.speedHackCounter = 0;

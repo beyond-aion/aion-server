@@ -55,6 +55,8 @@ public class PulledEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		Creature effected = effect.getEffected();
+		effect.setAbnormal(AbnormalState.PULLED);
+		effected.getEffectController().setAbnormal(AbnormalState.PULLED);
 		if (!effect.isReflected()) {
 			effected.getController().cancelCurrentSkill(effect.getEffector());
 			if (effected instanceof Player player) {
@@ -67,8 +69,6 @@ public class PulledEffect extends EffectTemplate {
 			PacketSendUtility.broadcastPacketAndReceive(effected,
 					new SM_FORCED_MOVE(effect.isReflected() ? effect.getOriginalEffected() : effect.getEffector(), effected.getObjectId(), effect.getTargetX(),
 							effect.getTargetY(), effect.getTargetZ()));
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.PULLED);
-		effect.setAbnormal(AbnormalState.PULLED);
 	}
 
 	@Override

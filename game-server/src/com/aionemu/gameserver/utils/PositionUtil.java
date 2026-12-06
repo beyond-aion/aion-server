@@ -18,12 +18,14 @@ import com.aionemu.gameserver.skillengine.properties.AreaDirections;
  * <li>http://geom-java.sourceforge.net/</li>
  * <li>http://local.wasp.uwa.edu.au/~pbourke/geometry/pointline/DistancePoint.java</li>
  * </ul>
- * 
+ *
  * @author Disturbing, SoulKeeper, ATracer, Wakizashi, Neon
  */
 public class PositionUtil {
 
 	private static final float MAX_ANGLE_DIFF = 90f;
+	private static final long MAX_ATTACK_MOVEMENT_MILLIS = 1000;
+	public static final int HEADING_STEPS_PER_TURN = 120;
 
 	/**
 	 * @return True if the object is behind the target.
@@ -62,7 +64,7 @@ public class PositionUtil {
 
 	/**
 	 * @return True if both angles are within ±maxAngleDiff degrees of each other. The shortest distance between both angles will be checked, so the
-	 *         effective difference between 345° and 5° will be 20 degrees instead of 340.
+	 * effective difference between 345° and 5° will be 20 degrees instead of 340.
 	 */
 	private static boolean checkAngleDiff(float angle1, float angle2, float maxAngleDiff) {
 		float angleDiff = Math.abs(angle1 - angle2);
@@ -74,7 +76,7 @@ public class PositionUtil {
 	/**
 	 * Calculates the angle where the target is located, relative to object's heading.<br>
 	 * 0 degrees means directly looking at target and ±180 degrees means target stands behind object
-	 * 
+	 *
 	 * <pre>
 	 *       0 (head view)
 	 *  -90     90
@@ -123,8 +125,7 @@ public class PositionUtil {
 	}
 
 	/**
-	 * @param float
-	 *          - angle in degrees
+	 * @param float - angle in degrees
 	 * @return clientHeading
 	 */
 	public static byte convertAngleToHeading(float angle) {
@@ -133,7 +134,7 @@ public class PositionUtil {
 
 	/**
 	 * @return The heading for the specified x and y coordinates
-	 *         to look towards the specified x2 and y2 coordinates.
+	 * to look towards the specified x2 and y2 coordinates.
 	 */
 	public static byte getHeadingTowards(float x, float y, float x2, float y2) {
 		return convertAngleToHeading(calculateAngleFrom(x, y, x2, y2));
@@ -153,6 +154,19 @@ public class PositionUtil {
 		return getHeadingTowards(obj1, obj2.getX(), obj2.getY());
 	}
 
+	/**
+	 * Smallest difference between two headings, measured the short way round the circle: 0 to 60 steps.
+	 *
+	 * @return the difference in heading steps
+	 */
+	public static int getHeadingStepDifference(int heading1, int heading2) {
+		int difference = Math.abs(heading1 - heading2) % HEADING_STEPS_PER_TURN;
+		if (difference > HEADING_STEPS_PER_TURN / 2) {
+			difference = HEADING_STEPS_PER_TURN - difference;
+		}
+		return difference;
+	}
+
 	public static float getDirectionalBound(VisibleObject object1, VisibleObject object2, boolean inverseTarget) {
 		float angle = 90 - (inverseTarget ? calculateAngleTowards(object2, object1) : calculateAngleTowards(object1, object2));
 		double radians = Math.toRadians(angle);
@@ -170,6 +184,13 @@ public class PositionUtil {
 	}
 
 	/**
+	 * @return The bound radius of the object that counts for reach: the larger of its front and side radius.
+	 */
+	public static float getBoundRadius(VisibleObject object) {
+		return object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide();
+	}
+
+	/**
 	 * @return The distance between two points (2D coordinates)
 	 */
 	public static double getDistance(float x1, float y1, float x2, float y2) {
@@ -181,11 +202,9 @@ public class PositionUtil {
 
 	/**
 	 * Returns distance between two 3D points
-	 * 
-	 * @param point1
-	 *          first point
-	 * @param point2
-	 *          second point
+	 *
+	 * @param point1 first point
+	 * @param point2 second point
 	 * @return distance between points
 	 */
 	public static double getDistance(Point3D point1, Point3D point2) {
@@ -196,7 +215,8 @@ public class PositionUtil {
 	}
 
 	public static double getDistance(VisibleObject object, float x, float y, float z) {
-		return getDistance(object.getX(), object.getY(), object.getZ(), x, y, z);
+		float[] coordinates = object.getCoordinates();
+		return getDistance(coordinates[0], coordinates[1], coordinates[2], x, y, z);
 	}
 
 	public static double getDistance(VisibleObject object, VisibleObject object2) {
@@ -205,13 +225,15 @@ public class PositionUtil {
 
 	/**
 	 * @return The distance between two objects. If centerToCenter is false, the dimensions of both objects are considered (distance between
-	 *         both objects bound radius instead of the center).
+	 * both objects bound radius instead of the center).
 	 */
 	public static double getDistance(VisibleObject object, VisibleObject object2, boolean centerToCenter) {
-		double distance = getDistance(object.getX(), object.getY(), object.getZ(), object2.getX(), object2.getY(), object2.getZ());
+		float[] coordinates = object.getCoordinates();
+		float[] coordinates2 = object2.getCoordinates();
+		double distance = getDistance(coordinates[0], coordinates[1], coordinates[2], coordinates2[0], coordinates2[1], coordinates2[2]);
 		if (!centerToCenter) {
-			distance -= object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide();
-			distance -= object2.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide();
+			distance -= getBoundRadius(object);
+			distance -= getBoundRadius(object2);
 			if (distance < 0)
 				distance = 0;
 		}
@@ -239,20 +261,23 @@ public class PositionUtil {
 
 	/**
 	 * @return True if objects are in the given range of each other. If centerToCenter is false, the dimensions of both objects are considered (distance
-	 *         between both objects bound radius instead of the center).
+	 * between both objects bound radius instead of the center).
 	 */
 	public static boolean isInRange(VisibleObject object, VisibleObject object2, float range, boolean centerToCenter) {
 		if (object.getWorldId() != object2.getWorldId() || object.getInstanceId() != object2.getInstanceId())
 			return false;
 		if (!centerToCenter) {
-			range += object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide();
-			range += object2.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide();
+			range += getBoundRadius(object);
+			range += getBoundRadius(object2);
 		}
-		return isInRange(object.getX(), object.getY(), object.getZ(), object2.getX(), object2.getY(), object2.getZ(), range);
+		float[] coordinates = object.getCoordinates();
+		float[] coordinates2 = object2.getCoordinates();
+		return isInRange(coordinates[0], coordinates[1], coordinates[2], coordinates2[0], coordinates2[1], coordinates2[2], range);
 	}
 
 	public static boolean isInRange(VisibleObject obj, float x, float y, float z, float range) {
-		return isInRange(obj.getX(), obj.getY(), obj.getZ(), x, y, z, range);
+		float[] coordinates = obj.getCoordinates();
+		return isInRange(coordinates[0], coordinates[1], coordinates[2], x, y, z, range);
 	}
 
 	public static boolean isInRange(float x1, float y1, float z1, float x2, float y2, float z2, float range) {
@@ -266,9 +291,11 @@ public class PositionUtil {
 		if (object1.getWorldId() != object2.getWorldId() || object1.getInstanceId() != object2.getInstanceId())
 			return false;
 
-		float dx = object2.getX() - object1.getX();
-		float dy = object2.getY() - object1.getY();
-		float dz = object2.getZ() - object1.getZ();
+		float[] coordinates1 = object1.getCoordinates();
+		float[] coordinates2 = object2.getCoordinates();
+		float dx = coordinates2[0] - coordinates1[0];
+		float dy = coordinates2[1] - coordinates1[1];
+		float dz = coordinates2[2] - coordinates1[2];
 		float distSquared = dx * dx + dy * dy + dz * dz;
 		return !(distSquared < minRange * minRange || distSquared > maxRange * maxRange);
 	}
@@ -276,15 +303,21 @@ public class PositionUtil {
 	public static boolean isInAttackRange(Creature attacker, Creature target, float range) {
 		if (attacker == null || target == null)
 			return false;
-		if (attacker.getMoveController().isInMove()) {
-			float offset = calculateMaxDistanceOffset(attacker);
-			if (attacker instanceof Player)
-				offset *= 1.33f; // client sends inaccurate coordinates during movement (they're always behind actual position...)
-			range += offset;
-		}
-		if (target.getMoveController().isInMove() && !(attacker instanceof Npc))
-			range += calculateMaxDistanceOffset(target);
+		range += getLegacyAttackerMovementAllowance(attacker, System.currentTimeMillis());
+		range += getLegacyTargetMovementAllowance(attacker, target, System.currentTimeMillis());
 		return isInRange(attacker, target, range, false);
+	}
+
+	private static float getLegacyAttackerMovementAllowance(Creature attacker, long now) {
+		// an NPC's position is computed exactly from its running step (NpcMoveController), so a walking NPC needs no tolerance
+		if (!attacker.getMoveController().isInMove() || attacker instanceof Npc)
+			return 0;
+		float offset = calculateMaxDistanceOffset(attacker, now);
+		return attacker instanceof Player ? offset * 1.33f : offset;
+	}
+
+	private static float getLegacyTargetMovementAllowance(Creature attacker, Creature target, long now) {
+		return target.getMoveController().isInMove() && !(attacker instanceof Npc) ? calculateMaxDistanceOffset(target, now) : 0;
 	}
 
 	/**
@@ -301,11 +334,11 @@ public class PositionUtil {
 		return metersPerSecondInThousands * movementDurationMillis / 1_000_000f;
 	}
 
-	private static float calculateMaxDistanceOffset(Creature creature) {
+	private static float calculateMaxDistanceOffset(Creature creature, long now) {
 		float offset = CreatureMoveController.MOVE_CHECK_OFFSET;
 		long lastMove = creature.getMoveController().getLastMoveUpdate();
 		if (lastMove > 0) {
-			long msSinceLastMove = Math.min(1000, System.currentTimeMillis() - lastMove); // cap ms to avoid huge atk ranges during lags
+			long msSinceLastMove = Math.min(MAX_ATTACK_MOVEMENT_MILLIS, now - lastMove);
 			offset += calculateMaxCoveredDistance(creature, msSinceLastMove);
 		}
 		return offset;
@@ -336,9 +369,11 @@ public class PositionUtil {
 		float dx = (float) (Math.cos(radian) * length);
 		float dy = (float) (Math.sin(radian) * length);
 
-		float tdx = obj2.getX() - obj1.getX();
-		float tdy = obj2.getY() - obj1.getY();
-		float tdz = obj2.getZ() - obj1.getZ();
+		float[] coordinates1 = obj1.getCoordinates();
+		float[] coordinates2 = obj2.getCoordinates();
+		float tdx = coordinates2[0] - coordinates1[0];
+		float tdy = coordinates2[1] - coordinates1[1];
+		float tdz = coordinates2[2] - coordinates1[2];
 		float lengthSqr = length * length;
 
 		float dot = tdx * dx + tdy * dy;
@@ -351,19 +386,13 @@ public class PositionUtil {
 
 	/**
 	 * Returns closest point on segment to point
-	 * 
-	 * @param sx1
-	 *          segment x coord 1
-	 * @param sy1
-	 *          segment y coord 1
-	 * @param sx2
-	 *          segment x coord 2
-	 * @param sy2
-	 *          segment y coord 2
-	 * @param px
-	 *          point x coord
-	 * @param py
-	 *          point y coord
+	 *
+	 * @param sx1 segment x coord 1
+	 * @param sy1 segment y coord 1
+	 * @param sx2 segment x coord 2
+	 * @param sy2 segment y coord 2
+	 * @param px  point x coord
+	 * @param py  point y coord
 	 * @return closets point on segment to point
 	 */
 	public static Point2D getClosestPointOnSegment(float sx1, float sy1, float sx2, float sy2, float px, float py) {
@@ -389,9 +418,9 @@ public class PositionUtil {
 	}
 
 	/**
-	 * The map bounds check: x and y in [0, world size), maximum exclusive.
-	 * The reject test is written the way the original writes it, so a
-	 * NaN coordinate counts as inside. The height is not checked.
+	 * The map bounds check of the original server: x and y in [0, world size), maximum exclusive. The world
+	 * size is the side length of the map in metres from its world map template. The reject test is written the way the original writes
+	 * it, so a NaN coordinate counts as inside. The height is not checked.
 	 *
 	 * @return True if the point lies inside the map.
 	 */

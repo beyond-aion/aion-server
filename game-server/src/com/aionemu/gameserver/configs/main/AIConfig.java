@@ -13,7 +13,13 @@ public class AIConfig {
 	 * Debug (for developers)
 	 */
 	@Property(key = "gameserver.ai.move.debug", defaultValue = "true")
-	public static boolean MOVE_DEBUG;
+	public static volatile boolean MOVE_DEBUG;
+
+	/**
+	 * Whether an NPC that gave up and walks home notices aggressors and attacks them again. The original NPCs do not fight again before they are home.
+	 */
+	@Property(key = "gameserver.ai.returning.aggro", defaultValue = "false")
+	public static boolean AGGRO_WHILE_RETURNING;
 
 	@Property(key = "gameserver.ai.event.debug", defaultValue = "false")
 	public static boolean EVENT_DEBUG;

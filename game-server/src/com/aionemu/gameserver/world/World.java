@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
@@ -20,6 +21,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.ShieldService;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.world.container.PlayerContainer;
 import com.aionemu.gameserver.world.exceptions.AlreadySpawnedException;
@@ -43,6 +45,11 @@ public class World {
 	 * Container with all AionObjects in the world [ie Players, Npcs etc]
 	 */
 	private final Map<Integer, VisibleObject> allObjects = new ConcurrentHashMap<>();
+
+	/**
+	 * Object ids whose removal is running right now. Acts as a non-blocking claim: a second removal of the same object does not wait for the first one.
+	 */
+	private final Set<Integer> removalsInProgress = ConcurrentHashMap.newKeySet();
 
 	/**
 	 * Container with all SiegeNpcs in the world [SiegeNpcs,SiegeProtectors etc]
@@ -90,13 +97,19 @@ public class World {
 	 * If the object was instantiated with {@code autoReleaseObjectId = true}, it's objectId will be released from IDFactory once it gets garbage
 	 * collected (see {@link AionObject#AionObject(int, boolean)}).
 	 * 
-	 * @return True if removed, false if the object wasn't in world
+	 * The removal does not hold a monitor of the object, so it never waits for a thread that runs an action of the same object (an NPC work queue action may
+	 * remove its own NPC). If the object is already being removed, by another thread or by a nested call from its own despawn, this call returns false
+	 * at once and does not wait; the running removal completes the work.
+	 *
+	 * @return True if removed by this call, false if the object wasn't in world or its removal is already running
 	 */
-	@SuppressWarnings("SynchronizationOnLocalVariableOrMethodParameter")
 	public boolean removeObject(VisibleObject object) {
+		int objectId = object.getObjectId();
+		if (!removalsInProgress.add(objectId))
+			return false;
 		boolean removed = false;
-		synchronized (object) {
-			VisibleObject worldObject = allObjects.get(object.getObjectId());
+		try {
+			VisibleObject worldObject = allObjects.get(objectId);
 			if (worldObject == object) {
 				try {
 					if (object.isSpawned())
@@ -105,10 +118,12 @@ public class World {
 				} catch (Exception e) {
 					log.error("{} did not leave world cleanly", object, e);
 				}
-				removed = allObjects.remove(object.getObjectId(), object);
+				removed = allObjects.remove(objectId, object);
 			} else if (worldObject != null) {
 				log.warn("Attempt to remove {} from world but ID already belongs to {}", object, worldObject, new Exception());
 			}
+		} finally {
+			removalsInProgress.remove(objectId);
 		}
 		if (removed) {
 			if (object instanceof SiegeNpc siegeNpc) {
@@ -173,6 +188,18 @@ public class World {
 	}
 
 	public void updatePosition(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList) {
+		updatePosition(object, newX, newY, newZ, newHeading, updateKnownList, true);
+	}
+
+	/**
+	 * Same as {@link #updatePosition(VisibleObject, float, float, float, byte)}, but without the move notification of CreatureMoveNotifier. Use it only where the
+	 * controller of the creature always calls onMove, onStartMove or onStopMove right after this, because those notify the move already.
+	 */
+	public void updatePositionBeforeControllerNotice(VisibleObject object, float newX, float newY, float newZ, byte newHeading) {
+		updatePosition(object, newX, newY, newZ, newHeading, true, false);
+	}
+
+	private void updatePosition(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList, boolean notifyMove) {
 		if (!object.isSpawned()) { // despawned objects should never move
 			log.warn("Can't update position of despawned object: {}", object, new Throwable());
 			return;
@@ -210,8 +237,15 @@ public class World {
 			position.setMapRegion(newRegion);
 		}
 
-		if (updateKnownList)
+		if (updateKnownList) {
 			object.updateKnownlist();
+			// a creature whose position the server or the client changed: sight and aggro are checked at once, like the original server.
+			// The server side step of a player every 200 ms and the movement steps of an NPC pass updateKnownList = false and do not trigger this
+			// (an NPC step notifies through its controller's onMove). updatePositionBeforeControllerNotice skips this notification for the callers
+			// whose controller notifies the move right after the update.
+			if (notifyMove && object instanceof Creature creature)
+				CreatureMoveNotifier.notifyMove(creature);
+		}
 	}
 
 	/**

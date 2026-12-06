@@ -26,6 +26,11 @@ public class NpcMotionService {
 	private static final int DEFAULT_SKILL_ANIMATION_MILLIS = 800;
 
 	/**
+	 * Wait of an NPC after its skill was cancelled, like the original: it replaces the wait of the cancelled skill.
+	 */
+	public static final int SKILL_CANCEL_WAIT_MILLIS = 100;
+
+	/**
 	 * The index of a random auto attack animation of the NPC's model, or -1 if the model has none.
 	 */
 	public static int chooseAutoAttackAnimation(Npc npc) {
@@ -47,13 +52,20 @@ public class NpcMotionService {
 	}
 
 	/**
-	 * Milliseconds after an auto attack of the NPC until its next action: the latest hit time of its attack animations, scaled by its attack speed.
+	 * Milliseconds after an auto attack of the NPC until its next action: the length of its attack animations, scaled by its attack speed. If the
+	 * animations have no length, the latest hit time is used instead, and 300 ms if there is nothing at all.
 	 */
 	public static int calculateAutoAttackRecoveryMillis(Npc npc) {
 		NpcTimes times = getNpcTimes(npc, AUTO_ATTACK_MOTION);
 		int[] hitTimes = times == null ? null : times.getHitTimes();
-		int latestHit = hitTimes == null || hitTimes.length == 0 ? DEFAULT_HIT_MILLIS : Arrays.stream(hitTimes).max().getAsInt();
-		return Math.round(latestHit * npc.getGameStats().getAttackSpeedRate());
+		int baseMillis;
+		if (times != null && times.getLength() != null)
+			baseMillis = times.getLength();
+		else if (hitTimes != null && hitTimes.length > 0)
+			baseMillis = Arrays.stream(hitTimes).max().getAsInt();
+		else
+			baseMillis = DEFAULT_HIT_MILLIS;
+		return Math.round(baseMillis * npc.getGameStats().getAttackSpeedRate());
 	}
 
 	/**

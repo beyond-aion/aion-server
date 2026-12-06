@@ -8,6 +8,7 @@ import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABNORMAL_EFFECT;
@@ -26,7 +27,7 @@ public class EffectController {
 	private final StampedLock lock = new StampedLock();
 	private volatile Map<String, Effect> passiveEffectMap = Collections.emptyMap();
 	private final Map<String, Effect> abnormalEffectMap = new LinkedHashMap<>();
-	private int abnormals;
+	private volatile int abnormals;
 
 	public EffectController(Creature owner) {
 		this.owner = owner;
@@ -706,6 +707,7 @@ public class EffectController {
 	public void setAbnormal(AbnormalState state) {
 		owner.getObserveController().notifyAbnormalSettedObservers(state);
 		abnormals |= state.getId();
+		notifyNpcMovementRestrictionChanged(state);
 
 		// TODO move to observer?
 		// if player is sitting when setting certain abnormal states, he is forcefully made to stand up
@@ -730,7 +732,15 @@ public class EffectController {
 		} finally {
 			lock.unlockRead(stamp);
 		}
+		int previous = abnormals;
 		abnormals &= ~state.getId();
+		if (previous != abnormals)
+			notifyNpcMovementRestrictionChanged(state);
+	}
+
+	private void notifyNpcMovementRestrictionChanged(AbnormalState state) {
+		if ((state.getId() & AbnormalState.CANT_MOVE_STATE.getId()) != 0 && owner instanceof Npc npc)
+			npc.getMoveController().onMovementRestrictionChanged();
 	}
 
 	/**

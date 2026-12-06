@@ -63,8 +63,8 @@ public class ReianBomberAI extends GeneralNpcAI {
 			@Override
 			public void run() {
 				if (!isDead()) {
-					setSubStateIfNot(AISubState.WALK_RANDOM);
 					setStateIfNot(AIState.WALKING);
+					setSubStateIfNot(AISubState.WALK_RANDOM);
 					switch (position) {
 						case 1:
 							help(359.763f, 585.597f, 145.525f);

@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
@@ -21,6 +22,7 @@ import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
+import com.aionemu.gameserver.model.skill.NpcSkillEntry;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.team.common.service.PlayerTeamDistributionService;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
@@ -39,11 +41,10 @@ import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.services.instance.InstanceScaler;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.HopType;
+import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
-import com.aionemu.gameserver.taskmanager.tasks.MoveTaskManager;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.stats.StatFunctions;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
@@ -75,21 +76,67 @@ public class NpcController extends CreatureController<Npc> {
 
 	@Override
 	public void onTargetChanged(VisibleObject oldTarget, VisibleObject newTarget) {
+		handleTargetChanged(oldTarget, newTarget, null, false);
+	}
+
+	@Override
+	protected void clearTargetWhenNotSeen(VisibleObject target) {
+		// Keep the shown-target clear tied to the target that is no longer seen; a combat target chosen meanwhile is left alone.
+		if (getOwner().compareAndSetTarget(target, null))
+			onCastTargetLost(target, target instanceof Creature creature ? creature : null);
+	}
+
+	/** Handles a cast target loss without clearing a newer combat target chosen independently of the shown target. */
+	public void onCastTargetLost(VisibleObject oldTarget, Creature lostTarget) {
+		if (getOwner().getTarget() == null) {
+			handleTargetChanged(oldTarget, null, lostTarget, true);
+			if (getOwner().getCombatTarget() != lostTarget && getOwner().getAi() instanceof NpcAI npcAI)
+				npcAI.releaseAttackSlotIf(lostTarget);
+		}
+	}
+
+	private void handleTargetChanged(VisibleObject oldTarget, VisibleObject newTarget, Creature lostTarget, boolean castTargetLoss) {
+		Creature expectedCombatTarget = castTargetLoss ? lostTarget : getOwner().getCombatTarget();
+		VisibleObject expectedChaseTarget = getOwner().getChaseTarget();
 		super.onTargetChanged(oldTarget, newTarget);
+		// the shown target changed: keep the enemy the NPC fights, which a skill on itself or on an ally must not replace
+		if (newTarget == null) {
+			commitShownCombatTarget(expectedCombatTarget, expectedChaseTarget, null, null);
+		} else if (newTarget instanceof Creature creature && creature != getOwner() && getOwner().isEnemy(creature)) {
+			commitShownCombatTarget(expectedCombatTarget, expectedChaseTarget, newTarget, creature);
+		}
 		getOwner().clearAttackedCount();
 		getOwner().getGameStats().renewLastChangeTargetTime();
 		if (!getOwner().isDead()) {
 			if (newTarget == null && getOwner().getObjectTemplate().getTalkInfo() != null) {
-				ThreadPoolManager.getInstance().schedule(() -> {
-					if (getOwner().getTarget() == null)
-						getOwner().getAi().think(); // resume walking or reset heading
-				}, 750);
+				getOwner().getWorkQueue().schedule(NpcTimer.THINK_AFTER_TARGET_LOSS, System.currentTimeMillis() + 750, () -> {
+					if (getOwner().getTarget() == null) {
+						getOwner().getAi().think();
+					}
+				});
 			} else if (newTarget != null && !getOwner().equals(newTarget)) {
 				getOwner().getPosition().setH(PositionUtil.getHeadingTowards(getOwner(), newTarget));
 			}
 			// broadcast NPC's current target and heading
 			PacketSendUtility.broadcastPacket(getOwner(), new SM_LOOKATOBJECT(getOwner()));
 		}
+	}
+
+	/** Changes combat target only if the expected targets still match, through NpcAI's reservation commit. */
+	public boolean changeCombatTarget(Creature expectedCombatTarget, VisibleObject expectedChaseTarget, VisibleObject expectedShownTarget,
+		Creature enemy) {
+		if (!(getOwner().getAi() instanceof NpcAI npcAI)
+			|| !npcAI.commitCombatTargetChange(expectedCombatTarget, expectedChaseTarget, expectedShownTarget, enemy))
+			return false;
+		getOwner().clearAttackedCount();
+		getOwner().getGameStats().renewLastChangeTargetTime();
+		return true;
+	}
+
+	private void commitShownCombatTarget(Creature expectedCombatTarget, VisibleObject expectedChaseTarget, VisibleObject expectedShownTarget,
+		Creature newTarget) {
+		if (getOwner().getAi() instanceof NpcAI npcAI)
+			npcAI.commitShownCombatTargetChange(expectedCombatTarget, expectedChaseTarget, expectedShownTarget, newTarget);
 	}
 
 	@Override
@@ -118,23 +165,50 @@ public class NpcController extends CreatureController<Npc> {
 		getOwner().getAi().onGeneralEvent(AIEventType.SPAWNED);
 	}
 
+	/**
+	 * Runs the whole despawn in the work queue of the NPC and returns only after it has run, so the movement stop and the AI event belong to one action and
+	 * nothing of this NPC runs in between. A despawn from inside the work queue (the NPC removes itself, or its death deletes it) runs inline.
+	 * The drop is unregistered before, outside the work queue: looting deletes the corpse while it holds the lock of the drop, so the work queue must not wait
+	 * for that lock.
+	 */
 	@Override
 	public void onDespawn() {
+		DropService.getInstance().unregisterDrop(getOwner());
+		getOwner().getWorkQueue().runNow(this::despawnInWorkQueue);
+	}
+
+	private void despawnInWorkQueue() {
 		Npc owner = getOwner();
+		if (owner.getAi() instanceof NpcAI npcAI) npcAI.beginCombatTeardown();
 		cancelCurrentSkill(null);
 		owner.getEffectController().removeAllEffects();
 		if (owner.getSpawn().hasPool() && !owner.isDead())
 			owner.getSpawn().resetPoolSpot(owner.getInstanceId());
-		DropService.getInstance().unregisterDrop(owner);
 		owner.getPosition().getWorldMapInstance().getInstanceHandler().onDespawn(owner);
 		owner.getAi().onGeneralEvent(AIEventType.DESPAWNED);
 		getOwner().getObserveController().clear();
 		super.onDespawn();
 	}
 
+	/**
+	 * Runs the whole death in the work queue of the NPC and returns only after it has run: the death usually comes from the thread of the damage source, but
+	 * the movement stop, the AI event and the decay or instant delete must not interleave with the actions of the NPC itself. The pet of the looter loots
+	 * afterwards, outside the work queue, because looting takes the lock of the drop and may delete the corpse.
+	 */
 	@Override
 	public void onDie(Creature lastAttacker) {
+		boolean[] lootByPet = { false };
+		getOwner().getWorkQueue().runNow(() -> lootByPet[0] = dieInWorkQueue(lastAttacker));
+		if (lootByPet[0])
+			petLoot(getOwner());
+	}
+
+	/**
+	 * @return True if the pet of the looter may loot the corpse now.
+	 */
+	private boolean dieInWorkQueue(Creature lastAttacker) {
 		Npc owner = getOwner();
+		if (owner.getAi() instanceof NpcAI npcAI) npcAI.beginCombatTeardown();
 		if (owner.getSpawn().hasPool())
 			owner.getSpawn().resetPoolSpot(owner.getInstanceId());
 
@@ -157,15 +231,14 @@ public class NpcController extends CreatureController<Npc> {
 		super.onDie(lastAttacker);
 
 		if (allowDecay) {
-			if (shouldLoot)
-				petLoot(owner);
 			RespawnService.scheduleDecayTask(owner);
 			if (getOwner().getSpawn() != null && getOwner().getSpawn().getStaticId() > 0) {
 				GeoService.getInstance().despawnPlaceableObject(getOwner().getWorldId(), getOwner().getInstanceId(), getOwner().getSpawn().getStaticId());
 			}
-		} else { // instant despawn (no decay time = no loot)
-			delete();
+			return shouldLoot;
 		}
+		delete(); // instant despawn (no decay time = no loot)
+		return false;
 	}
 
 	private void petLoot(Npc owner) {
@@ -299,7 +372,8 @@ public class NpcController extends CreatureController<Npc> {
 		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
 
 		Npc npc = getOwner();
-		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker);
+		if (npc.getAi() instanceof NpcAI npcAI)
+			ShoutEventHandler.onEnemyAttack(npcAI, attacker);
 		if (actingCreature instanceof Player)
 			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
 	}
@@ -307,23 +381,45 @@ public class NpcController extends CreatureController<Npc> {
 	@Override
 	public void onStartMove() {
 		super.onStartMove();
-		MoveTaskManager.getInstance().addCreature(getOwner());
+		getOwner().getMoveController().resetMovementObserverPosition();
+		getOwner().getMoveController().startMovement();
 	}
 
 	@Override
 	public void onStopMove() {
 		super.onStopMove();
-		MoveTaskManager.getInstance().removeCreature(getOwner());
 	}
 
 	@Override
 	public boolean useSkill(int skillId, int skillLevel) {
 		SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillId);
-		if (!getOwner().isSkillDisabled(skillTemplate)) {
+		// A chain follower is offered only right after its starter, which has just set the shared cooldown id, so it skips that check
+		NpcSkillEntry lastSkill = getOwner().getGameStats().getLastSkill();
+		boolean chainFollower = lastSkill != null && lastSkill.getSkillId() == skillId && lastSkill.getChainId() > 0;
+		if (chainFollower || !getOwner().isSkillDisabled(skillTemplate)) {
 			getOwner().getGameStats().renewLastSkillTime();
 			return super.useSkill(skillId, skillLevel);
 		}
 		return false;
+	}
+
+	/**
+	 * Queues the cancel in the work queue of the NPC. If a cast is running at call time, only that cast is captured now and cancelled when the action runs.
+	 * If nothing is casting at call time, the queued action cancels whatever cast is running when it executes, so a cast that starts in between is cancelled too.
+	 */
+	@Override
+	public void cancelCurrentSkill(Creature lastAttacker, SM_SYSTEM_MESSAGE msg) {
+		Skill casting = getOwner().getCastingSkill();
+		if (casting == null)
+			getOwner().getWorkQueue().run(() -> super.cancelCurrentSkill(lastAttacker, msg));
+		else
+			getOwner().getWorkQueue().run(() -> super.cancelCurrentSkill(casting, lastAttacker, msg));
+	}
+
+	/** Runs the cancel in the work queue of the NPC, so it is ordered with its other events. */
+	@Override
+	public void cancelCurrentSkill(Skill expectedSkill, Creature lastAttacker, SM_SYSTEM_MESSAGE msg) {
+		getOwner().getWorkQueue().run(() -> super.cancelCurrentSkill(expectedSkill, lastAttacker, msg));
 	}
 
 	public void loseAggro(boolean restoreHp) {

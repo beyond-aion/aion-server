@@ -25,12 +25,18 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	public float vectorZ;
 	public byte glideFlag;
 	// TODO remember where the player stepped on, block item use and crafting while aboard, and save that point on logout
-	/** The moving object the creature stands on, zero when there is none. The id is the one the clients know it by, the server never resolves it. */
+	/**
+	 * The moving object the creature stands on, zero when there is none. The id is the one the clients know it by, the server never resolves it.
+	 */
 	public int vehicleId;
-	/** The part of that object which vehicleX, vehicleY and vehicleZ are relative to. */
+	/**
+	 * The part of that object which vehicleX, vehicleY and vehicleZ are relative to.
+	 */
 	public int vehiclePartId;
 	// TODO reject the move when the client claims this wind box but the player is outside it (needs the wind box shapes)
-	/** The wind box the creature is lifted by while gliding, set with the wind box flag. Its id is the location id of a WIND_BOX fly path in windstreams.xml. */
+	/**
+	 * The wind box the creature is lifted by while gliding, set with the wind box flag. Its id is the location id of a WIND_BOX fly path in windstreams.xml.
+	 */
 	public int windBoxId;
 
 	public PlayableMoveController(T owner) {
@@ -42,7 +48,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		updateLastMove();
 		if (owner.canPerformMove()) {
 			if (isControlled() && started.compareAndSet(false, true)) {
-				this.movementMask = MovementMask.NPC_STARTMOVE;
+				this.movementMask = MovementMask.NPC_MOVE_TO_GOAL;
 				sendForcedMovePacket();
 				PlayerMoveTaskManager.getInstance().addPlayer(owner);
 			}
@@ -145,8 +151,8 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 
 	/**
 	 * @return The direction of the movement towards the current destination, or {@link MovementModifierDirection#NONE} if there is no destination to move
-	 *         to (stop packet, turning on the spot or jumping on the spot). Must be called after the position update, since the direction is calculated
-	 *         from the current position towards the destination.
+	 * to (stop packet, turning on the spot or jumping on the spot). Must be called after the position update, since the direction is calculated
+	 * from the current position towards the destination.
 	 */
 	private MovementModifierDirection calculateMovementDirection() {
 		if (PositionUtil.getDistance(owner.getX(), owner.getY(), targetDestX, targetDestY) < MOVE_CHECK_OFFSET)
@@ -163,9 +169,9 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 * Quantizing both sides puts every diagonal at exactly 15 units.
 	 */
 	static MovementModifierDirection calculateDirection(byte destinationHeading, byte ownHeading) {
-		int headingDiff = (destinationHeading + 120 - ownHeading) % 120;
+		int headingDiff = (destinationHeading + PositionUtil.HEADING_STEPS_PER_TURN - ownHeading) % PositionUtil.HEADING_STEPS_PER_TURN;
 		if (headingDiff > 60)
-			headingDiff = 120 - headingDiff;
+			headingDiff = PositionUtil.HEADING_STEPS_PER_TURN - headingDiff;
 		if (headingDiff <= 15)
 			return MovementModifierDirection.FORWARD;
 		return headingDiff >= 45 ? MovementModifierDirection.BACKWARD : MovementModifierDirection.SIDEWAYS;

@@ -5,6 +5,7 @@ package com.aionemu.gameserver.ai;
  */
 public enum AttackIntention {
 	FINISH_ATTACK,
+	RETRY,
 	SIMPLE_ATTACK,
 	SKILL_ATTACK
 }

@@ -205,7 +205,12 @@ public class StonespearReachInstance extends GeneralInstanceHandler {
 		npc.getController().delete();
 	}
 
-	private synchronized void checkRank(int points, boolean bossKilled) {
+	/**
+	 * Calculates the rank and ends the instance. Runs under the instance lock; the NPCs to despawn are returned, so the caller deletes them after the lock is released.
+	 *
+	 * @return the NPCs to despawn, or null if the instance was already ended
+	 */
+	private synchronized List<Npc> decideRank(int points, boolean bossKilled) {
 		cancelAllTasks();
 		int rank = 8;
 		if (points > 67000) { // S-Rank
@@ -256,15 +261,24 @@ public class StonespearReachInstance extends GeneralInstanceHandler {
 			rank = 6;
 		}
 
-		if (!reward.isRewarded()) {
-			reward.setInstanceProgressionType(InstanceProgressionType.END_PROGRESS);
-			reward.setRank(rank);
-			despawnAll();
-			Long endTime = System.currentTimeMillis();
-			sendPacket(null, 0);
-			reward();
-			LegionDominionService.getInstance().onFinishInstance(instanceLegion, reward.getPoints(), (endTime - startTime));
-		}
+		if (reward.isRewarded())
+			return null;
+		reward.setInstanceProgressionType(InstanceProgressionType.END_PROGRESS);
+		reward.setRank(rank);
+		List<Npc> npcsToDespawn = new ArrayList<>();
+		instance.forEachNpc(npcsToDespawn::add);
+		return npcsToDespawn;
+	}
+
+	private void checkRank(int points, boolean bossKilled) {
+		List<Npc> npcsToDespawn = decideRank(points, bossKilled);
+		if (npcsToDespawn == null)
+			return;
+		npcsToDespawn.forEach(npc -> npc.getController().delete());
+		Long endTime = System.currentTimeMillis();
+		sendPacket(null, 0);
+		reward();
+		LegionDominionService.getInstance().onFinishInstance(instanceLegion, reward.getPoints(), (endTime - startTime));
 	}
 
 	private void reward() {

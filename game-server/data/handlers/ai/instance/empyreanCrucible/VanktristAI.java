@@ -173,10 +173,12 @@ public class VanktristAI extends CrucibleBossAI {
 		blackHoleTask = null;
 		waveTask = null;
 		umbralWave = true;
+		List<Npc> allSummons;
 		synchronized (summons) {
-			summons.forEach(npc -> npc.getController().delete());
+			allSummons = new ArrayList<>(summons);
 			summons.clear();
 		}
+		allSummons.forEach(npc -> npc.getController().delete());
 	}
 
 	@Override

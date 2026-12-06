@@ -142,7 +142,8 @@ public class TargetRangeProperty {
 				if (Float.isNaN(geoZ))
 					return false;
 			}
-			if (skillTemplate.getProperties().getFirstTarget() != FirstTargetAttribute.POINT && !GeoService.getInstance().canSee(firstTarget, object))
+			if (skillTemplate.getProperties().getFirstTarget() != FirstTargetAttribute.POINT
+				&& !GeoService.getInstance().canSeeWithoutPassWallException(firstTarget, object))
 				return false;
 		}
 		return true;

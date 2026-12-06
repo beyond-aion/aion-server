@@ -16,7 +16,7 @@ public enum SearchStatus {
 	PARTIAL,
 	/** Start or goal lies outside the map. */
 	OUTSIDE_WORLD,
-	/** Start and goal are the same point within 1e-4 on every axis. */
+	/** Start and goal are the same point within {@link PathSearch#SAME_POINT_TOLERANCE} on every axis. */
 	SAME_POINT,
 	/** The point is not on the navigation graph and the direct walk from start to goal is blocked. */
 	NOT_WALKABLE,

@@ -9,14 +9,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.ai.AISubState;
+import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.state.NpcUseSkillState;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.ai.manager.SkillAttackManager;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.SecurityConfig;
+import com.aionemu.gameserver.controllers.NpcController;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.observer.StartMovingListener;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -97,6 +99,7 @@ public class Skill {
 	private long castStartTime;
 	private boolean chainResetOnCastStart;
 	private int hate;
+	private NpcUseSkillState npcSkillUseState;
 
 	public enum SkillMethod {
 		CAST,
@@ -310,19 +313,42 @@ public class Skill {
 		updateCastDurationAndSpeed();
 		updateHitTime(checkAnimation);
 
-		// notify skill use observers
-		if (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM)
-			effector.getObserveController().notifyStartSkillCastObservers(this);
+		NpcAI castingAi = effector instanceof Npc castingNpc && castingNpc.getAi() instanceof NpcAI npcAi ? npcAi : null;
+		boolean npcCast = castingAi != null && (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM);
+		if (!npcCast) {
+			// Keep the player observer order unchanged. NPC casts register ownership before any reentrant observer work.
+			if (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM)
+				effector.getObserveController().notifyStartSkillCastObservers(this);
+			if (effector instanceof Npc npc)
+				npc.getMoveController().stopForFightCast();
+		}
 
-		// start casting
-		effector.setCasting(this);
+		// Register NPC cast ownership before publishing it as current. Cancellation and setup serialize on the cast lock of the creature.
+		if (npcCast && effector instanceof Npc npc) {
+			synchronized (effector.getCastLock()) {
+				npcSkillUseState = castingAi.registerSkillUse(this, skillTemplate.getSkillId());
+				if (npcSkillUseState == null)
+					return false;
+				npcSkillUseState.expectResultWithin(castDuration);
+				effector.setCasting(this);
+			}
+			effector.getObserveController().notifyStartSkillCastObservers(this);
+			if (effector.getCastingSkill() != this || isCancelled)
+				return true; // a reentrant observer already canceled or replaced this cast; do not run stale setup
+			npc.getMoveController().stopForFightCast();
+		} else if (!(effector instanceof Player)) {
+			synchronized (effector.getCastLock()) {
+				effector.setCasting(this);
+			}
+		} else {
+			effector.setCasting(this);
+		}
 
 		// send packets to start casting
 		if (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM) {
 			castStartTime = System.currentTimeMillis();
 			startCast();
-			if (effector instanceof Npc)
-				effector.getAi().setSubStateIfNot(AISubState.CAST);
+			if (effector instanceof Npc npc && !(npc.getAi() instanceof NpcAI npcAI && npcAI.isInState(AIState.FIGHT))) npc.getMoveController().pauseForSkill(); // fighting NPCs already stopped in stopForFightCast
 		}
 
 		if (effector instanceof Player && (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM))
@@ -330,9 +356,12 @@ public class Skill {
 		effector.getObserveController().attach(moveListener);
 
 		if (effector instanceof Npc npc) {
+			// the NPC plays the animation after the cast time and neither attacks, chases nor switches its target until it is over
+			npc.getGameStats().setAnimationEnd(System.currentTimeMillis() + castDuration + NpcMotionService.calculateSkillRecoveryMillis(npc, skillTemplate));
 			NpcSkillEntry currentNpcSkillEntry = npc.getGameStats().getLastSkill();
 			if (currentNpcSkillEntry != null) {
-				npc.setSkillCoolDown(currentNpcSkillEntry.getSkillId(), System.currentTimeMillis() + currentNpcSkillEntry.getTemplate().getCooldown());
+				long cooldownEnd = System.currentTimeMillis() + castDuration + SkillAttackManager.cooldownOf(currentNpcSkillEntry);
+				npc.setSkillCoolDown(currentNpcSkillEntry.getSkillId(), Math.max(npc.getSkillCoolDown(currentNpcSkillEntry.getSkillId()), cooldownEnd));
 				npc.getGameStats().setNextSkillDelay(currentNpcSkillEntry.getNextSkillTime());
 			} else {
 				npc.getGameStats().setNextSkillDelay(-1);
@@ -340,13 +369,29 @@ public class Skill {
 		}
 		effector.getAi().onStartUseSkill(skillTemplate, skillLevel);
 		if (skillTemplate.isCharge()) {
-			ThreadPoolManager.getInstance().schedule(this::cancelCurrentSkillCast, castDuration);
+			scheduleCastEnd(this::cancelCurrentSkillCast, castDuration);
 		} else if (castDuration > 0) {
-			ThreadPoolManager.getInstance().schedule(this::endCast, castDuration);
+			scheduleCastEnd(this::endCast, castDuration);
 		} else {
-			endCast();
+			runCastEnd(this::endCast);
 		}
 		return true;
+	}
+
+	/** Runs the end (or cancel) of this cast after the delay, ordered with the other events of an NPC effector. */
+	private void scheduleCastEnd(Runnable action, long delayMs) {
+		if (effector instanceof Npc npc)
+			npc.getWorkQueue().runLater(action, delayMs);
+		else
+			ThreadPoolManager.getInstance().schedule(action, delayMs);
+	}
+
+	/** Runs the end of this cast right away, ordered with the other events of an NPC effector. */
+	private void runCastEnd(Runnable action) {
+		if (effector instanceof Npc npc)
+			npc.getWorkQueue().run(action);
+		else
+			action.run();
 	}
 
 	private void setCooldowns() {
@@ -537,7 +582,8 @@ public class Skill {
 						new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, targetObjId, castDuration,
 							castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
 					if (effector instanceof Npc) {
-						ShoutEventHandler.onCast((NpcAI) effector.getAi(), firstTarget);
+						if (effector.getAi() instanceof NpcAI npcAI)
+							ShoutEventHandler.onCast(npcAI, firstTarget);
 					}
 					break;
 
@@ -570,7 +616,7 @@ public class Skill {
 
 	private void cancelCurrentSkillCast() {
 		if (!isCancelled && equals(effector.getCastingSkill()))
-			effector.getController().cancelCurrentSkill(null, null);
+			effector.getController().cancelCurrentSkill(this, null, null);
 	}
 
 	/**
@@ -593,9 +639,19 @@ public class Skill {
 	private boolean endOnGoneFirstTarget() {
 		if (effector instanceof Player || !isFirstTargetGone())
 			return false;
-		effector.getController().abortCast();
-		effector.setTarget(null);
-		effector.getAi().onGeneralEvent(AIEventType.ATTACK_COMPLETE);
+		if (effector.getController().abortCast(this) != this)
+			return false;
+		if (effector.isCasting())
+			return true; // another cast took the slot and owns the next decision
+		// only clear the shown target if it is still the one this cast aimed at (a scripted cast can aim at another creature)
+		if (effector.compareAndSetTarget(firstTarget, null)) {
+			if (effector instanceof Npc npc)
+				((NpcController) npc.getController()).onCastTargetLost(firstTarget, firstTarget);
+			else
+				effector.getController().onTargetChanged(firstTarget, null);
+		}
+		if (!effector.isCasting())
+			effector.getAi().onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 		return true;
 	}
 
@@ -623,26 +679,43 @@ public class Skill {
 	 */
 	protected void endCast() {
 		removeObservers();
-		if (!effector.isCasting() || isCancelled)
+		if (effector.getCastingSkill() != this || isCancelled)
 			return;
-		if (cancelOnUnusableFirstTarget() || endOnGoneFirstTarget())
+		NpcSkillEntry endingNpcSkill = effector instanceof Npc npc ? npc.getGameStats().getLastSkill() : null;
+		if (cancelOnUnusableFirstTarget() || endOnGoneFirstTarget() || effector.getCastingSkill() != this || isCancelled)
 			return;
 		// check if target is out of skill range or other requirements are not met (anymore)
 		Properties properties = skillTemplate.getProperties();
 		if (properties != null && !properties.endCastValidate(this) || !validateEffectedList() || !preUsageCheck()) {
-			effector.getController().cancelCurrentSkill(null); // calls effector.setCasting(null) and sends skill cancel packet
+			effector.getController().cancelCurrentSkill(this, null, null); // clears this cast and sends skill cancel packet
 			return;
 		}
 		if (isInvalidRecall()) {
-			effector.getController().cancelCurrentSkill(null, null); // the validation already told the caster why the recall failed
+			effector.getController().cancelCurrentSkill(this, null, null); // the validation already told the caster why the recall failed
 			return;
 		}
 		if (!payCastCosts()) {
-			effector.getController().cancelCurrentSkill(null, null); // the unpaid cost already told the player what is missing
+			effector.getController().cancelCurrentSkill(this, null, null); // the unpaid cost already told the player what is missing
 			return;
 		}
-		effector.setCasting(null);
+		if (!effector.clearCasting(this))
+			return;
+		try {
+			applyCastEnd(endingNpcSkill);
+		} finally {
+			if (effector instanceof Npc npc)
+				if (npc.getAi() instanceof NpcAI npcAI)
+					SkillAttackManager.afterUseSkill(npcAI, npcSkillUseState, this);
+		}
 
+		if (skillMethod == SkillMethod.CAST) {
+			effector.getObserveController().notifyEndSkillCastObservers(this);
+		}
+		effector.getWorldMapInstance().getInstanceHandler().onEndCastSkill(this);
+	}
+
+	/** Creates and applies the effects of the finished cast and runs the AI end-of-cast hooks. */
+	private void applyCastEnd(NpcSkillEntry endingNpcSkill) {
 		// Create effects and precalculate result
 		int dashStatus = 0;
 		int resistCount = 0;
@@ -752,21 +825,8 @@ public class Skill {
 		}
 
 		effector.getAi().onEndUseSkill(skillTemplate, skillLevel);
-		if (effector instanceof Npc npc) {
-			NpcSkillEntry lastSkill = npc.getGameStats().getLastSkill();
-			if (lastSkill != null)
-				lastSkill.fireOnEndCastEvents(npc);
-
-			if (skillMethod == SkillMethod.CAST)
-				npc.getGameStats().setAnimationEndTime(
-					System.currentTimeMillis() + NpcMotionService.calculateSkillRecoveryMillis(npc, skillTemplate));
-			SkillAttackManager.afterUseSkill((NpcAI) npc.getAi());
-		}
-
-		if (skillMethod == SkillMethod.CAST) {
-			effector.getObserveController().notifyEndSkillCastObservers(this);
-		}
-		effector.getWorldMapInstance().getInstanceHandler().onEndCastSkill(this);
+		if (effector instanceof Npc npc && endingNpcSkill != null)
+			endingNpcSkill.fireOnEndCastEvents(npc);
 	}
 
 	private void removeObservers() {

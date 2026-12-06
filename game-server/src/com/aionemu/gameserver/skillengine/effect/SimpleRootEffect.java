@@ -12,6 +12,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SpellStatus;
 import com.aionemu.gameserver.skillengine.model.SubEffectType;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.World;
@@ -53,11 +54,12 @@ public class SimpleRootEffect extends EffectTemplate {
 			player.getController().onStopMove();
 		if (effect.isSubEffect()) {
 			World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading(), false);
+			CreatureMoveNotifier.notifyMove(effected);
 			if (!(effected instanceof Player))
 				PacketSendUtility.broadcastPacket(effected, new SM_POSITION(effected));
 		}
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.SIMPLE_MOVE_BACK);
 		effect.setAbnormal(AbnormalState.SIMPLE_MOVE_BACK);
+		effect.getEffected().getEffectController().setAbnormal(AbnormalState.SIMPLE_MOVE_BACK);
 	}
 
 	@Override

@@ -34,12 +34,16 @@ public class NpcObject extends HouseObject<HousingNpc> {
 	}
 
 	@Override
-	public synchronized void onDespawn() {
-		super.onDespawn();
-		if (npc != null) {
-			npc.getController().delete();
+	public void onDespawn() {
+		Npc oldNpc;
+		synchronized (this) {
+			super.onDespawn();
+			oldNpc = npc;
 			npc = null;
 		}
+		// deleted after the lock is released, so the deletion does not wait for the NPC's action while this lock is held
+		if (oldNpc != null)
+			oldNpc.getController().delete();
 	}
 
 	@Override

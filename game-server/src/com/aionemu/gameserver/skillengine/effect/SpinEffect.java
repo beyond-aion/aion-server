@@ -36,14 +36,14 @@ public class SpinEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
+		effect.getEffected().getEffectController().removeParalyzeEffects();
+		effect.setAbnormal(AbnormalState.SPIN);
+		effected.getEffectController().setAbnormal(AbnormalState.SPIN);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getFlyController().onStopGliding();
 			player.getMoveController().abortMove();
 		}
-		effect.getEffected().getEffectController().removeParalyzeEffects();
-		effected.getEffectController().setAbnormal(AbnormalState.SPIN);
-		effect.setAbnormal(AbnormalState.SPIN);
 	}
 
 	@Override

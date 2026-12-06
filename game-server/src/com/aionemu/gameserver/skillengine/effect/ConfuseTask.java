@@ -1,0 +1,54 @@
+package com.aionemu.gameserver.skillengine.effect;
+
+import com.aionemu.commons.utils.Rnd;
+import com.aionemu.gameserver.ai.AIState;
+import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
+import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.skillengine.model.Effect;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
+import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.world.geo.GeoService;
+
+record ConfuseTask(Effect effect, Creature effected) implements Runnable {
+	//The flee point is farther than the target travels per tick (1 sec):
+	//the target never reaches it between ticks and keeps running smoothly — same as retail behavior.
+	private static final float FLEE_SECONDS = 2.5f;
+
+	@Override
+	public void run() {
+		NpcAI npcAI = effected instanceof Npc npc && npc.getAi() instanceof NpcAI ai ? ai : null;
+		if (npcAI != null)
+			ThreadPoolManager.getInstance().execute(() -> npcAI.getWorkQueue().run(() -> tick(npcAI)));
+		else
+			tick(null);
+	}
+
+	private void tick(NpcAI npcAI) {
+		if (effect.isEnding())
+			return;
+		if (npcAI != null && !npcAI.isInState(AIState.CONFUSE))
+			return;
+		if (effected.getEffectController().isConfused()
+			&& (!(effected instanceof Npc) || !effected.getEffectController().isUnderFear())) {
+			float angle = Rnd.nextFloat(360f);
+			float maxDistance = effected.getGameStats().getMovementSpeedFloat() * FLEE_SECONDS;
+			Vector3f closestCollision = GeoService.getInstance().findMovementCollision(effected, angle, maxDistance);
+			if (effected instanceof Npc npc) {
+				if (effect.isEnding())
+					return;
+				npc.getMoveController().moveToPoint(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ());
+			} else {
+				byte heading = PositionUtil.convertAngleToHeading(angle);
+				effected.getMoveController().setNewDirection(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ(), heading);
+				effected.getMoveController().startMovingToDestination();
+				// like the original, every confusion step tells the NPCs where the player or summon is (once per second). The original sets the position to
+				// the step's target at once and checks there; we move it in 200 ms steps and check at the current position instead.
+				effected.updateKnownlist();
+				CreatureMoveNotifier.notifyMove(effected);
+			}
+		}
+	}
+}
