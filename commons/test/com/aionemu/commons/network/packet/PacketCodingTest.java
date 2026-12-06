@@ -99,6 +99,14 @@ public class PacketCodingTest {
 		assertFalse(read(new byte[] { 'A', 0, 'B', 0 }, ClientPacket::readS), "string without terminator");
 	}
 
+	@Test
+	public void rejectsACountTheRestOfThePacketCannotHold() {
+		assertTrue(read(new byte[] { 2, 0, 1, 2, 3, 4, 5, 6, 7, 8 }, p -> assertEquals(2, p.checkCount(p.readUH(), 4))));
+		assertTrue(read(new byte[] { 0, 0 }, p -> assertEquals(0, p.checkCount(p.readUH(), 4))));
+		assertFalse(read(new byte[] { 3, 0, 1, 2, 3, 4, 5, 6, 7, 8 }, p -> p.checkCount(p.readUH(), 4)));
+		assertFalse(read(new byte[] { (byte) 0xFF, (byte) 0xFF }, p -> p.checkCount(p.readUH(), 4)));
+	}
+
 	private static abstract class ProtocolA extends BaseServerPacket<Void> {
 	}
 

@@ -5,10 +5,13 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.ai.AIRequest;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
+import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.stats.calc.Stat2;
+import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.siegelocation.DoorRepairData;
 import com.aionemu.gameserver.model.templates.siegelocation.DoorRepairStone;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
@@ -51,6 +54,12 @@ public class FortressGateAI extends NpcAI {
 			case REWARD_LOOT, ALLOW_RESPAWN -> false;
 			default -> super.ask(question);
 		};
+	}
+
+	@Override
+	public void modifyOwnerStat(Stat2 stat) {
+		if (stat.getStat() == StatEnum.MAXHP)
+			stat.setBaseRate(SiegeConfig.FORTRESS_GATE_HEALTH_MULTIPLIER);
 	}
 
 	@Override

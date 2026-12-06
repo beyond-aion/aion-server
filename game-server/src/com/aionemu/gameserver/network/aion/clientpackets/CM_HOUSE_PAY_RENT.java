@@ -29,6 +29,8 @@ public class CM_HOUSE_PAY_RENT extends AionClientPacket {
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
 		House house = player.getActiveHouse();
+		if (house == null)
+			return;
 		long cost = HousingConfig.ENABLE_HOUSE_PAY ? house.getLand().getMaintenanceFee() * weekCount : 0;
 
 		if (cost <= 0) {

@@ -214799,7 +214799,7 @@
 		<bound_radius front="1" side="3.5" upper="7" />
 		<talk_info distance="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="252291" level="65" name="outer gate" name_id="331990" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="LDF5B_DOOR_DR" type="ABYSS_GUARD" abyss_type="ETC" ai="noaction" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
+	<npc_template npc_id="252291" level="65" name="outer gate" name_id="331990" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="LDF5B_DOOR_DR" type="ABYSS_GUARD" abyss_type="ETC" ai="fortressgate" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
 		<stats maxHp="9845095" msup="1335" />
 		<bound_radius front="1" side="3.5" upper="7" />
 		<talk_info distance="5" can_talk_invisible="false" />
@@ -216879,17 +216879,17 @@
 		</equipment>
 		<bound_radius front="0.7975" side="1.7875" upper="2.475" />
 	</npc_template>
-	<npc_template npc_id="252494" level="65" name="outer gate" name_id="331988" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_LIGHT_CASTLE_DOOR" tribe="LDF5B_DOOR_LI" type="ABYSS_GUARD" abyss_type="ETC" ai="noaction" srange="15" attack_speed="2415" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
+	<npc_template npc_id="252494" level="65" name="outer gate" name_id="331988" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_LIGHT_CASTLE_DOOR" tribe="LDF5B_DOOR_LI" type="ABYSS_GUARD" abyss_type="ETC" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
 		<stats maxHp="9845095" msup="1335" />
 		<bound_radius front="1" side="3.5" upper="7" />
 		<talk_info distance="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="252495" level="65" name="outer gate" name_id="331989" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_DARK_CASTLE_DOOR" tribe="LDF5B_DOOR_DA" type="ABYSS_GUARD" abyss_type="ETC" ai="noaction" srange="15" attack_speed="2415" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
+	<npc_template npc_id="252495" level="65" name="outer gate" name_id="331989" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_DARK_CASTLE_DOOR" tribe="LDF5B_DOOR_DA" type="ABYSS_GUARD" abyss_type="ETC" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
 		<stats maxHp="9845095" msup="1335" />
 		<bound_radius front="1" side="3.5" upper="7" />
 		<talk_info distance="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="252496" level="65" name="outer gate" name_id="331990" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="LDF5B_DOOR_DR" type="ABYSS_GUARD" abyss_type="ETC" ai="noaction" srange="15" attack_speed="2415" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
+	<npc_template npc_id="252496" level="65" name="outer gate" name_id="331990" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="LDF5B_DOOR_DR" type="ABYSS_GUARD" abyss_type="ETC" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="25" cancel_level="0" mesh="ldf5_fortress_door_02" follow_unreachable_flying="true">
 		<stats maxHp="9845095" msup="1335" />
 		<bound_radius front="1" side="3.5" upper="7" />
 		<talk_info distance="5" can_talk_invisible="false" />
@@ -330629,7 +330629,7 @@
 		<bound_radius front="5" side="5" upper="5" />
 		<talk_info distance="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="277560" level="65" name="exterior gate" name_id="332102" group_drop="NONE" rank="VETERAN" rating="LEGENDARY" race="PC_LIGHT_CASTLE_DOOR" tribe="GAB1_01_POINT_01" type="ABYSS_GUARD" abyss_type="DOOR" ai="aggressive" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0" mesh="gab1_fort_1f_door_01a" follow_unreachable_flying="true">
+	<npc_template npc_id="277560" level="65" name="exterior gate" name_id="332102" group_drop="NONE" rank="VETERAN" rating="LEGENDARY" race="PC_LIGHT_CASTLE_DOOR" tribe="GAB1_01_POINT_01" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0" mesh="gab1_fort_1f_door_01a" follow_unreachable_flying="true">
 		<stats maxHp="66588905" msup="1335" />
 		<bound_radius front="5" side="5" upper="15" />
 	</npc_template>
@@ -573259,7 +573259,7 @@
 		<bound_radius front="4" side="3.5" upper="8" />
 		<talk_info distance="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="880096" level="65" name="exterior gate" name_id="332398" group_drop="NONE" rank="VETERAN" rating="LEGENDARY" race="PC_DARK_CASTLE_DOOR" tribe="GAB1_01_POINT_01" type="ABYSS_GUARD" abyss_type="DOOR" ai="general" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0" mesh="gab1_fort_1f_door_01a" follow_unreachable_flying="true">
+	<npc_template npc_id="880096" level="65" name="exterior gate" name_id="332398" group_drop="NONE" rank="VETERAN" rating="LEGENDARY" race="PC_DARK_CASTLE_DOOR" tribe="GAB1_01_POINT_01" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0" mesh="gab1_fort_1f_door_01a" follow_unreachable_flying="true">
 		<stats maxHp="66588905" msup="1335" />
 		<bound_radius front="5" side="5" upper="15" />
 		<talk_info distance="5" can_talk_invisible="false" />
@@ -588149,7 +588149,7 @@
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
 	</npc_template>
-	<npc_template npc_id="881580" level="65" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="GUARD_DRAGON" type="ABYSS_GUARD" abyss_type="DOOR" ai="noaction" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0" mesh="barricade_vritra_large_01a">
+	<npc_template npc_id="881580" level="65" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="GUARD_DRAGON" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0" mesh="barricade_vritra_large_01a">
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
 	</npc_template>

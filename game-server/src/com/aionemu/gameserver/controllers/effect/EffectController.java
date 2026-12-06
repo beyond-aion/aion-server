@@ -27,6 +27,7 @@ public class EffectController {
 	private final StampedLock lock = new StampedLock();
 	private volatile Map<String, Effect> passiveEffectMap = Collections.emptyMap();
 	private final Map<String, Effect> abnormalEffectMap = new LinkedHashMap<>();
+	private Set<Effect> noFlySources;
 	private volatile int abnormals;
 
 	public EffectController(Creature owner) {
@@ -306,6 +307,13 @@ public class EffectController {
 		int slot = effect != null ? effect.getTargetSlot().getId() : SkillTargetSlot.FULLSLOTS;
 		List<Effect> effects = getAbnormalEffects();
 		PacketSendUtility.broadcastPacket(getOwner(), new SM_ABNORMAL_EFFECT(getOwner(), abnormals, effects, slot));
+	}
+
+	/**
+	 * Also clears the client's generic NOFLY icon, which belongs to the debuff row even when the effect is on a summon.
+	 */
+	public void refreshAbnormalStatus() {
+		broadCastEffects(null);
 	}
 
 	public void clearEffect(Effect effect, boolean broadCastEffects) {
@@ -706,7 +714,12 @@ public class EffectController {
 
 	public void setAbnormal(AbnormalState state) {
 		owner.getObserveController().notifyAbnormalSettedObservers(state);
-		abnormals |= state.getId();
+		long stamp = lock.writeLock();
+		try {
+			abnormals |= state.getId();
+		} finally {
+			lock.unlockWrite(stamp);
+		}
 		notifyNpcMovementRestrictionChanged(state);
 
 		// TODO move to observer?
@@ -720,27 +733,58 @@ public class EffectController {
 	}
 
 	public void unsetAbnormal(AbnormalState state) {
-		int count = 0;
-		long stamp = lock.readLock();
+		boolean changed;
+		long stamp = lock.writeLock();
 		try {
-			for (Effect effect : abnormalEffectMap.values()) {
-				if ((effect.getAbnormals() & state.getId()) == state.getId()) {
-					if (++count == 2)
-						return;
-				}
-			}
+			int count = 0;
+			for (Effect effect : abnormalEffectMap.values())
+				if ((effect.getAbnormals() & state.getId()) == state.getId() && ++count == 2)
+					return;
+			int previous = abnormals;
+			abnormals &= ~state.getId();
+			changed = previous != abnormals;
 		} finally {
-			lock.unlockRead(stamp);
+			lock.unlockWrite(stamp);
 		}
-		int previous = abnormals;
-		abnormals &= ~state.getId();
-		if (previous != abnormals)
+		if (changed)
 			notifyNpcMovementRestrictionChanged(state);
 	}
 
 	private void notifyNpcMovementRestrictionChanged(AbnormalState state) {
 		if ((state.getId() & AbnormalState.CANT_MOVE_STATE.getId()) != 0 && owner instanceof Npc npc)
 			npc.getMoveController().onMovementRestrictionChanged();
+	}
+
+	/**
+	 * NOFLY can come from the owner or its summon. Count both here since the effect lists are updated separately.
+	 */
+	public void addNoFlySource(Effect source) {
+		long stamp = lock.writeLock();
+		try {
+			if (noFlySources == null)
+				noFlySources = new HashSet<>();
+			if (!noFlySources.add(source))
+				return;
+			abnormals |= AbnormalState.NOFLY.getId();
+		} finally {
+			lock.unlockWrite(stamp);
+		}
+		owner.getObserveController().notifyAbnormalSettedObservers(AbnormalState.NOFLY);
+	}
+
+	public boolean removeNoFlySource(Effect source) {
+		long stamp = lock.writeLock();
+		try {
+			if (noFlySources == null || !noFlySources.remove(source))
+				return false;
+			if (noFlySources.isEmpty()) {
+				noFlySources = null;
+				abnormals &= ~AbnormalState.NOFLY.getId();
+			}
+			return true;
+		} finally {
+			lock.unlockWrite(stamp);
+		}
 	}
 
 	/**
