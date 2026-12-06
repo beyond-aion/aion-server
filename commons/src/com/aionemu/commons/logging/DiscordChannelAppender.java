@@ -190,6 +190,10 @@ public class DiscordChannelAppender<E> extends AppenderBase<E> {
 	private void sendMessage(String msg, String username, String avatarUrl) {
 		if (isRateLimited())
 			return;
+		if (msg.isEmpty()) // Discord rejects empty messages
+			msg = "\u200B"; // zero-width space (accepted by Discord)
+		else if (msg.isBlank()) // Discord rejects whitespace-only messages
+			msg = "⠀".repeat(msg.length()); // blank Braille pattern (accepted by Discord)
 		try {
 			var body = Map.of("content", msg, "username", username, "avatar_url", avatarUrl, "allowed_mentions", Map.of("parse", List.of()));
 			byte[] json = JSON.toJSONBytes(body);
