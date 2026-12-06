@@ -1135,19 +1135,18 @@ public class LegionService {
 		} else if (!NameRestrictionService.isValidLegionName(name) || NameRestrictionService.isForbidden(name)) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_ERROR_WRONG_INPUT());
 			return false;
-		} else if (LegionDAO.isNameUsed(name)) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_ALREADY_EXIST());
-			return false;
 		} else if (legion.isDisbanding()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_CANT_FOR_DISPERSING_GUILD());
 			return false;
-		} else if (legionNameChangeTicketItemObjId != null) {
-			Item item = player.getInventory().getItemByObjId(legionNameChangeTicketItemObjId);
-			if (item == null || item.getItemId() != 169680000 && item.getItemId() != 169680001 || !player.getInventory().decreaseByObjectId(
-				legionNameChangeTicketItemObjId, 1)) {
-				AuditLogger.log(player, "tried to rename legion without coupon.");
-				return false;
-			}
+		} else if (legionNameChangeTicketItemObjId != null && !isLegionNameChangeTicket(player.getInventory().getItemByObjId(legionNameChangeTicketItemObjId))) {
+			AuditLogger.log(player, "tried to rename legion without a legion name change ticket");
+			return false;
+		} else if (LegionDAO.isNameUsed(name)) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_ALREADY_EXIST());
+			return false;
+		} else if (legionNameChangeTicketItemObjId != null && !player.getInventory().decreaseByObjectId(legionNameChangeTicketItemObjId, 1)) {
+			AuditLogger.log(player, "tried to rename legion without a legion name change ticket");
+			return false;
 		}
 		String oldName = legion.getName();
 		legion.setName(name);
@@ -1155,6 +1154,10 @@ public class LegionService {
 		addHistory(legion, oldName, LegionHistoryAction.LEGION_RENAME, name);
 		PacketSendUtility.broadcastToWorld(new SM_RENAME(legion, oldName)); // broadcast to world to update all keeps, member's tags, etc.
 		return true;
+	}
+
+	private static boolean isLegionNameChangeTicket(Item item) {
+		return item != null && (item.getItemId() == 169680000 || item.getItemId() == 169680001);
 	}
 
 	public void joinLegionDominion(Player player, int locId) {

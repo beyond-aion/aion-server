@@ -1,8 +1,8 @@
 package com.aionemu.gameserver.model.broker;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 import com.aionemu.gameserver.model.gameobjects.BrokerItem;
 
@@ -15,7 +15,7 @@ public class BrokerPlayerCache {
 	private int brokerMaskCache;
 	private byte brokerSoftTypeCache;
 	private int brokerStartPageCache;
-	private List<Integer> itemList = new ArrayList<>();
+	private Set<Integer> itemList = Collections.emptySet();
 
 	public List<BrokerItem> getBrokerListCache() {
 		return brokerListCache;
@@ -70,7 +70,7 @@ public class BrokerPlayerCache {
 	 * @param the
 	 *          getSearchItemList
 	 */
-	public List<Integer> getSearchItemList() {
+	public Set<Integer> getSearchItemList() {
 		if (this.itemList == null)
 			return null;
 		return this.itemList;
@@ -88,7 +88,7 @@ public class BrokerPlayerCache {
 	 * @param setSearchItemsList
 	 *          the searched item list to set
 	 */
-	public void setSearchItemsList(List<Integer> itemList) {
+	public void setSearchItemsList(Set<Integer> itemList) {
 		this.itemList = itemList;
 	}
 }

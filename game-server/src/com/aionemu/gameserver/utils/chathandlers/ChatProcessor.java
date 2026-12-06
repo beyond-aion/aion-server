@@ -82,12 +82,37 @@ public class ChatProcessor implements GameEngine {
 		consoleCommand.process(player, getParamsFromString(cmdParams));
 	}
 
-	private String[] getParamsFromString(String params) {
-		if (params == null || params.trim().isEmpty())
+	/**
+	 * Splits on runs of spaces, but keeps item links etc. in one piece: spaces followed by a closing square bracket before any opening one are
+	 * part of the parameter. Linear, so a long client message can't make it expensive.
+	 */
+	static String[] getParamsFromString(String params) {
+		if (params == null || (params = params.trim()).isEmpty())
 			return new String[0];
 
-		// advanced split to keep item links etc. in one piece (splitting on spaces, but only outside of square brackets)
-		return params.trim().split(" +(?=[^\\]]*(\\[|$))");
+		boolean[] insideBrackets = new boolean[params.length()];
+		boolean closingBracketAhead = false;
+		for (int i = params.length() - 1; i >= 0; i--) {
+			insideBrackets[i] = closingBracketAhead;
+			char c = params.charAt(i);
+			if (c == ']')
+				closingBracketAhead = true;
+			else if (c == '[')
+				closingBracketAhead = false;
+		}
+		List<String> result = new ArrayList<>();
+		int start = 0;
+		for (int i = 0; i < params.length(); i++) {
+			if (params.charAt(i) != ' ' || insideBrackets[i])
+				continue;
+			int end = i;
+			while (params.charAt(i + 1) == ' ') // trimmed, so a space is never the last char
+				i++;
+			result.add(params.substring(start, end));
+			start = i + 1;
+		}
+		result.add(params.substring(start));
+		return result.toArray(String[]::new);
 	}
 
 	/**

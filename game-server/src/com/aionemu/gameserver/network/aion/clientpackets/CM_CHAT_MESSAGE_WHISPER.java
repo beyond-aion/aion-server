@@ -22,29 +22,26 @@ import com.aionemu.gameserver.world.World;
  */
 public class CM_CHAT_MESSAGE_WHISPER extends AionClientPacket {
 
-	/**
-	 * To whom this message is sent
-	 */
-	private String name;
+	private static final int MAX_MESSAGE_LENGTH = 255;
 
-	/**
-	 * Message text
-	 */
+	private String receiverName;
 	private String message;
 
-	/**
-	 * Read message
-	 */
 	@Override
 	protected void readImpl() {
-		name = readS();
+		receiverName = readS();
 		message = readS();
 	}
 
 	@Override
 	protected void runImpl() {
-		String realName = ChatUtil.getRealCharName(name);
+		String realName = ChatUtil.getRealCharName(receiverName);
 		Player sender = getConnection().getActivePlayer();
+
+		if (message.length() > MAX_MESSAGE_LENGTH) {
+			AuditLogger.log(sender, "sent whisper message with " + message.length() + " chars (the client only allows " + MAX_MESSAGE_LENGTH + ")");
+			return;
+		}
 
 		if (message.chars().anyMatch(ChatUtil::isInvalidCharacter)) {
 			AuditLogger.log(sender, "sent whisper message containing control characters: " + message);

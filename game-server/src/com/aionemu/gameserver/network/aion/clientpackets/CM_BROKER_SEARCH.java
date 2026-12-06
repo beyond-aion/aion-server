@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.aionemu.gameserver.model.DialogAction;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -18,7 +18,7 @@ public class CM_BROKER_SEARCH extends AionClientPacket {
 	private byte sortType;
 	private int page;
 	private int mask;
-	private List<Integer> itemList;
+	private Set<Integer> itemList;
 
 	@Override
 	protected void readImpl() {
@@ -26,8 +26,8 @@ public class CM_BROKER_SEARCH extends AionClientPacket {
 		sortType = readC(); // 1 - name; 2 - level; 4 - totalPrice; 6 - price for piece
 		page = readUH();
 		mask = readUH();
-		int itemCount = readUH();
-		itemList = new ArrayList<>(itemCount);
+		int itemCount = checkCount(readUH(), 4);
+		itemList = HashSet.newHashSet(itemCount);
 		for (int index = 0; index < itemCount; index++)
 			itemList.add(readD());
 	}

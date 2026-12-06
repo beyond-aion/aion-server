@@ -20,14 +20,9 @@ import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
  */
 public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
-	/**
-	 * Chat type
-	 */
-	private ChatType type;
+	public static final int MAX_MESSAGE_LENGTH = 255;
 
-	/**
-	 * Chat message
-	 */
+	private ChatType type;
 	private String message;
 
 	@Override
@@ -39,6 +34,11 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		final Player player = getConnection().getActivePlayer();
+
+		if (message.length() > MAX_MESSAGE_LENGTH) {
+			AuditLogger.log(player, "sent chat message with " + message.length() + " chars (the client only allows " + MAX_MESSAGE_LENGTH + ")");
+			return;
+		}
 
 		if (message.chars().anyMatch(ChatUtil::isInvalidCharacter)) {
 			AuditLogger.log(player, "sent chat message containing control characters: " + message);

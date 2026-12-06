@@ -14,7 +14,7 @@ public class CM_PRIVATE_STORE extends AionClientPacket {
 
 	@Override
 	protected void readImpl() {
-		int itemCount = readUH();
+		int itemCount = checkCount(readUH(), 4 + 4 + 2 + 8);
 		tradePSItems = new TradePSItem[itemCount];
 		for (int i = 0; i < itemCount; i++) {
 			int itemObjId = readD();
