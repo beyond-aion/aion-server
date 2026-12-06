@@ -2,15 +2,15 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-
 import org.junit.jupiter.api.Test;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.stats.container.CreatureLifeStats;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
+
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 
 class AttackStatusPacketTest {
 
@@ -43,11 +43,18 @@ class AttackStatusPacketTest {
 
 	private static void assertFlightPointChange(Creature target, TYPE type, int expectedType, int expectedValue) {
 		SM_ATTACK_STATUS packet = new SM_ATTACK_STATUS(target, type, 0, 7);
-		ByteBuffer body = ByteBuffer.allocate(14).order(ByteOrder.LITTLE_ENDIAN);
-		packet.setBuf(body);
-		packet.writeImpl(null);
-		assertEquals(expectedValue, body.getInt(4));
-		assertEquals(expectedType, Byte.toUnsignedInt(body.get(8)));
-		assertEquals(100, Byte.toUnsignedInt(body.get(9)));
+		ByteBuf buffer = Unpooled.buffer(21);
+		try {
+			packet.write(null, buffer);
+			assertEquals(buffer.readableBytes(), buffer.readUnsignedShortLE());
+			buffer.skipBytes(5); // encoded opcode, static byte, inverted opcode
+
+			assertEquals(target.getObjectId(), buffer.readIntLE());
+			assertEquals(expectedValue, buffer.readIntLE());
+			assertEquals(expectedType, buffer.readUnsignedByte());
+			assertEquals(100, buffer.readUnsignedByte());
+		} finally {
+			buffer.release();
+		}
 	}
 }
