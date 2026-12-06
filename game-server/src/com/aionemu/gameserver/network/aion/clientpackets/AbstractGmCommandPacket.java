@@ -2,6 +2,7 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.util.regex.Pattern;
 
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.utils.chathandlers.ChatProcessor;
 
@@ -18,7 +19,9 @@ public abstract class AbstractGmCommandPacket extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
-		ChatProcessor.getInstance().handleConsoleCommand(getConnection().getActivePlayer(), command);
+		Player player = getConnection().getActivePlayer();
+		if (player.isStaff())
+			ChatProcessor.getInstance().handleConsoleCommand(player, command);
 	}
 
 	public static String replaceUnsupportedCommandChars(String input) {

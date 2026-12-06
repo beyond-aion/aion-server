@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,6 +22,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 public class ChatProcessor implements GameEngine {
 
 	private static final Logger log = LoggerFactory.getLogger(ChatProcessor.class);
+	/** Splits on spaces outside square brackets so item links etc. stay intact. */
+	private static final Pattern PARAM_SPLIT_PATTERN = Pattern.compile(" ++(?![^\\[\\]]*+])");
 	private final Map<String, ChatCommand> commandHandlers = new HashMap<>();
 
 	private ChatProcessor() {
@@ -82,37 +85,10 @@ public class ChatProcessor implements GameEngine {
 		consoleCommand.process(player, getParamsFromString(cmdParams));
 	}
 
-	/**
-	 * Splits on runs of spaces, but keeps item links etc. in one piece: spaces followed by a closing square bracket before any opening one are
-	 * part of the parameter. Linear, so a long client message can't make it expensive.
-	 */
-	static String[] getParamsFromString(String params) {
+	private String[] getParamsFromString(String params) {
 		if (params == null || (params = params.trim()).isEmpty())
 			return new String[0];
-
-		boolean[] insideBrackets = new boolean[params.length()];
-		boolean closingBracketAhead = false;
-		for (int i = params.length() - 1; i >= 0; i--) {
-			insideBrackets[i] = closingBracketAhead;
-			char c = params.charAt(i);
-			if (c == ']')
-				closingBracketAhead = true;
-			else if (c == '[')
-				closingBracketAhead = false;
-		}
-		List<String> result = new ArrayList<>();
-		int start = 0;
-		for (int i = 0; i < params.length(); i++) {
-			if (params.charAt(i) != ' ' || insideBrackets[i])
-				continue;
-			int end = i;
-			while (params.charAt(i + 1) == ' ') // trimmed, so a space is never the last char
-				i++;
-			result.add(params.substring(start, end));
-			start = i + 1;
-		}
-		result.add(params.substring(start));
-		return result.toArray(String[]::new);
+		return PARAM_SPLIT_PATTERN.split(params);
 	}
 
 	/**

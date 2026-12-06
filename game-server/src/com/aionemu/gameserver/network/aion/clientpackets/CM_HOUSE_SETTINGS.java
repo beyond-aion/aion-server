@@ -31,17 +31,13 @@ public class CM_HOUSE_SETTINGS extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player == null)
+		if (signNotice.length() > SIGN_NOTICE_MAX_LENGTH) {
+			AuditLogger.log(player, "sent house notice with " + signNotice.length() + " chars (the client only allows " + SIGN_NOTICE_MAX_LENGTH + ")");
 			return;
+		}
 		House house = player.getActiveHouse();
 		if (house == null)
 			return;
-
-		if (signNotice.length() > SIGN_NOTICE_MAX_LENGTH) { // client limits sign notices to 64 chars but technically it supports more
-			int length = signNotice.length();
-			signNotice = signNotice.substring(0, SIGN_NOTICE_MAX_LENGTH);
-			AuditLogger.log(player, "sent a house notice with " + length + " chars: " + signNotice);
-		}
 		HouseDoorState doorState = HouseDoorState.get(this.doorState);
 		if (doorState == null)
 			LoggerFactory.getLogger(getClass()).warn("{} sent unknown door state {} for {}", player, this.doorState, house);
