@@ -55,10 +55,12 @@ public class CM_APPEARANCE extends AionClientPacket {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_CHAR_NAME_ERROR_SAME_YOUR_NAME());
 		else if (!NameRestrictionService.isValidName(newName) || NameRestrictionService.isForbidden(newName))
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_CHAR_NAME_ERROR_WRONG_INPUT());
+		else if (!isNameChangeTicket(player.getInventory().getItemByObjId(itemObjId)))
+			AuditLogger.log(player, "tried to rename themself without a name change ticket");
 		else if (PlayerService.isNameUsedOrReserved(oldName, newName))
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_CHAR_NAME_ALREADY_EXIST());
-		else if (!isRenameCoupon(player.getInventory().getItemByObjId(itemObjId)) || !player.getInventory().decreaseByObjectId(itemObjId, 1))
-			AuditLogger.log(player, "tried to rename himself without coupon");
+		else if (!player.getInventory().decreaseByObjectId(itemObjId, 1))
+			AuditLogger.log(player, "tried to rename themself without a name change ticket");
 		else {
 			OldNamesDAO.insertNames(player.getObjectId(), oldName, newName);
 
@@ -68,7 +70,7 @@ public class CM_APPEARANCE extends AionClientPacket {
 		}
 	}
 
-	private static boolean isRenameCoupon(Item item) {
+	private static boolean isNameChangeTicket(Item item) {
 		return item != null && (item.getItemId() == 169670000 || item.getItemId() == 169670001);
 	}
 

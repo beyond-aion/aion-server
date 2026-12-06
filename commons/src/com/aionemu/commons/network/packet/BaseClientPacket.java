@@ -196,6 +196,17 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 	}
 
 	/**
+	 * Checks that the rest of the packet can hold {@code count} entries of {@code bytesPerEntry} bytes each, so a forged count doesn't make
+	 * the reader allocate for entries that aren't there.
+	 */
+	protected final int checkCount(int count, int bytesPerEntry) {
+		if (count < 0 || count > buf.readableBytes() / bytesPerEntry)
+			throw new IndexOutOfBoundsException("Can't read " + count + " entries of " + bytesPerEntry + " bytes, only " + buf.readableBytes()
+				+ " bytes are left");
+		return count;
+	}
+
+	/**
 	 * Execute this packet action.
 	 */
 	protected abstract void runImpl();
