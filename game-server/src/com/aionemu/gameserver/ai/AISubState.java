@@ -9,6 +9,5 @@ public enum AISubState {
 	WALK_PATH,
 	WALK_RANDOM,
 	WALK_WAIT_GROUP,
-	FREEZE,
-	TARGET_LOST
+	FREEZE
 }

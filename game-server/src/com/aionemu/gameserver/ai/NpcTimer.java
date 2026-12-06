@@ -8,8 +8,6 @@ public enum NpcTimer {
 	TARGET_CHANGE,
 	/** The one delayed walk action of an NPC (next route point, next random point, start of the way home). A new movement intent cancels it. */
 	MOVE_ACTION,
-	/** The give-up timeout after the chase target was lost from sight. */
-	TARGET_GIVEUP,
 	/** The renewed chase after the auto-attack animation. */
 	CHASE_AFTER_ATTACK,
 	/** The emergency reset of a skill use whose result deadline has passed. */
@@ -18,6 +16,8 @@ public enum NpcTimer {
 	THINK_AFTER_TARGET_LOSS,
 	/** The return of the heading to the spawn heading while the NPC stands idle, 500 ms after the first idle think. */
 	HEADING_RESET,
+	/** The second send of the spawn heading, 500 ms after a NPC turned to it at its spawn point. The client may apply the heading of its last walk after the look-at packet. */
+	HEADING_RESEND,
 	/** The deadline of one return-home attempt. A newer attempt replaces it; a stale deadline does nothing. */
 	RETURN_DEADLINE,
 	/** The end of the running movement step. The next step replaces it; dropping the step cancels it. */
@@ -37,5 +37,7 @@ public enum NpcTimer {
 	/** The next flee point of a flight from a flying target, due at once after the previous step ended. */
 	FLEE_STEP,
 	/** The wake-up after a flight from a flying target: the NPC stands with its fight given up until its next wake-up, then walks on or goes home. */
-	FLEE_PAUSE
+	FLEE_PAUSE,
+	/** The pause of a fighting NPC after it gave up a target that went out of sight: it decides again when the pause ends. A new give-up replaces it. */
+	GIVE_UP_PAUSE
 }

@@ -1,14 +1,13 @@
 package com.aionemu.gameserver.ai.manager;
 
 import com.aionemu.gameserver.ai.AILogger;
-import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AttackIntention;
 import com.aionemu.gameserver.ai.FleeFromTarget;
 import com.aionemu.gameserver.ai.FlyingTargetResponse;
 import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.ai.handler.TargetEventHandler;
 import com.aionemu.gameserver.ai.state.NpcFleeState;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -85,6 +84,10 @@ public class AttackManager {
 		}
 		VisibleObject lostTarget = npc.getChaseTarget();
 		if (lostTarget == null) {
+			if (npcAI.pendingHiddenTarget() != null) {
+				npcAI.requestCombatAction(); // the hidden target is given up by the decision or at the end of the running step, with its pause
+				return;
+			}
 			npcAI.onGeneralEvent(AIEventType.TARGET_GIVEUP);
 			return;
 		}
@@ -93,12 +96,11 @@ public class AttackManager {
 			return;
 		}
 		if (!npc.canSee(lostTarget)) {
-			if (npcAI.isInSubState(AISubState.TARGET_LOST) && npc.getChaseTarget() == lostTarget)
-				return; // this exact target already owns its give-up timeout
-			if (npcAI.beginTargetLostIfCurrent(lostTarget))
-				npcAI.getWorkQueue().schedule(NpcTimer.TARGET_GIVEUP, System.currentTimeMillis() + 2000, () -> npcAI.onTargetLossTimeout(lostTarget));
+			// a creature that went into hide is given up at the end of the running step, or at once when no step runs; see giveUpHiddenTarget
+			if (lostTarget instanceof Creature hiddenCreature)
+				npcAI.deferHiddenTargetGiveup(hiddenCreature);
 			else
-				npcAI.requestCombatAction(); // the target changed while visibility was checked
+				npcAI.onGeneralEvent(AIEventType.TARGET_GIVEUP);
 			return;
 		}
 		if (checkGiveupDistance(npcAI)) {
@@ -154,6 +156,26 @@ public class AttackManager {
 		if (FleeFromTarget.responseFor(npcAI, target) != FlyingTargetResponse.FLEE)
 			return false;
 		FleeFromTarget.start(npcAI, target, true);
+		return true;
+	}
+
+	/**
+	 * Gives up the chase target that went out of sight, if one is pending (see {@link NpcAI#deferHiddenTargetGiveup}). The hate of the target is removed,
+	 * the walk is aborted with a deferred stop, and the next decision waits for the pause (see {@link TargetEventHandler#onHiddenTargetGiveup}). A target
+	 * that came back into sight, or a fight that ended meanwhile, drops the pending give-up without any action, so the normal rules decide.
+	 *
+	 * @return true if the give-up ran
+	 */
+	public static boolean giveUpHiddenTarget(NpcAI npcAI) {
+		Creature hidden = npcAI.pendingHiddenTarget();
+		if (hidden == null)
+			return false;
+		Npc npc = npcAI.getOwner();
+		if (!npcAI.isInState(AIState.FIGHT) || !npc.isSpawned() || npc.isDead() || hidden.isDead() || !hidden.isSpawned() || npc.canSee(hidden)) {
+			npcAI.clearPendingHiddenTarget();
+			return false;
+		}
+		TargetEventHandler.onHiddenTargetGiveup(npcAI, hidden);
 		return true;
 	}
 

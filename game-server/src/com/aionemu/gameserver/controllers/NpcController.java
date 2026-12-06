@@ -110,7 +110,8 @@ public class NpcController extends CreatureController<Npc> {
 		if (!getOwner().isDead()) {
 			if (newTarget == null && getOwner().getObjectTemplate().getTalkInfo() != null) {
 				getOwner().getWorkQueue().schedule(NpcTimer.THINK_AFTER_TARGET_LOSS, System.currentTimeMillis() + 750, () -> {
-					if (getOwner().getTarget() == null) {
+					// a hidden target waits for its give-up at the step end; that give-up cancels this timer and the pause decides later
+					if (getOwner().getTarget() == null && !(getOwner().getAi() instanceof NpcAI npcAI && npcAI.pendingHiddenTarget() != null)) {
 						getOwner().getAi().think();
 					}
 				});

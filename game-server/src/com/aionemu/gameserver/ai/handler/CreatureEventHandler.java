@@ -41,10 +41,6 @@ public class CreatureEventHandler {
 	 * @param creature
 	 */
 	public static void onCreatureSee(NpcAI npcAI, Creature creature) {
-		if (npcAI.clearTargetLostIfCurrent(creature)) { // see the exact lost target again after hide end
-			npcAI.requestCombatAction();
-			return;
-		}
 		checkAggro(npcAI, creature);
 		if (creature instanceof Player) {
 			Player player = (Player) creature;

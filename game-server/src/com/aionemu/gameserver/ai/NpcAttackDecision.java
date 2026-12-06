@@ -104,6 +104,12 @@ final class NpcAttackDecision {
 			return false; // the effect's end callback requests a fresh decision after all overlapping restrictions end
 		if (ai.getSubState() != AISubState.NONE || ai.isUsingSkill() || ai.getOwner().isCasting())
 			return false;
+		if (ai.pendingHiddenTarget() != null) {
+			if (workQueue().isPending(NpcTimer.STEP_END))
+				return false; // the end of the running step gives the hidden target up
+			if (AttackManager.giveUpHiddenTarget(ai))
+				return false;
+		}
 		long now = System.currentTimeMillis();
 		if (animationEndTime() > now || ai.getOwner().getGameStats().getAttackCooldownRemaining() > 0)
 			return true;

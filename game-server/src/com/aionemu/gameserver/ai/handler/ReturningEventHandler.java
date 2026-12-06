@@ -15,6 +15,7 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.skill.NpcSkillEntry;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_HEADING_UPDATE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOKATOBJECT;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
@@ -34,6 +35,8 @@ public class ReturningEventHandler {
 	private static final long RETURN_START_DELAY_MS = 1000;
 	/** Maximum continuous time spent returning before the existing return-goal teleport fallback is applied. */
 	private static final long RETURN_TIMEOUT_MS = 60_000;
+	/** Delay after the look-at packet of a turn to the spawn heading, when the spawn heading is sent once more. */
+	private static final long HEADING_RESEND_DELAY_MS = 500;
 
 	/**
 	 * @param npcAI
@@ -112,7 +115,7 @@ public class ReturningEventHandler {
 				finishBackHome(npcAI, true, true);
 			return;
 		}
-		boolean walkedHome = npcAI.isReturningHome(); // the NPC came back on its own way, not after a fight at the spawn point
+		boolean walkedHome = npcAI.isReturningHome(); // true when a return walk brought the NPC home, false when the fight ended at the spawn point
 		npcAI.setReturningHome(false);
 		finishBackHome(npcAI, walkedHome, npcAI.setStateIfNot(AIState.IDLE));
 	}
@@ -123,8 +126,8 @@ public class ReturningEventHandler {
 		npcAI.getOwner().getMoveController().resetMovementMask();
 		if (stateChanged) {
 			npcAI.setSubStateIfNot(AISubState.NONE);
-			if (walkedHome)
-				turnToSpawnHeading(npcAI.getOwner());
+			if (walkedHome || shouldTurnToSpawnHeading(npcAI))
+				turnToSpawnHeading(npcAI);
 			npcAI.getOwner().getEffectController().removeByDispelSlotType(DispelSlotType.BUFF);
 			EmoteManager.emoteStartIdling(npcAI.getOwner());
 			npcAI.think();
@@ -140,16 +143,48 @@ public class ReturningEventHandler {
 	}
 
 	/**
-	 * The NPC arrived at its spawn point on its way home: it turns to the spawn heading at once and the clients get the look-at packet. Called after the
-	 * stop packet of the arrival and before the idle walk starts, so the order on the wire is stop, look-at, next walk. Not used for a route point.
+	 * A NPC that ends its fight at its spawn point without a return walk turns to the spawn heading too, unless it walks around on its own. Only a
+	 * heading that differs is reset, so no packet goes out when the NPC already looks the right way.
 	 *
-	 * @param npc
+	 * @param npcAI
+	 * @return true when the NPC should turn to its spawn heading
 	 */
-	private static void turnToSpawnHeading(Npc npc) {
+	private static boolean shouldTurnToSpawnHeading(NpcAI npcAI) {
+		Npc npc = npcAI.getOwner();
+		if (npc.getSpawn() == null || !npc.isAtSpawnLocation() || (npcAI.isMoveSupported() && npc.isWalker()))
+			return false;
+		return npc.getPosition().getHeading() != npc.getSpawn().getHeading();
+	}
+
+	/**
+	 * Turns the NPC to its spawn heading and broadcasts the look-at packet. Used only for a NPC at its spawn point, never for a route point. Does nothing
+	 * without a spawn template. Called after the stop packet of the arrival and before the idle walk starts. The spawn heading is sent once more after
+	 * {@link #HEADING_RESEND_DELAY_MS}, see {@link #resendSpawnHeading(NpcAI)}.
+	 *
+	 * @param npcAI
+	 */
+	private static void turnToSpawnHeading(NpcAI npcAI) {
+		Npc npc = npcAI.getOwner();
 		if (npc.getSpawn() == null)
 			return;
 		npc.getPosition().setH(npc.getSpawn().getHeading());
 		PacketSendUtility.broadcastPacket(npc, new SM_LOOKATOBJECT(npc));
+		npcAI.getWorkQueue().schedule(NpcTimer.HEADING_RESEND, System.currentTimeMillis() + HEADING_RESEND_DELAY_MS, () -> resendSpawnHeading(npcAI));
+	}
+
+	/**
+	 * Broadcasts the spawn heading once more, if the NPC still stands idle and not moving at its spawn heading. A client that applied the heading of the last
+	 * walk packet after the look-at packet then shows the spawn heading. Nothing is sent when the NPC is gone, dead, busy or turned elsewhere meanwhile.
+	 *
+	 * @param npcAI
+	 */
+	private static void resendSpawnHeading(NpcAI npcAI) {
+		Npc npc = npcAI.getOwner();
+		if (!npc.isSpawned() || npcAI.isDead() || !npcAI.isInState(AIState.IDLE) || npc.getMoveController().isInMove() || npc.getSpawn() == null)
+			return;
+		if (npc.getPosition().getHeading() != npc.getSpawn().getHeading())
+			return;
+		PacketSendUtility.broadcastPacket(npc, new SM_HEADING_UPDATE(npc));
 	}
 
 	/**

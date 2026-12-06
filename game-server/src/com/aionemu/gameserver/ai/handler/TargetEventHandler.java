@@ -2,14 +2,16 @@ package com.aionemu.gameserver.ai.handler;
 
 import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
-import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.ai.manager.AttackManager;
 import com.aionemu.gameserver.ai.manager.FollowManager;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.controllers.movement.NpcMoveController;
 import com.aionemu.gameserver.controllers.movement.TargetChangePreparation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 
 /**
@@ -19,6 +21,8 @@ public class TargetEventHandler {
 
 	/** Milliseconds the stop of a given-up target waits for a new step, see {@link NpcMoveController#abortMoveDeferStop}. */
 	private static final long GIVEUP_STOP_DELAY_MS = 100;
+	/** Milliseconds a fighting NPC stands after it gave up a target that went out of sight, before it chooses its next action. */
+	static final long GIVE_UP_PAUSE_MS = 1000;
 
 	/**
 	 * @param npcAI
@@ -57,6 +61,7 @@ public class TargetEventHandler {
 	 * @param npcAI
 	 */
 	public static void onTargetGiveup(NpcAI npcAI) {
+		npcAI.clearPendingHiddenTarget();
 		npcAI.endFlightFromTarget();
 		npcAI.forgetFleeTime();
 		npcAI.getOwner().getMoveController().forgetUnreachableTarget(); // the fight with this target is over: its give-ups do not carry into a later fight
@@ -65,16 +70,45 @@ public class TargetEventHandler {
 			AILogger.info(npcAI, "onTargetGiveup");
 		}
 		VisibleObject target = npcAI.getOwner().getChaseTarget();
-		if (target != null) {
-			if (npcAI.getSubState() == AISubState.TARGET_LOST)
-				npcAI.setSubStateIfNot(AISubState.NONE);
+		if (target != null)
 			npcAI.getOwner().getAggroList().stopHating(target);
-		}
 		if (npcAI.isMoveSupported()) {
 			npcAI.getOwner().getMoveController().abortMoveDeferStop(GIVEUP_STOP_DELAY_MS);
 		}
 		if (!npcAI.isDead())
 			npcAI.think();
+	}
+
+	/**
+	 * Gives up a chase target that went out of sight (see {@link AttackManager#giveUpHiddenTarget}). Like {@link #onTargetGiveup} it removes the hate of the
+	 * target and aborts the walk with a deferred stop, but it does not decide at once: the next decision waits {@link #GIVE_UP_PAUSE_MS} in the work queue
+	 * (timer {@link NpcTimer#GIVE_UP_PAUSE}). Until then the NPC neither thinks nor attacks, unless it fights again, which the pause then leaves alone.
+	 */
+	public static void onHiddenTargetGiveup(NpcAI npcAI, Creature hidden) {
+		Npc owner = npcAI.getOwner();
+		npcAI.clearPendingHiddenTarget();
+		npcAI.endFlightFromTarget();
+		npcAI.forgetFleeTime();
+		owner.getMoveController().forgetUnreachableTarget();
+		npcAI.cancelCombatActions(); // no decision of the given-up fight may run during the pause
+		npcAI.getWorkQueue().cancel(NpcTimer.THINK_AFTER_TARGET_LOSS);
+		if (npcAI.isLogging()) {
+			AILogger.info(npcAI, "onHiddenTargetGiveup");
+		}
+		owner.getAggroList().stopHating(hidden);
+		if (npcAI.isMoveSupported()) {
+			owner.getMoveController().abortMoveDeferStop(GIVEUP_STOP_DELAY_MS);
+		}
+		if (!npcAI.isDead())
+			npcAI.getWorkQueue().schedule(NpcTimer.GIVE_UP_PAUSE, System.currentTimeMillis() + GIVE_UP_PAUSE_MS, () -> endGiveUpPause(npcAI));
+	}
+
+	/** The end of the pause after a hidden target was given up: the NPC chooses its next action, unless it died, despawned or fights again meanwhile. */
+	private static void endGiveUpPause(NpcAI npcAI) {
+		Npc owner = npcAI.getOwner();
+		if (!owner.isSpawned() || npcAI.isDead() || owner.getChaseTarget() != null)
+			return;
+		npcAI.think();
 	}
 
 	/**

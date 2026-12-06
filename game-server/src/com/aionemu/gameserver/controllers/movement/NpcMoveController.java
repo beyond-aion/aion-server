@@ -638,6 +638,9 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			ArrivalCheck arrival = checkAndNotifyArrival(dueStepNo, intent);
 			if (arrival != ArrivalCheck.NOT_REACHED)
 				return; // an arrived NPC is already queued for its zone update by checkAndNotifyArrival
+			// a chase target that went into hide is given up at this step end, before another step starts toward it; the give-up stops the walk
+			if (isIntentCurrent(intent) && stepTracker.isRunning(dueStepNo) && owner.getAi() instanceof NpcAI npcAI && AttackManager.giveUpHiddenTarget(npcAI))
+				return;
 			// the decision of the attack state at every step end: a chase target that flies out of reach makes the NPC flee from this step end.
 			// The chase step is settled and dropped here, so no further chase step starts; the flight's first step moves on without a stop packet.
 			// A flight that began during this step is ended here too: its first flee step is due at this step end

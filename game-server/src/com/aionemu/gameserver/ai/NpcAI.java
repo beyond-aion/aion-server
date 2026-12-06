@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.handler.*;
+import com.aionemu.gameserver.ai.manager.AttackManager;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.ai.state.NpcFleeState;
 import com.aionemu.gameserver.ai.state.NpcState;
@@ -77,6 +78,11 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	private Creature fleeTimeTarget;
 	/** The remaining flight time kept for {@link #fleeTimeTarget}, in milliseconds; -1 when none is kept. */
 	private long fleeTimeRemainingMs = -1;
+	/**
+	 * The chase target that went out of sight during the fight, or null. Its give-up waits for the end of the running step, see
+	 * {@link AttackManager#giveUpHiddenTarget}. Guarded by this.
+	 */
+	private Creature hiddenTarget;
 
 	public NpcAI(Npc owner) {
 		super(owner);
@@ -174,8 +180,6 @@ public abstract class NpcAI extends AITemplate<Npc> {
 			return true;
 		}
 		frozen = false;
-		if (newSubState == AISubState.NONE)
-			getWorkQueue().cancel(NpcTimer.TARGET_GIVEUP);
 		NpcState state = baseState();
 		if (state != null)
 			state.setDetail(newSubState);
@@ -336,13 +340,42 @@ public abstract class NpcAI extends AITemplate<Npc> {
 		} else {
 			releaseAttackSlot();
 		}
-		boolean lossCleared = getSubState() == AISubState.TARGET_LOST && setSubStateIfNot(AISubState.NONE);
-		if (isInState(AIState.FIGHT) && (combatTargetChanged || lossCleared)) {
-			if (combatTargetChanged)
+		if (isInState(AIState.FIGHT) && combatTargetChanged) {
+			if (newCombatTarget == null && isHiddenCreature(expectedCombatTarget)) {
+				deferHiddenTargetGiveup(expectedCombatTarget); // the lost target is hidden: the give-up waits for the end of the running step
+			} else {
 				getWorkQueue().cancelActionTimers();
-			requestCombatAction(); // only schedules the keyed COMBAT_DECISION timer; the decision itself runs later in the work queue
+				requestCombatAction(); // only schedules the keyed COMBAT_DECISION timer; the decision itself runs later in the work queue
+			}
 		}
 		return true;
+	}
+
+	/** Whether the creature is a living spawned creature that this NPC cannot see any more, e.g. a player who went into hide. */
+	private boolean isHiddenCreature(Creature creature) {
+		return creature != null && creature.isSpawned() && !creature.isDead() && !getOwner().canSee(creature);
+	}
+
+	/**
+	 * Records the chase target that went out of sight during the fight. While a step runs nothing else happens: the end of the step gives the target up
+	 * (see {@link AttackManager#giveUpHiddenTarget}). Without a running step the decision follows now.
+	 */
+	public void deferHiddenTargetGiveup(Creature hidden) {
+		synchronized (this) {
+			hiddenTarget = hidden;
+		}
+		if (!getWorkQueue().isPending(NpcTimer.STEP_END))
+			requestCombatActionNotBefore(System.currentTimeMillis());
+	}
+
+	/** @return the chase target that went out of sight and waits for its give-up, or null */
+	public synchronized Creature pendingHiddenTarget() {
+		return hiddenTarget;
+	}
+
+	/** Drops the pending give-up of a hidden target, e.g. after it was given up or the fight ended. */
+	public synchronized void clearPendingHiddenTarget() {
+		hiddenTarget = null;
 	}
 
 	/** Updates a shown-target-driven combat target through the same reservation commit as an explicit target switch. */
@@ -355,32 +388,6 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	public synchronized void releaseAttackSlotIf(Creature expectedTarget) {
 		if (attackSlotTarget == expectedTarget)
 			releaseAttackSlot();
-	}
-
-	/** Marks a lost target only if the same target still owns the chase when the visibility check finishes. */
-	public synchronized boolean beginTargetLostIfCurrent(VisibleObject target) {
-		if (!isInState(AIState.FIGHT) || getOwner().getChaseTarget() != target)
-			return false;
-		return setSubStateIfNot(AISubState.TARGET_LOST);
-	}
-
-	/** Clears a loss only when this sighting belongs to the exact chase target that is still marked lost. */
-	public synchronized boolean clearTargetLostIfCurrent(VisibleObject target) {
-		if (!isInState(AIState.FIGHT) || getSubState() != AISubState.TARGET_LOST || getOwner().getChaseTarget() != target)
-			return false;
-		return setSubStateIfNot(AISubState.NONE);
-	}
-
-	/**
-	 * Delivers the give-up timeout of a lost target. The lost state is re-validated first, then the same event gates and handler extension point as
-	 * ordinary TARGET_GIVEUP are used. Not synchronized.
-	 */
-	public void onTargetLossTimeout(VisibleObject lostTarget) {
-		if (!isInState(AIState.FIGHT) || getSubState() != AISubState.TARGET_LOST || getOwner().getChaseTarget() != lostTarget || combatTeardown
-			|| !combatLifecycleActive || !getOwner().isSpawned() || isDead())
-			return;
-		if (getState().canHandle(AIEventType.TARGET_GIVEUP) && canHandleEvent(AIEventType.TARGET_GIVEUP))
-			handleTargetGiveup();
 	}
 
 	private void transferAttackSlotLocked(Creature target) {
@@ -505,7 +512,6 @@ public abstract class NpcAI extends AITemplate<Npc> {
 			states.pop(this);
 		states.replaceTop(NpcState.forAiState(newState), this);
 		activeState = states.top();
-		getWorkQueue().cancel(NpcTimer.TARGET_GIVEUP);
 		if (oldState == AIState.FIGHT)
 			getWorkQueue().cancel(NpcTimer.TARGET_CHANGE);
 		if (oldState == AIState.RETURNING && newState != AIState.RETURNING)
@@ -657,6 +663,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 		++lifecycleGeneration;
 		combatTeardown = true;
 		combatLifecycleActive = false;
+		hiddenTarget = null;
 		getWorkQueue().cancelAll();
 		setReturningHome(false);
 		releaseAttackSlot();

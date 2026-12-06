@@ -87,12 +87,11 @@ public final class NpcWorkQueue {
 	}
 
 	/**
-	 * Cancels the pending AI action timers (MOVE_ACTION, TARGET_GIVEUP, CHASE_AFTER_ATTACK).
+	 * Cancels the pending AI action timers (MOVE_ACTION, CHASE_AFTER_ATTACK).
 	 * All other keys, e.g. COMBAT_DECISION, TARGET_CHANGE, SKILL_DEADLINE and the delayed AI tasks, are not touched.
 	 */
 	public void cancelActionTimers() {
 		cancel(NpcTimer.MOVE_ACTION);
-		cancel(NpcTimer.TARGET_GIVEUP);
 		cancel(NpcTimer.CHASE_AFTER_ATTACK);
 	}
 
