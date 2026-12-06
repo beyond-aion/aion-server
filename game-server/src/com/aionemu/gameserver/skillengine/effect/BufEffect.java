@@ -9,7 +9,6 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.stats.calc.functions.IStatFunction;
 import com.aionemu.gameserver.model.stats.calc.functions.StatAddFunction;
 import com.aionemu.gameserver.model.stats.calc.functions.StatRateFunction;
-import com.aionemu.gameserver.model.stats.calc.functions.StatSetFunction;
 import com.aionemu.gameserver.model.stats.container.CreatureGameStats;
 import com.aionemu.gameserver.skillengine.change.Change;
 import com.aionemu.gameserver.skillengine.condition.Conditions;
@@ -40,12 +39,14 @@ public abstract class BufEffect extends EffectTemplate {
 	 */
 	@Override
 	public void startEffect(Effect effect) {
+		startEffect(effect, getModifiers(effect));
+	}
+
+	protected final void startEffect(Effect effect, List<IStatFunction> modifiers) {
 		Creature effected = effect.getEffected();
 		CreatureGameStats<? extends Creature> cgs = effected.getGameStats();
 
-		List<IStatFunction> modifiers = getModifiers(effect);
-
-		if (modifiers.size() > 0)
+		if (!modifiers.isEmpty())
 			cgs.addEffect(effect, modifiers);
 
 		if (maxstat)
@@ -80,9 +81,6 @@ public abstract class BufEffect extends EffectTemplate {
 					break;
 				case PERCENT:
 					modifiers.add(new StatRateFunction(changeItem.getStat(), valueWithDelta, true).withConditions(conditions));
-					break;
-				case REPLACE:
-					modifiers.add(new StatSetFunction(changeItem.getStat(), valueWithDelta).withConditions(conditions));
 					break;
 			}
 		}

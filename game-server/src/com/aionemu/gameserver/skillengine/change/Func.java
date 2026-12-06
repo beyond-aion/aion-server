@@ -10,6 +10,5 @@ import jakarta.xml.bind.annotation.XmlType;
 @XmlEnum
 public enum Func {
 	ADD,
-	PERCENT,
-	REPLACE
+	PERCENT
 }

@@ -16,19 +16,31 @@ public class StatAbsFunction extends StatFunction {
 	public StatAbsFunction() {
 	}
 
-	public StatAbsFunction(StatEnum name, int value, boolean debuff) {
-		super(name, value, false);
+	public StatAbsFunction(StatEnum name, int value, boolean bonus, boolean debuff) {
+		super(name, value, bonus);
 		this.debuff = debuff;
+	}
+
+	/**
+	 * @return A copy which applies after the buff variant of an absolute stat, so its value wins when a buff and a debuff set are active at once.
+	 */
+	public StatAbsFunction asDebuff() {
+		return new StatAbsFunction(getName(), getValue(), isBonus(), true);
+	}
+
+	/**
+	 * Absolute stats replace the value of a stat, so their bonus row is not a modifier: it is the amount granted to the current value once, when the
+	 * effect starts (see AbstractAbsoluteStatEffect).
+	 */
+	public boolean isCurrentValueGrant() {
+		return isBonus();
 	}
 
 	@Override
 	public void apply(Stat2 stat, Set<CalculationType> calculationTypes) {
-		if (!isBonus()) {
-			stat.setBase(getValue());
-			stat.setBonus(0);
-			stat.setBaseRate(1f);
-		}
-		// what to do with bonus?
+		if (isCurrentValueGrant())
+			return;
+		stat.replaceWithAbsolute(getValue());
 	}
 
 	@Override

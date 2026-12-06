@@ -3,6 +3,7 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
+import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.stats.container.PlayerLifeStats;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
@@ -18,10 +19,10 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
  */
 public class SM_STATS_INFO extends AionServerPacket {
 
-	private Player player;
-	private PlayerGameStats pgs;
-	private PlayerLifeStats pls;
-	private PlayerCommonData pcd;
+	protected final Player player;
+	private final PlayerGameStats pgs;
+	private final PlayerLifeStats pls;
+	private final PlayerCommonData pcd;
 
 	public SM_STATS_INFO(Player player) {
 		this.player = player;
@@ -34,6 +35,14 @@ public class SM_STATS_INFO extends AionServerPacket {
 	protected void writeImpl(AionConnection con) {
 		writeD(player.getObjectId());// Player ObjectId
 		writeD(GameTimeService.getInstance().getGameTime().getTime());// Minutes since 1/1/00 00:00:00
+		writeStats();
+	}
+
+	/**
+	 * Writes the current and the base stats, which the status of a player shown to a GM consists of as well.
+	 */
+	protected final void writeStats() {
+		boolean absoluteWeaponDamage = pgs.hasAbsoluteWeaponDamage(); // no off hand values are shown while a set replaces the weapon damage
 
 		writeH(pgs.getPower().getCurrent());// [current power]
 		writeH(pgs.getHealth().getCurrent());// [current health]
@@ -60,7 +69,7 @@ public class SM_STATS_INFO extends AionServerPacket {
 		writeQ(pcd.getExpRecoverable());// [recoverable exp]
 		writeQ(pcd.getExpShown());// [current xp]
 
-		writeD(0);// [unk]
+		writeD(0); // exp bonus
 
 		writeD(pgs.getMaxHp().getCurrent());// [max hp]
 		writeD(pls.getCurrentHp());// [current hp]
@@ -94,19 +103,22 @@ public class SM_STATS_INFO extends AionServerPacket {
 		writeH(pgs.getParry().getCurrent());// [current parry]
 		writeH(pgs.getBlock().getCurrent());// [current block]
 		writeH(pgs.getMainHandPCritical().getCurrent());// [current main hand crit rate]
-		writeH(pgs.getOffHandPCritical().getCurrent());// [current off hand crit rate]
+		writeH(absoluteWeaponDamage ? 0 : pgs.getOffHandPCritical().getCurrent());// [current off hand crit rate]
 		writeH(pgs.getMainHandPAccuracy().getCurrent());// [current main_hand_accuracy]
-		writeH(pgs.getOffHandPAccuracy().getCurrent());// [current off_hand_accuracy]
+		writeH(absoluteWeaponDamage ? 0 : pgs.getOffHandPAccuracy().getCurrent());// [current off_hand_accuracy]
 
-		writeH(1);// [unk]
+		Stat2 hitCount = pgs.getHitCount();
+		writeC(hitCount.getCurrent());
+		writeC(hitCount.isAbsolute() || absoluteWeaponDamage ? 0 : pgs.getOffHandHitCount().getCurrent());
 
 		writeH(pgs.getMAccuracy().getCurrent());// [current magic accuracy]
 		writeH(pgs.getMCritical().getCurrent());// [current crit spell]
 
 		writeH(0);// [unk]
 
-		writeF(pgs.getReverseStat(StatEnum.BOOST_CASTING_TIME, 1000).getCurrent() / 1000f);// [current casting speed]
-		writeH(0); // [unk 3.5]
+		Stat2 castingSpeed = pgs.getReverseStat(StatEnum.BOOST_CASTING_TIME, 1000);
+		writeF(castingSpeed.getCurrent() / 1000f);// [current casting speed]
+		writeH(castingSpeed.isAbsolute() ? 1 : 0); // tells the client the casting speed is not the one it would compute itself
 		writeH(pgs.getStat(StatEnum.CONCENTRATION, 0).getCurrent());// [current concetration]
 		writeH(pgs.getMBoost().getCurrent());// [current magic boost]
 		writeH(pgs.getMBResist().getCurrent());// [current magic suppression]
@@ -122,8 +134,8 @@ public class SM_STATS_INFO extends AionServerPacket {
 		writeD(0);// [unk]
 		writeD(pcd.getPlayerClass().getClassId());// [Player Class id]
 
-		writeH(0);// unk 3.0
-		writeH(0);// unk 3.0
+		writeH(player.getPlayerSettings().getDisplay());
+		writeH(player.getPlayerSettings().getDeny());
 		writeH(0); // [unk 3.5]
 		writeH(0); // [unk 3.5]
 		writeQ(pcd.getCurrentReposeEnergy());
@@ -153,7 +165,7 @@ public class SM_STATS_INFO extends AionServerPacket {
 		writeD(pgs.getMaxHp().getBase());// [base hp]
 		writeD(pgs.getMaxMp().getBase());// [base mana]
 		writeH(pgs.getMaxDp().getBase());// [base dp]
-		writeH(21592);// to do display_max_point
+		writeH(0);
 		writeD(pgs.getFlyTime().getBase());// [fly time]
 		writeH(pgs.getMainHandPAttack(CalculationType.DISPLAY).getBase());// [base main hand attack]
 		writeH(pgs.getOffHandPAttack(CalculationType.DISPLAY).getBase());// [base off hand attack]
@@ -168,14 +180,15 @@ public class SM_STATS_INFO extends AionServerPacket {
 		writeH(pgs.getParry().getBase());// [base parry]
 		writeH(pgs.getBlock().getBase());// [base block]
 		writeH(pgs.getMainHandPCritical().getBase());// [base main hand crit rate]
-		writeH(pgs.getOffHandPCritical().getBase());// [base off hand crit rate]
+		writeH(absoluteWeaponDamage ? 0 : pgs.getOffHandPCritical().getBase());// [base off hand crit rate]
 		writeH(pgs.getMCritical().getBase());// [base magical crit rate]
 
 		writeH(0);// [unk]
 		writeH(pgs.getMainHandPAccuracy().getBase());// [base main hand accuracy]
-		writeH(pgs.getOffHandPAccuracy().getBase());// [base off hand accuracy]
+		writeH(absoluteWeaponDamage ? 0 : pgs.getOffHandPAccuracy().getBase());// [base off hand accuracy]
 
-		writeH(0);// [unk]
+		writeC(pgs.getBaseHitCount());
+		writeC(absoluteWeaponDamage ? 0 : pgs.getBaseOffHandHitCount());
 		writeH(pgs.getMAccuracy().getBase());// [base magic accuracy]
 		writeH(pgs.getStat(StatEnum.CONCENTRATION, 0).getBase());// [base concentration]
 		writeH(pgs.getMBoost().getBase());// [base magic boost]

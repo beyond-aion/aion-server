@@ -6,6 +6,8 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlType;
 
+import com.aionemu.gameserver.model.templates.item.ItemAttackType;
+
 /**
  * @author Rolandas
  */
@@ -19,6 +21,9 @@ public class AbsoluteStatsTemplate {
 	@XmlAttribute(required = true)
 	protected int id;
 
+	@XmlAttribute(name = "attack_type")
+	private ItemAttackType attackType;
+
 	public ModifiersTemplate getModifiers() {
 		return this.modifiers;
 	}
@@ -28,5 +33,12 @@ public class AbsoluteStatsTemplate {
 	 */
 	public int getId() {
 		return id;
+	}
+
+	/**
+	 * @return The attack type of the weapon damage this set replaces, or null if the set leaves the weapon damage alone.
+	 */
+	public ItemAttackType getAttackType() {
+		return attackType;
 	}
 }
