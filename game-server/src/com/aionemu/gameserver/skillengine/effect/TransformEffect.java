@@ -6,7 +6,6 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.TransformType;
 
@@ -77,12 +76,8 @@ public abstract class TransformEffect extends EffectTemplate {
 
 	@Override
 	public void startEffect(Effect effect) {
-		Creature effected = effect.getEffected();
-		effected.getTransformModel().apply(getTransformId(), getTransformType(), getPanelId(), cantUseSkills(), cantMove(), cantRecall(),
+		effect.getEffected().getTransformModel().apply(getTransformId(), getTransformType(), getPanelId(), cantUseSkills(), cantMove(), cantRecall(),
 			cantJump(), cantAttack(), cantUseItems(), cantFly());
-		// the client does not close the wings on its own when a form forbids flight, so the form ends the flight for it
-		if (cantFly && effected instanceof Player player)
-			player.getFlyController().forceEndFlight();
 	}
 
 	public TransformType getTransformType() {
