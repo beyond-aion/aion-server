@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.geoEngine.models;
 
 import java.util.*;
+import java.util.function.IntPredicate;
 import java.util.stream.Stream;
 
 import org.slf4j.Logger;
@@ -34,6 +35,12 @@ public class GeoMap extends Node {
 	private static final float COLLISION_BOUND_OFFSET = 0.5f;
 	private static final int NODE_CHUNK_SIZE = 256;
 	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
+	public static final int NO_BREATHING_MATERIAL_ID = 10;
+	private static final float MATERIAL_SURFACE_Z_TOLERANCE = 2;
+	private static final float MATERIAL_SURFACE_ABOVE_TOLERANCE = 0.1f;
+	private static final float GROUND_STEP_UP_HEIGHT = 0.5f;
+	private static final float SURFACE_ABOVE_RANK = 10000;
+	private static final byte MATERIAL_SURFACE_INTENTIONS = (byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.MATERIAL.getId());
 
 	private Terrain terrain;
 	private final Map<Integer, Node> chunkById = new HashMap<>();
@@ -43,6 +50,8 @@ public class GeoMap extends Node {
 	private final Map<Integer, DespawnableNode> despawnableHouseDoors = new HashMap<>();
 	private final Map<Integer, DespawnableNode[]> despawnableDoors = new HashMap<>();
 	private final int mapId;
+	private final BitSet meshMaterialIds = new BitSet(256);
+	private final Map<Integer, List<MaterialBounds>> materialBoundsByChunk = new HashMap<>();
 
 	public GeoMap(int mapId) {
 		super(null);
@@ -237,29 +246,159 @@ public class GeoMap extends Node {
 	}
 
 	/**
-	 * @return The terrain materialId at given position if no obstacle is in between, otherwise 0
+	 * Indexes the surface materials of all loaded meshes. Must be called once after all geometries have been attached.
 	 */
-	public int getTerrainMaterialAt(float x, float y, float z, int instanceId) {
-		int matId = terrain == null ? 0 : terrain.getTerrainMaterialAt(x, y);
-		if (matId > 0) {
-			CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
-			Ray r = new Ray(new Vector3f(x, y, z + 2), DOWN);
-			r.setLimit(4);
-			terrain.collideAtOrigin(r, results);
-			CollisionResult terrainCollision = results.getClosestCollision();
-			if (terrainCollision == null)
-				return 0;
-			float terrainZ = terrainCollision.getContactPoint().getZ();
-			collideWith(r, results);
-			for (CollisionResult result : results) {
-				float surfaceZ = result.getContactPoint().getZ();
-				// a mesh surface between the terrain and the feet is the closer ground, one hanging above the feet is not
-				if (!result.equals(terrainCollision) && surfaceZ > terrainZ && surfaceZ <= z + 0.1f)
-					return 0;
+	public void indexMeshMaterials() {
+		meshMaterialIds.clear();
+		materialBoundsByChunk.clear();
+		getGeometries().forEach(geometry -> {
+			int materialId = geometry.getMaterialId();
+			if (materialId == 0 || isVolumeMaterial(materialId) || !(geometry.getWorldBound() instanceof BoundingBox box))
+				return;
+			meshMaterialIds.set(materialId);
+			MaterialBounds bounds = new MaterialBounds(materialId, box.getCenterX() - box.getXExtent(), box.getCenterY() - box.getYExtent(),
+				box.getCenterZ() - box.getZExtent() - GROUND_STEP_UP_HEIGHT - MATERIAL_SURFACE_Z_TOLERANCE, box.getCenterX() + box.getXExtent(),
+				box.getCenterY() + box.getYExtent(), box.getCenterZ() + box.getZExtent() + MATERIAL_SURFACE_Z_TOLERANCE);
+			for (int chunkX = toChunk(bounds.minX); chunkX <= toChunk(bounds.maxX); chunkX++) {
+				for (int chunkY = toChunk(bounds.minY); chunkY <= toChunk(bounds.maxY); chunkY++)
+					materialBoundsByChunk.computeIfAbsent(toChunkId(chunkX, chunkY), _ -> new ArrayList<>()).add(bounds);
 			}
-			return matId;
+		});
+	}
+
+	private static int toChunk(float coordinate) {
+		return (int) Math.floor(coordinate / NODE_CHUNK_SIZE);
+	}
+
+	private static int toChunkId(int chunkX, int chunkY) {
+		return chunkX << 16 | chunkY & 0xFFFF;
+	}
+
+	/**
+	 * @return True if a terrain or mesh surface material matching the filter may be found at the given position. If this returns false,
+	 *         {@link #getMaterialAt(float, float, float, int)} cannot return such a material, so it's a cheap pre-check.
+	 */
+	public boolean mayHaveMaterialAt(float x, float y, float z, IntPredicate materialFilter) {
+		if (terrain != null) {
+			int terrainMaterialId = terrain.getTerrainMaterialAt(x, y);
+			if (terrainMaterialId != 0 && materialFilter.test(terrainMaterialId))
+				return true;
 		}
-		return 0;
+		List<MaterialBounds> boundsInChunk = materialBoundsByChunk.get(toChunkId(toChunk(x), toChunk(y)));
+		if (boundsInChunk != null) {
+			for (MaterialBounds bounds : boundsInChunk) {
+				if (bounds.contains(x, y, z) && materialFilter.test(bounds.materialId))
+					return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * @return True if a terrain or mesh surface of this map has a material matching the filter.
+	 */
+	public boolean hasMaterial(IntPredicate materialFilter) {
+		return terrain != null && terrain.materialIds().anyMatch(materialFilter) || meshMaterialIds.stream().anyMatch(materialFilter);
+	}
+
+	private record MaterialBounds(int materialId, float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+
+		boolean contains(float x, float y, float z) {
+			return x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ;
+		}
+	}
+
+	/**
+	 * Finds the material of the surface a creature at the given position stands on. Candidates are the terrain and all physical or material mesh
+	 * surfaces less than {@value #MATERIAL_SURFACE_Z_TOLERANCE} m above or below the position. The nearest surface below wins, a surface above wins
+	 * only if it's at most {@value #MATERIAL_SURFACE_ABOVE_TOLERANCE} m above or nothing is below. Surfaces without a material compete too, so a
+	 * floor shadows lava below it. The {@link #NO_BREATHING_MATERIAL_ID no breathing} terrain material is a candidate at any depth below it.<br>
+	 * Before that, the position is lifted onto the ground it stands in, which is the nearest surface below the position plus
+	 * {@value #GROUND_STEP_UP_HEIGHT} m (material surfaces like lava count as ground here), so feet sunk into lava are in lava. A position with no
+	 * surface below at all (fallen through the terrain) is lifted onto the surface above.<br>
+	 * Unlike retail, the terrain candidate is at the terrain height at the position. Retail compares with the height of the cell's corner point, so
+	 * on slopes steeper than about 35° the far part of each 2 m cell is 2 m or more off that height and its material is lost: lava that is
+	 * visibly there doesn't burn in patches, while ground right next to lava below it does.<br>
+	 * Unlike retail's, our geo data also has visible skill material surfaces without collision (e.g. lava without an invisible collidable copy),
+	 * model instances with a non-uniform scale and the Kaldor lava (mat_Medium_lava_LDF5), so lava that is visibly there burns. Retail's server
+	 * geo has none of them. To match retail, drop them in the geo builder.
+	 * 
+	 * @return The material ID of the chosen surface or 0 if there's none or it has no material.
+	 */
+	public int getMaterialAt(float x, float y, float z, int instanceId) {
+		float terrainZ = terrain == null ? Float.NaN : terrain.getZ(x, y);
+		CollisionResults meshCollisions = new CollisionResults(MATERIAL_SURFACE_INTENTIONS, instanceId);
+		Ray ray = new Ray(new Vector3f(x, y, z + GROUND_STEP_UP_HEIGHT + MATERIAL_SURFACE_Z_TOLERANCE), DOWN);
+		ray.setLimit(GROUND_STEP_UP_HEIGHT + 2 * MATERIAL_SURFACE_Z_TOLERANCE);
+		collideWith(ray, meshCollisions);
+
+		float groundTestZ = z + GROUND_STEP_UP_HEIGHT;
+		float groundZ = Float.NaN, groundRank = Float.POSITIVE_INFINITY;
+		if (!Float.isNaN(terrainZ)) {
+			groundZ = terrainZ;
+			groundRank = rankMaterialSurface(groundTestZ - terrainZ);
+		}
+		for (CollisionResult collision : meshCollisions) {
+			float surfaceZ = collision.getContactPoint().getZ();
+			float rank = rankMaterialSurface(groundTestZ - surfaceZ);
+			if (rank < groundRank) {
+				groundRank = rank;
+				groundZ = surfaceZ;
+			}
+		}
+		if (groundZ > z && (groundRank < SURFACE_ABOVE_RANK || !hasSurfaceBelow(x, y, z - MATERIAL_SURFACE_Z_TOLERANCE, instanceId)))
+			z = groundZ;
+
+		int materialId = 0;
+		float bestRank = Float.POSITIVE_INFINITY;
+		if (!Float.isNaN(terrainZ)) {
+			int terrainMaterialId = terrain.getTerrainMaterialAt(x, y);
+			float zDiff = z - terrainZ;
+			if (Math.abs(zDiff) < MATERIAL_SURFACE_Z_TOLERANCE || terrainMaterialId == NO_BREATHING_MATERIAL_ID && zDiff < 0) {
+				bestRank = rankMaterialSurface(zDiff);
+				materialId = terrainMaterialId;
+			}
+		}
+		for (CollisionResult collision : meshCollisions) {
+			int meshMaterialId = collision.getGeometry().getMaterialId();
+			if (isVolumeMaterial(meshMaterialId))
+				continue;
+			float zDiff = z - collision.getContactPoint().getZ();
+			if (Math.abs(zDiff) < MATERIAL_SURFACE_Z_TOLERANCE) {
+				float rank = rankMaterialSurface(zDiff);
+				if (rank < bestRank) {
+					bestRank = rank;
+					materialId = meshMaterialId;
+				}
+			}
+		}
+		return materialId;
+	}
+
+	/**
+	 * Shields (11, 13) and the abyss start area materials (14-16) are volumes around objects, not surfaces to stand on, so they neither provide nor
+	 * shadow a surface material.
+	 */
+	public static boolean isVolumeMaterial(int materialId) {
+		return materialId == 11 || materialId >= 13 && materialId <= 16;
+	}
+
+	/**
+	 * @param zDiff
+	 *          z of the position minus z of the surface
+	 * @return The rank of the surface for {@link #getMaterialAt(float, float, float, int)}, lower is better.
+	 */
+	private static float rankMaterialSurface(float zDiff) {
+		if (zDiff >= 0)
+			return zDiff;
+		return -zDiff <= MATERIAL_SURFACE_ABOVE_TOLERANCE ? -zDiff : SURFACE_ABOVE_RANK - zDiff;
+	}
+
+	private boolean hasSurfaceBelow(float x, float y, float z, int instanceId) {
+		CollisionResults results = new CollisionResults(MATERIAL_SURFACE_INTENTIONS, instanceId, true);
+		Ray ray = new Ray(new Vector3f(x, y, z), DOWN);
+		ray.setLimit(Math.max(z, 0) + 1);
+		return collideWith(ray, results) > 0;
 	}
 
 	public void spawnPlaceableObject(int instanceId, int staticId) {

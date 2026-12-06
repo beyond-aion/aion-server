@@ -23,7 +23,7 @@ public enum TaskId {
 	PET_UPDATE,
 	SUMMON_FOLLOW,
 	ZONE_MATERIAL_ACTION,
-	TERRAIN_MATERIAL_ACTION,
+	SURFACE_MATERIAL_ACTION,
 	SHOUT,
 	RANK_LIMIT_UNEQUIP // grace period before items the abyss rank no longer allows are taken off
 }

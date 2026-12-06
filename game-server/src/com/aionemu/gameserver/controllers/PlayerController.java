@@ -75,6 +75,7 @@ import com.aionemu.gameserver.world.MapRegion;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.geo.GeoService;
+import com.aionemu.gameserver.world.zone.DrowningService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
@@ -478,6 +479,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStartMove();
 		PlayerMoveTaskManager.getInstance().addPlayer(getOwner());
 		cancelUseItem();
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	/**
@@ -497,6 +499,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onMove();
 		if (getOwner().isInTeam())
 			TeamMoveUpdater.getInstance().add(getOwner());
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	/**
@@ -512,6 +515,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStopMove();
 		PlayerMoveTaskManager.getInstance().removePlayer(getOwner());
 		updateZone();
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	@Override

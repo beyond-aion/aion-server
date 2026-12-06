@@ -61,7 +61,7 @@ public abstract class AbstractMaterialSkillActor extends AbstractCollisionObserv
 		public void run() {
 			if (!creature.isSpawned() || creature.isDead())
 				return;
-			if (creature instanceof Player player && (player.isInFlyingState() || player.isUsingFlightTransporterOrWindstream()))
+			if (creature instanceof Player player && player.isUsingFlightTransporterOrWindstream())
 				return;
 			int materialId = AbstractMaterialSkillActor.this.materialId;
 			List<MaterialSkill> skills = AbstractMaterialSkillActor.this.skills;

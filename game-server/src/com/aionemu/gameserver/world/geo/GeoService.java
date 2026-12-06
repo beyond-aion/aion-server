@@ -1,7 +1,10 @@
 package com.aionemu.gameserver.world.geo;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.IntPredicate;
 
 import org.slf4j.LoggerFactory;
 
@@ -21,6 +24,7 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -32,19 +36,26 @@ import com.aionemu.gameserver.world.WorldPosition;
  */
 public class GeoService implements GameEngine {
 
+	private static final IntPredicate HAS_MATERIAL_SKILLS = materialId -> DataManager.MATERIAL_DATA.getTemplate(materialId) != null;
+	private static final IntPredicate IS_NO_BREATHING_MATERIAL = materialId -> materialId == GeoMap.NO_BREATHING_MATERIAL_ID;
 	private final Map<Integer, GeoMap> geoMaps = new HashMap<>();
+	private final Set<Integer> skillMaterialWorldIds = new HashSet<>();
 
 	@Override
 	public void init() {
 		DataManager.WORLD_MAPS_DATA.forEach(map -> geoMaps.put(map.getMapId(), new GeoMap(map.getMapId())));
 		switch (GeoDataConfig.MODE) {
-			case MATERIALS_ONLY -> LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled with only materials active. Obstacle detection, terrain checks and terrain-based effects, such as lava damage, will not work.");
+			case MATERIALS_ONLY -> LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled with only materials active. Obstacle detection, terrain checks and terrain-based effects, such as lava damage or drowning, will not work.");
 			case OFF -> {
-				LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled. Obstacle detection, terrain checks and environment effects, such as lava damage, fortress shields or EoR recovery zones will not work.");
+				LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled. Obstacle detection, terrain checks and environment effects, such as lava damage, drowning, fortress shields or EoR recovery zones will not work.");
 				return;
 			}
 		}
 		GeoWorldLoader.load(geoMaps.values());
+		geoMaps.forEach((worldId, geoMap) -> {
+			if (geoMap.hasMaterial(HAS_MATERIAL_SKILLS))
+				skillMaterialWorldIds.add(worldId);
+		});
 	}
 
 	/**
@@ -206,12 +217,48 @@ public class GeoService implements GameEngine {
 		return geoMaps.get(worldId).getDoorBounds(doorId);
 	}
 
-	public boolean worldHasTerrainMaterials(int worldId) {
-		return geoMaps.get(worldId).hasTerrainMaterials();
+	/**
+	 * @return True if a terrain or mesh surface of the given world has a material with skills.
+	 */
+	public boolean worldHasSkillMaterials(int worldId) {
+		return skillMaterialWorldIds.contains(worldId);
 	}
 
-	public int getTerrainMaterialAt(int worldId, float x, float y, float z, int instanceId) {
-		return geoMaps.get(worldId).getTerrainMaterialAt(x, y, z, instanceId);
+	/**
+	 * @return The ID of the material with skills on the surface the creature stands on or 0. Always 0 for flying players.
+	 * @see GeoMap#getMaterialAt(float, float, float, int)
+	 */
+	public int getSkillMaterialAt(Creature creature) {
+		return getMaterialAt(creature, HAS_MATERIAL_SKILLS);
+	}
+
+	/**
+	 * @return True if the surface the object stands on is water it cannot breathe in. Always false for flying players.
+	 */
+	public boolean isInNoBreathingMaterial(VisibleObject object) {
+		return getMaterialAt(object, IS_NO_BREATHING_MATERIAL) != 0;
+	}
+
+	private int getMaterialAt(VisibleObject object, IntPredicate materialFilter) {
+		if (object instanceof Player player && !touchesSurfaceMaterials(player))
+			return 0;
+		GeoMap geoMap = geoMaps.get(object.getWorldId());
+		float x = object.getX(), y = object.getY(), z = object.getZ();
+		if (!geoMap.mayHaveMaterialAt(x, y, z, materialFilter))
+			return 0;
+		int materialId = geoMap.getMaterialAt(x, y, z, object.getInstanceId());
+		return materialId != 0 && materialFilter.test(materialId) ? materialId : 0;
+	}
+
+	/**
+	 * Players touch surface materials only while standing, riding, resting or dead. Flying over lava or water does nothing. Gliding doesn't change
+	 * the stance: gliding off the ground still touches the materials, gliding out of free flight doesn't.
+	 */
+	private static boolean touchesSurfaceMaterials(Player player) {
+		return switch (player.getState() & CreatureState.ANY_STANCE.getId()) {
+			case 1, 4, 5, 7 -> true; // standing, riding, resting, dead
+			default -> false;
+		};
 	}
 
 	public static GeoService getInstance() {

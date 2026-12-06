@@ -48,6 +48,7 @@ public class GeoWorldLoader {
 		if (GeoDataConfig.MODE == Mode.ON)
 			loadTerrains(maps);
 		load(maps, loadMeshes());
+		maps.parallelStream().forEach(GeoMap::indexMeshMaterials);
 		// preload mesh collision data for responsive initial collision checks and predictable memory usage
 		ThreadPoolManager.getInstance()
 			.executeLongRunning(() -> maps.parallelStream().flatMap(m -> m.getGeometries().map(Geometry::getMesh)).distinct().forEach(Mesh::createCollisionData));

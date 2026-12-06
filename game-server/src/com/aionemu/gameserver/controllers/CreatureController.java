@@ -18,7 +18,7 @@ import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.AttackUtil;
 import com.aionemu.gameserver.controllers.attack.ShieldDamage;
 import com.aionemu.gameserver.controllers.observer.MaterialSkillUsage;
-import com.aionemu.gameserver.controllers.observer.TerrainZoneCollisionMaterialActor;
+import com.aionemu.gameserver.controllers.observer.SurfaceMaterialSkillActor;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.TaskId;
@@ -64,7 +64,7 @@ import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 public abstract class CreatureController<T extends Creature> extends VisibleObjectController<T> {
 
 	private static final Logger log = LoggerFactory.getLogger(CreatureController.class);
-	private volatile TerrainZoneCollisionMaterialActor actor;
+	private volatile SurfaceMaterialSkillActor actor;
 	private MaterialSkillUsage materialSkillUsage;
 	private final ConcurrentHashMap<TaskId, Future<?>> tasks = new ConcurrentHashMap<>();
 
@@ -564,8 +564,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	public void onAfterSpawn() {
 		super.onAfterSpawn();
 		getOwner().revalidateZones();
-		if (actor == null && getOwner().getMoveController() != null && GeoService.getInstance().worldHasTerrainMaterials(getOwner().getWorldId())) {
-			actor = new TerrainZoneCollisionMaterialActor(getOwner());
+		if (actor == null && getOwner().getMoveController() != null && GeoService.getInstance().worldHasSkillMaterials(getOwner().getWorldId())) {
+			actor = new SurfaceMaterialSkillActor(getOwner());
 			getOwner().getObserveController().addObserver(actor);
 		}
 	}

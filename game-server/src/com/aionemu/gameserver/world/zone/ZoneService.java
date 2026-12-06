@@ -10,6 +10,7 @@ import com.aionemu.commons.scripting.classlistener.AggregatedClassListener;
 import com.aionemu.commons.scripting.classlistener.OnClassLoadUnloadListener;
 import com.aionemu.gameserver.configs.main.WorldConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.geoEngine.models.GeoMap;
 import com.aionemu.gameserver.geoEngine.scene.Spatial;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
@@ -136,6 +137,8 @@ public final class ZoneService implements GameEngine {
 			if (handler == null)
 				return;
 		} else {
+			if (!GeoMap.isVolumeMaterial(geometry.getMaterialId())) // surface materials are handled by SurfaceMaterialSkillActor
+				return;
 			MaterialTemplate template = DataManager.MATERIAL_DATA.getTemplate(geometry.getMaterialId());
 			if (template == null)
 				return;
