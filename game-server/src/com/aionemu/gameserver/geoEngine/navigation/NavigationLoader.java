@@ -16,7 +16,7 @@ import com.aionemu.gameserver.geoEngine.navigation.model.NavigationCodec;
 import com.aionemu.gameserver.geoEngine.navigation.model.TerrainHeightResolver;
 
 /**
- * Loads the navigation graphs written by the geobuilder: {@code <mapId>.nav} files, each an uncompressed NAV v3 container.
+ * Loads the navigation graphs written by the geobuilder: {@code <mapId>.nav} files, each an uncompressed NAV v2 container.
  * A missing, broken or unsupported file only means that the map has no navigation.
  */
 public final class NavigationLoader {
@@ -69,7 +69,7 @@ public final class NavigationLoader {
 	/**
 	 * Reads one {@code .nav} file and builds its graph. The tile count comes from the container itself.
 	 *
-	 * @throws IOException if the file is missing, too large or not a valid NAV v3 container
+	 * @throws IOException if the file is missing, too large or not a valid NAV v2 container
 	 */
 	public static LoadedNavigation load(Path file, TerrainHeightResolver terrain) throws IOException {
 		long size = Files.size(file);

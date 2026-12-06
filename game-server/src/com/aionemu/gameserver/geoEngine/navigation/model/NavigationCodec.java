@@ -11,9 +11,9 @@ import com.aionemu.gameserver.geoEngine.scene.DespawnableNode.DespawnableType;
 public final class NavigationCodec {
 	static final byte[] MAGIC = {'B', 'A', 'N', 'V'};
 	/**
-	 * Version of the NAV container; 3 added {@link RawSector#rules()}. Older payloads lack them and must be rebuilt.
+	 * Version of the NAV container; 2 added {@link RawSector#rules()}.
 	 */
-	public static final int CONTAINER_VERSION = 3;
+	public static final int CONTAINER_VERSION = 2;
 	private static final int CELLS_PER_SIDE = RawSector.CELLS_PER_SIDE;
 	private static final int CELLS_PER_SECTOR = RawSector.CELLS_PER_SECTOR;
 	private static final int EDGE_LINKS = 4 * CELLS_PER_SIDE;
@@ -227,15 +227,15 @@ public final class NavigationCodec {
 	}
 
 	/**
-	 * Parses NAV v3 container bytes, decodes the navigation payload and builds the graph of the map.
+	 * Parses NAV v2 container bytes, decodes the navigation payload and builds the graph of the map.
 	 *
 	 * @return the graph and the baked blocked-node keys of the container
-	 * @throws IOException if the bytes are not a valid NAV v3 container
+	 * @throws IOException if the bytes are not a valid NAV v2 container
 	 */
 	public static LoadedNavigation decode(byte[] bytes, TerrainHeightResolver terrain) throws IOException {
 		var in = ByteBuffer.wrap(bytes);
 		if (!Arrays.equals(bytes(in, MAGIC.length), MAGIC)) {
-			throw new IOException("Not a NAV v3 container");
+			throw new IOException("Not a NAV v2 container");
 		}
 		int version = int32(in);
 		if (version != CONTAINER_VERSION) {
