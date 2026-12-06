@@ -20,7 +20,7 @@ import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
  */
 public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
-	private static final int MAX_MESSAGE_LENGTH = 255;
+	public static final int MAX_MESSAGE_LENGTH = 255;
 
 	private ChatType type;
 	private String message;
