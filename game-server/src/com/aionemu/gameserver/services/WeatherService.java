@@ -33,8 +33,9 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
  * Weather of every world instance, driven by the game clock. The schedule parameters live in {@code weather_table.xml}:
- * a zone rolls once per game hour when no weather is running and then follows its own phases. Instances and houses are
- * skipped, as retail sends them no S_WEATHER; the client shows the default weather of their level inside the zone.
+ * a zone rolls once per game hour when no weather is running and then follows its own phases. Instances are skipped,
+ * as retail sends them no S_WEATHER; the client shows the default weather of their level inside the zone. Static housing
+ * worlds keep their weather, only the house interiors are instances.
  *
  * @author ATracer, Kwazar, Rolandas
  */
