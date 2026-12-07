@@ -7,6 +7,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
 import com.aionemu.gameserver.services.player.PlayerReviveService;
 import com.aionemu.gameserver.skillengine.model.Skill;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.stats.StatFunctions;
 import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.geo.GeoService;
@@ -32,6 +33,12 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	/** No jump lasts longer than this, a jump which seems to is one whose landing went unreported. */
 	private static final float MAX_JUMP_SECONDS = 3;
 
+	/**
+	 * Bounds of the client's stop answering a speed change, see {@link #consumeSpeedChangeStop}.
+	 */
+	private static final long SPEED_CHANGE_STOP_WINDOW_MILLIS = 700;
+	private static final float SPEED_CHANGE_STOP_MIN_SHIFT = 0.01f, SPEED_CHANGE_STOP_MAX_SHIFT = 0.5f;
+
 	private float fallStartZ = Float.NaN;
 	private float lastZ = Float.NaN;
 	private byte lastMovementMask;
@@ -41,6 +48,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	private boolean divingFromFlight;
 	private long jumpStartMillis;
 	private float jumpStartX, jumpStartY, jumpStartZ, jumpVelocityX, jumpVelocityY, jumpVelocityZ;
+	private volatile long speedInfoSentMillis;
 
 	public PlayerMoveController(Player owner) {
 		super(owner);
@@ -148,10 +156,39 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		owner.getObserveController().notifyMoveObservers();
 	}
 
+	public void onSpeedInfoSent() {
+		speedInfoSentMillis = System.currentTimeMillis();
+	}
+
+	/**
+	 * The client answers a speed change with a stop of its own, though the player stands: the position shifts by about 0.1 m and the
+	 * heading may change. Retail counts it as movement, so a snare breaks the cast there. That is not counted here, as the player did not
+	 * move; a turn in place keeps the position exactly and is never matched. The stop comes within 0.3 s, the rest of the window is for ping.
+	 *
+	 * @return True if this stop after a stop is the client's answer to a speed change. Matches once per change.
+	 */
+	public boolean consumeSpeedChangeStop(byte oldMovementMask, float x, float y, float z) {
+		if (getMovementMask() != MovementMask.IMMEDIATE || oldMovementMask != MovementMask.IMMEDIATE)
+			return false;
+		if (System.currentTimeMillis() - speedInfoSentMillis > SPEED_CHANGE_STOP_WINDOW_MILLIS)
+			return false;
+		if (!PositionUtil.isInRange(owner, x, y, z, SPEED_CHANGE_STOP_MAX_SHIFT) || PositionUtil.isInRange(owner, x, y, z, SPEED_CHANGE_STOP_MIN_SHIFT))
+			return false;
+		speedInfoSentMillis = 0;
+		return true;
+	}
+
 	/**
 	 * Called for all other move packets: the player stands on the ground, flies or glides.
 	 */
 	public void stopFalling(float newZ) {
+		stopFalling(newZ, true);
+	}
+
+	/**
+	 * @param moved False if the packet is not movement, so a running cast does not count it.
+	 */
+	public void stopFalling(float newZ, boolean moved) {
 		divingFromFlight = false;
 		if (isBelowWorld(newZ)) {
 			dieFromFall();
@@ -170,7 +207,8 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		}
 		fallStartZ = newZ;
 		lastZ = newZ;
-		owner.getObserveController().notifyMoveObservers();
+		if (moved)
+			owner.getObserveController().notifyMoveObservers();
 	}
 
 	/**

@@ -33,16 +33,7 @@ public class DespawnableNode extends Node {
 		this.name = node.name;
 		this.collisionIntentions = node.collisionIntentions;
 		this.materialId = node.materialId;
-		for (Spatial spatial : node.getChildren()) {
-			if (spatial instanceof Geometry) {
-				Geometry geom = new Geometry(spatial.getName(), ((Geometry) spatial).getMesh());
-				attachChild(geom);
-			} else if (spatial instanceof Node) {
-				attachChild(((Node) (spatial)).clone());
-			} else {
-				throw new CloneNotSupportedException();
-			}
-		}
+		copyChildrenFrom(node);
 	}
 
 	@Override
@@ -85,16 +76,7 @@ public class DespawnableNode extends Node {
 		node.name = name;
 		node.collisionIntentions = collisionIntentions;
 		node.materialId = materialId;
-		for (Spatial spatial : getChildren()) {
-			if (spatial instanceof Geometry) {
-				Geometry geom = new Geometry(spatial.getName(), ((Geometry) spatial).getMesh());
-				node.attachChild(geom);
-			} else if (spatial instanceof Node) {
-				node.attachChild(((Node) (spatial)).clone());
-			} else {
-				throw new CloneNotSupportedException();
-			}
-		}
+		node.copyChildrenFrom(this);
 		return node;
 	}
 

@@ -1,45 +1,20 @@
 package com.aionemu.gameserver.network.chatserver;
 
-import java.nio.ByteBuffer;
-
 import com.aionemu.commons.network.packet.BaseServerPacket;
+import com.aionemu.gameserver.network.chatserver.serverpackets.SM_CS_AUTH;
+import com.aionemu.gameserver.network.chatserver.serverpackets.SM_CS_PLAYER_AUTH;
+import com.aionemu.gameserver.network.chatserver.serverpackets.SM_CS_PLAYER_GAG;
+import com.aionemu.gameserver.network.chatserver.serverpackets.SM_CS_PLAYER_LOGOUT;
 
 /**
  * @author ATracer
  */
-public abstract class CsServerPacket extends BaseServerPacket {
+public abstract class CsServerPacket extends BaseServerPacket<ChatServerConnection> {
 
-	/**
-	 * constructs new server packet with specified opcode.
-	 * 
-	 * @param opcode
-	 *          packet id
-	 */
-	protected CsServerPacket(int opcode) {
-		super(opcode);
+	static {
+		register(0, SM_CS_AUTH.class);
+		register(1, SM_CS_PLAYER_AUTH.class);
+		register(2, SM_CS_PLAYER_LOGOUT.class);
+		register(3, SM_CS_PLAYER_GAG.class);
 	}
-
-	/**
-	 * Write this packet data for given connection, to given buffer.
-	 * 
-	 * @param con
-	 * @param buf
-	 */
-	public final void write(ChatServerConnection con, ByteBuffer buffer) {
-		setBuf(buffer);
-		buf.putShort((short) 0);
-		buf.put((byte) getOpCode());
-		writeImpl(con);
-		buf.flip();
-		buf.putShort((short) buf.limit());
-		buf.position(0);
-	}
-
-	/**
-	 * Write data that this packet represents to given byte buffer.
-	 * 
-	 * @param con
-	 * @param buf
-	 */
-	protected abstract void writeImpl(ChatServerConnection con);
 }

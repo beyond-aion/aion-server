@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.drop.DropDistributionService;
 
 /**
@@ -30,10 +27,6 @@ public class CM_GROUP_LOOT extends AionClientPacket {
 	private int unk4;
 	@SuppressWarnings("unused")
 	private int unk5;
-
-	public CM_GROUP_LOOT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

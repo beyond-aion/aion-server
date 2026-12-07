@@ -1,7 +1,5 @@
 package com.aionemu.loginserver.network.aion.clientpackets;
 
-import java.nio.ByteBuffer;
-
 import com.aionemu.loginserver.network.aion.AionAuthResponse;
 import com.aionemu.loginserver.network.aion.AionClientPacket;
 import com.aionemu.loginserver.network.aion.LoginConnection;
@@ -18,16 +16,6 @@ public class CM_AUTH_GG extends AionClientPacket {
 	 * session id - its should match sessionId that was send in Init packet.
 	 */
 	private int sessionId;
-
-	/**
-	 * Constructs new instance of <tt>CM_AUTH_GG</tt> packet.
-	 * 
-	 * @param buf
-	 * @param client
-	 */
-	public CM_AUTH_GG(ByteBuffer buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
 
 	@Override
 	protected void readFields() {

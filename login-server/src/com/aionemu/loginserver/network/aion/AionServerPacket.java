@@ -1,48 +1,35 @@
 package com.aionemu.loginserver.network.aion;
 
-import java.nio.ByteBuffer;
-
 import com.aionemu.commons.network.packet.BaseServerPacket;
+import com.aionemu.loginserver.network.aion.serverpackets.*;
 
 /**
  * Base class for every LS -> Aion Server Packet.
  * 
  * @author -Nemesiss-
  */
-public abstract class AionServerPacket extends BaseServerPacket {
+public abstract class AionServerPacket extends BaseServerPacket<LoginConnection> {
 
-	/**
-	 * Constructs a new server packet with specified id.
-	 * 
-	 * @param opcode
-	 *          packet opcode.
-	 */
-	protected AionServerPacket(int opcode) {
-		super(opcode);
+	static {
+		register(0, SM_INIT.class); // AC_PROTOCOL_VER
+		register(1, SM_LOGIN_FAIL.class); // AC_LOGIN_FAIL
+		register(2, SM_ACCOUNT_BANNED.class); // AC_BLOCKED_ACCOUNT
+		register(3, SM_LOGIN_OK.class); // AC_LOGIN_OK
+		register(4, SM_SERVER_LIST.class); // AC_SEND_SERVER_LIST
+		// register(5, ); // AC_SEND_SERVER_FAIL
+		register(6, SM_PLAY_FAIL.class); // AC_PLAY_FAIL
+		register(7, SM_PLAY_OK.class); // AC_PLAY_OK
+		register(8, SM_ACCOUNT_KICK.class); // AC_ACCOUNT_KICKED
+		register(9, SM_ACCOUNT_BANNED_2.class); // AC_BLOCKED_ACCOUNT_WITH_MSG
+		// register(10, ); // AC_SCCHECK_REQ
+		register(11, SM_AUTH_GG.class); // AC_GAMEGUARD
+		register(12, SM_UPDATE_SESSION.class); // AC_UPDATE_SESSION_ACK
+		// register(13, ); // AC_OTPCHECK_REQ
+		// register(14, ); // AC_AUX_AUTHENTICATION_REQ
+		// register(15, ); // AC_TELEPHONEAUTH_STARTED
+		// register(16, ); // AC_2ND_PASSWORD_CHECK_REQ
+		// register(17, ); // AC_UNKNOWN_17
+		// register(18, ); // AC_UNKNOWN_18
+		// register(19, ); // AC_IOVATION_CHECK_REQ
 	}
-
-	/**
-	 * Write and encrypt this packet data for given connection, to given buffer. The buffer needs room for the checksum and the padding that the
-	 * encryption appends to the packet. Leaves the buffer's position at 0 and its limit at the end of the packet.
-	 * 
-	 * @param con
-	 * @param buffer
-	 */
-	public final void write(LoginConnection con, ByteBuffer buffer) {
-		setBuf(buffer);
-		buf.putShort((short) 0);
-		buf.put((byte) getOpCode());
-		writeImpl(con);
-		int size = con.encrypt(buf, 2, buf.position() - 2) + 2;
-		buf.putShort(0, (short) size);
-		buf.position(0).limit(size);
-	}
-
-	/**
-	 * Write data that this packet represents to given byte buffer.
-	 * 
-	 * @param con
-	 * @param buf
-	 */
-	protected abstract void writeImpl(LoginConnection con);
 }

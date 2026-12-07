@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SkillSubType;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -15,10 +12,6 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class CM_REMOVE_ALTERED_STATE extends AionClientPacket {
 
 	private int skillId;
-
-	public CM_REMOVE_ALTERED_STATE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

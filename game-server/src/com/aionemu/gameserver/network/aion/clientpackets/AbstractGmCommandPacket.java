@@ -1,10 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
 import java.util.regex.Pattern;
 
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.utils.chathandlers.ChatProcessor;
 
 public abstract class AbstractGmCommandPacket extends AionClientPacket {
@@ -13,10 +12,6 @@ public abstract class AbstractGmCommandPacket extends AionClientPacket {
 	private static final Pattern unsupportedCommandChars = Pattern.compile("[^\u0000-\u013E]");
 	protected String command;
 
-	protected AbstractGmCommandPacket(int opcode, Set<AionConnection.State> validStates) {
-		super(opcode, validStates);
-	}
-
 	@Override
 	protected void readImpl() {
 		command = readS();
@@ -24,7 +19,9 @@ public abstract class AbstractGmCommandPacket extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
-		ChatProcessor.getInstance().handleConsoleCommand(getConnection().getActivePlayer(), command);
+		Player player = getConnection().getActivePlayer();
+		if (player.isStaff())
+			ChatProcessor.getInstance().handleConsoleCommand(player, command);
 	}
 
 	public static String replaceUnsupportedCommandChars(String input) {

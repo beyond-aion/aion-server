@@ -1,14 +1,11 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.Pet;
 import com.aionemu.gameserver.model.gameobjects.PetEmote;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PET_EMOTE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -35,10 +32,6 @@ public class CM_PET_EMOTE extends AionClientPacket {
 	private float x1, y1, z1, x2, y2, z2;
 	private byte h;
 	private int actionParam;
-
-	public CM_PET_EMOTE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

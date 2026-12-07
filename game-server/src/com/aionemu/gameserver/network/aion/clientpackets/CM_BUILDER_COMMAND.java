@@ -1,9 +1,5 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
-import com.aionemu.gameserver.network.aion.AionConnection.State;
-
 /**
  * Sent in the following cases:<br>
  * - Clicking buttons in the GM Dialog (Shift + G)<br>
@@ -15,7 +11,4 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
  */
 public class CM_BUILDER_COMMAND extends AbstractGmCommandPacket {
 
-	public CM_BUILDER_COMMAND(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 }

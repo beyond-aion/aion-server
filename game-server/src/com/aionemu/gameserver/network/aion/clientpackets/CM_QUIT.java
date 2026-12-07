@@ -1,16 +1,15 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.dao.PlayerPunishmentsDAO;
 import com.aionemu.gameserver.model.DialogAction;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
+import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LAUNCHER_ARGS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUIT_RESPONSE;
 import com.aionemu.gameserver.services.player.PlayerLeaveWorldService;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -25,10 +24,6 @@ public class CM_QUIT extends AionClientPacket {
 	 * if true, player wants to go to the character selection or plastic surgery screen.
 	 */
 	private boolean stayConnected;
-
-	public CM_QUIT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -71,6 +66,9 @@ public class CM_QUIT extends AionClientPacket {
 				for (PlayerAccountData plAccData : con.getAccount().getPlayerAccDataList())
 					plAccData.setCharBanInfo(PlayerPunishmentsDAO.getCharBanInfo(plAccData.getPlayerCommonData().getPlayerObjId()));
 			}
+			// re-enable UI cooldowns if the player logs out in no-CD mode, as the client remembers its disabled UI cooldown setting
+			if (player.isInCustomState(CustomPlayerState.NO_SKILL_COOLDOWN_MODE)) // only the Recovery time skill GM panel button sets \g_ignoreUICoolTime=1
+				sendPacket(SM_LAUNCHER_ARGS.cvars("g_ignoreUICoolTime=0"));
 			PlayerLeaveWorldService.leaveWorldNow(player);
 		}
 

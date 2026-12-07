@@ -14,7 +14,6 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Ray;
-import com.aionemu.gameserver.geoEngine.math.Vector2f;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.DespawnableNode;
 import com.aionemu.gameserver.geoEngine.scene.DespawnableNode.DespawnableType;
@@ -34,6 +33,7 @@ public class GeoMap extends Node {
 	public static final float COLLISION_CHECK_Z_OFFSET = 1;
 	private static final float COLLISION_BOUND_OFFSET = 0.5f;
 	private static final int NODE_CHUNK_SIZE = 256;
+	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
 
 	private Terrain terrain;
 	private final Map<Integer, Node> chunkById = new HashMap<>();
@@ -96,7 +96,7 @@ public class GeoMap extends Node {
 	}
 
 	private Node getOrCreateChunk(Spatial child) {
-		int chunkId = RegionUtil.get2DRegionId(NODE_CHUNK_SIZE, child.getWorldBound().getCenter().x, child.getWorldBound().getCenter().y);
+		int chunkId = RegionUtil.get2DRegionId(NODE_CHUNK_SIZE, child.getWorldBound().getCenterX(), child.getWorldBound().getCenterY());
 		Node node = chunkById.get(chunkId);
 		if (node == null) {
 			node = new Node("");
@@ -107,7 +107,7 @@ public class GeoMap extends Node {
 	}
 
 	public int getEntityCount() {
-		return chunkById.values().stream().mapToInt(m->m.getChildren().size()).sum();
+		return chunkById.values().stream().mapToInt(Node::getQuantity).sum();
 	}
 
 	/**
@@ -122,12 +122,11 @@ public class GeoMap extends Node {
 	 * Also returns {@link Float#NaN} if ignoreSlopingSurface is true and the surface angle is >45° (too steep to safely stand on).
 	 */
 	public float getZ(float x, float y, float zMax, float zMin, int instanceId, boolean ignoreSlopingSurface) {
+		if (zMax < zMin)
+			return Float.NaN;
 		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
 		results.setInvalidateSlopingSurface(ignoreSlopingSurface);
-		Vector3f origin = new Vector3f(x, y, zMax);
-		Vector3f target = new Vector3f(x, y, zMin);
-		target.subtractLocal(origin).normalizeLocal(); // convert to direction vector
-		Ray r = new Ray(origin, target);
+		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
 		r.setLimit(zMax - zMin);
 		collideWith(r, results);
 		if (terrain != null)
@@ -196,13 +195,16 @@ public class GeoMap extends Node {
 	public Vector3f findMovementCollision(Vector3f origin, float targetX, float targetY, int instanceId) {
 		// check if we have an obstacle 1m in target direction
 		origin.setZ(origin.getZ() + COLLISION_CHECK_Z_OFFSET);
-		Vector2f targetXY = new Vector2f(targetX, targetY);
-		Vector2f xyOffset = targetXY.subtract(origin.getX(), origin.getY()).normalizeLocal().multLocal(COLLISION_CHECK_Z_OFFSET);
-		float nextX = origin.getX() + xyOffset.getX(), nextY = origin.getY() + xyOffset.getY();
-		if (xyOffset.getX() >= 0 && nextX > targetX || xyOffset.getX() < 0 && nextX < targetX)
-			nextX = targetX;
-		if (xyOffset.getY() >= 0 && nextY > targetY || xyOffset.getY() < 0 && nextY < targetY)
-			nextY = targetY;
+		float dx = targetX - origin.x;
+		float dy = targetY - origin.y;
+		float distSq = dx * dx + dy * dy;
+		float nextX = targetX;
+		float nextY = targetY;
+		if (distSq > COLLISION_CHECK_Z_OFFSET * COLLISION_CHECK_Z_OFFSET) {
+			float scale = COLLISION_CHECK_Z_OFFSET / (float) Math.sqrt(distSq);
+			nextX = origin.x + dx * scale;
+			nextY = origin.y + dy * scale;
+		}
 		if (origin.getX() != nextX || origin.getY() != nextY) {
 			CollisionResult closestCollision = getCollisions(origin, nextX, nextY, origin.getZ(), instanceId, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE).getClosestCollision();
 			if (closestCollision != null) { // obstacle found within 1m in target direction, return 0.5m offset position or origin of there's no ground
@@ -259,13 +261,8 @@ public class GeoMap extends Node {
 		int matId = terrain == null ? 0 : terrain.getTerrainMaterialAt(x, y);
 		if (matId > 0) {
 			CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
-			float zMax = z + 2;
-			float zMin = z - 2;
-			Vector3f origin = new Vector3f(x, y, zMax);
-			Vector3f target = new Vector3f(x, y, zMin);
-			target.subtractLocal(origin).normalizeLocal(); // convert to direction vector
-			Ray r = new Ray(origin, target);
-			r.setLimit(zMax - zMin);
+			Ray r = new Ray(new Vector3f(x, y, z + 2), DOWN);
+			r.setLimit(4);
 			terrain.collideAtOrigin(r, results);
 			CollisionResult terrainCollision = results.getClosestCollision();
 			if (terrainCollision == null)
@@ -361,8 +358,8 @@ public class GeoMap extends Node {
 		return getGeometries(getChildren());
 	}
 
-	private static Stream<Geometry> getGeometries(List<Spatial> spatials) {
-		return spatials.stream().mapMulti((child, consumer) -> {
+	private static Stream<Geometry> getGeometries(Spatial[] spatials) {
+		return Arrays.stream(spatials).mapMulti((child, consumer) -> {
 			if (child instanceof Geometry geometry)
 				consumer.accept(geometry);
 			else if (child instanceof Node node)

@@ -1,9 +1,9 @@
 package com.aionemu.gameserver.world.zone;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -25,7 +25,7 @@ public class ZoneInstance {
 
 	private final ZoneInfo template;
 	private final int mapId;
-	private final Map<Integer, Creature> creatures = new HashMap<>();
+	private final Set<Creature> creatures = ConcurrentHashMap.newKeySet();
 	private final List<ZoneHandler> handlers;
 	private boolean ignoreRegularNpcs = true;
 
@@ -64,7 +64,7 @@ public class ZoneInstance {
 	}
 
 	public synchronized boolean onEnter(Creature creature) {
-		if (creatures.putIfAbsent(creature.getObjectId(), creature) != null)
+		if (!creatures.add(creature))
 			return false;
 		creature.getController().onEnterZone(this);
 		for (ZoneHandler handler : handlers)
@@ -73,7 +73,7 @@ public class ZoneInstance {
 	}
 
 	public synchronized boolean onLeave(Creature creature) {
-		if (creatures.remove(creature.getObjectId()) == null)
+		if (!creatures.remove(creature))
 			return false;
 		creature.getController().onLeaveZone(this);
 		for (ZoneHandler handler : handlers)
@@ -82,7 +82,7 @@ public class ZoneInstance {
 	}
 
 	public boolean onDie(Creature attacker, Creature target) {
-		if (!creatures.containsKey(target.getObjectId()))
+		if (!creatures.contains(target))
 			return false;
 		for (ZoneHandler handler : handlers) {
 			if (handler instanceof AdvancedZoneHandler advancedZoneHandler) {
@@ -94,7 +94,7 @@ public class ZoneInstance {
 	}
 
 	public boolean isInsideCreature(Creature creature) {
-		return creatures.containsKey(creature.getObjectId());
+		return creatures.contains(creature);
 	}
 
 	public boolean isInsideCoordinate(float x, float y, float z) {
@@ -112,7 +112,7 @@ public class ZoneInstance {
 	}
 
 	public void forEach(Consumer<Creature> action) {
-		CollectionUtil.forEach(creatures.values(), action);
+		CollectionUtil.forEach(creatures, action);
 	}
 
 	public boolean isDominionZone() {

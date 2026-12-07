@@ -29,7 +29,7 @@ public class MapRegion {
 	private final WorldMapInstance parent;
 	private MapRegion[] neighboursIncludingSelf = { this };
 	private final ZoneInstance[] zonesSortedByTypeAndPriority;
-	private final Map<Integer, VisibleObject> objects = new ConcurrentHashMap<>();
+	private final Set<VisibleObject> objects = ConcurrentHashMap.newKeySet();
 	private int playerCount;
 	private boolean regionActive = false;
 	private volatile boolean deactivationPending = false;
@@ -49,7 +49,7 @@ public class MapRegion {
 		return parent;
 	}
 
-	public Map<Integer, VisibleObject> getObjects() {
+	public Set<VisibleObject> getObjects() {
 		return objects;
 	}
 
@@ -63,12 +63,12 @@ public class MapRegion {
 	}
 
 	void add(VisibleObject object) {
-		if (objects.put(object.getObjectId(), object) == null && object instanceof Player && incrementPlayerCount() == 1)
+		if (objects.add(object) && object instanceof Player && incrementPlayerCount() == 1)
 			activate();
 	}
 
 	void remove(VisibleObject object) {
-		if (objects.remove(object.getObjectId()) instanceof Player && decrementPlayerCount() == 0)
+		if (objects.remove(object) && object instanceof Player && decrementPlayerCount() == 0)
 			scheduleDeactivation();
 	}
 
@@ -125,7 +125,7 @@ public class MapRegion {
 	}
 
 	private void notifyCreatures(AIEventType event) {
-		for (VisibleObject visObject : objects.values()) {
+		for (VisibleObject visObject : objects) {
 			if (visObject instanceof Creature creature)
 				creature.getAi().onGeneralEvent(event);
 		}

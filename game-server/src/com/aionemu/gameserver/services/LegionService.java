@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.services;
 
-import java.nio.ByteBuffer;
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -48,6 +48,8 @@ public class LegionService {
 	private final Map<Integer, Legion> legionsById = new ConcurrentHashMap<>();
 	private final Map<Integer, LegionMember> legionMemberById = new ConcurrentHashMap<>();
 	private static final int MAX_LEGION_LEVEL = 8;
+	// the chunk size the client uploads emblems with, any size up to the packet limit is accepted
+	private static final int EMBLEM_DATA_CHUNK_SIZE = 7993;
 
 	private LegionRestrictions legionRestrictions = new LegionRestrictions();
 
@@ -600,36 +602,12 @@ public class LegionService {
 	}
 
 	public void sendEmblemData(Player player, LegionEmblem legionEmblem, int legionId, String legionName) {
-		int dataLength = legionEmblem.getCustomEmblemData() == null ? 0 : legionEmblem.getCustomEmblemData().length;
+		byte[] data = legionEmblem.getCustomEmblemData();
+		int dataLength = data == null ? 0 : data.length;
 		PacketSendUtility.sendPacket(player, new SM_LEGION_SEND_EMBLEM(legionId, legionEmblem, dataLength, legionName));
-		if (dataLength > 0) {
-			ByteBuffer buf = ByteBuffer.allocate(dataLength);
-			buf.put(legionEmblem.getCustomEmblemData()).position(0);
-			log.debug("legionEmblem size: {} bytes", buf.capacity());
-			int maxSize = 7993;
-			int currentSize;
-			byte[] bytes;
-			do {
-				log.debug("legionEmblem data position: {}", buf.position());
-				currentSize = buf.capacity() - buf.position();
-				log.debug("legionEmblem data remaining capacity: {} bytes", currentSize);
-
-				if (currentSize >= maxSize) {
-					bytes = new byte[maxSize];
-					for (int i = 0; i < maxSize; i++) {
-						bytes[i] = buf.get();
-					}
-					log.debug("legionEmblem data send size: {} bytes", bytes.length);
-					PacketSendUtility.sendPacket(player, new SM_LEGION_SEND_EMBLEM_DATA(maxSize, bytes));
-				} else {
-					bytes = new byte[currentSize];
-					for (int i = 0; i < currentSize; i++) {
-						bytes[i] = buf.get();
-					}
-					log.debug("legionEmblem data send size: {} bytes", bytes.length);
-					PacketSendUtility.sendPacket(player, new SM_LEGION_SEND_EMBLEM_DATA(currentSize, bytes));
-				}
-			} while (buf.capacity() != buf.position());
+		for (int offset = 0; offset < dataLength; offset += EMBLEM_DATA_CHUNK_SIZE) {
+			byte[] chunk = Arrays.copyOfRange(data, offset, Math.min(offset + EMBLEM_DATA_CHUNK_SIZE, dataLength));
+			PacketSendUtility.sendPacket(player, new SM_LEGION_SEND_EMBLEM_DATA(chunk.length, chunk));
 		}
 	}
 
@@ -1157,19 +1135,18 @@ public class LegionService {
 		} else if (!NameRestrictionService.isValidLegionName(name) || NameRestrictionService.isForbidden(name)) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_ERROR_WRONG_INPUT());
 			return false;
-		} else if (LegionDAO.isNameUsed(name)) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_ALREADY_EXIST());
-			return false;
 		} else if (legion.isDisbanding()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_CANT_FOR_DISPERSING_GUILD());
 			return false;
-		} else if (legionNameChangeTicketItemObjId != null) {
-			Item item = player.getInventory().getItemByObjId(legionNameChangeTicketItemObjId);
-			if (item == null || item.getItemId() != 169680000 && item.getItemId() != 169680001 || !player.getInventory().decreaseByObjectId(
-				legionNameChangeTicketItemObjId, 1)) {
-				AuditLogger.log(player, "tried to rename legion without coupon.");
-				return false;
-			}
+		} else if (legionNameChangeTicketItemObjId != null && !isLegionNameChangeTicket(player.getInventory().getItemByObjId(legionNameChangeTicketItemObjId))) {
+			AuditLogger.log(player, "tried to rename legion without a legion name change ticket");
+			return false;
+		} else if (LegionDAO.isNameUsed(name)) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_EDIT_GUILD_NAME_ALREADY_EXIST());
+			return false;
+		} else if (legionNameChangeTicketItemObjId != null && !player.getInventory().decreaseByObjectId(legionNameChangeTicketItemObjId, 1)) {
+			AuditLogger.log(player, "tried to rename legion without a legion name change ticket");
+			return false;
 		}
 		String oldName = legion.getName();
 		legion.setName(name);
@@ -1177,6 +1154,10 @@ public class LegionService {
 		addHistory(legion, oldName, LegionHistoryAction.LEGION_RENAME, name);
 		PacketSendUtility.broadcastToWorld(new SM_RENAME(legion, oldName)); // broadcast to world to update all keeps, member's tags, etc.
 		return true;
+	}
+
+	private static boolean isLegionNameChangeTicket(Item item) {
+		return item != null && (item.getItemId() == 169680000 || item.getItemId() == 169680001);
 	}
 
 	public void joinLegionDominion(Player player, int locId) {

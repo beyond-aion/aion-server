@@ -8,7 +8,6 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -38,10 +37,6 @@ public class CM_START_LOOT extends AionClientPacket {
 	 */
 	private int targetObjectId;
 	private Action action;
-
-	public CM_START_LOOT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

@@ -1,33 +1,21 @@
 package com.aionemu.chatserver.network.aion.clientpackets;
 
-import java.nio.ByteBuffer;
-
-import com.aionemu.chatserver.network.aion.AbstractClientPacket;
-import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionClientPacket;
 
 /**
  * @author Neon
  */
-public class CM_PLAYER_INFO extends AbstractClientPacket {
+public class CM_PLAYER_INFO extends AionClientPacket {
 
 	@SuppressWarnings("unused")
 	private int classId, level;
 	@SuppressWarnings("unused")
 	private byte[] unk;
 
-	/**
-	 * Client sends this after authentication and after each teleport.
-	 */
-	public CM_PLAYER_INFO(ByteBuffer buf, AionConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
-
 	@Override
 	protected void readImpl() {
+		classId = readD();
 		readC(); // 0
-		readH(); // 0
-		classId = readUC();
-		readD(); // 0
 		level = readD();
 		unk = readB(135);
 	}

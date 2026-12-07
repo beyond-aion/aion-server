@@ -1,13 +1,10 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * @author ATracer
@@ -19,10 +16,6 @@ public class CM_UI_SETTINGS extends AionClientPacket {
 	private byte[] data;
 	@SuppressWarnings("unused")
 	private int size;
-
-	public CM_UI_SETTINGS(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

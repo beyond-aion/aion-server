@@ -1,22 +1,22 @@
 package com.aionemu.chatserver.network.aion.serverpackets;
 
-import com.aionemu.chatserver.network.aion.AbstractServerPacket;
 import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionServerPacket;
 
 /**
  * @author ginho1
  */
-public class SM_CHAT_INI extends AbstractServerPacket {
+public class SM_CHAT_INI extends AionServerPacket {
 
-	public SM_CHAT_INI() {
-		super(0x31);
+	private final int msgIndex;
+
+	public SM_CHAT_INI(int msgIndex) {
+		this.msgIndex = msgIndex;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection connection) {
-		writeC(getOpCode());
-		writeC(0x40);
-		writeD(0x02);
-		writeH(0x00);
+		writeD(msgIndex);
+		writeH(0); // result: 0 = ok, 3 = unsupported version
 	}
 }

@@ -1,29 +1,26 @@
 package com.aionemu.chatserver.network.aion.serverpackets;
 
 import com.aionemu.chatserver.model.channel.Channel;
-import com.aionemu.chatserver.network.aion.AbstractServerPacket;
 import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionServerPacket;
 
 /**
  * @author ATracer
  */
-public class SM_CHANNEL_RESPONSE extends AbstractServerPacket {
+public class SM_CHANNEL_RESPONSE extends AionServerPacket {
 
 	private final int channelId;
 	private final int channelRequestId;
 
 	public SM_CHANNEL_RESPONSE(Channel channel, int channelRequestId) {
-		super(0x11);
 		this.channelId = channel.getChannelId();
 		this.channelRequestId = channelRequestId;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection connection) {
-		writeC(getOpCode());
-		writeC(0x40);
 		writeD(channelRequestId);
-		writeH(0x00);
+		writeH(0); // result
 		writeD(channelId);
 	}
 }

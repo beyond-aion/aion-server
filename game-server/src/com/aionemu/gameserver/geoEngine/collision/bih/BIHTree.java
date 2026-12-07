@@ -32,207 +32,379 @@
 
 package com.aionemu.gameserver.geoEngine.collision.bih;
 
-import static java.lang.Math.max;
+import static java.lang.Math.*;
+
+import java.util.Arrays;
 
 import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
-import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
+import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
-import com.aionemu.gameserver.geoEngine.math.FastMath;
-import com.aionemu.gameserver.geoEngine.math.Matrix4f;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
-import com.aionemu.gameserver.geoEngine.scene.CollisionData;
+import com.aionemu.gameserver.geoEngine.scene.Geometry;
 import com.aionemu.gameserver.geoEngine.scene.Mesh;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
-public class BIHTree implements CollisionData {
+public class BIHTree {
 
-    public static final int MAX_TREE_DEPTH     = 100;
-    public static final int MAX_TRIS_PER_NODE  = 21;
+	public static final int MAX_TREE_DEPTH = 100;
+	public static final int MAX_TRIS_PER_NODE = 21;
+	private static final int NODE_STRIDE = 3;
+	private static final int LEAF_AXIS = 3;
 
-    private BIHNode root;
-    private final Mesh mesh;
+	/**
+	 * Flat DFS-preorder representation of the BIH tree (3 ints per node):
+	 * - Internal node: [0] = (rightChildOffset << 2) | axis (0..2), [1] = floatBits(leftPlane), [2] = floatBits(rightPlane); left child is at offset + 3.
+	 * - Leaf node: [0] = 3, [1] = leftIndex, [2] = rightIndex.
+	 */
+	private int[] nodes;
+	private final Mesh mesh;
 
-    public BIHTree(Mesh mesh){
-        this.mesh = mesh;
-    }
+	public BIHTree(Mesh mesh) {
+		this.mesh = mesh;
+	}
 
-    public void construct(){
-        int numTris = mesh.getTriangleCount();
-        root = createNode(0, numTris-1, (BoundingBox) mesh.getBound(), 0);
-    }
+	public void construct() {
+		int numTris = mesh.getTriangleCount();
+		NodeBuilder builder = new NodeBuilder(max(NODE_STRIDE, (numTris / 6) * NODE_STRIDE));
+		createNode(0, numTris - 1, (BoundingBox) mesh.getBound(), 0, builder);
+		nodes = builder.toArray();
+	}
 
-    private BoundingBox createBox(int l, int r) {
-        TempVars vars = TempVars.get();
-        Vector3f min = vars.vect1.set(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY);
-        Vector3f max = vars.vect2.set(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY);
+	private static final class NodeBuilder {
 
-        Vector3f v1 = vars.vect3, v2 = vars.vect4, v3 = vars.vect5;
+		int[] data;
+		int size;
 
-        for (int i = l; i <= r; i++) {
-            getTriangle(i, v1,v2,v3);
-            BoundingBox.checkMinMax(min, max, v1);
-            BoundingBox.checkMinMax(min, max, v2);
-            BoundingBox.checkMinMax(min, max, v3);
-        }
+		NodeBuilder(int initialCapacity) {
+			data = new int[initialCapacity];
+		}
 
-        BoundingBox bbox = new BoundingBox(min,max);
-        vars.release();
-        return bbox;
-    }
+		int allocNode() {
+			int offset = size;
+			int nextSize = offset + NODE_STRIDE;
+			if (nextSize > data.length)
+				data = Arrays.copyOf(data, max(nextSize, data.length + (data.length >> 1)));
+			size = nextSize;
+			return offset;
+		}
 
-    private int sortTriangles(int l, int r, float split, int axis) {
-        int pivot = l;
-        int j = r;
+		int[] toArray() {
+			return size == data.length ? data : Arrays.copyOf(data, size);
+		}
+	}
 
-        TempVars vars = TempVars.get();
-        Vector3f v1 = vars.vect1, v2 = vars.vect2, v3 = vars.vect3;
+	private BoundingBox createBox(int l, int r) {
+		TempVars vars = TempVars.get();
+		Vector3f min = vars.vect1.set(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY);
+		Vector3f max = vars.vect2.set(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY);
 
-        while (pivot <= j){
-            getTriangle(pivot, v1, v2, v3);
-            v1.addLocal(v2).addLocal(v3).multLocal(FastMath.ONE_THIRD);
-            if (v1.get(axis) > split){
-                mesh.swapTriangles(pivot, j);
-                --j;
-            } else {
-                ++pivot;
-            }
-        }
+		Vector3f v1 = vars.vect3, v2 = vars.vect4, v3 = vars.vect5;
 
-        vars.release();
-        pivot = (pivot == l && j < pivot) ? j : pivot;
-        return pivot;
-    }
+		for (int i = l; i <= r; i++) {
+			mesh.getTriangle(i, v1, v2, v3);
+			BoundingBox.checkMinMax(min, max, v1);
+			BoundingBox.checkMinMax(min, max, v2);
+			BoundingBox.checkMinMax(min, max, v3);
+		}
 
-    private void setMinMax(BoundingBox bbox, boolean doMin, int axis, float value){
-        Vector3f min = bbox.getMin(null);
-        Vector3f max = bbox.getMax(null);
+		BoundingBox bbox = new BoundingBox(min, max);
+		vars.release();
+		return bbox;
+	}
 
-        if (doMin)
-            min.set(axis, value);
-        else
-            max.set(axis, value);
+	private int sortTriangles(int l, int r, float split, int axis) {
+		int pivot = l;
+		int j = r;
 
-        bbox.setMinMax(min, max);
-    }
+		TempVars vars = TempVars.get();
+		Vector3f v1 = vars.vect1, v2 = vars.vect2, v3 = vars.vect3;
 
-    private float getMinMax(BoundingBox bbox, boolean doMin, int axis){
-        if (doMin)
-            return bbox.getMin(null).get(axis);
-        else
-            return bbox.getMax(null).get(axis);
-    }
+		while (pivot <= j) {
+			mesh.getTriangle(pivot, v1, v2, v3);
+			v1.addLocal(v2).addLocal(v3).multLocal(1f / 3f);
+			if (v1.get(axis) > split) {
+				mesh.swapTriangles(pivot, j);
+				--j;
+			} else {
+				++pivot;
+			}
+		}
 
-    private BIHNode createNode(int l, int r, BoundingBox nodeBbox, int depth) {
-        if ((r - l) < MAX_TRIS_PER_NODE || depth > MAX_TREE_DEPTH){
-            return new BIHNode(l, r);
-        }
-        
-        BoundingBox currentBox = nodeBbox == mesh.getBound() ? nodeBbox : createBox(l, r);
+		vars.release();
+		pivot = (pivot == l && j < pivot) ? j : pivot;
+		return pivot;
+	}
 
-        Vector3f exteriorExt = nodeBbox.getExtent(null);
-        Vector3f interiorExt = currentBox.getExtent(null);
-        exteriorExt.subtractLocal(interiorExt);
+	private void setMinMax(BoundingBox bbox, boolean doMin, int axis, float value) {
+		Vector3f min = bbox.getMin(null);
+		Vector3f max = bbox.getMax(null);
 
-        int axis = 0;
-        if (exteriorExt.x > exteriorExt.y){
-            if (exteriorExt.x > exteriorExt.z)
-                axis = 0;
-            else
-                axis = 2;
-        }else{
-            if (exteriorExt.y > exteriorExt.z)
-                axis = 1;
-            else
-                axis = 2;
-        }
-        if (exteriorExt.equals(Vector3f.ZERO))
-            axis = 0;
+		if (doMin)
+			min.set(axis, value);
+		else
+			max.set(axis, value);
 
-        float split = currentBox.getCenter().get(axis);
-        int pivot = sortTriangles(l, r, split, axis);
-        if (pivot == l || pivot == r)
-            pivot = (r + l) / 2;
+		bbox.setMinMax(min, max);
+	}
 
-        //If one of the partitions is empty, continue with recursion: same level but different bbox
-        if (pivot < l){
-            //Only right
-            BoundingBox rbbox = new BoundingBox(currentBox);
-            setMinMax(rbbox, true, axis, split);
-            return createNode(l, r, rbbox, depth+1);
-        }else if (pivot > r){
-            //Only left
-            BoundingBox lbbox = new BoundingBox(currentBox);
-            setMinMax(lbbox, false, axis, split);
-            return createNode(l, r, lbbox, depth+1);
-        }else{
-            //Build the node
-            BIHNode node = new BIHNode(axis);
+	private float getMinMax(BoundingBox bbox, boolean doMin, int axis) {
+		if (doMin)
+			return bbox.getMin(null).get(axis);
+		else
+			return bbox.getMax(null).get(axis);
+	}
 
-            //Left child
-            BoundingBox lbbox = new BoundingBox(currentBox);
-            setMinMax(lbbox, false, axis, split);
+	private void createNode(int l, int r, BoundingBox nodeBbox, int depth, NodeBuilder builder) {
+		if ((r - l) < MAX_TRIS_PER_NODE || depth > MAX_TREE_DEPTH) {
+			int offset = builder.allocNode();
+			builder.data[offset] = LEAF_AXIS;
+			builder.data[offset + 1] = l;
+			builder.data[offset + 2] = r;
+			return;
+		}
 
-            //The left node right border is the plane most right
-            node.setLeftPlane( getMinMax(createBox(l, max(l, pivot - 1)), false, axis) );
-            node.setLeftChild( createNode(l, max(l, pivot - 1), lbbox, depth+1) ); //Recursive call
+		BoundingBox currentBox = nodeBbox == mesh.getBound() ? nodeBbox : createBox(l, r);
 
-            //Right Child
-            BoundingBox rbbox = new BoundingBox(currentBox);
-            setMinMax(rbbox, true, axis, split);
-            //The right node left border is the plane most left
-            node.setRightPlane( getMinMax(createBox(pivot, r), true, axis) );
-            node.setRightChild( createNode(pivot, r, rbbox, depth+1) ); //Recursive call
+		Vector3f exteriorExt = nodeBbox.getExtent(null);
+		Vector3f interiorExt = currentBox.getExtent(null);
+		exteriorExt.subtractLocal(interiorExt);
 
-            return node;
-        }
-    }
+		int axis = 0;
+		if (exteriorExt.x > exteriorExt.y) {
+			if (exteriorExt.x > exteriorExt.z)
+				axis = 0;
+			else
+				axis = 2;
+		} else {
+			if (exteriorExt.y > exteriorExt.z)
+				axis = 1;
+			else
+				axis = 2;
+		}
+		if (exteriorExt.equals(Vector3f.ZERO))
+			axis = 0;
 
-    public void getTriangle(int index, Vector3f v1, Vector3f v2, Vector3f v3){
-        mesh.getTriangle(index, v1, v2, v3);
-    }
+		float split = switch (axis) {
+			case 0 -> currentBox.getCenterX();
+			case 1 -> currentBox.getCenterY();
+			default -> currentBox.getCenterZ();
+		};
+		int pivot = sortTriangles(l, r, split, axis);
+		if (pivot == l || pivot == r)
+			pivot = (r + l) / 2;
 
-    private int collideWithRay(Ray r,
-                               Matrix4f worldMatrix,
-                               BoundingVolume worldBound,
-                               CollisionResults results){
+		// If one of the partitions is empty, continue with recursion: same level but different bbox
+		if (pivot < l) {
+			// Only right
+			BoundingBox rbbox = new BoundingBox(currentBox);
+			setMinMax(rbbox, true, axis, split);
+			createNode(l, r, rbbox, depth + 1, builder);
+		} else if (pivot > r) {
+			// Only left
+			BoundingBox lbbox = new BoundingBox(currentBox);
+			setMinMax(lbbox, false, axis, split);
+			createNode(l, r, lbbox, depth + 1, builder);
+		} else {
+			// Build the node
+			int offset = builder.allocNode();
 
-        CollisionResults wbCollisions = new CollisionResults(results.getIntentions(), results.getInstanceId(), results.isOnlyFirst());
-        worldBound.collideWith(r, wbCollisions);
-        int collisions = 0;
-        // if worldBound contains ray origin and there are no collisions it means ray starts and ends inside worldBound
-        if (wbCollisions.size() > 0 || worldBound.contains(r.getOrigin())) {
-            float tMin = 0;
-            float tMax = r.getLimit();
-            if (wbCollisions.size() > 0) {
-                tMin = wbCollisions.getClosestCollision().getDistance();
-                tMax = wbCollisions.getFarthestCollision().getDistance();
-                if (tMax <= 0)
-                    tMax = Float.POSITIVE_INFINITY;
-                else if (tMin == tMax)
-                    tMin = 0;
+			// Left child (immediately follows at offset + NODE_STRIDE)
+			BoundingBox lbbox = new BoundingBox(currentBox);
+			setMinMax(lbbox, false, axis, split);
+			float leftPlane = getMinMax(createBox(l, max(l, pivot - 1)), false, axis);
+			builder.data[offset + 1] = Float.floatToRawIntBits(leftPlane);
+			createNode(l, max(l, pivot - 1), lbbox, depth + 1, builder);
 
-                if (tMin <= 0)
-                    tMin = 0;
+			// Right child
+			int rightOffset = builder.size;
+			builder.data[offset] = (rightOffset << 2) | axis;
+			BoundingBox rbbox = new BoundingBox(currentBox);
+			setMinMax(rbbox, true, axis, split);
+			float rightPlane = getMinMax(createBox(pivot, r), true, axis);
+			builder.data[offset + 2] = Float.floatToRawIntBits(rightPlane);
+			createNode(pivot, r, rbbox, depth + 1, builder);
+		}
+	}
 
-                if (r.getLimit() < Float.POSITIVE_INFINITY)
-                    tMax = Math.min(tMax, r.getLimit());
-            }
+	public static int collideLeaf(Mesh mesh, Collidable other, Geometry geometry, CollisionResults results) {
+		if (other instanceof Ray ray) {
+			int numTris = mesh.getTriangleCount();
+			if (numTris == 0)
+				return 0;
+			TempVars vars = TempVars.get();
+			geometry.worldToLocalRay(ray, vars.vect1, vars.vect2);
+			vars.vect2.normalizeLocal();
+			int cols = intersectTriangles(mesh, ray, geometry, vars.vect1, vars.vect2, 0, numTris - 1, vars.vect3, vars.vect4, vars.vect5, vars.vect6, results);
+			vars.release();
+			return cols;
+		}
+		throw new UnsupportedCollisionException();
+	}
 
-//          collisions += root.intersectBrute(r, worldMatrix, this, tMin, tMax, results);
-            collisions += root.intersectWhere(r, worldMatrix, this, tMin, tMax, results);
-        }
-        return collisions;
-    }
+	private int collideWithRay(Ray r, Geometry geometry, CollisionResults results) {
+		CollisionResults wbCollisions = new CollisionResults(results.getIntentions(), results.getInstanceId(), results.isOnlyFirst());
+		geometry.getWorldBound().collideWith(r, wbCollisions);
+		int collisions = 0;
+		// if worldBound contains ray origin and there are no collisions it means ray starts and ends inside worldBound
+		if (wbCollisions.size() > 0 || geometry.getWorldBound().contains(r.getOrigin())) {
+			float tMin = 0;
+			float tMax = r.getLimit();
+			if (wbCollisions.size() > 0) {
+				tMin = wbCollisions.getClosestCollision().getDistance();
+				tMax = wbCollisions.getFarthestCollision().getDistance();
+				if (tMax <= 0)
+					tMax = Float.POSITIVE_INFINITY;
+				else if (tMin == tMax)
+					tMin = 0;
 
-    @Override
-		public int collideWith(Collidable other, Matrix4f worldMatrix, BoundingVolume worldBound, CollisionResults results) {
-        if (other instanceof Ray ray) {
-            return collideWithRay(ray, worldMatrix, worldBound, results);
-        }
-        throw new UnsupportedCollisionException();
-    }
+				if (tMin <= 0)
+					tMin = 0;
+
+				if (r.getLimit() < Float.POSITIVE_INFINITY)
+					tMax = Math.min(tMax, r.getLimit());
+			}
+
+			collisions += intersectWhere(r, geometry, tMin, tMax, results);
+		}
+		return collisions;
+	}
+
+	private int intersectWhere(Ray r, Geometry geometry, float sceneMin, float sceneMax, CollisionResults results) {
+		TempVars vars = TempVars.get();
+		int[] stackNodes = vars.bihStackNodes;
+		float[] stackMin = vars.bihStackMin;
+		float[] stackMax = vars.bihStackMax;
+
+		Vector3f localOrigin = vars.vect1;
+		Vector3f localDirection = vars.vect2;
+		geometry.worldToLocalRay(r, localOrigin, localDirection);
+
+		float[] origins = vars.bihOrigins;
+		origins[0] = localOrigin.x;
+		origins[1] = localOrigin.y;
+		origins[2] = localOrigin.z;
+		float[] invDirections = vars.bihInvDirections;
+		invDirections[0] = 1f / localDirection.x;
+		invDirections[1] = 1f / localDirection.y;
+		invDirections[2] = 1f / localDirection.z;
+
+		localDirection.normalizeLocal();
+
+		Vector3f v1 = vars.vect3, v2 = vars.vect4, v3 = vars.vect5;
+		int cols = 0;
+
+		int[] nodes = this.nodes;
+		stackNodes[0] = 0;
+		stackMin[0] = sceneMin;
+		stackMax[0] = sceneMax;
+		int sp = 1;
+		stackloop:
+		while (sp > 0) {
+			sp--;
+			int node = stackNodes[sp];
+			float tMin = stackMin[sp];
+			float tMax = stackMax[sp];
+
+			if (tMax < tMin)
+				continue;
+
+			int header = nodes[node];
+			int a = header & 3;
+			while (a != LEAF_AXIS) {
+				// find the origin and direction value for the given axis
+				float origin = origins[a];
+				float invDirection = invDirections[a];
+
+				float tNearSplit = (Float.intBitsToFloat(nodes[node + 1]) - origin) * invDirection;
+				float tFarSplit = (Float.intBitsToFloat(nodes[node + 2]) - origin) * invDirection;
+				int nearNode = node + NODE_STRIDE;
+				int farNode = header >>> 2;
+
+				if (invDirection < 0) {
+					float tmpSplit = tNearSplit;
+					tNearSplit = tFarSplit;
+					tFarSplit = tmpSplit;
+
+					int tmpNode = nearNode;
+					nearNode = farNode;
+					farNode = tmpNode;
+				}
+
+				if (tMin > tNearSplit && tMax < tFarSplit) {
+					continue stackloop;
+				}
+
+				if (tMin > tNearSplit) {
+					tMin = max(tMin, tFarSplit);
+					node = farNode;
+				} else if (tMax < tFarSplit) {
+					tMax = min(tMax, tNearSplit);
+					node = nearNode;
+				} else {
+					stackNodes[sp] = farNode;
+					stackMin[sp] = max(tMin, tFarSplit);
+					stackMax[sp] = tMax;
+					sp++;
+					tMax = min(tMax, tNearSplit);
+					node = nearNode;
+				}
+
+				header = nodes[node];
+				a = header & 3;
+			}
+
+			// a leaf
+			cols += intersectTriangles(mesh, r, geometry, localOrigin, localDirection, nodes[node + 1], nodes[node + 2], v1, v2, v3, vars.vect6, results);
+			if (cols > 0 && results.isOnlyFirst())
+				break;
+		}
+		vars.release();
+		return cols;
+	}
+
+	private static int intersectTriangles(Mesh mesh, Ray r, Geometry geometry, Vector3f localOrigin, Vector3f localDirection, int leftIndex,
+		int rightIndex, Vector3f v1, Vector3f v2, Vector3f v3, Vector3f tempContactPoint, CollisionResults results) {
+		int cols = 0;
+		for (int i = leftIndex; i <= rightIndex; i++) {
+			mesh.getTriangle(i, v1, v2, v3);
+
+			float t = Ray.intersects(localOrigin, localDirection, v1, v2, v3);
+			if (!Float.isInfinite(t)) {
+				geometry.transformPoint(v1, v1);
+				geometry.transformPoint(v2, v2);
+				geometry.transformPoint(v3, v3);
+				t = r.intersects(v1, v2, v3);
+				if (Float.isInfinite(t))
+					continue;
+
+				tempContactPoint.set(r.getDirection()).multLocal(t).addLocal(r.getOrigin());
+				float worldSpaceDist = r.getOrigin().distance(tempContactPoint);
+				// fix invisible walls
+				if (!(worldSpaceDist <= r.limit)) // inverted check to catch Infinity/NaN as well
+					continue;
+				Vector3f planeNormal = CollisionResult.upwardNormal(v1, v2, v3);
+				if (results.shouldInvalidateSlopingSurface()) {
+					double elevationAngleRad = Math.acos(Math.min(planeNormal.z, 1f));
+					if (elevationAngleRad > results.getSlopingSurfaceAngleRad())
+						tempContactPoint.setZ(Float.NaN);
+				}
+				results.addCollision(new CollisionResult(new Vector3f(tempContactPoint), worldSpaceDist, planeNormal));
+				cols++;
+				if (results.isOnlyFirst())
+					break;
+			}
+		}
+		return cols;
+	}
+
+	public int collideWith(Collidable other, Geometry geometry, CollisionResults results) {
+		if (other instanceof Ray ray) {
+			return collideWithRay(ray, geometry, results);
+		}
+		throw new UnsupportedCollisionException();
+	}
 
 }

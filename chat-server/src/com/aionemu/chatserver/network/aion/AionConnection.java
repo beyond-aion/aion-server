@@ -1,26 +1,25 @@
 package com.aionemu.chatserver.network.aion;
 
-import java.nio.ByteBuffer;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.chatserver.configs.network.NetworkConfig;
 import com.aionemu.chatserver.model.ChatClient;
+import com.aionemu.chatserver.service.BroadcastService;
 import com.aionemu.commons.network.netty.NettyConnection;
 import com.aionemu.commons.network.packet.BaseClientPacket;
 
+import io.netty.buffer.ByteBuf;
 import io.netty.channel.Channel;
 import io.netty.util.concurrent.EventExecutor;
 
 /**
  * Connection of an Aion game client to the chat server.
  */
-public class AionConnection extends NettyConnection<AbstractServerPacket> {
+public class AionConnection extends NettyConnection<AionServerPacket, AionConnection.State> {
 
 	private static final Logger log = LoggerFactory.getLogger(AionConnection.class);
 
-	private volatile State state = State.CONNECTED;
 	private volatile ChatClient chatClient;
 
 	public enum State {
@@ -29,22 +28,20 @@ public class AionConnection extends NettyConnection<AbstractServerPacket> {
 	}
 
 	public AionConnection(Channel channel, EventExecutor packetExecutor) {
-		super(channel, packetExecutor);
+		super(channel, packetExecutor, State.CONNECTED);
 	}
 
 	@Override
-	protected BaseClientPacket<?> createPacket(ByteBuffer data) {
-		return ClientPacketHandler.handle(data, this);
-	}
-
-	@Override
-	protected void writePacket(AbstractServerPacket packet, ByteBuffer buffer) {
-		packet.write(this, buffer);
+	protected BaseClientPacket<?> createPacket(ByteBuf data) {
+		BaseClientPacket<?> packet = ClientPacketHandler.handle(data, this);
+		if (packet == null && getState() == State.CONNECTED) // the chat client sends nothing else before the login, so it's not one
+			getChannel().close();
+		return packet;
 	}
 
 	@Override
 	protected boolean isAuthenticated() {
-		return state == State.AUTHED;
+		return getState() == State.AUTHED;
 	}
 
 	@Override
@@ -75,14 +72,13 @@ public class AionConnection extends NettyConnection<AbstractServerPacket> {
 	@Override
 	protected void onDisconnect() {
 		log.info("Client disconnected: {}", this);
-	}
-
-	public State getState() {
-		return state;
-	}
-
-	public void setState(State state) {
-		this.state = state;
+		ChatClient chatClient = this.chatClient;
+		if (chatClient != null) {
+			synchronized (chatClient) { // see ChatService.registerPlayerConnection
+				if (chatClient.getConnection() == this) // unless the character has logged in again with a newer connection
+					BroadcastService.getInstance().removeClient(chatClient);
+			}
+		}
 	}
 
 	public ChatClient getChatClient() {

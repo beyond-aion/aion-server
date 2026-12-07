@@ -2,16 +2,12 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
 import com.aionemu.gameserver.GameServer;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.craft.CraftService;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
@@ -25,10 +21,6 @@ public class CM_CRAFT extends AionClientPacket {
 	private int targetObjId;
 	private int craftType;
 	private Map<Integer, Long> materialsData = new HashMap<>();
-
-	public CM_CRAFT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {
