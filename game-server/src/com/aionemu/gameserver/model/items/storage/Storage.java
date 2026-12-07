@@ -439,7 +439,9 @@ public abstract class Storage implements IStorage {
 		}
 		if (sale == null)
 			return false;
-		if (sale.removed())
+		if (sale.deleted())
+			source.onDeleted(item, ItemDeleteType.USE, seller);
+		else if (sale.removed())
 			source.onMovedOut(item, seller, ItemDeleteType.USE);
 		else
 			ItemPacketService.sendItemPacket(seller, source.storageType, item, ItemUpdateType.DEC_ITEM_USE);
@@ -452,7 +454,13 @@ public abstract class Storage implements IStorage {
 		return true;
 	}
 
-	private record PrivateSale(Item delivered, List<Item> updatedStacks, boolean removed, Item previousKinah, long oldBalance) {
+	/**
+	 * @param removed
+	 *          The source item left the seller's cube.
+	 * @param deleted
+	 *          Its database row was deleted too: the buyer got the count on his own stacks instead of the item itself.
+	 */
+	private record PrivateSale(Item delivered, List<Item> updatedStacks, boolean removed, boolean deleted, Item previousKinah, long oldBalance) {
 	}
 
 	private PrivateSale storePrivateSale(Player seller, Player buyer, Item item, long count, long price) {
@@ -531,7 +539,7 @@ public abstract class Storage implements IStorage {
 			destination.itemStorage.putItem(delivered);
 			ExpireTimerTask.getInstance().registerExpirable(delivered, buyer);
 		}
-		return new PrivateSale(delivered, List.copyOf(changedStacks.keySet()), removed, previousKinah, sellerBalance);
+		return new PrivateSale(delivered, List.copyOf(changedStacks.keySet()), removed, stackSale && removed, previousKinah, sellerBalance);
 	}
 
 	private long mergeStoreStackLocked(Item item, long count, Map<Item, Long> changedStacks) {
