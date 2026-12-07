@@ -1,7 +1,9 @@
 package com.aionemu.gameserver.services;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -143,7 +145,15 @@ public class PrivateStoreService {
 			if (boughtItems == null || boughtItems.isEmpty())
 				return; // Invalid items found or store was empty
 
-			if (buyer.getInventory().getFreeSlots() < boughtItems.size()) {
+			Map<Item, Long> counts = new LinkedHashMap<>();
+			for (TradePSItem boughtItem : boughtItems) { // the stack may be gone since the snapshot
+				Item item = seller.getInventory().getItemByObjId(boughtItem.getItemObjId());
+				if (item == null || item.getItemCount() < boughtItem.getCount())
+					return;
+				counts.put(item, boughtItem.getCount());
+			}
+
+			if (!buyer.getInventory().canStore(counts)) {
 				PacketSendUtility.sendPacket(buyer, SM_SYSTEM_MESSAGE.STR_MSG_DICE_INVEN_ERROR());
 				return;
 			}
@@ -160,12 +170,6 @@ public class PrivateStoreService {
 			if (price < 0) { // Kinah dupe
 				AuditLogger.log(buyer, "tried to buy item with negative kinah price from private store");
 				return;
-			}
-
-			for (TradePSItem boughtItem : boughtItems) { // the stack may be gone since the snapshot
-				Item item = seller.getInventory().getItemByObjId(boughtItem.getItemObjId());
-				if (item == null || item.getItemCount() < boughtItem.getCount())
-					return;
 			}
 
 			if (buyer.getInventory().getKinah() < price)

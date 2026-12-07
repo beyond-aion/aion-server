@@ -77,7 +77,7 @@ public class RepurchaseService {
 				Item item = remaining.stream().filter(candidate -> candidate.getObjectId() == itemObjectId).findAny().orElse(null);
 				if (item == null)
 					continue;
-				if (inventory.isFull(item.getItemTemplate().getExtraInventoryId())) {
+				if (!inventory.canStore(item, item.getItemCount())) {
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DICE_INVEN_ERROR());
 					break;
 				}

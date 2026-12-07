@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.model.items.storage;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +16,7 @@ import com.aionemu.gameserver.dao.InventoryDAO;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
+import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.item.ItemFactory;
@@ -381,7 +383,7 @@ public abstract class Storage implements IStorage {
 		synchronized (this) {
 			oldBalance = getKinah();
 			if (price < 0 || oldBalance < price || item.getItemLocation() != StorageType.REPURCHASE.getId()
-				|| getItemByObjId(item.getObjectId()) != null || isFull(item.getItemTemplate().getExtraInventoryId()))
+				|| getItemByObjId(item.getObjectId()) != null || !canStore(item, oldCount))
 				return false;
 
 			long remaining = item.getItemTemplate().isStackable() ? mergeStoreStackLocked(item, oldCount, changedStacks) : oldCount;
@@ -467,7 +469,7 @@ public abstract class Storage implements IStorage {
 		Storage destination = buyer.getInventory();
 		long buyerBalance = destination.getKinah();
 		long oldCount = item.getItemCount();
-		if (count <= 0 || price < 0 || buyerBalance < price || destination.isFull(item.getItemTemplate().getExtraInventoryId())
+		if (count <= 0 || price < 0 || buyerBalance < price || !destination.canStore(item, count)
 			|| destination.getItemByObjId(item.getObjectId()) != null || getItemByObjId(item.getObjectId()) != item || count > oldCount)
 			return null;
 
@@ -708,6 +710,45 @@ public abstract class Storage implements IStorage {
 			return isFullSpecialCube();
 		}
 		return isFull();
+	}
+
+	public boolean canStore(Item item, long count) {
+		return canStore(Map.of(item, count));
+	}
+
+	/**
+	 * Purchases top up the incomplete stacks of the same item first (see {@link #mergeStoreStackLocked}), so a full cube can still take them.
+	 * 
+	 * @param counts
+	 *          Items to store and their counts, in the order they will be stored.
+	 * @return True if the free slots of each cube suffice for what the stacks cannot take.
+	 */
+	public synchronized boolean canStore(Map<Item, Long> counts) {
+		Map<Integer, Long> stackRoom = new HashMap<>();
+		Map<Integer, Integer> neededSlots = new HashMap<>();
+		for (Map.Entry<Item, Long> entry : counts.entrySet()) {
+			ItemTemplate template = entry.getKey().getItemTemplate();
+			long count = entry.getValue();
+			if (template.isStackable()) {
+				long room = stackRoom.computeIfAbsent(template.getTemplateId(), this::getStackRoom);
+				long rest = count - Math.min(count, room);
+				room -= count - rest;
+				if (rest > 0)
+					room += Math.max(0, template.getMaxStackCount() - rest); // the new stack takes later purchases of the same item
+				stackRoom.put(template.getTemplateId(), room);
+				if (rest == 0)
+					continue;
+			}
+			neededSlots.merge(template.getExtraInventoryId() > 0 ? 1 : 0, 1, Integer::sum);
+		}
+		return neededSlots.entrySet().stream().allMatch(e -> getFreeSlots(e.getKey()) >= e.getValue());
+	}
+
+	private long getStackRoom(int itemId) {
+		long room = 0;
+		for (Item stack : itemStorage.getItemsById(itemId))
+			room += Math.max(0, stack.getItemTemplate().getMaxStackCount() - stack.getItemCount());
+		return room;
 	}
 
 	public int getFreeSlots(int inventory) {
