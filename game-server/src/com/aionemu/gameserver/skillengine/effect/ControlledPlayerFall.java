@@ -259,7 +259,8 @@ final class ControlledPlayerFall {
 	}
 
 	/**
-	 * Looks for an edge the bottom of his cylinder rests on: ground within its radius, between the given heights.
+	 * Looks for an edge the bottom of his cylinder rests on: ground within its radius, between the given heights. Only ground he could stand on
+	 * counts: a face too steep for that is the wall below an edge or a cliff, and the client lets him drop past it instead of holding him on it.
 	 *
 	 * @return The height of the highest such ground, or {@link Float#NaN} if there is none.
 	 */
@@ -272,11 +273,22 @@ final class ControlledPlayerFall {
 				float x = player.getX() + (float) Math.cos(angle) * distance;
 				float y = player.getY() + (float) Math.sin(angle) * distance;
 				float z = geo.getZ(player.getWorldId(), x, y, zMax, zMin, player.getInstanceId());
-				if (!Float.isNaN(z) && (Float.isNaN(ledgeZ) || z > ledgeZ))
+				if (!Float.isNaN(z) && (Float.isNaN(ledgeZ) || z > ledgeZ) && isStandable(x, y, zMax, zMin))
 					ledgeZ = z;
 			}
 		}
 		return ledgeZ;
+	}
+
+	/**
+	 * @return True if the face the ray between the given heights hits first is no steeper than {@link PlayableMoveController#MAX_STANDING_SLOPE}.
+	 */
+	private boolean isStandable(float x, float y, float zMax, float zMin) {
+		Vector3f normal = GeoService.getInstance().getSurfaceNormal(player.getWorldId(), x, y, zMax, zMin, player.getInstanceId());
+		if (normal == null || normal.getZ() <= 0)
+			return false;
+		float horizontal = (float) Math.sqrt(normal.getX() * normal.getX() + normal.getY() * normal.getY());
+		return horizontal / normal.getZ() <= PlayableMoveController.MAX_STANDING_SLOPE;
 	}
 
 	/**
