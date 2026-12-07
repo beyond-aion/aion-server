@@ -385,8 +385,9 @@ public class GeoMap extends Node {
 	/**
 	 * Fortress shields (11, 13) and the abyss start area and core fields (14-16) are shells around a volume. They act when something passes through
 	 * them (see {@link #findPassByMaterialGeometry}), not as surfaces to stand on, so they neither provide nor shadow a surface material.<br>
-	 * Retail's surface lookup doesn't skip them, so standing within 2 m of such a shell would also apply its skill every few seconds, without the
-	 * race checks of passing through it. We skip them to keep one rule per material.
+	 * Retail's surface lookup doesn't skip them, so where such a shell is the nearest surface within 2 m below the feet (standing or gliding on it,
+	 * or where it crosses the ground) its skill is applied every few seconds without any race check, even to the race the field protects. We skip
+	 * them to keep one rule per material.
 	 */
 	public static boolean isPassByMaterial(int materialId) {
 		return materialId == 11 || materialId >= 13 && materialId <= 16;
