@@ -19,10 +19,10 @@ public class HouseBids {
 	 */
 	public static final long DEFAULT_MINIMUM_RAISE = 100_000;
 	/**
-	 * Sanity cap for amounts a (modified) client may send: retail checks no maximum bid at all, neither server nor client side. The cap keeps every
-	 * raise, fee, refund and kinah credit below inside a safe long range.
+	 * The client's input limit: its bid box takes at most 11 digits (and no more than the player's own kinah), so only a modified client sends more.
+	 * The cap also keeps every raise, fee, refund and kinah credit below inside a safe long range.
 	 */
-	public static final long MAXIMUM_BID = 9_999_999_999L;
+	public static final long MAXIMUM_BID = 99_999_999_999L;
 	private static final AtomicInteger counter = new AtomicInteger();
 	private final int listIndex;
 	private final int houseObjectId;
