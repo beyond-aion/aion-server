@@ -119,7 +119,10 @@ abstract class ForcedMovementTask implements Runnable {
 						resync(false);
 					return;
 				}
-				case LANDED -> ticksUntilNextStep = 1; // he carries on right away, his client is done landing by the time the packet reaches it
+				case LANDED -> { // he carries on right away, his client is done landing by the time the packet reaches it
+					isStepDue = true;
+					ticksUntilNextStep = ticksPerStep;
+				}
 				case ON_GROUND -> {
 					// both clients creep him down on their own, his own included, and only the server can keep them together
 					if (fall.isCreeping() && --ticksUntilResync <= 0)

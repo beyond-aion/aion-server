@@ -111,6 +111,8 @@ final class ControlledPlayerFall {
 	private float hopVX, hopVY;
 	/** The hop could not go where it headed, a wall or a crack in our data was in the way. */
 	private boolean hopBlocked;
+	/** Where the last blocked hop left him. He stays there until something else moves him, the next hop would only hit the same wall. */
+	private float wedgedX = Float.NaN, wedgedY = Float.NaN;
 
 	ControlledPlayerFall(Player player) {
 		this.player = player;
@@ -150,27 +152,27 @@ final class ControlledPlayerFall {
 	State update() {
 		// an aerial shackle holds him up on purpose, and dropping him would fight it, which looks like a seizure to everyone around
 		if (GeoDataConfig.MODE != GeoDataConfig.Mode.ON || player.isFlying() || player.isDead() || !player.isSpawned()
-			|| player.getEffectController().isAbnormalSet(AbnormalState.OPENAERIAL))
+			|| player.getEffectController().isAbnormalSet(AbnormalState.OPENAERIAL)) {
+			if (falling) { // whatever held him up took his speed, a fall afterwards starts from a standstill
+				fallSpeed = 0;
+				stopSliding();
+			}
 			return State.ON_GROUND;
+		}
 		if (falling) // only the ground he actually reaches ends it, checking for nearby ground would leave him hovering above it
 			return fall();
 		GeoService geo = GeoService.getInstance();
 		float groundZ = geo.getZ(player, player.getZ() + MAX_GROUND_ABOVE, player.getZ() - MAX_GROUND_DISTANCE);
 		if (!Float.isNaN(groundZ)) {
 			hanging = false;
-			if (!sliding && !creeping && --ticksUntilSlopeCheck > 0) {
+			if (!creeping && --ticksUntilSlopeCheck > 0) {
 				standOnGround();
 				return State.ON_GROUND;
 			}
 			ticksUntilSlopeCheck = TICKS_PER_SLOPE_CHECK;
 			measureSlope(groundZ);
-			if (slope > PlayableMoveController.MAX_STANDING_SLOPE)
+			if (slope > PlayableMoveController.MAX_STANDING_SLOPE && !isWedged())
 				return slide(groundZ);
-			if (sliding) { // the ground got flat enough to stand on, so the slide ends like a fall does
-				stopSliding();
-				land(groundZ);
-				return State.LANDED;
-			}
 			standOnGround();
 			creep(groundZ);
 			return State.ON_GROUND;
@@ -231,7 +233,7 @@ final class ControlledPlayerFall {
 		}
 		if (Float.isNaN(groundZ)) {
 			World.getInstance().updatePosition(player, player.getX(), player.getY(), newZ, player.getHeading());
-			player.getMoveController().updateFalling(newZ);
+			player.getMoveController().updateAirborne(newZ);
 			return player.isDead() ? State.ON_GROUND : State.MOVING;
 		}
 		World.getInstance().updatePosition(player, player.getX(), player.getY(), groundZ, player.getHeading());
@@ -243,9 +245,17 @@ final class ControlledPlayerFall {
 			player.getController().updateZone();
 			return State.MOVING;
 		}
+		if (hopBlocked) {
+			wedgedX = player.getX();
+			wedgedY = player.getY();
+		}
 		stopSliding();
 		land(groundZ);
 		return State.LANDED;
+	}
+
+	private boolean isWedged() {
+		return player.getX() == wedgedX && player.getY() == wedgedY;
 	}
 
 	/**
@@ -334,7 +344,8 @@ final class ControlledPlayerFall {
 		gravity = GRAVITY;
 		fallTopZ = player.getZ();
 		startHop();
-		return State.MOVING;
+		sendFallArc(); // like a fall, everyone else only hears about it from us
+		return State.FALL_STARTED;
 	}
 
 	/**

@@ -140,6 +140,14 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 			stopFalling(newZ);
 			return;
 		}
+		updateAirborne(newZ);
+	}
+
+	/**
+	 * Follows a fall the server moves him through, without taking nearby ground for a landing: the server lands him itself, and a slide passes close
+	 * above the slope all the way down, so landing him there would split its height into pieces too short to hurt.
+	 */
+	public void updateAirborne(float newZ) {
 		if (isBelowWorld(newZ)) {
 			dieFromFall();
 			return;
