@@ -181,7 +181,7 @@ public class HouseController extends VisibleObjectController<House> {
 			x += (float) (Math.cos(radian) * 2.5f);
 			y += (float) (Math.sin(radian) * 2.5f);
 		} else {
-			h += h < 60 ? 60 : -60; // opposite direction (player should look inside house)
+			h = (byte) (h < 60 ? h + 60 : h - 60); // opposite direction (player should look inside house)
 		}
 		TeleportService.teleportTo(player, getOwner().getWorldId(), getOwner().getInstanceId(), x, y, z, h, animation);
 	}
