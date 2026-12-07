@@ -56,6 +56,7 @@ public class CM_MOVE_IN_AIR extends AionClientPacket {
 
 		World.getInstance().updatePositionBeforeControllerNotice(player, x, y, z, heading);
 		player.getMoveController().onMoveFromClient();
+		player.getMoveController().clearPrediction(); // on a flight path the move requests of CM_MOVE do not give the direction
 		player.getController().onMove();
 	}
 

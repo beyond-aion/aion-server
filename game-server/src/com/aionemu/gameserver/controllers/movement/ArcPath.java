@@ -124,7 +124,10 @@ public final class ArcPath {
 
 	/** Radius of the circle in metres, used unless the goal lies close to the circle. */
 	private static final double RADIUS = 1.0;
-	/** A goal closer than this to the circle (|D - r n|) shrinks the radius so that the circle passes through the goal. */
+	/**
+	 * A goal closer than this to the circle (|D - r n|) shrinks the radius so that the circle passes through the goal. The shrunk radius is never larger
+	 * than RADIUS.
+	 */
 	private static final double RADIUS_SHRINK_LIMIT = 1.001;
 	/** Factor that keeps the goal just outside the shrunk circle, so the straight part stays longer than zero. */
 	private static final double RADIUS_SHRINK_FACTOR = 0.9;
@@ -204,7 +207,7 @@ public final class ArcPath {
 		}
 		double radius = RADIUS;
 		if (Math.hypot(dx - radius * normalX, dy - radius * normalY) < RADIUS_SHRINK_LIMIT) {
-			radius = RADIUS_SHRINK_FACTOR * distanceSquared / (2 * normalProjection);
+			radius = Math.min(RADIUS, RADIUS_SHRINK_FACTOR * distanceSquared / (2 * normalProjection));
 		}
 		double centerX = start[0] + radius * normalX;
 		double centerY = start[1] + radius * normalY;

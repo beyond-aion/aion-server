@@ -45,6 +45,8 @@ import com.aionemu.gameserver.world.knownlist.KnownList;
  */
 public abstract class NpcAI extends AITemplate<Npc> {
 	private static final Logger log = LoggerFactory.getLogger(NpcAI.class);
+	/** Milliseconds after the end of the running step at which a decision checks a hidden chase target again, in case the step was cut short and its end never comes. */
+	static final long HIDDEN_TARGET_STEP_END_MARGIN_MS = 50;
 
 	private static final EnumSet<Race> apRewardingRaces = EnumSet.of(Race.ASMODIANS, Race.DARK, Race.DRAGON, Race.DRAGONET, Race.DRAKAN, Race.ELYOS,
 			Race.GCHIEF_DARK, Race.GCHIEF_DRAGON, Race.GCHIEF_LIGHT, Race.GHENCHMAN_DARK, Race.GHENCHMAN_LIGHT, Race.LIGHT, Race.LIZARDMAN, Race.NAGA,
@@ -357,15 +359,17 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	}
 
 	/**
-	 * Records the chase target that went out of sight during the fight. While a step runs nothing else happens: the end of the step gives the target up
-	 * (see {@link AttackManager#giveUpHiddenTarget}). Without a running step the decision follows now.
+	 * Records the chase target that went out of sight during the fight. While a step runs its end gives the target up (see
+	 * {@link AttackManager#giveUpHiddenTarget}). Without a running step the decision follows now. With a running step the decision is only a fallback for a step
+	 * that is cut short: it runs shortly after the planned end of the step, when the end did not come.
 	 */
 	public void deferHiddenTargetGiveup(Creature hidden) {
 		synchronized (this) {
 			hiddenTarget = hidden;
 		}
-		if (!getWorkQueue().isPending(NpcTimer.STEP_END))
-			requestCombatActionNotBefore(System.currentTimeMillis());
+		long now = System.currentTimeMillis();
+		long stepEnd = getWorkQueue().dueTime(NpcTimer.STEP_END); // 0 when no step runs
+		requestCombatActionNotBefore(stepEnd == 0 ? now : Math.max(stepEnd, now) + HIDDEN_TARGET_STEP_END_MARGIN_MS);
 	}
 
 	/** @return the chase target that went out of sight and waits for its give-up, or null */
@@ -384,10 +388,25 @@ public abstract class NpcAI extends AITemplate<Npc> {
 		return commitCombatTargetChange(expectedCombatTarget, expectedChaseTarget, expectedShownTarget, newCombatTarget, false);
 	}
 
+	/**
+	 * Switches the combat target to an enemy that is not the most hated creature, through the same reservation commit as an explicit target switch. The
+	 * most-hated check is left out: the caller has chosen the enemy by its own rule (see {@link AttackManager#targetTooFar}).
+	 */
+	public synchronized boolean commitOtherEnemyCombatTarget(Creature expectedCombatTarget, VisibleObject expectedChaseTarget,
+		VisibleObject expectedShownTarget, Creature enemy) {
+		return commitCombatTargetChange(expectedCombatTarget, expectedChaseTarget, expectedShownTarget, enemy, false);
+	}
+
 	/** Releases only a stale reservation for the target being cleared from the shown-target field. */
 	public synchronized void releaseAttackSlotIf(Creature expectedTarget) {
 		if (attackSlotTarget == expectedTarget)
 			releaseAttackSlot();
+	}
+
+	/** Drops a given-up creature as combat target and releases its attack slot. A combat target chosen meanwhile stays; the shown target is not touched. */
+	public synchronized void dropCombatTarget(Creature target) {
+		getOwner().compareAndSetCombatTarget(target, null);
+		releaseAttackSlotIf(target);
 	}
 
 	private void transferAttackSlotLocked(Creature target) {
@@ -512,7 +531,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 			states.pop(this);
 		states.replaceTop(NpcState.forAiState(newState), this);
 		activeState = states.top();
-		if (oldState == AIState.FIGHT)
+		if (oldState == AIState.FIGHT || oldState == AIState.FLEE)
 			getWorkQueue().cancel(NpcTimer.TARGET_CHANGE);
 		if (oldState == AIState.RETURNING && newState != AIState.RETURNING)
 			setReturningHome(false);

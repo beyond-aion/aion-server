@@ -89,9 +89,7 @@ final class NpcStepTracker {
 		committedPosition = new PositionSnapshot(stored.getX(), stored.getY(), stored.getZ());
 	}
 
-	/**
-	 *
-	 */
+	/** Schedules the region boundary timer at the time the running step enters another map region, found by bisection; none if the step stays in its region. */
 	void scheduleNextRegionBoundary(MoveStep running) {
 		cancelRegionBoundaryTask();
 		if (!owner.isSpawned() || running == null)
@@ -127,9 +125,7 @@ final class NpcStepTracker {
 			scheduleRegionBoundary(low);
 	}
 
-	/**
-	 *
-	 */
+	/** Schedules the region boundary timer at the given time in epoch milliseconds, at least 1 ms from now. */
 	private void scheduleRegionBoundary(long dueTime) {
 		timers.schedule(NpcTimer.REGION_BOUNDARY, Math.max(1, dueTime - System.currentTimeMillis()), onRegionBoundary);
 	}

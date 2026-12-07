@@ -105,8 +105,12 @@ final class NpcAttackDecision {
 		if (ai.getSubState() != AISubState.NONE || ai.isUsingSkill() || ai.getOwner().isCasting())
 			return false;
 		if (ai.pendingHiddenTarget() != null) {
-			if (workQueue().isPending(NpcTimer.STEP_END))
-				return false; // the end of the running step gives the hidden target up
+			if (workQueue().isPending(NpcTimer.STEP_END)) {
+				long now = System.currentTimeMillis();
+				// the end of the running step gives the hidden target up; this decision follows only if the step is cut short
+				requestNotBefore(Math.max(workQueue().dueTime(NpcTimer.STEP_END), now) + NpcAI.HIDDEN_TARGET_STEP_END_MARGIN_MS);
+				return false;
+			}
 			if (AttackManager.giveUpHiddenTarget(ai))
 				return false;
 		}

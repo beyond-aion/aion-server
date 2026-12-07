@@ -4,9 +4,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 import org.slf4j.Logger;
@@ -16,6 +17,7 @@ import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.AionObject;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
@@ -47,9 +49,14 @@ public class World {
 	private final Map<Integer, VisibleObject> allObjects = new ConcurrentHashMap<>();
 
 	/**
-	 * Object ids whose removal is running right now. Acts as a non-blocking claim: a second removal of the same object does not wait for the first one.
+	 * Object ids whose removal is running right now, each with a latch that counts down when that removal is done. A second removal of the same object waits for
+	 * it, see {@link #awaitRunningRemoval}.
 	 */
-	private final Set<Integer> removalsInProgress = ConcurrentHashMap.newKeySet();
+	private final Map<Integer, CountDownLatch> removalsInProgress = new ConcurrentHashMap<>();
+	/**
+	 * The thread that runs the removal of each object id in {@link #removalsInProgress}.
+	 */
+	private final Map<Integer, Thread> removingThreads = new ConcurrentHashMap<>();
 
 	/**
 	 * Container with all SiegeNpcs in the world [SiegeNpcs,SiegeProtectors etc]
@@ -97,16 +104,21 @@ public class World {
 	 * If the object was instantiated with {@code autoReleaseObjectId = true}, it's objectId will be released from IDFactory once it gets garbage
 	 * collected (see {@link AionObject#AionObject(int, boolean)}).
 	 * 
-	 * The removal does not hold a monitor of the object, so it never waits for a thread that runs an action of the same object (an NPC work queue action may
-	 * remove its own NPC). If the object is already being removed, by another thread or by a nested call from its own despawn, this call returns false
-	 * at once and does not wait; the running removal completes the work.
+	 * If the object is already being removed by another thread, this call waits (at most 2 s) until that removal is done, unless it is a nested call of
+	 * that removal or the caller runs the work queue of the NPC; it then returns false at once. The removal does not hold a monitor of the object, so it
+	 * never waits for a thread that runs an action of the same object (an NPC work queue action may remove its own NPC).
 	 *
 	 * @return True if removed by this call, false if the object wasn't in world or its removal is already running
 	 */
 	public boolean removeObject(VisibleObject object) {
 		int objectId = object.getObjectId();
-		if (!removalsInProgress.add(objectId))
+		CountDownLatch done = new CountDownLatch(1);
+		CountDownLatch running = removalsInProgress.putIfAbsent(objectId, done);
+		if (running != null) {
+			awaitRunningRemoval(object, running);
 			return false;
+		}
+		removingThreads.put(objectId, Thread.currentThread());
 		boolean removed = false;
 		try {
 			VisibleObject worldObject = allObjects.get(objectId);
@@ -123,7 +135,9 @@ public class World {
 				log.warn("Attempt to remove {} from world but ID already belongs to {}", object, worldObject, new Exception());
 			}
 		} finally {
+			removingThreads.remove(objectId);
 			removalsInProgress.remove(objectId);
+			done.countDown();
 		}
 		if (removed) {
 			if (object instanceof SiegeNpc siegeNpc) {
@@ -133,6 +147,25 @@ public class World {
 			}
 		}
 		return removed;
+	}
+
+	/**
+	 * Waits, at most 2 s, until the removal of the object that another thread runs is done. No wait for a nested call of that removal (it would wait for
+	 * itself) and none when the caller runs the work queue of the NPC, which the running removal may need to finish.
+	 */
+	private void awaitRunningRemoval(VisibleObject object, CountDownLatch running) {
+		if (removingThreads.get(object.getObjectId()) == Thread.currentThread())
+			return;
+		if (object instanceof Npc npc && npc.getWorkQueue().isOwnedByCurrentThread())
+			return;
+		boolean interrupted = false;
+		try {
+			running.await(2000, TimeUnit.MILLISECONDS);
+		} catch (InterruptedException e) {
+			interrupted = true;
+		}
+		if (interrupted)
+			Thread.currentThread().interrupt();
 	}
 
 	public Collection<SiegeNpc> getLocalSiegeNpcs(int locationId) {

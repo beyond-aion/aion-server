@@ -33,7 +33,7 @@ public final class NavigationDebug {
 	public static SearchResult findRoute(Graph graph, int worldId, int instanceId, float[] start, float[] goal) {
 		GeoService geo = GeoService.getInstance();
 		BlockedNodes nodes = geo.getBlockedNodes(worldId);
-		WorldProbe probe = new WorldProbe(new GeoGroundProbe(geo, worldId, instanceId, null), nodes == null ? null : nodes.forInstance(instanceId));
+		GeoGroundProbe probe = new GeoGroundProbe(geo, worldId, instanceId, nodes == null ? null : nodes.forInstance(instanceId));
 		return PathSearch.findRoute(graph, worldId, start, goal, 0, probe, new MovementCheck(probe, worldId));
 	}
 

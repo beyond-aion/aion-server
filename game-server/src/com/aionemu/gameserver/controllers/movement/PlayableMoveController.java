@@ -154,7 +154,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 * to (stop packet, turning on the spot or jumping on the spot). Must be called after the position update, since the direction is calculated
 	 * from the current position towards the destination.
 	 */
-	private MovementModifierDirection calculateMovementDirection() {
+	protected MovementModifierDirection calculateMovementDirection() {
 		if (PositionUtil.getDistance(owner.getX(), owner.getY(), targetDestX, targetDestY) < MOVE_CHECK_OFFSET)
 			return MovementModifierDirection.NONE;
 		return calculateDirection(PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), targetDestX, targetDestY), heading);

@@ -32,14 +32,14 @@ public final class PathSearch {
 	private static final int[] NO_NODES = new int[0];
 	private static final float[][] NO_POINTS = new float[0][];
 	// One pool per thread, reused by the searches of that thread.
-	private static final ThreadLocal<SearchPool> THREAD_POOLS = ThreadLocal.withInitial(SearchPool::new);
+	private static final ThreadLocal<SearchMemory> THREAD_MEMORY = ThreadLocal.withInitial(SearchMemory::new);
 
 	private final Graph graph;
 	private final int worldId;
 	private final float[] start, goal;
 	private final EdgeCost costs;
 	private final WalkChecks walks;
-	private SearchPool pool;
+	private SearchMemory pool;
 	/** The neighbour of the node being expanded in each cardinal direction, or -1. Filled by {@link #expand}. */
 	private final int[] cardinals = new int[4];
 	/** The slot whose footprint is in {@link #footprintFree}, or -1. Each slot is expanded once, so this holds one footprint per expansion. */
@@ -63,7 +63,7 @@ public final class PathSearch {
 	 *
 	 * @param worldId        id of the map the graph belongs to; a start or goal outside the map fails with {@link SearchStatus#OUTSIDE_WORLD}
 	 * @param footprintSteps steps checked in each of the four directions from the start node of an edge; 0 switches the footprint
-	 *                       check off. The original derives it from the NPC's radius, which is 1 for NPCs.
+	 *                       check off. It follows from the NPC's radius, which is 1 for NPCs.
 	 * @param obstacles      doors and creatures for the edge costs
 	 * @param walks          the movement check (direct walk) of the walk step; the link walk is computed here
 	 */
@@ -162,8 +162,8 @@ public final class PathSearch {
 	}
 
 	private SearchResult raster(int startNode) {
-		SearchPool threadPool = THREAD_POOLS.get();
-		pool = threadPool.inUse ? new SearchPool() : threadPool;
+		SearchMemory threadPool = THREAD_MEMORY.get();
+		pool = threadPool.inUse ? new SearchMemory() : threadPool;
 		pool.inUse = true;
 		try {
 			pool.reset();
@@ -352,7 +352,7 @@ public final class PathSearch {
 
 	/** True when the point lies inside the map. A NaN coordinate is outside here, other than in {@link PositionUtil#isInsideMap}. */
 	private boolean insideWorld(float[] point) {
-		return PositionUtil.isInsideMap(worldId, point[0], point[1]) && !Float.isNaN(point[0] + point[1] + point[2]);
+		return PositionUtil.isFinite(point) && PositionUtil.isInsideMap(worldId, point[0], point[1]);
 	}
 
 	private static float squaredDistance(float[] a, float[] b) {

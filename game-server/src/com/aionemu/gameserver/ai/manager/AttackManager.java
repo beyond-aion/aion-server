@@ -111,6 +111,12 @@ public class AttackManager {
 		if (lostTarget instanceof Creature flyingCandidate) {
 			FlyingTargetResponse response = FleeFromTarget.responseFor(npcAI, flyingCandidate);
 			if (response == FlyingTargetResponse.FLEE) {
+				Creature other = otherReachableEnemy(npc, flyingCandidate);
+				if (other != null) {
+					// another enemy in reach: no flight, the fight goes on against it
+					TargetEventHandler.switchToOtherEnemy(npcAI, other);
+					return;
+				}
 				FleeFromTarget.start(npcAI, flyingCandidate, false);
 				return;
 			}
@@ -155,8 +161,35 @@ public class AttackManager {
 			return false;
 		if (FleeFromTarget.responseFor(npcAI, target) != FlyingTargetResponse.FLEE)
 			return false;
+		if (otherReachableEnemy(npc, target) != null)
+			return false; // another enemy in reach: no flight here; the chase goes on, and the next too-far check of the flier switches to that enemy
 		FleeFromTarget.start(npcAI, target, true);
 		return true;
+	}
+
+	/** The ranks by hate that {@link #otherReachableEnemy} looks at, the most hated first. */
+	private static final AggroTarget[] OTHER_ENEMY_RANKS = {AggroTarget.MOST_HATED, AggroTarget.SECOND_MOST_HATED, AggroTarget.THIRD_MOST_HATED};
+
+	/**
+	 * The enemy the NPC fights besides the given flying target: the first of the most hated, second and third most hated creatures in sight that is not the
+	 * flying target and that the normal attack can get at (see {@link #isAttackable}). Null when no such creature is left. A flight starts only when this
+	 * is null, and the flight's end goes on against the enemy found.
+	 */
+	public static Creature otherReachableEnemy(Npc npc, Creature flyingTarget) {
+		for (AggroTarget rank : OTHER_ENEMY_RANKS) {
+			Creature candidate = npc.getAggroList().getTarget(rank);
+			if (candidate != null && !candidate.equals(flyingTarget) && isAttackable(npc, candidate))
+				return candidate;
+		}
+		return null;
+	}
+
+	/**
+	 * Whether the normal attack can get at the creature: any creature that does not fly, and a flying one that the attack reaches (see
+	 * {@link FleeFromTarget#canAttackGetAt}). The same rule starts a flight from a flying target, see {@link FleeFromTarget#responseFor}.
+	 */
+	private static boolean isAttackable(Npc npc, Creature creature) {
+		return !(creature.isInFlyingState() && !FleeFromTarget.canAttackGetAt(npc, creature));
 	}
 
 	/**

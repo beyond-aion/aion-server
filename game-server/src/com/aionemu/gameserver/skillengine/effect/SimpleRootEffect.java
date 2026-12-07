@@ -6,6 +6,7 @@ import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION;
@@ -53,10 +54,19 @@ public class SimpleRootEffect extends EffectTemplate {
 		if (effected instanceof Player player)
 			player.getController().onStopMove();
 		if (effect.isSubEffect()) {
-			World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading(), false);
-			CreatureMoveNotifier.notifyMove(effected);
-			if (!(effected instanceof Player))
-				PacketSendUtility.broadcastPacket(effected, new SM_POSITION(effected));
+			if (effected instanceof Npc npc) {
+				// The move is queued in the NPC work queue, so the notify and the position packet must run after it in the same action.
+				npc.getWorkQueue().run(() -> {
+					npc.getMoveController().moveByEffect(effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading(), false);
+					CreatureMoveNotifier.notifyMove(npc);
+					PacketSendUtility.broadcastPacket(npc, new SM_POSITION(npc));
+				});
+			} else {
+				World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading(), false);
+				CreatureMoveNotifier.notifyMove(effected);
+				if (!(effected instanceof Player))
+					PacketSendUtility.broadcastPacket(effected, new SM_POSITION(effected));
+			}
 		}
 		effect.setAbnormal(AbnormalState.SIMPLE_MOVE_BACK);
 		effect.getEffected().getEffectController().setAbnormal(AbnormalState.SIMPLE_MOVE_BACK);

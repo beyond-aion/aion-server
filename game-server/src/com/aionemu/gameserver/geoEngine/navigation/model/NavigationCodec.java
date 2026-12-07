@@ -65,6 +65,38 @@ public final class NavigationCodec {
 		return (raw >>> 1) ^ -(raw & 1);
 	}
 
+	/**
+	 * Unsigned varint that must fit into an int.
+	 */
+	private static int intVarint(ByteBuffer in) throws IOException {
+		long value = varint(in);
+		if (value < 0 || value > Integer.MAX_VALUE) {
+			throw new IOException("Value out of range " + value);
+		}
+		return (int) value;
+	}
+
+	/**
+	 * Zigzag-coded signed varint that must fit into an int.
+	 */
+	private static int intSigned(ByteBuffer in) throws IOException {
+		long value = signed(in);
+		if (value < Integer.MIN_VALUE || value > Integer.MAX_VALUE) {
+			throw new IOException("Value out of range " + value);
+		}
+		return (int) value;
+	}
+
+	/**
+	 * A link target, which must name a node of the map.
+	 */
+	private static int linkTarget(long target, long nodeCount) throws IOException {
+		if (target < 0 || target >= nodeCount) {
+			throw new IOException("Link target out of range " + target);
+		}
+		return (int) target;
+	}
+
 	private static int int32(ByteBuffer in) throws IOException {
 		if (in.remaining() < Integer.BYTES) {
 			throw new IOException("Truncated navigation data");
@@ -98,7 +130,6 @@ public final class NavigationCodec {
 	private static float[] readHeights(ByteBuffer in, byte[] kinds) throws IOException {
 		float[] heights = new float[kinds.length];
 		long base = signed(in);
-		int[] exactCells = new int[kinds.length];
 		for (int k = 0; k < kinds.length; k++) {
 			if (kinds[k] != EXACT) {
 				heights[k] = Float.NaN;
@@ -113,7 +144,7 @@ public final class NavigationCodec {
 		long count = varint(in);
 		int k = 0;
 		for (long e = 0; e < count; e++) {
-			k += (int) varint(in);
+			k += intVarint(in);
 			if (k < 0 || k >= kinds.length || kinds[k] != EXACT) {
 				throw new IOException("Invalid height exception");
 			}
@@ -122,17 +153,20 @@ public final class NavigationCodec {
 		return heights;
 	}
 
-	private static NavigationModel decodePayload(byte[] payload, int tiles) throws IOException {
-		var in = ByteBuffer.wrap(payload);
+	private static NavigationModel decodePayload(ByteBuffer in, int tiles) throws IOException {
+		int payloadLength = in.remaining();
 		long sectorCount = varint(in);
 		long nodeCount = varint(in);
-		if (sectorCount < 0 || sectorCount > payload.length) {
+		if (nodeCount < 0 || nodeCount > Integer.MAX_VALUE) {
+			throw new IOException("Invalid node count " + nodeCount);
+		}
+		if (sectorCount < 0 || sectorCount > payloadLength) {
 			throw new IOException("Invalid sector count " + sectorCount);
 		}
 		List<RawSector> sectors = new ArrayList<>((int) sectorCount);
 		long first = 0;
 		for (int s = 0; s < sectorCount; s++) {
-			int tileX = (int) varint(in), tileY = (int) varint(in);
+			int tileX = intVarint(in), tileY = intVarint(in);
 			int layer = u8(in);
 			int kindOrdinal = u8(in);
 			if (layer > MAX_LAYER || kindOrdinal >= SectorKind.values().length) {
@@ -143,16 +177,17 @@ public final class NavigationCodec {
 			}
 			SectorKind kind = SectorKind.values()[kindOrdinal];
 			if (kind == SectorKind.SPARSE) {
-				int size = (int) varint(in);
-				if (size <= 0 || size > payload.length) {
+				int size = intVarint(in);
+				// Each record takes at least four bytes.
+				if (size <= 0 || size > in.remaining() / 4) {
 					throw new IOException("Invalid record count " + size);
 				}
 				int[] rx = new int[size], ry = new int[size], rz = new int[size];
 				int[] links = new int[size * 4];
 				for (int j = 0; j < size; j++) {
-					rx[j] = (int) varint(in);
-					ry[j] = (int) varint(in);
-					rz[j] = (int) signed(in);
+					rx[j] = intVarint(in);
+					ry[j] = intVarint(in);
+					rz[j] = intSigned(in);
 					if (rx[j] / CELLS_PER_SIDE != tileX || ry[j] / CELLS_PER_SIDE != tileY) {
 						throw new IOException("Record outside sector");
 					}
@@ -161,7 +196,7 @@ public final class NavigationCodec {
 					}
 					int mask = u8(in);
 					for (int d = 0; d < 4; d++) {
-						links[j * 4 + d] = (mask & (1 << d)) == 0 ? -1 : (int) (first + j + signed(in));
+						links[j * 4 + d] = (mask & (1 << d)) == 0 ? -1 : linkTarget(first + j + signed(in), nodeCount);
 					}
 				}
 				sectors.add(new RawSector(tileX, tileY, layer, kind, 0, (int) first, size, null, null, null, links, rx, ry, rz));
@@ -170,6 +205,11 @@ public final class NavigationCodec {
 			}
 			int rules = u8(in);
 			byte[] kinds = bytes(in, kind == SectorKind.UNIFORM ? 1 : CELLS_PER_SECTOR);
+			for (byte cellKind : kinds) {
+				if (cellKind < EXACT || cellKind > BLOCKED) {
+					throw new IOException("Invalid cell kind " + cellKind);
+				}
+			}
 			float[] heights = readHeights(in, kinds);
 			byte[] intra = new byte[CELLS_PER_SECTOR];
 			for (int c = 0; c < CELLS_PER_SECTOR; c += 2) {
@@ -186,7 +226,7 @@ public final class NavigationCodec {
 				if (links[idx] == -1) {
 					continue;
 				}
-				links[idx] = (int) (first + edgeCell(idx) + signed(in));
+				links[idx] = linkTarget(first + edgeCell(idx) + signed(in), nodeCount);
 			}
 			var sector = new RawSector(tileX, tileY, layer, kind, rules, (int) first, CELLS_PER_SECTOR, kinds, heights, intra, links, null, null, null);
 			checkRules(sector);
@@ -247,7 +287,9 @@ public final class NavigationCodec {
 		if (navigationLength < 0 || navigationLength > in.remaining()) {
 			throw new IOException("Invalid navigation length " + navigationLength);
 		}
-		byte[] payload = bytes(in, navigationLength);
+		int payloadStart = in.position();
+		ByteBuffer payload = in.slice(payloadStart, navigationLength);
+		in.position(payloadStart + navigationLength);
 		int entries = int32(in);
 		if (entries < 0 || entries > in.remaining()) {
 			throw new IOException("Invalid blocked entry count " + entries);
@@ -261,7 +303,7 @@ public final class NavigationCodec {
 				throw new IOException("Invalid blocked-node type " + (type & 0xFF), invalidType);
 			}
 			short id = int16(in);
-			int count = (int) varint(in);
+			int count = intVarint(in);
 			if (count < 0 || count > in.remaining()) {
 				throw new IOException("Invalid blocked-node count " + count);
 			}
@@ -274,7 +316,9 @@ public final class NavigationCodec {
 				}
 				ids[i] = (int) value;
 			}
-			blocked.put(type + ":" + id, ids);
+			if (blocked.put(type + ":" + id, ids) != null) {
+				throw new IOException("Duplicate blocked-node key " + type + ":" + id);
+			}
 		}
 		if (in.remaining() != 0) {
 			throw new IOException("Unconsumed container bytes: " + in.remaining());

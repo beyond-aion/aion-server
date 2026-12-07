@@ -141,7 +141,7 @@ public class CustomInstanceBossAI extends GeneralNpcAI {
 			int skillID = getPlayerSkill();
 
 			if (skillID != -1 && castTimeout == null) {
-				Skill skill = SkillEngine.getInstance().getSkill(getOwner(), skillID, 1, getTarget());
+				Skill skill = SkillEngine.getInstance().getSkill(getOwner(), skillID, 1, getOwner().getChaseTarget());
 				skill.useSkill();
 
 				// workaround for slide-cast bug:
@@ -152,10 +152,12 @@ public class CustomInstanceBossAI extends GeneralNpcAI {
 
 				castTimeout = ThreadPoolManager.getInstance().schedule(() -> {
 					getEffectController().unsetAbnormal(AbnormalState.SANCTUARY);
-					if (getOwner().getCastingSkill() != null) {
-						getOwner().getController().abortCast();
-						onGeneralEvent(AIEventType.ATTACK_COMPLETE);
-					}
+					getWorkQueue().run(() -> {
+						if (getOwner().getCastingSkill() != null) {
+							getOwner().getController().abortCast();
+							onGeneralEvent(AIEventType.ATTACK_COMPLETE);
+						}
+					});
 
 					// little break after timeout (for walking)
 					castTimeout = ThreadPoolManager.getInstance().schedule(() -> castTimeout = null, 1000);
@@ -165,7 +167,7 @@ public class CustomInstanceBossAI extends GeneralNpcAI {
 	}
 
 	private int getPlayerSkill() {
-		if (getTarget() == null || !(getTarget() instanceof Creature))
+		if (getOwner().getChaseTarget() == null || !(getOwner().getChaseTarget() instanceof Creature))
 			return -1;
 
 		// remove shock
@@ -179,11 +181,11 @@ public class CustomInstanceBossAI extends GeneralNpcAI {
 		// compute skill selection:
 		if (model != null) {
 			// assess game state:
-			double[] inputArray = new PlayerModelEntry(getOwner(), -1, (Creature) getTarget()).toStateInputArray(skillSet, previousSkill);
+			double[] inputArray = new PlayerModelEntry(getOwner(), -1, (Creature) getOwner().getChaseTarget()).toStateInputArray(skillSet, previousSkill);
 
 			List<Double> output = model.getOutputEstimation(inputArray);
 			for (int i = 0; i < output.size(); i++) {
-				Skill skillI = SkillEngine.getInstance().getSkill(getOwner(), skillSet.get(i), 1, getTarget());
+				Skill skillI = SkillEngine.getInstance().getSkill(getOwner(), skillSet.get(i), 1, getOwner().getChaseTarget());
 				if (skillI == null) {
 					log.warn("Detected a skill input with not existent template [skillId={}].", skillSet.get(i));
 					output.set(i, -1d);
@@ -229,7 +231,7 @@ public class CustomInstanceBossAI extends GeneralNpcAI {
 		previousSkill = skillTemplate.getSkillId();
 
 		if (castTimeout != null) {
-			castTimeout.cancel(true);
+			castTimeout.cancel(false);
 			castTimeout = null;
 		}
 
@@ -312,9 +314,9 @@ public class CustomInstanceBossAI extends GeneralNpcAI {
 
 	private void cancelTasks() {
 		if (skillTask != null && !skillTask.isCancelled())
-			skillTask.cancel(true);
+			skillTask.cancel(false);
 		if (castTimeout != null && !castTimeout.isCancelled())
-			castTimeout.cancel(true);
+			castTimeout.cancel(false);
 	}
 
 	@Override

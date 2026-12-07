@@ -9,6 +9,7 @@ import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.NpcReturnTrip;
 import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.ai.manager.AttackManager;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -130,6 +131,8 @@ public class ReturningEventHandler {
 				turnToSpawnHeading(npcAI);
 			npcAI.getOwner().getEffectController().removeByDispelSlotType(DispelSlotType.BUFF);
 			EmoteManager.emoteStartIdling(npcAI.getOwner());
+			if (walkedHome)
+				npcAI.getOwner().getAggroList().clear(); // damage taken on the way home was for the reward only and must not count for a later fight
 			npcAI.think();
 			Npc npc = npcAI.getOwner();
 			List<NpcSkillEntry> skills = npc.getSkillList().getPostSpawnSkills();
@@ -180,7 +183,8 @@ public class ReturningEventHandler {
 	 */
 	private static void resendSpawnHeading(NpcAI npcAI) {
 		Npc npc = npcAI.getOwner();
-		if (!npc.isSpawned() || npcAI.isDead() || !npcAI.isInState(AIState.IDLE) || npc.getMoveController().isInMove() || npc.getSpawn() == null)
+		if (!npc.isSpawned() || npcAI.isDead() || !(npcAI.isInState(AIState.IDLE) || npcAI.isInState(AIState.WALKING)) || !npc.isAtSpawnLocation()
+			|| npc.getMoveController().isInMove() || npc.getSpawn() == null)
 			return;
 		if (npc.getPosition().getHeading() != npc.getSpawn().getHeading())
 			return;
@@ -218,7 +222,8 @@ public class ReturningEventHandler {
 			return;
 		Npc npc = npcAI.getOwner();
 		Creature effector = effect.getEffector();
-		if (npcAI.isReturningHome() || !npc.isSpawned() || npc.isDead() || !npc.isAtSpawnLocation() || effector == null || effector.isDead())
+		if (npcAI.isReturningHome() || !npc.isSpawned() || npc.isDead() || !npc.isAtSpawnLocation() || effector == null || effector.isDead()
+			|| !npc.canSee(effector) || !AttackManager.isWithinChaseDistance(npc, effector))
 			return;
 		npc.getAggroList().addHate(effector, 1); // the ATTACK event of the new hate starts the fight
 	}

@@ -3,6 +3,9 @@ package com.aionemu.gameserver.spawnengine;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
@@ -17,6 +20,7 @@ public class TemporarySpawnEngine {
 	private static final Map<SpawnGroup, Set<Integer>> spawnGroups = new HashMap<>();
 	private static final Set<VisibleObject> spawnedObjects = new HashSet<>();
 	private static final Object LOCK = new Object();
+	private static final Logger log = LoggerFactory.getLogger(TemporarySpawnEngine.class);
 
 	public static void onHourChange() {
 		List<VisibleObject> expiredObjects;
@@ -24,7 +28,13 @@ public class TemporarySpawnEngine {
 			expiredObjects = removeExpiredFromRegistry();
 		}
 		// deleted outside the lock, so no thread waits for an NPC while it holds the engine lock; still before spawn() runs, as before
-		expiredObjects.forEach(object -> object.getController().deleteIfAliveOrCancelRespawn());
+		for (VisibleObject object : expiredObjects) {
+			try {
+				object.getController().deleteIfAliveOrCancelRespawn();
+			} catch (Exception e) {
+				log.error("Could not despawn expired temporary spawn {}", object, e);
+			}
+		}
 		synchronized (LOCK) {
 			spawn();
 		}

@@ -22,7 +22,7 @@ public interface WalkChecks {
 	}
 
 	/**
-	 * True when the original runs the link walk for this walker before the direct walk: ground NPCs only.
+	 * True when the link walk runs for this walker before the direct walk: ground NPCs only.
 	 * A flier skips it. Defaults to true.
 	 */
 	default boolean usesLinkWalk() {

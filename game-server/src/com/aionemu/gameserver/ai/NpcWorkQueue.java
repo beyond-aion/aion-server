@@ -1,7 +1,9 @@
 package com.aionemu.gameserver.ai;
 
 import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
 
@@ -37,8 +39,11 @@ public final class NpcWorkQueue {
 	private volatile Thread workQueueOwner;
 	/** Number of runNow callers waiting for a busy work queue; guarded by lock. While it is above 0, run queues instead of taking a free work queue. */
 	private int runNowWaiting;
-	/** The thread that runs a lifecycle action of this NPC unserialized after a failed wait, or null; guarded by lock. See {@link #runUnserialized}. */
-	private Thread unserializedRunner;
+	/**
+	 * The threads that run a lifecycle action of this NPC unserialized after a failed wait; guarded by lock. See {@link #runUnserialized}. Several threads can
+	 * run such actions at the same time, e.g. a death on one thread and a despawn on another while the owner is stuck.
+	 */
+	private final Set<Thread> unserializedRunners = new HashSet<>();
 	private final ScheduledFuture<?>[] timerFutures = new ScheduledFuture<?>[NpcTimer.values().length];
 	private final long[] timerSequence = new long[NpcTimer.values().length];
 	private final long[] timerDueTime = new long[NpcTimer.values().length];
@@ -118,6 +123,7 @@ public final class NpcWorkQueue {
 	/**
 	 * Returns whether the calling thread owns the work queue, i.e. runs an action of this NPC right now (an AI event, a keyed timer, a movement task or a
 	 * lifecycle action). Lock-free and exact for the calling thread, because only a thread itself takes and releases its ownership.
+	 * A thread that runs a lifecycle action unserialized does not own the work queue: calls it makes through {@link #run} are queued behind the owner.
 	 */
 	public boolean isOwnedByCurrentThread() {
 		return workQueueOwner == Thread.currentThread();
@@ -195,7 +201,7 @@ public final class NpcWorkQueue {
 		boolean cycle = false;
 		int queuedBefore = 0;
 		synchronized (lock) {
-			reentrant = workQueueOwner == current || unserializedRunner == current;
+			reentrant = workQueueOwner == current || unserializedRunners.contains(current);
 			if (!reentrant) {
 				// register before checking, so of two NPCs that start waiting at the same time at least one sees the other
 				WAITING.put(current, this);
@@ -263,21 +269,20 @@ public final class NpcWorkQueue {
 
 	/**
 	 * Runs a lifecycle action without owning the work queue, after the wait for it failed. While it runs, a nested runNow of this work queue from the same thread
-	 * (e.g. the AI event inside the despawn) runs inline instead of waiting again.
+	 * (e.g. the AI event inside the despawn) runs inline instead of waiting again. Each such thread is marked on its own, so two of them can each run their nested
+	 * runNow inline.
 	 */
 	private void runUnserialized(Runnable action, Thread current) {
 		boolean marked;
 		synchronized (lock) {
-			marked = unserializedRunner == null;
-			if (marked)
-				unserializedRunner = current;
+			marked = unserializedRunners.add(current);
 		}
 		try {
 			execute(action);
 		} finally {
 			if (marked) {
 				synchronized (lock) {
-					unserializedRunner = null;
+					unserializedRunners.remove(current);
 				}
 			}
 		}

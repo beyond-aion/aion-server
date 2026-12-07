@@ -90,7 +90,7 @@ public class SimpleAttackManager {
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {
 				npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
 				if (npc.getTarget() != target)
-					npc.setTarget(target); // like the official server: the shown target changes only right before the attack that needs it
+					npc.setTarget(target); // the shown target changes only right before the attack that needs it
 				int animation = NpcMotionService.chooseAutoAttackAnimation(npc);
 				int hitTime = NpcMotionService.calculateAutoAttackHitTime(npc, target, animation);
 				npc.getController().attackTarget(target, hitTime, AttackAnimation.getById(animation), true);

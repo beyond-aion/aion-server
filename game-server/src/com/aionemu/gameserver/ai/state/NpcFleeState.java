@@ -42,9 +42,12 @@ import com.aionemu.gameserver.world.geo.GeoService;
  *
  * <p>End by time: the fight is given up silently (the target's hate removed, attack slot and combat target released, shown target cleared). The NPC
  * stops and acts at its next wake-up: a random walker near home walks randomly, anything else goes home through the normal end of a fight. Until then it
- * ignores sight; an attack from a creature it reaches with its normal attack starts the fight against that creature.
+ * ignores sight; an attack from a creature it reaches with its normal attack starts the fight against that creature. If another enemy in sight is hated
+ * at that end, the fight goes on against it and the hate list stays.
  *
  * <p>Death, despawn and a new spawn cancel all timers; leaving the state cancels the flight's timers and stops its walk.
+ *
+ * <p>A skill use on top of the flight pauses nothing: the timers wait for its end and go on.
  */
 public final class NpcFleeState extends NpcState {
 
@@ -176,12 +179,21 @@ public final class NpcFleeState extends NpcState {
 		ai.getWorkQueue().schedule(NpcTimer.FLEE_STEP, dueAt, () -> nextStep(ai));
 	}
 
+	/** Whether a skill use lies on this flight: the flight goes on after it, so its timers wait for it. */
+	private boolean isCoveredBySkillUse(NpcAI ai) {
+		return ai.activeState() instanceof NpcUseSkillState skillUse && skillUse.below() == this;
+	}
+
 	private void armCheck(NpcAI ai) {
 		ai.getWorkQueue().schedule(NpcTimer.FLEE_CHECK, System.currentTimeMillis() + FleeFromTarget.CHECK_PERIOD_MS, () -> onCheck(ai));
 	}
 
 	/** Check timer: the early end, then the hold or release, then the running time. */
 	private void onCheck(NpcAI ai) {
+		if (isCoveredBySkillUse(ai)) {
+			armCheck(ai);
+			return;
+		}
 		if (ai.activeState() != this || waiting)
 			return;
 		if (endsAtOnce(ai))
@@ -247,10 +259,18 @@ public final class NpcFleeState extends NpcState {
 
 	/** Step timer: the early end, else the next flee point is chosen while the NPC runs. */
 	private void nextStep(NpcAI ai) {
+		if (isCoveredBySkillUse(ai)) {
+			scheduleStepAt(ai, System.currentTimeMillis() + FleeFromTarget.CHECK_PERIOD_MS);
+			return;
+		}
 		if (ai.activeState() != this || waiting || runningSince < 0)
 			return;
-		if (endsAtOnce(ai) || !FleeFromTarget.mayFlee(ai))
+		if (endsAtOnce(ai))
 			return;
+		if (!FleeFromTarget.mayFlee(ai)) {
+			scheduleStepAt(ai, System.currentTimeMillis() + FleeFromTarget.CHECK_PERIOD_MS); // a short block must not end the steps; a long one is a hold, see onCheck
+			return;
+		}
 		chooseStep(ai);
 	}
 
@@ -297,10 +317,21 @@ public final class NpcFleeState extends NpcState {
 	 * start delay).
 	 */
 	private void endWait(NpcAI ai) {
+		if (isCoveredBySkillUse(ai)) {
+			ai.getWorkQueue().schedule(NpcTimer.FLEE_PAUSE, System.currentTimeMillis() + FleeFromTarget.CHECK_PERIOD_MS, () -> endWait(ai));
+			return;
+		}
 		if (ai.activeState() != this)
 			return;
 		ai.endFlightFromTarget();
+		// only the flying target was given up: another enemy in reach keeps the fight going, and the hate list is reset only when none is left
+		Creature other = AttackManager.otherReachableEnemy(ai.getOwner(), target);
+		if (other != null && ai.isInState(AIState.FIGHT)) {
+			ai.onCreatureEvent(AIEventType.TARGET_CHANGED, other);
+			return;
+		}
 		if (walkRandomlyAfter) {
+			ThinkEventHandler.forgetFight(ai.getOwner());
 			ai.onGeneralEvent(AIEventType.ATTACK_FINISH);
 			ai.setStateIfNot(AIState.IDLE);
 			EmoteManager.emoteStartIdling(ai.getOwner());

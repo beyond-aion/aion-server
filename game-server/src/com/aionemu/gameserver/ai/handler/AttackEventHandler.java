@@ -4,13 +4,10 @@ import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.NpcReturnTrip;
-import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.manager.AttackManager;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.ai.state.NpcFleeState;
-import com.aionemu.gameserver.configs.main.AIConfig;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
@@ -36,16 +33,9 @@ public class AttackEventHandler {
 			flight.answerAttackDuringWait(npcAI, creature);
 		}
 		// TODO lock or better switch
-		if (npcAI.isInState(AIState.RETURNING)) {
-			if (!AIConfig.AGGRO_WHILE_RETURNING)
-				return; // like the original, a NPC on its way home ignores the attack and keeps walking
-			NpcReturnTrip trip = npcAI.currentReturnTrip();
-			if (trip == null || !npcAI.getOwner().getMoveController().abortReturnMoveIfCurrent(trip))
-				return; // an elapsed return fallback owns movement now
-			npcAI.onGeneralEvent(AIEventType.NOT_AT_HOME);
-			ReturningEventHandler.restartReturnMovement(npcAI);
+		// a NPC on its way home ignores attacks and keeps walking: it fights again only when it is home
+		if (npcAI.isInState(AIState.RETURNING))
 			return;
-		}
 		if (!npcAI.canThink()) {
 			return;
 		}

@@ -86,11 +86,12 @@ final class NpcWalkerRoute {
 				return false;
 			}
 
-			setWalkerTemplate(DataManager.WALKER_DATA.getWalkerTemplate(owner.getSpawn().getWalkerId()), 0);
-			if (walkerTemplate == null) {
-				log.warn("Bad Walker Id: {} - point: {}", owner.getSpawn().getWalkerId(), currentStep.getStepIndex());
+			WalkerTemplate template = DataManager.WALKER_DATA.getWalkerTemplate(owner.getSpawn().getWalkerId());
+			if (template == null) {
+				log.warn("Bad walker id {} of {}", owner.getSpawn().getWalkerId(), owner);
 				return false;
 			}
+			setWalkerTemplate(template, 0);
 		}
 		List<RouteStep> routeSteps = walkerTemplate.getRouteSteps();
 		RouteStep nextStep = currentStep.isLastStep() ? routeSteps.get(0) : routeSteps.get(currentStep.getStepIndex() + 1);
@@ -121,7 +122,7 @@ final class NpcWalkerRoute {
 		return returningToRoute ? goal.isReachedPoint() : owner.isAtSpawnLocation();
 	}
 
-	/** */
+	/** The goal of a return: the route point when the NPC walks back to its route (a given route step starts that), else its spawn point. */
 	ReturnGoal prepareReturnGoal(RouteStep routeStep) {
 		if (!returningToRoute && routeStep != null) {
 			setRouteStep(routeStep);

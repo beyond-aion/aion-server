@@ -4,7 +4,6 @@ import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.manager.AttackManager;
-import com.aionemu.gameserver.configs.main.AIConfig;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -56,9 +55,6 @@ public class CreatureEventHandler {
 			return;
 
 		if (ai.isInState(AIState.FLEE)) // the flight and its pause after the give-up do not aggro, like the way home
-			return;
-
-		if (ai.isReturningHome() && !AIConfig.AGGRO_WHILE_RETURNING)
 			return;
 
 		if (creature.isDead())

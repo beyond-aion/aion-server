@@ -16,6 +16,7 @@ import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
@@ -270,13 +271,17 @@ public class WalkerGroup {
 			ClusteredNpc snpc = members.get(index);
 			if (snpc.getNpc().getNpcId() == npc.getNpcId() && (npc.getSpawn().getWalkerIndex() == null && snpc.getNpc().isDead()
 				|| npc.getSpawn().getWalkerIndex() != null && npc.getSpawn().getWalkerIndex() == snpc.getWalkerIndex())) {
+				RouteStep step;
+				int stepIndex;
 				synchronized (members) {
 					memberSteps[index] = Math.max(0, groupStep - 1);
-					RouteStep step = snpc.getWalkTemplate().getRouteStep(memberSteps[index]);
-					npc.getMoveController().setWalkerTemplate(snpc.getWalkTemplate(), memberSteps[index]);
+					stepIndex = memberSteps[index];
+					step = snpc.getWalkTemplate().getRouteStep(stepIndex);
 					snpc.setNpc(npc, step);
-					snpc.spawn(getGroundZ(npc, npc.getSpawn().getWorldId(), snpc.getInstance(), snpc.getX(), snpc.getY(), step.getZ()));
 				}
+				float z = getGroundZ(npc, npc.getSpawn().getWorldId(), snpc.getInstance(), snpc.getX(), snpc.getY(), step.getZ());
+				npc.getMoveController().setWalkerTemplate(snpc.getWalkTemplate(), stepIndex);
+				snpc.spawn(z);
 				break;
 			}
 		}
@@ -309,13 +314,26 @@ public class WalkerGroup {
 
 	/**
 	 * Height of a group member at its own x/y. Searches the ground within {@link #GROUND_SEARCH_RANGE} around z, so the member follows slopes instead of
-	 * keeping the height of the route centre line. Returns z when geo data is not used, when the npc flies or when no ground is found.
+	 * keeping the height of the route centre line. Returns z when geo data is not used, when the npc flies or will fly once spawned, or when no ground is found.
 	 */
 	public static float getGroundZ(Npc npc, int worldId, int instanceId, float x, float y, float z) {
-		if (!GeoDataConfig.GEO_NPC_MOVE || GeoDataConfig.MODE != Mode.ON || npc.isInFlyingState())
+		if (!GeoDataConfig.GEO_NPC_MOVE || GeoDataConfig.MODE != Mode.ON || spawnsFlying(npc))
 			return z;
 		float groundZ = GeoService.getInstance().getZ(worldId, x, y, z + GROUND_SEARCH_RANGE, z - GROUND_SEARCH_RANGE, instanceId);
 		return Float.isNaN(groundZ) ? z : groundZ;
+	}
+
+	/**
+	 * Whether the NPC flies once spawned: the state it gets on spawn, chosen like in NpcController#onBeforeSpawn.
+	 */
+	private static boolean spawnsFlying(Npc npc) {
+		if (npc.isInFlyingState())
+			return true;
+		SpawnTemplate spawn = npc.getSpawn();
+		int state = spawn.getState() > 0 ? spawn.getState() : npc.getObjectTemplate().getState();
+		if (state <= 0)
+			return spawn.isAerialSpawn();
+		return (state & CreatureState.FLYING.getId()) != 0 && (state & CreatureState.RESTING.getId()) == 0;
 	}
 
 	public int getPool() {

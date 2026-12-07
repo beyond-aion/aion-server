@@ -13,7 +13,7 @@ import java.util.Arrays;
  * while its stamp equals the generation of the pool, so {@link #reset} clears the table by changing the generation.
  * The position arrays of the slots are kept across searches.
  */
-final class SearchPool {
+final class SearchMemory {
 
 	// Search nodes per search. Once it is full, new neighbours are dropped without any notice.
 	static final int POOL_CAPACITY = 0x5000;

@@ -12,7 +12,7 @@ import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
  */
 final class PathBuilder {
 
-	// Longest node chain the original accepts.
+	// Longest node chain accepted.
 	static final int MAX_CHAIN_NODES = 20000;
 
 private PathBuilder() {

@@ -413,6 +413,8 @@ public class TheShugoEmperorsVault extends GeneralInstanceHandler {
 	 * @return the NPCs to despawn, or null if the instance was already ended
 	 */
 	private synchronized List<Npc> decideRank(int totalPoints) {
+		if (instanceReward.isRewarded())
+			return null;
 		int rank;
 		if (totalPoints >= 471200) {
 			int additionalKeys = Rnd.chance() < 10 ? Rnd.get(2, 4) : 0;
@@ -437,8 +439,6 @@ public class TheShugoEmperorsVault extends GeneralInstanceHandler {
 			rank = 8;
 		}
 
-		if (instanceReward.isRewarded())
-			return null;
 		List<Npc> npcsToDespawn = npcsToDespawn();
 		instanceReward.setInstanceProgressionType(InstanceProgressionType.END_PROGRESS);
 		instanceReward.setRank(rank);

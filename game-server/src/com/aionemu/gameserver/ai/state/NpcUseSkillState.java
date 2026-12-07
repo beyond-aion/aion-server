@@ -70,7 +70,7 @@ public final class NpcUseSkillState extends NpcState {
 	}
 
 	/**
-	 * Whether the result deadline has passed. The emergency reset of the original runs on every timer and action and releases a skill state
+	 * Whether the result deadline has passed. The emergency reset runs on every timer and action and releases a skill state
 	 * whose deadline is over.
 	 */
 	public boolean isOverdue(long now) {

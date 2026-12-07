@@ -689,7 +689,7 @@ public class Skill {
 		// check if target is out of skill range or other requirements are not met (anymore)
 		Properties properties = skillTemplate.getProperties();
 		if (properties != null && !properties.endCastValidate(this) || !validateEffectedList() || !preUsageCheck()) {
-			effector.getController().cancelCurrentSkill(this, null, null); // clears this cast and sends skill cancel packet
+			effector.getController().cancelCurrentSkill(this, null, effector instanceof Player ? SM_SYSTEM_MESSAGE.STR_SKILL_CANCELED() : null); // clears this cast and sends skill cancel packet
 			return;
 		}
 		if (isInvalidRecall()) {

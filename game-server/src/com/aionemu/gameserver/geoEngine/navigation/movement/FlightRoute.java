@@ -10,7 +10,7 @@ import com.aionemu.gameserver.geoEngine.navigation.search.PathSearch;
  *
  * <p>Steps, in order:
  * <ol>
- * <li>Two-point corner path: when the range is not zero and the goal lies below the NPC by more than 0.9 times the range, the path
+ * <li>Two-point corner path: when the range is not zero and the goal lies below the NPC by more than 0.9 times the squared range, the path
  * {@code npc, (goal.xy, npc.z), goal} is taken if both of its sight tests pass.</li>
  * <li>Five attempts: the sight test from {@code (npc.xy, hs)} to {@code (goal.xy, ht)} is tried for the pairs of the table in
  * {@link #decide}. The first one that passes takes the two-point path {@code npc, goal}.</li>
@@ -28,19 +28,19 @@ import com.aionemu.gameserver.geoEngine.navigation.search.PathSearch;
  * <p>Sight tests: every test of the block is the line-of-sight function. A ray runs from
  * {@code (start.xy, start.z + hN)} to {@code (end.xy, end.z + hT)}, with hN = max(H, 2.0) and hT = max(target sight height, 2.0). When that
  * ray hits, the same ray runs again at half lifts, {@code (start.z + 0.5 hN)} to {@code (end.z + 0.5 hT)}. The sight test passes when either
- * ray is free. The points written in the steps are therefore lifted again, as the original function does. The sight height of the
+ * ray is free. The points written in the steps are therefore lifted again. The sight height of the
  * target is the caller's: the target's bound radius upper value, halved for a door NPC, which is not the T of the steps above.
  *
  * <p>The can_pass_wall rule of the sight function is applied by the caller's flag: for an NPC that passes walls every sight test is free.
  *
- * <p>Not ported: the rule of the sight function that a ray outside the map gives the second try (the probe has no map), and the mode argument of
+ * <p>Not modelled: the rule of the sight function that a ray outside the map gives the second try (the probe has no map), and the mode argument of
  * the sight function is not modelled. The log of the nothing-free case is not written.
  */
 public final class FlightRoute {
 
 	/** A range counts as zero when its absolute value is at most this (1e-4). */
 	static final float RANGE_ZERO_TOLERANCE = 1e-4f;
-	/** Factor of the range in the corner-path test (0.9). */
+	/** Factor of the squared range in the corner-path test (0.9). */
 	static final float DROP_FACTOR = 0.9f;
 	/** Factor of the NPC height for the middle attempts, and of the lifts of the second ray (0.5). */
 	static final float HALF_FACTOR = 0.5f;
@@ -52,7 +52,7 @@ public final class FlightRoute {
 	static final int VERTICAL_STEPS = 9;
 	/** Target height of a creature that is not a player (T = 2.0). */
 	public static final float DEFAULT_TARGET_HEIGHT = 2.0f;
-	/** Object id the ray ignores: none, the server does not know the original object ids (see MovementCheck). */
+	/** Object id the ray ignores: none (see MovementCheck). */
 	static final int IGNORE_ID = 0;
 
 	private final float[] goal;

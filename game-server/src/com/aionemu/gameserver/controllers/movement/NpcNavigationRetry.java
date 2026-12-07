@@ -56,16 +56,12 @@ final class NpcNavigationRetry {
 		timers.schedule(NpcTimer.PATH_RETRY, delayMs, onRetryDue);
 	}
 
-	/**
-	 *
-	 */
+	/** Cancels a pending path retry; the remembered failure stays. */
 	void cancel() {
 		timers.cancel(NpcTimer.PATH_RETRY);
 	}
 
-	/**
-	 *
-	 */
+	/** Cancels a pending path retry and forgets the remembered failure. */
 	void clear() {
 		cancel();
 		retryNotBeforeMs = 0;

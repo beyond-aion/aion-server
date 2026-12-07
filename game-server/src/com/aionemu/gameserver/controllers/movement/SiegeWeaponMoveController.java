@@ -32,9 +32,11 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	 * @return if destination reached
 	 */
 	@Override
-	public void moveToDestination() {
+	public synchronized void moveToDestination() {
 		if (!owner.canPerformMove()) {
 			if (started.compareAndSet(true, false)) {
+				movementGeneration++;
+				cancelPositionTask();
 				setAndSendStopMove(owner);
 				float x = currentX(), y = currentY(), z = currentZ();
 				World.getInstance().updatePosition(owner, x, y, z, heading, true);
@@ -57,7 +59,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	}
 
 	@Override
-	public void moveToTargetObject() {
+	public synchronized void moveToTargetObject() {
 		movementGeneration++;
 		cancelPositionTask();
 		updateLastMove();
@@ -65,7 +67,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	}
 
 	@Override
-	public void abortMove() {
+	public synchronized void abortMove() {
 		movementGeneration++;
 		cancelPositionTask();
 		MoveStep current = step;
@@ -101,25 +103,36 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	}
 
 	private void schedulePositionStep(long generation, long delay) {
-		positionTask = ThreadPoolManager.getInstance().schedule(() -> {
+		positionTask = ThreadPoolManager.getInstance().schedule(() -> runPositionStep(generation), Math.max(1, delay));
+	}
+
+	/**
+	 * Runs one position step of the walk. The state is changed under the lock; the AI events run outside it, because they call back into this controller.
+	 */
+	private void runPositionStep(long generation) {
+		boolean arrived;
+		synchronized (this) {
 			if (generation != movementGeneration || !owner.isSpawned())
 				return;
 			positionTask = null;
 			float x = currentX(), y = currentY(), z = currentZ();
 			World.getInstance().updatePosition(owner, x, y, z, heading, true);
 			updateLastMove();
-			owner.revalidateZones();
 			step = null;
-			if (owner.getAi().isDestinationReached()) {
+			arrived = owner.getAi().isDestinationReached();
+			if (arrived)
 				started.set(false);
-				owner.getAi().onGeneralEvent(AIEventType.MOVE_ARRIVED);
-				return;
-			}
-			owner.getAi().onGeneralEvent(AIEventType.MOVE_VALIDATE);
-			if (generation == movementGeneration && owner.isSpawned()) {
+		}
+		owner.revalidateZones();
+		if (arrived) {
+			owner.getAi().onGeneralEvent(AIEventType.MOVE_ARRIVED);
+			return;
+		}
+		owner.getAi().onGeneralEvent(AIEventType.MOVE_VALIDATE);
+		synchronized (this) {
+			if (generation == movementGeneration && owner.isSpawned())
 				moveToDestination();
-			}
-		}, Math.max(1, delay));
+		}
 	}
 
 	private void cancelPositionTask() {
@@ -160,6 +173,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 		}
 		started.set(true);
 		long generation = movementGeneration;
+		cancelPositionTask();
 		schedulePositionStep(generation, Math.min(POSITION_STEP_MS, Math.max(1, (long) (dist / speed * 1000))));
 	}
 

@@ -51,7 +51,7 @@ public class CustomInstanceDominatorAI extends AggressiveNoLootNpcAI {
 
 	@Override
 	public AttackIntention chooseAttackIntention() {
-		VisibleObject target = getTarget();
+		VisibleObject target = getOwner().getChaseTarget();
 		if (!isDead() && target != null) {
 			if (!GeoService.getInstance().canSee(getOwner(), target)) {
 				World.getInstance().updatePosition(getOwner(), target.getX(), target.getY(), target.getZ(), (byte) 30);
@@ -87,16 +87,15 @@ public class CustomInstanceDominatorAI extends AggressiveNoLootNpcAI {
 			else // SILVER:
 				getOwner().queueSkill(3780, 65, 0); // Root of Enervation (^)
 
+			VisibleObject chaseTarget = getOwner().getChaseTarget();
 			if (challengerRank >= CustomInstanceRankEnum.MITHRIL.getMinRank())
-				if (getOwner().getTarget() != null && getOwner().getTarget() instanceof Player
-					&& ((Player) (getOwner().getTarget())).getPlayerClass().isPhysicalClass())
+				if (chaseTarget instanceof Player player && player.getPlayerClass().isPhysicalClass())
 					getOwner().queueSkill(3571, 65, 0); // Body Root
 				else
 					getOwner().queueSkill(3572, 65, 0); // Sigil of Silence
 
 			if (challengerRank >= CustomInstanceRankEnum.CERANIUM.getMinRank())
-				if (getOwner().getTarget() != null && getOwner().getTarget() instanceof Player
-					&& ((Player) (getOwner().getTarget())).getPlayerClass().isPhysicalClass())
+				if (chaseTarget instanceof Player player && player.getPlayerClass().isPhysicalClass())
 					getOwner().queueSkill(4135, 65, 0); // Blinding Light
 				else
 					getOwner().queueSkill(1336, 65, 0); // Curse of Weakness

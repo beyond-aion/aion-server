@@ -24,10 +24,10 @@ import com.aionemu.gameserver.utils.PositionUtil;
  * walker groups are a different concept.</li>
  * <li>The creature test. The server's creature avoidance is in CreatureAvoidance, through the edge obstacles.</li>
  * <li>The footprint and the field object check: no footprint is read from the context.</li>
- * <li>Not ported: the ignore id is always 0, the server does not know the original object ids. The ground probe ignores it anyway.</li>
+ * <li>The ignore id: it is always 0, and the ground probe ignores it anyway.</li>
  * </ul>
  *
- * <p>The stop point (verified against the original): a blocked walk reports the last ground point the step walk
+ * <p>The stop point: a blocked walk reports the last ground point the step walk
  * reached, or {@code from} when no step was made. See {@link #walkStop}.</p>
  */
 public final class MovementCheck implements WalkChecks {
@@ -81,9 +81,13 @@ public final class MovementCheck implements WalkChecks {
 	/**
 	 * The walk from {@code from} to {@code to} with its stop point (the walk, its out parameter). A walk that is refused before
 	 * any step stops at {@code from}. A ground walk stops at its last reached ground point, see {@link #groundWalk}.
+	 * A walk with a non-finite coordinate is refused before any step.
 	 */
 	@Override
 	public WalkStop walkStop(float[] from, float[] to) {
+		if (!PositionUtil.isFinite(from) || !PositionUtil.isFinite(to)) {
+			return blocked(from);
+		}
 		if (npc != null && isSitting()) {
 			return blocked(from);
 		}
@@ -103,7 +107,7 @@ public final class MovementCheck implements WalkChecks {
 	}
 
 	/**
-	 * Sitting is the stance resting (active + resting) or sitting on a chair, original state {@code & 0xf} equal to 5 or 6.
+	 * Sitting is the stance resting (active + resting) or sitting on a chair, see {@link CreatureState#isSitting}.
 	 */
 	private boolean isSitting() {
 		return CreatureState.isSitting(npc.getState());
@@ -130,7 +134,7 @@ public final class MovementCheck implements WalkChecks {
 	 * whole segment is free. A segment of at most 2r is blocked. A longer one is walked in sub-steps of 2r along its 3D length, each
 	 * step advancing in xy by 2r·|Δxy|/|AB|. The last piece runs to {@code to}.
 	 *
-	 * <p>The stop point is the last ground point a sub-step reached (like the original's out parameter, verified). A
+	 * <p>The stop point is the last ground point a sub-step reached. A
 	 * blocked first step stops at {@code from}.
 	 */
 	private WalkStop groundWalk(float[] from, float[] to) {

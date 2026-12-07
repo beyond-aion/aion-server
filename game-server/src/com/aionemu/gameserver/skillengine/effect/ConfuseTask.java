@@ -14,7 +14,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 
 record ConfuseTask(Effect effect, Creature effected) implements Runnable {
 	//The flee point is farther than the target travels per tick (1 sec):
-	//the target never reaches it between ticks and keeps running smoothly — same as retail behavior.
+	//the target never reaches it between ticks and keeps running smoothly.
 	private static final float FLEE_SECONDS = 2.5f;
 
 	@Override
@@ -29,10 +29,11 @@ record ConfuseTask(Effect effect, Creature effected) implements Runnable {
 	private void tick(NpcAI npcAI) {
 		if (effect.isEnding())
 			return;
+		if (npcAI == null && (!effected.isSpawned() || effected.isDead() || !effected.canPerformMove()))
+			return;
 		if (npcAI != null && !npcAI.isInState(AIState.CONFUSE))
 			return;
-		if (effected.getEffectController().isConfused()
-			&& (!(effected instanceof Npc) || !effected.getEffectController().isUnderFear())) {
+		if (effected.getEffectController().isConfused() && !effected.getEffectController().isUnderFear()) {
 			float angle = Rnd.nextFloat(360f);
 			float maxDistance = effected.getGameStats().getMovementSpeedFloat() * FLEE_SECONDS;
 			Vector3f closestCollision = GeoService.getInstance().findMovementCollision(effected, angle, maxDistance);

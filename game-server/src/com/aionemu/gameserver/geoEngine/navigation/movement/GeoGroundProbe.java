@@ -5,6 +5,7 @@ import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.navigation.BlockedSnapshot;
 import com.aionemu.gameserver.geoEngine.navigation.search.EdgeObstacles;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -32,8 +33,14 @@ public final class GeoGroundProbe implements GroundProbe, EdgeObstacles {
 		this.blockedNodes = blockedNodes;
 	}
 
+	/**
+	 * A segment with a coordinate that is not finite counts as blocked.
+	 */
 	@Override
 	public float[] nearestHit(float[] from, float[] to, int ignoreId, float minLength) {
+		if (!PositionUtil.isFinite(from) || !PositionUtil.isFinite(to)) {
+			return from.clone();
+		}
 		float dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
 		if (dx * dx + dy * dy + dz * dz < minLength * minLength) {
 			return null;

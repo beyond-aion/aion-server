@@ -46,9 +46,10 @@ public class SM_MOVE extends AionServerPacket {
 		CreatureMoveController<?> mc = creature.getMoveController();
 		PlayableMoveController<?> pmc = mc instanceof PlayableMoveController ? (PlayableMoveController<?>) mc : null;
 		this.objectId = creature.getObjectId();
-		this.x = creature.getX();
-		this.y = creature.getY();
-		this.z = creature.getZ();
+		float[] position = creature.getCoordinates();
+		this.x = position[0];
+		this.y = position[1];
+		this.z = position[2];
 		this.heading = heading;
 		this.movementMask = movementMask;
 		this.playable = pmc != null;

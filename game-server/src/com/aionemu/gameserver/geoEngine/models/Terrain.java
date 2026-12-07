@@ -209,9 +209,10 @@ public class Terrain {
 	}
 
 	/**
-	 * Height as retail computes navigation cell heights and terrain ground queries:
-	 * a 4-corner bilinear blend in the original's float operation order.
-	 * Samples marked as holes give NaN; the original's extra outer row and column are zero.
+	 * Height used for navigation cell heights and terrain ground queries:
+	 * a 4-corner bilinear blend in a fixed float operation order.
+	 * Samples marked as holes give NaN; the extra outer row and column are zero.
+	 * The two low bits of each sample hold a cell type, not height, so they are masked out.
 	 */
 	public float getBilinearZAt(float x, float y) {
 		if (!hasHeightmap() || !(x >= 0) || !(y >= 0))
@@ -233,6 +234,6 @@ public class Terrain {
 		if (xIndex == heightmapXSize || yIndex == heightmapYSize)
 			return 0;
 		short sample = heightmap.length == 1 ? heightmap[0] : heightmap[yIndex + (xIndex * heightmapYSize)];
-		return sample == -1 ? Float.NaN : Short.toUnsignedInt(sample);
+		return sample == -1 ? Float.NaN : Short.toUnsignedInt(sample) & 0xFFFC;
 	}
 }

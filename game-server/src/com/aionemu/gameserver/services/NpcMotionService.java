@@ -7,9 +7,9 @@ import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.items.ItemSlot;
+import com.aionemu.gameserver.model.items.NpcEquippedGear;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
-import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.skillengine.model.Motion;
 import com.aionemu.gameserver.skillengine.model.MotionTime;
 import com.aionemu.gameserver.skillengine.model.NpcTimes;
@@ -52,19 +52,13 @@ public class NpcMotionService {
 	}
 
 	/**
-	 * Milliseconds after an auto attack of the NPC until its next action: the length of its attack animations, scaled by its attack speed. If the
-	 * animations have no length, the latest hit time is used instead, and 300 ms if there is nothing at all.
+	 * Milliseconds after an auto attack of the NPC until its next action: the latest hit time of its attack animations, scaled by its attack speed.
+	 * 300 ms if the model has no hit times. The attack speed interval still bounds the next attack, see NpcAttackDecision.
 	 */
 	public static int calculateAutoAttackRecoveryMillis(Npc npc) {
 		NpcTimes times = getNpcTimes(npc, AUTO_ATTACK_MOTION);
 		int[] hitTimes = times == null ? null : times.getHitTimes();
-		int baseMillis;
-		if (times != null && times.getLength() != null)
-			baseMillis = times.getLength();
-		else if (hitTimes != null && hitTimes.length > 0)
-			baseMillis = Arrays.stream(hitTimes).max().getAsInt();
-		else
-			baseMillis = DEFAULT_HIT_MILLIS;
+		int baseMillis = hitTimes != null && hitTimes.length > 0 ? Arrays.stream(hitTimes).max().getAsInt() : DEFAULT_HIT_MILLIS;
 		return Math.round(baseMillis * npc.getGameStats().getAttackSpeedRate());
 	}
 
@@ -94,7 +88,7 @@ public class NpcMotionService {
 
 	private static NpcTimes getNpcTimes(Npc npc, String motionName) {
 		MotionTime motionTime = motionName == null ? null : DataManager.MOTION_DATA.getMotionTime(motionName);
-		return motionTime == null ? null : motionTime.getNpcTimes(npc.getObjectTemplate().getMesh(), getWeaponCategory(npc.getObjectTemplate()));
+		return motionTime == null ? null : motionTime.getNpcTimes(npc.getObjectTemplate().getMesh(), getWeaponCategory(npc));
 	}
 
 	/**
@@ -102,12 +96,13 @@ public class NpcMotionService {
 	 * holds a weapon as well, or "noweapon" if its main hand holds none. Only items that are weapons count. The category is empty if the weapon has no
 	 * category.
 	 */
-	private static String getWeaponCategory(NpcTemplate npc) {
-		ItemTemplate mainHand = getWeapon(npc, ItemSlot.MAIN_HAND);
+	private static String getWeaponCategory(Npc npc) {
+		NpcEquippedGear gear = npc.getOverrideEquipment();
+		ItemTemplate mainHand = getWeapon(gear, ItemSlot.MAIN_HAND);
 		if (mainHand == null)
 			return "noweapon";
 		boolean gun = mainHand.getItemGroup() == ItemGroup.GUN;
-		if (getWeapon(npc, ItemSlot.SUB_HAND) != null)
+		if (getWeapon(gear, ItemSlot.SUB_HAND) != null)
 			return gun ? "2gun" : "2weapon";
 		return switch (mainHand.getItemGroup()) {
 			case SWORD, TOOLHOES -> "1hand";
@@ -127,12 +122,8 @@ public class NpcMotionService {
 		};
 	}
 
-	private static ItemTemplate getWeapon(NpcTemplate npc, ItemSlot slot) {
-		ItemTemplate item = npc.getEquipment() == null ? null : npc.getEquipment().getItem(slot);
-		if (item == null && npc.getEquipment() != null) {
-			npc.getEquipment().init(); // the equipment loads on first access
-			item = npc.getEquipment().getItem(slot);
-		}
+	private static ItemTemplate getWeapon(NpcEquippedGear gear, ItemSlot slot) {
+		ItemTemplate item = gear == null ? null : gear.getItem(slot);
 		return item != null && item.isWeapon() ? item : null;
 	}
 }

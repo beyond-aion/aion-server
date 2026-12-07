@@ -31,18 +31,22 @@ final class DelayedOnAttack implements Runnable {
 	@Override
 	public void run() {
 		try {
-			ShieldDamage.applyAll(shieldDamages, true); // reflected damage hits the attacker before the hit itself lands
-			target.getController().onAttack(creature, finalDamage, attackStatus, criticalProcEffect);
-		} finally {
-			try {
-				ShieldDamage.applyAll(shieldDamages, false); // protected damage
-			} finally {
-				if (lethalHitLatched)
-					target.getLifeStats().releaseLethalHit();
-				target = null;
-				creature = null;
-				criticalProcEffect = null;
+			if (target.getWorldId() != creature.getWorldId() || target.getInstanceId() != creature.getInstanceId()) {
+				shieldDamages.forEach(ShieldDamage::discard); // the attack can no longer hit, only release the latches
+				return;
 			}
+			try {
+				ShieldDamage.applyAll(shieldDamages, true); // reflected damage hits the attacker before the hit itself lands
+				target.getController().onAttack(creature, finalDamage, attackStatus, criticalProcEffect);
+			} finally {
+				ShieldDamage.applyAll(shieldDamages, false); // protected damage
+			}
+		} finally {
+			if (lethalHitLatched)
+				target.getLifeStats().releaseLethalHit();
+			target = null;
+			creature = null;
+			criticalProcEffect = null;
 		}
 	}
 

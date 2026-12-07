@@ -7,6 +7,7 @@ import jakarta.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
@@ -64,7 +65,10 @@ public class PulledEffect extends EffectTemplate {
 				player.getController().onStopMove();
 			}
 		}
-		World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading());
+		if (effected instanceof Npc npc)
+			npc.getMoveController().moveByEffect(effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading(), true);
+		else
+			World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading());
 		if (effected instanceof Player)
 			PacketSendUtility.broadcastPacketAndReceive(effected,
 					new SM_FORCED_MOVE(effect.isReflected() ? effect.getOriginalEffected() : effect.getEffector(), effected.getObjectId(), effect.getTargetX(),

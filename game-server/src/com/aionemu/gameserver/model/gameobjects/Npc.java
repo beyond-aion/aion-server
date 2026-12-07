@@ -378,6 +378,9 @@ public class Npc extends Creature {
 		this.attackDirIndex = attackDirIndex;
 	}
 
+	/**
+	 * The enemy the NPC fights: the last enemy it chose as its own target. A skill aimed at another enemy only changes the shown target.
+	 */
 	public Creature getCombatTarget() {
 		return combatTarget.get();
 	}

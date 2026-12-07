@@ -289,8 +289,6 @@ public class BIHTree {
 		invDirections[1] = 1f / localDirection.y;
 		invDirections[2] = 1f / localDirection.z;
 
-		localDirection.normalizeLocal();
-
 		Vector3f v1 = vars.vect3, v2 = vars.vect4, v3 = vars.vect5;
 		int cols = 0;
 

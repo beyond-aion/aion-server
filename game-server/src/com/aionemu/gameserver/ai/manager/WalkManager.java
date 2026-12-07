@@ -33,9 +33,16 @@ public class WalkManager {
 	 */
 	private static final int NAVIGATION_GOAL_ATTEMPTS = 5;
 	/**
+	 * Starts the random or route walk of the NPC in its work queue: at once when the calling thread owns it or it is free, otherwise queued.
+	 */
+	public static void startWalking(NpcAI npcAI) {
+		npcAI.getWorkQueue().run(() -> startWalkingInWorkQueue(npcAI));
+	}
+
+	/**
 	 * @return True, if the npc started walking. False if walking is disabled, not supported, or the npc is already walking.
 	 */
-	public static boolean startWalking(NpcAI npcAI) {
+	private static boolean startWalkingInWorkQueue(NpcAI npcAI) {
 		if (!AIConfig.ACTIVE_NPC_MOVEMENT || !npcAI.getOwner().isSpawned() || npcAI.isReturningHome())
 			return false; // a NPC on its way home walks home first, the walk starts at its route point
 		return startRandomWalking(npcAI) || startRouteWalking(npcAI);
@@ -123,6 +130,10 @@ public class WalkManager {
 	 * @param z
 	 */
 	public static void startForcedWalking(NpcAI npcAI, float x, float y, float z) {
+		npcAI.getWorkQueue().run(() -> startForcedWalkingInWorkQueue(npcAI, x, y, z));
+	}
+
+	private static void startForcedWalkingInWorkQueue(NpcAI npcAI, float x, float y, float z) {
 		npcAI.setStateIfNot(AIState.FORCED_WALKING);
 		npcAI.setSubStateIfNot(AISubState.NONE);
 		npcAI.getWorkQueue().cancelActionTimers();
@@ -326,6 +337,10 @@ public class WalkManager {
 	 * @param npcAI
 	 */
 	public static void stopWalking(NpcAI npcAI) {
+		npcAI.getWorkQueue().run(() -> stopWalkingInWorkQueue(npcAI));
+	}
+
+	private static void stopWalkingInWorkQueue(NpcAI npcAI) {
 		npcAI.getWorkQueue().cancelActionTimers();
 		npcAI.getOwner().getMoveController().abortMove();
 		npcAI.setStateIfNot(AIState.IDLE);

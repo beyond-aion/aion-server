@@ -504,6 +504,7 @@ public class PlayerController extends CreatureController<Player> {
 	 */
 	@Override
 	public void onStopMove() {
+		getOwner().getMoveController().clearPrediction();
 		onStopMoveFromClient();
 		cancelCurrentSkill(null);
 	}
@@ -528,6 +529,20 @@ public class PlayerController extends CreatureController<Player> {
 			return;
 		castingSkill.cancelCast();
 		player.setCasting(null);
+		finishCancelledCast(castingSkill, lastAttacker, message);
+	}
+
+	@Override
+	public void cancelCurrentSkill(Skill expectedSkill, Creature lastAttacker, SM_SYSTEM_MESSAGE message) {
+		if (expectedSkill == null)
+			return;
+		Skill castingSkill = abortCast(expectedSkill); // cancels and clears only this cast instance, under the cast lock
+		if (castingSkill != null)
+			finishCancelledCast(castingSkill, lastAttacker, message);
+	}
+
+	private void finishCancelledCast(Skill castingSkill, Creature lastAttacker, SM_SYSTEM_MESSAGE message) {
+		Player player = getOwner();
 		if (castingSkill.allowAnimationBoostByCastSpeed())
 			player.setHitTimeBoost(Long.MAX_VALUE, castingSkill.getCastSpeedForAnimationBoostAndChargeSkills()); // yes, this is retail client behavior
 		else

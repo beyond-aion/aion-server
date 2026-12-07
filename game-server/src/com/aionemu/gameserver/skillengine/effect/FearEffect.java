@@ -61,7 +61,7 @@ public class FearEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.FEAR);
 		if (npcAI != null) {
 			npcAI.interruptForCrowdControl(effector);
-			EmoteManager.emoteStartAttacking(npcAI.getOwner(), effector); // set weapon_equipped for faster walk speed
+			npcAI.getWorkQueue().run(() -> EmoteManager.emoteStartAttacking(npcAI.getOwner(), effector)); // set weapon_equipped for faster walk speed
 		} else {
 			effected.getController().cancelCurrentSkill(effector);
 			effected.getMoveController().abortMove();
@@ -95,7 +95,8 @@ public class FearEffect extends EffectTemplate {
 		if (effected instanceof Npc && effected.getAi() instanceof NpcAI npcAI)
 			npcAI.onFearOrConfuseEffectEnded();
 		else {
-			effected.getMoveController().abortMove();
+			if (!effected.getEffectController().isUnderFear() && !effected.getEffectController().isConfused())
+				effected.getMoveController().abortMove();
 			if (!(effected instanceof Npc)) {
 				effected.updateKnownlist();
 				CreatureMoveNotifier.notifyMove(effected);

@@ -82,11 +82,16 @@ public class ThinkEventHandler {
 	public static void finishCombatThink(NpcAI npcAI) {
 		Npc npc = npcAI.getOwner();
 		npcAI.setSubStateIfNot(AISubState.NONE);
+		forgetFight(npc);
+		npcAI.onGeneralEvent(AIEventType.ATTACK_FINISH);
+		npcAI.onGeneralEvent(npc.isAtSpawnLocation() ? AIEventType.BACK_HOME : AIEventType.NOT_AT_HOME);
+	}
+
+	/** Forgets the plan of the last fight: queued skills, the last skill and the fight times. */
+	public static void forgetFight(Npc npc) {
 		npc.clearQueuedSkills();
 		npc.getGameStats().setLastSkill(null);
 		npc.getGameStats().resetFightStats();
-		npcAI.onGeneralEvent(AIEventType.ATTACK_FINISH);
-		npcAI.onGeneralEvent(npc.isAtSpawnLocation() ? AIEventType.BACK_HOME : AIEventType.NOT_AT_HOME);
 	}
 
 	public static void thinkIdle(NpcAI npcAI) {

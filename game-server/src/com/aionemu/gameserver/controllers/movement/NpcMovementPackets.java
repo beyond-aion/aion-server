@@ -104,7 +104,7 @@ final class NpcMovementPackets {
 	}
 
 	void sendStepStart(MoveStep next, byte packetHeading, StoredPath remainingPath) {
-		send(new SM_MOVE(owner, next.mask(), packetHeading), false);
+		send(new SM_MOVE(owner, next.mask(), packetHeading), true);
 		if (isMoveLogging()) {
 			if (next.arc() != null) {
 				NavigationDebug.renderNpcPath(owner, curveWithRemainingPath(next.arc(), remainingPath));
@@ -188,7 +188,7 @@ final class NpcMovementPackets {
 	 * Sends the deferred stop at once, so that a reset does not lose it.
 	 */
 	void flushDeferredStop() {
-		if (deferredStopPacket != null)
+		if (deferredStopPacket != null && owner.isSpawned() && !owner.isDead())
 			send(deferredStopPacket, true);
 		dropDeferredStop();
 	}

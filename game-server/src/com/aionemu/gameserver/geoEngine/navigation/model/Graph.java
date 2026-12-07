@@ -3,6 +3,8 @@ package com.aionemu.gameserver.geoEngine.navigation.model;
 import java.nio.ByteBuffer;
 import java.util.*;
 
+import com.aionemu.gameserver.utils.PositionUtil;
+
 /**
  * The navigation graph of one map, as the search reads it. It owns all resident sectors of the map and resolves node IDs, positions
  * and links. Heights are resolved once,
@@ -132,7 +134,7 @@ public final class Graph {
 			int y = direction == 1 ? CELLS_PER_SIDE - 1 : direction == 3 ? 0 : n;
 			int neighbourCellX = sector.tileX() * CELLS_PER_SIDE + x + DX[direction];
 			int neighbourCellY = sector.tileY() * CELLS_PER_SIDE + y + DY[direction];
-			if (!destination.isSparse()
+			if (neighbourCellX >= 0 && neighbourCellY >= 0 && !destination.isSparse()
 					&& destination.tileX() == neighbourCellX / CELLS_PER_SIDE && destination.tileY() == neighbourCellY / CELLS_PER_SIDE
 					&& target == destination.firstNodeId() + (neighbourCellY % CELLS_PER_SIDE) * CELLS_PER_SIDE + neighbourCellX % CELLS_PER_SIDE) {
 				edgeLayers[direction][n] = (byte) destination.layer();
@@ -202,6 +204,16 @@ public final class Graph {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * The stored height of a cell in whole centimetres, as the lookup compares it: rounded for a sector with
+	 * {@link RawSector#RULE_WHOLE_CENTIMETRES}, whose height is exactly a whole number of centimetres, else truncated.
+	 */
+	private static int storedCentimetres(Sector sector, float height) {
+		return (sector.rules() & RawSector.RULE_WHOLE_CENTIMETRES) != 0
+				? Math.round(height * CENTIMETRES_PER_METRE)
+				: (int) (height * CENTIMETRES_PER_METRE);
 	}
 
 	private static int sectorIndex(RawSector[] source, int node) {
@@ -289,24 +301,31 @@ public final class Graph {
 	 * A point of -0.5 m to 0 m therefore maps to cell 0.
 	 */
 	public int nodeAt(float[] point) {
-		if (!Float.isFinite(point[0]) || !Float.isFinite(point[1]) || !Float.isFinite(point[2])) {
+		if (!PositionUtil.isFinite(point)) {
 			return -1;
 		}
 		short cellX = (short) (int) (point[0] * 2), cellY = (short) (int) (point[1] * 2);
-		// The lookup checks the range itself; cellX * 0.5 is exact, so the cell it reads is cellX, the original's index.
-		return findNodeAtPosition(new float[]{cellX * 0.5f, cellY * 0.5f, point[2]});
+		// The lookup checks the range itself; cellX * 0.5 is exact, so the lookup reads exactly the cell cellX.
+		return findNode(cellX * 0.5f, cellY * 0.5f, point[2]);
 	}
 
 	/**
-	 * Exact XY cell lookup with the centimetre-height tolerance, not a nearest-node search. It resolves the original cell and layer
+	 * Exact XY cell lookup with the centimetre-height tolerance, not a nearest-node search. It resolves the cell and layer
 	 * without snapping to a different nearby floor.
 	 */
 	public int findNodeAtPosition(float[] point) {
-		if (point[0] < 0 || point[1] < 0 || point[0] >= tiles * SECTOR_SIZE_METRES || point[1] >= tiles * SECTOR_SIZE_METRES) {
+		return findNode(point[0], point[1], point[2]);
+	}
+
+	private int findNode(float x, float y, float height) {
+		if (!Float.isFinite(x) || !Float.isFinite(y) || !Float.isFinite(height)) {
 			return -1;
 		}
-		int cellX = (int) (point[0] / CELL_SIZE_METRES), cellY = (int) (point[1] / CELL_SIZE_METRES);
-		int z = (int) (point[2] * CENTIMETRES_PER_METRE);
+		if (x < 0 || y < 0 || x >= tiles * SECTOR_SIZE_METRES || y >= tiles * SECTOR_SIZE_METRES) {
+			return -1;
+		}
+		int cellX = (int) (x / CELL_SIZE_METRES), cellY = (int) (y / CELL_SIZE_METRES);
+		int z = (int) (height * CENTIMETRES_PER_METRE);
 		long key = NavigationModel.key(cellX / CELLS_PER_SIDE, cellY / CELLS_PER_SIDE, 0);
 		int i = Arrays.binarySearch(sectorKeys, key);
 		if (i < 0) {
@@ -340,7 +359,7 @@ public final class Graph {
 			} else {
 				int cellIndex = (cellY % CELLS_PER_SIDE) * CELLS_PER_SIDE + cellX % CELLS_PER_SIDE;
 				float h = height(i, cellIndex);
-				if (Float.isFinite(h) && Math.abs((long) z - (int) (h * CENTIMETRES_PER_METRE)) <= MAX_HEIGHT_DIFFERENCE_CM) {
+				if (Float.isFinite(h) && Math.abs((long) z - storedCentimetres(sector, h)) <= MAX_HEIGHT_DIFFERENCE_CM) {
 					return sector.firstNodeId() + cellIndex;
 				}
 			}
@@ -352,7 +371,7 @@ public final class Graph {
 	 * Explains a lookup without changing the selected cell or height tolerance: the matching node, or why the point has none.
 	 */
 	public String describePoint(float[] point) {
-		if (!Float.isFinite(point[0]) || !Float.isFinite(point[1]) || !Float.isFinite(point[2])) {
+		if (!PositionUtil.isFinite(point)) {
 			return "NON_FINITE";
 		}
 		int node = findNodeAtPosition(point);

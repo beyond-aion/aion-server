@@ -35,12 +35,18 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	private WorldPosition lastPositionFromClient;
 	private long lastRandomMoveLocEffectTimeMillis;
 	private volatile long speedInfoSentMillis;
-	private final float[] velocity = new float[3];
+	private static final float[] NO_VELOCITY = new float[3];
 	/**
-	 * True from a click on a point until the client sends a direction or a stop, or the server stops the movement. The position reports of such a move
-	 * carry the absolute flag too, so their direction is the one towards the clicked point, at which the offsets of {@link #getPredictedOffset} are cut.
+	 * The predicted velocity (x, y, z) in meters per second. Rule: a published array is never written again; every change assigns a new array, so a reader
+	 * on another thread always sees one complete vector.
 	 */
-	private boolean clickMove;
+	private volatile float[] velocity = NO_VELOCITY;
+	/**
+	 * The clicked point (x, y, z) from a click on a point until the client sends a direction or a stop, or the server stops the movement; null otherwise.
+	 * The position reports of such a move carry the absolute flag too, so their direction is the one towards this point, at which the offsets of
+	 * {@link #getPredictedOffset} are cut. Like the velocity, this array is never mutated: a new array is stored on every change.
+	 */
+	private volatile float[] clickTarget;
 	/**
 	 * Squared length (about 7 cm) below which the direction the client sent counts as no direction: the velocity is then zero.
 	 * The length is that of the movement vector, or of the clicked point minus the position in a click move. It is not the
@@ -85,38 +91,49 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 
 	/**
 	 * The direction is the one the client sends: the movement vector, or the clicked point for a click move. It is not the displacement since the previous
-	 * packet, which still shows the old direction after a turn.
+	 * packet, which still shows the old direction after a turn. On the ground the height is not predicted, and a keyboard direction gets the sideways or
+	 * backward speed of {@link StatFunctions#adjustSpeedByMovementModifier}.
 	 */
 	private void updateVelocity() {
 		byte mask = getMovementMask();
 		MoveRequest request = getMoveRequest(mask);
-		if (request == MoveRequest.POINT) {
-			clickMove = true;
-		} else if (request == MoveRequest.DIRECTION || request == MoveRequest.STOP) {
-			clickMove = false;
-		}
+		float[] target = clickTarget;
+		if (request == MoveRequest.POINT)
+			target = new float[] { getTargetX2(), getTargetY2(), getTargetZ2() };
+		else if (request == MoveRequest.DIRECTION || request == MoveRequest.STOP)
+			target = null;
 		float dx = 0, dy = 0, dz = 0;
+		float speed = owner.getGameStats().getMovementSpeedFloat();
 		if ((mask & MovementMask.MOVE) == MovementMask.MOVE) {
 			if ((mask & MovementMask.ABSOLUTE) != MovementMask.ABSOLUTE) {
 				dx = vectorX;
 				dy = vectorY;
 				dz = vectorZ;
-			} else if (clickMove) { // false for reports which were still on their way when the server stopped the movement, their target is gone
-				dx = getTargetX2() - owner.getX();
-				dy = getTargetY2() - owner.getY();
-				dz = getTargetZ2() - owner.getZ();
+				speed = StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), speed);
+			} else if (target != null) { // null for reports which were still on their way when the server stopped the movement, their target is gone
+				dx = target[0] - owner.getX();
+				dy = target[1] - owner.getY();
+				dz = target[2] - owner.getZ();
 			}
 		}
+		velocity = velocityOf(dx, dy, dz, speed, owner.isFlying());
+		clickTarget = target;
+	}
+
+	/**
+	 * The velocity (x, y, z) of a direction, scaled to the given speed. Without a direction long enough to count, the velocity is zero.
+	 *
+	 * @param keepHeight False to drop the height part of the direction, as on the ground, where a jump does not move the player forward.
+	 * @return a new array, or {@link #NO_VELOCITY}, which the caller must not modify
+	 */
+	static float[] velocityOf(float dx, float dy, float dz, float speed, boolean keepHeight) {
+		if (!keepHeight)
+			dz = 0;
 		float lengthSquared = dx * dx + dy * dy + dz * dz;
-		float length = lengthSquared < MIN_MOVE_DISTANCE_SQUARED ? 0 : (float) Math.sqrt(lengthSquared);
-		if (length > 0) {
-			float factor = owner.getGameStats().getMovementSpeedFloat() / length;
-			velocity[0] = dx * factor;
-			velocity[1] = dy * factor;
-			velocity[2] = dz * factor;
-		} else {
-			velocity[0] = velocity[1] = velocity[2] = 0;
-		}
+		if (lengthSquared < MIN_MOVE_DISTANCE_SQUARED)
+			return NO_VELOCITY;
+		float factor = speed / (float) Math.sqrt(lengthSquared);
+		return new float[] { dx * factor, dy * factor, dz * factor };
 	}
 
 	/**
@@ -131,19 +148,24 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		if (isControlled()) {
 			return getControlledOffset(seconds);
 		}
-		float[] offset = {velocity[0] * seconds, velocity[1] * seconds, velocity[2] * seconds};
-		if (!clickMove) {
+		float[] v = velocity;
+		float[] target = clickTarget;
+		float[] offset = {v[0] * seconds, v[1] * seconds, v[2] * seconds};
+		if (target == null) {
 			return offset;
 		}
-		return limitOffset(offset, new float[]{owner.getX(), owner.getY(), owner.getZ()}, new float[]{getTargetX2(), getTargetY2(), getTargetZ2()});
+		return limitOffset(offset, new float[]{owner.getX(), owner.getY(), owner.getZ()}, target);
 	}
 
 	private float[] getControlledOffset(float seconds) {
+		if (!started.get() || !owner.canPerformMove()) {
+			return new float[3];
+		}
 		float[] from = {owner.getX(), owner.getY(), owner.getZ()};
 		float[] to = {targetDestX, targetDestY, targetDestZ};
 		float dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
 		float distance = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
-		if (!started.get() || !owner.canPerformMove() || distance < 0.01f) {
+		if (distance < 0.01f) {
 			return new float[3];
 		}
 		float factor = getControlledSpeed() * seconds / distance;
@@ -165,15 +187,20 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	}
 
 	/**
-	 * A stop of the server ends the click move as well, so the next prediction does not run towards the old target.
+	 * Forgets the predicted movement until the next move packet: the server stopped or moved the player.
+	 */
+	public void clearPrediction() {
+		clickTarget = null;
+		velocity = NO_VELOCITY;
+	}
+
+	/**
+	 * A stop of the server ends the click move and the prediction as well, before the target is cleared, so no prediction runs towards the old target.
 	 */
 	@Override
 	public void abortMove() {
+		clearPrediction();
 		super.abortMove();
-		clickMove = false;
-		velocity[0] = 0;
-		velocity[1] = 0;
-		velocity[2] = 0;
 	}
 
 	private void updateMovementModifiers() {

@@ -82,7 +82,8 @@ public class TargetEventHandler {
 	/**
 	 * Gives up a chase target that went out of sight (see {@link AttackManager#giveUpHiddenTarget}). Like {@link #onTargetGiveup} it removes the hate of the
 	 * target and aborts the walk with a deferred stop, but it does not decide at once: the next decision waits {@link #GIVE_UP_PAUSE_MS} in the work queue
-	 * (timer {@link NpcTimer#GIVE_UP_PAUSE}). Until then the NPC neither thinks nor attacks, unless it fights again, which the pause then leaves alone.
+	 * (timer {@link NpcTimer#GIVE_UP_PAUSE}). Until then the NPC neither thinks nor attacks, unless a combat decision of a new fight is already planned, which the
+	 * pause then leaves alone.
 	 */
 	public static void onHiddenTargetGiveup(NpcAI npcAI, Creature hidden) {
 		Npc owner = npcAI.getOwner();
@@ -96,6 +97,7 @@ public class TargetEventHandler {
 			AILogger.info(npcAI, "onHiddenTargetGiveup");
 		}
 		owner.getAggroList().stopHating(hidden);
+		npcAI.dropCombatTarget(hidden); // the hidden creature is no longer the enemy the NPC walks to or attacks, whatever its shown target is
 		if (npcAI.isMoveSupported()) {
 			owner.getMoveController().abortMoveDeferStop(GIVEUP_STOP_DELAY_MS);
 		}
@@ -103,11 +105,16 @@ public class TargetEventHandler {
 			npcAI.getWorkQueue().schedule(NpcTimer.GIVE_UP_PAUSE, System.currentTimeMillis() + GIVE_UP_PAUSE_MS, () -> endGiveUpPause(npcAI));
 	}
 
-	/** The end of the pause after a hidden target was given up: the NPC chooses its next action, unless it died, despawned or fights again meanwhile. */
+	/**
+	 * The end of the pause after a hidden target was given up: the NPC chooses its next action, unless it died, despawned, left the fight or already plans the
+	 * decision of a new fight.
+	 */
 	private static void endGiveUpPause(NpcAI npcAI) {
 		Npc owner = npcAI.getOwner();
-		if (!owner.isSpawned() || npcAI.isDead() || owner.getChaseTarget() != null)
-			return;
+		if (!owner.isSpawned() || npcAI.isDead() || !npcAI.isInState(AIState.FIGHT))
+			return; // dead, despawned, or the fight already ended in another way
+		if (npcAI.getWorkQueue().isPending(NpcTimer.COMBAT_DECISION) || npcAI.getWorkQueue().isPending(NpcTimer.TARGET_CHANGE))
+			return; // the NPC fights on already: its own decision follows
 		npcAI.think();
 	}
 
@@ -159,6 +166,33 @@ public class TargetEventHandler {
 				} finally {
 					npcAI.requestCombatAction();
 				}
+			}
+		}
+	}
+
+	/**
+	 * Switches the fight at once to another enemy in reach that is not the most hated creature (see {@link AttackManager#targetTooFar}). Unlike
+	 * {@link #onTargetChange} it does not need the enemy to be the most hated one, which the TARGET_CHANGED event would require; the rest of the switch
+	 * follows the same steps: the move is prepared, the target is committed, and the next decision runs.
+	 */
+	public static void switchToOtherEnemy(NpcAI npcAI, Creature enemy) {
+		Npc owner = npcAI.getOwner();
+		VisibleObject expectedChaseTarget = owner.getChaseTarget();
+		Creature expectedCombatTarget = owner.getCombatTarget();
+		VisibleObject expectedShownTarget = owner.getTarget();
+		TargetChangePreparation preparation = owner.getMoveController().prepareForTargetChange();
+		try {
+			if (npcAI.isInState(AIState.FIGHT) && owner.isSpawned() && !npcAI.isDead() && enemy.isSpawned() && !enemy.isDead()
+				&& npcAI.commitOtherEnemyCombatTarget(expectedCombatTarget, expectedChaseTarget, expectedShownTarget, enemy)) {
+				owner.clearAttackedCount();
+				owner.getGameStats().renewLastChangeTargetTime();
+				npcAI.cancelDeferredCombatTargetChange();
+			}
+		} finally {
+			try {
+				owner.getMoveController().onTargetChanged(preparation, owner.getChaseTarget());
+			} finally {
+				npcAI.requestCombatAction();
 			}
 		}
 	}

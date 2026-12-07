@@ -13,7 +13,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 
 record FearTask(Effect effect, Creature effector, Creature effected) implements Runnable {
 	//The flee point is farther than the target travels per tick (1 sec):
-	//the target never reaches it between ticks and keeps running smoothly — same as retail behavior.
+	//the target never reaches it between ticks and keeps running smoothly.
 	private static final float FLEE_SECONDS = 2.5f;
 
 	@Override
@@ -27,6 +27,8 @@ record FearTask(Effect effect, Creature effector, Creature effected) implements 
 
 	private void tick(NpcAI npcAI) {
 		if (effect.isEnding())
+			return;
+		if (npcAI == null && (!effected.isSpawned() || effected.isDead() || !effected.canPerformMove()))
 			return;
 		if (npcAI != null && !npcAI.isInState(AIState.FEAR))
 			return;

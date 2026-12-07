@@ -53,10 +53,10 @@ public class ConfuseEffect extends EffectTemplate {
 		effect.setAbnormal(AbnormalState.CONFUSE);
 		effected.getEffectController().setAbnormal(AbnormalState.CONFUSE);
 		if (npcAI != null) {
-			npcAI.interruptForCrowdControl(effect.getEffector());
-			EmoteManager.emoteStartAttacking(npcAI.getOwner(), effector);
+			npcAI.interruptForCrowdControl(effector);
+			npcAI.getWorkQueue().run(() -> EmoteManager.emoteStartAttacking(npcAI.getOwner(), effector));
 		} else {
-			effected.getController().cancelCurrentSkill(effect.getEffector());
+			effected.getController().cancelCurrentSkill(effector);
 			effected.getMoveController().abortMove();
 			if (effected instanceof Player player && player.isInState(CreatureState.WALK_MODE)) {
 				player.unsetState(CreatureState.WALK_MODE);
@@ -76,7 +76,8 @@ public class ConfuseEffect extends EffectTemplate {
 		if (effected instanceof Npc && effected.getAi() instanceof NpcAI npcAI)
 			npcAI.onFearOrConfuseEffectEnded();
 		else {
-			effected.getMoveController().abortMove();
+			if (!effected.getEffectController().isUnderFear() && !effected.getEffectController().isConfused())
+				effected.getMoveController().abortMove();
 			if (!(effected instanceof Npc)) {
 				effected.updateKnownlist();
 				CreatureMoveNotifier.notifyMove(effected);

@@ -36,8 +36,8 @@ public class RootEffect extends EffectTemplate {
 	@Override
 	public void startEffect(final Effect effect) {
 		final Creature effected = effect.getEffected();
-		effected.getEffectController().setAbnormal(AbnormalState.ROOT);
 		effect.setAbnormal(AbnormalState.ROOT);
+		effected.getEffectController().setAbnormal(AbnormalState.ROOT);
 		// PacketSendUtility.broadcastPacketAndReceive(effected, new SM_POSITION(effected));
 		if (effected instanceof Player player) {
 			player.getFlyController().onStopGliding();

@@ -11,12 +11,7 @@ import com.aionemu.gameserver.geoEngine.navigation.BlockedNodes;
 import com.aionemu.gameserver.geoEngine.navigation.BlockedSnapshot;
 import com.aionemu.gameserver.geoEngine.navigation.debug.NavigationDebug;
 import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
-import com.aionemu.gameserver.geoEngine.navigation.movement.AttackSlots;
-import com.aionemu.gameserver.geoEngine.navigation.movement.FlightRoute;
-import com.aionemu.gameserver.geoEngine.navigation.movement.GeoGroundProbe;
-import com.aionemu.gameserver.geoEngine.navigation.movement.GroundProbe;
-import com.aionemu.gameserver.geoEngine.navigation.movement.MovementCheck;
-import com.aionemu.gameserver.geoEngine.navigation.movement.StoredPath;
+import com.aionemu.gameserver.geoEngine.navigation.movement.*;
 import com.aionemu.gameserver.geoEngine.navigation.search.*;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -49,7 +44,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
  * <p>Not implemented:
  * <ul>
  * <li>The free-flight block for a flier is in {@link FlightRoute}, called from {@link #moveToTarget}. A flier's path to a point is
- * the straight two-point path or nothing ({@link #flightPath}); no graph search runs for it. Not ported: the log of the nothing-free case.</li>
+ * the straight two-point path or nothing ({@link #flightPath}); no graph search runs for it. No log is written when no path is free.</li>
  * <li>The trace chase of a player. It is not run after a failed ring search.</li>
  * <li>The tile test of a player. It is not run.</li>
  * <li>The door object id source of the target, since the server has no door NPC test.</li>
@@ -198,7 +193,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	 * visibility range. The exact distance test in {@link CreatureAvoidance#isBlockedBy} decides, so the candidate set only has to cover
 	 * the nodes that can be blocked. The player with {@code ignoreId} is skipped.
 	 *
-	 * <p>Not ported: NPCs are not collected, so the NPC rule is not reached.
+	 * <p>NPCs are not collected, so the NPC rule is never reached.
 	 */
 	private CreatureBody[] collectCreatures(float[] goal, int ignoreId) {
 		boolean combatRun = owner.isInState(CreatureState.WEAPON_EQUIPPED);
@@ -245,6 +240,37 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		return speedMetresPerSecond * STEP_FACTOR;
 	}
 
+	/**
+	 * Footprint steps of the first search: 1 plus the side radius of the NPC in cells, cut down to whole steps. An NPC with a master (a summoned object of a
+	 * creature) has no footprint and searches with 0 steps.
+	 */
+	static int firstFootprintSteps(Creature owner) {
+		return owner.getMaster() != owner ? 0 : ((int) (1f + owner.getObjectTemplate().getBoundRadius().getSide()));
+	}
+
+	/**
+	 * Whether a search that found no path with the footprint of {@link #firstFootprintSteps} is retried without a footprint. Only the node limit of the
+	 * search (pop limit) and a node path too long for the path builder lead to the retry. The footprint only changes the edge costs and never cuts an edge,
+	 * so no other failure can succeed with footprint 0.
+	 */
+	static boolean needsFootprintFallback(SearchStatus status) {
+		return status == SearchStatus.POP_LIMIT || status == SearchStatus.CHAIN_TOO_LONG;
+	}
+
+	/**
+	 * The points of a search, or null when the search found no path.
+	 */
+	private static float[][] pathOf(SearchResult route) {
+		return route.points().length > 0 ? route.points() : null;
+	}
+
+	/**
+	 * Whether the NPC is too slow for the shortest step (a strong slow, or no speed at all).
+	 */
+	static boolean isTooSlowToStep(float speedMetresPerSecond) {
+		return stepLengthFor(speedMetresPerSecond) < MIN_STEP;
+	}
+
 	float[] position() {
 		return controller.currentPosition();
 	}
@@ -266,7 +292,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	 *
 	 * <p>The duration is that of the start packet: the distance divided by the movement speed,
 	 * at least 100 ms, and 5000 ms for an NPC that does not move. While the NPC has its weapon drawn (the state that selects the combat run) its
-	 * turns cost nothing; otherwise a turn of more than 4 heading steps adds 300 ms and the 0x02 bit of the mask. A flying NPC takes the penalty
+	 * turns cost nothing; otherwise a turn of more than 4 heading steps adds 300 ms and sets the turn bit of the mask. A flying NPC takes the penalty
 	 * only within 0.5 m of height difference. Cutscenes, an extra speed, arc moves, other flags and a rotation period of the
 	 * template. The server has none of them, so they are left out.
 	 *
@@ -301,7 +327,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	}
 
 	/**
-	 * Movement mask of a start packet: 0xE0, with the turn bit 0x02 (0xE2) when the step turns first.
+	 * Movement mask of a start packet: the plain start mask, with the turn bit added when the step turns first.
 	 */
 	static byte startMask(boolean turn) {
 		return turn ? MovementMask.NPC_TURN_MOVE_TO_GOAL : MovementMask.NPC_MOVE_TO_GOAL;
@@ -661,6 +687,10 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	 */
 	private float[] lastFailGoal = new float[3];
 	/**
+	 * The blocked-node snapshot of the last failure. A changed snapshot (a door opened or closed) makes the failed goal worth a new search.
+	 */
+	private BlockedSnapshot lastFailSnapshot;
+	/**
 	 * The path of the NPC between two calls, null when there is none.
 	 */
 	private StoredPath storedPath;
@@ -676,6 +706,11 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	 * New position of the last walk step, written by {@link #step} through {@link #stepResult}.
 	 */
 	private final float[] stepPosition = new float[3];
+	/**
+	 * Planned end position of the step to the waypoint, kept while the stage is {@link #STAGE_ADVANCE}. The next walk moves the index on only when the NPC
+	 * stands here; a step that was cut short leaves the NPC short of the waypoint, so the walk goes to that waypoint again.
+	 */
+	private final float[] advanceEnd = new float[3];
 
 	/**
 	 * Resets the state to that of a fresh NPC (on creation and on teleport).
@@ -683,6 +718,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	void reset() {
 		storedPath = null;
 		lastFailGoal = new float[3];
+		lastFailSnapshot = null;
 		stage = 0;
 		failTimeMs = 0;
 		rememberedTargetId = 0;
@@ -766,7 +802,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		}
 
 		// Ring approach, when the ring permission holds without the path term, range2 is positive and no point is remembered. The
-		// stored path endpoint rule (edd40) comes first: when it applies, the goal is the endpoint and no candidate is looked for.
+		// stored path endpoint rule comes first: when it applies, the goal is the endpoint and no candidate is looked for.
 		// A candidate that is found sets flag to 1 for the ring search.
 		int searchFlag = flag;
 		if (owner.isFlying()) {
@@ -809,8 +845,9 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		// Ring search, when the call neither moved nor arrived nor was cancelled, and no point is remembered.
 		if (code != MOVED && code != ARRIVED && code != CANNOT_MOVE && code != NO_TRY_PATH_FIND
 				&& !remembered) {
-			if (RING_MIN_RANGE2 <= range2) {
-				code = searchRing(target, range2, searchFlag, ignoreId, goal, code, npcStart);
+			// the ring lies around the target itself, so it takes the range around the target, not the range around the predicted goal
+			if (RING_MIN_RANGE2 <= rangeToTarget2) {
+				code = searchRing(target, rangeToTarget2, searchFlag, ignoreId, goal, code, npcStart);
 			} else {
 				code = FAILED;
 			}
@@ -914,7 +951,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 
 	/**
 	 * The ring approach. Candidates lie on the ring of radius f times sqrt(range2) around the goal xy, in the NPC's attack direction
-	 *. The ground query starts at the goal height plus 2.0, and the candidate takes the xyz of its output (the ground height
+	 * . The ground query starts at the goal height plus 2.0, and the candidate takes the xyz of its output (the ground height
 	 * is out.z). The candidate must pass, in this order: the ground query, the distance to the target within range2 (3D, with the ground
 	 * z), the shortcut test, and the view from the candidate on the target ({@link #seesFrom}). The first candidate that passes is returned.
 	 *
@@ -1032,6 +1069,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		if (failTimeMs == 0) {
 			failTimeMs = System.currentTimeMillis();
 			lastFailGoal = goal.clone();
+			lastFailSnapshot = blockedSnapshot;
 		}
 		return code;
 	}
@@ -1108,6 +1146,10 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		if ((double) sq3(target, current) < (double) range2 + ARRIVE_TOLERANCE) {
 			return ARRIVED;
 		}
+		// a changed set of blocked nodes (a door opened or closed) makes the failed goal worth a new search
+		if (blockedSnapshot != lastFailSnapshot) {
+			lastFailGoal = new float[3];
+		}
 		if (sq3(target, lastFailGoal) <= LAST_FAIL_RANGE2) {
 			return FAILED;
 		}
@@ -1119,12 +1161,14 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		float[][] found;
 		if (owner.isFlying()) {
 			found = flightPath(current, target);
-		} else if (owner.getMaster() != null) {
-			found = search(current, target, 0, memo);
+		} else if (firstFootprintSteps(owner) == 0) {
+			found = pathOf(search(current, target, 0, memo));
 		} else {
-			found = search(current, target, 1, memo);
-			if (found == null) {
-				found = search(current, target, 0, memo);
+			SearchResult first = search(current, target, firstFootprintSteps(owner), memo);
+			found = pathOf(first);
+			// the retry without footprint runs only at the node limit or for a too long node chain
+			if (found == null && needsFootprintFallback(first.status())) {
+				found = pathOf(search(current, target, 0, memo));
 			}
 		}
 		if (found != null) {
@@ -1144,6 +1188,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 			NavigationDebug.renderNpcPath(owner, null);
 		}
 		lastFailGoal = target;
+		lastFailSnapshot = blockedSnapshot;
 		return FAILED;
 	}
 
@@ -1170,19 +1215,19 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	 */
 	private float[][] flightPath(float[] start, float[] goal) {
 		if (walks.directWalk(start, goal)) {
-			return new float[][] {start.clone(), goal.clone()};
+			return new float[][]{start.clone(), goal.clone()};
 		}
 		storedPath = null;
 		return null;
 	}
 
 	/**
-	 * One search. An empty result counts as no path and clears the stored path.
+	 * One search. The result carries the search status. An empty result counts as no path and clears the stored path.
 	 */
-	private float[][] search(float[] start, float[] goal, int footprintSteps, WalkChecks checks) {
+	private SearchResult search(float[] start, float[] goal, int footprintSteps, WalkChecks checks) {
 		SearchResult route = PathSearch.findRoute(graph, owner.getWorldId(), start, goal, footprintSteps, this, checks);
 		if (route.points().length > 0) {
-			return route.points();
+			return route;
 		}
 		if (AILogger.isMoveLogging(owner)) {
 			AILogger.moveinfo(owner, "find path failed: status=" + route.status() + " footprint=" + footprintSteps + " from=" + Arrays.toString(start) + " ("
@@ -1190,7 +1235,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		}
 		// A failed search frees the stored path.
 		storedPath = null;
-		return null;
+		return route;
 	}
 
 	/**
@@ -1220,6 +1265,10 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 					f = flags;
 				}
 				order(look, newPos, headingTowards(pos, newPos), f);
+				if (stage == STAGE_ON_WAYPOINT) {
+					stage = STAGE_ADVANCE;
+					System.arraycopy(newPos, 0, advanceEnd, 0, 3);
+				}
 				return MOVED;
 			case ARRIVED:
 				storedPath = null;
@@ -1234,7 +1283,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	/**
 	 * Walks the whole straight stage of the stored path from the NPC as one step: from the NPC to the last path point that still lies on the same
 	 * line (see {@link #stageEnd}). The step takes the length of the stage divided by the speed, its goal is the end of the stage and its mask is
-	 * start mask of {@link #startMask} (0xE0, or 0xE2 with a turn penalty, like any other step). One step is one movement packet, so a way home of
+	 * start mask of {@link #startMask} (with the turn bit when a turn penalty applies, like any other step). One step is one movement packet, so a way home of
 	 * several stages sends one packet per stage. The stored path index is set to the end of the stage, and the next walk starts from there.
 	 *
 	 * <p>The speed is read when the stage starts only, not again at its end. The
@@ -1370,11 +1419,12 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	static final float RADIUS_T_STEP = 0.005f;
 
 	/**
-	 * Stage set when the waypoint was put in place directly (stage value 1).
+	 * Stage set when the step put the NPC on (or under) the waypoint (stage value 1). The walk turns it into {@link #STAGE_ADVANCE} once the step is
+	 * sent.
 	 */
 	static final int STAGE_ON_WAYPOINT = 1;
 	/**
-	 * Stage that makes the next step advance the index (stage value 2).
+	 * Stage set when the step to the waypoint was sent; the next call moves the index on (stage value 2).
 	 */
 	static final int STAGE_ADVANCE = 2;
 
@@ -1415,8 +1465,14 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		}
 		boolean flying = owner.isFlying();
 		float lift = liftHeight(RADIUS_HEIGHT);
-		if (stage == STAGE_ADVANCE) {
+		// the waypoint counts as reached only when the NPC stands at the planned end of the step to it; a cut-short step walks to it again
+		if (stage == STAGE_ADVANCE && sameSpot(cur, advanceEnd)) {
 			path.setIndex(path.index() + 1);
+			if (path.index() >= count) {
+				// the last waypoint was reached by the step before: the walk ends here, as the loop below would end it
+				stage = 0;
+				return stepResult(ARRIVED, look, pos);
+			}
 		}
 		stage = 0;
 
@@ -1501,6 +1557,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 			if (!sameSpot(cur, pos)) {
 				return stepResult(MOVED, look, pos);
 			}
+			stage = 0; // no movement was sent: the stage of a ray end at this waypoint must not reach the next walk
 			path.setIndex(i + 1);
 			if (i + 1 >= count) {
 				return stepResult(ARRIVED, look, pos);

@@ -72,7 +72,8 @@ final class NpcMoveGoal {
 	}
 
 	boolean isReachedPoint() {
-		return isHorizontallyOnPoint(owner.getX(), owner.getY(), pointX, pointY);
+		float[] position = owner.getCoordinates();
+		return isOnPoint(owner.isFlying(), position[0], position[1], position[2], pointX, pointY, pointZ);
 	}
 
 	/**
@@ -83,6 +84,13 @@ final class NpcMoveGoal {
 		float dx = x - pointX;
 		float dy = y - pointY;
 		return dx * dx + dy * dy <= MOVE_OFFSET * MOVE_OFFSET;
+	}
+
+	/**
+	 * A flying NPC must also be at the height of the point: it moves in all three axes.
+	 */
+	static boolean isOnPoint(boolean flying, float x, float y, float z, float pointX, float pointY, float pointZ) {
+		return isHorizontallyOnPoint(x, y, pointX, pointY) && (!flying || Math.abs(z - pointZ) <= MOVE_OFFSET);
 	}
 
 	/**

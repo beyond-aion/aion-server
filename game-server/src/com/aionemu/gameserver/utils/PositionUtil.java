@@ -8,6 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.geometry.Point3D;
+import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
 import com.aionemu.gameserver.skillengine.properties.AreaDirections;
 
@@ -26,6 +27,7 @@ public class PositionUtil {
 	private static final float MAX_ANGLE_DIFF = 90f;
 	private static final long MAX_ATTACK_MOVEMENT_MILLIS = 1000;
 	public static final int HEADING_STEPS_PER_TURN = 120;
+	private static final int MAX_FLIGHT_MILLIS = 10_000;
 
 	/**
 	 * @return True if the object is behind the target.
@@ -303,8 +305,9 @@ public class PositionUtil {
 	public static boolean isInAttackRange(Creature attacker, Creature target, float range) {
 		if (attacker == null || target == null)
 			return false;
-		range += getLegacyAttackerMovementAllowance(attacker, System.currentTimeMillis());
-		range += getLegacyTargetMovementAllowance(attacker, target, System.currentTimeMillis());
+		long now = System.currentTimeMillis();
+		range += getLegacyAttackerMovementAllowance(attacker, now);
+		range += getLegacyTargetMovementAllowance(attacker, target, now);
 		return isInRange(attacker, target, range, false);
 	}
 
@@ -321,10 +324,22 @@ public class PositionUtil {
 	}
 
 	/**
-	 * @return Milliseconds a projectile at the given speed in meters per second flies from one creature to the other, centre to centre
+	 * @return Milliseconds a projectile at the given speed in meters per second flies from one creature to the other, centre to centre; 0 if the
+	 *         creatures are on different maps, at most 10 seconds
 	 */
 	public static int calculateFlightMillis(Creature from, Creature to, int ammoSpeed) {
-		return (int) (getDistance(from, to) * 1000 / ammoSpeed);
+		if (from.getWorldId() != to.getWorldId() || from.getInstanceId() != to.getInstanceId())
+			return 0;
+		return calculateFlightMillis(getDistance(from, to), ammoSpeed);
+	}
+
+	/**
+	 * @return Milliseconds a projectile at the given speed in meters per second needs for the distance, at most 10 seconds
+	 */
+	public static int calculateFlightMillis(double distance, int ammoSpeed) {
+		if (ammoSpeed <= 0)
+			return 0;
+		return (int) Math.min(MAX_FLIGHT_MILLIS, distance * 1000 / ammoSpeed);
 	}
 
 	public static float calculateMaxCoveredDistance(Creature creature, long movementDurationMillis) {
@@ -418,15 +433,25 @@ public class PositionUtil {
 	}
 
 	/**
-	 * The map bounds check of the original server: x and y in [0, world size), maximum exclusive. The world
-	 * size is the side length of the map in metres from its world map template. The reject test is written the way the original writes
-	 * it, so a NaN coordinate counts as inside. The height is not checked.
+	 * The map bounds check: x and y in [0, world size), maximum exclusive. The world
+	 * size is the side length of the map in metres from its world map template. The reject test is written so that
+	 * a NaN coordinate counts as inside. The height is not checked. A map without a template counts as unbounded.
 	 *
 	 * @return True if the point lies inside the map.
 	 */
 	public static boolean isInsideMap(int worldId, float x, float y) {
-		int worldSize = DataManager.WORLD_MAPS_DATA.getTemplate(worldId).getWorldSize();
+		WorldMapTemplate template = DataManager.WORLD_MAPS_DATA.getTemplate(worldId);
+		if (template == null)
+			return true;
+		int worldSize = template.getWorldSize();
 		return !(x < 0f || worldSize <= x || y < 0f || worldSize <= y);
+	}
+
+	/**
+	 * @return True if the point has at least three components and its x, y and z are all finite.
+	 */
+	public static boolean isFinite(float[] point) {
+		return point != null && point.length >= 3 && Float.isFinite(point[0]) && Float.isFinite(point[1]) && Float.isFinite(point[2]);
 	}
 
 	/**

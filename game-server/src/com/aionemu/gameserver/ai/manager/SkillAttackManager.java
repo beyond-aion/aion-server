@@ -88,8 +88,12 @@ public class SkillAttackManager {
 		} else {
 			// skillTargetOf returns the NPC itself for a first target ME, so the shown target becomes the NPC itself; the enemy it fights stays its combat target (Npc.getCombatTarget)
 			VisibleObject newTarget = skillTargetOf(owner, skill);
-			if (newTarget != null)
-				owner.setTarget(newTarget);
+			if (newTarget != null) {
+				if (aimsAtSecondaryEnemy(skill))
+					owner.getController().showSkillTarget(newTarget);
+				else
+					owner.setTarget(newTarget);
+			}
 			boolean success = npcAI.isInState(AIState.FIGHT) && owner.getController().useSkill(skill.getSkillId(), skill.getSkillLevel());
 			if (!success) {
 				if (!npcAI.endSkillUse(skillUseState))
@@ -112,8 +116,12 @@ public class SkillAttackManager {
 	}
 
 	public static void afterUseSkill(NpcAI npcAI, NpcUseSkillState expectedState, Skill expectedSkill) {
-		if (!npcAI.finishSkillUse(expectedState, expectedSkill))
+		if (!npcAI.finishSkillUse(expectedState, expectedSkill)) {
+			// a state change removed this skill use before its cast ended; the fight that may have started meanwhile still needs its next decision
+			if (expectedState != null && !npcAI.isUsingSkill())
+				npcAI.requestCombatAction();
 			return;
+		}
 		npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 	}
 
@@ -199,6 +207,20 @@ public class SkillAttackManager {
 		if (!entry.isReady(owner.getLifeStats().getHpPercentage(), System.currentTimeMillis() - owner.getGameStats().getFightStartingTime()))
 			return false;
 		return entry.conditionReady(owner);
+	}
+
+	/**
+	 * A skill aimed at an enemy other than the main one (second or third most hated, or a random enemy). Such a skill only changes the shown target; the
+	 * enemy the NPC fights stays its combat target.
+	 */
+	private static boolean aimsAtSecondaryEnemy(NpcSkillEntry entry) {
+		NpcSkillTemplate temp = entry.getTemplate();
+		if (temp == null)
+			return false;
+		return switch (temp.getTarget()) {
+			case SECOND_MOST_HATED, THIRD_MOST_HATED, RANDOM, RANDOM_EXCEPT_CURRENT_TARGET -> true;
+			default -> false;
+		};
 	}
 
 	/** The creature the skill will be aimed at: the NPC itself for a first target ME, otherwise the target of the NPC skill target rule, or null if none is found. */

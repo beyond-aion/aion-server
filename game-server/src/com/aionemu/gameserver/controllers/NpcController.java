@@ -76,7 +76,14 @@ public class NpcController extends CreatureController<Npc> {
 
 	@Override
 	public void onTargetChanged(VisibleObject oldTarget, VisibleObject newTarget) {
-		handleTargetChanged(oldTarget, newTarget, null, false);
+		handleTargetChanged(oldTarget, newTarget, null, false, false);
+	}
+
+	/** Shows the target of a skill without making it the enemy the NPC fights, for hostile skills aimed at a creature other than the main enemy. */
+	public void showSkillTarget(VisibleObject skillTarget) {
+		VisibleObject oldTarget = getOwner().getTarget();
+		if (oldTarget != skillTarget && getOwner().compareAndSetTarget(oldTarget, skillTarget))
+			handleTargetChanged(oldTarget, skillTarget, null, false, true);
 	}
 
 	@Override
@@ -89,24 +96,27 @@ public class NpcController extends CreatureController<Npc> {
 	/** Handles a cast target loss without clearing a newer combat target chosen independently of the shown target. */
 	public void onCastTargetLost(VisibleObject oldTarget, Creature lostTarget) {
 		if (getOwner().getTarget() == null) {
-			handleTargetChanged(oldTarget, null, lostTarget, true);
+			handleTargetChanged(oldTarget, null, lostTarget, true, false);
 			if (getOwner().getCombatTarget() != lostTarget && getOwner().getAi() instanceof NpcAI npcAI)
 				npcAI.releaseAttackSlotIf(lostTarget);
 		}
 	}
 
-	private void handleTargetChanged(VisibleObject oldTarget, VisibleObject newTarget, Creature lostTarget, boolean castTargetLoss) {
+	private void handleTargetChanged(VisibleObject oldTarget, VisibleObject newTarget, Creature lostTarget, boolean castTargetLoss, boolean keepCombatTarget) {
 		Creature expectedCombatTarget = castTargetLoss ? lostTarget : getOwner().getCombatTarget();
 		VisibleObject expectedChaseTarget = getOwner().getChaseTarget();
 		super.onTargetChanged(oldTarget, newTarget);
 		// the shown target changed: keep the enemy the NPC fights, which a skill on itself or on an ally must not replace
-		if (newTarget == null) {
-			commitShownCombatTarget(expectedCombatTarget, expectedChaseTarget, null, null);
-		} else if (newTarget instanceof Creature creature && creature != getOwner() && getOwner().isEnemy(creature)) {
-			commitShownCombatTarget(expectedCombatTarget, expectedChaseTarget, newTarget, creature);
+		if (!keepCombatTarget) {
+			if (newTarget == null) {
+				commitShownCombatTarget(expectedCombatTarget, expectedChaseTarget, null, null);
+			} else if (newTarget instanceof Creature creature && creature != getOwner() && getOwner().isEnemy(creature)) {
+				commitShownCombatTarget(expectedCombatTarget, expectedChaseTarget, newTarget, creature);
+			}
 		}
 		getOwner().clearAttackedCount();
-		getOwner().getGameStats().renewLastChangeTargetTime();
+		if (!keepCombatTarget)
+			getOwner().getGameStats().renewLastChangeTargetTime();
 		if (!getOwner().isDead()) {
 			if (newTarget == null && getOwner().getObjectTemplate().getTalkInfo() != null) {
 				getOwner().getWorkQueue().schedule(NpcTimer.THINK_AFTER_TARGET_LOSS, System.currentTimeMillis() + 750, () -> {

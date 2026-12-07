@@ -153,40 +153,49 @@ public class GeoMap extends Node {
 	 * checkZ, and every surface that a vertical ray from checkZ + maxDistance down to checkZ - maxDistance hits at (x, y).
 	 * A candidate scores its distance to checkZ. A candidate above checkZ also gets a large penalty when it is more than
 	 * {@link #GROUND_ABOVE_TOLERANCE} above. The candidate with the smallest score wins. On equal scores the earlier candidate wins:
-	 * the terrain first, then the surfaces in hit order.
+	 * the terrain first, then the surfaces in hit order. Siege shields are not ground.
 	 *
 	 * @return the best height, or {@link Float#NaN} when there is no candidate
 	 */
 	public float getBestGroundZ(float x, float y, float checkZ, float maxDistance, int instanceId) {
 		// Surfaces that let sight through (gratings, bridges) count as ground too, so a physical-only scan is not enough
-		CollisionResults results = new CollisionResults((byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId()), instanceId);
+		CollisionResults results = new CollisionResults((byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId()), instanceId,
+				IgnoreProperties.ANY_RACE);
 		Ray r = new Ray(new Vector3f(x, y, checkZ + maxDistance), DOWN);
 		r.setLimit(2 * maxDistance);
 		collideWith(r, results);
 
-		List<Float> candidates = new ArrayList<>();
-		float terrainHeight = terrain == null ? Float.NaN : terrain.getBilinearZAt(x, y);
-		if (!Float.isNaN(terrainHeight) && Math.abs(checkZ - terrainHeight) <= maxDistance)
-			candidates.add(terrainHeight);
-		for (CollisionResult result : results)
-			candidates.add(result.getContactPoint().z);
-
 		float best = Float.NaN;
 		float bestScore = 0f;
-		for (float h : candidates) {
-			float d = checkZ - h;
-			float score = d;
-			if (d < 0) {
-				score = -d;
-				if (score > GROUND_ABOVE_TOLERANCE)
-					score += GROUND_ABOVE_PENALTY;
-			}
+		float terrainHeight = terrain == null ? Float.NaN : terrain.getBilinearZAt(x, y);
+		if (!Float.isNaN(terrainHeight) && Math.abs(checkZ - terrainHeight) <= maxDistance) {
+			best = terrainHeight;
+			bestScore = groundScore(checkZ, terrainHeight);
+		}
+		for (CollisionResult result : results) {
+			float h = result.getContactPoint().z;
+			float score = groundScore(checkZ, h);
 			if (Float.isNaN(best) || score < bestScore) {
 				best = h;
 				bestScore = score;
 			}
 		}
 		return best;
+	}
+
+	/**
+	 * How far a candidate height is from the check height: the distance, plus a penalty when the candidate lies above the check height by
+	 * more than the tolerance.
+	 */
+	private static float groundScore(float checkZ, float height) {
+		float d = checkZ - height;
+		float score = d;
+		if (d < 0) {
+			score = -d;
+			if (score > GROUND_ABOVE_TOLERANCE)
+				score += GROUND_ABOVE_PENALTY;
+		}
+		return score;
 	}
 
 	/**

@@ -211,6 +211,8 @@ public class StonespearReachInstance extends GeneralInstanceHandler {
 	 * @return the NPCs to despawn, or null if the instance was already ended
 	 */
 	private synchronized List<Npc> decideRank(int points, boolean bossKilled) {
+		if (reward.isRewarded())
+			return null;
 		cancelAllTasks();
 		int rank = 8;
 		if (points > 67000) { // S-Rank
@@ -261,8 +263,6 @@ public class StonespearReachInstance extends GeneralInstanceHandler {
 			rank = 6;
 		}
 
-		if (reward.isRewarded())
-			return null;
 		reward.setInstanceProgressionType(InstanceProgressionType.END_PROGRESS);
 		reward.setRank(rank);
 		List<Npc> npcsToDespawn = new ArrayList<>();
