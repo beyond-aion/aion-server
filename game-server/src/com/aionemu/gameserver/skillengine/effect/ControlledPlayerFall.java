@@ -95,6 +95,11 @@ final class ControlledPlayerFall {
 	private boolean falling;
 	private boolean sliding;
 	private boolean creeping;
+	/**
+	 * He takes a step across ground too steep to stand on. His client heads for its end and keeps to the face on the way, in the air the whole time,
+	 * so the way down counts as a fall that ends on ground he can stand on.
+	 */
+	private boolean steepStep;
 	/** He hangs on an edge by the bottom of the cylinder, with nothing under his feet. */
 	private boolean hanging;
 	/** The fall started from a standstill, so he can come to rest on the edge he left, and where it started. */
@@ -147,6 +152,14 @@ final class ControlledPlayerFall {
 	}
 
 	/**
+	 * @return True if the ground he stood on at the last check is steeper than 44°. A place we send his own client there only makes it slide away fast
+	 *         on the way to it, see {@link #slide(float)}.
+	 */
+	boolean isOnSlipperyGround() {
+		return slope > MIN_CREEP_SLOPE;
+	}
+
+	/**
 	 * Moves him one tick further if he is in the air or on ground too steep to stand on.
 	 */
 	State update() {
@@ -165,14 +178,23 @@ final class ControlledPlayerFall {
 		float groundZ = geo.getZ(player, player.getZ() + MAX_GROUND_ABOVE, player.getZ() - MAX_GROUND_DISTANCE);
 		if (!Float.isNaN(groundZ)) {
 			hanging = false;
-			if (!creeping && --ticksUntilSlopeCheck > 0) {
+			if (!creeping && !steepStep && --ticksUntilSlopeCheck > 0) {
 				standOnGround();
 				return State.ON_GROUND;
 			}
 			ticksUntilSlopeCheck = TICKS_PER_SLOPE_CHECK;
 			measureSlope(groundZ);
-			if (slope > PlayableMoveController.MAX_STANDING_SLOPE && !isWedged())
+			if (slope > PlayableMoveController.MAX_STANDING_SLOPE && !isWedged()) {
+				if (player.getMoveController().isWalkingToDestination()) { // see slide()
+					steepStep = true;
+					return State.ON_GROUND;
+				}
 				return slide(groundZ);
+			}
+			if (steepStep) {
+				steepStep = false;
+				player.getMoveController().stopFalling(groundZ);
+			}
 			standOnGround();
 			creep(groundZ);
 			return State.ON_GROUND;
@@ -347,10 +369,17 @@ final class ControlledPlayerFall {
 	 * The client does not slide him: every time he touches ground steeper than 46°, it takes all his speed and pushes him off it by the horizontal part
 	 * of its normal, and he falls from there until he touches it again. On a gentle slope the hops are short and add up to a steady creep down it
 	 * (0.75 units a second on 46°), on a face of 70° and more the fall carries him far down before he touches it again, often to its foot.
+	 * <p>
+	 * That is how the client moves him only once it wants nothing anymore, which is after it reached the end of the step we sent. Before that it keeps
+	 * heading there, and stopping him would not make it want nothing: it would head for the place we stop him at instead, which lies a little off from
+	 * where it has him. Wanting to move on ground steeper than 44°, it pushes him down the face with a force that grows with the speed it wants rather
+	 * than with gravity, and on the way back up to that place he slides down at 3-5 units per second instead of the steady pace below. So the step runs
+	 * to its end first, and only then the slide starts, the same way for both of us.
 	 */
 	private State slide(float groundZ) {
 		if (player.getMoveController().isMovingToDestination())
-			stopStep(); // the step which is still running would fight the slide for the position
+			player.getMoveController().abortMove(); // tells everyone else, his own client has arrived and needs no stop
+		steepStep = false;
 		creeping = false;
 		mayHang = false;
 		gravity = GRAVITY;
@@ -452,6 +481,7 @@ final class ControlledPlayerFall {
 
 	private void startFalling(boolean mayHang) {
 		falling = true;
+		steepStep = false;
 		this.mayHang = mayHang;
 		fallTopZ = player.getZ();
 		stopSliding();

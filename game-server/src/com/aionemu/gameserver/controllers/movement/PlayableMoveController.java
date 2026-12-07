@@ -18,6 +18,14 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 
 	/** The steepest ground (its tangent) a client stands and walks on, 46°. Anything steeper it lets the character slide down. */
 	public static final float MAX_STANDING_SLOPE = (float) Math.tan(Math.toRadians(46));
+	/**
+	 * The steepest ground (its tangent), 60°, that a step he takes under control follows down. His client heading for the end of the step keeps to such
+	 * a face rather than sliding off it: every touch takes away only the speed pressing into it. Ground falling away steeper than that within one
+	 * update is an edge.
+	 */
+	private static final float MAX_FOLLOWED_SLOPE = (float) Math.tan(Math.toRadians(60));
+	/** Closer to his destination than this, the server has walked him there. */
+	private static final float ARRIVAL_DISTANCE = 0.01f;
 	/** How high a ledge the client walks up without jumping. */
 	private static final float STEP_HEIGHT = 0.5f;
 
@@ -93,7 +101,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		float z = owner.getZ();
 
 		float dist = (float) PositionUtil.getDistance(x, y, z, targetDestX, targetDestY, targetDestZ);
-		if (dist < 0.01f)
+		if (dist < ARRIVAL_DISTANCE)
 			return;
 
 		// server side controlled movement (fear, confuse) is not affected by the activation and deactivation delays of movement modifiers, since those
@@ -123,17 +131,16 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 
 	/**
 	 * The client walks a character it lost control over along the ground towards its destination, not along the straight line to it, so neither
-	 * does the server. Ground that lies deeper than walking down the steepest slope would bring him is an edge he walks off, and he keeps his height
-	 * there for the fall to take over.
+	 * does the server. It climbs no steeper than it lets him stand, but on the way down it keeps him on faces up to {@link #MAX_FOLLOWED_SLOPE}.
+	 * Ground deeper than that is an edge he walks off, and he keeps his height there for the fall to take over.
 	 *
 	 * @return The height of the ground he walks onto, or his current height if he walked off an edge.
 	 */
 	private float followGround(float x, float y, float z, float xyDistance) {
 		if (GeoDataConfig.MODE != GeoDataConfig.Mode.ON)
 			return z;
-		float maxSlopeHeight = xyDistance * MAX_STANDING_SLOPE;
-		float groundZ = GeoService.getInstance().getZ(owner.getWorldId(), x, y, z + maxSlopeHeight + STEP_HEIGHT, z - maxSlopeHeight,
-			owner.getInstanceId());
+		float groundZ = GeoService.getInstance().getZ(owner.getWorldId(), x, y, z + xyDistance * MAX_STANDING_SLOPE + STEP_HEIGHT,
+			z - xyDistance * MAX_FOLLOWED_SLOPE, owner.getInstanceId());
 		return Float.isNaN(groundZ) ? z : groundZ;
 	}
 
@@ -142,6 +149,14 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 */
 	public boolean isMovingToDestination() {
 		return started.get();
+	}
+
+	/**
+	 * @return True while the server walks him to a destination he has not reached yet.
+	 */
+	public boolean isWalkingToDestination() {
+		return started.get()
+			&& PositionUtil.getDistance(owner.getX(), owner.getY(), owner.getZ(), targetDestX, targetDestY, targetDestZ) >= ARRIVAL_DISTANCE;
 	}
 
 	@Override

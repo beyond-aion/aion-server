@@ -124,9 +124,10 @@ abstract class ForcedMovementTask implements Runnable {
 					ticksUntilNextStep = ticksPerStep;
 				}
 				case ON_GROUND -> {
-					// both clients creep him down on their own, his own included, and only the server can keep them together
+					// everyone else's clients see him stand, while his own creeps him down like we do. A position sent to his own client too would make it
+					// head there and slide off fast instead, see ControlledPlayerFall#slide
 					if (fall.isCreeping() && --ticksUntilResync <= 0)
-						resync(true);
+						resync(false);
 				}
 			}
 		}
@@ -344,11 +345,14 @@ abstract class ForcedMovementTask implements Runnable {
 
 	/**
 	 * Ends the step he arrived at and tells everyone, himself included, where the server has him. While no step can be found, his own client gets no
-	 * position from anywhere else and may creep or slide away on its own, so it would show him somewhere else than everyone else sees him.
+	 * position from anywhere else, so it would show him somewhere else than everyone else sees him after a slip. It walks him back to that position,
+	 * except on ground steeper than 44°: wanting to move there makes it slide him off fast, see ControlledPlayerFall#slide, so there it keeps creeping
+	 * him down the way the server does.
 	 */
 	private void holdPosition(Player player) {
 		ticksUntilResync = ticksPerStep;
 		player.getMoveController().abortMove(); // tells everyone else
-		PacketSendUtility.sendPacket(player, new SM_MOVE(player));
+		if (!fall.isOnSlipperyGround())
+			PacketSendUtility.sendPacket(player, new SM_MOVE(player));
 	}
 }
