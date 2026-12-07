@@ -140,11 +140,11 @@ public class GeoMap extends Node {
 	 *         there is none.
 	 */
 	public Vector3f getSurfaceNormal(float x, float y, float zMax, float zMin, int instanceId) {
+		if (zMax < zMin)
+			return null;
 		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
-		Vector3f origin = new Vector3f(x, y, zMax);
-		Vector3f target = new Vector3f(x, y, zMin);
-		target.subtractLocal(origin).normalizeLocal(); // convert to direction vector
-		Ray r = new Ray(origin, target);
+		results.setCollectSurfaceNormals(true);
+		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
 		r.setLimit(zMax - zMin);
 		collideWith(r, results);
 		if (terrain != null)

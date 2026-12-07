@@ -72,8 +72,9 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 		if (owner.isProtectionActive())
 			owner.getController().stopProtectionActiveTask();
 		owner.getController().cancelUseItem();
-		if (owner.getInteractionTask() != null)
-			owner.getInteractionTask().abort();
+		var interactionTask = owner.getInteractionTask();
+		if (interactionTask != null)
+			interactionTask.abort();
 		if (owner.isLooting())
 			DropService.getInstance().closeDropList(owner, owner.getLootingNpcOid());
 	}

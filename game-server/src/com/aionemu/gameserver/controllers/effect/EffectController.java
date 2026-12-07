@@ -736,8 +736,9 @@ public class EffectController {
 			if ((state.getId() & AbnormalState.CANCEL_ITEM_USE.getId()) != 0) {
 				if (player.isProtectionActive())
 					player.getController().stopProtectionActiveTask();
-				if (player.getInteractionTask() != null)
-					player.getInteractionTask().abort();
+				var interactionTask = player.getInteractionTask();
+				if (interactionTask != null)
+					interactionTask.abort();
 			}
 		}
 	}
