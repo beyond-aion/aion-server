@@ -93,6 +93,7 @@ public class PlayerController extends CreatureController<Player> {
 	private long lastAttackedMillis = 0;
 	private long lastAutoAttackMillis = 0;
 	private StanceObserver stanceObserver;
+	private volatile boolean hitByAbyssDefense;
 
 	@Override
 	public void see(VisibleObject object) {
@@ -254,6 +255,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onDie(Creature lastAttacker) {
 		Player player = getOwner();
+		hitByAbyssDefense = false;
 		player.getController().cancelCurrentSkill(null);
 		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 		setRebirthReviveInfo();
@@ -781,5 +783,17 @@ public class PlayerController extends CreatureController<Player> {
 		else
 			lastAttackedMillis = System.currentTimeMillis();
 		RecallService.getInstance().cancel(getOwner(), CancelReason.CANCELLED);
+	}
+
+	/**
+	 * @return True if a fortress shield or the field of a start area in the Abyss hit the player in this life.
+	 * @see com.aionemu.gameserver.world.geo.PassByMaterialService
+	 */
+	public boolean isHitByAbyssDefense() {
+		return hitByAbyssDefense;
+	}
+
+	public void setHitByAbyssDefense(boolean hitByAbyssDefense) {
+		this.hitByAbyssDefense = hitByAbyssDefense;
 	}
 }

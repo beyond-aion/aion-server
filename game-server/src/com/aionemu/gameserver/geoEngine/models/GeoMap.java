@@ -41,6 +41,7 @@ public class GeoMap extends Node {
 	private static final float GROUND_STEP_UP_HEIGHT = 0.5f;
 	private static final float SURFACE_ABOVE_RANK = 10000;
 	private static final byte MATERIAL_SURFACE_INTENTIONS = (byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.MATERIAL.getId());
+	private static final float MIN_PASS_BY_DISTANCE = 0.0316f;
 
 	private Terrain terrain;
 	private final Map<Integer, Node> chunkById = new HashMap<>();
@@ -52,6 +53,7 @@ public class GeoMap extends Node {
 	private final int mapId;
 	private final BitSet meshMaterialIds = new BitSet(256);
 	private final Map<Integer, List<MaterialBounds>> materialBoundsByChunk = new HashMap<>();
+	private final List<Geometry> passByMaterialGeometries = new ArrayList<>();
 
 	public GeoMap(int mapId) {
 		super(null);
@@ -246,14 +248,19 @@ public class GeoMap extends Node {
 	}
 
 	/**
-	 * Indexes the surface materials of all loaded meshes. Must be called once after all geometries have been attached.
+	 * Indexes the surface and pass-by materials of all loaded meshes. Must be called once after all geometries have been attached.
 	 */
 	public void indexMeshMaterials() {
 		meshMaterialIds.clear();
 		materialBoundsByChunk.clear();
+		passByMaterialGeometries.clear();
 		getGeometries().forEach(geometry -> {
 			int materialId = geometry.getMaterialId();
-			if (materialId == 0 || isVolumeMaterial(materialId) || !(geometry.getWorldBound() instanceof BoundingBox box))
+			if (isPassByMaterial(materialId)) {
+				passByMaterialGeometries.add(geometry);
+				return;
+			}
+			if (materialId == 0 || !(geometry.getWorldBound() instanceof BoundingBox box))
 				return;
 			meshMaterialIds.set(materialId);
 			MaterialBounds bounds = new MaterialBounds(materialId, box.getCenterX() - box.getXExtent(), box.getCenterY() - box.getYExtent(),
@@ -361,7 +368,7 @@ public class GeoMap extends Node {
 		}
 		for (CollisionResult collision : meshCollisions) {
 			int meshMaterialId = collision.getGeometry().getMaterialId();
-			if (isVolumeMaterial(meshMaterialId))
+			if (isPassByMaterial(meshMaterialId))
 				continue;
 			float zDiff = z - collision.getContactPoint().getZ();
 			if (Math.abs(zDiff) < MATERIAL_SURFACE_Z_TOLERANCE) {
@@ -376,11 +383,41 @@ public class GeoMap extends Node {
 	}
 
 	/**
-	 * Shields (11, 13) and the abyss start area materials (14-16) are volumes around objects, not surfaces to stand on, so they neither provide nor
-	 * shadow a surface material.
+	 * Fortress shields (11, 13) and the abyss start area and core fields (14-16) are shells around a volume. They act when something passes through
+	 * them (see {@link #findPassByMaterialGeometry}), not as surfaces to stand on, so they neither provide nor shadow a surface material.<br>
+	 * Retail's surface lookup doesn't skip them, so standing within 2 m of such a shell would also apply its skill every few seconds, without the
+	 * race checks of passing through it. We skip them to keep one rule per material.
 	 */
-	public static boolean isVolumeMaterial(int materialId) {
+	public static boolean isPassByMaterial(int materialId) {
 		return materialId == 11 || materialId >= 13 && materialId <= 16;
+	}
+
+	/**
+	 * @return True if this map has meshes with a {@link #isPassByMaterial pass-by material}.
+	 */
+	public boolean hasPassByMaterials() {
+		return !passByMaterialGeometries.isEmpty();
+	}
+
+	/**
+	 * @return The first mesh with a {@link #isPassByMaterial pass-by material} which the way from the first to the second position passes through or
+	 *         null. Ways shorter than {@value #MIN_PASS_BY_DISTANCE} m pass through nothing.
+	 */
+	public Geometry findPassByMaterialGeometry(float x, float y, float z, float targetX, float targetY, float targetZ) {
+		if (passByMaterialGeometries.isEmpty())
+			return null;
+		Vector3f origin = new Vector3f(x, y, z);
+		Vector3f direction = new Vector3f(targetX, targetY, targetZ).subtractLocal(origin);
+		float distance = direction.length();
+		if (distance < MIN_PASS_BY_DISTANCE)
+			return null;
+		Ray ray = new Ray(origin, direction.divideLocal(distance));
+		ray.setLimit(distance);
+		CollisionResults results = new CollisionResults(CollisionIntention.MATERIAL.getId(), 1, false);
+		for (Geometry geometry : passByMaterialGeometries)
+			geometry.collideWith(ray, results);
+		CollisionResult closest = results.getClosestCollision();
+		return closest == null || closest.getDistance() > distance ? null : closest.getGeometry();
 	}
 
 	/**

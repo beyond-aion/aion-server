@@ -18,6 +18,7 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.models.GeoMap;
+import com.aionemu.gameserver.geoEngine.scene.Geometry;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -215,6 +216,23 @@ public class GeoService implements GameEngine {
 
 	public BoundingBox getDoorBounds(int worldId, int doorId) {
 		return geoMaps.get(worldId).getDoorBounds(doorId);
+	}
+
+	/**
+	 * @return True if the given world has meshes with a pass-by material.
+	 * @see GeoMap#isPassByMaterial(int)
+	 */
+	public boolean worldHasPassByMaterials(int worldId) {
+		GeoMap geoMap = geoMaps.get(worldId);
+		return geoMap != null && geoMap.hasPassByMaterials();
+	}
+
+	/**
+	 * @return The first mesh with a pass-by material which the object passed through on its way from the given position to its current one or null.
+	 * @see GeoMap#findPassByMaterialGeometry(float, float, float, float, float, float)
+	 */
+	public Geometry findPassByMaterialGeometry(VisibleObject object, float fromX, float fromY, float fromZ) {
+		return geoMaps.get(object.getWorldId()).findPassByMaterialGeometry(fromX, fromY, fromZ, object.getX(), object.getY(), object.getZ());
 	}
 
 	/**

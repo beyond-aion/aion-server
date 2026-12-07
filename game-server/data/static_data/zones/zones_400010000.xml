@@ -571,6 +571,22 @@
             <point x="2139.6025" y="1980.4702"/>
         </points>
     </zone>
+    <zone mapid="400010000" name="AB1_RACERESTRICTAREA_DARK_400010000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="1426.307" top="1776.307">
+            <point x="674.225" y="2779.653"/>
+            <point x="679.506" y="3173.404"/>
+            <point x="1134.396" y="3173.876"/>
+            <point x="1155.221" y="2780.25"/>
+        </points>
+    </zone>
+    <zone mapid="400010000" name="AB1_RACERESTRICTAREA_LIGHT_400010000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="1386.514" top="1686.514">
+            <point x="2777.135" y="726.056"/>
+            <point x="2782.415" y="1100.212"/>
+            <point x="3194.195" y="1098.071"/>
+            <point x="3190.2" y="725.347"/>
+        </points>
+    </zone>
     <zone mapid="400010000" name="ARTIFACT_RESULT_AREA_10121_400010000" siege_id="1012" area_type="POLYGON" zone_type="ARTIFACT">
         <points bottom="2150.0" top="2400.0">
             <point x="1964.2452" y="2031.6915"/>

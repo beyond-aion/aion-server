@@ -56,6 +56,8 @@ public class SiegeLocationTemplate implements L10n {
 	@XmlList
 	@XmlAttribute(name = "fortress_dependency")
 	protected List<Integer> fortressDependency;
+	@XmlAttribute(name = "shield_skill")
+	protected int shieldSkillId;
 
 	public int getId() {
 		return id;
@@ -133,6 +135,13 @@ public class SiegeLocationTemplate implements L10n {
 
 	public int getLegionGp() {
 		return legionGp;
+	}
+
+	/**
+	 * @return The skill which the fortress shield applies to creatures of other races passing through it or 0.
+	 */
+	public int getShieldSkillId() {
+		return shieldSkillId;
 	}
 
 	public int getKinahRewardByRewardLevel(int rewardLevel) {
