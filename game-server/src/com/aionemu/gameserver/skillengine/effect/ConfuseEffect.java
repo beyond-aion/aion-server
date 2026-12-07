@@ -68,9 +68,12 @@ public class ConfuseEffect extends EffectTemplate {
 			super(effected);
 		}
 
+		/**
+		 * A fear on top of the confusion moves him on its own, and two tasks dropping and stepping him at the same time would each undo the other.
+		 */
 		@Override
 		protected boolean isInControl() {
-			return effected.getEffectController().isConfused();
+			return effected.getEffectController().isConfused() && !effected.getEffectController().isUnderFear();
 		}
 
 		@Override
@@ -92,13 +95,16 @@ public class ConfuseEffect extends EffectTemplate {
 		 * enemies are candidates and one of them is picked at random. To go back, drop the canSee filter and take the first candidate.
 		 */
 		private void attackAnyoneInReach() {
-			if (effected.isDead() || effected.isCasting())
+			Player player = (Player) effected;
+			// the attack skips the checks of an attack he asked for, so the ones which do not concern his own control over himself are made here
+			if (player.isDeadOrDoomed() || player.isCasting() || player.getTransformModel().cantAttack())
 				return;
-			float attackRange = effected.getGameStats().getAttackRange().getCurrent() / 1000f;
+			float attackRange = player.getGameStats().getAttackRange().getCurrent() / 1000f;
 			List<Creature> targets = new ArrayList<>();
-			effected.getKnownList().forEachObject(object -> {
-				if (object instanceof Creature creature && !creature.isDead() && effected.isEnemy(creature)
-					&& PositionUtil.isInAttackRange(effected, creature, attackRange) && GeoService.getInstance().canSee(effected, creature))
+			player.getKnownList().forEachObject(object -> {
+				if (object instanceof Creature creature && !creature.isDeadOrDoomed() && player.isEnemy(creature) && player.canTarget(creature)
+					&& !(creature instanceof Player target && target.isUsingFlightTransporterOrWindstream())
+					&& PositionUtil.isInAttackRange(player, creature, attackRange) && GeoService.getInstance().canSee(player, creature))
 					targets.add(creature);
 			});
 			if (targets.isEmpty())
