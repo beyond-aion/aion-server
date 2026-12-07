@@ -52,7 +52,7 @@ public class House extends VisibleObject implements Persistable {
 	private HouseBids bids;
 	private final Map<SpawnType, Npc> spawns = new EnumMap<>(SpawnType.class);
 	private HouseRegistry houseRegistry;
-	private PlayerScripts playerScripts;
+	private volatile PlayerScripts playerScripts;
 	private PersistentState persistentState;
 	private String signNotice;
 
@@ -133,9 +133,11 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public int getPermissionsForDB() {
-		int permissions = showOwnerName ? 1 : 0;
-		permissions |= doorState.getId() << 8;
-		return permissions;
+		return getPermissionsForDB(showOwnerName, doorState);
+	}
+
+	public static int getPermissionsForDB(boolean showOwnerName, HouseDoorState doorState) {
+		return (showOwnerName ? 1 : 0) | doorState.getId() << 8;
 	}
 
 	public void setPermissionsFromDB(int permissions) {
@@ -150,7 +152,7 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public boolean resetDoorState() {
-		return setDoorState(inactive || ownerId == 0 && bids == null ? HouseDoorState.CLOSED : HouseDoorState.OPEN);
+		return setDoorState(HouseDoorState.forOwnership(ownerId, inactive, bids != null));
 	}
 
 	public boolean setDoorState(HouseDoorState doorState) {
@@ -225,13 +227,6 @@ public class House extends VisibleObject implements Persistable {
 	 * @return The spawn position of the given house npc, which also exists while the npc is not spawned.
 	 */
 	public HouseSpawn getSpawnTemplate(SpawnType type) {
-		HouseSpawn spawn = findSpawnTemplate(type);
-		if (spawn == null)
-			throw new IllegalStateException("Missing " + type + " spawn for house " + address.getId());
-		return spawn;
-	}
-
-	public HouseSpawn findSpawnTemplate(SpawnType type) {
 		List<HouseSpawn> spawns = DataManager.HOUSE_NPCS_DATA.getSpawnsByAddress(address.getId());
 		if (spawns != null) {
 			for (HouseSpawn spawn : spawns) {
@@ -239,7 +234,7 @@ public class House extends VisibleObject implements Persistable {
 					return spawn;
 			}
 		}
-		return null;
+		throw new IllegalStateException("Missing " + type + " spawn for house " + address.getId());
 	}
 
 	private Npc getSpawn(SpawnType type) {
@@ -290,11 +285,19 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public synchronized void reloadPlayerScripts() {
-		playerScripts = HouseScriptsDAO.getPlayerScripts(getObjectId());
+		setPlayerScripts(HouseScriptsDAO.getPlayerScripts(getObjectId()));
+	}
+
+	public void setPlayerScripts(PlayerScripts scripts) {
+		playerScripts = scripts;
 	}
 
 	public HouseType getHouseType() {
 		return getBuilding().getSize();
+	}
+
+	public boolean isStudio() {
+		return getBuilding().getType() == BuildingType.PERSONAL_INS;
 	}
 
 	public synchronized void save() {

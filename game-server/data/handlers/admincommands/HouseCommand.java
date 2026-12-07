@@ -133,11 +133,10 @@ public class HouseCommand extends AdminCommand {
 			sendInfo(admin, name(target) + " must sell his old house which is currently in grace time first!");
 			return;
 		}
-		House studio = HousingService.getInstance().getPlayerStudio(target.getObjectId());
-		if (studio != null)
-			HousingService.getInstance().changeOwner(studio, 0);
-		HousingService.getInstance().changeOwner(house, target.getObjectId());
-		sendInfo(admin, "House " + house.getName() + " is now owned by " + name(target));
+		if (HousingService.getInstance().changeOwner(house, target.getObjectId()))
+			sendInfo(admin, "House " + house.getName() + " is now owned by " + name(target));
+		else
+			sendInfo(admin, "Could not change house ownership.");
 	}
 
 	private void revokeOwnership(Player admin, House house) {
@@ -146,8 +145,10 @@ public class HouseCommand extends AdminCommand {
 			sendInfo(admin, "House has no owner.");
 			return;
 		}
-		HousingService.getInstance().changeOwner(house, 0);
-		sendInfo(admin, "Ownership of house " + house.getAddress().getId() + " was revoked from " + PlayerService.getPlayerName(ownerId));
+		if (HousingService.getInstance().changeOwner(house, 0))
+			sendInfo(admin, "Ownership of house " + house.getAddress().getId() + " was revoked from " + PlayerService.getPlayerName(ownerId));
+		else
+			sendInfo(admin, "Could not revoke house ownership.");
 	}
 
 	private void teleportToHouse(Player admin, House house) {

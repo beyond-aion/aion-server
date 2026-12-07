@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -14,7 +15,9 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
+import com.aionemu.gameserver.model.gameobjects.player.PlayerScripts;
 import com.aionemu.gameserver.model.house.House;
+import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.housing.Building;
 import com.aionemu.gameserver.model.templates.housing.BuildingType;
 import com.aionemu.gameserver.model.templates.housing.HouseAddress;
@@ -30,11 +33,13 @@ public class HousesDAO {
 	private static final String SELECT_HOUSES_QUERY = "SELECT * FROM houses WHERE address <> 2001 AND address <> 3001";
 	private static final String SELECT_STUDIOS_QUERY = "SELECT * FROM houses WHERE address = 2001 OR address = 3001";
 
-	private static final String ADD_HOUSE_QUERY = "INSERT INTO houses (id, address, building_id, player_id, acquire_time, settings, next_pay, sign_notice) "
-		+ " VALUES (?,?,?,?,?,?,?,?)";
+	// The first seven columns follow UPDATE_HOUSE_QUERY, so both statements share the parameter indexes.
+	private static final String ADD_HOUSE_QUERY = """
+		INSERT INTO houses (building_id, player_id, acquire_time, settings, next_pay, sign_notice, id, address) VALUES (?,?,?,?,?,?,?,?)
+		""";
 
 	private static final String UPDATE_HOUSE_QUERY = "UPDATE houses SET building_id=?, player_id=?, acquire_time=?, settings=?, next_pay=?, sign_notice=? WHERE id=?";
-	private static final String DELETE_HOUSE_QUERY = "DELETE FROM houses WHERE player_id=?";
+	private static final String DELETE_HOUSE_QUERY = "DELETE FROM houses WHERE id=?";
 
 	public static int[] getUsedIDs() {
 		try (Connection con = DatabaseFactory.getConnection();
@@ -55,44 +60,76 @@ public class HousesDAO {
 	}
 
 	public static void storeHouse(House house) {
-		if (house.getPersistentState() == PersistentState.NEW)
-			insertNewHouse(house);
-		else if (house.getPersistentState() == PersistentState.UPDATE_REQUIRED)
-			updateHouse(house);
-	}
-
-	private static void insertNewHouse(House house) {
-		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(ADD_HOUSE_QUERY)) {
-			stmt.setInt(1, house.getObjectId());
-			stmt.setInt(2, house.getAddress().getId());
-			stmt.setInt(3, house.getBuilding().getId());
-			stmt.setInt(4, house.getOwnerId());
-			stmt.setTimestamp(5, house.getAcquiredTime());
-			stmt.setInt(6, house.getPermissionsForDB());
-			stmt.setTimestamp(7, house.getNextPay());
-			stmt.setString(8, house.getSignNotice());
-
-			stmt.execute();
-			house.setPersistentState(PersistentState.UPDATED);
-		} catch (Exception e) {
-			log.error("Could not insert house {}", house.getObjectId(), e);
-		}
-	}
-
-	private static void updateHouse(House house) {
-		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(UPDATE_HOUSE_QUERY)) {
-			stmt.setInt(1, house.getBuilding().getId());
-			stmt.setInt(2, house.getOwnerId());
-			stmt.setTimestamp(3, house.getAcquiredTime());
-			stmt.setInt(4, house.getPermissionsForDB());
-			stmt.setTimestamp(5, house.getNextPay());
-			stmt.setString(6, house.getSignNotice());
-
-			stmt.setInt(7, house.getObjectId());
-			stmt.execute();
+		if (house.getPersistentState() != PersistentState.NEW && house.getPersistentState() != PersistentState.UPDATE_REQUIRED)
+			return;
+		try (Connection con = DatabaseFactory.getConnection()) {
+			writeHouse(con, house, house.getBuilding(), house.getOwnerId(), house.getAcquiredTime(), house.getPermissionsForDB(),
+				house.getNextPay(), house.getSignNotice());
 			house.setPersistentState(PersistentState.UPDATED);
 		} catch (Exception e) {
 			log.error("Could not store house {}", house.getObjectId(), e);
+		}
+	}
+
+	private static int writeHouse(Connection con, House house, Building building, int ownerId, Timestamp acquiredTime, int settings,
+		Timestamp nextPay, String signNotice) throws SQLException {
+		boolean insert = house.getPersistentState() == PersistentState.NEW;
+		try (PreparedStatement stmt = con.prepareStatement(insert ? ADD_HOUSE_QUERY : UPDATE_HOUSE_QUERY)) {
+			stmt.setInt(1, building.getId());
+			stmt.setInt(2, ownerId);
+			stmt.setTimestamp(3, acquiredTime);
+			stmt.setInt(4, settings);
+			stmt.setTimestamp(5, nextPay);
+			stmt.setString(6, signNotice);
+			stmt.setInt(7, house.getObjectId());
+			if (insert)
+				stmt.setInt(8, house.getAddress().getId());
+			return stmt.executeUpdate();
+		}
+	}
+
+	public static PlayerScripts changeOwner(House house, int ownerId, Timestamp acquiredTime, HouseDoorState doorState, boolean inactive,
+		House previousStudio, boolean closeAuction) {
+		int houseId = house.getObjectId();
+		try (Connection con = DatabaseFactory.getConnection()) {
+			con.setAutoCommit(false);
+			try {
+				boolean studio = house.isStudio();
+				if (studio && ownerId == 0) {
+					deleteHouse(con, houseId);
+				} else {
+					if (writeHouse(con, house, house.getLand().getDefaultBuilding(), ownerId, acquiredTime,
+						House.getPermissionsForDB(true, doorState), null, null) != 1)
+						throw new SQLException("House row was not written");
+					if (studio) {
+						HouseScriptsDAO.restoreStudioScripts(con, houseId, ownerId);
+					} else {
+						// Save the outgoing owner's slots before filling the field house with the incoming owner's slots.
+						HouseScriptsDAO.detachFromFieldHouse(con, houseId, house.getOwnerId());
+						if (previousStudio != null) {
+							HouseScriptsDAO.copyHouseScripts(con, previousStudio.getObjectId(), houseId);
+							deleteHouse(con, previousStudio.getObjectId());
+						} else if (ownerId != 0 && !inactive) {
+							HouseScriptsDAO.restoreStudioScripts(con, houseId, ownerId);
+						}
+					}
+				}
+				if (closeAuction)
+					HouseBidsDAO.deleteHouseBids(con, houseId);
+				PlayerScripts scripts = HouseScriptsDAO.getPlayerScripts(con, houseId);
+				con.commit();
+				return scripts;
+			} catch (SQLException e) {
+				try {
+					con.rollback();
+				} catch (SQLException rollbackError) {
+					e.addSuppressed(rollbackError);
+				}
+				throw e;
+			}
+		} catch (SQLException e) {
+			log.error("Could not change owner of house {} to {}", houseId, ownerId, e);
+			return null;
 		}
 	}
 
@@ -154,12 +191,10 @@ public class HousesDAO {
 		return houses;
 	}
 
-	public static void deleteHouse(int playerId) {
-		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(DELETE_HOUSE_QUERY)) {
-			stmt.setInt(1, playerId);
-			stmt.execute();
-		} catch (SQLException e) {
-			log.error("Delete House failed", e);
+	private static void deleteHouse(Connection con, int houseId) throws SQLException {
+		try (PreparedStatement stmt = con.prepareStatement(DELETE_HOUSE_QUERY)) {
+			stmt.setInt(1, houseId);
+			stmt.executeUpdate();
 		}
 	}
 

@@ -13,7 +13,7 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.templates.housing.HouseAddress;
-import com.aionemu.gameserver.model.templates.housing.HouseType;
+import com.aionemu.gameserver.model.templates.housing.HousingLand;
 import com.aionemu.gameserver.model.templates.spawns.HouseSpawn;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnType;
@@ -33,6 +33,34 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class HouseController extends VisibleObjectController<House> {
 
 	private static final Logger log = LoggerFactory.getLogger(HouseController.class);
+	private NpcState npcState;
+	private int npcOwnerId;
+
+	private enum NpcState {
+		VACANT, AUCTION, WAITING, OCCUPIED;
+
+		static NpcState of(House house) {
+			if (house.getBids() != null)
+				return AUCTION;
+			if (house.getOwnerId() == 0)
+				return VACANT;
+			return house.isInactive() ? WAITING : OCCUPIED;
+		}
+
+		int getNpcId(SpawnType type, HousingLand land) {
+			return switch (type) {
+				case MANAGER -> this == AUCTION || this == OCCUPIED ? land.getManagerNpcId() : 0;
+				case TELEPORT -> this == AUCTION || this == OCCUPIED ? land.getTeleportNpcId() : 0;
+				case SIGN -> switch (this) {
+					case VACANT -> 0;
+					case AUCTION -> land.getSaleSignNpcId();
+					case WAITING -> land.getWaitingSignNpcId();
+					case OCCUPIED -> land.getHomeSignNpcId();
+				};
+				default -> 0;
+			};
+		}
+	}
 
 	@Override
 	public void see(VisibleObject object) {
@@ -52,35 +80,41 @@ public class HouseController extends VisibleObjectController<House> {
 		// loads scripts and registry from DB if not already initialized
 		getOwner().getPlayerScripts();
 		getOwner().getRegistry();
-		updateSpawns();
+		updateHouseNpcs();
 		GeoService.getInstance().setHouseDoorState(getOwner().getWorldId(), getOwner().getInstanceId(), getOwner().getAddress().getId(), getOwner().getDoorState());
 	}
 
-	private void updateSpawns() {
-		HouseAddress address = getOwner().getAddress();
+	public synchronized void updateHouseNpcs() {
+		House house = getOwner();
+		if (!house.isSpawned() || house.getPosition() == null)
+			return;
+		int ownerId = house.getOwnerId();
+		NpcState state = NpcState.of(house);
+		if (state == npcState && ownerId == npcOwnerId)
+			return;
+
+		HouseAddress address = house.getAddress();
 		List<HouseSpawn> templates = DataManager.HOUSE_NPCS_DATA.getSpawnsByAddress(address.getId());
 		if (templates == null) {
 			log.warn("Missing npc spawns for house {}", address.getId());
 			return;
 		}
+		// Remove the whole set first so each new NPC is announced with the current owner's name.
+		for (HouseSpawn spawn : templates)
+			house.updateSpawn(spawn.getType(), null);
 		for (HouseSpawn spawn : templates) {
-			Npc npc;
-			if (spawn.getType() == SpawnType.MANAGER || spawn.getType() == SpawnType.TELEPORT) {
-				npc = hasButlerAndCrystal() ? spawnButlerOrCrystal(spawn) : null;
-			} else if (spawn.getType() == SpawnType.SIGN) {
-				int signNpcId = getCurrentSignNpcId();
-				npc = signNpcId == 0 ? null : spawnSign(spawn, signNpcId);
-			} else {
-				log.warn("Unhandled spawn type {}", spawn.getType());
-				continue;
-			}
-			getOwner().updateSpawn(spawn.getType(), npc);
+			int npcId = state.getNpcId(spawn.getType(), house.getLand());
+			if (npcId != 0)
+				house.updateSpawn(spawn.getType(), spawnNpc(spawn, npcId));
 		}
+		npcState = state;
+		npcOwnerId = ownerId;
 	}
 
 	@Override
-	public void onDespawn() {
+	public synchronized void onDespawn() {
 		super.onDespawn();
+		npcState = null;
 		boolean isReusableStudio = HousingService.getInstance().findStudio(getOwner().getObjectId()) == getOwner();
 		if (isReusableStudio) { // save studio and release despawned npcs and the destroyed mapregion / worldmapinstance, since studio stays in RAM
 			getOwner().save();
@@ -152,68 +186,15 @@ public class HouseController extends VisibleObjectController<House> {
 		TeleportService.teleportTo(player, getOwner().getWorldId(), getOwner().getInstanceId(), x, y, z, h, animation);
 	}
 
-	/**
-	 * The butler and relationship crystal serve the owner and the visitors of an auction. An unowned house without an auction and an inactive house,
-	 * whose buyer still owns another one, have neither.
-	 */
-	private boolean hasButlerAndCrystal() {
-		House house = getOwner();
-		return house.getBids() != null || house.getOwnerId() != 0 && !house.isInactive();
-	}
-
-	private Npc spawnButlerOrCrystal(HouseSpawn spawn) {
+	private Npc spawnNpc(HouseSpawn spawn, int npcId) {
 		HouseAddress address = getOwner().getAddress();
-		int npcId = spawn.getType() == SpawnType.MANAGER ? address.getLand().getManagerNpcId() : address.getLand().getTeleportNpcId();
-		SpawnTemplate t = SpawnEngine.newSingleTimeSpawn(address.getMapId(), npcId, spawn.getX(), spawn.getY(), spawn.getZ(), spawn.getH());
-		return VisibleObjectSpawner.spawnHouseNpc(t, getOwner().getInstanceId(), getOwner());
-	}
-
-	private void updateButlerAndCrystal() {
-		boolean spawned = getOwner().getButler() != null;
-		if (spawned == hasButlerAndCrystal())
-			return;
-		for (SpawnType type : new SpawnType[] { SpawnType.MANAGER, SpawnType.TELEPORT })
-			getOwner().updateSpawn(type, spawned ? null : spawnButlerOrCrystal(getOwner().getSpawnTemplate(type)));
-	}
-
-	private Npc spawnSign(HouseSpawn spawn, int npcId) {
-		// Signs do not have master name displayed, but have creatorId
-		HouseAddress address = getOwner().getAddress();
-		SpawnTemplate t = SpawnEngine.newSingleTimeSpawn(address.getMapId(), npcId, spawn.getX(), spawn.getY(), spawn.getZ(), spawn.getH(),
-			address.getId());
-		return (Npc) SpawnEngine.spawnObject(t, getOwner().getInstanceId());
-	}
-
-	/**
-	 * Updates the sign, butler and relationship crystal after the auction or activity state of the house changed.
-	 */
-	public void updateSign() {
-		if (getOwner().getPosition() == null || !getOwner().isSpawned())
-			return;
-		updateButlerAndCrystal();
-		HouseSpawn signSpawn = getOwner().findSpawnTemplate(SpawnType.SIGN);
-		if (signSpawn == null)
-			return;
-		int newNpcId = getCurrentSignNpcId();
-		Npc sign = getOwner().getCurrentSign();
-		if (newNpcId != (sign == null ? 0 : sign.getNpcId()))
-			getOwner().updateSpawn(SpawnType.SIGN, newNpcId == 0 ? null : spawnSign(signSpawn, newNpcId));
-	}
-
-	public void updateHouseSpawns() {
-		// only update spawns in active studios
-		if (getOwner().getHouseType() == HouseType.STUDIO && (getOwner().getPosition() == null || !getOwner().isSpawned()))
-			return;
-		getOwner().updateSpawn(SpawnType.MANAGER, null); // remove old butler, otherwise new npcs spawn with old owner name
-		updateSpawns();
-		updateAppearance();
-	}
-
-	private int getCurrentSignNpcId() {
-		if (getOwner().getBids() != null)
-			return getOwner().getLand().getSaleSignNpcId();
-		if (getOwner().getOwnerId() == 0)
-			return 0; // an unowned house without an auction has no npcs at all
-		return getOwner().isInactive() ? getOwner().getLand().getWaitingSignNpcId() : getOwner().getLand().getHomeSignNpcId();
+		if (spawn.getType() == SpawnType.SIGN) {
+			// A sign carries the address without displaying the owner's name.
+			SpawnTemplate template = SpawnEngine.newSingleTimeSpawn(address.getMapId(), npcId, spawn.getX(), spawn.getY(), spawn.getZ(), spawn.getH(),
+				address.getId());
+			return (Npc) SpawnEngine.spawnObject(template, getOwner().getInstanceId());
+		}
+		SpawnTemplate template = SpawnEngine.newSingleTimeSpawn(address.getMapId(), npcId, spawn.getX(), spawn.getY(), spawn.getZ(), spawn.getH());
+		return VisibleObjectSpawner.spawnHouseNpc(template, getOwner().getInstanceId(), getOwner());
 	}
 }

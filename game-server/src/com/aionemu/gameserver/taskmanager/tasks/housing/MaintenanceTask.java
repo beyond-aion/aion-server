@@ -58,8 +58,7 @@ public class MaintenanceTask extends AbstractCronTask {
 			String ownerName = house.getOwnerName();
 			long compensationKinah = 0;
 			Date impoundDate = calculateImpoundDate(house.getNextPay());
-			if (impoundDate.getTime() <= System.currentTimeMillis()) {
-				putHouseToAuction(house, pcd);
+			if (impoundDate.getTime() <= System.currentTimeMillis() && putHouseToAuction(house, pcd)) {
 				// return 90% of the house cost (https://aion.fandom.com/wiki/Housing)
 				compensationKinah = (long) (house.getDefaultAuctionPrice() * 0.9f);
 			}
@@ -84,12 +83,14 @@ public class MaintenanceTask extends AbstractCronTask {
 			.filter(house -> !house.isInactive() && house.getOwnerId() != 0).collect(Collectors.toList());
 	}
 
-	private void putHouseToAuction(House house, PlayerCommonData owner) {
-		HousingService.getInstance().changeOwner(house, 0);
+	private boolean putHouseToAuction(House house, PlayerCommonData owner) {
+		if (!HousingService.getInstance().changeOwner(house, 0))
+			return false;
 		HousingBidService.getInstance().auction(house, house.getDefaultAuctionPrice());
 		log.info("Auctioned house {} because {}", house.getAddress().getId(), owner == null ? "owner got deleted." : "maintenance fee was overdue.");
 		if (owner != null && owner.isOnline())
 			PacketSendUtility.sendPacket(owner.getPlayer(), SM_SYSTEM_MESSAGE.STR_MSG_HOUSING_SEQUESTRATE());
+		return true;
 	}
 
 }

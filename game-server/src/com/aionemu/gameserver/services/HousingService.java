@@ -18,7 +18,9 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Letter;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.player.PlayerScripts;
 import com.aionemu.gameserver.model.house.House;
+import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.housing.Building;
 import com.aionemu.gameserver.model.templates.housing.BuildingType;
 import com.aionemu.gameserver.model.templates.housing.HouseAddress;
@@ -29,6 +31,7 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldPosition;
@@ -89,46 +92,92 @@ public class HousingService {
 		}
 	}
 
-	public void changeOwner(House house, int newOwnerId) {
+	public boolean changeOwner(House house, int newOwnerId) {
+		return changeOwner(house, newOwnerId, false);
+	}
+
+	public synchronized boolean transferAuctionedHouse(House house, int sellerId, int newOwnerId) {
+		return house.getOwnerId() == sellerId && changeOwner(house, newOwnerId, true);
+	}
+
+	private synchronized boolean changeOwner(House house, int newOwnerId, boolean closeAuction) {
 		int oldOwnerId = house.getOwnerId();
 		if (oldOwnerId == newOwnerId)
-			return;
+			return true;
 
+		boolean studio = house.isStudio();
+		House previousStudio = studio ? null : studios.get(newOwnerId);
+		boolean inactive = !studio && newOwnerId != 0 && customHouses.values().stream()
+			.anyMatch(owned -> owned.getOwnerId() == newOwnerId);
+		Timestamp acquiredTime = newOwnerId == 0 ? null : new Timestamp(System.currentTimeMillis());
+		HouseDoorState doorState = HouseDoorState.forOwnership(newOwnerId, inactive, !closeAuction && house.getBids() != null);
+		Building defaultBuilding = house.getLand().getDefaultBuilding();
+		boolean buildingChanged = defaultBuilding != house.getBuilding();
 		synchronized (house) {
-			boolean newOwnerHasAnotherHouse = newOwnerId != 0 && customHouses.values().stream().anyMatch(h -> h.getOwnerId() == newOwnerId);
-			house.resetRegistry();
-			house.getPlayerScripts().removeAll();
-			house.setOwnerId(newOwnerId);
-			if (newOwnerId == 0 && removeStudio(house)) {
-				HousesDAO.deleteHouse(oldOwnerId);
+			PlayerScripts scripts = storeOwnerChange(house, newOwnerId, acquiredTime, doorState, inactive, previousStudio, closeAuction);
+			if (scripts == null)
+				return false;
+			house.setPlayerScripts(scripts);
+			if (studio && newOwnerId == 0) {
+				removeStudio(house);
 				notifyAboutOwnerChange(oldOwnerId, house.getAddress().getId(), false);
-				return;
+				return true;
 			}
-			house.setInactive(newOwnerHasAnotherHouse);
-			house.resetDoorState();
+			house.resetRegistry();
+			if (closeAuction)
+				house.setBids(null, false);
+			house.setOwnerId(newOwnerId);
+			house.setInactive(inactive);
+			house.setDoorState(doorState);
 			house.setShowOwnerName(true);
 			house.setSignNotice(null);
-			house.setAcquiredTime(newOwnerId == 0 ? null : new Timestamp(System.currentTimeMillis()));
+			house.setAcquiredTime(acquiredTime);
 			house.setNextPay(null);
-
-			Building defaultBuilding = house.getLand().getDefaultBuilding();
-			if (defaultBuilding != house.getBuilding())
-				switchHouseBuilding(house, defaultBuilding.getId());
-			else // in else clause because building switch also saves the house
-				house.save();
+			if (buildingChanged)
+				house.setBuilding(defaultBuilding);
+			house.setPersistentState(PersistentState.UPDATED);
+			if (studio)
+				studios.put(newOwnerId, house);
 		}
 		House newHouseOfOldOwner = findInactiveHouse(oldOwnerId); // other house of seller that should get activated
-		if (newHouseOfOldOwner != null && newHouseOfOldOwner.getPosition() != null && newHouseOfOldOwner.isSpawned()) {
+		if (newHouseOfOldOwner != null) {
 			newHouseOfOldOwner.setInactive(false);
 			newHouseOfOldOwner.reloadHouseRegistry();
-			newHouseOfOldOwner.getController().updateSign();
+			newHouseOfOldOwner.getController().updateHouseNpcs();
 			newHouseOfOldOwner.getController().updateAppearance();
+		}
+		if (previousStudio != null) {
+			previousStudio.getController().updateHouseNpcs();
+			previousStudio.getController().kickVisitors(null, true, true);
+			notifyAboutOwnerChange(newOwnerId, previousStudio.getAddress().getId(), false);
 		}
 		notifyAboutOwnerChange(oldOwnerId, house.getAddress().getId(), false);
 		notifyAboutOwnerChange(newOwnerId, house.getAddress().getId(), true);
 		if (house.getPosition() != null && house.isSpawned()) {
-			house.getController().updateHouseSpawns();
+			if (buildingChanged)
+				house.getController().spawnObjects();
+			house.getController().updateHouseNpcs();
+			house.getController().updateAppearance();
 			house.getController().kickVisitors(null, true, true);
+		}
+		return true;
+	}
+
+	/**
+	 * Writes the owner change to the database. The studio the new owner leaves stays locked until it is removed, so a script saved in it at the same
+	 * time can not land after its scripts were moved into the house.
+	 *
+	 * @return The scripts of the house after the change, or null if nothing was written.
+	 */
+	private PlayerScripts storeOwnerChange(House house, int newOwnerId, Timestamp acquiredTime, HouseDoorState doorState, boolean inactive,
+		House previousStudio, boolean closeAuction) {
+		if (previousStudio == null)
+			return HousesDAO.changeOwner(house, newOwnerId, acquiredTime, doorState, inactive, null, closeAuction);
+		synchronized (previousStudio) {
+			PlayerScripts scripts = HousesDAO.changeOwner(house, newOwnerId, acquiredTime, doorState, inactive, previousStudio, closeAuction);
+			if (scripts != null)
+				removeStudio(previousStudio);
+			return scripts;
 		}
 	}
 
@@ -189,9 +238,9 @@ public class HousingService {
 	}
 
 	public List<House> findPlayerHouses(int playerObjId) {
-		if (studios.containsKey(playerObjId)) {
-			return Collections.singletonList(studios.get(playerObjId));
-		}
+		House studio = studios.get(playerObjId);
+		if (studio != null)
+			return Collections.singletonList(studio);
 		List<House> houses = new ArrayList<>();
 		for (House house : customHouses.values()) {
 			if (house.getOwnerId() == playerObjId)
@@ -204,8 +253,9 @@ public class HousingService {
 	 * @return The players studio or current active house.
 	 */
 	public House findActiveHouse(int playerObjId) {
-		if (studios.containsKey(playerObjId))
-			return studios.get(playerObjId);
+		House studio = studios.get(playerObjId);
+		if (studio != null)
+			return studio;
 		for (House house : customHouses.values()) {
 			if (house.getOwnerId() == playerObjId && !house.isInactive())
 				return house;
@@ -232,8 +282,12 @@ public class HousingService {
 		return studios.get(playerId);
 	}
 
-	public boolean removeStudio(House studio) {
-		return studios.values().remove(studio);
+	private void removeStudio(House studio) {
+		studio.resetRegistry();
+		int ownerId = studio.getOwnerId();
+		studio.setOwnerId(0);
+		studios.remove(ownerId, studio);
+		studio.setPersistentState(PersistentState.DELETED);
 	}
 
 	public void registerPlayerStudio(Player player) {
@@ -244,21 +298,26 @@ public class HousingService {
 		createStudio(player, true);
 	}
 
-	private void createStudio(Player player, boolean chargeFee) {
+	private synchronized void createStudio(Player player, boolean chargeFee) {
 		if (!player.getHouses().isEmpty()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_HOUSING_INS_CANT_OWN_MORE_HOUSE());
 			return;
 		}
 		HouseAddress address = DataManager.HOUSE_DATA.getStudioAddress(player.getRace());
-		if (chargeFee && !player.getInventory().tryDecreaseKinah(address.getLand().getSaleOptions().getGoldPrice())) {
+		long price = chargeFee ? address.getLand().getSaleOptions().getGoldPrice() : 0;
+		if (price != 0 && !player.getInventory().tryDecreaseKinah(price)) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_NOT_ENOUGH_MONEY());
 			return;
 		}
 
 		House studio = new House(address, 0);
-		studios.put(player.getObjectId(), studio);
 		studio.setPersistentState(PersistentState.NEW);
-		changeOwner(studio, player.getObjectId());
+		if (!changeOwner(studio, player.getObjectId())) {
+			if (price != 0)
+				player.getInventory().increaseKinah(price);
+			IDFactory.getInstance().releaseId(studio.getObjectId());
+			return;
+		}
 
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_HOUSING_INS_OWN_SUCCESS());
 	}
@@ -299,11 +358,6 @@ public class HousingService {
 				return studio;
 		}
 		return null;
-	}
-
-	public House findHouseOrStudio(int objId) {
-		House studio = findStudio(objId);
-		return studio == null ? findHouse(objId) : studio;
 	}
 
 	public void onPlayerDeleted(int playerObjId) {
