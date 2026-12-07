@@ -83,6 +83,11 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 			sendForcedMovePacket();
 		}
 
+		// abortMove() clears the destination to 0, 0, 0 before it unregisters him, and a tick of the move task already running in another thread would
+		// otherwise walk him towards the corner of the map, straight through the ground: at the end of a fear this put players hundreds of meters away
+		if (targetDestX == 0 && targetDestY == 0 && targetDestZ == 0)
+			return;
+
 		float x = owner.getX();
 		float y = owner.getY();
 		float z = owner.getZ();
