@@ -7,6 +7,7 @@ import java.util.concurrent.ScheduledFuture;
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
+import com.aionemu.gameserver.controllers.movement.PlayableMoveController;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -35,6 +36,8 @@ abstract class ForcedMovementTask implements Runnable {
 	private static final float MAX_STEP_HEIGHT_DIFFERENCE = 4;
 	/** How much higher than the previous point of a track the next one may be. */
 	private static final float MAX_WALK_CLIMB = 1.5f;
+	/** How far apart the ground along the way of a player is sampled for ledges. Closer than a ledge is high, so a ramp never reads as one. */
+	private static final float LEDGE_SAMPLE_DISTANCE = 0.25f;
 	/** How deep below the top of the walk rays the ground is looked for: a real track descends far less, deeper than that is a hole in the data. */
 	private static final float WALK_RAY_DEPTH = 32;
 	/** A shorter step than this is not worth taking, the next attempt in another direction may do better. */
@@ -222,7 +225,7 @@ abstract class ForcedMovementTask implements Runnable {
 			if (Float.isNaN(groundZ))
 				break; // an edge, or ground falling away steeper than he could stand on
 			Vector3f next = new Vector3f(nextX, nextY, groundZ);
-			if (isBodySegmentBlocked(prev.getX(), prev.getY(), prev.getZ(), next) || !isStandable(next))
+			if (isBodySegmentBlocked(prev.getX(), prev.getY(), prev.getZ(), next) || !isStandable(next) || !isClimbable(prev, next))
 				break;
 			prev = next;
 			if (walked >= MIN_SHORT_STEP && Math.abs(groundZ - fromZ) < MAX_STEP_HEIGHT_DIFFERENCE)
@@ -291,11 +294,44 @@ abstract class ForcedMovementTask implements Runnable {
 			if (Float.isNaN(groundZ) || groundZ > prev.getZ() + MAX_WALK_CLIMB)
 				return false;
 			Vector3f next = new Vector3f(nextX, nextY, groundZ);
-			if (isBodySegmentBlocked(prev.getX(), prev.getY(), prev.getZ(), next))
+			if (isBodySegmentBlocked(prev.getX(), prev.getY(), prev.getZ(), next) || !isClimbable(prev, next))
 				return false;
 			prev = next;
 		}
-		return target.getZ() <= prev.getZ() + MAX_WALK_CLIMB && !isBodySegmentBlocked(prev.getX(), prev.getY(), prev.getZ(), target);
+		return target.getZ() <= prev.getZ() + MAX_WALK_CLIMB && !isBodySegmentBlocked(prev.getX(), prev.getY(), prev.getZ(), target)
+			&& isClimbable(prev, target);
+	}
+
+	/**
+	 * Looks for a ledge on the straight way between two points of a player's track that is higher than his client walks up without a jump: a kerb, a
+	 * low wall or the edge of a platform. His client stops him at its foot, and so does everyone else's for their copy of him, so a step over it would
+	 * only put him on top of it with the next one, a jump of meters.
+	 * <p>
+	 * Stricter than retail: retail takes the ground of a step anywhere from 1 m below to 7 m above him and walks him over such ledges, with the same
+	 * jump on every client. Returning true here for everyone gives that back.
+	 *
+	 * @return True if there is no such ledge, always for anyone but a player.
+	 */
+	private boolean isClimbable(Vector3f from, Vector3f to) {
+		if (!(effected instanceof Player))
+			return true;
+		GeoService geo = GeoService.getInstance();
+		int samples = (int) Math.ceil(PositionUtil.getDistance(from.getX(), from.getY(), to.getX(), to.getY()) / LEDGE_SAMPLE_DISTANCE);
+		float lastZ = from.getZ();
+		for (int i = 1; i <= samples; i++) {
+			float z = to.getZ();
+			if (i < samples) {
+				float x = from.getX() + (to.getX() - from.getX()) * i / samples;
+				float y = from.getY() + (to.getY() - from.getY()) * i / samples;
+				z = geo.getZ(effected.getWorldId(), x, y, lastZ + MAX_WALK_CLIMB, lastZ - WALK_RAY_DEPTH, effected.getInstanceId());
+				if (Float.isNaN(z))
+					continue;
+			}
+			if (z > lastZ + PlayableMoveController.STEP_HEIGHT)
+				return false;
+			lastZ = z;
+		}
+		return true;
 	}
 
 	/**

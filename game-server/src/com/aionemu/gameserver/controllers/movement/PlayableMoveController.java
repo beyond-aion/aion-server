@@ -27,7 +27,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	/** Closer to his destination than this, the server has walked him there. */
 	private static final float ARRIVAL_DISTANCE = 0.01f;
 	/** How high a ledge the client walks up without jumping. */
-	private static final float STEP_HEIGHT = 0.5f;
+	public static final float STEP_HEIGHT = 0.5f;
 
 	private boolean sendMovePacket = true;
 	private final MovementModifierState movementModifierState = new MovementModifierState();
