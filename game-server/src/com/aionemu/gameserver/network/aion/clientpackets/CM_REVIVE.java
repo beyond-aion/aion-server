@@ -24,29 +24,6 @@ public class CM_REVIVE extends AionClientPacket {
 		if (!activePlayer.isDead())
 			return;
 
-		ReviveType reviveType = ReviveType.getReviveTypeById(reviveId);
-
-		switch (reviveType) {
-			case BIND_REVIVE:
-			case OBELISK_REVIVE:
-				PlayerReviveService.bindRevive(activePlayer);
-				break;
-			case REBIRTH_REVIVE:
-				PlayerReviveService.rebirthRevive(activePlayer);
-				break;
-			case ITEM_SELF_REVIVE:
-				PlayerReviveService.itemSelfRevive(activePlayer);
-				break;
-			case SKILL_REVIVE:
-				PlayerReviveService.skillRevive(activePlayer);
-				break;
-			case KISK_REVIVE:
-				PlayerReviveService.kiskOrBindRevive(activePlayer);
-				break;
-			case INSTANCE_REVIVE:
-				PlayerReviveService.instanceRevive(activePlayer);
-				break;
-		}
-
+		PlayerReviveService.reviveAsChosen(activePlayer, ReviveType.getReviveTypeById(reviveId));
 	}
 }

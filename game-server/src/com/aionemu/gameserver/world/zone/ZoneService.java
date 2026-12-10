@@ -10,15 +10,11 @@ import com.aionemu.commons.scripting.classlistener.AggregatedClassListener;
 import com.aionemu.commons.scripting.classlistener.OnClassLoadUnloadListener;
 import com.aionemu.gameserver.configs.main.WorldConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.geoEngine.scene.Spatial;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
-import com.aionemu.gameserver.model.templates.materials.MaterialTemplate;
-import com.aionemu.gameserver.model.templates.zone.MaterialZoneTemplate;
 import com.aionemu.gameserver.model.templates.zone.ZoneInfo;
 import com.aionemu.gameserver.model.vortex.VortexLocation;
 import com.aionemu.gameserver.services.ShieldService;
-import com.aionemu.gameserver.world.zone.handler.MaterialZoneHandler;
 import com.aionemu.gameserver.world.zone.handler.ZoneHandler;
 import com.aionemu.gameserver.world.zone.handler.ZoneHandlerArea;
 import com.aionemu.gameserver.world.zone.handler.ZoneHandlerClassListener;
@@ -30,7 +26,6 @@ public final class ZoneService implements GameEngine {
 
 	private static final Logger log = LoggerFactory.getLogger(ZoneService.class);
 	private final Map<String, Class<? extends ZoneHandler>> zoneHandlers = new HashMap<>();
-	private final Map<Integer, List<MaterialZone>> materialZonesByMapId = new HashMap<>();
 
 	private ZoneService() {
 	}
@@ -107,9 +102,6 @@ public final class ZoneService implements GameEngine {
 				instance.addHandler(zoneHandler);
 			zones.add(instance);
 		}
-		for (MaterialZone materialZone : materialZonesByMapId.getOrDefault(mapId, Collections.emptyList())) {
-			zones.add(new ZoneInstance(mapId, materialZone.zoneInfo, List.of(materialZone.handler)));
-		}
 		return zones;
 	}
 
@@ -129,22 +121,6 @@ public final class ZoneService implements GameEngine {
 		return null;
 	}
 
-	public synchronized void createMaterialZoneTemplate(Spatial geometry, int worldId) {
-		ZoneHandler handler;
-		if (geometry.getMaterialId() == 11) {
-			handler = ShieldService.getInstance().tryRegisterShield(worldId, geometry);
-			if (handler == null)
-				return;
-		} else {
-			MaterialTemplate template = DataManager.MATERIAL_DATA.getTemplate(geometry.getMaterialId());
-			if (template == null)
-				return;
-			handler = new MaterialZoneHandler(geometry, template);
-		}
-		List<MaterialZone> materialZones = materialZonesByMapId.computeIfAbsent(worldId, _ -> new ArrayList<>());
-		materialZones.add(new MaterialZone(new ZoneInfo(new MaterialZoneTemplate(geometry, worldId)), handler));
-	}
-
 	public static ZoneService getInstance() {
 		return SingletonHolder.instance;
 	}
@@ -153,6 +129,4 @@ public final class ZoneService implements GameEngine {
 
 		protected static final ZoneService instance = new ZoneService();
 	}
-
-	record MaterialZone(ZoneInfo zoneInfo, ZoneHandler handler) {}
 }

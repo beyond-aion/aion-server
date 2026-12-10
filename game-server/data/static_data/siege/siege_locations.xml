@@ -88,7 +88,7 @@
 	<siege_location id="138" type="INDUN" world="210070000" />
 	<siege_location id="140" type="INDUN" world="220080000" />
 	<siege_location id="140" type="INDUN" world="210070000" />
-	<siege_location id="1011" type="FORTRESS" world="400010000" name_id="400910" occupy_count="2" legion_gp="1000" siege_duration="3000" influence="10" kinah_rewards="100000000 90000000 80000000 50000000">
+	<siege_location id="1011" type="FORTRESS" world="400010000" name_id="400910" occupy_count="2" legion_gp="1000" siege_duration="3000" influence="10" kinah_rewards="100000000 90000000 80000000 50000000" shield_skill="12100">
 		<artifact_activation item_id="188020000" count="1" skill="12078" cd="7200" />
 		<siege_reward top="5" item_id="186000242" item_count="4" item_id_defeat="186000243" item_count_defeat="10" gp_win="300" gp_defeat="150" />
 		<siege_reward top="11" item_id="186000242" item_count="3" gp_win="250" gp_defeat="125" />
@@ -138,7 +138,7 @@
 	<siege_location id="1020" type="ARTIFACT" world="400010000">
 		<artifact_activation item_id="188020000" count="3" skill="12180" repeat_count="5" repeat_interval="4" cd="900" />
 	</siege_location>
-	<siege_location id="1131" type="FORTRESS" world="400010000" name_id="400911" occupy_count="2" siege_duration="3600" influence="3">
+	<siege_location id="1131" type="FORTRESS" world="400010000" name_id="400911" occupy_count="2" siege_duration="3600" influence="3" shield_skill="12063">
 		<artifact_activation item_id="188020000" count="1" skill="12147" repeat_count="1" repeat_interval="1" cd="3600" />
 		<door_repair_data item_id="188030000" count="5" cd="30">
 			<door_repair_stone static_id="199" door_id="53" />
@@ -164,7 +164,7 @@
 			<assaulter type="RANGER" npc_ids="276766 276767 276768 276769 276770" distance_offset="14" />
 		</assault_data>
 	</siege_location>
-	<siege_location id="1132" type="FORTRESS" world="400010000" name_id="400912" occupy_count="2" siege_duration="3600" influence="3">
+	<siege_location id="1132" type="FORTRESS" world="400010000" name_id="400912" occupy_count="2" siege_duration="3600" influence="3" shield_skill="12061">
 		<artifact_activation item_id="188020000" count="1" skill="12148" repeat_count="1" repeat_interval="1" cd="3600" />
 		<door_repair_data item_id="188030000" count="5" cd="30">
 			<door_repair_stone static_id="202" door_id="6" />
@@ -199,7 +199,7 @@
 	<siege_location id="1135" type="ARTIFACT" world="400010000">
 		<artifact_activation item_id="188020000" count="1" skill="12042" repeat_count="1" repeat_interval="1" cd="900" />
 	</siege_location>
-	<siege_location id="1141" type="FORTRESS" world="400010000" name_id="400913" occupy_count="2" siege_duration="3600" influence="3">
+	<siege_location id="1141" type="FORTRESS" world="400010000" name_id="400913" occupy_count="2" siege_duration="3600" influence="3" shield_skill="12061">
 		<artifact_activation item_id="188020000" count="1" skill="12149" repeat_count="1" repeat_interval="1" cd="3600" />
 		<door_repair_data item_id="188030000" count="5" cd="30">
 			<door_repair_stone static_id="204" door_id="49" />
@@ -240,7 +240,7 @@
 	<siege_location id="1146" type="ARTIFACT" world="400010000">
 		<artifact_activation item_id="188020000" count="2" skill="8387" repeat_count="1" repeat_interval="1" cd="2700" />
 	</siege_location>
-	<siege_location id="1211" type="FORTRESS" world="400010000" name_id="400914" occupy_count="2" siege_duration="3600" influence="4">
+	<siege_location id="1211" type="FORTRESS" world="400010000" name_id="400914" occupy_count="2" siege_duration="3600" influence="4" shield_skill="12094">
 		<artifact_activation item_id="188020000" count="1" skill="12150" repeat_count="1" repeat_interval="1" cd="5400" />
 		<door_repair_data item_id="188030000" count="5" cd="30">
 			<door_repair_stone static_id="206" door_id="51" />
@@ -278,7 +278,7 @@
 	<siege_location id="1215" type="ARTIFACT" world="400010000">
 		<artifact_activation item_id="188020000" count="1" skill="12082" repeat_count="1" repeat_interval="1" cd="900" />
 	</siege_location>
-	<siege_location id="1221" type="FORTRESS" world="400010000" name_id="400915" occupy_count="2" legion_gp="1000" siege_duration="3600" influence="9" kinah_rewards="80000000 70000000 60000000 25000000">
+	<siege_location id="1221" type="FORTRESS" world="400010000" name_id="400915" occupy_count="2" legion_gp="1000" siege_duration="3600" influence="9" kinah_rewards="80000000 70000000 60000000 25000000" shield_skill="12099">
 		<artifact_activation item_id="188020000" count="1" skill="12152" cd="5400" />
 		<door_repair_data item_id="188030000" count="5" cd="30">
 			<door_repair_stone static_id="210" door_id="119" />
@@ -315,7 +315,7 @@
 	<siege_location id="1224" type="ARTIFACT" world="400010000">
 		<artifact_activation item_id="188020002" count="4" skill="12091" repeat_count="5" repeat_interval="3" cd="2700" />
 	</siege_location>
-	<siege_location id="1231" type="FORTRESS" world="400010000" name_id="400916" occupy_count="2" legion_gp="1000" siege_duration="3600" influence="9" kinah_rewards="80000000 70000000 60000000 25000000">
+	<siege_location id="1231" type="FORTRESS" world="400010000" name_id="400916" occupy_count="2" legion_gp="1000" siege_duration="3600" influence="9" kinah_rewards="80000000 70000000 60000000 25000000" shield_skill="12099">
 		<artifact_activation item_id="188020000" count="1" skill="12153" cd="5400" />
 		<door_repair_data item_id="188030000" count="5" cd="30">
 			<door_repair_stone static_id="212" door_id="24" />
@@ -382,7 +382,7 @@
 	<siege_location id="1243" type="ARTIFACT" world="400010000">
 		<artifact_activation item_id="188020002" count="2" skill="12089" repeat_count="6" repeat_interval="9" cd="900" />
 	</siege_location>
-	<siege_location id="1251" type="FORTRESS" world="400010000" name_id="400918" occupy_count="2" siege_duration="3600" influence="4">
+	<siege_location id="1251" type="FORTRESS" world="400010000" name_id="400918" occupy_count="2" siege_duration="3600" influence="4" shield_skill="12093">
 		<artifact_activation item_id="188020000" count="1" skill="12151" repeat_count="1" repeat_interval="1" cd="5400" />
 		<door_repair_data item_id="188030000" count="5" cd="30">
 			<door_repair_stone static_id="208" door_id="116" />
@@ -426,7 +426,7 @@
 	<siege_location id="1403" type="ARTIFACT" world="400010000">
 		<artifact_activation item_id="188020002" count="2" skill="12159" repeat_count="1" repeat_interval="1" cd="2700" />
 	</siege_location>
-	<siege_location id="2011" type="FORTRESS" world="210050000" name_id="401288" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000">
+	<siege_location id="2011" type="FORTRESS" world="210050000" name_id="401288" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000" shield_skill="12123">
 		<artifact_activation item_id="188020001" count="3" skill="12155" cd="7200" />
 		<door_repair_data item_id="188030000" count="75" cd="30">
 			<door_repair_stone static_id="478" door_id="380" />
@@ -463,7 +463,7 @@
 	<siege_location id="2014" type="ARTIFACT" world="210050000">
 		<artifact_activation item_id="188020002" count="2" skill="12159" repeat_count="5" repeat_interval="3" cd="1800" />
 	</siege_location>
-	<siege_location id="2021" type="FORTRESS" world="210050000" name_id="401290" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000">
+	<siege_location id="2021" type="FORTRESS" world="210050000" name_id="401290" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000" shield_skill="12123">
 		<artifact_activation item_id="188020001" count="2" skill="12156" cd="7200" />
 		<door_repair_data item_id="188030000" count="75" cd="30">
 			<door_repair_stone static_id="383" door_id="374" />
@@ -506,7 +506,7 @@
 		<siege_reward top="22" item_id="188050708" item_count="1" gp_win="150" gp_defeat="75" />
 		<siege_reward top="50" item_id="188050709" item_count="1" gp_win="100" gp_defeat="50" />
 	</siege_location>
-	<siege_location id="3011" type="FORTRESS" world="220070000" name_id="401292" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000">
+	<siege_location id="3011" type="FORTRESS" world="220070000" name_id="401292" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000" shield_skill="12123">
 		<artifact_activation item_id="188020001" count="2" skill="12157" cd="7200" />
 		<door_repair_data item_id="188030000" count="75" cd="30">
 			<door_repair_stone static_id="969" door_id="963" />
@@ -543,7 +543,7 @@
 	<siege_location id="3014" type="ARTIFACT" world="220070000">
 		<artifact_activation item_id="188020002" count="2" skill="12159" repeat_count="5" repeat_interval="3" cd="1800" />
 	</siege_location>
-	<siege_location id="3021" type="FORTRESS" world="220070000" name_id="401294" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000">
+	<siege_location id="3021" type="FORTRESS" world="220070000" name_id="401294" occupy_count="2" legion_gp="1000" siege_duration="2400" influence="8" kinah_rewards="50000000 40000000 30000000 10000000" shield_skill="12123">
 		<artifact_activation item_id="188020001" count="3" skill="12158" cd="7200" />
 		<door_repair_data item_id="188030000" count="75" cd="30">
 			<door_repair_stone static_id="855" door_id="846" />

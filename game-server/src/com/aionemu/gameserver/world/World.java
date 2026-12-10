@@ -24,6 +24,7 @@ import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.world.container.PlayerContainer;
 import com.aionemu.gameserver.world.exceptions.AlreadySpawnedException;
 import com.aionemu.gameserver.world.exceptions.DuplicateAionObjectException;
+import com.aionemu.gameserver.world.geo.PassByMaterialService;
 
 /**
  * World object for storing and spawning, despawning etc players and other in-game objects. It also manage WorldMaps and instances.
@@ -198,6 +199,7 @@ public class World {
 			return;
 		}
 
+		float oldX = position.getX(), oldY = position.getY(), oldZ = position.getZ();
 		position.setXYZH(newX, newY, newZ, newHeading);
 
 		if (newRegion != oldRegion) {
@@ -212,6 +214,8 @@ public class World {
 
 		if (updateKnownList)
 			object.updateKnownlist();
+		if (object instanceof Creature creature)
+			PassByMaterialService.onMove(creature, oldX, oldY, oldZ);
 	}
 
 	/**

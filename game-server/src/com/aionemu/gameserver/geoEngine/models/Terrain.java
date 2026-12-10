@@ -1,5 +1,8 @@
 package com.aionemu.gameserver.geoEngine.models;
 
+import java.util.BitSet;
+import java.util.stream.IntStream;
+
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.math.Ray;
@@ -15,6 +18,7 @@ public class Terrain {
 	private short[] heightmap;
 	private int materialsXSize, materialsYSize;
 	private byte[] materials;
+	private final BitSet materialIds = new BitSet(256);
 
 	public void setHeightmap(short[] heightmap, int heightmapXSize, int heightmapYSize) {
 		if (materials != null && (heightmapXSize < materialsXSize || heightmapYSize < materialsYSize))
@@ -43,6 +47,17 @@ public class Terrain {
 		this.materials = materials;
 		this.materialsXSize = materialsXSize;
 		this.materialsYSize = materialsYSize;
+		materialIds.clear();
+		for (byte materialId : materials)
+			materialIds.set(Byte.toUnsignedInt(materialId));
+		materialIds.clear(0);
+	}
+
+	/**
+	 * @return All material IDs (except 0) of this terrain's points.
+	 */
+	public IntStream materialIds() {
+		return materialIds.stream();
 	}
 
 	public boolean hasHeightmap() {
@@ -182,26 +197,39 @@ public class Terrain {
 		return heightmap[index] == -1 ? Float.NaN : Short.toUnsignedInt(heightmap[index]) * HEIGHTMAP_MAX_Z_EXCLUSIVE / (0xFFFF + 1f);
 	}
 
+	/**
+	 * @return The terrain surface z at the given position, interpolated on the rendered terrain face, or {@link Float#NaN} if there's no terrain
+	 *         (outside of the map or terrain cutout).
+	 * @see #collideCell(int, int, Ray, TempVars, CollisionResults)
+	 */
+	public float getZ(float x, float y) {
+		float gridX = x / HEIGHTMAP_UNIT_SIZE, gridY = y / HEIGHTMAP_UNIT_SIZE;
+		int xIndexNorth = (int) Math.floor(gridX);
+		int yIndexWest = (int) Math.floor(gridY);
+		float fx = gridX - xIndexNorth;
+		float fy = gridY - yIndexWest;
+		float z2 = getZ(xIndexNorth, yIndexWest + 1);
+		float z3 = getZ(xIndexNorth + 1, yIndexWest);
+		if (fx + fy <= 1) {
+			float z1 = getZ(xIndexNorth, yIndexWest);
+			return Math.fma(fy, z2 - z1, Math.fma(fx, z3 - z1, z1));
+		}
+		float z4 = getZ(xIndexNorth + 1, yIndexWest + 1);
+		return Math.fma(1 - fy, z3 - z4, Math.fma(1 - fx, z2 - z4, z4));
+	}
+
+	/**
+	 * @return The material of the terrain point at the north-west corner of the {@value #HEIGHTMAP_UNIT_SIZE} m cell containing the given position
+	 *         (so each point's material covers the cell south-east of it), or 0 if there's none.
+	 */
 	public int getTerrainMaterialAt(float x, float y) {
 		if (materials == null)
 			return 0;
-		int mat1x = (int) Math.floor(x / HEIGHTMAP_UNIT_SIZE);
-		int mat1y = (int) Math.floor(y / HEIGHTMAP_UNIT_SIZE);
-		if (mat1x < 0 || mat1y < 0 || mat1x >= materialsXSize - 1 || mat1y >= materialsYSize - 1)
+		int xIndex = (int) Math.floor(x / HEIGHTMAP_UNIT_SIZE);
+		int yIndex = (int) Math.floor(y / HEIGHTMAP_UNIT_SIZE);
+		if (xIndex < 0 || yIndex < 0 || xIndex >= materialsXSize || yIndex >= materialsYSize)
 			return 0;
-		int mat1Index = mat1y + (mat1x * materialsYSize);
-		int mat3Index = mat1Index + materialsYSize;
-		boolean inFirstTriangle = (x - mat1x * HEIGHTMAP_UNIT_SIZE) + (y - mat1y * HEIGHTMAP_UNIT_SIZE) <= HEIGHTMAP_UNIT_SIZE;
-		if (inFirstTriangle) {
-			byte mat = materials[mat1Index];
-			if (mat != 0 && mat == materials[mat1Index + 1] && mat == materials[mat3Index])
-				return Byte.toUnsignedInt(mat);
-		} else {
-			byte mat = materials[mat3Index + 1];
-			if (mat != 0 && mat == materials[mat3Index] && mat == materials[mat1Index + 1])
-				return Byte.toUnsignedInt(mat);
-		}
-		return 0;
+		return Byte.toUnsignedInt(materials[yIndex + xIndex * materialsYSize]);
 	}
 
 	private float getMaximumZDiff(Vector3f v1, Vector3f v2, Vector3f v3) {

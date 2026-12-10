@@ -280,8 +280,13 @@ public class GeneralInstanceHandler implements InstanceHandler {
 	}
 
 	@Override
-	public boolean showResurrectionOptionsAfterLethalFall() {
+	public boolean showResurrectionOptionsAfterForcedDeath() {
 		return false;
+	}
+
+	@Override
+	public int getResurrectionPointWaitMillis() {
+		return 10000;
 	}
 
 	protected boolean isRestrictedToInstance(Item item) {

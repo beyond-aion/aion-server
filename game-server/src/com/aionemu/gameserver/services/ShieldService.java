@@ -27,6 +27,7 @@ public class ShieldService {
 		400010000, Set.of("BU_AB_SAMJUNG_BASE_01_SHIELD_313626", "BU_AB_SAMJUNG_BASE_01_SHIELD_299314", "BU_AB_SAMJUNG_BASE_01_SHIELD_137227") // artifact
 	);
 	private final Map<Integer, List<SiegeShield>> registeredShields = new ConcurrentHashMap<>();
+	private final Map<Spatial, SiegeShield> attachedShieldsByGeometry = new ConcurrentHashMap<>();
 
 	private ShieldService() {
 	}
@@ -39,14 +40,19 @@ public class ShieldService {
 	}
 
 	/**
-	 * Registers geo shield for zone lookup
+	 * Registers a geo shield, so it can be attached to its siege location.
 	 */
-	public SiegeShield tryRegisterShield(int worldId, Spatial geometry) {
-		if (isIgnored(worldId, geometry.getName()))
-			return null;
-		SiegeShield shield = new SiegeShield(geometry);
-		registeredShields.computeIfAbsent(worldId, _ -> new ArrayList<>()).add(shield);
-		return shield;
+	public void tryRegisterShield(int worldId, Spatial geometry) {
+		if (!isIgnored(worldId, geometry.getName()))
+			registeredShields.computeIfAbsent(worldId, _ -> new ArrayList<>()).add(new SiegeShield(geometry));
+	}
+
+	/**
+	 * @return The siege location the geo shield belongs to or null.
+	 */
+	public SiegeLocation findSiegeLocation(Spatial geometry) {
+		SiegeShield shield = attachedShieldsByGeometry.get(geometry);
+		return shield == null ? null : SiegeService.getInstance().getSiegeLocation(shield.getSiegeLocationId());
 	}
 
 	/**
@@ -63,12 +69,15 @@ public class ShieldService {
 			var shield = mapShields.get(i);
 			if (isShieldInsideLocation(shield, location)) {
 				attached.add(shield);
+				attachedShieldsByGeometry.put(shield.getGeometry(), shield);
 				mapShields.remove(i);
 				shield.setSiegeLocationId(location.getLocationId());
 			}
 		}
 		if (attached.isEmpty() && location.getType() != SiegeType.OUTPOST && location.getLocationId() != 1241) // Outposts and Miren don't have shields
 			log.warn("Could not find a shield for location ID {}", location.getLocationId());
+		else if (!attached.isEmpty() && location.getTemplate().getShieldSkillId() == 0)
+			log.warn("Location ID {} has a shield but no shield skill", location.getLocationId());
 	}
 
 	private boolean isShieldInsideLocation(SiegeShield shield, SiegeLocation location) {
