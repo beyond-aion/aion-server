@@ -106,7 +106,12 @@ public interface InstanceHandler {
 	boolean allowInstanceRevive();
 
 	/**
-	 * @return True if a lethal fall shows the resurrection options like any other death, false if the player is revived a second later without them.
+	 * @return True if a lethal fall or a death after an Abyss defense hit shows the resurrection options instead of triggering an automatic revive.
 	 */
-	boolean showResurrectionOptionsAfterLethalFall();
+	boolean showResurrectionOptionsAfterForcedDeath();
+
+	/**
+	 * @return Milliseconds after death until the death window allows the revive at the resurrection point of the instance or area.
+	 */
+	int getResurrectionPointWaitMillis();
 }

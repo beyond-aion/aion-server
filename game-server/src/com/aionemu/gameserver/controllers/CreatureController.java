@@ -385,6 +385,10 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		return task != null && !task.isDone();
 	}
 
+	public boolean addTaskIfNotScheduled(TaskId taskId, Future<?> task) {
+		return tasks.compute(taskId, (_, current) -> current == null || current.isDone() ? task : current) == task;
+	}
+
 	public Future<?> getTask(TaskId taskId) {
 		return tasks.get(taskId);
 	}

@@ -1,15 +1,20 @@
 package com.aionemu.gameserver.services.player;
 
+import java.util.concurrent.FutureTask;
+
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.administration.AdminConfig;
-import com.aionemu.gameserver.instance.handlers.InstanceHandler;
+import com.aionemu.gameserver.controllers.PlayerController;
 import com.aionemu.gameserver.model.EmotionType;
+import com.aionemu.gameserver.model.Gender;
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Kisk;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.player.ReviveType;
 import com.aionemu.gameserver.model.team.alliance.PlayerAllianceService;
 import com.aionemu.gameserver.model.team.common.legacy.GroupEvent;
 import com.aionemu.gameserver.model.team.common.legacy.PlayerAllianceEvent;
@@ -33,6 +38,9 @@ import com.aionemu.gameserver.world.WorldPosition;
  * @author Jego, xTz
  */
 public class PlayerReviveService {
+
+	private static final int RESURRECTION_TIMEOUT_MILLIS = 30 * 60 * 1000;
+	private static final int KISK_WAIT_MILLIS = 10000;
 
 	public static void duelRevive(Player player) {
 		revive(player, 30, 30, false, 0);
@@ -251,19 +259,118 @@ public class PlayerReviveService {
 	}
 
 	/**
-	 * Revives the player without showing the resurrection options, at the place the death window would offer first: the instance's resurrection point,
-	 * else an active kisk, else the bind point.
+	 * @return True if the player has no Abyss Points in Reshanta. Any revive then takes the player to the bind point, also one the player chose
+	 *         in the death window or accepted from someone else.
 	 */
-	public static void scheduleReviveAtBase(Player player, int delayMillis, int skillId) {
-		player.getController().addTask(TaskId.TELEPORT, ThreadPoolManager.getInstance().schedule(() -> {
-			player.getController().getAndRemoveTask(TaskId.TELEPORT); // remove manually as it won't get removed automatically
-			if (!player.isDead()) // already revived, e.g. by an instance handler
-				return;
-			InstanceHandler instanceHandler = player.getWorldMapInstance().getInstanceHandler();
-			if (instanceHandler.allowInstanceRevive())
-				PlayerReviveService.instanceRevive(player, skillId);
-			else
-				PlayerReviveService.kiskOrBindRevive(player, skillId);
-		}, delayMillis));
+	public static boolean isLimitedToBindRevive(Player player) {
+		return player.getWorldId() == WorldMapType.RESHANTA.getId() && player.getAbyssRank().getAp() <= 0;
+	}
+
+	/**
+	 * Revives the player as chosen in the death window. The client shows the window when the death animation ends and allows a kisk or a resurrection
+	 * point only after a countdown that starts then. Retail doesn't check this, so a client showing the window early or a forged packet revived at
+	 * once, e.g. by a self-resurrection stone in the middle of the animation, and a self-resurrection after the client dropped it. Here an early choice
+	 * waits until the client would have allowed it, and a dropped one is ignored.
+	 */
+	public static void reviveAsChosen(Player player, ReviveType reviveType) {
+		ReviveType type = isLimitedToBindRevive(player) ? ReviveType.BIND_REVIVE : reviveType;
+		if ((type == ReviveType.REBIRTH_REVIVE || type == ReviveType.ITEM_SELF_REVIVE) && player.getController().isSelfReviveExpired())
+			return;
+		long delayMillis = type == ReviveType.SKILL_REVIVE ? 0 : player.getController().getMillisUntilDeathWindow() + getCountdownMillis(player, type);
+		if (delayMillis <= 0)
+			reviveBy(player, type);
+		else
+			scheduleRevive(player, (int) delayMillis, () -> reviveBy(player, type), false);
+	}
+
+	/**
+	 * @return The length of the death animation, at whose end the client opens the death window. Every death animation of a character plays the same
+	 *         animation file, one for the ground and one for the air per gender, whatever the weapon and stance. A robot rider leaves the robot on
+	 *         death and dies like anyone else.
+	 */
+	public static int getDeathWindowDelayMillis(Player player) {
+		boolean female = player.getGender() == Gender.FEMALE;
+		if (player.isFlying())
+			return female ? 2433 : 1833;
+		return female ? 6367 : 4000;
+	}
+
+	private static int getCountdownMillis(Player player, ReviveType type) {
+		return switch (type) {
+			case KISK_REVIVE -> KISK_WAIT_MILLIS;
+			case INSTANCE_REVIVE, OBELISK_REVIVE -> player.getWorldMapInstance().getInstanceHandler().getResurrectionPointWaitMillis();
+			default -> 0;
+		};
+	}
+
+	private static void reviveBy(Player player, ReviveType type) {
+		switch (type) {
+			case BIND_REVIVE, OBELISK_REVIVE -> bindRevive(player);
+			case REBIRTH_REVIVE -> rebirthRevive(player);
+			case ITEM_SELF_REVIVE -> itemSelfRevive(player);
+			case SKILL_REVIVE -> skillRevive(player);
+			case KISK_REVIVE -> kiskOrBindRevive(player);
+			case INSTANCE_REVIVE -> instanceRevive(player);
+		}
+	}
+
+	/**
+	 * Schedules the automatic revive after a lethal fall or a death by an Abyss defense, unless another revive is already scheduled. It follows
+	 * within a second, like on the next tick of a per second timer.
+	 */
+	public static void scheduleForcedDeathRevive(Player player) {
+		if (player.isDead())
+			scheduleRevive(player, Rnd.get(1, 1000), () -> reviveAtBase(player, 0, true), false);
+	}
+
+	/**
+	 * Schedules the revive of a player who died under a resurrect base effect, like the one of Chain of Suffering: on the fifth tick of a per second
+	 * timer, without the resurrection options, at the instance's resurrection point or else at the bind point.
+	 */
+	public static void scheduleResurrectBaseRevive(Player player, int skillId) {
+		scheduleRevive(player, Rnd.get(4001, 5000), () -> reviveAtBase(player, skillId, false), true);
+	}
+
+	/**
+	 * Schedules the revive of a player who stays dead with the resurrection options for 30 minutes, at the instance's resurrection point or else at
+	 * the bind point. The timeout of a later death replaces it.
+	 */
+	public static void scheduleResurrectionTimeout(Player player) {
+		PlayerController controller = player.getController();
+		controller.addTask(TaskId.RESURRECTION_TIMEOUT, ThreadPoolManager.getInstance().schedule(() -> {
+			if (player.isDead() && !controller.hasScheduledTask(TaskId.TELEPORT))
+				reviveAtBase(player, 0, false);
+		}, RESURRECTION_TIMEOUT_MILLIS));
+	}
+
+	private static void scheduleRevive(Player player, int delayMillis, Runnable revive, boolean replacePendingTeleport) {
+		PlayerController controller = player.getController();
+		// registered before scheduling as the delay can be a single millisecond, like the pending teleports of TeleportService
+		FutureTask<Void> reviveTask = new FutureTask<>(() -> {
+			if (player.isDead())
+				revive.run();
+		}, null);
+		if (replacePendingTeleport)
+			controller.addTask(TaskId.TELEPORT, reviveTask);
+		else if (!controller.addTaskIfNotScheduled(TaskId.TELEPORT, reviveTask))
+			return;
+		ThreadPoolManager.getInstance().schedule(() -> {
+			// removed before running, since the revive's teleport must not see it
+			if (controller.removeTask(TaskId.TELEPORT, reviveTask))
+				reviveTask.run();
+		}, delayMillis);
+	}
+
+	/**
+	 * Revives the player at the place the death window would offer first: the instance's resurrection point, else an active kisk if allowed, else the
+	 * bind point. See {@link #isLimitedToBindRevive} for an exception.
+	 */
+	private static void reviveAtBase(Player player, int skillId, boolean allowKisk) {
+		if (player.getWorldMapInstance().getInstanceHandler().allowInstanceRevive())
+			instanceRevive(player, skillId);
+		else if (allowKisk && !isLimitedToBindRevive(player))
+			kiskOrBindRevive(player, skillId);
+		else
+			bindRevive(player, skillId);
 	}
 }

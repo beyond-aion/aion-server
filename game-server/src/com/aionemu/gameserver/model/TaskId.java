@@ -24,5 +24,6 @@ public enum TaskId {
 	SUMMON_FOLLOW,
 	SURFACE_MATERIAL_ACTION,
 	SHOUT,
-	RANK_LIMIT_UNEQUIP // grace period before items the abyss rank no longer allows are taken off
+	RANK_LIMIT_UNEQUIP, // grace period before items the abyss rank no longer allows are taken off
+	RESURRECTION_TIMEOUT // revive of a player who stays dead in the death window
 }

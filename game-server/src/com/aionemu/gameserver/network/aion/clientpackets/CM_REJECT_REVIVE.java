@@ -15,5 +15,6 @@ public class CM_REJECT_REVIVE extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
+		getConnection().getActivePlayer().setPlayerResActivate(false);
 	}
 }
