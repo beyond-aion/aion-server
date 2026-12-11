@@ -70,7 +70,7 @@ public class HousingBidService {
 			return from <= today && to >= today;
 	}
 
-	public boolean auction(House house, long initialPrice) {
+	public synchronized boolean auction(House house, long initialPrice) {
 		HouseBids houseBids = new HouseBids(house.getObjectId(), initialPrice);
 		HouseBids.Bid bid = houseBids.getHighestBid();
 		if (bids.putIfAbsent(house.getObjectId(), houseBids) != null)
@@ -82,7 +82,7 @@ public class HousingBidService {
 			return false;
 		}
 		house.setBids(houseBids, true);
-		house.getController().updateSign();
+		house.getController().updateHouseNpcs();
 		house.getController().updateAppearance();
 		return true;
 	}
@@ -237,27 +237,42 @@ public class HousingBidService {
 
 	public synchronized boolean endAuction(int houseObjectId) {
 		AuctionEndTask.getInstance().onAuctionEnd(houseObjectId);
-		HouseBids bids;
-		if (!HouseBidsDAO.deleteHouseBids(houseObjectId) || (bids = this.bids.remove(houseObjectId)) == null)
+		HouseBids bids = this.bids.get(houseObjectId);
+		if (bids == null)
 			return false;
-		House house = HousingService.getInstance().findHouse(houseObjectId);
-		house.setBids(null, false);
+
+		HousingService housing = HousingService.getInstance();
+		House house = housing.findHouse(houseObjectId);
 		int sellerId = house.getOwnerId();
 		PlayerCommonData sellerPcd = sellerId == 0 ? null : PlayerService.getOrLoadPlayerCommonData(sellerId);
 		HouseBids.Bid highestBid = bids.getHighestBid();
-		if (highestBid == bids.getInitialOffer()) {
+		boolean noBids = highestBid == bids.getInitialOffer();
+		House inactiveHouse = noBids && sellerId != 0 ? housing.findInactiveHouse(sellerId) : null;
+		boolean graceExpired = inactiveHouse != null && inactiveHouse.secondsUntilGraceEnd() == 0;
+		PlayerCommonData buyerPcd = noBids ? null : PlayerService.getOrLoadPlayerCommonData(highestBid.getPlayerObjectId());
+		boolean sold = buyerPcd != null && buyerPcd.getPlayerObjId() != sellerId;
+
+		if (sold || graceExpired) {
+			if (!housing.transferAuctionedHouse(house, sellerId, sold ? buyerPcd.getPlayerObjId() : 0))
+				return false;
+		} else {
+			if (!HouseBidsDAO.deleteHouseBids(houseObjectId))
+				return false;
+			house.setBids(null, true);
+			house.getController().updateHouseNpcs();
+			house.getController().updateAppearance();
+		}
+		this.bids.remove(houseObjectId);
+
+		if (noBids) {
 			AuctionResult result = AuctionResult.FAILED_SALE;
 			long time = bids.getInitialOffer().getTime(); // registration time
 			long compensation = 0;
 
-			House inactiveHouse = sellerId == 0 ? null : HousingService.getInstance().findInactiveHouse(sellerId);
-			if (inactiveHouse != null && inactiveHouse.secondsUntilGraceEnd() == 0) {
-				HousingService.getInstance().changeOwner(house, 0); // inactive house will also be activated automatically by this
+			if (graceExpired) {
 				result = AuctionResult.GRACE_FAIL;
 				time = System.currentTimeMillis();
 				compensation = (long) (bids.getInitialOffer().getKinah() * HousingConfig.AUCTION_GRACE_END_REFUND_PERCENT);
-			} else {
-				house.getController().updateSign();
 			}
 			if (sellerPcd != null) {
 				if (sellerPcd.isOnline())
@@ -269,26 +284,17 @@ public class HousingBidService {
 					bids.getInitialOffer().getKinah(), result, compensation);
 			}
 		} else {
-			PlayerCommonData buyerPcd = PlayerService.getOrLoadPlayerCommonData(highestBid.getPlayerObjectId());
-
 			if (buyerPcd == null) {
 				if (highestBid.getPlayerObjectId() == 0)
 					log.info("{} wasn't sold because the winning bidder deleted their character", house);
 				else
 					log.warn("{} could not be sold to player {} because the player couldn't be found", house, highestBid.getPlayerObjectId());
-				house.getController().updateSign();
 				return true;
 			}
 			if (buyerPcd.getPlayerObjId() == sellerId) {
 				log.warn("Sold {} to its own owner ({}), cancelling!", house, sellerId);
-				house.getController().updateSign();
 				return true;
 			}
-
-			House studio = HousingService.getInstance().getPlayerStudio(buyerPcd.getPlayerObjId());
-			if (studio != null)
-				HousingService.getInstance().changeOwner(studio, 0);
-			HousingService.getInstance().changeOwner(house, buyerPcd.getPlayerObjId());
 
 			AuctionResult result = AuctionResult.WIN_BID;
 			long time = System.currentTimeMillis();
@@ -328,7 +334,8 @@ public class HousingBidService {
 		for (House house : HousingService.getInstance().getCustomHouses()) {
 			if (house.isInactive() && house.secondsUntilGraceEnd() == 0) {
 				House oldHouse = HousingService.getInstance().findActiveHouse(house.getOwnerId());
-				HousingService.getInstance().changeOwner(oldHouse, 0);
+				if (!HousingService.getInstance().changeOwner(oldHouse, 0))
+					continue;
 				PlayerCommonData pcd = PlayerService.getOrLoadPlayerCommonData(house.getOwnerId());
 				if (pcd.isOnline())
 					PacketSendUtility.sendPacket(pcd.getPlayer(),
@@ -382,13 +389,13 @@ public class HousingBidService {
 	}
 
 	public synchronized boolean cancelAuction(House house) {
-		HouseBids bids = this.bids.remove(house.getObjectId());
-		if (bids == null)
+		HouseBids bids = this.bids.get(house.getObjectId());
+		if (bids == null || !HouseBidsDAO.deleteHouseBids(house.getObjectId()))
 			return false;
 
-		HouseBidsDAO.deleteHouseBids(house.getObjectId());
+		this.bids.remove(house.getObjectId());
 		house.setBids(null, true);
-		house.getController().updateSign();
+		house.getController().updateHouseNpcs();
 		house.getController().updateAppearance();
 
 		if (house.getOwnerId() != 0) {

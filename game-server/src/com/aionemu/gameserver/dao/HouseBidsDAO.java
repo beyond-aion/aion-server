@@ -3,6 +3,7 @@ package com.aionemu.gameserver.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.HashSet;
 import java.util.List;
@@ -104,13 +105,19 @@ public class HouseBidsDAO {
 	}
 
 	public static boolean deleteHouseBids(int houseId) {
-		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(DELETE_QUERY)) {
-			stmt.setInt(1, houseId);
-			stmt.execute();
+		try (Connection con = DatabaseFactory.getConnection()) {
+			deleteHouseBids(con, houseId);
 			return true;
 		} catch (Exception e) {
 			log.error("Cannot delete house bids", e);
 			return false;
+		}
+	}
+
+	static void deleteHouseBids(Connection con, int houseId) throws SQLException {
+		try (PreparedStatement stmt = con.prepareStatement(DELETE_QUERY)) {
+			stmt.setInt(1, houseId);
+			stmt.executeUpdate();
 		}
 	}
 

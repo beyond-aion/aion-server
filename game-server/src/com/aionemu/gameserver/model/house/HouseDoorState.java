@@ -18,6 +18,10 @@ public enum HouseDoorState {
 		return id;
 	}
 
+	public static HouseDoorState forOwnership(int ownerId, boolean inactive, boolean onAuction) {
+		return inactive || ownerId == 0 && !onAuction ? CLOSED : OPEN;
+	}
+
 	public static HouseDoorState get(byte id) {
 		for (HouseDoorState perm : values()) {
 			if (id == perm.id)

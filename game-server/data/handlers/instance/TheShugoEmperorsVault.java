@@ -1,5 +1,6 @@
 package instance;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -406,7 +407,14 @@ public class TheShugoEmperorsVault extends GeneralInstanceHandler {
 		spawnRoom4();
 	}
 
-	private synchronized void checkRank(int totalPoints) {
+	/**
+	 * Calculates the rank and ends the instance. Runs under the instance lock and returns the NPCs to despawn; the caller deletes them after the lock is released.
+	 *
+	 * @return the NPCs to despawn, or null if the instance was already ended
+	 */
+	private synchronized List<Npc> decideRank(int totalPoints) {
+		if (instanceReward.isRewarded())
+			return null;
 		int rank;
 		if (totalPoints >= 471200) {
 			int additionalKeys = Rnd.chance() < 10 ? Rnd.get(2, 4) : 0;
@@ -431,17 +439,23 @@ public class TheShugoEmperorsVault extends GeneralInstanceHandler {
 			rank = 8;
 		}
 
-		if (!instanceReward.isRewarded()) {
-			despawnAll();
-			instanceReward.setInstanceProgressionType(InstanceProgressionType.END_PROGRESS);
-			instanceReward.setRank(rank);
-			sendPacket(null, 0);
-			reward();
-			if (rank <= 5) {
-				spawn(832932, 384f, 736f, 398.42203f, (byte) 105); // Shugo Emperor's Butler
-				spawnChests();
-			}
+		List<Npc> npcsToDespawn = npcsToDespawn();
+		instanceReward.setInstanceProgressionType(InstanceProgressionType.END_PROGRESS);
+		instanceReward.setRank(rank);
+		if (rank <= 5) {
+			spawn(832932, 384f, 736f, 398.42203f, (byte) 105); // Shugo Emperor's Butler
+			spawnChests();
 		}
+		return npcsToDespawn;
+	}
+
+	private void checkRank(int totalPoints) {
+		List<Npc> npcsToDespawn = decideRank(totalPoints);
+		if (npcsToDespawn == null)
+			return;
+		npcsToDespawn.forEach(npc -> npc.getController().delete());
+		sendPacket(null, 0);
+		reward();
 	}
 
 	private void reward() {
@@ -529,12 +543,17 @@ public class TheShugoEmperorsVault extends GeneralInstanceHandler {
 		spawn(832930, 174.70316f, 523.2922f, 395.0f, (byte) 57);
 	}
 
-	private void despawnAll() {
+	/**
+	 * @return the NPCs of the instance that are despawned when the instance ends, except the portal, tower and vault door
+	 */
+	private List<Npc> npcsToDespawn() {
 		List<Integer> ignoreNpcIds = Arrays.asList(832919, 832924, 832918, 832925);
+		List<Npc> result = new ArrayList<>();
 		instance.forEachNpc(npc -> {
 			if (!ignoreNpcIds.contains(npc.getNpcId()))
-				npc.getController().delete();
+				result.add(npc);
 		});
+		return result;
 	}
 
 	private void sendPacket(String npcL10n, int points) {
