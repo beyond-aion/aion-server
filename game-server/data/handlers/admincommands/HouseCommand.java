@@ -2,7 +2,6 @@ package admincommands;
 
 import java.awt.Color;
 import java.util.*;
-import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -36,26 +35,19 @@ public class HouseCommand extends AdminCommand {
 
 	@Override
 	public void execute(Player admin, String... params) {
-		String action = params.length == 0 ? "" : params[0].toLowerCase(Locale.ROOT);
-		if (action.equals("list")) {
+		if (params.length >= 1 && "list".equalsIgnoreCase(params[0])) {
 			listHouses(admin);
-			return;
-		}
-		BiConsumer<Player, House> operation = switch (action) {
-			case "own" -> this::acquireHouse;
-			case "revoke" -> this::revokeOwnership;
-			case "tp" -> this::teleportToHouse;
-			case "reloadscripts" -> this::reloadPlayerScripts;
-			default -> null;
-		};
-		if (operation == null || params.length < 2) {
+		} else if (params.length >= 2 && "own".equalsIgnoreCase(params[0])) {
+			acquireHouse(admin, getHouse(admin, params[1], false));
+		} else if (params.length >= 2 && "revoke".equalsIgnoreCase(params[0])) {
+			revokeOwnership(admin, getHouse(admin, params[1], false));
+		} else if (params.length >= 2 && "tp".equalsIgnoreCase(params[0])) {
+			teleportToHouse(admin, getHouse(admin, params[1], true));
+		} else if (params.length >= 2 && "reloadscripts".equalsIgnoreCase(params[0])) {
+			reloadPlayerScripts(admin, getHouse(admin, params[1], true));
+		} else {
 			sendInfo(admin);
-			return;
 		}
-
-		House house = getHouse(admin, params[1], action.equals("tp") || action.equals("reloadscripts"));
-		if (house != null)
-			operation.accept(admin, house);
 	}
 
 	private void listHouses(Player admin) {
@@ -98,24 +90,16 @@ public class HouseCommand extends AdminCommand {
 	}
 
 	private House getHouse(Player admin, String param, boolean allowOwnStudio) {
-		int address;
-		try {
-			address = Integer.parseInt(param);
-		} catch (NumberFormatException e) {
-			sendInfo(admin, "Invalid address.");
-			return null;
-		}
-		HousingService housing = HousingService.getInstance();
-		House house = housing.getHouseByAddress(address);
+		int address = Integer.parseInt(param);
+		House house = HousingService.getInstance().getHouseByAddress(address);
 		if (house != null)
 			return house;
 		if (allowOwnStudio) {
-			House studio = housing.getPlayerStudio(admin.getObjectId());
+			House studio = HousingService.getInstance().getPlayerStudio(admin.getObjectId());
 			if (studio != null && studio.getAddress().getId() == address)
 				return studio;
 		}
-		sendInfo(admin, "No " + (allowOwnStudio ? "house or own studio" : "field house") + " with address " + address + ".");
-		return null;
+		throw new IllegalArgumentException("No house" + (allowOwnStudio ? " or studio" : "") + " with address " + address + ".");
 	}
 
 	private void acquireHouse(Player admin, House house) {
