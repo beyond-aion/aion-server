@@ -50,7 +50,7 @@ public class CM_LEVEL_READY extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
-		WorldMapInstance instance = activePlayer.getPosition().getWorldMapInstance();
+		WorldMapInstance instance = activePlayer.getWorldMapInstance();
 		if (instance.isPersonal()) { // the studio goes to every visitor before any of its objects
 			House studio = HousingService.getInstance().getPlayerStudio(instance.getOwnerId());
 			if (studio != null && studio.isInSameInstance(activePlayer))

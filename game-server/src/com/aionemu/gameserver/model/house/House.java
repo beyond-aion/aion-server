@@ -32,6 +32,7 @@ import com.aionemu.gameserver.taskmanager.tasks.housing.AuctionEndTask;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.knownlist.PlayerAwareKnownList;
@@ -436,10 +437,8 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public boolean isInSameInstance(Player player) {
-		var position = getPosition();
-		var playerPosition = player.getPosition();
-		return isSpawned() && position != null && position.getMapRegion() != null && playerPosition != null && playerPosition.getMapRegion() != null
-			&& position.getWorldMapInstance() == playerPosition.getWorldMapInstance();
+		WorldPosition pos = getPosition();
+		return isSpawned() && pos != null && pos.getWorldMapInstance() == player.getWorldMapInstance();
 	}
 
 	public boolean isInsideLand(float x, float y) {
