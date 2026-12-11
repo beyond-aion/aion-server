@@ -13,21 +13,20 @@ import io.netty.handler.codec.MessageToByteEncoder;
  * Lets the connection write a server packet, including its size header, into the outgoing buffer. A packet that can't be written or exceeds the
  * size limit is logged and dropped before it reaches the encryption, so the encryption state stays in sync with the remote side.
  */
-class PacketEncoder extends MessageToByteEncoder<BaseServerPacket> {
+class PacketEncoder extends MessageToByteEncoder<BaseServerPacket<?>> {
 
 	private static final Logger log = LoggerFactory.getLogger(PacketEncoder.class);
 
-	private final NettyConnection<?> connection;
+	private final NettyConnection<?, ?> connection;
 	private final int maxPacketSize;
 
-	PacketEncoder(NettyConnection<?> connection, int maxPacketSize) {
-		super(BaseServerPacket.class);
+	PacketEncoder(NettyConnection<?, ?> connection, int maxPacketSize) {
 		this.connection = connection;
 		this.maxPacketSize = maxPacketSize;
 	}
 
 	@Override
-	protected void encode(ChannelHandlerContext ctx, BaseServerPacket packet, ByteBuf out) {
+	protected void encode(ChannelHandlerContext ctx, BaseServerPacket<?> packet, ByteBuf out) {
 		int start = out.writerIndex();
 		try {
 			connection.encode(packet, out);

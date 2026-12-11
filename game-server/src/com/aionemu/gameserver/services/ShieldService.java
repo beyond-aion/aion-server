@@ -73,8 +73,7 @@ public class ShieldService {
 
 	private boolean isShieldInsideLocation(SiegeShield shield, SiegeLocation location) {
 		var wb = shield.getGeometry().getWorldBound();
-		var center = wb.getCenter();
-		if (location.isInsideLocation(center.getX(), center.getY(), center.getZ()))
+		if (location.isInsideLocation(wb.getCenterX(), wb.getCenterY(), wb.getCenterZ()))
 			return true;
 		if (wb instanceof BoundingBox bb) {
 			var min = bb.getMin(null);

@@ -12,10 +12,6 @@ import com.aionemu.gameserver.network.loginserver.LsClientPacket;
  */
 public class CM_ACCOUNT_AUTH_RESPONSE extends LsClientPacket {
 
-	public CM_ACCOUNT_AUTH_RESPONSE(int opCode) {
-		super(opCode);
-	}
-
 	private int accountId;
 
 	/**

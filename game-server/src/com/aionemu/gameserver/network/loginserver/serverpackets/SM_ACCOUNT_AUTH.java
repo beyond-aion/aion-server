@@ -28,17 +28,7 @@ public class SM_ACCOUNT_AUTH extends LsServerPacket {
 	 */
 	private final int playOk2;
 
-	/**
-	 * Constructs new instance of <tt>SM_ACCOUNT_AUTH </tt> packet.
-	 * 
-	 * @param accountId
-	 *          account identifier.
-	 * @param loginOk
-	 * @param playOk1
-	 * @param playOk2
-	 */
 	public SM_ACCOUNT_AUTH(int accountId, int loginOk, int playOk1, int playOk2) {
-		super(0x01);
 		this.accountId = accountId;
 		this.loginOk = loginOk;
 		this.playOk1 = playOk1;

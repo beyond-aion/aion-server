@@ -31,10 +31,6 @@
  */
 package com.aionemu.gameserver.geoEngine.utils;
 
-import java.util.ArrayList;
-
-import com.aionemu.gameserver.geoEngine.collision.bih.BIHNode.BIHStackData;
-import com.aionemu.gameserver.geoEngine.math.Matrix3f;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 
 /**
@@ -140,7 +136,6 @@ public class TempVars {
 	public final Vector3f vect4 = new Vector3f();
 	public final Vector3f vect5 = new Vector3f();
 	public final Vector3f vect6 = new Vector3f();
-	public final Matrix3f tempMat3 = new Matrix3f();
 	/**
 	 * BoundingBox ray collision
 	 */
@@ -154,5 +149,9 @@ public class TempVars {
 	 */
 	public final byte[] bihSwapTmp = new byte[3];
 	public final short[] bihSwapTmpShort = new short[3];
-	public final ArrayList<BIHStackData> bihStack = new ArrayList<>();
+	public final int[] bihStackNodes = new int[128];
+	public final float[] bihStackMin = new float[128];
+	public final float[] bihStackMax = new float[128];
+	public final float[] bihOrigins = new float[3];
+	public final float[] bihInvDirections = new float[3];
 }

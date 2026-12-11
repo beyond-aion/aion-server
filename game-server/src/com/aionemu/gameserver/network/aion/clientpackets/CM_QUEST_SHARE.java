@@ -1,11 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import static com.aionemu.gameserver.utils.collections.Predicates.Players.ONLINE;
-import static com.aionemu.gameserver.utils.collections.Predicates.Players.allExcept;
+import static com.aionemu.gameserver.utils.collections.Predicates.Players.*;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 import java.util.function.Predicate;
 
 import com.aionemu.gameserver.configs.main.GroupConfig;
@@ -16,7 +14,6 @@ import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.quest.QuestTarget;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -31,10 +28,6 @@ import com.aionemu.gameserver.utils.PositionUtil;
 public class CM_QUEST_SHARE extends AionClientPacket {
 
 	private int questId;
-
-	public CM_QUEST_SHARE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

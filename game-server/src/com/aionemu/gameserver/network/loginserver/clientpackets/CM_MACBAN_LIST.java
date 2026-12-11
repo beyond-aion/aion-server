@@ -8,10 +8,6 @@ import com.aionemu.gameserver.network.loginserver.LsClientPacket;
  */
 public class CM_MACBAN_LIST extends LsClientPacket {
 
-	public CM_MACBAN_LIST(int opCode) {
-		super(opCode);
-	}
-
 	@Override
 	protected void readImpl() {
 		BannedMacManager bmm = BannedMacManager.getInstance();

@@ -142,4 +142,52 @@
         <weather code="2" name="Rain2_Before" zone="1" priority="1" occur_prob="0" duration="10"/>
         <weather code="3" name="Rain2_After" zone="1" priority="1" occur_prob="0" duration="10" state="RAIN"/>
     </map>
+    <map id="700010000" zone_count="2">
+        <weather code="1" name="Rain" zone="2" priority="1" months="3-11" hours="0-23" occur_prob="5" duration="160" state="RAIN">
+            <sign name="RainBefore" probability="100" duration="10"/>
+            <remain name="RainAfter" probability="100" duration="10"/>
+        </weather>
+        <weather code="2" name="RainBefore" zone="2" priority="1" months="3-11" occur_prob="0" duration="10"/>
+        <weather code="3" name="RainAfter" zone="2" priority="1" months="3-11" occur_prob="0" duration="10" state="RAIN"/>
+        <weather code="4" name="Snow" zone="2" priority="1" months="1-2,12" hours="0-23" occur_prob="20" duration="160" state="SNOW">
+            <sign name="Snow_BeforeAfter" probability="100" duration="10"/>
+            <remain name="Snow_BeforeAfter" probability="100" duration="10"/>
+        </weather>
+        <weather code="5" name="Snow_Beach" zone="1" priority="1" months="1-2,12" hours="0-23" occur_prob="20" duration="160" state="SNOW">
+            <sign name="Snow_BeforeAfter2" probability="100" duration="10"/>
+            <remain name="Snow_BeforeAfter2" probability="100" duration="10"/>
+        </weather>
+        <weather code="6" name="Snow_BeforeAfter" zone="2" priority="1" months="1-2,12" occur_prob="0" duration="10" state="SNOW"/>
+        <weather code="7" name="Snow_BeforeAfter2" zone="1" priority="1" months="1-2,12" occur_prob="0" duration="10" state="SNOW"/>
+        <weather code="8" name="Rain_Beach" zone="1" priority="1" months="3-11" hours="0-23" occur_prob="5" duration="160" state="RAIN">
+            <sign name="Rain_Beach_Before" probability="100" duration="10"/>
+            <remain name="Rain_Beach_After" probability="100" duration="10"/>
+        </weather>
+        <weather code="9" name="Rain_Beach_Before" zone="1" priority="1" months="3-11" occur_prob="0" duration="10"/>
+        <weather code="10" name="Rain_Beach_After" zone="1" priority="1" months="3-11" occur_prob="0" duration="10" state="RAIN"/>
+    </map>
+    <map id="710010000" zone_count="2">
+        <weather code="1" name="Rain" zone="1" priority="1" months="3-11" hours="0-23" occur_prob="5" duration="160" state="RAIN">
+            <sign name="RainBefore" probability="100" duration="10"/>
+            <remain name="RainAfter" probability="100" duration="10"/>
+        </weather>
+        <weather code="2" name="RainBefore" zone="1" priority="1" months="3-11" occur_prob="0" duration="10"/>
+        <weather code="3" name="RainAfter" zone="1" priority="1" months="3-11" occur_prob="0" duration="10" state="RAIN"/>
+        <weather code="4" name="Snow" zone="1" priority="1" months="1-2,12" hours="0-23" occur_prob="20" duration="160" state="SNOW">
+            <sign name="Snow_BeforeAfter" probability="100" duration="10"/>
+            <remain name="Snow_BeforeAfter" probability="100" duration="10"/>
+        </weather>
+        <weather code="5" name="Snow_Beach" zone="2" priority="1" months="1-2,12" hours="0-23" occur_prob="20" duration="160" state="SNOW">
+            <sign name="Snow_BeforeAfter2" probability="100" duration="10"/>
+            <remain name="Snow_BeforeAfter2" probability="100" duration="10"/>
+        </weather>
+        <weather code="6" name="Snow_BeforeAfter" zone="1" priority="1" months="1-2,12" occur_prob="0" duration="10" state="SNOW"/>
+        <weather code="7" name="Snow_BeforeAfter2" zone="2" priority="1" months="1-2,12" occur_prob="0" duration="10" state="SNOW"/>
+        <weather code="8" name="Rain_Beach" zone="2" priority="1" months="3-11" hours="0-23" occur_prob="5" duration="160" state="RAIN">
+            <sign name="Rain_Beach_Before" probability="100" duration="10"/>
+            <remain name="Rain_Beach_After" probability="100" duration="10"/>
+        </weather>
+        <weather code="9" name="Rain_Beach_Before" zone="2" priority="1" months="3-11" occur_prob="0" duration="10"/>
+        <weather code="10" name="Rain_Beach_After" zone="2" priority="1" months="3-11" occur_prob="0" duration="10" state="RAIN"/>
+    </map>
 </weather_maps>

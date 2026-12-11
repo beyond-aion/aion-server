@@ -42,7 +42,7 @@ import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
 public class AionTransportStressTest {
 
 	private static final byte[] STATIC_KEY = "nKO/WctQ0AVLbpzfBkS6NevDYT8ourG5CRlmdjyJ72aswx4EPq1UgZhFMXH?3iI9".getBytes(StandardCharsets.US_ASCII);
-	private static final int OPCODE = 39;
+	private static final int OPCODE = 998;
 	private static final int CONNECTIONS = Integer.getInteger("stress.connections", 1000);
 	private static final int SENDERS = Integer.getInteger("stress.senders", 8);
 	private static final int BROADCASTS_PER_SENDER = Integer.getInteger("stress.broadcasts", 200);
@@ -144,10 +144,13 @@ public class AionTransportStressTest {
 	 */
 	static class StressPacket extends AionServerPacket {
 
+		static {
+			register(OPCODE, StressPacket.class);
+		}
+
 		final int sender, seq;
 
 		StressPacket(int sender, int seq) {
-			super(OPCODE);
 			this.sender = sender;
 			this.seq = seq;
 		}

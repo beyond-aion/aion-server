@@ -38,7 +38,8 @@ import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
-import com.aionemu.gameserver.geoEngine.math.*;
+import com.aionemu.gameserver.geoEngine.math.Ray;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
 /**
@@ -65,14 +66,18 @@ public class BoundingBox extends BoundingVolume {
 	 * Contstructor instantiates a new <code>BoundingBox</code> object with given specs.
 	 */
 	public BoundingBox(Vector3f c, float x, float y, float z) {
-		this.center.set(c);
+		this.centerX = c.x;
+		this.centerY = c.y;
+		this.centerZ = c.z;
 		this.xExtent = x;
 		this.yExtent = y;
 		this.zExtent = z;
 	}
 
 	public BoundingBox(BoundingBox source) {
-		this.center.set(source.center);
+		this.centerX = source.centerX;
+		this.centerY = source.centerY;
+		this.centerZ = source.centerZ;
 		this.xExtent = source.xExtent;
 		this.yExtent = source.yExtent;
 		this.zExtent = source.zExtent;
@@ -154,43 +159,13 @@ public class BoundingBox extends BoundingVolume {
 		}
 		vars.release();
 
-		center.set(minX + maxX, minY + maxY, minZ + maxZ);
-		center.multLocal(0.5f);
+		centerX = (minX + maxX) * 0.5f;
+		centerY = (minY + maxY) * 0.5f;
+		centerZ = (minZ + maxZ) * 0.5f;
 
-		xExtent = maxX - center.x;
-		yExtent = maxY - center.y;
-		zExtent = maxZ - center.z;
-	}
-
-	@Override
-	public BoundingVolume transform(Matrix4f trans, BoundingVolume store) {
-		BoundingBox box;
-		if (store == null || store.getType() != Type.AABB) {
-			box = new BoundingBox();
-		} else {
-			box = (BoundingBox) store;
-		}
-
-		float w = trans.multProj(center, box.center);
-		box.center.divideLocal(w);
-
-		TempVars vars = TempVars.get();
-		Matrix3f transMatrix = vars.tempMat3;
-		trans.toRotationMatrix(transMatrix);
-
-		// Make the rotation matrix all positive to get the maximum x/y/z extent
-		transMatrix.absoluteLocal();
-
-		vars.vect1.set(xExtent, yExtent, zExtent);
-		transMatrix.mult(vars.vect1, vars.vect1);
-
-		// Assign the biggest rotations after scales.
-		box.xExtent = FastMath.abs(vars.vect1.getX());
-		box.yExtent = FastMath.abs(vars.vect1.getY());
-		box.zExtent = FastMath.abs(vars.vect1.getZ());
-
-		vars.release();
-		return box;
+		xExtent = maxX - centerX;
+		yExtent = maxY - centerY;
+		zExtent = maxZ - centerZ;
 	}
 
 	/**
@@ -210,7 +185,7 @@ public class BoundingBox extends BoundingVolume {
 		switch (volume.getType()) {
 			case AABB: {
 				BoundingBox vBox = (BoundingBox) volume;
-				return mergeLocal(vBox.center, vBox.xExtent, vBox.yExtent, vBox.zExtent);
+				return mergeLocal(vBox.centerX, vBox.centerY, vBox.centerZ, vBox.xExtent, vBox.yExtent, vBox.zExtent);
 			}
 
 			// case OBB: {
@@ -223,62 +198,55 @@ public class BoundingBox extends BoundingVolume {
 	}
 
 	/**
-	 * <code>mergeLocal</code> combines this bounding box locally with a second
-	 * bounding box described by its center and extents.
-	 *
-	 * @param boxCenter the center of the second box (not null, not altered)
-	 * @param boxX the X-extent of the second box
-	 * @param boxY the Y-extent of the second box
-	 * @param boxZ the Z-extent of the second box
-	 * @return this
+	 * Combines this bounding box locally with a second bounding box described by its center and extents.
 	 */
-	private BoundingBox mergeLocal(Vector3f boxCenter, float boxX, float boxY, float boxZ) {
+	private BoundingBox mergeLocal(float boxCenterX, float boxCenterY, float boxCenterZ, float boxX, float boxY, float boxZ) {
 		if (xExtent == Float.POSITIVE_INFINITY || boxX == Float.POSITIVE_INFINITY) {
-			center.x = 0;
+			centerX = 0;
 			xExtent = Float.POSITIVE_INFINITY;
 		} else {
-			float low = center.x - xExtent;
-			if (low > boxCenter.x - boxX) {
-				low = boxCenter.x - boxX;
+			float low = centerX - xExtent;
+			if (low > boxCenterX - boxX) {
+				low = boxCenterX - boxX;
 			}
-			float high = center.x + xExtent;
-			if (high < boxCenter.x + boxX) {
-				high = boxCenter.x + boxX;
+			float high = centerX + xExtent;
+			if (high < boxCenterX + boxX) {
+				high = boxCenterX + boxX;
 			}
-			center.x = (low + high) / 2;
-			xExtent = high - center.x;
+			centerX = (low + high) / 2;
+			xExtent = high - centerX;
 		}
 
 		if (yExtent == Float.POSITIVE_INFINITY || boxY == Float.POSITIVE_INFINITY) {
-			center.y = 0;
+			centerY = 0;
 			yExtent = Float.POSITIVE_INFINITY;
 		} else {
-			float low = center.y - yExtent;
-			if (low > boxCenter.y - boxY) {
-				low = boxCenter.y - boxY;
+			float low = centerY - yExtent;
+			if (low > boxCenterY - boxY) {
+				low = boxCenterY - boxY;
 			}
-			float high = center.y + yExtent;
-			if (high < boxCenter.y + boxY) {
-				high = boxCenter.y + boxY;
+			float high = centerY + yExtent;
+			if (high < boxCenterY + boxY) {
+				high = boxCenterY + boxY;
 			}
-			center.y = (low + high) / 2;
-			yExtent = high - center.y;
+			centerY = (low + high) / 2;
+			yExtent = high - centerY;
 		}
 
 		if (zExtent == Float.POSITIVE_INFINITY || boxZ == Float.POSITIVE_INFINITY) {
-			center.z = 0;
+			centerZ = 0;
 			zExtent = Float.POSITIVE_INFINITY;
 		} else {
-			float low = center.z - zExtent;
-			if (low > boxCenter.z - boxZ) {
-				low = boxCenter.z - boxZ;
+			float low = centerZ - zExtent;
+			if (low > boxCenterZ - boxZ) {
+				low = boxCenterZ - boxZ;
 			}
-			float high = center.z + zExtent;
-			if (high < boxCenter.z + boxZ) {
-				high = boxCenter.z + boxZ;
+			float high = centerZ + zExtent;
+			if (high < boxCenterZ + boxZ) {
+				high = boxCenterZ + boxZ;
 			}
-			center.z = (low + high) / 2;
-			zExtent = high - center.z;
+			centerZ = (low + high) / 2;
+			zExtent = high - centerZ;
 		}
 
 		return this;
@@ -298,7 +266,9 @@ public class BoundingBox extends BoundingVolume {
 			rVal = (BoundingBox) store;
 		else
 			rVal = new BoundingBox();
-		rVal.center.set(center);
+		rVal.centerX = centerX;
+		rVal.centerY = centerY;
+		rVal.centerZ = centerZ;
 		rVal.xExtent = xExtent;
 		rVal.yExtent = yExtent;
 		rVal.zExtent = zExtent;
@@ -313,7 +283,7 @@ public class BoundingBox extends BoundingVolume {
 	 */
 	@Override
 	public String toString() {
-		return getClass().getSimpleName() + " [Center: " + center + "  xExtent: " + xExtent + "  yExtent: " + yExtent + "  zExtent: " + zExtent + "]";
+		return getClass().getSimpleName() + " [Center: (" + centerX + ", " + centerY + ", " + centerZ + ")  xExtent: " + xExtent + "  yExtent: " + yExtent + "  zExtent: " + zExtent + "]";
 	}
 
 	/**
@@ -335,13 +305,11 @@ public class BoundingBox extends BoundingVolume {
 	 */
 	@Override
 	public boolean intersectsBoundingBox(BoundingBox bb) {
-		assert Vector3f.isValidVector(center) && Vector3f.isValidVector(bb.center);
-
-		if (center.x + xExtent < bb.center.x - bb.xExtent || center.x - xExtent > bb.center.x + bb.xExtent)
+		if (centerX + xExtent < bb.centerX - bb.xExtent || centerX - xExtent > bb.centerX + bb.xExtent)
 			return false;
-		else if (center.y + yExtent < bb.center.y - bb.yExtent || center.y - yExtent > bb.center.y + bb.yExtent)
+		else if (centerY + yExtent < bb.centerY - bb.yExtent || centerY - yExtent > bb.centerY + bb.yExtent)
 			return false;
-		else if (center.z + zExtent < bb.center.z - bb.zExtent || center.z - zExtent > bb.center.z + bb.zExtent)
+		else if (centerZ + zExtent < bb.centerZ - bb.zExtent || centerZ - zExtent > bb.centerZ + bb.zExtent)
 			return false;
 		else
 			return true;
@@ -356,7 +324,7 @@ public class BoundingBox extends BoundingVolume {
 	@Override
 	public boolean intersects(Ray ray) {
 		TempVars vars = TempVars.get();
-		Vector3f diff = ray.origin.subtract(getCenter(vars.vect2), vars.vect1);
+		Vector3f diff = vars.vect1.set(ray.origin.x - centerX, ray.origin.y - centerY, ray.origin.z - centerZ);
 
 		float[] fWdU = vars.fWdU;
 		float[] fAWdU = vars.fAWdU;
@@ -365,27 +333,27 @@ public class BoundingBox extends BoundingVolume {
 		float[] fAWxDdU = vars.fAWxDdU;
 
 		fWdU[0] = ray.getDirection().dot(Vector3f.UNIT_X);
-		fAWdU[0] = FastMath.abs(fWdU[0]);
+		fAWdU[0] = Math.abs(fWdU[0]);
 		fDdU[0] = diff.dot(Vector3f.UNIT_X);
-		fADdU[0] = FastMath.abs(fDdU[0]);
+		fADdU[0] = Math.abs(fDdU[0]);
 		if (fADdU[0] > xExtent && fDdU[0] * fWdU[0] >= 0.0) {
 			vars.release();
 			return false;
 		}
 
 		fWdU[1] = ray.getDirection().dot(Vector3f.UNIT_Y);
-		fAWdU[1] = FastMath.abs(fWdU[1]);
+		fAWdU[1] = Math.abs(fWdU[1]);
 		fDdU[1] = diff.dot(Vector3f.UNIT_Y);
-		fADdU[1] = FastMath.abs(fDdU[1]);
+		fADdU[1] = Math.abs(fDdU[1]);
 		if (fADdU[1] > yExtent && fDdU[1] * fWdU[1] >= 0.0) {
 			vars.release();
 			return false;
 		}
 
 		fWdU[2] = ray.getDirection().dot(Vector3f.UNIT_Z);
-		fAWdU[2] = FastMath.abs(fWdU[2]);
+		fAWdU[2] = Math.abs(fWdU[2]);
 		fDdU[2] = diff.dot(Vector3f.UNIT_Z);
-		fADdU[2] = FastMath.abs(fDdU[2]);
+		fADdU[2] = Math.abs(fDdU[2]);
 		if (fADdU[2] > zExtent && fDdU[2] * fWdU[2] >= 0.0) {
 			vars.release();
 			return false;
@@ -393,21 +361,21 @@ public class BoundingBox extends BoundingVolume {
 
 		Vector3f wCrossD = ray.getDirection().cross(diff, vars.vect2);
 
-		fAWxDdU[0] = FastMath.abs(wCrossD.dot(Vector3f.UNIT_X));
+		fAWxDdU[0] = Math.abs(wCrossD.dot(Vector3f.UNIT_X));
 		float rhs = yExtent * fAWdU[2] + zExtent * fAWdU[1];
 		if (fAWxDdU[0] > rhs) {
 			vars.release();
 			return false;
 		}
 
-		fAWxDdU[1] = FastMath.abs(wCrossD.dot(Vector3f.UNIT_Y));
+		fAWxDdU[1] = Math.abs(wCrossD.dot(Vector3f.UNIT_Y));
 		rhs = xExtent * fAWdU[2] + zExtent * fAWdU[0];
 		if (fAWxDdU[1] > rhs) {
 			vars.release();
 			return false;
 		}
 
-		fAWxDdU[2] = FastMath.abs(wCrossD.dot(Vector3f.UNIT_Z));
+		fAWxDdU[2] = Math.abs(wCrossD.dot(Vector3f.UNIT_Z));
 		rhs = xExtent * fAWdU[1] + yExtent * fAWdU[0];
 		if (fAWxDdU[2] > rhs) {
 			vars.release();
@@ -423,7 +391,7 @@ public class BoundingBox extends BoundingVolume {
 	 */
 	private int collideWithRay(Ray ray, CollisionResults results) {
 		TempVars vars = TempVars.get();
-		Vector3f diff = vars.vect1.set(ray.origin).subtractLocal(center);
+		Vector3f diff = vars.vect1.set(ray.origin.x - centerX, ray.origin.y - centerY, ray.origin.z - centerZ);
 		Vector3f direction = vars.vect2.set(ray.direction);
 
 		float[] t = vars.fWdU; // use one of the TempVars arrays
@@ -460,19 +428,19 @@ public class BoundingBox extends BoundingVolume {
 
 	@Override
 	public boolean contains(Vector3f point) {
-		return FastMath.abs(center.x - point.x) < xExtent && FastMath.abs(center.y - point.y) < yExtent && FastMath.abs(center.z - point.z) < zExtent;
+		return Math.abs(centerX - point.x) < xExtent && Math.abs(centerY - point.y) < yExtent && Math.abs(centerZ - point.z) < zExtent;
 	}
 
 	@Override
 	public boolean intersects(Vector3f point) {
-		return FastMath.abs(center.x - point.x) <= xExtent && FastMath.abs(center.y - point.y) <= yExtent && FastMath.abs(center.z - point.z) <= zExtent;
+		return Math.abs(centerX - point.x) <= xExtent && Math.abs(centerY - point.y) <= yExtent && Math.abs(centerZ - point.z) <= zExtent;
 	}
 
 	@Override
 	public float distanceToEdge(Vector3f point) {
 		// compute coordinates of point in box coordinate system
 		TempVars vars = TempVars.get();
-		Vector3f closest = point.subtract(center, vars.vect1);
+		Vector3f closest = vars.vect1.set(point.x - centerX, point.y - centerY, point.z - centerZ);
 
 		// project test point onto box
 		float sqrDistance = 0.0f;
@@ -503,7 +471,7 @@ public class BoundingBox extends BoundingVolume {
 		}
 
 		vars.release();
-		return FastMath.sqrt(sqrDistance);
+		return (float) Math.sqrt(sqrDistance);
 	}
 
 	/**
@@ -590,7 +558,7 @@ public class BoundingBox extends BoundingVolume {
 		if (store == null) {
 			store = new Vector3f();
 		}
-		store.set(center).subtractLocal(xExtent, yExtent, zExtent);
+		store.set(centerX - xExtent, centerY - yExtent, centerZ - zExtent);
 		return store;
 	}
 
@@ -598,15 +566,17 @@ public class BoundingBox extends BoundingVolume {
 		if (store == null) {
 			store = new Vector3f();
 		}
-		store.set(center).addLocal(xExtent, yExtent, zExtent);
+		store.set(centerX + xExtent, centerY + yExtent, centerZ + zExtent);
 		return store;
 	}
 
 	public void setMinMax(Vector3f min, Vector3f max) {
-		this.center.set(max).addLocal(min).multLocal(0.5f);
-		xExtent = FastMath.abs(max.x - center.x);
-		yExtent = FastMath.abs(max.y - center.y);
-		zExtent = FastMath.abs(max.z - center.z);
+		centerX = (max.x + min.x) * 0.5f;
+		centerY = (max.y + min.y) * 0.5f;
+		centerZ = (max.z + min.z) * 0.5f;
+		xExtent = Math.abs(max.x - centerX);
+		yExtent = Math.abs(max.y - centerY);
+		zExtent = Math.abs(max.z - centerZ);
 	}
 
 	@Override

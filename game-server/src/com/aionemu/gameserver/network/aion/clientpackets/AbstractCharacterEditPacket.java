@@ -1,13 +1,10 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.Gender;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerAppearance;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.utils.Util;
 
 /**
@@ -25,10 +22,6 @@ public abstract class AbstractCharacterEditPacket extends AionClientPacket {
 	protected Race race;
 	protected PlayerClass playerClass;
 	protected PlayerAppearance playerAppearance;
-
-	public AbstractCharacterEditPacket(int opcode, Set<AionConnection.State> validStates) {
-		super(opcode, validStates);
-	}
 
 	protected void readBasicInfo(boolean ignoreInvalidPlayerClass) {
 		characterName = Util.convertName(readS(25)); // client leaks random data here when entering char creation screen for the first time

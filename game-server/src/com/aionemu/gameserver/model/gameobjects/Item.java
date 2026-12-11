@@ -341,7 +341,7 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		if (count <= 0) {
 			return 0;
 		}
-		long removeCount = count >= itemCount ? itemCount : count;
+		long removeCount = Math.min(count, itemCount);
 		this.itemCount -= removeCount;
 		if (itemCount == 0 && !this.itemTemplate.isKinah()) {
 			setPersistentState(PersistentState.DELETED);

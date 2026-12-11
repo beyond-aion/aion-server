@@ -1,17 +1,16 @@
 package com.aionemu.chatserver.network.aion.serverpackets;
 
-import com.aionemu.chatserver.network.aion.AbstractServerPacket;
 import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionServerPacket;
 
 /**
  * @author ATracer
  */
-public class SM_PLAYER_AUTH_RESPONSE extends AbstractServerPacket {
+public class SM_PLAYER_AUTH_RESPONSE extends AionServerPacket {
 
 	private final int msgIndex;
 
 	public SM_PLAYER_AUTH_RESPONSE(int msgIndex) {
-		super(0x4002);
 		this.msgIndex = msgIndex;
 	}
 

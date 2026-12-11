@@ -35,7 +35,6 @@ package com.aionemu.gameserver.geoEngine.bounding;
 import java.nio.FloatBuffer;
 
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
-import com.aionemu.gameserver.geoEngine.math.Matrix4f;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 
@@ -54,31 +53,15 @@ public abstract class BoundingVolume implements Collidable {
 		Capsule
 	}
 
-	Vector3f center = new Vector3f();
+	protected float centerX, centerY, centerZ;
 
 	public BoundingVolume() {
-	}
-
-	public BoundingVolume(Vector3f center) {
-		this.center.set(center);
 	}
 
 	/**
 	 * getType returns the type of bounding volume this is.
 	 */
 	public abstract Type getType();
-
-	/**
-	 * <code>transform</code> alters the location of the bounding volume by a rotation, translation and a scalar.
-	 * 
-	 * @param trans
-	 *          the transform to affect the bound.
-	 * @param store
-	 *          sphere to store result in
-	 * @return the new bounding volume.
-	 */
-
-	public abstract BoundingVolume transform(Matrix4f trans, BoundingVolume store);
 
 	/**
 	 * <code>computeFromPoints</code> generates a bounding volume that encompasses a collection of points.
@@ -107,39 +90,22 @@ public abstract class BoundingVolume implements Collidable {
 	 */
 	public abstract BoundingVolume clone(BoundingVolume store);
 
-	public final Vector3f getCenter() {
-		return center;
+	public final float getCenterX() {
+		return centerX;
 	}
 
-	public final Vector3f getCenter(Vector3f store) {
-		store.set(center);
-		return store;
+	public final float getCenterY() {
+		return centerY;
 	}
 
-	public final void setCenter(Vector3f newCenter) {
-		center = newCenter;
+	public final float getCenterZ() {
+		return centerZ;
 	}
 
-	/**
-	 * Find the distance from the center of this Bounding Volume to the given point.
-	 * 
-	 * @param point
-	 *          The point to get the distance to
-	 * @return distance
-	 */
-	public final float distanceTo(Vector3f point) {
-		return center.distance(point);
-	}
-
-	/**
-	 * Find the squared distance from the center of this Bounding Volume to the given point.
-	 * 
-	 * @param point
-	 *          The point to get the distance to
-	 * @return distance
-	 */
-	public final float distanceSquaredTo(Vector3f point) {
-		return center.distanceSquared(point);
+	public final void setCenter(float x, float y, float z) {
+		centerX = x;
+		centerY = y;
+		centerZ = z;
 	}
 
 	/**

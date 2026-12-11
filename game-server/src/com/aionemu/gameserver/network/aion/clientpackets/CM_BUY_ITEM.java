@@ -14,7 +14,6 @@ import com.aionemu.gameserver.model.templates.tradelist.TradeNpcType;
 import com.aionemu.gameserver.model.trade.RepurchaseList;
 import com.aionemu.gameserver.model.trade.TradeList;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.services.DialogService;
 import com.aionemu.gameserver.services.PrivateStoreService;
@@ -35,10 +34,6 @@ public class CM_BUY_ITEM extends AionClientPacket {
 	private boolean isAudit;
 	private TradeList tradeList;
 	private RepurchaseList repurchaseList;
-
-	public CM_BUY_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

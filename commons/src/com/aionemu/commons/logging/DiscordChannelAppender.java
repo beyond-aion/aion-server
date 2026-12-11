@@ -35,6 +35,7 @@ public class DiscordChannelAppender<E> extends AppenderBase<E> {
 	private static final int MAX_MESSAGE_LENGTH = 2000;
 	private static final Pattern CODE_BLOCK_TYPE_PATTERN = Pattern.compile("(```(?:[a-z]+\r?\n)?)");
 	private static final String CODE_BLOCK_END = "```";
+	static final Pattern HEX_DUMP_PATTERN = Pattern.compile("^0000: .{52,67}(?:\n[0-9A-F]{4,}: .{52,67})*$", Pattern.MULTILINE);
 	private final AtomicLong floodResetTimeMillis = new AtomicLong();
 	private Encoder<E> encoder; // required
 	private String webhookUrl; // required
@@ -106,6 +107,8 @@ public class DiscordChannelAppender<E> extends AppenderBase<E> {
 			if (username.length() > MAX_USERNAME_LENGTH)
 				username = username.substring(0, MAX_USERNAME_LENGTH - 1) + '…';
 		}
+		msg = msg.replace("\r\n", "\n"); // try to slightly shrink message due to the low message length limit
+		msg = HEX_DUMP_PATTERN.matcher(msg).replaceAll("```\n$0\n```");
 		for (String messagePart : createMessageParts(msg)) {
 			sendMessage(messagePart, username, avatarUrl);
 		}
@@ -119,7 +122,6 @@ public class DiscordChannelAppender<E> extends AppenderBase<E> {
 	}
 
 	private List<String> createMessageParts(String msg) {
-		msg = msg.replaceAll("\r\n", "\n"); // try to slightly shrink message due to the low message length limit
 		if (msg.length() <= MAX_MESSAGE_LENGTH)
 			return Collections.singletonList(msg);
 		List<String> messageParts = new ArrayList<>();
@@ -129,7 +131,7 @@ public class DiscordChannelAppender<E> extends AppenderBase<E> {
 		if (msg.trim().endsWith(CODE_BLOCK_END)) {
 			Matcher matcher = CODE_BLOCK_TYPE_PATTERN.matcher(msg);
 			if (matcher.find()) {
-				codeBlockStart = matcher.group(1).replaceAll("\n", "");
+				codeBlockStart = matcher.group(1).replace("\n", "");
 				codeStartIndex = matcher.end() + 1;
 				codeEndIndex = msg.lastIndexOf(CODE_BLOCK_END) - 1;
 			}
@@ -188,6 +190,10 @@ public class DiscordChannelAppender<E> extends AppenderBase<E> {
 	private void sendMessage(String msg, String username, String avatarUrl) {
 		if (isRateLimited())
 			return;
+		if (msg.isEmpty()) // Discord rejects empty messages
+			msg = "\u200B"; // zero-width space (accepted by Discord)
+		else if (msg.isBlank()) // Discord rejects whitespace-only messages
+			msg = "⠀".repeat(msg.length()); // blank Braille pattern (accepted by Discord)
 		try {
 			var body = Map.of("content", msg, "username", username, "avatar_url", avatarUrl, "allowed_mentions", Map.of("parse", List.of()));
 			byte[] json = JSON.toJSONBytes(body);

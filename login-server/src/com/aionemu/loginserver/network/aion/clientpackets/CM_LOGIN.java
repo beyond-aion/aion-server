@@ -23,8 +23,6 @@ import com.aionemu.loginserver.network.aion.serverpackets.SM_LOGIN_FAIL;
 import com.aionemu.loginserver.network.aion.serverpackets.SM_LOGIN_OK;
 import com.aionemu.loginserver.utils.BruteForceProtector;
 
-import io.netty.buffer.ByteBuf;
-
 /**
  * @author -Nemesiss-, KID, Lyahim, Rolandas, Neon
  */
@@ -86,10 +84,6 @@ public class CM_LOGIN extends AionClientPacket {
 	 * Size of the fields after the RSA encrypted credentials.
 	 */
 	private static final int FIELDS_AFTER_CREDENTIALS = 43;
-
-	public CM_LOGIN(ByteBuf buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
 
 	@Override
 	protected void readFields() {

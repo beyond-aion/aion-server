@@ -190,11 +190,6 @@ public final class PetFeedCalculator {
 		}
 
 		// Fix rounding discrepancy
-		if (rewardIndex < 0)
-			rewardIndex = 0;
-		else if (rewardIndex > rewardGroup.getResults().size() - 1)
-			rewardIndex = rewardGroup.getResults().size() - 1;
-
-		return rewardGroup.getResults().get(rewardIndex);
+		return rewardGroup.getResults().get(Math.clamp(rewardIndex, 0, totalRewards - 1));
 	}
 }

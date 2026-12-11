@@ -237,7 +237,6 @@ public final class PlayerEnterWorldService {
 			player.getTitleList().setBonusTitle(pcd.getBonusTitleId());
 		}
 		client.sendPacket(SM_MOTION.list(player.getMotions().getMotions().values()));
-		client.sendPacket(new SM_AFTER_TIME_CHECK_4_7_5());// it is also sent after enter world check
 
 		byte[] uiSettings = player.getPlayerSettings().getUiSettings();
 		byte[] shortcuts = player.getPlayerSettings().getShortcuts();

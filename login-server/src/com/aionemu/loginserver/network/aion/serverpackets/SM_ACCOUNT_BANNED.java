@@ -29,7 +29,6 @@ public final class SM_ACCOUNT_BANNED extends AionServerPacket {
 	 *          Used if the reason is 0.
 	 */
 	public SM_ACCOUNT_BANNED(int reason, int flags) {
-		super(0x02);
 		this.reason = reason;
 		this.flags = flags;
 	}

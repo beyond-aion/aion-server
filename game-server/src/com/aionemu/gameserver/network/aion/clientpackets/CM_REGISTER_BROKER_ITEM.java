@@ -1,11 +1,8 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.DialogAction;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.BrokerService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
@@ -19,10 +16,6 @@ public class CM_REGISTER_BROKER_ITEM extends AionClientPacket {
 	private long price;
 	private long itemCount;
 	private boolean splittingAvailable;
-
-	public CM_REGISTER_BROKER_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

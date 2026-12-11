@@ -1,14 +1,11 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.alliance.PlayerAllianceService;
 import com.aionemu.gameserver.model.team.common.events.TeamCommand;
 import com.aionemu.gameserver.model.team.common.service.PlayerTeamCommandService;
 import com.aionemu.gameserver.model.team.league.LeagueService;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * Called when entering the world and during group management
@@ -21,10 +18,6 @@ public class CM_PLAYER_STATUS_INFO extends AionClientPacket {
 	private int selectedObjectId;
 	private int allianceGroupId;
 	private int secondObjectId;
-
-	public CM_PLAYER_STATUS_INFO(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

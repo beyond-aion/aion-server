@@ -72,6 +72,9 @@ public class TransformModel {
 		}
 
 		this.updateVisually();
+		// the client does not close the wings on its own when a form forbids flight, so the form ends the flight for it
+		if (this.cantFly && owner instanceof Player player)
+			player.getFlyController().forceEndFlight();
 	}
 
 	public void updateVisually() {

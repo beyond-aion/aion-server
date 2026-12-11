@@ -14,5 +14,14 @@ ALTER TABLE `player_pets`
 	DROP COLUMN `gift_cd_started`,
 	DROP COLUMN `despawn_time`;
 
+CREATE TABLE IF NOT EXISTS `player_studio_scripts` (
+  `player_id` int NOT NULL,
+  `script_id` tinyint NOT NULL,
+  `script` blob NOT NULL,
+  `uncompressed_size` int NOT NULL,
+  PRIMARY KEY (`player_id`,`script_id`),
+  CONSTRAINT `player_studio_scripts_player_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 ALTER TABLE `house_bids`
 	ADD COLUMN `step` bigint NOT NULL DEFAULT '100000' AFTER `bid`;

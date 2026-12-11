@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * @author -Enomine-
@@ -12,10 +9,6 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 public class CM_BONUS_TITLE extends AionClientPacket {
 
 	private int bonusTitleId;
-
-	public CM_BONUS_TITLE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

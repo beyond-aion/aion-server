@@ -1,9 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.player.PlayerEnterWorldService;
 
 /**
@@ -17,10 +14,6 @@ public class CM_ENTER_WORLD extends AionClientPacket {
 	 * Object Id of player that is entering world
 	 */
 	private int objectId;
-
-	public CM_ENTER_WORLD(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

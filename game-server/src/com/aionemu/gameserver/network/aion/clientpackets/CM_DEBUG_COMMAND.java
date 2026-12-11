@@ -1,10 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.LoggerFactory;
-
-import com.aionemu.gameserver.network.aion.AionConnection;
 
 /**
  * Sent in the following cases:<br>
@@ -15,10 +11,6 @@ import com.aionemu.gameserver.network.aion.AionConnection;
  * - Executing commands prefixed by //// in macros if the console has been activated via "\con_disable_console 0" from the command tab of the GM Panel<br>
  */
 public class CM_DEBUG_COMMAND extends AbstractGmCommandPacket {
-
-	public CM_DEBUG_COMMAND(int opcode, Set<AionConnection.State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void runImpl() {
