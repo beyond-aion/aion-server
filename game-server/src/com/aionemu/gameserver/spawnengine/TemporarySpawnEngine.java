@@ -3,6 +3,9 @@ package com.aionemu.gameserver.spawnengine;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.templates.event.EventTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
@@ -14,27 +17,35 @@ import com.aionemu.gameserver.world.WorldMapInstance;
  */
 public class TemporarySpawnEngine {
 
+	private static final Logger log = LoggerFactory.getLogger(TemporarySpawnEngine.class);
 	private static final Map<SpawnGroup, Set<Integer>> spawnGroups = new HashMap<>();
 	private static final Set<VisibleObject> spawnedObjects = new HashSet<>();
 
-	public static synchronized void onHourChange() {
-		despawn();
+	public static void onHourChange() {
+		for (VisibleObject object : removeExpiredFromRegistry()) {
+			try {
+				object.getController().deleteIfAliveOrCancelRespawn();
+			} catch (Exception e) {
+				log.error("Could not despawn expired temporary spawn {}", object, e);
+			}
+		}
 		spawn();
 	}
 
-	private static void despawn() {
+	private static synchronized List<VisibleObject> removeExpiredFromRegistry() {
+		List<VisibleObject> expiredObjects = new ArrayList<>();
 		List<VisibleObject> remainingObjects = new ArrayList<>(spawnedObjects.size());
 		spawnedObjects.forEach(object -> {
-			if (object.getSpawn().getTemporarySpawn().canDespawn()) {
-				object.getController().deleteIfAliveOrCancelRespawn();
-			} else {
+			if (object.getSpawn().getTemporarySpawn().canDespawn())
+				expiredObjects.add(object);
+			else
 				remainingObjects.add(object);
-			}
 		});
 		spawnedObjects.retainAll(remainingObjects);
+		return expiredObjects;
 	}
 
-	private static void spawn() {
+	private static synchronized void spawn() {
 		Map<SpawnGroup, List<VisibleObject>> spawnedBySpawnGroup = spawnedObjects.stream().collect(Collectors.groupingBy(o -> o.getSpawn().getGroup()));
 		spawnGroups.forEach((spawn, instanceIds) -> {
 			if (instanceIds.isEmpty())
