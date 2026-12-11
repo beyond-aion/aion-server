@@ -141,17 +141,13 @@ public class PrivateStoreService {
 		synchronized (store) { // buyers must not take the same stack twice: the store count is the only limit
 			if (seller.getStore() != store)
 				return;
-			List<TradePSItem> boughtItems = getBoughtItems(seller, buyer, store, tradeList);
+			List<BoughtItem> boughtItems = getBoughtItems(seller, buyer, store, tradeList);
 			if (boughtItems == null || boughtItems.isEmpty())
 				return; // Invalid items found or store was empty
 
 			Map<Item, Long> counts = new LinkedHashMap<>();
-			for (TradePSItem boughtItem : boughtItems) { // the stack may be gone since the snapshot
-				Item item = seller.getInventory().getItemByObjId(boughtItem.getItemObjId());
-				if (item == null || item.getItemCount() < boughtItem.getCount())
-					return;
-				counts.put(item, boughtItem.getCount());
-			}
+			for (BoughtItem boughtItem : boughtItems)
+				counts.put(boughtItem.item(), boughtItem.count());
 
 			if (!buyer.getInventory().canStore(counts)) {
 				PacketSendUtility.sendPacket(buyer, SM_SYSTEM_MESSAGE.STR_MSG_DICE_INVEN_ERROR());
@@ -160,8 +156,8 @@ public class PrivateStoreService {
 
 			long price = 0;
 			try {
-				for (TradePSItem boughtItem : boughtItems)
-					price = Math.addExact(price, Math.multiplyExact(boughtItem.getPrice(), boughtItem.getCount()));
+				for (BoughtItem boughtItem : boughtItems)
+					price = Math.addExact(price, Math.multiplyExact(boughtItem.unitPrice(), boughtItem.count()));
 			} catch (ArithmeticException e) {
 				AuditLogger.log(buyer, "tried to buy items for more than " + Long.MAX_VALUE + " kinah from private store of " + seller);
 				return;
@@ -175,12 +171,10 @@ public class PrivateStoreService {
 			if (buyer.getInventory().getKinah() < price)
 				return;
 
-			for (TradePSItem boughtItem : boughtItems) {
-				Item item = seller.getInventory().getItemByObjId(boughtItem.getItemObjId());
-				if (item == null)
-					continue;
-				long soldCount = boughtItem.getCount();
-				long itemPrice = boughtItem.getPrice() * soldCount;
+			for (BoughtItem boughtItem : boughtItems) {
+				Item item = boughtItem.item();
+				long soldCount = boughtItem.count();
+				long itemPrice = boughtItem.unitPrice() * soldCount;
 				if (!Storage.sellPrivateStoreItem(seller, buyer, item, soldCount, itemPrice))
 					continue;
 				TradePSItem storeItem = store.getTradeItemByObjId(item.getObjectId());
@@ -200,12 +194,14 @@ public class PrivateStoreService {
 		}
 	}
 
+	private record BoughtItem(Item item, long count, long unitPrice) {}
+
 	/**
 	 * @param tradeList
 	 *          entries with the indices of the store list the buyer was shown, each index at most once
 	 */
-	private static List<TradePSItem> getBoughtItems(Player seller, Player buyer, PrivateStore store, TradeList tradeList) {
-		List<TradePSItem> boughtItems = new ArrayList<>();
+	private static List<BoughtItem> getBoughtItems(Player seller, Player buyer, PrivateStore store, TradeList tradeList) {
+		List<BoughtItem> boughtItems = new ArrayList<>();
 		for (TradeItem tradeItem : tradeList.getTradeItems()) {
 			int index = tradeItem.getItemId(); // itemId is index! blame the one who implemented this
 			// The store's own order shifts when an item sells out or leaves the inventory: the same index would buy another item at its price.
@@ -225,7 +221,7 @@ public class PrivateStoreService {
 			Item item = seller.getInventory().getItemByObjId(storeItem.getItemObjId());
 			if (item == null || item.getItemCount() < count)
 				return null;
-			boughtItems.add(new TradePSItem(storeItem.getItemObjId(), storeItem.getItemId(), count, storeItem.getPrice()));
+			boughtItems.add(new BoughtItem(item, count, storeItem.getPrice()));
 		}
 		return boughtItems;
 	}

@@ -770,8 +770,11 @@ public abstract class Storage implements IStorage {
 		return isFull();
 	}
 
-	public boolean canStore(Item item, long count) {
-		return canStore(Map.of(item, count));
+	public synchronized boolean canStore(Item item, long count) {
+		ItemTemplate template = item.getItemTemplate();
+		if (template.isStackable() && getStackRoom(template.getTemplateId()) >= count)
+			return true;
+		return getFreeSlots(template.getExtraInventoryId()) > 0;
 	}
 
 	/**
@@ -783,23 +786,26 @@ public abstract class Storage implements IStorage {
 	 */
 	public synchronized boolean canStore(Map<Item, Long> counts) {
 		Map<Integer, Long> stackRoom = new HashMap<>();
-		Map<Integer, Integer> neededSlots = new HashMap<>();
+		int cubeSlots = 0;
+		int specialCubeSlots = 0;
 		for (Map.Entry<Item, Long> entry : counts.entrySet()) {
 			ItemTemplate template = entry.getKey().getItemTemplate();
 			long count = entry.getValue();
 			if (template.isStackable()) {
 				long room = stackRoom.computeIfAbsent(template.getTemplateId(), this::getStackRoom);
-				long rest = count - Math.min(count, room);
-				room -= count - rest;
-				if (rest > 0)
-					room += Math.max(0, template.getMaxStackCount() - rest); // the new stack takes later purchases of the same item
-				stackRoom.put(template.getTemplateId(), room);
-				if (rest == 0)
+				if (count <= room) {
+					stackRoom.put(template.getTemplateId(), room - count);
 					continue;
+				}
+				// the new stack takes later purchases of the same item
+				stackRoom.put(template.getTemplateId(), Math.max(0, template.getMaxStackCount() - (count - room)));
 			}
-			neededSlots.merge(template.getExtraInventoryId() > 0 ? 1 : 0, 1, Integer::sum);
+			if (template.getExtraInventoryId() > 0)
+				specialCubeSlots++;
+			else
+				cubeSlots++;
 		}
-		return neededSlots.entrySet().stream().allMatch(e -> getFreeSlots(e.getKey()) >= e.getValue());
+		return (cubeSlots == 0 || getFreeSlots() >= cubeSlots) && (specialCubeSlots == 0 || getSpecialCubeFreeSlots() >= specialCubeSlots);
 	}
 
 	private long getStackRoom(int itemId) {
