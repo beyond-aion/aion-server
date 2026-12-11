@@ -36,17 +36,6 @@ public class CM_LEVEL_READY extends AionClientPacket {
 	protected void readImpl() {
 	}
 
-	/**
-	 * The own field house objects are only needed on maps with field houses, and the studio objects only by the owner inside the studio.
-	 */
-	private static boolean isOwnHouseObjectListSent(Player player, House activeHouse, WorldMapInstance instance) {
-		if (activeHouse.isStudio())
-			return instance.isPersonal() && instance.getOwnerId() == player.getObjectId();
-		int mapId = instance.getMapId();
-		return mapId / 10_000_000 == 70 || mapId / 10_000_000 == 71 || mapId == 210040000 || mapId == 210050000 || mapId == 900030000
-			|| mapId == 220040000 || mapId == 220070000;
-	}
-
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
@@ -57,7 +46,7 @@ public class CM_LEVEL_READY extends AionClientPacket {
 				activePlayer.getController().registerHouse(studio);
 		}
 		House activeHouse = activePlayer.getActiveHouse();
-		if (activeHouse != null && isOwnHouseObjectListSent(activePlayer, activeHouse, instance))
+		if (activeHouse != null && activeHouse.isInSameInstance(activePlayer))
 			sendPacket(new SM_HOUSE_OBJECTS(activeHouse.getRegistry().getSpawnedObjects()));
 		if (activePlayer.isInInstance()) {
 			sendPacket(new SM_INSTANCE_COUNT_INFO(activePlayer.getWorldId(), activePlayer.getInstanceId()));
