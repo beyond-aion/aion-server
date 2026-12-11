@@ -51,8 +51,8 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	private long lastPlayerLeaveTime;
 	private GeneralTeam<?, ?> registeredTeam;
 	private Future<?> emptyInstanceTask, updateNearbyQuestsTask;
-	private volatile long timeLimitEndMillis; // 0 while no time limit was started
-	private volatile int timeLimitStyle;
+	private long timeLimitEndMillis; // 0 while no time limit was started
+	private int timeLimitStyle;
 
 	public WorldMapInstance(WorldMap parent, int instanceId, int maxPlayers, Function<WorldMapInstance, InstanceHandler> instanceHandlerSupplier) {
 		this.parent = parent;
@@ -264,7 +264,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	 * @param style
 	 *          how the client draws the timer, see {@link SM_QUEST_ACTION#instanceTimer(int, int, int)}
 	 */
-	public void startTimeLimit(int seconds, int style) {
+	public synchronized void startTimeLimit(int seconds, int style) {
 		timeLimitStyle = style;
 		timeLimitEndMillis = System.currentTimeMillis() + seconds * 1000L;
 		forEachPlayer(player -> PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, seconds, style)));
@@ -273,8 +273,8 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	/**
 	 * Removes the time limit for everyone inside, e.g. when they made it in time.
 	 */
-	public void stopTimeLimit() {
-		if (getTimeLimitRemainingSeconds() == 0)
+	public synchronized void stopTimeLimit() {
+		if (timeLimitEndMillis == 0)
 			return;
 		timeLimitEndMillis = 0;
 		forEachPlayer(player -> PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, 0, timeLimitStyle)));
@@ -283,7 +283,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	/**
 	 * @return The seconds left until the time limit ends, 0 if there is none.
 	 */
-	public int getTimeLimitRemainingSeconds() {
+	public synchronized int getTimeLimitRemainingSeconds() {
 		long end = timeLimitEndMillis;
 		return end == 0 ? 0 : (int) Math.max(0, (end - System.currentTimeMillis()) / 1000);
 	}
@@ -291,7 +291,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	/**
 	 * Shows the time that is left to a player who entered.
 	 */
-	public void showTimeLimit(Player player) {
+	public synchronized void showTimeLimit(Player player) {
 		int remainingSeconds = getTimeLimitRemainingSeconds();
 		if (remainingSeconds > 0)
 			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, remainingSeconds, timeLimitStyle));
@@ -300,8 +300,8 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	/**
 	 * Takes the timer away from a player who leaves.
 	 */
-	public void hideTimeLimit(Player player) {
-		if (getTimeLimitRemainingSeconds() > 0)
+	public synchronized void hideTimeLimit(Player player) {
+		if (timeLimitEndMillis != 0)
 			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, 0, timeLimitStyle));
 	}
 

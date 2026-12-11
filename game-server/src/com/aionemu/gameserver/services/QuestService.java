@@ -40,7 +40,6 @@ import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS.Status;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
@@ -119,7 +118,7 @@ public final class QuestService {
 		qs.setQuestVar(0);
 		if (template.isTimeBased())
 			qs.setNextRepeatTime(calculateRepeatDate(player, template));
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		QuestEngine.getInstance().onQuestCompleted(player, id);
 		if (template.getNpcFactionId() != 0)
 			player.getNpcFactions().completeQuest(template);
@@ -458,12 +457,12 @@ public final class QuestService {
 			return false;
 		}
 
-		ActionType actionType;
+		boolean addToJournal;
 		if (qs != null) {
-			actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
+			addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 			qs.setStatus(status);
 		} else {
-			actionType = ActionType.ADD;
+			addToJournal = true;
 			qs = new QuestState(id, status);
 			player.getQuestStateList().addQuest(id, qs);
 		}
@@ -474,7 +473,7 @@ public final class QuestService {
 		if (template.getCategory() == QuestCategory.CHALLENGE_TASK)
 			ChallengeTaskService.getInstance().onAcceptTask(player, id);
 
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(actionType, qs));
+		PacketSendUtility.sendPacket(player, addToJournal ? SM_QUEST_ACTION.add(qs) : SM_QUEST_ACTION.update(qs));
 		player.getController().updateNearbyQuests();
 		return true;
 	}
@@ -484,21 +483,23 @@ public final class QuestService {
 	 * itself.
 	 */
 	public static void addOrUpdateQuest(Player player, int questId, QuestStatus status) {
-		ActionType actionType;
+		boolean addToJournal;
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs == null) {
-			actionType = ActionType.ADD;
+			addToJournal = true;
 			qs = new QuestState(questId, status);
 			player.getQuestStateList().addQuest(questId, qs);
 		} else {
 			if (qs.getStatus() == status)
 				return;
-			actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
+			addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 			qs.setStatus(status);
 			if (status == QuestStatus.COMPLETE)
 				qs.setQuestVar(0);
 		}
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(actionType, qs, DataManager.QUEST_DATA.getQuestById(questId).isMission()));
+		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
+		boolean selectInJournal = template != null && template.isMission();
+		PacketSendUtility.sendPacket(player, addToJournal ? SM_QUEST_ACTION.add(qs, selectInJournal) : SM_QUEST_ACTION.update(qs));
 	}
 
 	/**
@@ -868,7 +869,7 @@ public final class QuestService {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ANOTHER_SINGLE_STEP_NOT_COMPLETED());
 				return false;
 			}
-			PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(questId, timeInSeconds));
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.questTimer(questId, timeInSeconds));
 			return true;
 		}
 	}
@@ -894,7 +895,7 @@ public final class QuestService {
 		synchronized (timers) {
 			if (!timers.cancelVisible(questId))
 				return false;
-			PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(questId, 0));
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.questTimer(questId, 0));
 			return true;
 		}
 	}
@@ -932,7 +933,7 @@ public final class QuestService {
 		questTimerEnd(new QuestEnv(null, player, questId));
 		player.getController().getQuestTimers().cancelInvisible(questId);
 
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.ABANDON, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.abandon(qs.getQuestId()));
 		player.getController().updateNearbyQuests();
 		return true;
 	}

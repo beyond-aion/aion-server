@@ -1,8 +1,5 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
-import com.aionemu.gameserver.model.templates.quest.QuestExtraCategory;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -41,30 +38,27 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 		this.timerStyle = timerStyle;
 	}
 
-	/**
-	 * Notifies the client about a new or abandoned quest, or a change of its state.
-	 *
-	 * @param actionType
-	 *          {@link ActionType#ADD ADD}, {@link ActionType#UPDATE UPDATE} or {@link ActionType#ABANDON ABANDON}
-	 */
-	public SM_QUEST_ACTION(ActionType actionType, QuestState qs) {
-		this(actionType, qs, false);
+	public static SM_QUEST_ACTION add(QuestState quest) {
+		return add(quest, false);
 	}
 
-	/**
-	 * @param selectInJournal
-	 *          for {@link ActionType#ADD ADD}: whether the client selects the new quest in its journal, as it does for missions the server hands
-	 *          out by itself
-	 */
-	public SM_QUEST_ACTION(ActionType actionType, QuestState qs, boolean selectInJournal) {
-		this(actionType, qs.getQuestId(), qs.getStatus().value(), qs.getQuestVars().getQuestVars(), 0, selectInJournal);
+	public static SM_QUEST_ACTION add(QuestState quest, boolean selectInJournal) {
+		return new SM_QUEST_ACTION(ActionType.ADD, quest.getQuestId(), quest.getStatus().value(), quest.getQuestVars().getQuestVars(), 0, selectInJournal);
+	}
+
+	public static SM_QUEST_ACTION update(QuestState quest) {
+		return new SM_QUEST_ACTION(ActionType.UPDATE, quest.getQuestId(), quest.getStatus().value(), quest.getQuestVars().getQuestVars(), 0, false);
+	}
+
+	public static SM_QUEST_ACTION abandon(int questId) {
+		return new SM_QUEST_ACTION(ActionType.ABANDON, questId, 0, 0, 0, false);
 	}
 
 	/**
 	 * Shows the quest timer, or removes it if the time is 0.
 	 */
-	public SM_QUEST_ACTION(int questId, int timeInSeconds) {
-		this(ActionType.TIMER, questId, 0, 0, timeInSeconds, false, timeInSeconds > 0 ? 1 : 0);
+	public static SM_QUEST_ACTION questTimer(int questId, int timeInSeconds) {
+		return new SM_QUEST_ACTION(ActionType.TIMER, questId, 0, 0, timeInSeconds, false, timeInSeconds > 0 ? 1 : 0);
 	}
 
 	/**
@@ -86,8 +80,8 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	/**
 	 * Shows a question window that asks to share the quest with the packet receiver.
 	 */
-	public SM_QUEST_ACTION(int questId, int sharerId, boolean shareInAlliance) {
-		this(ActionType.SHARE, questId, 0, 0, sharerId, shareInAlliance);
+	public static SM_QUEST_ACTION shareOffer(int questId, int sharerId, boolean shareInAlliance) {
+		return new SM_QUEST_ACTION(ActionType.SHARE, questId, 0, 0, sharerId, shareInAlliance);
 	}
 
 	/**
@@ -106,10 +100,7 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		QuestTemplate questTemplate = DataManager.QUEST_DATA.getQuestById(questId);
-		if (questTemplate != null && questTemplate.getExtraCategory() != QuestExtraCategory.NONE)
-			return;
-		writeC(actionType.getId());
+		writeC(actionType.id);
 		writeD(questId);
 		switch (actionType) {
 			case ADD:
@@ -140,7 +131,7 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 		}
 	}
 
-	public enum ActionType {
+	private enum ActionType {
 		ADD(1),
 		UPDATE(2),
 		ABANDON(3),
@@ -152,10 +143,6 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 
 		ActionType(int id) {
 			this.id = id;
-		}
-
-		int getId() {
-			return id;
 		}
 	}
 }

@@ -10,7 +10,6 @@ import com.aionemu.gameserver.model.gameobjects.player.npcFaction.NpcFaction;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_COMPLETED_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
@@ -121,7 +120,7 @@ public class Quest extends AdminCommand {
 		qs.setStatus(QuestStatus.START);
 		qs.setQuestVar(0);
 		qs.setRewardGroup(null);
-		PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(target, SM_QUEST_ACTION.update(qs));
 		sendInfo(admin, "Reset " + ChatUtil.quest(questId) + " for " + name(target) + ".");
 	}
 
@@ -185,7 +184,7 @@ public class Quest extends AdminCommand {
 		if (qs.getStatus() == QuestStatus.COMPLETE)
 			QuestEngine.getInstance().sendCompletedQuests(target); // rewrite completed quest list
 		else
-			PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(ActionType.ABANDON, qs));
+			PacketSendUtility.sendPacket(target, SM_QUEST_ACTION.abandon(qs.getQuestId()));
 		target.getController().updateNearbyQuests();
 		sendInfo(admin, "Deleted " + ChatUtil.quest(questId) + " (was " + qs.getStatus() + ") for " + name(target) + ".");
 	}
@@ -220,13 +219,13 @@ public class Quest extends AdminCommand {
 			return;
 		}
 		QuestState qs = target.getQuestStateList().getQuestState(questId);
-		ActionType actionType;
+		boolean addToJournal;
 		if (qs == null) { // player doesn't have that quest
-			actionType = ActionType.ADD;
+			addToJournal = true;
 			qs = new QuestState(questId, status);
 			target.getQuestStateList().addQuest(questId, qs);
 		} else {
-			actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
+			addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 			qs.setStatus(status);
 		}
 		if (status == QuestStatus.COMPLETE) {
@@ -240,10 +239,10 @@ public class Quest extends AdminCommand {
 			else
 				qs.setQuestVarById(varNum, var);
 		}
-		if (actionType == ActionType.ADD && status == QuestStatus.COMPLETE)
+		if (addToJournal && status == QuestStatus.COMPLETE)
 			PacketSendUtility.sendPacket(target, new SM_QUEST_COMPLETED_LIST(1, Arrays.asList(qs)));
 		else
-			PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(actionType, qs));
+			PacketSendUtility.sendPacket(target, addToJournal ? SM_QUEST_ACTION.add(qs) : SM_QUEST_ACTION.update(qs));
 		target.getController().updateNearbyQuests();
 		sendInfo(admin, "Set quest status of " + ChatUtil.quest(questId) + " for " + name(target) + ".");
 	}
@@ -259,7 +258,7 @@ public class Quest extends AdminCommand {
 			return;
 		}
 		qs.setFlags(flags);
-		PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(target, SM_QUEST_ACTION.update(qs));
 		sendInfo(admin, "Set " + name(target) + "'s quest flags to " + flags + ".");
 	}
 

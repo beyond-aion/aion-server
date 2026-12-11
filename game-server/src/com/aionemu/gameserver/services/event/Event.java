@@ -26,7 +26,6 @@ import com.aionemu.gameserver.model.templates.spawns.Spawn;
 import com.aionemu.gameserver.model.templates.spawns.SpawnMap;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
@@ -231,16 +230,16 @@ public class Event {
 				if (qs == null) {
 					qs = new QuestState(startableQuestId, QuestStatus.START);
 					player.getQuestStateList().addQuest(startableQuestId, qs);
-					PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.ADD, qs));
+					PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.add(qs));
 				} else if (qs.getStatus() != QuestStatus.START && qs.getCompleteCount() > 0 && eventTemplate.getStartDate() != null) {
 					LocalDateTime completeTime = ServerTime.atDate(qs.getLastCompleteTime()).toLocalDateTime();
 					if (eventTemplate.getStartDate().isAfter(completeTime)) { // quest was last completed on a previous event, reset & restart it
-						ActionType actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
+						boolean addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 						qs.setStatus(QuestStatus.START);
 						qs.setQuestVar(0);
 						qs.setCompleteCount(0);
 						qs.setRewardGroup(null);
-						PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(actionType, qs));
+						PacketSendUtility.sendPacket(player, addToJournal ? SM_QUEST_ACTION.add(qs) : SM_QUEST_ACTION.update(qs));
 					}
 				}
 			}

@@ -9,7 +9,6 @@ import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.questEngine.handlers.models.Monster;
 import com.aionemu.gameserver.questEngine.handlers.models.xmlQuest.operations.QuestOperations;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -51,7 +50,7 @@ public class OnKillEvent extends QuestEvent {
 				int var = qs.getQuestVarById(m.getVar());
 				if (var >= m.getStartVar() && var < m.getEndVar()) {
 					qs.setQuestVarById(m.getVar(), var + 1);
-					PacketSendUtility.sendPacket(env.getPlayer(), new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+					PacketSendUtility.sendPacket(env.getPlayer(), SM_QUEST_ACTION.update(qs));
 				}
 			}
 		}

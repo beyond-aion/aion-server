@@ -2,7 +2,6 @@ package playercommands;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.utils.ChatUtil;
@@ -53,7 +52,7 @@ public class Questrestart extends PlayerCommand {
 		qs.setQuestVar(0);
 		qs.setFlags(0);
 		qs.setRewardGroup(null);
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		sendInfo(player, "Quest " + ChatUtil.quest(id) + " was restarted.");
 	}
 }
