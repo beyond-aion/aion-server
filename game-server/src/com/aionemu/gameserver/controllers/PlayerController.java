@@ -42,7 +42,6 @@ import com.aionemu.gameserver.model.summons.UnsummonType;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
-import com.aionemu.gameserver.model.templates.housing.BuildingType;
 import com.aionemu.gameserver.model.templates.item.actions.RideAction;
 import com.aionemu.gameserver.model.templates.panels.SkillPanel;
 import com.aionemu.gameserver.model.templates.zone.ZoneType;
@@ -144,7 +143,7 @@ public class PlayerController extends CreatureController<Player> {
 		synchronized (registeredHouses) {
 			if (!registeredHouses.add(house))
 				return;
-			if (house.getBuilding().getType() == BuildingType.PERSONAL_INS) // a studio is announced with its building info, to visitors as well
+			if (house.isStudio()) // a studio is announced with its building info, to visitors as well
 				PacketSendUtility.sendPacket(player, new SM_HOUSE_UPDATE(house));
 			else
 				PacketSendUtility.sendPacket(player, new SM_HOUSE_RENDER(house));
@@ -174,7 +173,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.notSee(object, animation);
 		if (object instanceof House house) {
 			synchronized (registeredHouses) {
-				if (registeredHouses.remove(house) && getOwner().isSpawned())
+				if (registeredHouses.remove(house) && getOwner().isSpawned() && !house.isStudio())
 					PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_HOUSE(house.getAddress().getId()));
 			}
 			return;

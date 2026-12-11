@@ -8,7 +8,6 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.FlyState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.items.storage.StorageType;
-import com.aionemu.gameserver.model.templates.housing.BuildingType;
 import com.aionemu.gameserver.model.templates.windstreams.Location2D;
 import com.aionemu.gameserver.model.templates.windstreams.WindstreamTemplate;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
@@ -41,7 +40,7 @@ public class CM_LEVEL_READY extends AionClientPacket {
 	 * The own field house objects are only needed on maps with field houses, and the studio objects only by the owner inside the studio.
 	 */
 	private static boolean isOwnHouseObjectListSent(Player player, House activeHouse, WorldMapInstance instance) {
-		if (activeHouse.getBuilding().getType() == BuildingType.PERSONAL_INS)
+		if (activeHouse.isStudio())
 			return instance.isPersonal() && instance.getOwnerId() == player.getObjectId();
 		int mapId = instance.getMapId();
 		return mapId / 10_000_000 == 70 || mapId / 10_000_000 == 71 || mapId == 210040000 || mapId == 210050000 || mapId == 900030000
