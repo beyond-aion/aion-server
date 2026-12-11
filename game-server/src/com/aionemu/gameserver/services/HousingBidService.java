@@ -221,7 +221,7 @@ public class HousingBidService {
 			return false;
 		}
 		if (bidOffer > HouseBids.MAXIMUM_BID) {
-			AuditLogger.log(player, "tried to bid " + bidOffer + " kinah on " + bidHouse + ", above the sanity cap of " + HouseBids.MAXIMUM_BID);
+			AuditLogger.log(player, "tried to bid more kinah on " + bidHouse + " than the client allows: " + bidOffer);
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_HOUSING_CANT_BID_EXCESS_ACCOUNT());
 			return false;
 		}

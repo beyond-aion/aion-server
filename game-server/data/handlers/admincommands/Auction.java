@@ -75,6 +75,10 @@ public class Auction extends AdminCommand {
 			if (removedHouses == 0)
 				sendInfo(admin, isHouseAddress ? "The house is not for sale." : "No houses for sale in this zone.");
 		} else if (params[0].matches("\\d+")) {
+			if (params.length > 3) {
+				sendInfo(admin);
+				return;
+			}
 			int address = Integer.parseInt(params[0]);
 			House house = HousingService.getInstance().getHouseByAddress(address);
 			if (house == null) {
