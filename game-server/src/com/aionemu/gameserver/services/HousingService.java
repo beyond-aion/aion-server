@@ -120,24 +120,28 @@ public class HousingService {
 			house.setPlayerScripts(scripts);
 			if (studio && newOwnerId == 0) {
 				removeStudio(house);
-				notifyAboutOwnerChange(oldOwnerId, house.getAddress().getId(), false);
-				return true;
+			} else {
+				house.resetRegistry();
+				if (closeAuction)
+					house.setBids(null, false);
+				house.setOwnerId(newOwnerId);
+				house.setInactive(inactive);
+				house.setDoorState(doorState);
+				house.setShowOwnerName(true);
+				house.setSignNotice(null);
+				house.setAcquiredTime(acquiredTime);
+				house.setNextPay(null);
+				if (buildingChanged)
+					house.setBuilding(defaultBuilding);
+				house.setPersistentState(PersistentState.UPDATED);
+				if (studio)
+					studios.put(newOwnerId, house);
 			}
-			house.resetRegistry();
-			if (closeAuction)
-				house.setBids(null, false);
-			house.setOwnerId(newOwnerId);
-			house.setInactive(inactive);
-			house.setDoorState(doorState);
-			house.setShowOwnerName(true);
-			house.setSignNotice(null);
-			house.setAcquiredTime(acquiredTime);
-			house.setNextPay(null);
-			if (buildingChanged)
-				house.setBuilding(defaultBuilding);
-			house.setPersistentState(PersistentState.UPDATED);
-			if (studio)
-				studios.put(newOwnerId, house);
+		}
+		if (studio && newOwnerId == 0) {
+			house.getController().kickVisitors(null, true, true);
+			notifyAboutOwnerChange(oldOwnerId, house.getAddress().getId(), false);
+			return true;
 		}
 		House newHouseOfOldOwner = findInactiveHouse(oldOwnerId); // other house of seller that should get activated
 		if (newHouseOfOldOwner != null) {
@@ -147,7 +151,6 @@ public class HousingService {
 			newHouseOfOldOwner.getController().updateAppearance();
 		}
 		if (previousStudio != null) {
-			previousStudio.getController().updateHouseNpcs();
 			previousStudio.getController().kickVisitors(null, true, true);
 			notifyAboutOwnerChange(newOwnerId, previousStudio.getAddress().getId(), false);
 		}
