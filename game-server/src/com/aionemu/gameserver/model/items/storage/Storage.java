@@ -325,8 +325,7 @@ public abstract class Storage implements IStorage {
 	public Item sellForRepurchase(Player seller, Item item, long count, long reward) {
 		Item sold;
 		boolean wholeStack;
-		Item previousKinah;
-		long oldBalance;
+		KinahCredit kinahCredit;
 		synchronized (this) {
 			long oldCount = item.getItemCount();
 			if (count <= 0 || reward < 0 || getItemByObjId(item.getObjectId()) != item || count > oldCount)
@@ -341,17 +340,15 @@ public abstract class Storage implements IStorage {
 				item.setItemCount(oldCount - count);
 			}
 			sold.setItemLocation(StorageType.REPURCHASE.getId());
-			previousKinah = kinahItem;
-			oldBalance = getKinah();
-			creditKinahLocked(reward);
+			kinahCredit = creditKinahLocked(reward);
 			List<Item> changedItems = new ArrayList<>(3);
 			changedItems.add(sold);
 			if (!wholeStack)
 				changedItems.add(item);
-			if (kinahItem != null)
-				changedItems.add(kinahItem);
+			if (kinahCredit.touched())
+				changedItems.add(kinahCredit.item());
 			if (!InventoryDAO.storeAtomically(changedItems, seller.getObjectId())) {
-				restoreKinahLocked(previousKinah, oldBalance);
+				restoreKinahLocked(kinahCredit);
 				if (wholeStack)
 					putLocked(sold);
 				else {
@@ -368,7 +365,7 @@ public abstract class Storage implements IStorage {
 			onMovedOut(sold, seller, ItemDeleteType.SELL);
 		else
 			ItemPacketService.sendItemPacket(seller, storageType, item, ItemUpdateType.DEC_ITEM_USE);
-		notifyKinahChange(seller, previousKinah, oldBalance, ItemUpdateType.INC_KINAH_SELL);
+		notifyKinahChange(seller, kinahCredit, ItemUpdateType.INC_KINAH_SELL);
 		return sold;
 	}
 
@@ -453,7 +450,7 @@ public abstract class Storage implements IStorage {
 		destination.notifyStoreStacks(buyer, sale.updatedStacks());
 		if (sale.delivered() != null)
 			destination.onAdded(sale.delivered(), ItemAddType.ITEM_COLLECT, buyer);
-		source.notifyKinahChange(seller, sale.previousKinah(), sale.oldBalance(), ItemUpdateType.INC_KINAH_COLLECT);
+		source.notifyKinahChange(seller, sale.kinahCredit(), ItemUpdateType.INC_KINAH_COLLECT);
 		if (price > 0)
 			ItemPacketService.sendItemPacket(buyer, destination.storageType, destination.getKinahItem(), ItemUpdateType.DEC_KINAH_BUY);
 		return true;
@@ -465,7 +462,12 @@ public abstract class Storage implements IStorage {
 	 * @param deleted
 	 *          Its database row was deleted too: the buyer got the count on his own stacks instead of the item itself.
 	 */
-	private record PrivateSale(Item delivered, List<Item> updatedStacks, boolean removed, boolean deleted, Item previousKinah, long oldBalance) {
+	private record PrivateSale(Item delivered, List<Item> updatedStacks, boolean removed, boolean deleted, KinahCredit kinahCredit) {}
+
+	private record KinahCredit(Item item, long previousBalance, boolean created, boolean changed) {
+		boolean touched() {
+			return created || changed;
+		}
 	}
 
 	private PrivateSale storePrivateSale(Player seller, Player buyer, Item item, long count, long price) {
@@ -506,17 +508,16 @@ public abstract class Storage implements IStorage {
 			delivered.setEquipmentSlot(ItemStorage.FIRST_AVAILABLE_SLOT);
 			buyerItems.add(delivered);
 		}
-		Item previousKinah = kinahItem;
-		long sellerBalance = getKinah();
+		KinahCredit kinahCredit = creditKinahLocked(price);
+		if (kinahCredit.touched())
+			sellerItems.add(kinahCredit.item());
 		Item payment = destination.kinahItem;
 		if (price > 0) {
-			creditKinahLocked(price);
-			sellerItems.add(kinahItem);
 			payment.setItemCount(buyerBalance - price);
 			buyerItems.add(payment);
 		}
 		if (!InventoryDAO.storePrivateStoreSale(buyerItems, buyer.getObjectId(), sellerItems, seller.getObjectId())) {
-			restoreKinahLocked(previousKinah, sellerBalance);
+			restoreKinahLocked(kinahCredit);
 			destination.restoreKinahLocked(payment, buyerBalance);
 			if (stackSale) {
 				if (removed) {
@@ -543,7 +544,7 @@ public abstract class Storage implements IStorage {
 			destination.itemStorage.putItem(delivered);
 			ExpireTimerTask.getInstance().registerExpirable(delivered, buyer);
 		}
-		return new PrivateSale(delivered, List.copyOf(changedStacks.keySet()), removed, stackSale && removed, previousKinah, sellerBalance);
+		return new PrivateSale(delivered, List.copyOf(changedStacks.keySet()), removed, stackSale && removed, kinahCredit);
 	}
 
 	private long mergeStoreStackLocked(Item item, long count, Map<Item, Long> changedStacks) {
@@ -564,15 +565,21 @@ public abstract class Storage implements IStorage {
 			ItemPacketService.sendItemPacket(buyer, storageType, stack, ItemUpdateType.INC_ITEM_COLLECT);
 	}
 
-	private void creditKinahLocked(long amount) {
+	private KinahCredit creditKinahLocked(long amount) {
 		if (amount <= 0)
-			return;
-		if (kinahItem == null)
+			return new KinahCredit(kinahItem, getKinah(), false, false);
+		boolean created = kinahItem == null;
+		if (created)
 			putLocked(ItemFactory.newItem(ItemId.KINAH, 0));
 		long balance = kinahItem.getItemCount();
 		long available = Math.max(0, kinahItem.getItemTemplate().getMaxStackCount() - balance);
 		if (available > 0)
 			kinahItem.setItemCount(balance + Math.min(amount, available));
+		return new KinahCredit(kinahItem, balance, created, available > 0);
+	}
+
+	private void restoreKinahLocked(KinahCredit credit) {
+		restoreKinahLocked(credit.created() ? null : credit.item(), credit.previousBalance());
 	}
 
 	private void restoreKinahLocked(Item previousKinah, long previousBalance) {
@@ -583,13 +590,13 @@ public abstract class Storage implements IStorage {
 			previousKinah.setItemCount(previousBalance);
 	}
 
-	private void notifyKinahChange(Player player, Item previousKinah, long previousBalance, ItemUpdateType updateType) {
-		Item kinah = getKinahItem();
-		if (kinah == null || kinah.getItemCount() == previousBalance)
+	private void notifyKinahChange(Player player, KinahCredit credit, ItemUpdateType updateType) {
+		if (credit.item() == null)
 			return;
-		if (previousKinah == null)
-			onAdded(kinah, ItemAddType.ITEM_COLLECT, player);
-		ItemPacketService.sendItemPacket(player, storageType, kinah, updateType);
+		if (credit.created())
+			onAdded(credit.item(), ItemAddType.ITEM_COLLECT, player);
+		if (credit.changed())
+			ItemPacketService.sendItemPacket(player, storageType, credit.item(), updateType);
 	}
 
 	boolean decreaseByItemId(int itemId, long count, Player actor) {
