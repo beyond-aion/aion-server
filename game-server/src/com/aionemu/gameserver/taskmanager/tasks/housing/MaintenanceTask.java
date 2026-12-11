@@ -58,7 +58,9 @@ public class MaintenanceTask extends AbstractCronTask {
 			String ownerName = house.getOwnerName();
 			long compensationKinah = 0;
 			Date impoundDate = calculateImpoundDate(house.getNextPay());
-			if (impoundDate.getTime() <= System.currentTimeMillis() && putHouseToAuction(house, pcd)) {
+			if (impoundDate.getTime() <= System.currentTimeMillis()) {
+				if (!putHouseToAuction(house, pcd))
+					continue;
 				// return 90% of the house cost (https://aion.fandom.com/wiki/Housing)
 				compensationKinah = (long) (house.getDefaultAuctionPrice() * 0.9f);
 			}
