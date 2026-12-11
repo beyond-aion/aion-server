@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.dao.InventoryDAO;
+import com.aionemu.gameserver.dao.ItemStoneListDAO;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
@@ -437,6 +438,8 @@ public abstract class Storage implements IStorage {
 						sale = source.storePrivateSale(seller, buyer, item, count, price);
 					}
 				}
+				if (sale != null && sale.delivered() == item)
+					ItemStoneListDAO.save(List.of(item));
 			}
 		}
 		if (sale == null)
@@ -495,8 +498,7 @@ public abstract class Storage implements IStorage {
 			else
 				item.setItemCount(oldCount - count);
 			sellerItems.add(item);
-		}
-		if (oldPackCount > 0)
+		} else if (oldPackCount > 0)
 			item.setPackCount(oldPackCount - 1);
 		List<Item> buyerItems = new ArrayList<>(changedStacks.keySet());
 		if (delivered != null) {
@@ -516,7 +518,6 @@ public abstract class Storage implements IStorage {
 		if (!InventoryDAO.storePrivateStoreSale(buyerItems, buyer.getObjectId(), sellerItems, seller.getObjectId())) {
 			restoreKinahLocked(previousKinah, sellerBalance);
 			destination.restoreKinahLocked(payment, buyerBalance);
-			item.setPackCount(oldPackCount);
 			if (stackSale) {
 				if (removed) {
 					item.setPersistentState(oldState);
@@ -527,6 +528,7 @@ public abstract class Storage implements IStorage {
 				if (delivered != null)
 					IDFactory.getInstance().releaseId(delivered.getObjectId());
 			} else {
+				item.setPackCount(oldPackCount);
 				item.setEquipmentSlot(oldSlot);
 				putLocked(item);
 			}
