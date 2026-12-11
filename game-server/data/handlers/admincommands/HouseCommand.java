@@ -11,6 +11,7 @@ import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.templates.housing.HouseType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.HousingService;
+import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.services.player.PlayerService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.ChatUtil;
@@ -37,14 +38,13 @@ public class HouseCommand extends AdminCommand {
 		if (params.length >= 1 && "list".equalsIgnoreCase(params[0])) {
 			listHouses(admin);
 		} else if (params.length >= 2 && "own".equalsIgnoreCase(params[0])) {
-			acquireHouse(admin, getHouse(params[1]));
+			acquireHouse(admin, getHouse(admin, params[1], false));
 		} else if (params.length >= 2 && "revoke".equalsIgnoreCase(params[0])) {
-			revokeOwnership(admin, getHouse(params[1]));
+			revokeOwnership(admin, getHouse(admin, params[1], false));
 		} else if (params.length >= 2 && "tp".equalsIgnoreCase(params[0])) {
-			House house = getHouse(params[1]);
-			TeleportService.teleportTo(admin, house.getWorldMapInstance(), house.getX(), house.getY(), house.getZ(), house.getTeleportHeading());
+			teleportToHouse(admin, getHouse(admin, params[1], true));
 		} else if (params.length >= 2 && "reloadscripts".equalsIgnoreCase(params[0])) {
-			reloadPlayerScripts(admin, getHouse(params[1]));
+			reloadPlayerScripts(admin, getHouse(admin, params[1], true));
 		} else {
 			sendInfo(admin);
 		}
@@ -89,9 +89,17 @@ public class HouseCommand extends AdminCommand {
 			.collect(Collectors.groupingBy(House::getHouseType, LinkedHashMap::new, Collectors.toList()));
 	}
 
-	private House getHouse(String param) {
+	private House getHouse(Player admin, String param, boolean allowOwnStudio) {
 		int address = Integer.parseInt(param);
-		return Objects.requireNonNull(HousingService.getInstance().getHouseByAddress(address), "Invalid address.");
+		House house = HousingService.getInstance().getHouseByAddress(address);
+		if (house != null)
+			return house;
+		if (allowOwnStudio) {
+			House studio = HousingService.getInstance().getPlayerStudio(admin.getObjectId());
+			if (studio != null && studio.getAddress().getId() == address)
+				return studio;
+		}
+		throw new IllegalArgumentException("No house" + (allowOwnStudio ? " or studio" : "") + " with address " + address + ".");
 	}
 
 	private void acquireHouse(Player admin, House house) {
@@ -109,11 +117,10 @@ public class HouseCommand extends AdminCommand {
 			sendInfo(admin, name(target) + " must sell his old house which is currently in grace time first!");
 			return;
 		}
-		House studio = HousingService.getInstance().getPlayerStudio(target.getObjectId());
-		if (studio != null)
-			HousingService.getInstance().changeOwner(studio, 0);
-		HousingService.getInstance().changeOwner(house, target.getObjectId());
-		sendInfo(admin, "House " + house.getName() + " is now owned by " + name(target));
+		if (HousingService.getInstance().changeOwner(house, target.getObjectId()))
+			sendInfo(admin, "House " + house.getName() + " is now owned by " + name(target));
+		else
+			sendInfo(admin, "Could not change house ownership.");
 	}
 
 	private void revokeOwnership(Player admin, House house) {
@@ -122,8 +129,15 @@ public class HouseCommand extends AdminCommand {
 			sendInfo(admin, "House has no owner.");
 			return;
 		}
-		HousingService.getInstance().changeOwner(house, 0);
-		sendInfo(admin, "Ownership of house " + house.getAddress().getId() + " was revoked from " + PlayerService.getPlayerName(ownerId));
+		if (HousingService.getInstance().changeOwner(house, 0))
+			sendInfo(admin, "Ownership of house " + house.getAddress().getId() + " was revoked from " + PlayerService.getPlayerName(ownerId));
+		else
+			sendInfo(admin, "Could not revoke house ownership.");
+	}
+
+	private void teleportToHouse(Player admin, House house) {
+		TeleportService.teleportTo(admin, InstanceService.getOrCreateHouseInstance(house), house.getX(), house.getY(), house.getZ(),
+			house.getTeleportHeading());
 	}
 
 	private void reloadPlayerScripts(Player admin, House house) {
