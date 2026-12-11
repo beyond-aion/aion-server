@@ -15,11 +15,6 @@ public class Title implements Expirable {
 	private int id;
 	private int expireTime;
 
-	/**
-	 * @param template
-	 * @param id
-	 * @param expireTime
-	 */
 	public Title(TitleTemplate template, int id, int expireTime) {
 		this.template = template;
 		this.id = id;

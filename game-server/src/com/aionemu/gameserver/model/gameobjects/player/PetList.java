@@ -35,10 +35,6 @@ public class PetList {
 		return pets.values();
 	}
 
-	/**
-	 * @param petId
-	 * @return
-	 */
 	public PetCommonData getPet(int petId) {
 		return pets.get(petId);
 	}

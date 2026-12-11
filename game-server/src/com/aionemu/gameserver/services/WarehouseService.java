@@ -119,7 +119,6 @@ public class WarehouseService {
 	/**
 	 * Sends correctly warehouse packets
 	 *
-	 * @param player
 	 */
 	public static void sendWarehouseInfo(Player player, boolean sendAccountWh) {
 		List<Item> items = player.getStorage(StorageType.REGULAR_WAREHOUSE.getId()).getItems();

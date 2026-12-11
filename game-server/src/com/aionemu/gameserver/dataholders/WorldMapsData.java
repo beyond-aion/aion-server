@@ -12,7 +12,7 @@ import jakarta.xml.bind.annotation.*;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 
 /**
- * Object of this class is containing <tt>WorldMapTemplate</tt> objects for all world maps. World maps are defined in data/static_data/world_maps.xml
+ * Object of this class is containing <code>WorldMapTemplate</code> objects for all world maps. World maps are defined in data/static_data/world_maps.xml
  * file.
  * 
  * @author Luno

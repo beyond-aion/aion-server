@@ -109,7 +109,6 @@ public final class Ray implements Cloneable, Collidable {
 	 *          storage vector - if null, no intersection is calc'd
 	 * @param doPlanar
 	 *          true if we are calcing planar results.
-	 * @param quad
 	 * @return true if ray intersects triangle
 	 */
 	private boolean intersects(Vector3f v0, Vector3f v1, Vector3f v2, Vector3f store, boolean doPlanar, boolean quad) {
@@ -309,7 +308,6 @@ public final class Ray implements Cloneable, Collidable {
 	 * a line with length <code>
 	 * limit</code>.
 	 * 
-	 * @return
 	 */
 	public float getLimit() {
 		return limit;

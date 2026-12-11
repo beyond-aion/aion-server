@@ -53,7 +53,6 @@ public class PlayerAccountData {
 	/**
 	 * Sets deletion date.
 	 * 
-	 * @param deletionDate
 	 */
 	public void setDeletionDate(Timestamp deletionDate) {
 		this.deletionDate = deletionDate;

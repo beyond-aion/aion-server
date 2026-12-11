@@ -5,7 +5,7 @@ import jakarta.xml.bind.annotation.XmlType;
 
 /**
  * @author Rolandas
- * @see client_housing_object_place_tag.xml</tt>
+ * @see client_housing_object_place_tag.xml
  */
 @XmlType(name = "LimitType")
 @XmlEnum

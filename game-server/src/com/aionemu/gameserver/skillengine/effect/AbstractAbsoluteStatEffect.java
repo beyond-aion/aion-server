@@ -23,10 +23,6 @@ public abstract class AbstractAbsoluteStatEffect extends BufEffect {
 	@XmlAttribute(name = "statsetid")
 	private int statSetId;
 
-	/**
-	 * @param effect
-	 * @return
-	 */
 	@Override
 	protected List<IStatFunction> getModifiers(Effect effect) {
 		List<IStatFunction> modifiers = new ArrayList<>();

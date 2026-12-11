@@ -77,7 +77,6 @@ public abstract class BoundingVolume implements Collidable {
 	 * 
 	 * @param volume
 	 *          the volume to combine.
-	 * @return this
 	 */
 	public abstract BoundingVolume mergeLocal(BoundingVolume volume);
 
@@ -113,7 +112,6 @@ public abstract class BoundingVolume implements Collidable {
 	 * 
 	 * @param point
 	 *          The point to get the distance to
-	 * @return distance
 	 */
 	public abstract float distanceToEdge(Vector3f point);
 

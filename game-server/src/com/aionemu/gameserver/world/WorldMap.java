@@ -85,7 +85,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 	/**
 	 * Remove WorldMapInstance by instanceId.
 	 * 
-	 * @param instanceId
 	 */
 	public void removeWorldMapInstance(int instanceId) {
 		// instanceId is a count, some code still uses 0 for the default instance
@@ -97,8 +96,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 	/**
 	 * Add instance to map
 	 * 
-	 * @param instanceId
-	 * @param instance
 	 */
 	public void addInstance(int instanceId, WorldMapInstance instance) {
 		// instanceId is a count, some code still uses 0 for the default instance
@@ -121,7 +118,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 	/**
 	 * Whether this world map is instance type
 	 * 
-	 * @return
 	 */
 	public boolean isInstanceType() {
 		return worldMapTemplate.isInstance();

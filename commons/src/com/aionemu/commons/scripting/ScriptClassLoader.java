@@ -117,7 +117,6 @@ public abstract class ScriptClassLoader extends URLClassLoader {
 	 *
 	 * @param className
 	 *          class name
-	 * @return bytecode
 	 */
 	public abstract byte[] getByteCode(String className);
 

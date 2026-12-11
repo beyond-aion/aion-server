@@ -38,10 +38,6 @@ public class WeaponCondition extends Condition {
 		return isValidWeapon(stat.getOwner());
 	}
 
-	/**
-	 * @param creature
-	 * @return
-	 */
 	private boolean isValidWeapon(Creature creature) {
 		if (creature instanceof Player) {
 			Player player = (Player) creature;

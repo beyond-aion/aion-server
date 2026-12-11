@@ -266,7 +266,6 @@ public class Player extends Creature {
 	/**
 	 * Set connection of this player.
 	 * 
-	 * @param clientConnection
 	 */
 	public void setClientConnection(AionConnection clientConnection) {
 		this.clientConnection = clientConnection;
@@ -308,7 +307,6 @@ public class Player extends Creature {
 	/**
 	 * Gets this players Friend List
 	 * 
-	 * @return FriendList
 	 */
 	public FriendList getFriendList() {
 		return friendList;
@@ -326,7 +324,6 @@ public class Player extends Creature {
 	/**
 	 * Sets whether this player is looking for a group
 	 * 
-	 * @param lookingForGroup
 	 */
 	public void setLookingForGroup(boolean lookingForGroup) {
 		this.lookingForGroup = lookingForGroup;
@@ -400,9 +397,8 @@ public class Player extends Creature {
 
 	/**
 	 * Sets this players friend list. <br />
-	 * Remember to send the player the <tt>SM_FRIEND_LIST</tt> packet.
+	 * Remember to send the player the <code>SM_FRIEND_LIST</code> packet.
 	 * 
-	 * @param list
 	 */
 	public void setFriendList(FriendList list) {
 		this.friendList = list;
@@ -433,7 +429,6 @@ public class Player extends Creature {
 	/**
 	 * Gets the ResponseRequester for this player
 	 * 
-	 * @return ResponseRequester
 	 */
 	public ResponseRequester getResponseRequester() {
 		return requester;
@@ -704,9 +699,6 @@ public class Player extends Creature {
 		getWarehouse().setLimit(StorageType.REGULAR_WAREHOUSE.getLimit() + (getWarehouseExpansions() * getWarehouse().getRowLength()));
 	}
 
-	/**
-	 * @return regularWarehouse
-	 */
 	public Storage getWarehouse() {
 		return regularWarehouse;
 	}
@@ -733,7 +725,6 @@ public class Player extends Creature {
 	/**
 	 * CreatureState is unreliable for players returns true if player is flying or gliding
 	 * 
-	 * @return boolean
 	 */
 	@Override
 	public boolean isFlying() {
@@ -743,7 +734,6 @@ public class Player extends Creature {
 	/**
 	 * CreatureState is unreliable for players returns true if player is flying
 	 * 
-	 * @return boolean
 	 */
 	@Override
 	public boolean isInFlyingState() {
@@ -842,7 +832,6 @@ public class Player extends Creature {
 	}
 
 	/**
-	 * @param accessLevel
 	 * @return True if the player has the specified access level or higher
 	 */
 	public boolean hasAccess(byte accessLevel) {
@@ -875,8 +864,6 @@ public class Player extends Creature {
 	 * - duel partner<br>
 	 * - in pvp zone
 	 * 
-	 * @param enemy
-	 * @return
 	 */
 	@Override
 	public boolean isEnemyFrom(Player enemy) {
@@ -1159,8 +1146,6 @@ public class Player extends Creature {
 	/**
 	 * Quest completion
 	 * 
-	 * @param questId
-	 * @return
 	 */
 	public boolean isCompleteQuest(int questId) {
 		QuestState qs = getQuestStateList().getQuestState(questId);
@@ -1413,7 +1398,6 @@ public class Player extends Creature {
 	/**
 	 * Stone Use Order determined by highest inventory slot. :( If player has two types, wrong one might be used.
 	 *
-	 * @return selfRezItem
 	 */
 	public Item getSelfRezStone() {
 		Item item;

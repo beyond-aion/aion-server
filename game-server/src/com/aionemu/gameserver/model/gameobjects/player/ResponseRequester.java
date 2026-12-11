@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
 /**
- * Manages the asking of and responding to <tt>SM_QUESTION_WINDOW</tt>
+ * Manages the asking of and responding to <code>SM_QUESTION_WINDOW</code>
  * 
  * @author Ben
  */

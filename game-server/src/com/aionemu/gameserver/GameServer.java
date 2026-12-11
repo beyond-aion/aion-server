@@ -58,7 +58,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneService;
 
 /**
- * <tt>GameServer</tt> is the main class of the application and represents the whole game server.<br>
+ * <code>GameServer</code> is the main class of the application and represents the whole game server.<br>
  * This class is also an entry point with main() method.
  * 
  * @author -Nemesiss-, SoulKeeper, cura, Neon

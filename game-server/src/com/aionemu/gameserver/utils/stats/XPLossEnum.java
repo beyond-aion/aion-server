@@ -34,11 +34,6 @@ public enum XPLossEnum {
 		return param;
 	}
 
-	/**
-	 * @param level
-	 * @param expNeed
-	 * @return long
-	 */
 	public static long getExpLoss(int level, long expNeed) {
 		if (level < 6)
 			return 0;

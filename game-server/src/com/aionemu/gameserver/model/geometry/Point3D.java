@@ -165,7 +165,6 @@ public class Point3D implements Cloneable, Serializable {
 	 * return result;
 	 * </pre>
 	 * 
-	 * @return hashcode
 	 */
 	@Override
 	public int hashCode() {

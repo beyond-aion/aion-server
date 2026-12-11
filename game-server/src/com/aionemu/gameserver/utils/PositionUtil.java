@@ -114,7 +114,6 @@ public class PositionUtil {
 	}
 
 	/**
-	 * @param clientHeading
 	 * @return Angle in degrees
 	 */
 	public static float convertHeadingToAngle(byte clientHeading) {
@@ -124,7 +123,6 @@ public class PositionUtil {
 	/**
 	 * @param float
 	 *          - angle in degrees
-	 * @return clientHeading
 	 */
 	public static byte convertAngleToHeading(float angle) {
 		return (byte) (angle / 3);

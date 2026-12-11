@@ -3,7 +3,7 @@ package com.aionemu.gameserver.model.gameobjects.player;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 
 /**
- * Implemented by handlers of <tt>CM_QUESTION_RESPONSE</tt> responses
+ * Implemented by handlers of <code>CM_QUESTION_RESPONSE</code> responses
  * 
  * @author Ben, Lyahim
  */

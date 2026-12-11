@@ -192,10 +192,6 @@ public class BlowfishCipher {
 		}
 	}
 
-	/**
-	 * @param b
-	 * @param sBox
-	 */
 	private void initSBox(ByteBuf b, int[] sBox) {
 		for (int j = 0; j < 256; j += 2) {
 			cipher(b, 0, 8);
@@ -271,8 +267,6 @@ public class BlowfishCipher {
 	/**
 	 * The round (Feistel) function of Blowfish cipher
 	 * 
-	 * @param x
-	 * @return y
 	 */
 	private int F(int x) {
 		int a, b, c, d;

@@ -42,7 +42,6 @@ public class FriendList implements Iterable<Friend> {
 	 * 
 	 * @param objId
 	 *          objId of friend
-	 * @return Friend
 	 */
 	public Friend getFriend(int objId) {
 		return friends.get(objId);
@@ -59,9 +58,8 @@ public class FriendList implements Iterable<Friend> {
 
 	/**
 	 * Adds the given friend to the list<br />
-	 * To add a friend in the database, see <tt>PlayerService</tt>
+	 * To add a friend in the database, see <code>PlayerService</code>
 	 * 
-	 * @param friend
 	 */
 	public void addFriend(Friend friend) {
 		friends.put(friend.getObjectId(), friend);
@@ -89,7 +87,6 @@ public class FriendList implements Iterable<Friend> {
 	 * <li>Note: You should use requestDel to delete from both lists</li>
 	 * </ul>
 	 * 
-	 * @param friend
 	 */
 	public void delFriend(int friendOid) {
 		friends.remove(friendOid);
@@ -102,7 +99,6 @@ public class FriendList implements Iterable<Friend> {
 	/**
 	 * Gets players status
 	 * 
-	 * @return Status
 	 */
 	public Status getStatus() {
 		return status;
@@ -114,7 +110,6 @@ public class FriendList implements Iterable<Friend> {
 	 * <li>Note: Does not update friends</li>
 	 * </ul>
 	 * 
-	 * @param status
 	 */
 	public void setStatus(Status status, PlayerCommonData pcd) {
 		Status previousStatus = this.status;
@@ -174,7 +169,6 @@ public class FriendList implements Iterable<Friend> {
 		 * 
 		 * @param value
 		 *          range 0-3
-		 * @return Status
 		 */
 		public static Status getByValue(byte value) {
 			for (Status stat : values())

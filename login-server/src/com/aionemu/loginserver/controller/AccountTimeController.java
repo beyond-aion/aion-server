@@ -18,7 +18,6 @@ public class AccountTimeController {
 	 * Update account time when character logins. The following field are being updated: - LastLoginTime (set to CurrentTime) - RestTime (set to
 	 * (RestTime + (CurrentTime-LastLoginTime - SessionDuration))
 	 * 
-	 * @param account
 	 */
 	public static void updateOnLogin(Account account) {
 		AccountTime accountTime = account.getAccountTime();
@@ -49,7 +48,6 @@ public class AccountTimeController {
 	 * Update account time when character logouts. The following field are being updated: - SessionTime (set to CurrentTime - LastLoginTime) -
 	 * AccumulatedOnlineTime (set to AccumulatedOnlineTime + SessionTime)
 	 * 
-	 * @param account
 	 */
 	public static void updateOnLogout(Account account) {
 		AccountTime accountTime = account.getAccountTime();
@@ -64,7 +62,6 @@ public class AccountTimeController {
 	/**
 	 * Checks if account is already expired or not
 	 * 
-	 * @param account
 	 * @return true, if account is expired, false otherwise
 	 */
 	public static boolean isAccountExpired(Account account) {
@@ -75,7 +72,6 @@ public class AccountTimeController {
 	/**
 	 * Checks if account is restricted by penalty or not
 	 * 
-	 * @param account
 	 * @return true, is penalty is active, false otherwise
 	 */
 	public static boolean isAccountPenaltyActive(Account account) {
@@ -90,7 +86,6 @@ public class AccountTimeController {
 	 * 
 	 * @param millis
 	 *          time in ms
-	 * @return days
 	 */
 	public static int getDays(long millis) {
 		return (int) (millis / 1000 / 3600 / 24);

@@ -178,9 +178,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return itemTemplate.getName();
 	}
 
-	/**
-	 * @return itemCreator
-	 */
 	public String getItemCreator() {
 		return itemCreator == null ? "" : itemCreator;
 	}
@@ -316,7 +313,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	 * This method should be called ONLY from Storage class In all other ways it is not guaranteed to be udpated in a regular update service It is
 	 * allowed to use this method for newly created items which are not yet in any storage
 	 *
-	 * @param count
 	 */
 	public long increaseItemCount(long count) {
 		if (count <= 0) {
@@ -335,7 +331,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	 * This method should be called ONLY from Storage class In all other ways it is not guaranteed to be udpated in a regular update service It is
 	 * allowed to use this method for newly created items which are not yet in any storage
 	 *
-	 * @param count
 	 */
 	public long decreaseItemCount(long count) {
 		if (count <= 0) {
@@ -434,7 +429,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	/**
 	 * Check manastones without initialization
 	 *
-	 * @return
 	 */
 	public boolean hasManaStones() {
 		return manaStones != null && manaStones.size() > 0;
@@ -443,7 +437,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	/**
 	 * Check fusionstones without initialization
 	 *
-	 * @return
 	 */
 	public boolean hasFusionStones() {
 		return fusionStones != null && fusionStones.size() > 0;

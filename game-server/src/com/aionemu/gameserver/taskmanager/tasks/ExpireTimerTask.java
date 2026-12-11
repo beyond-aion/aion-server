@@ -17,9 +17,6 @@ public class ExpireTimerTask extends AbstractPeriodicTaskManager {
 
 	private final Map<Expirable, Player> expirables = new ConcurrentHashMap<>();
 
-	/**
-	 * @param period
-	 */
 	public ExpireTimerTask() {
 		super(1000);
 	}

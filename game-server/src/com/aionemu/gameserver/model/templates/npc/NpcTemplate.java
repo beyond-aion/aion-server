@@ -262,7 +262,6 @@ public class NpcTemplate extends CreatureTemplate {
 	}
 
 	/**
-	 * @param action
 	 * @return True if the npc supports this function/action.
 	 */
 	public boolean supportsAction(int dialogActionId) {

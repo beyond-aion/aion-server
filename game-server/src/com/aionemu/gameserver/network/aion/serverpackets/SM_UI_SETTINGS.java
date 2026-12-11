@@ -12,7 +12,7 @@ public class SM_UI_SETTINGS extends AionServerPacket {
 	private int type;
 
 	/**
-	 * Constructs new <tt>SM_CHARACTER_UI </tt> packet
+	 * Constructs new <code>SM_CHARACTER_UI </code> packet
 	 */
 	public SM_UI_SETTINGS(byte[] data, int type) {
 		this.data = data;

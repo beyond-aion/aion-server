@@ -33,7 +33,7 @@ public class SM_MESSAGE extends AionServerPacket {
 	public static final int MESSAGE_SIZE_LIMIT = 1022;
 
 	/**
-	 * ID of the object that is saying something or <tt>null</tt>.
+	 * ID of the object that is saying something or <code>null</code>.
 	 */
 	private int senderObjectId;
 
@@ -67,7 +67,7 @@ public class SM_MESSAGE extends AionServerPacket {
 	private float z;
 
 	/**
-	 * Constructs new <tt>SM_MESSAGE</tt> packet.
+	 * Constructs new <code>SM_MESSAGE</code> packet.
 	 * 
 	 * @param sender
 	 *          player who sent the message
@@ -81,7 +81,7 @@ public class SM_MESSAGE extends AionServerPacket {
 	}
 
 	/**
-	 * Constructs new <tt>SM_MESSAGE</tt> packet.
+	 * Constructs new <code>SM_MESSAGE</code> packet.
 	 * 
 	 * @param sender
 	 *          npc who sent the message

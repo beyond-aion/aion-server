@@ -19,10 +19,6 @@ public class BruteForceProtector {
 		private int count;
 		private long time;
 
-		/**
-		 * @param count
-		 * @param time
-		 */
 		public FailedLoginInfo(int count, long time) {
 			this.count = count;
 			this.time = time;

@@ -71,7 +71,6 @@ public class AbyssRank implements Persistable {
 	/**
 	 * Add AP to a player (current player AP + added AP)
 	 *
-	 * @param additionalAp
 	 */
 	public void addAp(int additionalAp) {
 		if (additionalAp > 0) {

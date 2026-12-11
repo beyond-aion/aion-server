@@ -20,9 +20,6 @@ public class MotionList {
 	private Map<MotionType, Motion> activeMotions;
 	private Map<Integer, Motion> motions;
 
-	/**
-	 * @param owner
-	 */
 	public MotionList(Player owner) {
 		this.owner = owner;
 	}

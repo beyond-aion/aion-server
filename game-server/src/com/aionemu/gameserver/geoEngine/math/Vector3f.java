@@ -181,7 +181,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to add to this vector.
-	 * @return this
 	 */
 	public Vector3f addLocal(Vector3f vec) {
 		x += vec.x;
@@ -217,7 +216,6 @@ public final class Vector3f implements Cloneable {
 	 *          value to add to y
 	 * @param addZ
 	 *          value to add to z
-	 * @return this
 	 */
 	public Vector3f addLocal(float addX, float addY, float addZ) {
 		x += addX;
@@ -429,7 +427,6 @@ public final class Vector3f implements Cloneable {
 	 *          the scalar to multiply this vector by.
 	 * @param product
 	 *          the product to store the result in.
-	 * @return product
 	 */
 	public Vector3f mult(float scalar, Vector3f product) {
 		if (null == product) {
@@ -448,7 +445,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param scalar
 	 *          the value to multiply this vector by.
-	 * @return this
 	 */
 	public Vector3f multLocal(float scalar) {
 		x *= scalar;
@@ -464,7 +460,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to mult to this vector.
-	 * @return this
 	 */
 	public Vector3f multLocal(Vector3f vec) {
 		x *= vec.x;
@@ -478,10 +473,6 @@ public final class Vector3f implements Cloneable {
 	 * internally, and returns a handle to this vector for easy chaining of
 	 * calls.
 	 *
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @return this
 	 */
 	public Vector3f multLocal(float x, float y, float z) {
 		this.x *= x;
@@ -497,7 +488,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to mult to this vector.
-	 * @return this
 	 */
 	public Vector3f mult(Vector3f vec) {
 		return mult(vec, null);
@@ -512,7 +502,6 @@ public final class Vector3f implements Cloneable {
 	 *          the vector to mult to this vector.
 	 * @param store
 	 *          result vector (null to create a new vector)
-	 * @return this
 	 */
 	public Vector3f mult(Vector3f vec, Vector3f store) {
 		if (store == null)
@@ -540,7 +529,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param scalar
 	 *          the value to divides this vector by.
-	 * @return this
 	 */
 	public Vector3f divideLocal(float scalar) {
 		scalar = 1f / scalar;
@@ -569,7 +557,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param scalar
 	 *          the value to divides this vector by.
-	 * @return this
 	 */
 	public Vector3f divideLocal(Vector3f scalar) {
 		x /= scalar.x;
@@ -620,7 +607,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to subtract
-	 * @return this
 	 */
 	public Vector3f subtractLocal(Vector3f vec) {
 		x -= vec.x;
@@ -636,7 +622,6 @@ public final class Vector3f implements Cloneable {
 	 *          the vector to subtract from this
 	 * @param result
 	 *          the vector to store the result in
-	 * @return result
 	 */
 	public Vector3f subtract(Vector3f vec, Vector3f result) {
 		if (result == null) {
@@ -675,7 +660,6 @@ public final class Vector3f implements Cloneable {
 	 *          the y value to subtract.
 	 * @param subtractZ
 	 *          the z value to subtract.
-	 * @return this
 	 */
 	public Vector3f subtractLocal(float subtractX, float subtractY, float subtractZ) {
 		x -= subtractX;
@@ -729,7 +713,6 @@ public final class Vector3f implements Cloneable {
 	 * component in this and <code>other</code> vector. The result is stored
 	 * in this vector.
 	 * 
-	 * @param other
 	 */
 	public void maxLocal(Vector3f other) {
 		x = other.x > x ? other.x : x;
@@ -742,7 +725,6 @@ public final class Vector3f implements Cloneable {
 	 * component in this and <code>other</code> vector. The result is stored
 	 * in this vector.
 	 * 
-	 * @param other
 	 */
 	public void minLocal(Vector3f other) {
 		x = other.x < x ? other.x : x;
@@ -965,7 +947,6 @@ public final class Vector3f implements Cloneable {
 	}
 
 	/**
-	 * @param index
 	 * @return x value if index == 0, y value if index == 1 or z value if index ==
 	 *         2
 	 * @throws IllegalArgumentException

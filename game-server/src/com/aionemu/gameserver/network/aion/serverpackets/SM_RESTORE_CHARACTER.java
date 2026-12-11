@@ -20,7 +20,7 @@ public class SM_RESTORE_CHARACTER extends AionServerPacket {
 	private final boolean success;
 
 	/**
-	 * Constructs new <tt>SM_RESTORE_CHARACTER </tt> packet
+	 * Constructs new <code>SM_RESTORE_CHARACTER </code> packet
 	 */
 	public SM_RESTORE_CHARACTER(int chaOid, boolean success) {
 		this.chaOid = chaOid;

@@ -132,7 +132,6 @@ public final class Matrix3f implements Cloneable {
      * 
      * @param matrix
      *            the matrix to copy.
-     * @return this
      */
     public Matrix3f set(Matrix3f matrix) {
         if (null == matrix) {
@@ -382,7 +381,6 @@ public final class Matrix3f implements Cloneable {
      *            the column to set.
      * @param column
      *            the data to set.
-     * @return this
      */
     public Matrix3f setColumn(int i, Vector3f column) {
 
@@ -423,7 +421,6 @@ public final class Matrix3f implements Cloneable {
      *            the row to set.
      * @param row
      *            the data to set.
-     * @return this
      */
     public Matrix3f setRow(int i, Vector3f row) {
 
@@ -465,7 +462,6 @@ public final class Matrix3f implements Cloneable {
      *            the colum index.
      * @param value
      *            the value for (i, j).
-     * @return this
      */
     public Matrix3f set(int i, int j, float value) {
         switch (i) {
@@ -504,7 +500,6 @@ public final class Matrix3f implements Cloneable {
      *            the new values of the matrix.
      * @throws JmeException
      *             if the array is not of size 9.
-     * @return this
      */
     public Matrix3f set(float[][] matrix) {
         if (matrix.length != 3 || matrix[0].length != 3) { throw new IllegalArgumentException(
@@ -553,7 +548,6 @@ public final class Matrix3f implements Cloneable {
      * 
      * @param matrix
      *            the matrix to set the value to.
-     * @return this
      */
     public Matrix3f set(float[] matrix) {
         return set(matrix, true);
@@ -567,7 +561,6 @@ public final class Matrix3f implements Cloneable {
      *            the matrix to set the value to.
      * @param rowMajor
      *            whether the incoming data is in row or column major order.
-     * @return this
      */
     public Matrix3f set(float[] matrix, boolean rowMajor) {
         if (matrix.length != 9) throw new IllegalArgumentException(
@@ -879,7 +872,6 @@ public final class Matrix3f implements Cloneable {
     /**
      * Inverts this matrix locally.
      * 
-     * @return this
      */
     public Matrix3f invertLocal() {
         float det = determinant();
@@ -924,7 +916,6 @@ public final class Matrix3f implements Cloneable {
      * 
      * @param store
      *            The matrix to store the result in.  If null, a new matrix is created.
-     * @return store
      */
     public Matrix3f adjoint(Matrix3f store) {
         if (store == null) store = new Matrix3f();

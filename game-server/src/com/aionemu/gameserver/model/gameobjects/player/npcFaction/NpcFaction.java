@@ -16,14 +16,6 @@ public class NpcFaction implements Persistable {
 	private int questId;
 	private PersistentState persistentState;
 
-	/**
-	 * @param id
-	 * @param time
-	 * @param active
-	 * @param persistentState
-	 * @param mentor
-	 * @param state
-	 */
 	public NpcFaction(int id, int time, boolean active, ENpcFactionQuestState state, int questId) {
 		this.id = id;
 		this.time = time;

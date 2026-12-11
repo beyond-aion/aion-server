@@ -59,7 +59,6 @@ public class BlockList implements Iterable<BlockedPlayer> {
 	 * <li>Does not send packets or update the database</li>
 	 * </ul>
 	 * 
-	 * @param objIdOfPlayer
 	 */
 	public void remove(int objIdOfPlayer) {
 		blockedList.remove(objIdOfPlayer);
@@ -68,7 +67,6 @@ public class BlockList implements Iterable<BlockedPlayer> {
 	/**
 	 * Returns the blocked player with this name if they exist
 	 * 
-	 * @param name
 	 * @return CommonData of player with this name, null if not blocked
 	 */
 	public BlockedPlayer getBlockedPlayer(String name) {

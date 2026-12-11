@@ -14,10 +14,6 @@ public class ItemCooldown {
 	 */
 	private int useDelay;
 
-	/**
-	 * @param time
-	 * @param useDelay
-	 */
 	public ItemCooldown(long time, int useDelay) {
 		this.time = time;
 		this.useDelay = useDelay;

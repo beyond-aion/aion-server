@@ -25,7 +25,6 @@ public class KiskService {
 	/**
 	 * Remove kisk references and containers.
 	 * 
-	 * @param kisk
 	 */
 	public void removeKisk(Kisk kisk) {
 		// remove offline binds

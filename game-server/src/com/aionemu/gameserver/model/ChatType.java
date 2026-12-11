@@ -94,7 +94,6 @@ public enum ChatType {
 	 *
 	 * @param integerValue
 	 *          integer value of chat type
-	 * @return ChatType
 	 * @throws IllegalArgumentException
 	 *           if can't find suitable chat type
 	 */

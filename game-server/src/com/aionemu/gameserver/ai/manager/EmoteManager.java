@@ -18,7 +18,6 @@ public class EmoteManager {
 	/**
 	 * Npc starts attacking from idle state
 	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartAttacking(Npc owner, Creature target) {
 		owner.unsetState(CreatureState.WALK_MODE);
@@ -32,7 +31,6 @@ public class EmoteManager {
 	/**
 	 * Npc stops attacking
 	 * 
-	 * @param owner
 	 */
 	public static final void emoteStopAttacking(Npc owner) {
 		owner.unsetState(CreatureState.WEAPON_EQUIPPED);
@@ -45,7 +43,6 @@ public class EmoteManager {
 	/**
 	 * Npc starts following other creature
 	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartFollowing(Npc owner) {
 		owner.unsetState(CreatureState.WALK_MODE);
@@ -56,7 +53,6 @@ public class EmoteManager {
 	/**
 	 * Npc starts walking (either random or path)
 	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartWalking(Npc owner) {
 		owner.setState(CreatureState.WALK_MODE);
@@ -66,7 +62,6 @@ public class EmoteManager {
 	/**
 	 * Npc stops walking
 	 * 
-	 * @param owner
 	 */
 	public static final void emoteStopWalking(Npc owner) {
 		owner.unsetState(CreatureState.WALK_MODE);
@@ -75,7 +70,6 @@ public class EmoteManager {
 	/**
 	 * Npc starts returning to spawn location
 	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartReturning(Npc owner) {
 		PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED, 0, 0));
@@ -85,7 +79,6 @@ public class EmoteManager {
 	/**
 	 * Npc starts idling
 	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartIdling(Npc owner) {
 		owner.setState(CreatureState.WALK_MODE);

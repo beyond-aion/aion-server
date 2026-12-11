@@ -25,8 +25,6 @@ public class ChestData {
 	/**
 	 * Initializes all maps for subsequent use - Don't nullify initial chest list as it will be used during reload
 	 * 
-	 * @param u
-	 * @param parent
 	 */
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		chestData.clear();

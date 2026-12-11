@@ -23,9 +23,6 @@ public class PunishmentService {
 	/**
 	 * This method will handle unbanning a character
 	 * 
-	 * @param player
-	 * @param state
-	 * @param delayInMinutes
 	 */
 	public static void unbanChar(int playerId) {
 		PlayerPunishmentsDAO.unpunishPlayer(playerId, PunishmentType.CHARBAN);
@@ -34,9 +31,6 @@ public class PunishmentService {
 	/**
 	 * This method will handle banning a character
 	 * 
-	 * @param player
-	 * @param state
-	 * @param delayInMinutes
 	 */
 	public static void banChar(int playerId, int dayCount, String reason) {
 		PlayerPunishmentsDAO.punishPlayer(playerId, PunishmentType.CHARBAN, calculateDuration(dayCount), reason);
@@ -50,7 +44,6 @@ public class PunishmentService {
 	/**
 	 * Calculates the timestamp when a given number of days is over
 	 * 
-	 * @param dayCount
 	 * @return ban duration in seconds
 	 */
 	public static long calculateDuration(int dayCount) {
@@ -62,9 +55,6 @@ public class PunishmentService {
 	/**
 	 * This method will handle moving or removing a player from prison
 	 * 
-	 * @param player
-	 * @param state
-	 * @param delayInMinutes
 	 */
 	public static void setIsInPrison(Player player, boolean state, long delayInMinutes, String reason) {
 		if (state) {
@@ -91,7 +81,6 @@ public class PunishmentService {
 	/**
 	 * This method will update the prison status
 	 * 
-	 * @param player
 	 */
 	public static void updatePrisonStatus(Player player) {
 		int prisonDurationSeconds = player.getPrisonDurationSeconds();
@@ -114,8 +103,6 @@ public class PunishmentService {
 	/**
 	 * This method will schedule a prison task
 	 * 
-	 * @param player
-	 * @param prisonTimer
 	 */
 	private static void schedulePrisonTask(Player player, long prisonTimer) {
 		player.getController().addTask(TaskId.PRISON, ThreadPoolManager.getInstance().schedule(() -> setIsInPrison(player, false, 0, ""), prisonTimer));
@@ -124,10 +111,6 @@ public class PunishmentService {
 	/**
 	 * This method will handle can or cant gathering
 	 * 
-	 * @param player
-	 * @param captchaCount
-	 * @param state
-	 * @param delay
 	 * @author Cura
 	 */
 	public static void setIsNotGatherable(Player player, int captchaCount, boolean state, long delay) {

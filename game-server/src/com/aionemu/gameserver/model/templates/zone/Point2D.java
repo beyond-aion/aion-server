@@ -17,10 +17,6 @@ public class Point2D {
 	@XmlAttribute(name = "x")
 	protected float x;
 
-	/**
-	 * @param x
-	 * @param y
-	 */
 	public Point2D(float x, float y) {
 		this.x = x;
 		this.y = y;

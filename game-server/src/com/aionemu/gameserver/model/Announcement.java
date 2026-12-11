@@ -16,11 +16,6 @@ public class Announcement {
 	/**
 	 * Constructor with the ID of announcement
 	 * 
-	 * @param id
-	 * @param announce
-	 * @param faction
-	 * @param chatType
-	 * @param delay
 	 */
 	public Announcement(int id, String announce, String faction, String chatType, int delay) {
 		this.id = id;

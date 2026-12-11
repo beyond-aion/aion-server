@@ -129,8 +129,6 @@ public final class DB {
 	/**
 	 * Executes Select Query. Uses ReadSth to utilize params and return data. Recycles connection after completion.
 	 * 
-	 * @param query
-	 * @param reader
 	 * @return boolean Success
 	 */
 	public static boolean select(String query, ReadStH reader) {
@@ -149,9 +147,6 @@ public final class DB {
 	/**
 	 * Call stored procedure
 	 * 
-	 * @param query
-	 * @param reader
-	 * @return
 	 */
 	public static boolean call(String query, ReadStH reader) {
 		try (Connection con = DatabaseFactory.getConnection(); CallableStatement stmt = con.prepareCall(query)) {
@@ -169,7 +164,6 @@ public final class DB {
 	/**
 	 * Executes Insert or Update Query not needing any further modification or batching. Recycles connection after completion.
 	 * 
-	 * @param query
 	 * @return boolean Success
 	 */
 	public static boolean insertUpdate(String query) {
@@ -180,8 +174,6 @@ public final class DB {
 	 * Executes Insert / Update Query. Utilizes IUSth for Batching and Query Editing. MUST MANUALLY EXECUTE QUERY / BATCH IN IUSth (No need to close
 	 * Statement after execution). Recycles connection after completion
 	 * 
-	 * @param query
-	 * @param batch
 	 * @return boolean Success
 	 */
 	public static boolean insertUpdate(String query, IUStH batch) {

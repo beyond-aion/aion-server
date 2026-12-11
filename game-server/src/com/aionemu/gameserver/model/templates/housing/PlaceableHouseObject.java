@@ -41,7 +41,7 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	/**
 	 * Where the object is allowed to be placed on?
 	 * <p>
-	 * <tt>TODO: check if it is needed and not handled by the client</tt>
+	 * <code>TODO: check if it is needed and not handled by the client</code>
 	 * 
 	 * @return {@link LimitType.NONE} if no restriction
 	 */
@@ -54,7 +54,7 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	/**
 	 * How the object is allowed to be placed (stacks, ground, wall) ?
 	 * <p>
-	 * <tt>TODO: check if it is needed and not handled by the client</tt>
+	 * <code>TODO: check if it is needed and not handled by the client</code>
 	 * 
 	 * @return possible object is {@link PlaceLocation }
 	 */
@@ -65,7 +65,7 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	/**
 	 * Environment where the object is allowed to be placed (interior, exterior)
 	 * <p>
-	 * <tt>TODO: check if it is needed and not handled by the client</tt>
+	 * <code>TODO: check if it is needed and not handled by the client</code>
 	 * 
 	 * @return possible object is {@link PlaceArea }
 	 */

@@ -20,7 +20,6 @@ public enum LegionRank {
 	/**
 	 * Returns client-side id for this
 	 * 
-	 * @return byte
 	 */
 	public byte getRankId() {
 		return this.rank;

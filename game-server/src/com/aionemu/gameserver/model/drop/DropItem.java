@@ -67,9 +67,6 @@ public class DropItem {
 		return count;
 	}
 
-	/**
-	 * @param count
-	 */
 	public void setCount(long count) {
 		this.count = count;
 	}
@@ -109,16 +106,10 @@ public class DropItem {
 		this.isFreeForAll = isFreeForAll;
 	}
 
-	/**
-	 * @return isFreeForAll
-	 */
 	public boolean isFreeForAll() {
 		return isFreeForAll;
 	}
 
-	/**
-	 * @return highestValue
-	 */
 	public long getHighestValue() {
 		return highestValue;
 	}
@@ -179,9 +170,6 @@ public class DropItem {
 		return answers.entrySet().stream().sorted(Map.Entry.<Integer, Long>comparingByValue().reversed()).toList();
 	}
 
-	/**
-	 * @return winningPlayer
-	 */
 	public Player getWinningPlayer() {
 		if (winningPlayer != null) {
 			if (winningPlayer.isOnline()) {
@@ -206,9 +194,6 @@ public class DropItem {
 		this.isItemWonNotCollected = isItemWonNotCollected;
 	}
 
-	/**
-	 * @return isItemWonNotCollected
-	 */
 	public boolean isItemWonNotCollected() {
 		return isItemWonNotCollected;
 	}
@@ -221,9 +206,6 @@ public class DropItem {
 		this.isDistributeItem = isDistributeItem;
 	}
 
-	/**
-	 * @return isDistributeItem
-	 */
 	public boolean isDistributeItem() {
 		return isDistributeItem;
 	}

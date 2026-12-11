@@ -12,7 +12,7 @@ import com.aionemu.gameserver.utils.ChatUtil;
 
 /**
  * Sent to fill the search panel of a players social window<br />
- * I.E.: In response to a <tt>CM_PLAYER_SEARCH</tt>
+ * I.E.: In response to a <code>CM_PLAYER_SEARCH</code>
  * 
  * @author Ben
  */

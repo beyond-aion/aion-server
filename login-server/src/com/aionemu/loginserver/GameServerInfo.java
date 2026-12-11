@@ -62,9 +62,6 @@ public class GameServerInfo {
 	/**
 	 * Constructor.
 	 * 
-	 * @param id
-	 * @param ip
-	 * @param password
 	 */
 	public GameServerInfo(byte id, String ipMask, String password) {
 		this.id = id;
@@ -111,7 +108,6 @@ public class GameServerInfo {
 	/**
 	 * Set port for this GameServer.
 	 * 
-	 * @param port
 	 */
 	public void setPort(int port) {
 		this.port = port;
@@ -139,7 +135,6 @@ public class GameServerInfo {
 	/**
 	 * Returns active GsConnection for this GameServer or null if this GameServer is down.
 	 * 
-	 * @return GsConnection
 	 */
 	public final GsConnection getConnection() {
 		return gscHandler;
@@ -148,7 +143,6 @@ public class GameServerInfo {
 	/**
 	 * Set active GsConnection.
 	 * 
-	 * @param gsConnection
 	 */
 	public final void setConnection(GsConnection gscHandler) {
 		this.gscHandler = gscHandler;
@@ -174,7 +168,6 @@ public class GameServerInfo {
 	/**
 	 * Set max allowed players for this GameServer.
 	 * 
-	 * @param maxPlayers
 	 */
 	public final void setMaxPlayers(int maxPlayers) {
 		this.maxPlayers = maxPlayers;
@@ -193,7 +186,6 @@ public class GameServerInfo {
 	/**
 	 * Check if given account is already on This GameServer
 	 * 
-	 * @param accountId
 	 * @return true if account is on this GameServer
 	 */
 	public final boolean isAccountOnGameServer(int accountId) {
@@ -203,7 +195,6 @@ public class GameServerInfo {
 	/**
 	 * Remove account from this GameServer
 	 * 
-	 * @param accountId
 	 * @return removed account.
 	 */
 	public final Account removeAccountFromGameServer(int accountId) {
@@ -213,7 +204,6 @@ public class GameServerInfo {
 	/**
 	 * Add account to this GameServer
 	 * 
-	 * @param acc
 	 */
 	public final void addAccountToGameServer(Account acc) {
 		accountsOnGameServer.put(acc.getId(), acc);
@@ -222,7 +212,6 @@ public class GameServerInfo {
 	/**
 	 * Get Account object from account on GameServer list.
 	 * 
-	 * @param accountId
 	 * @return Account object if account is on this game server or null.
 	 */
 	public final Account getAccountFromGameServer(int accountId) {

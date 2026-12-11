@@ -82,14 +82,13 @@ public enum PlayerClass implements L10n {
 	/**
 	 * Returns client-side id for this PlayerClass
 	 * 
-	 * @return classID
 	 */
 	public byte getClassId() {
 		return classId;
 	}
 
 	/**
-	 * Returns <tt>PlayerClass</tt> object correlating with given classId.
+	 * Returns <code>PlayerClass</code> object correlating with given classId.
 	 * 
 	 * @param classId
 	 *          - id of player class

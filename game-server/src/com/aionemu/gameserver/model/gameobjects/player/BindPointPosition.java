@@ -14,13 +14,6 @@ public class BindPointPosition implements Persistable {
 	private byte heading;
 	private PersistentState persistentState;
 
-	/**
-	 * @param mapId
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @param heading
-	 */
 	public BindPointPosition(int mapId, float x, float y, float z, byte heading) {
 		this.mapId = mapId;
 		this.x = x;

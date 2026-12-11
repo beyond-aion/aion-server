@@ -19,9 +19,6 @@ import com.aionemu.gameserver.skillengine.model.DispelSlotType;
  */
 public class ReturningEventHandler {
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onNotAtHome(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onNotAtHome");
@@ -41,9 +38,6 @@ public class ReturningEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onBackHome(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onBackHome");

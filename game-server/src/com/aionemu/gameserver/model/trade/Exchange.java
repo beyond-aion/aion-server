@@ -61,16 +61,10 @@ public class Exchange {
 		return locked;
 	}
 
-	/**
-	 * @param exchangeItem
-	 */
 	public void addItem(int parentItemObjId, ExchangeItem exchangeItem) {
 		this.items.put(parentItemObjId, exchangeItem);
 	}
 
-	/**
-	 * @param countToAdd
-	 */
 	public void addKinah(long countToAdd) {
 		this.kinahCount += countToAdd;
 	}

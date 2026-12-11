@@ -144,7 +144,6 @@ public class World {
 	 * 
 	 * @param objectId
 	 *          - objectId of AionObject or null if not in world
-	 * @return VisibleObject
 	 */
 	public VisibleObject findVisibleObject(int objectId) {
 		return allObjects.get(objectId);

@@ -43,7 +43,7 @@ public class SM_CREATE_CHARACTER extends AbstractPlayerInfoPacket {
 	private final PlayerAccountData playerAccData;
 
 	/**
-	 * Constructs new <tt>SM_CREATE_CHARACTER</tt> packet
+	 * Constructs new <code>SM_CREATE_CHARACTER</code> packet
 	 * 
 	 * @param accPlData
 	 *          playerAccountData of player that was created

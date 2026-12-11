@@ -134,8 +134,6 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	/**
 	 * This method is called whenever caller wants to restore creatures' FP
 	 * 
-	 * @param value
-	 * @return
 	 */
 	public int increaseFp(TYPE type, int value, int skillId, LOG log) {
 		synchronized (fpLock) {

@@ -285,16 +285,10 @@ public class Account {
 		this.allowedHddSerial = allowedHddSerial;
 	}
 
-	/**
-	 * @return accountTime
-	 */
 	public AccountTime getAccountTime() {
 		return accountTime;
 	}
 
-	/**
-	 * @param accountTime
-	 */
 	public void setAccountTime(AccountTime accountTime) {
 		this.accountTime = accountTime;
 	}

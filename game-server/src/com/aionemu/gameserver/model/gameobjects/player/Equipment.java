@@ -518,7 +518,7 @@ public class Equipment implements Persistable {
 	}
 
 	/**
-	 * @return <tt>WeaponType</tt> of current weapon in main hand or null
+	 * @return <code>WeaponType</code> of current weapon in main hand or null
 	 */
 	public ItemGroup getMainHandWeaponType() {
 		Item mainHandItem = equipment.get(ItemSlot.MAIN_HAND.getSlotIdMask());
@@ -529,7 +529,7 @@ public class Equipment implements Persistable {
 	}
 
 	/**
-	 * @return <tt>WeaponType</tt> of current weapon in off hand or null
+	 * @return <code>WeaponType</code> of current weapon in off hand or null
 	 */
 	public ItemGroup getOffHandWeaponType() {
 		Item offHandItem = equipment.get(ItemSlot.SUB_HAND.getSlotIdMask());

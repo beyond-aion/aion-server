@@ -24,7 +24,7 @@ public class WalkerFormator {
 	 * spawning. If it's a respawn, nothing to verify, then the method places NPC to the first step and resets data to the saved, no organizing is
 	 * needed.
 	 * 
-	 * @return <tt>true</tt> if npc was brought into world by the method call.
+	 * @return <code>true</code> if npc was brought into world by the method call.
 	 */
 	public static boolean processClusteredNpc(Npc npc, int worldId, int instanceId) {
 		String walkerId = npc.getSpawn().getWalkerId();
