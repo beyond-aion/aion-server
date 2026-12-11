@@ -260,6 +260,7 @@ public class HousingBidService {
 				return false;
 			house.setBids(null, true);
 			house.getController().updateHouseNpcs();
+			house.getController().updateAppearance();
 		}
 		this.bids.remove(houseObjectId);
 
