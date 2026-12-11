@@ -208,9 +208,8 @@ public class TradeService {
 			return false;
 
 		// validate all rows before removing anything, so a bad row can't take the items of the previous ones
-		record Sale(Item item, long count, long sellReward) {}
 		Storage inventory = player.getInventory();
-		List<Sale> sales = new ArrayList<>();
+		List<Storage.ShopSale> sales = new ArrayList<>();
 		for (TradeItem tradeItem : tradeList.getTradeItems()) {
 			long count = tradeItem.getCount();
 			Item item = inventory.getItemByObjId(tradeItem.getItemId());
@@ -235,22 +234,19 @@ public class TradeService {
 				AuditLogger.log(player, "tried to sell more items to npc than he has");
 				return false;
 			}
-			sales.add(new Sale(item, count, sellReward));
+			sales.add(new Storage.ShopSale(item, count, sellReward));
 		}
 
 		synchronized (player.getItemSaveLock()) {
-			List<Item> items = new ArrayList<>();
-			for (Sale sale : sales) {
-				if (!PlayerLimitService.sellWithinLimit(player, sale.sellReward(), sale.count(), count -> {
-					if (sale.sellReward() > Long.MAX_VALUE / count)
-						return false;
-					Item sold = inventory.sellForRepurchase(player, sale.item(), count, sale.sellReward() * count);
-					return sold != null && items.add(sold);
-				}))
-					break;
-			}
-			if (!items.isEmpty())
-				RepurchaseService.getInstance().addRepurchaseItems(player, items);
+			if (!player.isOnline())
+				return false;
+			PlayerLimitService.sellWithinLimit(player, sales, allowed -> {
+				List<Item> sold = inventory.sellToShop(player, allowed, RepurchaseService.SELL_HISTORY_SIZE);
+				if (sold == null)
+					return false;
+				RepurchaseService.getInstance().addRepurchaseItems(player, sold);
+				return true;
+			});
 		}
 
 		return true;

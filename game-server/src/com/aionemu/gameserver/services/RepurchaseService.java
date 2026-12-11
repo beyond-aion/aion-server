@@ -21,11 +21,10 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class RepurchaseService {
 
 	/**
-	 * Retail keeps the last ten items sold to a merchant, oldest first, across all merchants and sales, destroying the oldest when an eleventh is
-	 * sold; the client lists the history in the same order. The whole history goes out in one packet, which the client caps at 8192 bytes; an entry
-	 * (name, item blob, price) takes 150-310 bytes, so 25 is what fits. Retail keeps 10.
+	 * Larger than retail (10) so players can recover more accidentally sold items. The whole history goes out in one packet capped at 8192 bytes;
+	 * an entry (name, item blob, price) takes 150-310 bytes, so 25 is what reliably fits.
 	 */
-	private static final int SELL_HISTORY_SIZE = 25;
+	public static final int SELL_HISTORY_SIZE = 25;
 
 	private final Map<Integer, List<Item>> repurchaseItems = new ConcurrentHashMap<>();
 
@@ -33,16 +32,19 @@ public class RepurchaseService {
 	}
 
 	/**
-	 * Adds sales already saved at {@link StorageType#REPURCHASE} to the buy-back history and destroys the items that no longer fit, under the
-	 * player's item save lock.
+	 * Adds sales already saved at {@link StorageType#REPURCHASE} to the buy-back history and destroys the items that no longer fit.
 	 */
 	public void addRepurchaseItems(Player player, List<Item> items) {
-		List<Item> history = new ArrayList<>(repurchaseItems.getOrDefault(player.getObjectId(), List.of()));
-		history.addAll(items);
-		int evictedCount = Math.max(0, history.size() - SELL_HISTORY_SIZE);
-		List<Item> evicted = evictedCount == 0 ? List.of() : new ArrayList<>(history.subList(0, evictedCount));
-		repurchaseItems.put(player.getObjectId(), List.copyOf(history.subList(evictedCount, history.size())));
-		deleteItems(player, evicted);
+		if (items.isEmpty())
+			return;
+		synchronized (player.getItemSaveLock()) {
+			List<Item> history = new ArrayList<>(repurchaseItems.getOrDefault(player.getObjectId(), List.of()));
+			history.addAll(items);
+			int evictedCount = Math.max(0, history.size() - SELL_HISTORY_SIZE);
+			List<Item> evicted = evictedCount == 0 ? List.of() : new ArrayList<>(history.subList(0, evictedCount));
+			repurchaseItems.put(player.getObjectId(), List.copyOf(history.subList(evictedCount, history.size())));
+			deleteItems(player, evicted);
+		}
 	}
 
 	/**

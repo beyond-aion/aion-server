@@ -319,54 +319,103 @@ public abstract class Storage implements IStorage {
 		QuestEngine.getInstance().onItemRemoved(actor, item.getItemId());
 	}
 
+	public record ShopSale(Item item, long count, long reward) {}
+
+	private record SoldEntry(Item item, Item sold, long oldCount, PersistentState oldState, long reward, boolean wholeStack, boolean keepForRepurchase) {}
+
 	/**
-	 * Moves a sale out of the cube. The caller holds the player's item save lock through publication of the buy-back list.
+	 * Moves a batch of shop sales out of the cube in one transaction. Only the last {@code maxRepurchaseHistory} entries are moved to
+	 * {@link StorageType#REPURCHASE}; older ones are deleted directly. The caller holds the player's item save lock through publication of the
+	 * buy-back list.
 	 */
-	public Item sellForRepurchase(Player seller, Item item, long count, long reward) {
-		Item sold;
-		boolean wholeStack;
+	public List<Item> sellToShop(Player seller, List<ShopSale> sales, int maxRepurchaseHistory) {
+		if (sales.isEmpty())
+			return List.of();
+		List<SoldEntry> entries = new ArrayList<>(sales.size());
+		List<Item> repurchaseItems = new ArrayList<>(Math.min(sales.size(), maxRepurchaseHistory));
 		KinahCredit kinahCredit;
 		synchronized (this) {
-			long oldCount = item.getItemCount();
-			if (count <= 0 || reward < 0 || getItemByObjId(item.getObjectId()) != item || count > oldCount)
-				return null;
-
-			wholeStack = count == oldCount;
-			if (wholeStack) {
-				sold = remove(item);
-			} else {
-				sold = ItemFactory.newItem(item.getItemId(), count);
-				sold.setExpireTime(item.getExpireTime());
-				item.setItemCount(oldCount - count);
+			for (ShopSale sale : sales) {
+				Item item = sale.item();
+				if (sale.count() <= 0 || sale.reward() < 0 || getItemByObjId(item.getObjectId()) != item || sale.count() > item.getItemCount())
+					return null;
 			}
-			sold.setItemLocation(StorageType.REPURCHASE.getId());
-			kinahCredit = creditKinahLocked(reward);
-			List<Item> changedItems = new ArrayList<>(3);
-			changedItems.add(sold);
-			if (!wholeStack)
-				changedItems.add(item);
+			int keepFrom = Math.max(0, sales.size() - maxRepurchaseHistory);
+			List<Item> changedItems = new ArrayList<>(sales.size() + 1);
+			long totalReward = 0;
+			for (int i = 0; i < sales.size(); i++) {
+				ShopSale sale = sales.get(i);
+				Item item = sale.item();
+				long oldCount = item.getItemCount();
+				PersistentState oldState = item.getPersistentState();
+				boolean wholeStack = sale.count() == oldCount;
+				boolean keep = i >= keepFrom;
+				Item sold = null;
+				if (wholeStack) {
+					remove(item);
+					if (keep) {
+						sold = item;
+						sold.setItemLocation(StorageType.REPURCHASE.getId());
+					} else
+						item.setPersistentState(PersistentState.DELETED);
+					changedItems.add(item);
+				} else {
+					item.setItemCount(oldCount - sale.count());
+					changedItems.add(item);
+					if (keep) {
+						sold = ItemFactory.newItem(item.getItemId(), sale.count());
+						sold.setExpireTime(item.getExpireTime());
+						sold.setItemLocation(StorageType.REPURCHASE.getId());
+						changedItems.add(sold);
+					}
+				}
+				if (sold != null)
+					repurchaseItems.add(sold);
+				entries.add(new SoldEntry(item, sold, oldCount, oldState, sale.reward(), wholeStack, keep));
+				totalReward += Math.min(Long.MAX_VALUE - totalReward, sale.reward());
+			}
+			kinahCredit = creditKinahLocked(totalReward);
 			if (kinahCredit.touched())
 				changedItems.add(kinahCredit.item());
 			if (!InventoryDAO.storeAtomically(changedItems, seller.getObjectId())) {
 				restoreKinahLocked(kinahCredit);
-				if (wholeStack)
-					putLocked(sold);
-				else {
-					item.setItemCount(oldCount);
-					IDFactory.getInstance().releaseId(sold.getObjectId());
+				for (SoldEntry entry : entries) {
+					if (entry.wholeStack()) {
+						if (entry.keepForRepurchase())
+							putLocked(entry.item());
+						else {
+							entry.item().setPersistentState(entry.oldState());
+							itemStorage.putItem(entry.item());
+						}
+					} else {
+						entry.item().setItemCount(entry.oldCount());
+						if (entry.sold() != null)
+							IDFactory.getInstance().releaseId(entry.sold().getObjectId());
+					}
 				}
 				return null;
 			}
-			sold.setRepurchasePrice(reward);
-			if (wholeStack)
-				ExpireTimerTask.getInstance().unregisterExpirable(sold, seller);
+			for (SoldEntry entry : entries) {
+				if (entry.sold() != null)
+					entry.sold().setRepurchasePrice(entry.reward());
+				if (entry.wholeStack()) {
+					ExpireTimerTask.getInstance().unregisterExpirable(entry.item(), seller);
+					if (!entry.keepForRepurchase() && entry.oldState() == PersistentState.NEW)
+						IDFactory.getInstance().releaseId(entry.item().getObjectId());
+				}
+			}
 		}
-		if (wholeStack)
-			onMovedOut(sold, seller, ItemDeleteType.SELL);
-		else
-			ItemPacketService.sendItemPacket(seller, storageType, item, ItemUpdateType.DEC_ITEM_USE);
+		for (SoldEntry entry : entries) {
+			if (entry.wholeStack()) {
+				if (entry.keepForRepurchase())
+					onMovedOut(entry.item(), seller, ItemDeleteType.SELL);
+				else
+					onDeleted(entry.item(), ItemDeleteType.SELL, seller);
+			} else
+				ItemPacketService.sendItemPacket(seller, storageType, entry.item(), ItemUpdateType.DEC_ITEM_USE);
+		}
 		notifyKinahChange(seller, kinahCredit, ItemUpdateType.INC_KINAH_SELL);
-		return sold;
+		return repurchaseItems;
 	}
 
 	/**
