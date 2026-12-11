@@ -1,11 +1,8 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.ReviveType;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.player.PlayerReviveService;
 
 /**
@@ -14,15 +11,6 @@ import com.aionemu.gameserver.services.player.PlayerReviveService;
 public class CM_REVIVE extends AionClientPacket {
 
 	private int reviveId;
-
-	/**
-	 * Constructs new instance of <tt>CM_REVIVE </tt> packet
-	 * 
-	 * @param opcode
-	 */
-	public CM_REVIVE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

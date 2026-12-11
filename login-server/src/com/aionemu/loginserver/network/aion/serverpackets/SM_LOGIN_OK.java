@@ -9,23 +9,10 @@ import com.aionemu.loginserver.network.aion.SessionKey;
  */
 public class SM_LOGIN_OK extends AionServerPacket {
 
-	/**
-	 * accountId is part of session key - its used for security purposes
-	 */
 	private final int accountId;
-	/**
-	 * loginOk is part of session key - its used for security purposes
-	 */
 	private final int loginOk;
 
-	/**
-	 * Constructs new instance of <tt>SM_LOGIN_OK</tt> packet.
-	 * 
-	 * @param key
-	 *          session key
-	 */
 	public SM_LOGIN_OK(SessionKey key) {
-		super(0x03);
 		this.accountId = key.accountId;
 		this.loginOk = key.loginOk;
 	}

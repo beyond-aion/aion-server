@@ -22,8 +22,8 @@ public class SysMail extends AdminCommand {
 
 	public SysMail() {
 		super("sysmail", "Sends a system mail.", """
-			[%|$$<sender>] <recipient> <type> <item> <count> <kinah> [|title|] [|message|] - Sends the mail.
-			The sender name must start with % or $$ and can be omitted.
+			[%|＄＄<sender>] <recipient> <type> <item> <count> <kinah> [|title|] [|message|] - Sends the mail.
+			The sender name must start with % or ＄＄ and can be omitted.
 			The recipient is a player name, or @all, @elyos or @asmodians for everyone online.
 			Mail types: 0 is regular, 1 is express (online players only), 2 is black cloud.
 			An item or count of 0 sends no item, kinah 0 sends no kinah.

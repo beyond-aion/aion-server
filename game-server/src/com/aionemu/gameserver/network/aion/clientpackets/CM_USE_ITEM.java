@@ -3,19 +3,12 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 import com.aionemu.gameserver.model.gameobjects.HouseObject;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.templates.item.actions.AbstractItemAction;
-import com.aionemu.gameserver.model.templates.item.actions.DyeAction;
-import com.aionemu.gameserver.model.templates.item.actions.InstanceTimeClear;
-import com.aionemu.gameserver.model.templates.item.actions.MultiReturnAction;
-import com.aionemu.gameserver.model.templates.item.actions.QuestStartAction;
-import com.aionemu.gameserver.model.templates.item.actions.QuestUseAction;
+import com.aionemu.gameserver.model.templates.item.actions.*;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
@@ -30,10 +23,6 @@ public class CM_USE_ITEM extends AionClientPacket {
 
 	private int uniqueItemId;
 	private int targetItemId, syncId, indexReturn;
-
-	public CM_USE_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

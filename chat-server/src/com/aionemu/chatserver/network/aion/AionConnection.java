@@ -16,11 +16,10 @@ import io.netty.util.concurrent.EventExecutor;
 /**
  * Connection of an Aion game client to the chat server.
  */
-public class AionConnection extends NettyConnection<AbstractServerPacket> {
+public class AionConnection extends NettyConnection<AionServerPacket, AionConnection.State> {
 
 	private static final Logger log = LoggerFactory.getLogger(AionConnection.class);
 
-	private volatile State state = State.CONNECTED;
 	private volatile ChatClient chatClient;
 
 	public enum State {
@@ -29,25 +28,20 @@ public class AionConnection extends NettyConnection<AbstractServerPacket> {
 	}
 
 	public AionConnection(Channel channel, EventExecutor packetExecutor) {
-		super(channel, packetExecutor);
+		super(channel, packetExecutor, State.CONNECTED);
 	}
 
 	@Override
 	protected BaseClientPacket<?> createPacket(ByteBuf data) {
 		BaseClientPacket<?> packet = ClientPacketHandler.handle(data, this);
-		if (packet == null && state == State.CONNECTED) // the chat client sends nothing else before the login, so it's not one
+		if (packet == null && getState() == State.CONNECTED) // the chat client sends nothing else before the login, so it's not one
 			getChannel().close();
 		return packet;
 	}
 
 	@Override
-	protected void writePacket(AbstractServerPacket packet, ByteBuf buffer) {
-		packet.write(this, buffer);
-	}
-
-	@Override
 	protected boolean isAuthenticated() {
-		return state == State.AUTHED;
+		return getState() == State.AUTHED;
 	}
 
 	@Override
@@ -85,14 +79,6 @@ public class AionConnection extends NettyConnection<AbstractServerPacket> {
 					BroadcastService.getInstance().removeClient(chatClient);
 			}
 		}
-	}
-
-	public State getState() {
-		return state;
-	}
-
-	public void setState(State state) {
-		this.state = state;
 	}
 
 	public ChatClient getChatClient() {

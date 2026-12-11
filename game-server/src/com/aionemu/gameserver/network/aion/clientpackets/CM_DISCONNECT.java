@@ -1,9 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection;
 
 /**
  * This packet is sent before the client disconnects the player due to being AFK too long. The client does not wait for a response (connection gets
@@ -12,10 +9,6 @@ import com.aionemu.gameserver.network.aion.AionConnection;
  * @author Neon
  */
 public class CM_DISCONNECT extends AionClientPacket {
-
-	public CM_DISCONNECT(int opcode, Set<AionConnection.State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

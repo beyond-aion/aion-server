@@ -329,6 +329,19 @@ CREATE TABLE `house_scripts` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=COMPRESSED KEY_BLOCK_SIZE=16;
 
 -- ----------------------------
+-- Table structure for `player_studio_scripts`
+-- ----------------------------
+DROP TABLE IF EXISTS `player_studio_scripts`;
+CREATE TABLE `player_studio_scripts` (
+  `player_id` int NOT NULL,
+  `script_id` tinyint NOT NULL,
+  `script` blob NOT NULL,
+  `uncompressed_size` int NOT NULL,
+  PRIMARY KEY (`player_id`,`script_id`),
+  CONSTRAINT `player_studio_scripts_player_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
 -- Table structure for `houses`
 -- ----------------------------
 DROP TABLE IF EXISTS `houses`;

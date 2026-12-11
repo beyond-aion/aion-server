@@ -47,6 +47,8 @@ import com.aionemu.gameserver.geoEngine.utils.TempVars;
  */
 public final class Ray implements Cloneable, Collidable {
 
+	private static final float FLT_EPSILON = Math.ulp(1f);
+
 	/** The ray's begining point. */
 	public Vector3f origin;
 	/** The direction of the ray. */
@@ -121,9 +123,9 @@ public final class Ray implements Cloneable, Collidable {
 
 		float dirDotNorm = direction.dot(norm);
 		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
+		if (dirDotNorm > FLT_EPSILON) {
 			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
+		} else if (dirDotNorm < -FLT_EPSILON) {
 			sign = -1f;
 			dirDotNorm = -dirDotNorm;
 		} else {
@@ -193,9 +195,9 @@ public final class Ray implements Cloneable, Collidable {
 		float diffZ = origin.z - v0.z;
 
 		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
+		if (dirDotNorm > FLT_EPSILON) {
 			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
+		} else if (dirDotNorm < -FLT_EPSILON) {
 			sign = -1f;
 			dirDotNorm = -dirDotNorm;
 		} else {

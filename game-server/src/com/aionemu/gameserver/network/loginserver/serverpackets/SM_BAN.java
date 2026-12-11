@@ -36,7 +36,6 @@ public class SM_BAN extends LsServerPacket {
 	private final int adminObjId;
 
 	public SM_BAN(byte type, int accountId, String ip, int time, int adminObjId) {
-		super(0x06);
 		this.type = type;
 		this.accountId = accountId;
 		this.ip = ip;

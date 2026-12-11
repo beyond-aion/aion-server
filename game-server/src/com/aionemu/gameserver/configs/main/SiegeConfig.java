@@ -37,6 +37,9 @@ public class SiegeConfig {
 	@Property(key = "gameserver.siege.health.multiplier.base", defaultValue = "1")
 	public static float BASE_PROTECTOR_HEALTH_MULTIPLIER;
 
+	@Property(key = "gameserver.siege.health.multiplier.gate", defaultValue = "1")
+	public static float FORTRESS_GATE_HEALTH_MULTIPLIER;
+
 	@Property(key = "gameserver.siege.difficulty.multiplier", defaultValue = "1")
 	public static float SIEGE_DIFFICULTY_MULTIPLIER;
 

@@ -20,7 +20,6 @@ public class SM_MACBAN_LIST extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(9);
 		writeD(bannedList.size());
 
 		for (BannedMacEntry entry : bannedList) {

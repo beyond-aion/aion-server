@@ -20,11 +20,8 @@ import io.netty.channel.Channel;
  * 
  * @author -Nemesiss-
  */
-public class GsConnection extends NettyConnection<GsServerPacket> {
+public class GsConnection extends NettyConnection<GsServerPacket, GsConnection.State> {
 
-	/**
-	 * Logger for this class.
-	 */
 	private static final Logger log = LoggerFactory.getLogger(GsConnection.class);
 	/**
 	 * Packets of game servers are executed concurrently, not one after another.
@@ -36,44 +33,22 @@ public class GsConnection extends NettyConnection<GsServerPacket> {
 		((ThreadPoolExecutor) PACKET_EXECUTOR).setCorePoolSize(1);
 	}
 
-	/**
-	 * Possible states of GsConnection
-	 */
 	public enum State {
-		/**
-		 * Means that GameServer just connect, but is not authenticated yet
-		 */
 		CONNECTED,
-		/**
-		 * GameServer is authenticated
-		 */
 		AUTHED
 	}
 
-	/**
-	 * Current state of this connection
-	 */
-	private volatile State state = State.CONNECTED;
-
-	/**
-	 * GameServerInfo for this GsConnection.
-	 */
 	private volatile GameServerInfo gameServerInfo = null;
 
 	private final PingPongTask pingPongTask = new PingPongTask(this);
 
 	public GsConnection(Channel channel) {
-		super(channel, PACKET_EXECUTOR);
+		super(channel, PACKET_EXECUTOR, State.CONNECTED);
 	}
 
 	@Override
 	protected BaseClientPacket<?> createPacket(ByteBuf data) {
 		return GsPacketHandlerFactory.handle(data, this);
-	}
-
-	@Override
-	protected void writePacket(GsServerPacket packet, ByteBuf buffer) {
-		packet.write(this, buffer);
 	}
 
 	@Override
@@ -118,22 +93,11 @@ public class GsConnection extends NettyConnection<GsServerPacket> {
 		}
 	}
 
-	/**
-	 * @return Current state of this connection.
-	 */
-	public State getState() {
-		return state;
-	}
-
-	/**
-	 * @param state
-	 *          Set current state of this connection.
-	 */
+	@Override
 	public void setState(State state) {
-		this.state = state;
-		if (state == State.AUTHED) {
+		super.setState(state);
+		if (state == State.AUTHED)
 			pingPongTask.start(PINGPONG_EXECUTOR);
-		}
 	}
 
 	/**
@@ -143,10 +107,6 @@ public class GsConnection extends NettyConnection<GsServerPacket> {
 		return gameServerInfo;
 	}
 
-	/**
-	 * @param gameServerInfo
-	 *          Set GameServerInfo for this GsConnection.
-	 */
 	public void setGameServerInfo(GameServerInfo gameServerInfo) {
 		this.gameServerInfo = gameServerInfo;
 	}
@@ -155,9 +115,6 @@ public class GsConnection extends NettyConnection<GsServerPacket> {
 		return pingPongTask;
 	}
 
-	/**
-	 * @return String info about this connection
-	 */
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder("Game server");
@@ -170,7 +127,7 @@ public class GsConnection extends NettyConnection<GsServerPacket> {
 
 	@Override
 	protected boolean isAuthenticated() {
-		return state == State.AUTHED;
+		return getState() == State.AUTHED;
 	}
 
 	@Override

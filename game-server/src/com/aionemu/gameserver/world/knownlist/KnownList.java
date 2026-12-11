@@ -179,7 +179,7 @@ public class KnownList {
 			});
 		}
 		for (MapRegion region : position.getMapRegion().getNeighbours()) {
-			for (VisibleObject newObject : region.getObjects().values()) {
+			for (VisibleObject newObject : region.getObjects()) {
 				if (!isAwareOf(newObject))
 					continue;
 

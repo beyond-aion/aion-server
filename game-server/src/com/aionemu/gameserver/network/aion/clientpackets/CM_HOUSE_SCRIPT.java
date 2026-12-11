@@ -1,12 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerScripts;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HOUSE_SCRIPTS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -23,10 +20,6 @@ public class CM_HOUSE_SCRIPT extends AionClientPacket {
 	private int compressedSize;
 	private int uncompressedSize;
 	private byte[] scriptContent;
-
-	public CM_HOUSE_SCRIPT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -57,13 +50,13 @@ public class CM_HOUSE_SCRIPT extends AionClientPacket {
 			AuditLogger.log(player, "tried to modify script of house they don't own (address " + address + ")");
 			return;
 		}
-		if (!house.isOnLand(player))
-			return;
-		PlayerScripts scripts = house.getPlayerScripts();
-		if (totalSize == 0)
-			scripts.remove(scriptId);
-		else
-			scripts.set(scriptId, scriptContent, uncompressedSize);
-		PacketSendUtility.broadcastPacket(player, new SM_HOUSE_SCRIPTS(address, scripts.get(scriptId)));
+		synchronized (house) {
+			if (house.getOwnerId() != player.getObjectId() || house.isInactive() || !house.isOnLand(player))
+				return;
+			PlayerScripts scripts = house.getPlayerScripts();
+			boolean saved = totalSize == 0 ? scripts.remove(scriptId) : scripts.set(scriptId, scriptContent, uncompressedSize);
+			if (saved)
+				PacketSendUtility.broadcastPacket(player, new SM_HOUSE_SCRIPTS(address, scripts.get(scriptId)));
+		}
 	}
 }

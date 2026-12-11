@@ -15,6 +15,7 @@ import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.model.siege.Assaulter;
 import com.aionemu.gameserver.model.siege.AssaulterType;
 import com.aionemu.gameserver.model.siege.Influence;
+import com.aionemu.gameserver.model.siege.SiegeModType;
 import com.aionemu.gameserver.model.templates.npc.AbyssNpcType;
 import com.aionemu.gameserver.model.templates.npc.NpcRating;
 import com.aionemu.gameserver.model.templates.siegelocation.AssaultData;
@@ -68,7 +69,8 @@ public class FortressAssault extends Assault<FortressSiege> {
 			case 10:
 				List<Assaulter> teleportWave = assaultData.getProcessedAssaulters().get(AssaulterType.TELEPORT);
 				for (SiegeNpc npc : World.getInstance().getLocalSiegeNpcs(locationId))
-					if (npc.getRating() != NpcRating.LEGENDARY && npc.getAbyssNpcType() != AbyssNpcType.ARTIFACT && Rnd.chance() < 40)
+					if (npc.getRating() != NpcRating.LEGENDARY && npc.getAbyssNpcType() != AbyssNpcType.ARTIFACT
+						&& npc.getSpawn().getSiegeModType() != SiegeModType.ASSAULT && Rnd.chance() < 40)
 						spawnAssaulter(Rnd.get(teleportWave), npc);
 				announce(SM_SYSTEM_MESSAGE.STR_ABYSS_WARP_DRAGON());
 				break;
@@ -76,7 +78,7 @@ public class FortressAssault extends Assault<FortressSiege> {
 				computeWave().forEach(a -> spawnAssaulter(a, boss));
 				if (!commanderSpawnList.isEmpty()) {
 					if (Rnd.chance() < commanderSpawnChance) {
-						spawnAssaulter(commanderSpawnList.remove(0), boss);
+						spawnAssaulter(commanderSpawnList.removeFirst(), boss);
 						commanderSpawnChance = 0f;
 					} else {
 						commanderSpawnChance += 15 + 5 * difficulty;
@@ -106,7 +108,7 @@ public class FortressAssault extends Assault<FortressSiege> {
 			float budgetCopy = budget;
 			Assaulter a = Rnd.get(input.stream().filter(assaulter -> assaulter.getSpawnCost() <= budgetCopy).collect(Collectors.toList()));
 			if (a == null) {
-				a = input.get(0);
+				a = input.getFirst();
 			}
 			output.add(a);
 			budget -= a.getSpawnCost();
@@ -152,14 +154,11 @@ public class FortressAssault extends Assault<FortressSiege> {
 	}
 
 	private float getInfluenceMultiplier() {
-		switch (siegeLocation.getRace()) {
-			case ASMODIANS:
-				return Influence.getInstance().getAsmodianInfluenceRate();
-			case ELYOS:
-				return Influence.getInstance().getElyosInfluenceRate();
-			default:
-				return 1f;
-		}
+		return switch (siegeLocation.getRace()) {
+			case ASMODIANS -> Influence.getInstance().getAsmodianInfluenceRate();
+			case ELYOS -> Influence.getInstance().getElyosInfluenceRate();
+			default -> 1f;
+		};
 	}
 
 	public void onDredgionCommanderKilled() {
@@ -171,8 +170,8 @@ public class FortressAssault extends Assault<FortressSiege> {
 			});
 			if (spawnTask != null)
 				spawnTask.cancel(true);
-			log.info("Finished fortress assault on [locationID={}] by defeating {} dredgion commanders after {} waves", locationId,
-				possibleCommanderCount, waveCount);
+			log.info("Finished fortress assault on [locationID={}] by defeating {} dredgion commanders after {} waves", locationId, possibleCommanderCount,
+				waveCount);
 		}
 	}
 }

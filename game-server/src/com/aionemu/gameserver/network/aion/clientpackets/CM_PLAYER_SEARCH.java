@@ -2,13 +2,11 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.gameobjects.player.FriendList.Status;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAYER_SEARCH;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.Util;
@@ -32,10 +30,6 @@ public class CM_PLAYER_SEARCH extends AionClientPacket {
 	private int minLevel;
 	private int maxLevel;
 	private int lfgOnly;
-
-	public CM_PLAYER_SEARCH(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

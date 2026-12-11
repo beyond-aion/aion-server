@@ -41,34 +41,17 @@ import io.netty.handler.flush.FlushConsolidationHandler;
  *
  * @author -Nemesiss-
  */
-public class AionConnection extends NettyConnection<AionServerPacket> {
+public class AionConnection extends NettyConnection<AionServerPacket, AionConnection.State> {
 
 	private static final Logger log = LoggerFactory.getLogger(AionConnection.class);
 
 	static final int MAX_PACKET_SIZE = 8192 * 4;
 
-	/**
-	 * Possible states of AionConnection
-	 */
 	public enum State {
-		/**
-		 * client just connect
-		 */
 		CONNECTED,
-		/**
-		 * client is authenticated
-		 */
 		AUTHED,
-		/**
-		 * client entered world.
-		 */
 		IN_GAME
 	}
-
-	/**
-	 * Current state of this connection
-	 */
-	private volatile State state;
 
 	/**
 	 * AionClient is authenticating by passing to GameServer id of account.
@@ -96,9 +79,8 @@ public class AionConnection extends NettyConnection<AionServerPacket> {
 	private Map<Integer, Long> pffRequests;
 
 	public AionConnection(Channel channel, Executor packetExecutor) {
-		super(channel, packetExecutor);
+		super(channel, packetExecutor, State.CONNECTED);
 
-		state = State.CONNECTED;
 		lastClientMessageTime = System.currentTimeMillis();
 
 		if (PffConfig.PFF_MODE > 0 && PffConfig.THRESHOLD_MILLIS_BY_PACKET_OPCODE != null)
@@ -159,7 +141,7 @@ public class AionConnection extends NettyConnection<AionServerPacket> {
 		if (pffRequests != null) {
 			int msBetweenPackets = PffConfig.getAllowedMillisBetweenPackets(pck);
 			if (msBetweenPackets > 0) {
-				Long last = pffRequests.put(pck.getOpCode(), lastClientMessageTime);
+				Long last = pffRequests.put(pck.getOpcode(), lastClientMessageTime);
 				if (last != null) {
 					long diff = lastClientMessageTime - last;
 					if (diff < msBetweenPackets) {
@@ -209,9 +191,9 @@ public class AionConnection extends NettyConnection<AionServerPacket> {
 			sendPacket(new SM_MESSAGE(0, null, packet.toFormattedPacketNameString(), ChatType.BRIGHT_YELLOW));
 	}
 
-	void sendUnknownClientPacketInfo(int opCode) {
+	void sendUnknownClientPacketInfo(int opcode) {
 		if (canReceivePacketInfoInChat())
-			sendPacket(new SM_MESSAGE(0, null, BasePacket.toFormattedPacketNameString(3, opCode, "CM_UNK"), ChatType.YELLOW));
+			sendPacket(new SM_MESSAGE(0, null, BasePacket.toFormattedPacketNameString(opcode, "CM_UNK"), ChatType.YELLOW));
 	}
 
 	@Override
@@ -234,7 +216,7 @@ public class AionConnection extends NettyConnection<AionServerPacket> {
 
 	@Override
 	protected boolean isAuthenticated() {
-		return state != State.CONNECTED;
+		return getState() != State.CONNECTED;
 	}
 
 	@Override
@@ -257,48 +239,17 @@ public class AionConnection extends NettyConnection<AionServerPacket> {
 		return NetworkConfig.MAX_SEND_STALL_SECONDS * 1000L;
 	}
 
-	/**
-	 * Current state of this connection
-	 *
-	 * @return state
-	 */
-	public final State getState() {
-		return state;
-	}
-
-	/**
-	 * Sets the state of this connection
-	 *
-	 * @param state
-	 *          state of this connection
-	 */
-	public void setState(State state) {
-		this.state = state;
-	}
-
-	/**
-	 * Returns account object associated with this connection
-	 *
-	 * @return account object associated with this connection
-	 */
 	public Account getAccount() {
 		return account.get();
 	}
 
-	/**
-	 * Sets account object associated with this connection
-	 *
-	 * @param account
-	 *          account object associated with this connection
-	 */
 	public void setAccount(Account account) {
 		this.account.set(Objects.requireNonNull(account, "Account can't be null"));
 	}
 
 	/**
-	 * Sets Active player to new value. Update connection state to correct value.
+	 * Sets active player and updates connection state accordingly.
 	 *
-	 * @param player
 	 * @return True if active player was set to new value.
 	 */
 	public boolean setActivePlayer(Player player) {
@@ -314,8 +265,6 @@ public class AionConnection extends NettyConnection<AionServerPacket> {
 	}
 
 	/**
-	 * Return active player or null.
-	 *
 	 * @return active player or null.
 	 */
 	public Player getActivePlayer() {
@@ -360,7 +309,7 @@ public class AionConnection extends NettyConnection<AionServerPacket> {
 
 	@Override
 	public String toString() {
-		return "AionConnection [state=" + state + ", account=" + getAccount() + ", activePlayer=" + activePlayer.get() + ", macAddress=" + macAddress
+		return "AionConnection [state=" + getState() + ", account=" + getAccount() + ", activePlayer=" + activePlayer.get() + ", macAddress=" + macAddress
 			+ ", getIP()=" + getIP() + "]";
 	}
 }

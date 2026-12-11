@@ -1789,6 +1789,176 @@
 			<item id="167000734" count="2" chance="0.62" /><!-- Manastone: Magic Boost +27 / Resist Magic +8 -->
 		</set>
 	</decomposable>
+	<decomposable item_id="188053129" override="true"><!-- Level 3 Invader Reward Box -->
+		<set chance="25">
+			<item id="169405338" chance="25"/><!-- Pallasite Ore -->
+			<item id="169405339" chance="25"/><!-- Pallasite Crystal -->
+			<item id="169405340" chance="20"/><!-- Pallasite Powder -->
+			<item id="169405341" chance="30"/><!-- Pallasite Refined Water -->
+		</set>
+		<set chance="15">
+			<item id="188053120" chance="13.92"/><!-- Danuar Reliquary Loot [Weapon] -->
+			<item id="188053121" chance="41.77"/><!-- Danuar Reliquary Loot [Armor] -->
+			<item id="188053122" chance="9.59"/><!-- Illuminary Obelisk Loot [Weapon] -->
+			<item id="188053123" chance="28.77"/><!-- Illuminary Obelisk Loot [Armor] -->
+			<item id="188053124" chance="5.95"/><!-- Infinity Shard Equipment Loot -->
+		</set>
+		<set chance="25">
+			<item id="100201463" chance="1.32"/><!-- Fine Betrayer's Dagger -->
+			<item id="100201464" chance="1.32"/><!-- Superb Betrayer's Dagger -->
+			<item id="100001692" chance="1.32"/><!-- Fine Betrayer's Sword -->
+			<item id="100001693" chance="1.32"/><!-- Superb Betrayer's Sword -->
+			<item id="100101291" chance="1.32"/><!-- Fine Betrayer's Mace -->
+			<item id="100101292" chance="1.32"/><!-- Superb Betrayer's Mace -->
+			<item id="100901318" chance="1.32"/><!-- Fine Betrayer's Greatsword -->
+			<item id="100901319" chance="1.32"/><!-- Superb Betrayer's Greatsword -->
+			<item id="101301223" chance="1.32"/><!-- Fine Betrayer's Polearm -->
+			<item id="101301224" chance="1.32"/><!-- Superb Betrayer's Polearm -->
+			<item id="101501314" chance="1.32"/><!-- Fine Betrayer's Staff -->
+			<item id="101501315" chance="1.32"/><!-- Superb Betrayer's Staff -->
+			<item id="101701328" chance="1.32"/><!-- Fine Betrayer's Bow -->
+			<item id="101701329" chance="1.32"/><!-- Superb Betrayer's Bow -->
+			<item id="100601387" chance="1.32"/><!-- Fine Betrayer's Spellbook -->
+			<item id="100601388" chance="1.32"/><!-- Superb Betrayer's Spellbook -->
+			<item id="100501277" chance="1.32"/><!-- Fine Betrayer's Orb -->
+			<item id="100501278" chance="1.32"/><!-- Superb Betrayer's Orb -->
+			<item id="102001206" chance="1.32"/><!-- Fine Betrayer's Harp -->
+			<item id="102001207" chance="1.32"/><!-- Superb Betrayer's Harp -->
+			<item id="101801178" chance="1.32"/><!-- Fine Betrayer's Pistol -->
+			<item id="101801179" chance="1.32"/><!-- Superb Betrayer's Pistol -->
+			<item id="101901089" chance="1.32"/><!-- Fine Betrayer's Aethercannon -->
+			<item id="101901090" chance="1.32"/><!-- Superb Betrayer's Aethercannon -->
+			<item id="102101012" chance="1.32"/><!-- Fine Betrayer's Cipher-Blade -->
+			<item id="102101013" chance="1.32"/><!-- Superb Betrayer's Cipher-Blade -->
+			<item id="115001708" chance="1.32"/><!-- Fine Betrayer's Shield -->
+			<item id="115001709" chance="1.32"/><!-- Superb Betrayer's Shield -->
+			<item id="110101783" chance="1.32"/><!-- Fine Betrayer's Tunic -->
+			<item id="113101615" chance="1.32"/><!-- Fine Betrayer's Leggings -->
+			<item id="112101553" chance="1.32"/><!-- Fine Betrayer's Pauldrons -->
+			<item id="111101603" chance="1.32"/><!-- Fine Betrayer's Gloves -->
+			<item id="114101649" chance="1.32"/><!-- Fine Betrayer's Shoes -->
+			<item id="125004013" chance="1.32"/><!-- Fine Betrayer's Headband -->
+			<item id="110101784" chance="1.32"/><!-- Superb Betrayer's Tunic -->
+			<item id="113101616" chance="1.32"/><!-- Superb Betrayer's Leggings -->
+			<item id="112101554" chance="1.32"/><!-- Superb Betrayer's Pauldrons -->
+			<item id="111101604" chance="1.32"/><!-- Superb Betrayer's Gloves -->
+			<item id="114101650" chance="1.32"/><!-- Superb Betrayer's Shoes -->
+			<item id="125004014" chance="1.32"/><!-- Superb Betrayer's Headband -->
+			<item id="110301768" chance="1.32"/><!-- Fine Betrayer's Jerkin -->
+			<item id="113301737" chance="1.32"/><!-- Fine Betrayer's Breeches -->
+			<item id="112301645" chance="1.32"/><!-- Fine Betrayer's Shoulderguards -->
+			<item id="111301706" chance="1.32"/><!-- Fine Betrayer's Vambrace -->
+			<item id="114301774" chance="1.31"/><!-- Fine Betrayer's Boots -->
+			<item id="125004015" chance="1.31"/><!-- Fine Betrayer's Hat -->
+			<item id="110301769" chance="1.31"/><!-- Superb Betrayer's Jerkin -->
+			<item id="113301738" chance="1.31"/><!-- Superb Betrayer's Breeches -->
+			<item id="112301646" chance="1.31"/><!-- Superb Betrayer's Shoulderguards -->
+			<item id="111301707" chance="1.31"/><!-- Superb Betrayer's Vambrace -->
+			<item id="114301775" chance="1.31"/><!-- Superb Betrayer's Boots -->
+			<item id="125004016" chance="1.31"/><!-- Superb Betrayer's Hat -->
+			<item id="110551102" chance="1.31"/><!-- Fine Betrayer's Hauberk -->
+			<item id="113501679" chance="1.31"/><!-- Fine Betrayer's Chausses -->
+			<item id="112501600" chance="1.31"/><!-- Fine Betrayer's Spaulders -->
+			<item id="111501661" chance="1.31"/><!-- Fine Betrayer's Handguards -->
+			<item id="114501689" chance="1.31"/><!-- Fine Betrayer's Brogans -->
+			<item id="125004017" chance="1.31"/><!-- Fine Betrayer's Chain Helm -->
+			<item id="110551103" chance="1.31"/><!-- Superb Betrayer's Hauberk -->
+			<item id="113501680" chance="1.31"/><!-- Superb Betrayer's Chausses -->
+			<item id="112501601" chance="1.31"/><!-- Superb Betrayer's Spaulders -->
+			<item id="111501662" chance="1.31"/><!-- Superb Betrayer's Handguards -->
+			<item id="114501690" chance="1.31"/><!-- Superb Betrayer's Brogans -->
+			<item id="125004018" chance="1.31"/><!-- Superb Betrayer's Chain Helm -->
+			<item id="110601571" chance="1.31"/><!-- Fine Betrayer's Breastplate -->
+			<item id="113601517" chance="1.31"/><!-- Fine Betrayer's Greaves -->
+			<item id="112601516" chance="1.31"/><!-- Fine Betrayer's Shoulderplates -->
+			<item id="111601534" chance="1.31"/><!-- Fine Betrayer's Gauntlets -->
+			<item id="114601524" chance="1.31"/><!-- Fine Betrayer's Sabatons -->
+			<item id="125004019" chance="1.31"/><!-- Fine Betrayer's Helm -->
+			<item id="110601572" chance="1.31"/><!-- Superb Betrayer's Breastplate -->
+			<item id="113601518" chance="1.31"/><!-- Superb Betrayer's Greaves -->
+			<item id="112601517" chance="1.31"/><!-- Superb Betrayer's Shoulderplates -->
+			<item id="111601535" chance="1.31"/><!-- Superb Betrayer's Gauntlets -->
+			<item id="114601525" chance="1.31"/><!-- Superb Betrayer's Sabatons -->
+			<item id="125004020" chance="1.31"/><!-- Superb Betrayer's Helm -->
+		</set>
+		<set chance="50">
+			<item id="167000766" count="3" chance="8.89"/><!-- Manastone: HP +100 -->
+			<item id="167000767" count="3" chance="8.89"/><!-- Manastone: MP +105 -->
+			<item id="167000768" count="3" chance="1"/><!-- Manastone: Accuracy +29 -->
+			<item id="167000769" count="3" chance="8.89"/><!-- Manastone: Evasion +19 -->
+			<item id="167000771" count="3" chance="8.89"/><!-- Manastone: Parry +29 -->
+			<item id="167000772" count="3" chance="8.89"/><!-- Manastone: Block +29 -->
+			<item id="167000770" count="3" chance="1"/><!-- Manastone: Magic Boost +28 -->
+			<item id="167000773" count="3" chance="1"/><!-- Manastone: Crit Strike +19 -->
+			<item id="167000775" count="3" chance="1"/><!-- Manastone: Magical Accuracy +16 -->
+			<item id="167000776" count="3" chance="1.77"/><!-- Manastone: Resist Magic +16 -->
+			<item id="167000559" count="3" chance="8.89"/><!-- Manastone: Maximum Flight Time +7 -->
+			<item id="167000518" count="3" chance="1"/><!-- Manastone: Attack +5 -->
+			<item id="167000777" count="3" chance="1"/><!-- Manastone: Crit Spell +5 -->
+			<item id="167000563" count="3" chance="8.89"/><!-- Manastone: Healing Boost +3 -->
+			<item id="167020072" chance="0.33"/><!-- Ancient Manastone: Accuracy +35 -->
+			<item id="167020073" chance="5.42"/><!-- Ancient Manastone: Evasion +24 -->
+			<item id="167020074" chance="0.33"/><!-- Ancient Manastone: Crit Strike +24 -->
+			<item id="167020075" chance="0.33"/><!-- Ancient Manastone: Crit Spell +9 -->
+			<item id="167020076" chance="0.58"/><!-- Ancient Manastone: Spell Resist +11 -->
+			<item id="167020077" chance="5.42"/><!-- Ancient Manastone: Physical Defense +100 -->
+			<item id="167020078" chance="0.59"/><!-- Ancient Manastone: Resist Magic +20 -->
+			<item id="167020079" chance="0.33"/><!-- Ancient Manastone: Attack +8 -->
+			<item id="167020080" chance="0.33"/><!-- Ancient Manastone: Magical Accuracy +22 -->
+			<item id="167020081" chance="0.33"/><!-- Ancient Manastone: Magic Boost +35 -->
+			<item id="167020082" chance="0.59"/><!-- Ancient Manastone: Magic Suppression +50 -->
+			<item id="167020083" chance="5.42"/><!-- Ancient Manastone: Healing Boost +6 -->
+			<item id="167000682" chance="0.12"/><!-- Manastone: Attack +5 / HP +47 -->
+			<item id="167000683" chance="0.46"/><!-- Manastone: Attack +5 / MP +47 -->
+			<item id="167000684" chance="0.06"/><!-- Manastone: Attack +5 / Accuracy +13 -->
+			<item id="167000685" chance="0.46"/><!-- Manastone: Attack +5 / Evasion +13 -->
+			<item id="167000686" chance="0.46"/><!-- Manastone: Attack +5 / Parry +13 -->
+			<item id="167000687" chance="0.46"/><!-- Manastone: Attack +5 / Block +13 -->
+			<item id="167000688" chance="0.12"/><!-- Manastone: Crit Strike +17 / HP +47 -->
+			<item id="167000689" chance="0.46"/><!-- Manastone: Crit Strike +17 / MP +47 -->
+			<item id="167000690" chance="0.06"/><!-- Manastone: Crit Strike +17 / Attack +2 -->
+			<item id="167000691" chance="0.06"/><!-- Manastone: Crit Strike +17 / Accuracy +13 -->
+			<item id="167000692" chance="0.46"/><!-- Manastone: Crit Strike +17 / Evasion +13 -->
+			<item id="167000693" chance="0.46"/><!-- Manastone: Crit Strike +17 / Parry +13 -->
+			<item id="167000694" chance="0.46"/><!-- Manastone: Crit Strike +17 / Block +13 -->
+			<item id="167000695" chance="0.06"/><!-- Manastone: Crit Strike +17 / Resist Magic +7 -->
+			<item id="167000696" chance="0.06"/><!-- Manastone: Crit Strike +17 / Magical Accuracy +7 -->
+			<item id="167000697" chance="0.12"/><!-- Manastone: Magic Boost +27 / HP +47 -->
+			<item id="167000698" chance="0.46"/><!-- Manastone: Magic Boost +27 / MP +47 -->
+			<item id="167000699" chance="0.46"/><!-- Manastone: Magic Boost +27 / Accuracy +13 -->
+			<item id="167000700" chance="0.46"/><!-- Manastone: Magic Boost +27 / Evasion +13 -->
+			<item id="167000701" chance="0.46"/><!-- Manastone: Magic Boost +27 / Parry +13 -->
+			<item id="167000702" chance="0.46"/><!-- Manastone: Magic Boost +27 / Block +13 -->
+			<item id="167000703" chance="0.46"/><!-- Manastone: Magic Boost +27 / Crit Strike +8 -->
+			<item id="167000704" chance="0.06"/><!-- Manastone: Magic Boost +27 / Resist Magic +7 -->
+			<item id="167000705" chance="0.06"/><!-- Manastone: Magic Boost +27 / Magical Accuracy +7 -->
+			<item id="167000706" chance="0.12"/><!-- Manastone: Magical Accuracy +14 / HP +47 -->
+			<item id="167000707" chance="0.46"/><!-- Manastone: Magical Accuracy +14 / MP +47 -->
+			<item id="167000708" chance="0.06"/><!-- Manastone: Magical Accuracy +14 / Magic Boost +13 -->
+			<item id="167000709" chance="0.46"/><!-- Manastone: Magical Accuracy +14 / Accuracy +13 -->
+			<item id="167000710" chance="0.46"/><!-- Manastone: Magical Accuracy +14 / Evasion +13 -->
+			<item id="167000711" chance="0.46"/><!-- Manastone: Magical Accuracy +14 / Parry +13 -->
+			<item id="167000712" chance="0.46"/><!-- Manastone: Magical Accuracy +14 / Block +13 -->
+			<item id="167000713" chance="0.06"/><!-- Manastone: Magical Accuracy +14 / Crit Strike +8 -->
+			<item id="167000714" chance="0.06"/><!-- Manastone: Magical Accuracy +14 / Resist Magic +7 -->
+			<item id="167000749" chance="0.06"/><!-- Manastone: Attack +5 / Crit Strike +8 -->
+			<item id="167000750" chance="0.06"/><!-- Manastone: Attack +5 / Resist Magic +7 -->
+			<item id="167000751" chance="0.06"/><!-- Manastone: Attack +5 / Magical Accuracy +7 -->
+		</set>
+		<set chance="50">
+			<item id="166050031" chance="12.5"/><!-- Esoteric Idian: Physical Attack, no count in 4.6/5.8 retail data -->
+			<item id="166050032" chance="12.5"/><!-- Esoteric Idian: Magical Attack, no count in 4.6/5.8 retail data -->
+			<item id="166050033" chance="12.5"/><!-- Esoteric Idian: Physical Defense, no count in 4.6/5.8 retail data -->
+			<item id="166050034" chance="12.5"/><!-- Esoteric Idian: Magical Defense, no count in 4.6/5.8 retail data -->
+			<item id="166050035" chance="12.5"/><!-- Esoteric Idian: Assistance, no count in 4.6/5.8 retail data -->
+			<item id="166050036" chance="12.5"/><!-- Esoteric Idian: Resistance, no count in 4.6/5.8 retail data -->
+			<item id="166050037" chance="12.5"/><!-- Esoteric Idian: Physical/Magical Attack, no count in 4.6/5.8 retail data -->
+			<item id="166050038" chance="12.5"/><!-- Esoteric Idian: Physical/Magical Defense, no count in 4.6/5.8 retail data -->
+		</set>
+		<set>
+			<item id="162000121" count="10"/><!-- Superior Recovery Potion -->
+		</set>
+	</decomposable>
 	<decomposable item_id="188053185" override="true"><!-- [Event] Wishing Soup -->
 		<set>
 			<item id="162000124" count="10" chance="13.74" /><!-- Superior Recovery Serum -->
@@ -1824,6 +1994,332 @@
 		<set race="ASMODIANS">
 			<item id="187100017"/><!-- Marchutan's Plume: Attack -->
 			<item id="187100018"/><!-- Marchutan's Plume: Magic Boost -->
+		</set>
+	</decomposable>
+	<decomposable item_id="188053324" override="true"><!-- Levinshor Alliance Noble Ancient Manastone Box -->
+		<set>
+			<item id="167020041" chance="0.27" /><!-- Ancient Manastone: Accuracy +29 -->
+			<item id="167020042" chance="3.3" /><!-- Ancient Manastone: Evasion +19 -->
+			<item id="167020043" chance="3.3" /><!-- Ancient Manastone: Parry +29 -->
+			<item id="167020044" chance="3.3" /><!-- Ancient Manastone: Block +29 -->
+			<item id="167020045" chance="0.27" /><!-- Ancient Manastone: Crit Strike +18 -->
+			<item id="167020046" chance="0.47" /><!-- Ancient Manastone: Physical Critical Resistance +20 -->
+			<item id="167020047" chance="0.27" /><!-- Ancient Manastone: Crit Spell +6 -->
+			<item id="167020048" chance="0.47" /><!-- Ancient Manastone: Magical Critical Resistance +7 -->
+			<item id="167020049" chance="3.3" /><!-- Ancient Manastone: Physical Defense +60 -->
+			<item id="167020050" chance="0.47" /><!-- Ancient Manastone: Resist Magic +17 -->
+			<item id="167020051" chance="0.27" /><!-- Ancient Manastone: Attack +5 -->
+			<item id="167020052" chance="0.27" /><!-- Ancient Manastone: Magical Accuracy +16 -->
+			<item id="167020053" chance="0.27" /><!-- Ancient Manastone: Magic Boost +28 -->
+			<item id="167020054" chance="0.47" /><!-- Ancient Manastone: Magic Suppression +30 -->
+			<item id="167020055" chance="3.3" /><!-- Ancient Manastone: Healing Boost +4 -->
+			<item id="167020024" chance="2.42" /><!-- Ancient Manastone: HP +105 -->
+			<item id="167020025" chance="2.42" /><!-- Ancient Manastone: MP +120 -->
+			<item id="167020026" chance="0.24" /><!-- Ancient Manastone: Accuracy +31 -->
+			<item id="167020027" chance="2.42" /><!-- Ancient Manastone: Evasion +21 -->
+			<item id="167020028" chance="2.42" /><!-- Ancient Manastone: Parry +31 -->
+			<item id="167020029" chance="2.42" /><!-- Ancient Manastone: Block +31 -->
+			<item id="167020030" chance="0.24" /><!-- Ancient Manastone: Crit Strike +20 -->
+			<item id="167020031" chance="0.41" /><!-- Ancient Manastone: Strike Resist +21 -->
+			<item id="167020032" chance="0.24" /><!-- Ancient Manastone: Crit Spell +7 -->
+			<item id="167020033" chance="0.41" /><!-- Ancient Manastone: Magical Critical Resistance +8 -->
+			<item id="167020034" chance="2.42" /><!-- Ancient Manastone: Physical Defense +70 -->
+			<item id="167020035" chance="0.41" /><!-- Ancient Manastone: Resist Magic +19 -->
+			<item id="167020036" chance="0.24" /><!-- Ancient Manastone: Attack +6 -->
+			<item id="167020037" chance="0.23" /><!-- Ancient Manastone: Magical Accuracy +18 -->
+			<item id="167020038" chance="0.23" /><!-- Ancient Manastone: Magic Boost +30 -->
+			<item id="167020039" chance="0.41" /><!-- Ancient Manastone: Magic Suppression +40 -->
+			<item id="167020040" chance="2.42" /><!-- Ancient Manastone: Healing Boost +5 -->
+			<item id="167020056" chance="0.8" /><!-- Ancient Manastone: Accuracy +33 -->
+			<item id="167020057" chance="8.49" /><!-- Ancient Manastone: Evasion +23 -->
+			<item id="167020058" chance="8.49" /><!-- Ancient Manastone: Parry +33 -->
+			<item id="167020059" chance="8.49" /><!-- Ancient Manastone: Block +33 -->
+			<item id="167020060" chance="1.41" /><!-- Ancient Manastone: Physical Critical Resistance +22 -->
+			<item id="167020061" chance="1.4" /><!-- Ancient Manastone: Magical Critical Resistance +9 -->
+			<item id="167020062" chance="8.52" /><!-- Ancient Manastone: Physical Defense +80 -->
+			<item id="167020063" chance="0.8" /><!-- Ancient Manastone: Attack +7 -->
+			<item id="167020064" chance="0.8" /><!-- Ancient Manastone: Magical Accuracy +20 -->
+			<item id="167020065" chance="0.8" /><!-- Ancient Manastone: Magic Boost +32 -->
+			<item id="167020072" chance="1.67" /><!-- Ancient Manastone: Accuracy +35 -->
+			<item id="167020073" chance="1.67" /><!-- Ancient Manastone: Evasion +24 -->
+			<item id="167020074" chance="1.67" /><!-- Ancient Manastone: Crit Strike +24 -->
+			<item id="167020075" chance="1.67" /><!-- Ancient Manastone: Crit Spell +9 -->
+			<item id="167020076" chance="1.67" /><!-- Ancient Manastone: Spell Resist +11 -->
+			<item id="167020077" chance="1.67" /><!-- Ancient Manastone: Physical Defense +100 -->
+			<item id="167020078" chance="1.67" /><!-- Ancient Manastone: Resist Magic +20 -->
+			<item id="167020079" chance="1.67" /><!-- Ancient Manastone: Attack +8 -->
+			<item id="167020080" chance="1.66" /><!-- Ancient Manastone: Magical Accuracy +22 -->
+			<item id="167020081" chance="1.66" /><!-- Ancient Manastone: Magic Boost +35 -->
+			<item id="167020082" chance="1.66" /><!-- Ancient Manastone: Magic Suppression +50 -->
+			<item id="167020083" chance="1.66" /><!-- Ancient Manastone: Healing Boost +6 -->
+		</set>
+	</decomposable>
+	<decomposable item_id="188053325" override="true"><!-- Heavy Ancient Manastone Box of Levinshor Alliance -->
+		<set>
+			<item id="167020024" chance="1.21" /><!-- Ancient Manastone: HP +105 -->
+			<item id="167020025" chance="1.21" /><!-- Ancient Manastone: MP +120 -->
+			<item id="167020026" chance="0.12" /><!-- Ancient Manastone: Accuracy +31 -->
+			<item id="167020027" chance="1.21" /><!-- Ancient Manastone: Evasion +21 -->
+			<item id="167020028" chance="1.21" /><!-- Ancient Manastone: Parry +31 -->
+			<item id="167020029" chance="1.21" /><!-- Ancient Manastone: Block +31 -->
+			<item id="167020030" chance="0.12" /><!-- Ancient Manastone: Crit Strike +20 -->
+			<item id="167020031" chance="0.21" /><!-- Ancient Manastone: Strike Resist +21 -->
+			<item id="167020032" chance="0.12" /><!-- Ancient Manastone: Crit Spell +7 -->
+			<item id="167020033" chance="0.2" /><!-- Ancient Manastone: Magical Critical Resistance +8 -->
+			<item id="167020034" chance="1.21" /><!-- Ancient Manastone: Physical Defense +70 -->
+			<item id="167020035" chance="0.2" /><!-- Ancient Manastone: Resist Magic +19 -->
+			<item id="167020036" chance="0.12" /><!-- Ancient Manastone: Attack +6 -->
+			<item id="167020037" chance="0.12" /><!-- Ancient Manastone: Magical Accuracy +18 -->
+			<item id="167020038" chance="0.12" /><!-- Ancient Manastone: Magic Boost +30 -->
+			<item id="167020039" chance="0.2" /><!-- Ancient Manastone: Magic Suppression +40 -->
+			<item id="167020040" chance="1.21" /><!-- Ancient Manastone: Healing Boost +5 -->
+			<item id="167020056" chance="0.4" /><!-- Ancient Manastone: Accuracy +33 -->
+			<item id="167020057" chance="4.26" /><!-- Ancient Manastone: Evasion +23 -->
+			<item id="167020058" chance="4.26" /><!-- Ancient Manastone: Parry +33 -->
+			<item id="167020059" chance="4.24" /><!-- Ancient Manastone: Block +33 -->
+			<item id="167020060" chance="0.7" /><!-- Ancient Manastone: Physical Critical Resistance +22 -->
+			<item id="167020061" chance="0.7" /><!-- Ancient Manastone: Magical Critical Resistance +9 -->
+			<item id="167020062" chance="4.24" /><!-- Ancient Manastone: Physical Defense +80 -->
+			<item id="167020063" chance="0.4" /><!-- Ancient Manastone: Attack +7 -->
+			<item id="167020064" chance="0.4" /><!-- Ancient Manastone: Magical Accuracy +20 -->
+			<item id="167020065" chance="0.4" /><!-- Ancient Manastone: Magic Boost +32 -->
+			<item id="167020072" chance="5.84" /><!-- Ancient Manastone: Accuracy +35 -->
+			<item id="167020073" chance="5.84" /><!-- Ancient Manastone: Evasion +24 -->
+			<item id="167020074" chance="5.84" /><!-- Ancient Manastone: Crit Strike +24 -->
+			<item id="167020075" chance="5.84" /><!-- Ancient Manastone: Crit Spell +9 -->
+			<item id="167020076" chance="5.83" /><!-- Ancient Manastone: Spell Resist +11 -->
+			<item id="167020077" chance="5.83" /><!-- Ancient Manastone: Physical Defense +100 -->
+			<item id="167020078" chance="5.83" /><!-- Ancient Manastone: Resist Magic +20 -->
+			<item id="167020079" chance="5.83" /><!-- Ancient Manastone: Attack +8 -->
+			<item id="167020080" chance="5.83" /><!-- Ancient Manastone: Magical Accuracy +22 -->
+			<item id="167020081" chance="5.83" /><!-- Ancient Manastone: Magic Boost +35 -->
+			<item id="167020082" chance="5.83" /><!-- Ancient Manastone: Magic Suppression +50 -->
+			<item id="167020083" chance="5.83" /><!-- Ancient Manastone: Healing Boost +6 -->
+		</set>
+	</decomposable>
+	<decomposable item_id="188053328" override="true"><!-- Levinshor Alliance Heavy Composite Manastone Box -->
+		<set>
+			<item id="167000646" chance="0.28" /><!-- Manastone: Attack +5 / HP +42 -->
+			<item id="167000647" chance="0.86" /><!-- Manastone: Attack +5 / MP +42 -->
+			<item id="167000648" chance="0.15" /><!-- Manastone: Attack +5 / Accuracy +12 -->
+			<item id="167000649" chance="0.86" /><!-- Manastone: Attack +5 / Evasion +12 -->
+			<item id="167000650" chance="0.86" /><!-- Manastone: Attack +5 / Parry +12 -->
+			<item id="167000651" chance="0.86" /><!-- Manastone: Attack +5 / Block +12 -->
+			<item id="167000652" chance="0.14" /><!-- Manastone: Attack +5 / Crit Strike +7 -->
+			<item id="167000653" chance="0.14" /><!-- Manastone: Attack +5 / Resist Magic +6 -->
+			<item id="167000654" chance="0.14" /><!-- Manastone: Attack +5 / Magical Accuracy +6 -->
+			<item id="167000655" chance="0.28" /><!-- Manastone: Crit Strike +15 / HP +42 -->
+			<item id="167000656" chance="0.86" /><!-- Manastone: Crit Strike +15 / MP +42 -->
+			<item id="167000657" chance="0.14" /><!-- Manastone: Crit Strike +15 / Attack +2 -->
+			<item id="167000658" chance="0.14" /><!-- Manastone: Crit Strike +15 / Accuracy +12 -->
+			<item id="167000659" chance="0.86" /><!-- Manastone: Crit Strike +15 / Evasion +12 -->
+			<item id="167000660" chance="0.86" /><!-- Manastone: Crit Strike +15 / Parry +12 -->
+			<item id="167000661" chance="0.86" /><!-- Manastone: Crit Strike +15 / Block +12 -->
+			<item id="167000662" chance="0.14" /><!-- Manastone: Crit Strike +15 / Resist Magic +6 -->
+			<item id="167000663" chance="0.14" /><!-- Manastone: Crit Strike +15 / Magical Accuracy +6 -->
+			<item id="167000664" chance="0.27" /><!-- Manastone: Magic Boost +25 / HP +42 -->
+			<item id="167000665" chance="0.86" /><!-- Manastone: Magic Boost +25 / MP +42 -->
+			<item id="167000666" chance="0.86" /><!-- Manastone: Magic Boost +25 / Accuracy +12 -->
+			<item id="167000667" chance="0.86" /><!-- Manastone: Magic Boost +25 / Evasion +12 -->
+			<item id="167000668" chance="0.86" /><!-- Manastone: Magic Boost +25 / Parry +12 -->
+			<item id="167000669" chance="0.86" /><!-- Manastone: Magic Boost +25 / Block +12 -->
+			<item id="167000670" chance="0.86" /><!-- Manastone: Magic Boost +25 / Crit Strike +7 -->
+			<item id="167000671" chance="0.14" /><!-- Manastone: Magic Boost +25 / Resist Magic +6 -->
+			<item id="167000672" chance="0.14" /><!-- Manastone: Magic Boost +25 / Magical Accuracy +6 -->
+			<item id="167000673" chance="0.27" /><!-- Manastone: Magical Accuracy +12 / HP +42 -->
+			<item id="167000674" chance="0.86" /><!-- Manastone: Magical Accuracy +12 / MP +42 -->
+			<item id="167000675" chance="0.14" /><!-- Manastone: Magical Accuracy +12 / Magic Boost +12 -->
+			<item id="167000676" chance="0.86" /><!-- Manastone: Magical Accuracy +12 / Accuracy +12 -->
+			<item id="167000677" chance="0.86" /><!-- Manastone: Magical Accuracy +12 / Evasion +12 -->
+			<item id="167000844" chance="0.14" /><!-- Manastone: Magical Accuracy +12 / Attack +2 -->
+			<item id="167000678" chance="0.86" /><!-- Manastone: Magical Accuracy +12 / Parry +12 -->
+			<item id="167000679" chance="0.86" /><!-- Manastone: Magical Accuracy +12 / Block +12 -->
+			<item id="167000680" chance="0.14" /><!-- Manastone: Magical Accuracy +12 / Crit Strike +7 -->
+			<item id="167000681" chance="0.14" /><!-- Manastone: Magical Accuracy +12 / Resist Magic +6 -->
+			<item id="167000812" chance="0.86" /><!-- Manastone: HP +85 / MP +42 -->
+			<item id="167000813" chance="0.86" /><!-- Manastone: HP +85 / Accuracy +12 -->
+			<item id="167000814" chance="0.86" /><!-- Manastone: HP +85 / Evasion +12 -->
+			<item id="167000815" chance="0.86" /><!-- Manastone: HP +85 / Parry +12 -->
+			<item id="167000816" chance="0.86" /><!-- Manastone: HP +85 / Block +12 -->
+			<item id="167000817" chance="0.27" /><!-- Manastone: HP +85 / Crit Strike +7 -->
+			<item id="167000818" chance="0.86" /><!-- Manastone: HP +85 / Resist Magic+6 -->
+			<item id="167000819" chance="0.86" /><!-- Manastone: HP +85 / Magical Accuracy +6 -->
+			<item id="167000820" chance="0.86" /><!-- Manastone: MP +85 / HP +42 -->
+			<item id="167000825" chance="0.86" /><!-- Manastone: MP +85 / Crit Strike +7 -->
+			<item id="167000828" chance="0.86" /><!-- Manastone: Evasion +15 / HP +42 -->
+			<item id="167000829" chance="0.86" /><!-- Manastone: Evasion +15 / MP +42 -->
+			<item id="167000836" chance="0.86" /><!-- Manastone: Parry +25 / HP +42 -->
+			<item id="167000682" chance="0.44" /><!-- Manastone: Attack +5 / HP +47 -->
+			<item id="167000683" chance="1.76" /><!-- Manastone: Attack +5 / MP +47 -->
+			<item id="167000684" chance="0.24" /><!-- Manastone: Attack +5 / Accuracy +13 -->
+			<item id="167000685" chance="1.76" /><!-- Manastone: Attack +5 / Evasion +13 -->
+			<item id="167000686" chance="1.76" /><!-- Manastone: Attack +5 / Parry +13 -->
+			<item id="167000687" chance="1.76" /><!-- Manastone: Attack +5 / Block +13 -->
+			<item id="167000749" chance="0.24" /><!-- Manastone: Attack +5 / Crit Strike +8 -->
+			<item id="167000750" chance="0.24" /><!-- Manastone: Attack +5 / Resist Magic +7 -->
+			<item id="167000751" chance="0.24" /><!-- Manastone: Attack +5 / Magical Accuracy +7 -->
+			<item id="167000688" chance="0.44" /><!-- Manastone: Crit Strike +17 / HP +47 -->
+			<item id="167000689" chance="1.76" /><!-- Manastone: Crit Strike +17 / MP +47 -->
+			<item id="167000690" chance="0.24" /><!-- Manastone: Crit Strike +17 / Attack +2 -->
+			<item id="167000691" chance="0.24" /><!-- Manastone: Crit Strike +17 / Accuracy +13 -->
+			<item id="167000692" chance="1.76" /><!-- Manastone: Crit Strike +17 / Evasion +13 -->
+			<item id="167000693" chance="1.76" /><!-- Manastone: Crit Strike +17 / Parry +13 -->
+			<item id="167000694" chance="1.76" /><!-- Manastone: Crit Strike +17 / Block +13 -->
+			<item id="167000695" chance="0.24" /><!-- Manastone: Crit Strike +17 / Resist Magic +7 -->
+			<item id="167000696" chance="0.24" /><!-- Manastone: Crit Strike +17 / Magical Accuracy +7 -->
+			<item id="167000697" chance="0.4" /><!-- Manastone: Magic Boost +27 / HP +47 -->
+			<item id="167000698" chance="1.76" /><!-- Manastone: Magic Boost +27 / MP +47 -->
+			<item id="167000699" chance="1.76" /><!-- Manastone: Magic Boost +27 / Accuracy +13 -->
+			<item id="167000700" chance="1.76" /><!-- Manastone: Magic Boost +27 / Evasion +13 -->
+			<item id="167000701" chance="1.76" /><!-- Manastone: Magic Boost +27 / Parry +13 -->
+			<item id="167000702" chance="1.76" /><!-- Manastone: Magic Boost +27 / Block +13 -->
+			<item id="167000703" chance="1.76" /><!-- Manastone: Magic Boost +27 / Crit Strike +8 -->
+			<item id="167000704" chance="0.24" /><!-- Manastone: Magic Boost +27 / Resist Magic +7 -->
+			<item id="167000705" chance="0.24" /><!-- Manastone: Magic Boost +27 / Magical Accuracy +7 -->
+			<item id="167000706" chance="0.4" /><!-- Manastone: Magical Accuracy +14 / HP +47 -->
+			<item id="167000707" chance="1.76" /><!-- Manastone: Magical Accuracy +14 / MP +47 -->
+			<item id="167000708" chance="0.24" /><!-- Manastone: Magical Accuracy +14 / Magic Boost +13 -->
+			<item id="167000709" chance="1.76" /><!-- Manastone: Magical Accuracy +14 / Accuracy +13 -->
+			<item id="167000710" chance="1.76" /><!-- Manastone: Magical Accuracy +14 / Evasion +13 -->
+			<item id="167000711" chance="1.76" /><!-- Manastone: Magical Accuracy +14 / Parry +13 -->
+			<item id="167000712" chance="1.76" /><!-- Manastone: Magical Accuracy +14 / Block +13 -->
+			<item id="167000713" chance="0.24" /><!-- Manastone: Magical Accuracy +14 / Crit Strike +8 -->
+			<item id="167000877" chance="0.24" /><!-- Manastone: Magical Accuracy +14 / Attack +2 -->
+			<item id="167000714" chance="0.24" /><!-- Manastone: Magical Accuracy +14 / Resist Magic +7 -->
+			<item id="167000845" chance="1.76" /><!-- Manastone: HP +95 / MP +47 -->
+			<item id="167000846" chance="1.76" /><!-- Manastone: HP +95 / Accuracy +13 -->
+			<item id="167000847" chance="1.76" /><!-- Manastone: HP +95 / Evasion +13 -->
+			<item id="167000848" chance="1.76" /><!-- Manastone: HP +95 / Parry +13 -->
+			<item id="167000849" chance="1.76" /><!-- Manastone: HP +95 / Block +13 -->
+			<item id="167000850" chance="0.4" /><!-- Manastone: HP +95 / Crit Strike +8 -->
+			<item id="167000851" chance="1.76" /><!-- Manastone: HP +95 / Resist Magic+7 -->
+			<item id="167000852" chance="1.76" /><!-- Manastone: HP +95 / Magical Accuracy +7 -->
+			<item id="167000853" chance="1.76" /><!-- Manastone: MP +95 / HP +47 -->
+			<item id="167000858" chance="1.76" /><!-- Manastone: MP +95 / Crit Strike +8 -->
+			<item id="167000861" chance="1.76" /><!-- Manastone: Evasion +17 / HP +47 -->
+			<item id="167000862" chance="1.76" /><!-- Manastone: Evasion +17 / MP +47 -->
+			<item id="167000869" chance="1.76" /><!-- Manastone: Parry +27 / HP +47 -->
+			<item id="167000715" chance="0.07" /><!-- Manastone: Attack +5 / Crit Strike +9 -->
+			<item id="167000716" chance="0.07" /><!-- Manastone: Attack +5 / Resist Magic +8 -->
+			<item id="167000717" chance="0.06" /><!-- Manastone: Attack +5 / Magical Accuracy +8 -->
+			<item id="167000718" chance="0.12" /><!-- Manastone: Crit Strike +19 / HP +50 -->
+			<item id="167000719" chance="0.46" /><!-- Manastone: Crit Strike +19 / MP +52 -->
+			<item id="167000720" chance="0.06" /><!-- Manastone: Crit Strike +19 / Attack +2 -->
+			<item id="167000721" chance="0.06" /><!-- Manastone: Crit Strike +19 / Accuracy +14 -->
+			<item id="167000722" chance="0.46" /><!-- Manastone: Crit Strike +19 / Evasion +14 -->
+			<item id="167000723" chance="0.46" /><!-- Manastone: Crit Strike +19 / Parry +14 -->
+			<item id="167000724" chance="0.46" /><!-- Manastone: Crit Strike +19 / Block +14 -->
+			<item id="167000725" chance="0.06" /><!-- Manastone: Crit Strike +19 / Resist Magic +8 -->
+			<item id="167000726" chance="0.06" /><!-- Manastone: Crit Strike +19 / Magical Accuracy +8 -->
+			<item id="167000727" chance="0.11" /><!-- Manastone: Magic Boost +27 / HP +50 -->
+			<item id="167000728" chance="0.46" /><!-- Manastone: Magic Boost +27 / MP +52 -->
+			<item id="167000729" chance="0.46" /><!-- Manastone: Magic Boost +27 / Accuracy +14 -->
+			<item id="167000730" chance="0.46" /><!-- Manastone: Magic Boost +27 / Evasion +14 -->
+			<item id="167000731" chance="0.46" /><!-- Manastone: Magic Boost +27 / Parry +14 -->
+			<item id="167000732" chance="0.46" /><!-- Manastone: Magic Boost +27 / Block +14 -->
+			<item id="167000733" chance="0.46" /><!-- Manastone: Magic Boost +27 / Crit Strike +9 -->
+			<item id="167000734" chance="0.06" /><!-- Manastone: Magic Boost +27 / Resist Magic +8 -->
+			<item id="167000735" chance="0.06" /><!-- Manastone: Magic Boost +27 / Magical Accuracy +8 -->
+			<item id="167000736" chance="0.11" /><!-- Manastone: Magical Accuracy +16 / HP +50 -->
+			<item id="167000737" chance="0.46" /><!-- Manastone: Magical Accuracy +16 / MP +52 -->
+			<item id="167000738" chance="0.06" /><!-- Manastone: Magical Accuracy +16 / Magic Boost +14 -->
+			<item id="167000739" chance="0.46" /><!-- Manastone: Magical Accuracy +16 / Accuracy +14 -->
+			<item id="167000740" chance="0.46" /><!-- Manastone: Magical Accuracy +16 / Evasion +14 -->
+			<item id="167000741" chance="0.46" /><!-- Manastone: Magical Accuracy +16 / Parry +14 -->
+			<item id="167000742" chance="0.46" /><!-- Manastone: Magical Accuracy +16 / Block +14 -->
+			<item id="167000743" chance="0.06" /><!-- Manastone: Magical Accuracy +16 / Crit Strike +9 -->
+			<item id="167000744" chance="0.06" /><!-- Manastone: Magical Accuracy +16 / Resist Magic +8 -->
+			<item id="167000752" chance="0.12" /><!-- Manastone: Attack +5 / HP +50 -->
+			<item id="167000753" chance="0.46" /><!-- Manastone: Attack +5 / MP +52 -->
+			<item id="167000754" chance="0.06" /><!-- Manastone: Attack +5 / Accuracy +14 -->
+			<item id="167000755" chance="0.46" /><!-- Manastone: Attack +5 / Evasion +14 -->
+			<item id="167000756" chance="0.46" /><!-- Manastone: Attack +5 / Parry +14 -->
+			<item id="167000757" chance="0.46" /><!-- Manastone: Attack +5 / Block +14 -->
+		</set>
+	</decomposable>
+	<decomposable item_id="188053339" override="true"><!-- Ancestor's Reward Bundle -->
+		<set chance="30">
+			<item id="100001732" chance="7.7" /><!-- Inherited Sword -->
+			<item id="100101329" chance="7.7" /><!-- Inherited Mace -->
+			<item id="100201498" chance="7.7" /><!-- Inherited Dagger -->
+			<item id="100501309" chance="7.69" /><!-- Inherited Orb -->
+			<item id="100601426" chance="7.69" /><!-- Inherited Spellbook -->
+			<item id="100901370" chance="7.69" /><!-- Inherited Greatsword -->
+			<item id="101301262" chance="7.69" /><!-- Inherited Polearm -->
+			<item id="101501352" chance="7.69" /><!-- Inherited Staff -->
+			<item id="101701363" chance="7.69" /><!-- Inherited Bow -->
+			<item id="101801213" chance="7.69" /><!-- Inherited Pistol -->
+			<item id="101901122" chance="7.69" /><!-- Inherited Aethercannon -->
+			<item id="102001241" chance="7.69" /><!-- Inherited Harp -->
+			<item id="102101067" chance="7.69" /><!-- Inherited Cipher-Blade -->
+		</set>
+		<set chance="33.3">
+			<item id="166050031" chance="12.5" /><!-- Esoteric Idian: Physical Attack -->
+			<item id="166050032" chance="12.5" /><!-- Esoteric Idian: Magical Attack -->
+			<item id="166050033" chance="12.5" /><!-- Esoteric Idian: Physical Defense -->
+			<item id="166050034" chance="12.5" /><!-- Esoteric Idian: Magical Defense -->
+			<item id="166050035" chance="12.5" /><!-- Esoteric Idian: Assistance -->
+			<item id="166050036" chance="12.5" /><!-- Esoteric Idian: Resistance -->
+			<item id="166050037" chance="12.5" /><!-- Esoteric Idian: Physical/Magical Attack -->
+			<item id="166050038" chance="12.5" /><!-- Esoteric Idian: Physical/Magical Defense -->
+		</set>
+		<set>
+			<item id="186000236" count="5" /><!-- Blood Mark -->
+		</set>
+		<set>
+			<item id="186000237" count="10" /><!-- Ancient Coin -->
+		</set>
+		<set>
+			<item id="167000682" chance="0.71" /><!-- Manastone: Attack +5 / HP +47 -->
+			<item id="167000683" chance="2.94" /><!-- Manastone: Attack +5 / MP +47 -->
+			<item id="167000684" chance="0.4" /><!-- Manastone: Attack +5 / Accuracy +13 -->
+			<item id="167000685" chance="2.94" /><!-- Manastone: Attack +5 / Evasion +13 -->
+			<item id="167000686" chance="2.94" /><!-- Manastone: Attack +5 / Parry +13 -->
+			<item id="167000687" chance="2.94" /><!-- Manastone: Attack +5 / Block +13 -->
+			<item id="167000749" chance="0.4" /><!-- Manastone: Attack +5 / Crit Strike +8 -->
+			<item id="167000750" chance="0.4" /><!-- Manastone: Attack +5 / Resist Magic +7 -->
+			<item id="167000751" chance="0.4" /><!-- Manastone: Attack +5 / Magical Accuracy +7 -->
+			<item id="167000688" chance="0.71" /><!-- Manastone: Crit Strike +17 / HP +47 -->
+			<item id="167000689" chance="2.94" /><!-- Manastone: Crit Strike +17 / MP +47 -->
+			<item id="167000690" chance="0.4" /><!-- Manastone: Crit Strike +17 / Attack +2 -->
+			<item id="167000691" chance="0.4" /><!-- Manastone: Crit Strike +17 / Accuracy +13 -->
+			<item id="167000692" chance="2.94" /><!-- Manastone: Crit Strike +17 / Evasion +13 -->
+			<item id="167000693" chance="2.94" /><!-- Manastone: Crit Strike +17 / Parry +13 -->
+			<item id="167000694" chance="2.94" /><!-- Manastone: Crit Strike +17 / Block +13 -->
+			<item id="167000695" chance="0.4" /><!-- Manastone: Crit Strike +17 / Resist Magic +7 -->
+			<item id="167000696" chance="0.4" /><!-- Manastone: Crit Strike +17 / Magical Accuracy +7 -->
+			<item id="167000697" chance="0.67" /><!-- Manastone: Magic Boost +27 / HP +47 -->
+			<item id="167000698" chance="2.94" /><!-- Manastone: Magic Boost +27 / MP +47 -->
+			<item id="167000699" chance="2.94" /><!-- Manastone: Magic Boost +27 / Accuracy +13 -->
+			<item id="167000700" chance="2.93" /><!-- Manastone: Magic Boost +27 / Evasion +13 -->
+			<item id="167000701" chance="2.93" /><!-- Manastone: Magic Boost +27 / Parry +13 -->
+			<item id="167000702" chance="2.93" /><!-- Manastone: Magic Boost +27 / Block +13 -->
+			<item id="167000703" chance="2.93" /><!-- Manastone: Magic Boost +27 / Crit Strike +8 -->
+			<item id="167000704" chance="0.4" /><!-- Manastone: Magic Boost +27 / Resist Magic +7 -->
+			<item id="167000705" chance="0.4" /><!-- Manastone: Magic Boost +27 / Magical Accuracy +7 -->
+			<item id="167000706" chance="0.67" /><!-- Manastone: Magical Accuracy +14 / HP +47 -->
+			<item id="167000707" chance="2.93" /><!-- Manastone: Magical Accuracy +14 / MP +47 -->
+			<item id="167000708" chance="0.4" /><!-- Manastone: Magical Accuracy +14 / Magic Boost +13 -->
+			<item id="167000709" chance="2.93" /><!-- Manastone: Magical Accuracy +14 / Accuracy +13 -->
+			<item id="167000710" chance="2.93" /><!-- Manastone: Magical Accuracy +14 / Evasion +13 -->
+			<item id="167000711" chance="2.93" /><!-- Manastone: Magical Accuracy +14 / Parry +13 -->
+			<item id="167000712" chance="2.93" /><!-- Manastone: Magical Accuracy +14 / Block +13 -->
+			<item id="167000713" chance="0.4" /><!-- Manastone: Magical Accuracy +14 / Crit Strike +8 -->
+			<item id="167000877" chance="0.4" /><!-- Manastone: Magical Accuracy +14 / Attack +2 -->
+			<item id="167000714" chance="0.4" /><!-- Manastone: Magical Accuracy +14 / Resist Magic +7 -->
+			<item id="167000845" chance="2.93" /><!-- Manastone: HP +95 / MP +47 -->
+			<item id="167000846" chance="2.93" /><!-- Manastone: HP +95 / Accuracy +13 -->
+			<item id="167000847" chance="2.93" /><!-- Manastone: HP +95 / Evasion +13 -->
+			<item id="167000848" chance="2.93" /><!-- Manastone: HP +95 / Parry +13 -->
+			<item id="167000849" chance="2.93" /><!-- Manastone: HP +95 / Block +13 -->
+			<item id="167000850" chance="0.71" /><!-- Manastone: HP +95 / Crit Strike +8 -->
+			<item id="167000851" chance="2.93" /><!-- Manastone: HP +95 / Resist Magic+7 -->
+			<item id="167000852" chance="2.93" /><!-- Manastone: HP +95 / Magical Accuracy +7 -->
+			<item id="167000853" chance="2.93" /><!-- Manastone: MP +95 / HP +47 -->
+			<item id="167000858" chance="2.93" /><!-- Manastone: MP +95 / Crit Strike +8 -->
+			<item id="167000861" chance="2.93" /><!-- Manastone: Evasion +17 / HP +47 -->
+			<item id="167000862" chance="2.93" /><!-- Manastone: Evasion +17 / MP +47 -->
+			<item id="167000869" chance="2.93" /><!-- Manastone: Parry +27 / HP +47 -->
 		</set>
 	</decomposable>
 	<decomposable item_id="188053367" selectable="true" override="true"><!-- Guardian Tactician Plate Set -->
@@ -2292,6 +2788,17 @@
 			<item id="186000238" count="100" chance="39.25" />
 		</set>
 	</decomposable>
+	<decomposable item_id="188053701" override="true"><!-- Conquest Bundle -->
+		<set>
+			<item id="162000045" count="10" chance="40" /><!-- Major Recovery Potion -->
+			<item id="164000076" count="5" chance="19.5" /><!-- Greater Running Scroll -->
+			<item id="164000073" count="5" chance="19.5" /><!-- Greater Courage Scroll -->
+			<item id="164000134" count="5" chance="19.5" /><!-- Greater Awakening Scroll -->
+			<item id="188053903" chance="0.5" /><!-- Honorable Equipment of Conquest Box -->
+			<item id="188053694" chance="0.5" /><!-- Ride Box of Conquest -->
+			<item id="188053696" chance="0.5" /><!-- Alluring Wing Feather Box -->
+		</set>
+	</decomposable>
 	<decomposable item_id="188053702" override="true"><!-- Vasharti's Equipment Box -->
 		<set>
 			<item id="188053703" chance="40" /><!-- Vasharti Legionnaire's Weapon Box -->
@@ -2299,66 +2806,194 @@
 			<item id="188053705" chance="45" /><!-- Vasharti Brigade General's Armor Box -->
 		</set>
 	</decomposable>
+	<decomposable item_id="188053716" override="true"><!-- Volatile Rift Loot Bundle -->
+		<set>
+			<item id="186000236" count="30" chance="40" /><!-- Blood Mark -->
+			<item id="186000237" count="50" chance="30" /><!-- Ancient Coin -->
+			<item id="186000243" count="20" chance="30" /><!-- Fragmented Ceramium, count from 5.8 Silver Medal x60 at 3:1 -->
+		</set>
+		<set>
+			<item id="167020024" chance="4.09" /><!-- Ancient Manastone: HP +105 -->
+			<item id="167020025" chance="4.09" /><!-- Ancient Manastone: MP +120 -->
+			<item id="167020027" chance="4.09" /><!-- Ancient Manastone: Evasion +21 -->
+			<item id="167020028" chance="4.09" /><!-- Ancient Manastone: Parry +31 -->
+			<item id="167020029" chance="4.09" /><!-- Ancient Manastone: Block +31 -->
+			<item id="167020031" chance="4.09" /><!-- Ancient Manastone: Strike Resist +21 -->
+			<item id="167020032" chance="4.09" /><!-- Ancient Manastone: Crit Spell +7 -->
+			<item id="167020033" chance="4.09" /><!-- Ancient Manastone: Magical Critical Resistance +8 -->
+			<item id="167020034" chance="4.09" /><!-- Ancient Manastone: Physical Defense +70 -->
+			<item id="167020035" chance="4.09" /><!-- Ancient Manastone: Resist Magic +19 -->
+			<item id="167020040" chance="4.1" /><!-- Ancient Manastone: Healing Boost +5 -->
+			<item id="167020026" chance="0.83" /><!-- Ancient Manastone: Accuracy +31 -->
+			<item id="167020030" chance="0.83" /><!-- Ancient Manastone: Crit Strike +20 -->
+			<item id="167020036" chance="0.84" /><!-- Ancient Manastone: Attack +6 -->
+			<item id="167020037" chance="0.83" /><!-- Ancient Manastone: Magical Accuracy +18 -->
+			<item id="167020038" chance="0.84" /><!-- Ancient Manastone: Magic Boost +30 -->
+			<item id="167020039" chance="0.83" /><!-- Ancient Manastone: Magic Suppression +40 -->
+			<item id="167020057" chance="7.5" /><!-- Ancient Manastone: Evasion +23 -->
+			<item id="167020058" chance="7.5" /><!-- Ancient Manastone: Parry +33 -->
+			<item id="167020059" chance="7.5" /><!-- Ancient Manastone: Block +33 -->
+			<item id="167020060" chance="7.5" /><!-- Ancient Manastone: Physical Critical Resistance +22 -->
+			<item id="167020061" chance="7.5" /><!-- Ancient Manastone: Magical Critical Resistance +9 -->
+			<item id="167020062" chance="7.5" /><!-- Ancient Manastone: Physical Defense +80 -->
+			<item id="167020056" chance="1.25" /><!-- Ancient Manastone: Accuracy +33 -->
+			<item id="167020063" chance="1.25" /><!-- Ancient Manastone: Attack +7 -->
+			<item id="167020064" chance="1.25" /><!-- Ancient Manastone: Magical Accuracy +20 -->
+			<item id="167020065" chance="1.25" /><!-- Ancient Manastone: Magic Boost +32 -->
+		</set>
+		<set>
+			<item id="167000682" chance="2.36" /><!-- Manastone: Attack +5 / HP +47 -->
+			<item id="167000683" chance="2.36" /><!-- Manastone: Attack +5 / MP +47 -->
+			<item id="167000684" chance="2.36" /><!-- Manastone: Attack +5 / Accuracy +13 -->
+			<item id="167000685" chance="2.36" /><!-- Manastone: Attack +5 / Evasion +13 -->
+			<item id="167000686" chance="2.36" /><!-- Manastone: Attack +5 / Parry +13 -->
+			<item id="167000687" chance="2.36" /><!-- Manastone: Attack +5 / Block +13 -->
+			<item id="167000688" chance="2.36" /><!-- Manastone: Crit Strike +17 / HP +47 -->
+			<item id="167000689" chance="2.36" /><!-- Manastone: Crit Strike +17 / MP +47 -->
+			<item id="167000693" chance="2.36" /><!-- Manastone: Crit Strike +17 / Parry +13 -->
+			<item id="167000697" chance="2.36" /><!-- Manastone: Magic Boost +27 / HP +47 -->
+			<item id="167000698" chance="2.36" /><!-- Manastone: Magic Boost +27 / MP +47 -->
+			<item id="167000699" chance="2.36" /><!-- Manastone: Magic Boost +27 / Accuracy +13 -->
+			<item id="167000700" chance="2.36" /><!-- Manastone: Magic Boost +27 / Evasion +13 -->
+			<item id="167000702" chance="2.36" /><!-- Manastone: Magic Boost +27 / Block +13 -->
+			<item id="167000703" chance="2.36" /><!-- Manastone: Magic Boost +27 / Crit Strike +8 -->
+			<item id="167000704" chance="2.36" /><!-- Manastone: Magic Boost +27 / Resist Magic +7 -->
+			<item id="167000706" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / HP +47 -->
+			<item id="167000707" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / MP +47 -->
+			<item id="167000709" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Accuracy +13 -->
+			<item id="167000710" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Evasion +13 -->
+			<item id="167000711" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Parry +13 -->
+			<item id="167000712" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Block +13 -->
+			<item id="167000714" chance="2.38" /><!-- Manastone: Magical Accuracy +14 / Resist Magic +7 -->
+			<item id="167000750" chance="2.38" /><!-- Manastone: Attack +5 / Resist Magic +7 -->
+			<item id="167000845" chance="2.38" /><!-- Manastone: HP +95 / MP +47 -->
+			<item id="167000846" chance="2.38" /><!-- Manastone: HP +95 / Accuracy +13 -->
+			<item id="167000847" chance="2.38" /><!-- Manastone: HP +95 / Evasion +13 -->
+			<item id="167000848" chance="2.38" /><!-- Manastone: HP +95 / Parry +13 -->
+			<item id="167000849" chance="2.38" /><!-- Manastone: HP +95 / Block +13 -->
+			<item id="167000850" chance="2.38" /><!-- Manastone: HP +95 / Crit Strike +8 -->
+			<item id="167000851" chance="2.38" /><!-- Manastone: HP +95 / Resist Magic+7 -->
+			<item id="167000852" chance="2.38" /><!-- Manastone: HP +95 / Magical Accuracy +7 -->
+			<item id="167000853" chance="2.38" /><!-- Manastone: MP +95 / HP +47 -->
+			<item id="167000858" chance="2.38" /><!-- Manastone: MP +95 / Crit Strike +8 -->
+			<item id="167000861" chance="2.38" /><!-- Manastone: Evasion +17 / HP +47 -->
+			<item id="167000862" chance="2.38" /><!-- Manastone: Evasion +17 / MP +47 -->
+			<item id="167000869" chance="2.38" /><!-- Manastone: Parry +27 / HP +47 -->
+			<item id="167000877" chance="2.38" /><!-- Manastone: Magical Accuracy +14 / Attack +2 -->
+			<item id="167000690" chance="0.82" /><!-- Manastone: Crit Strike +17 / Attack +2 -->
+			<item id="167000691" chance="0.82" /><!-- Manastone: Crit Strike +17 / Accuracy +13 -->
+			<item id="167000692" chance="0.82" /><!-- Manastone: Crit Strike +17 / Evasion +13 -->
+			<item id="167000694" chance="0.82" /><!-- Manastone: Crit Strike +17 / Block +13 -->
+			<item id="167000695" chance="0.84" /><!-- Manastone: Crit Strike +17 / Resist Magic +7 -->
+			<item id="167000696" chance="0.84" /><!-- Manastone: Crit Strike +17 / Magical Accuracy +7 -->
+			<item id="167000701" chance="0.84" /><!-- Manastone: Magic Boost +27 / Parry +13 -->
+			<item id="167000705" chance="0.84" /><!-- Manastone: Magic Boost +27 / Magical Accuracy +7 -->
+			<item id="167000708" chance="0.84" /><!-- Manastone: Magical Accuracy +14 / Magic Boost +13 -->
+			<item id="167000713" chance="0.84" /><!-- Manastone: Magical Accuracy +14 / Crit Strike +8 -->
+			<item id="167000749" chance="0.84" /><!-- Manastone: Attack +5 / Crit Strike +8 -->
+			<item id="167000751" chance="0.84" /><!-- Manastone: Attack +5 / Magical Accuracy +7 -->
+		</set>
+		<set chance="15">
+			<item id="169405338" chance="25" /><!-- Pallasite Ore -->
+			<item id="169405339" chance="25" /><!-- Pallasite Crystal -->
+			<item id="169405340" chance="20" /><!-- Pallasite Powder -->
+			<item id="169405341" chance="30" /><!-- Pallasite Refined Water -->
+		</set>
+	</decomposable>
 	<decomposable item_id="188053717" override="true"><!-- Volatile Rift Victory Loot Bundle -->
 		<set>
 			<item id="186000242" count="4" /><!-- Ceramium Medal -->
 		</set>
 		<set>
-			<item id="166000194" count="5" chance="33.33" /><!-- Delta Enchantment Stone -->
-			<item id="166000195" count="5" chance="33.33" /><!-- Epsilon Enchantment Stone -->
-			<item id="166020000" count="5" chance="33.33" /><!-- Omega Enchantment Stone -->
+			<item id="166020000" count="5" /><!-- Omega Enchantment Stone -->
 		</set>
 		<set>
-			<item id="167000682" count="5" chance="2.36" /><!-- Manastone: Attack +5 / HP +47 -->
-			<item id="167000683" count="5" chance="2.36" /><!-- Manastone: Attack +5 / MP +47 -->
-			<item id="167000684" count="5" chance="2.36" /><!-- Manastone: Attack +5 / Accuracy +13 -->
-			<item id="167000685" count="5" chance="2.36" /><!-- Manastone: Attack +5 / Evasion +13 -->
-			<item id="167000686" count="5" chance="2.36" /><!-- Manastone: Attack +5 / Parry +13 -->
-			<item id="167000687" count="5" chance="2.36" /><!-- Manastone: Attack +5 / Block +13 -->
-			<item id="167000688" count="5" chance="2.36" /><!-- Manastone: Crit Strike +17 / HP +47 -->
-			<item id="167000689" count="5" chance="2.36" /><!-- Manastone: Crit Strike +17 / MP +47 -->
-			<item id="167000693" count="5" chance="2.36" /><!-- Manastone: Crit Strike +17 / Parry +13 -->
-			<item id="167000697" count="5" chance="2.36" /><!-- Manastone: Magic Boost +27 / HP +47 -->
-			<item id="167000698" count="5" chance="2.36" /><!-- Manastone: Magic Boost +27 / MP +47 -->
-			<item id="167000699" count="5" chance="2.36" /><!-- Manastone: Magic Boost +27 / Accuracy +13 -->
-			<item id="167000700" count="5" chance="2.36" /><!-- Manastone: Magic Boost +27 / Evasion +13 -->
-			<item id="167000702" count="5" chance="2.36" /><!-- Manastone: Magic Boost +27 / Block +13 -->
-			<item id="167000703" count="5" chance="2.36" /><!-- Manastone: Magic Boost +27 / Crit Strike +8 -->
-			<item id="167000704" count="5" chance="2.36" /><!-- Manastone: Magic Boost +27 / Resist Magic +7 -->
-			<item id="167000706" count="5" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / HP +47 -->
-			<item id="167000707" count="5" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / MP +47 -->
-			<item id="167000709" count="5" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Accuracy +13 -->
-			<item id="167000710" count="5" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Evasion +13 -->
-			<item id="167000711" count="5" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Parry +13 -->
-			<item id="167000712" count="5" chance="2.36" /><!-- Manastone: Magical Accuracy +14 / Block +13 -->
-			<item id="167000714" count="5" chance="2.38" /><!-- Manastone: Magical Accuracy +14 / Resist Magic +7 -->
-			<item id="167000750" count="5" chance="2.38" /><!-- Manastone: Attack +5 / Resist Magic +7 -->
-			<item id="167000845" count="5" chance="2.38" /><!-- Manastone: HP +95 / MP +47 -->
-			<item id="167000846" count="5" chance="2.38" /><!-- Manastone: HP +95 / Accuracy +13 -->
-			<item id="167000847" count="5" chance="2.38" /><!-- Manastone: HP +95 / Evasion +13 -->
-			<item id="167000848" count="5" chance="2.38" /><!-- Manastone: HP +95 / Parry +13 -->
-			<item id="167000849" count="5" chance="2.38" /><!-- Manastone: HP +95 / Block +13 -->
-			<item id="167000850" count="5" chance="2.38" /><!-- Manastone: HP +95 / Crit Strike +8 -->
-			<item id="167000851" count="5" chance="2.38" /><!-- Manastone: HP +95 / Resist Magic+7 -->
-			<item id="167000852" count="5" chance="2.38" /><!-- Manastone: HP +95 / Magical Accuracy +7 -->
-			<item id="167000853" count="5" chance="2.38" /><!-- Manastone: MP +95 / HP +47 -->
-			<item id="167000858" count="5" chance="2.38" /><!-- Manastone: MP +95 / Crit Strike +8 -->
-			<item id="167000861" count="5" chance="2.38" /><!-- Manastone: Evasion +17 / HP +47 -->
-			<item id="167000862" count="5" chance="2.38" /><!-- Manastone: Evasion +17 / MP +47 -->
-			<item id="167000869" count="5" chance="2.38" /><!-- Manastone: Parry +27 / HP +47 -->
-			<item id="167000877" count="5" chance="2.38" /><!-- Manastone: Magical Accuracy +14 / Attack +2 -->
-			<item id="167000690" count="5" chance="0.82" /><!-- Manastone: Crit Strike +17 / Attack +2 -->
-			<item id="167000691" count="5" chance="0.82" /><!-- Manastone: Crit Strike +17 / Accuracy +13 -->
-			<item id="167000692" count="5" chance="0.82" /><!-- Manastone: Crit Strike +17 / Evasion +13 -->
-			<item id="167000694" count="5" chance="0.82" /><!-- Manastone: Crit Strike +17 / Block +13 -->
-			<item id="167000695" count="5" chance="0.84" /><!-- Manastone: Crit Strike +17 / Resist Magic +7 -->
-			<item id="167000696" count="5" chance="0.84" /><!-- Manastone: Crit Strike +17 / Magical Accuracy +7 -->
-			<item id="167000701" count="5" chance="0.84" /><!-- Manastone: Magic Boost +27 / Parry +13 -->
-			<item id="167000705" count="5" chance="0.84" /><!-- Manastone: Magic Boost +27 / Magical Accuracy +7 -->
-			<item id="167000708" count="5" chance="0.84" /><!-- Manastone: Magical Accuracy +14 / Magic Boost +13 -->
-			<item id="167000713" count="5" chance="0.84" /><!-- Manastone: Magical Accuracy +14 / Crit Strike +8 -->
-			<item id="167000749" count="5" chance="0.84" /><!-- Manastone: Attack +5 / Crit Strike +8 -->
-			<item id="167000751" count="5" chance="0.84" /><!-- Manastone: Attack +5 / Magical Accuracy +7 -->
+			<item id="167000715" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Crit Strike +9 -->
+			<item id="167000716" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Resist Magic +8 -->
+			<item id="167000717" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Magical Accuracy +8 -->
+			<item id="167000718" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / HP +50 -->
+			<item id="167000720" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Attack +2 -->
+			<item id="167000721" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Accuracy +14 -->
+			<item id="167000722" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Evasion +14 -->
+			<item id="167000723" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Parry +14 -->
+			<item id="167000724" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Block +14 -->
+			<item id="167000725" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Resist Magic +8 -->
+			<item id="167000726" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Magical Accuracy +8 -->
+			<item id="167000727" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / HP +50 -->
+			<item id="167000729" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Accuracy +14 -->
+			<item id="167000730" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Evasion +14 -->
+			<item id="167000731" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Parry +14 -->
+			<item id="167000732" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Block +14 -->
+			<item id="167000733" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Crit Strike +9 -->
+			<item id="167000734" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Resist Magic +8 -->
+			<item id="167000735" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Magical Accuracy +8 -->
+			<item id="167000736" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / HP +50 -->
+			<item id="167000738" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Magic Boost +14 -->
+			<item id="167000739" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Accuracy +14 -->
+			<item id="167000740" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Evasion +14 -->
+			<item id="167000741" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Parry +14 -->
+			<item id="167000742" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Block +14 -->
+			<item id="167000743" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Crit Strike +9 -->
+			<item id="167000744" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Resist Magic +8 -->
+			<item id="167000752" count="2" chance="1.16" /><!-- Manastone: Attack +5 / HP +50 -->
+			<item id="167000754" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Accuracy +14 -->
+			<item id="167000755" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Evasion +14 -->
+			<item id="167000756" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Parry +14 -->
+			<item id="167000757" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Block +14 -->
+			<item id="167010181" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Crit Strike +10 -->
+			<item id="167010182" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Crit Strike +9 -->
+			<item id="167010183" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Magical Accuracy +9 -->
+			<item id="167010184" count="2" chance="1.16" /><!-- Manastone: Attack +5 / HP +55 -->
+			<item id="167010186" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Accuracy +16 -->
+			<item id="167010187" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Dodge +16 -->
+			<item id="167010188" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Parry +16 -->
+			<item id="167010189" count="2" chance="1.16" /><!-- Manastone: Attack +5 / Block +16 -->
+			<item id="167010190" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / HP +55 -->
+			<item id="167010192" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Attack +3 -->
+			<item id="167010193" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Accuracy +16 -->
+			<item id="167010194" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Dodge +16 -->
+			<item id="167010195" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Parry +16 -->
+			<item id="167010196" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Block +16 -->
+			<item id="167010197" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Crit Strike +9 -->
+			<item id="167010198" count="2" chance="1.16" /><!-- Manastone: Crit Strike +19 / Magical Accuracy +9 -->
+			<item id="167010199" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / HP +55 -->
+			<item id="167010201" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Accuracy +16 -->
+			<item id="167010202" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Dodge +16 -->
+			<item id="167010203" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Parry +16 -->
+			<item id="167010204" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Block +16 -->
+			<item id="167010205" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Crit Strike +10 -->
+			<item id="167010206" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Crit Strike +9 -->
+			<item id="167010207" count="2" chance="1.16" /><!-- Manastone: Magic Boost +27 / Magical Accuracy +9 -->
+			<item id="167010208" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / HP +55 -->
+			<item id="167010210" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Magic Boost +16 -->
+			<item id="167010211" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Accuracy +16 -->
+			<item id="167010212" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Dodge +16 -->
+			<item id="167010213" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Parry +16 -->
+			<item id="167010214" count="2" chance="1.16" /><!-- Manastone: Magical Accuracy +16 / Block +16 -->
+			<item id="167010215" count="2" chance="1.17" /><!-- Manastone: Magical Accuracy +16 / Crit Strike +10 -->
+			<item id="167010216" count="2" chance="1.17" /><!-- Manastone: Magical Accuracy +16 / Crit Strike +9 -->
+			<item id="167010217" count="2" chance="1.17" /><!-- Manastone: Magical Accuracy +16 / Attack +3 -->
+			<item id="167010219" count="2" chance="1.17" /><!-- Manastone: HP +95 / Accuracy +16 -->
+			<item id="167010220" count="2" chance="1.17" /><!-- Manastone: HP +95 / Dodge +16 -->
+			<item id="167010221" count="2" chance="1.17" /><!-- Manastone: HP +95 / Parry +16 -->
+			<item id="167010222" count="2" chance="1.17" /><!-- Manastone: HP +95 / Block +16 -->
+			<item id="167010223" count="2" chance="1.17" /><!-- Manastone: HP +95 / Crit Strike +10 -->
+			<item id="167010224" count="2" chance="1.17" /><!-- Manastone: HP +95 / Crit Strike +9 -->
+			<item id="167010225" count="2" chance="1.17" /><!-- Manastone: HP +95 / Magical Accuracy +9 -->
+			<item id="167010234" count="2" chance="1.17" /><!-- Manastone: Dodge +17 / HP +55 -->
+			<item id="167010236" count="2" chance="1.17" /><!-- Manastone: Dodge +17 / Accuracy +16 -->
+			<item id="167010237" count="2" chance="1.17" /><!-- Manastone: Dodge +17 / Parry +16 -->
+			<item id="167010238" count="2" chance="1.17" /><!-- Manastone: Dodge +17 / Block +16 -->
+			<item id="167010239" count="2" chance="1.17" /><!-- Manastone: Dodge +17 / Crit Strike +10 -->
+			<item id="167010240" count="2" chance="1.17" /><!-- Manastone: Dodge +17 / Crit Strike +9 -->
+			<item id="167010241" count="2" chance="1.17" /><!-- Manastone: Dodge +17 / Magical Accuracy +9 -->
+			<item id="167010242" count="2" chance="1.17" /><!-- Manastone: Parry +27 / HP +55 -->
+			<item id="167010244" count="2" chance="1.17" /><!-- Manastone: Parry +27 / Accuracy +16 -->
+			<item id="167010245" count="2" chance="1.17" /><!-- Manastone: Parry +27 / Dodge +16 -->
+			<item id="167010246" count="2" chance="1.17" /><!-- Manastone: Parry +27 / Block +16 -->
+			<item id="167010247" count="2" chance="1.17" /><!-- Manastone: Parry +27 / Crit Strike +10 -->
+			<item id="167010248" count="2" chance="1.17" /><!-- Manastone: Parry +27 / Crit Strike +9 -->
+			<item id="167010249" count="2" chance="1.17" /><!-- Manastone: Parry +27 / Magical Accuracy +9 -->
 		</set>
 		<set race="ELYOS">
 			<item id="182215750" /><!-- Asmodian Guardian General's Token -->

@@ -11,30 +11,20 @@ import com.aionemu.chatserver.model.ChatClient;
 import com.aionemu.chatserver.model.channel.Channel;
 import com.aionemu.chatserver.model.channel.ChatChannels;
 import com.aionemu.chatserver.model.message.Message;
-import com.aionemu.chatserver.network.aion.AbstractClientPacket;
-import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionClientPacket;
 import com.aionemu.chatserver.network.aion.serverpackets.SM_CHANNEL_MESSAGE;
 import com.aionemu.chatserver.service.BroadcastService;
-
-import io.netty.buffer.ByteBuf;
 
 /**
  * @author ATracer
  */
-public class CM_CHANNEL_MESSAGE extends AbstractClientPacket {
+public class CM_CHANNEL_MESSAGE extends AionClientPacket {
 
 	private static final Logger log = LoggerFactory.getLogger(CM_CHANNEL_MESSAGE.class);
-	/**
-	 * The 4.8 client sends at most 400 characters ({@code ccChannelChat} rejects longer texts).
-	 */
-	private static final int MAX_TEXT_LENGTH = 400;
+	private static final int MAX_MESSAGE_LENGTH = 255;
 
 	private int channelId;
 	private byte[] content;
-
-	public CM_CHANNEL_MESSAGE(ByteBuf buf, AionConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -67,9 +57,9 @@ public class CM_CHANNEL_MESSAGE extends AbstractClientPacket {
 		client.updateLastMessageTime(channel.getChannelType());
 		// Checked after the flood protection, so a modified client can't log faster than it may chat. The message is dropped without a hint and
 		// the connection stays open: disconnecting would only tell the sender what was detected, and the client reconnects anyway.
-		if (content.length > MAX_TEXT_LENGTH * 2) {
-			log.warn("{} sent a message of {} characters in {} (the client allows {}, modified client), dropped it", client, content.length / 2,
-				channel.name(), MAX_TEXT_LENGTH);
+		if (content.length > MAX_MESSAGE_LENGTH * 2) {
+			log.warn("{} sent channel message with {} chars in {} (the client only allows {})", client, content.length / 2,
+				channel.name(), MAX_MESSAGE_LENGTH);
 			return;
 		}
 		BroadcastService.getInstance().broadcastMessage(message);

@@ -3,6 +3,7 @@ package com.aionemu.gameserver.model.house;
 import java.sql.Timestamp;
 import java.util.Date;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -22,6 +23,7 @@ import com.aionemu.gameserver.model.gameobjects.player.HouseOwnerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerScripts;
 import com.aionemu.gameserver.model.templates.housing.*;
+import com.aionemu.gameserver.model.templates.spawns.HouseSpawn;
 import com.aionemu.gameserver.model.templates.spawns.SpawnType;
 import com.aionemu.gameserver.model.templates.zone.ZoneInfo;
 import com.aionemu.gameserver.services.TownService;
@@ -30,6 +32,7 @@ import com.aionemu.gameserver.taskmanager.tasks.housing.AuctionEndTask;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.knownlist.PlayerAwareKnownList;
@@ -50,7 +53,7 @@ public class House extends VisibleObject implements Persistable {
 	private HouseBids bids;
 	private final Map<SpawnType, Npc> spawns = new EnumMap<>(SpawnType.class);
 	private HouseRegistry houseRegistry;
-	private PlayerScripts playerScripts;
+	private volatile PlayerScripts playerScripts;
 	private PersistentState persistentState;
 	private String signNotice;
 
@@ -131,9 +134,11 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public int getPermissionsForDB() {
-		int permissions = showOwnerName ? 1 : 0;
-		permissions |= doorState.getId() << 8;
-		return permissions;
+		return getPermissionsForDB(showOwnerName, doorState);
+	}
+
+	public static int getPermissionsForDB(boolean showOwnerName, HouseDoorState doorState) {
+		return (showOwnerName ? 1 : 0) | doorState.getId() << 8;
 	}
 
 	public void setPermissionsFromDB(int permissions) {
@@ -148,7 +153,7 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public boolean resetDoorState() {
-		return setDoorState(inactive || ownerId == 0 && bids == null ? HouseDoorState.CLOSED : HouseDoorState.OPEN);
+		return setDoorState(HouseDoorState.forOwnership(ownerId, inactive, bids != null));
 	}
 
 	public boolean setDoorState(HouseDoorState doorState) {
@@ -219,6 +224,20 @@ public class House extends VisibleObject implements Persistable {
 		return getSpawn(SpawnType.SIGN);
 	}
 
+	/**
+	 * @return The spawn position of the given house npc, which also exists while the npc is not spawned.
+	 */
+	public HouseSpawn getSpawnTemplate(SpawnType type) {
+		List<HouseSpawn> spawns = DataManager.HOUSE_NPCS_DATA.getSpawnsByAddress(address.getId());
+		if (spawns != null) {
+			for (HouseSpawn spawn : spawns) {
+				if (spawn.getType() == type)
+					return spawn;
+			}
+		}
+		throw new IllegalStateException("Missing " + type + " spawn for house " + address.getId());
+	}
+
 	private Npc getSpawn(SpawnType type) {
 		synchronized (spawns) {
 			return spawns.get(type);
@@ -267,11 +286,19 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public synchronized void reloadPlayerScripts() {
-		playerScripts = HouseScriptsDAO.getPlayerScripts(getObjectId());
+		setPlayerScripts(HouseScriptsDAO.getPlayerScripts(getObjectId()));
+	}
+
+	public void setPlayerScripts(PlayerScripts scripts) {
+		playerScripts = scripts;
 	}
 
 	public HouseType getHouseType() {
 		return getBuilding().getSize();
+	}
+
+	public boolean isStudio() {
+		return getBuilding().getType() == BuildingType.PERSONAL_INS;
 	}
 
 	public synchronized void save() {
@@ -363,7 +390,8 @@ public class House extends VisibleObject implements Persistable {
 	 * @return Calculated heading for a player inside looking towards the wall where butler, relationship crystal and the door are located.
 	 */
 	public byte getTeleportHeading() {
-		return PositionUtil.getHeadingTowards(getX(), getY(), getRelationshipCrystal().getSpawn().getX(), getRelationshipCrystal().getSpawn().getY());
+		HouseSpawn relationshipCrystal = getSpawnTemplate(SpawnType.TELEPORT);
+		return PositionUtil.getHeadingTowards(getX(), getY(), relationshipCrystal.getX(), relationshipCrystal.getY());
 	}
 
 	public int getTownLevel() {
@@ -405,11 +433,12 @@ public class House extends VisibleObject implements Persistable {
 	 * @return True if the player stands on the land of this house, or inside this very studio.
 	 */
 	public boolean isOnLand(Player player) {
-		if (getPosition() == null || !isSpawned() || player.getWorldId() != address.getMapId())
-			return false;
-		if (address.getExitMapId() != null && player.getInstanceId() != getInstanceId()) // studios share one address
-			return false;
-		return isInsideLand(player.getX(), player.getY());
+		return isInSameInstance(player) && isInsideLand(player.getX(), player.getY());
+	}
+
+	public boolean isInSameInstance(Player player) {
+		WorldPosition pos = getPosition();
+		return isSpawned() && pos != null && pos.getWorldMapInstance() == player.getWorldMapInstance();
 	}
 
 	public boolean isInsideLand(float x, float y) {
@@ -421,9 +450,7 @@ public class House extends VisibleObject implements Persistable {
 	}
 
 	public void sendScripts(Player player) {
-		if (playerScripts == null)
-			return;
-		playerScripts.sendToPlayer(player, address.getId());
+		getPlayerScripts().sendToPlayer(player, address.getId());
 	}
 
 }
