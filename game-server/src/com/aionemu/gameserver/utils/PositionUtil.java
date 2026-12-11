@@ -19,7 +19,7 @@ import com.aionemu.gameserver.skillengine.properties.AreaDirections;
  * <li>http://geom-java.sourceforge.net/</li>
  * <li>http://local.wasp.uwa.edu.au/~pbourke/geometry/pointline/DistancePoint.java</li>
  * </ul>
- *
+ * 
  * @author Disturbing, SoulKeeper, ATracer, Wakizashi, Neon
  */
 public class PositionUtil {
@@ -66,7 +66,7 @@ public class PositionUtil {
 
 	/**
 	 * @return True if both angles are within ±maxAngleDiff degrees of each other. The shortest distance between both angles will be checked, so the
-	 * effective difference between 345° and 5° will be 20 degrees instead of 340.
+	 *         effective difference between 345° and 5° will be 20 degrees instead of 340.
 	 */
 	private static boolean checkAngleDiff(float angle1, float angle2, float maxAngleDiff) {
 		float angleDiff = Math.abs(angle1 - angle2);
@@ -78,7 +78,7 @@ public class PositionUtil {
 	/**
 	 * Calculates the angle where the target is located, relative to object's heading.<br>
 	 * 0 degrees means directly looking at target and ±180 degrees means target stands behind object
-	 *
+	 * 
 	 * <pre>
 	 *       0 (head view)
 	 *  -90     90
@@ -127,7 +127,8 @@ public class PositionUtil {
 	}
 
 	/**
-	 * @param float - angle in degrees
+	 * @param float
+	 *          - angle in degrees
 	 * @return clientHeading
 	 */
 	public static byte convertAngleToHeading(float angle) {
@@ -136,7 +137,7 @@ public class PositionUtil {
 
 	/**
 	 * @return The heading for the specified x and y coordinates
-	 * to look towards the specified x2 and y2 coordinates.
+	 *         to look towards the specified x2 and y2 coordinates.
 	 */
 	public static byte getHeadingTowards(float x, float y, float x2, float y2) {
 		return convertAngleToHeading(calculateAngleFrom(x, y, x2, y2));
@@ -204,9 +205,11 @@ public class PositionUtil {
 
 	/**
 	 * Returns distance between two 3D points
-	 *
-	 * @param point1 first point
-	 * @param point2 second point
+	 * 
+	 * @param point1
+	 *          first point
+	 * @param point2
+	 *          second point
 	 * @return distance between points
 	 */
 	public static double getDistance(Point3D point1, Point3D point2) {
@@ -227,7 +230,7 @@ public class PositionUtil {
 
 	/**
 	 * @return The distance between two objects. If centerToCenter is false, the dimensions of both objects are considered (distance between
-	 * both objects bound radius instead of the center).
+	 *         both objects bound radius instead of the center).
 	 */
 	public static double getDistance(VisibleObject object, VisibleObject object2, boolean centerToCenter) {
 		float[] coordinates = object.getCoordinates();
@@ -263,7 +266,7 @@ public class PositionUtil {
 
 	/**
 	 * @return True if objects are in the given range of each other. If centerToCenter is false, the dimensions of both objects are considered (distance
-	 * between both objects bound radius instead of the center).
+	 *         between both objects bound radius instead of the center).
 	 */
 	public static boolean isInRange(VisibleObject object, VisibleObject object2, float range, boolean centerToCenter) {
 		if (object.getWorldId() != object2.getWorldId() || object.getInstanceId() != object2.getInstanceId())
@@ -401,13 +404,19 @@ public class PositionUtil {
 
 	/**
 	 * Returns closest point on segment to point
-	 *
-	 * @param sx1 segment x coord 1
-	 * @param sy1 segment y coord 1
-	 * @param sx2 segment x coord 2
-	 * @param sy2 segment y coord 2
-	 * @param px  point x coord
-	 * @param py  point y coord
+	 * 
+	 * @param sx1
+	 *          segment x coord 1
+	 * @param sy1
+	 *          segment y coord 1
+	 * @param sx2
+	 *          segment x coord 2
+	 * @param sy2
+	 *          segment y coord 2
+	 * @param px
+	 *          point x coord
+	 * @param py
+	 *          point y coord
 	 * @return closets point on segment to point
 	 */
 	public static Point2D getClosestPointOnSegment(float sx1, float sy1, float sx2, float sy2, float px, float py) {

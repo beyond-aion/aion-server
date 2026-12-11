@@ -1,8 +1,6 @@
 package com.aionemu.gameserver.model.items;
 
-import java.util.Iterator;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.TreeMap;
 
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
@@ -15,9 +13,9 @@ import com.aionemu.gameserver.model.templates.item.ItemTemplate;
  * @author Luno
  */
 @XmlJavaTypeAdapter(NpcEquippedGearAdapter.class)
-public class NpcEquippedGear implements Iterable<Entry<ItemSlot, ItemTemplate>> {
+public class NpcEquippedGear {
 
-	private volatile Map<ItemSlot, ItemTemplate> items;
+	private volatile ItemTemplate[] items;
 	private int mask;
 
 	private NpcEquipmentList v;
@@ -27,48 +25,46 @@ public class NpcEquippedGear implements Iterable<Entry<ItemSlot, ItemTemplate>> 
 	}
 
 	public int getItemsMask() {
-		if (items == null)
-			init();
+		getItems();
 		return mask;
 	}
 
-	@Override
-	public Iterator<Entry<ItemSlot, ItemTemplate>> iterator() {
-		if (items == null)
-			init();
-		return items.entrySet().iterator();
+	/**
+	 * @return Equipped items in ascending {@link ItemSlot} order.
+	 */
+	public ItemTemplate[] getItems() {
+		ItemTemplate[] loaded = items;
+		return loaded != null ? loaded : init();
 	}
 
-	/**
-	 * Here NPC equipment mask is initialized. All NPC slot masks should be lower than 65536
-	 */
 	@SuppressWarnings("lossy-conversions")
-	public void init() {
+	private ItemTemplate[] init() {
 		synchronized (this) {
 			if (items == null) {
 				Map<ItemSlot, ItemTemplate> loaded = new TreeMap<>();
 				int loadedMask = 0;
 				for (ItemTemplate item : v.items) {
-					ItemSlot[] itemSlots = ItemSlot.getSlotsFor(item.getItemSlot());
-					for (ItemSlot itemSlot : itemSlots) {
-						if (loaded.get(itemSlot) == null) {
-							loaded.put(itemSlot, item);
+					for (ItemSlot itemSlot : ItemSlot.getSlotsFor(item.getItemSlot())) {
+						if (loaded.putIfAbsent(itemSlot, item) == null) {
 							loadedMask |= itemSlot.getSlotIdMask();
 							break;
 						}
 					}
 				}
 				mask = loadedMask;
-				items = loaded; // written last, so a reader on another thread never sees a half filled map
+				items = loaded.values().toArray(ItemTemplate[]::new); // written last, so a reader on another thread never sees uninitialized state
+				v = null;
 			}
-			v = null;
+			return items;
 		}
 	}
 
 	public ItemTemplate getItem(ItemSlot itemSlot) {
-		if (items == null)
-			init();
-		return items.get(itemSlot);
+		if (itemSlot.isCombo())
+			return null;
+		ItemTemplate[] loaded = getItems();
+		int bit = (int) itemSlot.getSlotIdMask();
+		return (mask & bit) == 0 ? null : loaded[Integer.bitCount(mask & (bit - 1))];
 	}
 
 }
