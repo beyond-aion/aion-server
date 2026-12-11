@@ -178,7 +178,7 @@ public class _19038MasterCooksPotential extends AbstractQuestHandler {
 		Player player = env.getPlayer();
 		if (!player.getInventory().tryDecreaseKinah(MATERIAL_FEE))
 			return sendQuestDialog(env, 4400);
-		if (defaultCloseDialog(env, var, nextStep, itemId, 1, 0, 0))
+		if (defaultCloseDialog(env, var, nextStep, itemId, 1))
 			return true;
 		player.getInventory().increaseKinah(MATERIAL_FEE);
 		return false;

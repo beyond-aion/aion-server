@@ -69,10 +69,7 @@ public class _29057MasterConstructorsPotential extends AbstractQuestHandler {
 							int recipe = dialogActionId == SETPRO10 ? 152208541 : 152208542;
 							if (!player.getInventory().tryDecreaseKinah(fee))
 								return sendQuestDialog(env, 4400);
-							if (!giveQuestItem(env, recipe, 1)) {
-								player.getInventory().increaseKinah(fee);
-								return true;
-							}
+							giveQuestItem(env, recipe, 1);
 							qs.setQuestVarById(0, 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

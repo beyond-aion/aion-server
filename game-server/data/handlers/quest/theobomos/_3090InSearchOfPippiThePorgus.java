@@ -57,11 +57,7 @@ public class _3090InSearchOfPippiThePorgus extends AbstractQuestHandler {
 					if (qs.getQuestVarById(0) == 2) {
 						if (!player.getInventory().tryDecreaseKinah(10000))
 							return sendQuestDialog(env, 1779);
-						if (!giveQuestItem(env, 182208050, 1)) {
-							player.getInventory().increaseKinah(10000); // the item did not fit, give the fee back
-							return true;
-						}
-						return defaultCloseDialog(env, 2, 3);
+						return defaultCloseDialog(env, 2, 3, 182208050, 1);
 					}
 					return false;
 				} else if (dialogActionId == SELECT3_2) {
