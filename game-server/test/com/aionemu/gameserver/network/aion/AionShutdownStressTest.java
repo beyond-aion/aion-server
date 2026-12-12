@@ -10,10 +10,7 @@ import java.util.List;
 import java.util.concurrent.*;
 import java.util.stream.Stream;
 
-import org.junit.jupiter.api.Assumptions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.*;
 
 import com.aionemu.commons.network.netty.NettyServer;
 import com.aionemu.commons.network.netty.Transport;
@@ -33,6 +30,7 @@ import io.netty.util.ReferenceCountUtil;
  * Shutdown of the game client network under load: a third of the clients reads, a third doesn't read at all (full send buffers), a third resets
  * its connection while the server is writing to it. {@link NettyServer#shutdown()} has to return within a few seconds on every transport.
  */
+@Tag("stress")
 public class AionShutdownStressTest {
 
 	private static final int CLIENTS = Integer.getInteger("shutdown.clients", 300);

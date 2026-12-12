@@ -18,6 +18,7 @@
 	<properties>
 		<maven.compiler.release>25</maven.compiler.release>
 		<maven.test.skip>true</maven.test.skip>
+		<excludedGroups>stress</excludedGroups>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
@@ -132,6 +133,9 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-surefire-plugin</artifactId>
 					<version>3.6.0</version>
+					<configuration>
+						<excludedGroups>${excludedGroups}</excludedGroups>
+					</configuration>
 				</plugin>
 			</plugins>
 		</pluginManagement>
