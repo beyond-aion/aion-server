@@ -56,10 +56,13 @@ public class NpcTemplate extends CreatureTemplate {
 	private NpcRating rating;
 
 	@XmlAttribute(name = "srange")
-	private int aggrorange;
+	private int aggrorange = 20;
 
 	@XmlAttribute(name = "sangle")
-	private int aggroAngle = 360;
+	private int aggroAngle = 240;
+
+	@XmlAttribute(name = "srange_short")
+	private int shortAggroRange = 3;
 
 	@XmlAttribute(name = "arange")
 	private int attackRange;
@@ -201,6 +204,10 @@ public class NpcTemplate extends CreatureTemplate {
 
 	public int getAggroAngle() {
 		return aggroAngle;
+	}
+
+	public int getShortAggroRange() {
+		return shortAggroRange;
 	}
 
 	public int getMinimumShoutRange() {
