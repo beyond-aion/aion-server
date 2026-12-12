@@ -6,10 +6,13 @@ import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.gameobjects.state.FlyState;
+import com.aionemu.gameserver.model.templates.flypath.FlightPath;
+import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
@@ -18,7 +21,17 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class FlyController {
 
 	private static final long FLY_REUSE_TIME = 10000;
+	private static final long WINDSTREAM_ENTRY_TIMEOUT = 5000;
+	private static final float MAX_WINDSTREAM_LANDING_DISTANCE = 85;
 	private final Player player;
+	private volatile WindstreamEntry pendingWindstream;
+
+	record WindstreamEntry(int id, int progress, long expiresAt) {
+
+		boolean matches(int id, int progress, long now) {
+			return this.id == id && this.progress == progress && now <= expiresAt;
+		}
+	}
 
 	public FlyController(Player player) {
 		this.player = player;
@@ -29,6 +42,7 @@ public class FlyController {
 			player.unsetFlyState(FlyState.GLIDING);
 			player.unsetState(CreatureState.GLIDING);
 			if (!player.isInFlyState(FlyState.FLYING)) {
+				pendingWindstream = null;
 				player.getLifeStats().triggerFpRestore();
 			} else {
 				player.getLifeStats().triggerFpReduce();
@@ -81,6 +95,7 @@ public class FlyController {
 	}
 
 	private void endFlight(boolean sendLand, boolean sendStopGlide) {
+		pendingWindstream = null;
 		player.unsetFlyState(FlyState.FLYING);
 		player.unsetFlyState(FlyState.GLIDING);
 		player.unsetState(CreatureState.FLYING);
@@ -178,6 +193,38 @@ public class FlyController {
 		player.getLifeStats().triggerFpReduce();
 		player.getGameStats().updateStatsAndSpeedVisually();
 		return true;
+	}
+
+	/**
+	 * A final glide move can still arrive while the client aligns with the path. Keep normal movement and FP consumption until it confirms entry.
+	 */
+	public void prepareWindstream(int id, int progress) {
+		pendingWindstream = new WindstreamEntry(id, progress, System.currentTimeMillis() + WINDSTREAM_ENTRY_TIMEOUT);
+	}
+
+	public boolean enterWindstream(int id, int progress) {
+		WindstreamEntry entry = pendingWindstream;
+		pendingWindstream = null;
+		if (entry == null || !entry.matches(id, progress, System.currentTimeMillis()))
+			return false;
+		if (player.isUsingFlightTransporterOrWindstream() || !player.isFlying() || !canFlyAtAll(player))
+			return false;
+
+		player.setFlightPath(new FlightPath(FlightPath.Type.WINDSTREAM, id, progress));
+		player.unsetState(CreatureState.ACTIVE);
+		player.unsetState(CreatureState.GLIDING);
+		player.setState(CreatureState.FLYING);
+		player.unsetFlyState(FlyState.GLIDING);
+		player.unsetFlyState(FlyState.FLYING);
+		player.getLifeStats().triggerFpRestore();
+		return true;
+	}
+
+	public boolean canLandFromWindstream() {
+		FlyPathEntry path = player.getFlightPathTemplate();
+		return path != null && path.isWindstream() && path.getEndWorldId() == player.getWorldId()
+			&& player.getFlightPath().hasReachedEnd(path.getTimeInMs())
+			&& PositionUtil.isInRange(player, path.getEndX(), path.getEndY(), path.getEndZ(), MAX_WINDSTREAM_LANDING_DISTANCE);
 	}
 
 	/**
