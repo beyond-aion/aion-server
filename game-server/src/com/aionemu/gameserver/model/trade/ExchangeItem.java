@@ -20,10 +20,6 @@ public class ExchangeItem {
 		this.item = item;
 	}
 
-	/**
-	 * @param item
-	 *          the item to set
-	 */
 	public void setItem(Item item) {
 		this.item = item;
 	}
@@ -33,23 +29,14 @@ public class ExchangeItem {
 		this.item.setItemCount(itemCount);
 	}
 
-	/**
-	 * @return the newItem
-	 */
 	public Item getItem() {
 		return item;
 	}
 
-	/**
-	 * @return the itemObjId
-	 */
 	public int getItemObjId() {
 		return itemObjId;
 	}
 
-	/**
-	 * @return the itemCount
-	 */
 	public long getItemCount() {
 		return itemCount;
 	}

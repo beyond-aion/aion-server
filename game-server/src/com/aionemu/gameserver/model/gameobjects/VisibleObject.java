@@ -232,9 +232,6 @@ public abstract class VisibleObject extends AionObject {
 		return spawnTemplate;
 	}
 
-	/**
-	 * @return the objectTemplate
-	 */
 	public VisibleObjectTemplate getObjectTemplate() {
 		return objectTemplate;
 	}

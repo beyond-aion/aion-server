@@ -25,30 +25,18 @@ public class GodstoneInfo {
 	@XmlAttribute
 	private int nonbreakcount;
 
-	/**
-	 * @return the skillid
-	 */
 	public int getSkillId() {
 		return skillid;
 	}
 
-	/**
-	 * @return the skilllvl
-	 */
 	public int getSkillLevel() {
 		return skilllvl;
 	}
 
-	/**
-	 * @return the probability
-	 */
 	public int getProbability() {
 		return probability;
 	}
 
-	/**
-	 * @return the probabilityleft
-	 */
 	public int getProbabilityLeft() {
 		return probabilityleft;
 	}

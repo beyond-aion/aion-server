@@ -187,30 +187,18 @@ public class RVController extends NpcController {
 		return isVortex;
 	}
 
-	/**
-	 * @return the maxEntries
-	 */
 	public Integer getMaxEntries() {
 		return maxEntries;
 	}
 
-	/**
-	 * @return the minLevel
-	 */
 	public Integer getMinLevel() {
 		return minLevel;
 	}
 
-	/**
-	 * @return the maxLevel
-	 */
 	public Integer getMaxLevel() {
 		return maxLevel;
 	}
 
-	/**
-	 * @return the riftTemplate
-	 */
 	public RiftEnum getRiftTemplate() {
 		return riftTemplate;
 	}
@@ -222,9 +210,6 @@ public class RVController extends NpcController {
 		return slave;
 	}
 
-	/**
-	 * @return the usedEntries
-	 */
 	public int getUsedEntries() {
 		return usedEntries;
 	}

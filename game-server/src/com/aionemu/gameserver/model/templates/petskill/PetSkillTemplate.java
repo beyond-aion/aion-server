@@ -19,23 +19,14 @@ public class PetSkillTemplate {
 	@XmlAttribute(name = "order_skill")
 	protected int orderSkill;
 
-	/**
-	 * @return the skillId
-	 */
 	public int getSkillId() {
 		return skillId;
 	}
 
-	/**
-	 * @return the petId
-	 */
 	public int getPetId() {
 		return petId;
 	}
 
-	/**
-	 * @return the orderSkill
-	 */
 	public int getOrderSkill() {
 		return orderSkill;
 	}

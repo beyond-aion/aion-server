@@ -182,10 +182,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return itemCreator == null ? "" : itemCreator;
 	}
 
-	/**
-	 * @param itemCreator
-	 *          the itemCreator to set
-	 */
 	public void setItemCreator(String itemCreator) {
 		this.itemCreator = itemCreator;
 	}
@@ -230,16 +226,10 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return itemTemplate.getStigma() != null && itemTemplate.getStigma().isChargeable();
 	}
 
-	/**
-	 * @return the itemTemplate
-	 */
 	public ItemTemplate getItemTemplate() {
 		return itemTemplate;
 	}
 
-	/**
-	 * @return the itemAppearanceTemplate
-	 */
 	public ItemTemplate getItemSkinTemplate() {
 		if (this.itemSkinTemplate == null)
 			return this.itemTemplate;
@@ -300,10 +290,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return itemTemplate.getMaxStackCount() - itemCount;
 	}
 
-	/**
-	 * @param itemCount
-	 *          the itemCount to set
-	 */
 	public void setItemCount(long itemCount) {
 		this.itemCount = itemCount;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
@@ -344,17 +330,10 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return count - removeCount;
 	}
 
-	/**
-	 * @return the isEquipped
-	 */
 	public boolean isEquipped() {
 		return isEquipped;
 	}
 
-	/**
-	 * @param isEquipped
-	 *          the isEquipped to set
-	 */
 	public void setEquipped(boolean isEquipped) {
 		this.isEquipped = isEquipped;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
@@ -368,10 +347,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return equipmentSlot;
 	}
 
-	/**
-	 * @param equipmentSlot
-	 *          the equipmentSlot to set
-	 */
 	public void setEquipmentSlot(long equipmentSlot) {
 		this.equipmentSlot = equipmentSlot;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
@@ -477,17 +452,10 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		this.godStone = godStone;
 	}
 
-	/**
-	 * @return the echantLevel
-	 */
 	public int getEnchantLevel() {
 		return enchantLevel;
 	}
 
-	/**
-	 * @param enchantLevel
-	 *          the echantLevel to set
-	 */
 	public void setEnchantLevel(int enchantLevel) {
 		this.enchantLevel = enchantLevel;
 		if (enchantLevel > 0)
@@ -495,9 +463,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
 
-	/**
-	 * @return the persistentState
-	 */
 	@Override
 	public synchronized PersistentState getPersistentState() {
 		return persistentState;
@@ -676,9 +641,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return (getItemMask() & ItemMask.CAN_PROC_ENCHANT) == ItemMask.CAN_PROC_ENCHANT;
 	}
 
-	/**
-	 * @return Returns the expireTime.
-	 */
 	@Override
 	public int getExpireTime() {
 		return expireTime;
@@ -701,9 +663,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
 
-	/**
-	 * @return Returns the temporaryExchangeTime.
-	 */
 	public int getTemporaryExchangeTime() {
 		return temporaryExchangeTime;
 	}
@@ -714,10 +673,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return temporaryExchangeTime - (int) (System.currentTimeMillis() / 1000);
 	}
 
-	/**
-	 * @param temporaryExchangeTime
-	 *          The temporaryExchangeTime to set.
-	 */
 	public void setTemporaryExchangeTime(int temporaryExchangeTime) {
 		this.temporaryExchangeTime = temporaryExchangeTime;
 	}

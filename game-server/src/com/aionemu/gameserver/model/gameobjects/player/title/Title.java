@@ -21,16 +21,10 @@ public class Title implements Expirable {
 		this.expireTime = expireTime;
 	}
 
-	/**
-	 * @return Returns the template.
-	 */
 	public TitleTemplate getTemplate() {
 		return template;
 	}
 
-	/**
-	 * @return Returns the id.
-	 */
 	public int getId() {
 		return id;
 	}

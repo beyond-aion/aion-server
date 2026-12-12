@@ -155,17 +155,10 @@ public class Account {
 		this.accessLevel = accessLevel;
 	}
 
-	/**
-	 * @return the membership
-	 */
 	public byte getMembership() {
 		return membership;
 	}
 
-	/**
-	 * @param membership
-	 *          the membership to set
-	 */
 	public void setMembership(byte membership) {
 		this.membership = membership;
 	}

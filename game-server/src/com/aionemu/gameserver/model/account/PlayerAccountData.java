@@ -75,9 +75,6 @@ public class PlayerAccountData {
 		return deletionDate == null ? 0 : (int) (deletionDate.getTime() / 1000);
 	}
 
-	/**
-	 * @return the playerCommonData
-	 */
 	public PlayerCommonData getPlayerCommonData() {
 		return playerCommonData;
 	}

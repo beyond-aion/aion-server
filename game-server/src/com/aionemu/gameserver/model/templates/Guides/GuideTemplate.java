@@ -40,58 +40,34 @@ public class GuideTemplate {
 	@XmlTransient
 	private boolean isActivated = true;
 
-	/**
-	 * @return the level
-	 */
 	public int getLevel() {
 		return this.level;
 	}
 
-	/**
-	 * @return the classId
-	 */
 	public PlayerClass getPlayerClass() {
 		return this.classType;
 	}
 
-	/**
-	 * @return the title
-	 */
 	public String getTitle() {
 		return this.title;
 	}
 
-	/**
-	 * @return the race
-	 */
 	public Race getRace() {
 		return this.race;
 	}
 
-	/**
-	 * @return the surveys
-	 */
 	public List<SurveyTemplate> getSurveys() {
 		return this.surveys;
 	}
 
-	/**
-	 * @return the message
-	 */
 	public String getMessage() {
 		return this.message;
 	}
 
-	/**
-	 * @return the select
-	 */
 	public String getSelect() {
 		return this.select;
 	}
 
-	/**
-	 * @return the select
-	 */
 	public String getRewardInfo() {
 		return this.rewardInfo;
 	}
@@ -100,17 +76,10 @@ public class GuideTemplate {
 		return this.rewardCount;
 	}
 
-	/**
-	 * @return the isActivated
-	 */
 	public boolean isActivated() {
 		return isActivated;
 	}
 
-	/**
-	 * @param isActivated
-	 *          the isActivated to set
-	 */
 	public void setActivated(boolean isActivated) {
 		this.isActivated = isActivated;
 	}

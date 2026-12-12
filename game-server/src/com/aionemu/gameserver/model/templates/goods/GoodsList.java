@@ -66,30 +66,18 @@ public class GoodsList {
 		return id;
 	}
 
-	/**
-	 * @return the itemIdList
-	 */
 	public List<Integer> getItemIdList() {
 		return itemIdList;
 	}
 
-	/**
-	 * @return the legionLevel
-	 */
 	public int getLegionLevel() {
 		return legionLevel;
 	}
 
-	/**
-	 * @return the advertiseStringId
-	 */
 	public int getAdvertiseStringId() {
 		return advertiseStringId;
 	}
 
-	/**
-	 * @return the gossipStringId
-	 */
 	public int getGossipStringId() {
 		return gossipStringId;
 	}

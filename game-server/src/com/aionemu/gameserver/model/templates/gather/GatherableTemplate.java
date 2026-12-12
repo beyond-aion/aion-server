@@ -146,9 +146,6 @@ public class GatherableTemplate extends VisibleObjectTemplate {
 		return name;
 	}
 
-	/**
-	 * @return the nameId
-	 */
 	@Override
 	public int getL10nId() {
 		return nameId;

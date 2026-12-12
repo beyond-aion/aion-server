@@ -15,9 +15,6 @@ public enum FlyState {
 		this.id = id;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}

@@ -32,9 +32,6 @@ public class Material implements Comparable<Material>, L10n {
 		return name;
 	}
 
-	/**
-	 * @return the itemid
-	 */
 	public int getItemId() {
 		return itemid;
 	}

@@ -246,17 +246,10 @@ public class Legion extends AionObject {
 		this.announcement = announcement;
 	}
 
-	/**
-	 * @param disbandTime
-	 *          the disbandTime to set
-	 */
 	public void setDisbandTime(int disbandTime) {
 		this.disbandTime = disbandTime;
 	}
 
-	/**
-	 * @return the disbandTime
-	 */
 	public int getDisbandTime() {
 		return disbandTime;
 	}
@@ -277,17 +270,10 @@ public class Legion extends AionObject {
 		return memberIds.contains(playerObjId);
 	}
 
-	/**
-	 * @param legionEmblem
-	 *          the legionEmblem to set
-	 */
 	public void setLegionEmblem(LegionEmblem legionEmblem) {
 		this.legionEmblem = legionEmblem;
 	}
 
-	/**
-	 * @return the legionEmblem
-	 */
 	public LegionEmblem getLegionEmblem() {
 		return legionEmblem;
 	}

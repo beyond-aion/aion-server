@@ -153,9 +153,6 @@ public class CollisionResults implements Iterable<CollisionResult> {
 		return onlyFirst;
 	}
 
-	/**
-	 * @return the intention
-	 */
 	public byte getIntentions() {
 		return intentions;
 	}

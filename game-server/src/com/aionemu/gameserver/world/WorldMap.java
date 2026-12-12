@@ -106,9 +106,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 		return worldMapTemplate;
 	}
 
-	/**
-	 * @return the nextInstanceId
-	 */
 	public int getNextInstanceId() {
 		return nextInstanceId.incrementAndGet();
 	}

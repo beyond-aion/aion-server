@@ -26,98 +26,56 @@ public class PlayerSettings implements Persistable {
 		this.display = display;
 	}
 
-	/**
-	 * @return the persistentState
-	 */
 	@Override
 	public PersistentState getPersistentState() {
 		return persistentState;
 	}
 
-	/**
-	 * @param persistentState
-	 *          the persistentState to set
-	 */
 	@Override
 	public void setPersistentState(PersistentState persistentState) {
 		this.persistentState = persistentState;
 	}
 
-	/**
-	 * @return the uiSettings
-	 */
 	public byte[] getUiSettings() {
 		return uiSettings;
 	}
 
-	/**
-	 * @param uiSettings
-	 *          the uiSettings to set
-	 */
 	public void setUiSettings(byte[] uiSettings) {
 		this.uiSettings = uiSettings;
 		persistentState = PersistentState.UPDATE_REQUIRED;
 	}
 
-	/**
-	 * @return the shortcuts
-	 */
 	public byte[] getShortcuts() {
 		return shortcuts;
 	}
 
-	/**
-	 * @param shortcuts
-	 *          the shortcuts to set
-	 */
 	public void setShortcuts(byte[] shortcuts) {
 		this.shortcuts = shortcuts;
 		persistentState = PersistentState.UPDATE_REQUIRED;
 	}
 
-	/**
-	 * @return the houseBuddies
-	 */
 	public byte[] getHouseBuddies() {
 		return houseBuddies;
 	}
 
-	/**
-	 * @param houseBuddies
-	 *          the houseBuddies to set
-	 */
 	public void setHouseBuddies(byte[] houseBuddies) {
 		this.houseBuddies = houseBuddies;
 		persistentState = PersistentState.UPDATE_REQUIRED;
 	}
 
-	/**
-	 * @return the display
-	 */
 	public int getDisplay() {
 		return display;
 	}
 
-	/**
-	 * @param display
-	 *          the display to set
-	 */
 	public void setDisplay(int display) {
 		this.display = display;
 		persistentState = PersistentState.UPDATE_REQUIRED;
 	}
 
-	/**
-	 * @return the deny
-	 */
 	public int getDeny() {
 		return deny;
 	}
 
-	/**
-	 * @param deny
-	 *          the deny to set
-	 */
 	public void setDeny(int deny) {
 		this.deny = deny;
 		persistentState = PersistentState.UPDATE_REQUIRED;

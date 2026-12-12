@@ -64,17 +64,10 @@ public class ArtifactLocation extends SiegeLocation {
 		return SiegeService.getInstance().getFortress(getLocationId());
 	}
 
-	/**
-	 * @return the status
-	 */
 	public ArtifactStatus getStatus() {
 		return status != null ? status : ArtifactStatus.IDLE;
 	}
 
-	/**
-	 * @param status
-	 *          the status to set
-	 */
 	public void setStatus(ArtifactStatus status) {
 		this.status = status;
 	}

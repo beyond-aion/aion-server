@@ -63,9 +63,6 @@ public class ChainCondition extends Condition {
 		return selfCount;
 	}
 
-	/**
-	 * @return the category
-	 */
 	public String getCategory() {
 		return category;
 	}

@@ -64,9 +64,6 @@ public class QuestDrop {
 		return dropEachMember == 1 || dropEachMember == 2;
 	}
 
-	/**
-	 * @return the questId
-	 */
 	public Integer getQuestId() {
 		return questId;
 	}
@@ -75,10 +72,6 @@ public class QuestDrop {
 		return collecting_step;
 	}
 
-	/**
-	 * @param questId
-	 *          the questId to set
-	 */
 	public void setQuestId(Integer questId) {
 		this.questId = questId;
 	}

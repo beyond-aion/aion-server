@@ -28,16 +28,10 @@ public class BruteForceProtector {
 			count++;
 		}
 
-		/**
-		 * @return the count
-		 */
 		public int getCount() {
 			return count;
 		}
 
-		/**
-		 * @return the time
-		 */
 		public long getTime() {
 			return time;
 		}

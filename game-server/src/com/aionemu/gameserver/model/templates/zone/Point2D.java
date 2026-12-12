@@ -26,16 +26,10 @@ public class Point2D {
 		super();
 	}
 
-	/**
-	 * @return the y
-	 */
 	public float getY() {
 		return y;
 	}
 
-	/**
-	 * @return the x
-	 */
 	public float getX() {
 		return x;
 	}

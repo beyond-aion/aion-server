@@ -19,9 +19,6 @@ public final class PetFeedProgress {
 		lovedFoodMax = (short) (lovedFoodLimit & 0x3F);
 	}
 
-	/**
-	 * @return the totalPoints
-	 */
 	public int getTotalPoints() {
 		return totalPoints;
 	}
@@ -30,9 +27,6 @@ public final class PetFeedProgress {
 		totalPoints = points & 0x3FFF;
 	}
 
-	/**
-	 * @return the hungryLevel
-	 */
 	public PetHungryLevel getHungryLevel() {
 		return hungryLevel;
 	}
@@ -41,9 +35,6 @@ public final class PetFeedProgress {
 		hungryLevel = level;
 	}
 
-	/**
-	 * @return the consumed
-	 */
 	public int getRegularCount() {
 		return regularConsumed & 0xFF;
 	}

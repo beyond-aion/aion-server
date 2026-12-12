@@ -24,18 +24,12 @@ public class MotionList {
 		this.owner = owner;
 	}
 
-	/**
-	 * @return the activeMotions
-	 */
 	public Map<MotionType, Motion> getActiveMotions() {
 		if (activeMotions == null)
 			return Collections.emptyMap();
 		return activeMotions;
 	}
 
-	/**
-	 * @return the motions
-	 */
 	public Map<Integer, Motion> getMotions() {
 		if (motions == null)
 			return Collections.emptyMap();

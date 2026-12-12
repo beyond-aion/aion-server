@@ -111,9 +111,6 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 		PacketSendUtility.sendPacket(owner, new SM_STATUPDATE_MP(getCurrentMp(), getMaxMp()));
 	}
 
-	/**
-	 * @return the currentFp
-	 */
 	@Override
 	public int getCurrentFp() {
 		return this.currentFp;

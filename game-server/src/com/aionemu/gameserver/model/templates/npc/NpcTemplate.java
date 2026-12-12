@@ -292,9 +292,6 @@ public class NpcTemplate extends CreatureTemplate {
 		return talkInfo != null;
 	}
 
-	/**
-	 * @return the hasDialog
-	 */
 	public boolean isDialogNpc() {
 		return talkInfo != null && talkInfo.isDialogNpc();
 	}
@@ -307,9 +304,6 @@ public class NpcTemplate extends CreatureTemplate {
 		return massiveLoot;
 	}
 
-	/**
-	 * @return the floatcorpse
-	 */
 	public boolean isFloatCorpse() {
 		return floatcorpse;
 	}

@@ -119,9 +119,6 @@ public class Letter extends AionObject implements Persistable {
 		this.persistentState = state;
 	}
 
-	/**
-	 * @return the timeStamp
-	 */
 	public Timestamp getTimeStamp() {
 		return timeStamp;
 	}

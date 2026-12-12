@@ -45,24 +45,14 @@ public class DropItem {
 		count = Rnd.get(dropTemplate.getMinAmount(), dropTemplate.getMaxAmount());
 	}
 
-	/**
-	 * @return the index
-	 */
 	public int getIndex() {
 		return index;
 	}
 
-	/**
-	 * @param index
-	 *          the index to set
-	 */
 	public void setIndex(int index) {
 		this.index = index;
 	}
 
-	/**
-	 * @return the count
-	 */
 	public long getCount() {
 		return count;
 	}
@@ -71,16 +61,10 @@ public class DropItem {
 		this.count = count;
 	}
 
-	/**
-	 * @return the dropTemplate
-	 */
 	public Drop getDropTemplate() {
 		return dropTemplate;
 	}
 
-	/**
-	 * @return the playerObjId
-	 */
 	public List<Integer> getPlayerObjIds() {
 		return playerObjIds;
 	}
@@ -89,10 +73,6 @@ public class DropItem {
 		return playerObjIds.isEmpty() || playerObjIds.contains(objId);
 	}
 
-	/**
-	 * @param playerObjId
-	 *          the playerObjId to set
-	 */
 	public void setPlayerObjId(int playerObjId) {
 		if (playerObjId > 0 && !playerObjIds.contains(playerObjId))
 			this.playerObjIds.add(playerObjId);

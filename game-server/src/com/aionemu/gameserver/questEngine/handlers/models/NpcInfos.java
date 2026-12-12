@@ -27,9 +27,6 @@ public class NpcInfos {
 		return npcIds;
 	}
 
-	/**
-	 * @return the movie
-	 */
 	public int getMovie() {
 		return movie;
 	}

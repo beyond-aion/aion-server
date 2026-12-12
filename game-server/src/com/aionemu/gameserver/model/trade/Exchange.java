@@ -43,9 +43,6 @@ public class Exchange {
 		confirmed = true;
 	}
 
-	/**
-	 * @return the confirmed
-	 */
 	public boolean isConfirmed() {
 		return confirmed;
 	}
@@ -54,9 +51,6 @@ public class Exchange {
 		this.locked = true;
 	}
 
-	/**
-	 * @return the locked
-	 */
 	public boolean isLocked() {
 		return locked;
 	}
@@ -69,30 +63,18 @@ public class Exchange {
 		this.kinahCount += countToAdd;
 	}
 
-	/**
-	 * @return the activeplayer
-	 */
 	public Player getActiveplayer() {
 		return activeplayer;
 	}
 
-	/**
-	 * @return the targetPlayer
-	 */
 	public Player getTargetPlayer() {
 		return targetPlayer;
 	}
 
-	/**
-	 * @return the kinahCount
-	 */
 	public long getKinahCount() {
 		return kinahCount;
 	}
 
-	/**
-	 * @return the items
-	 */
 	public Map<Integer, ExchangeItem> getItems() {
 		return items;
 	}

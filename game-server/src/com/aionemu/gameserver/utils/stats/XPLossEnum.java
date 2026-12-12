@@ -20,16 +20,10 @@ public enum XPLossEnum {
 		this.param = param;
 	}
 
-	/**
-	 * @return the level
-	 */
 	public int getLevel() {
 		return level;
 	}
 
-	/**
-	 * @return the param
-	 */
 	public double getParam() {
 		return param;
 	}

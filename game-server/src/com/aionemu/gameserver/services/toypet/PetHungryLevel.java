@@ -15,9 +15,6 @@ public enum PetHungryLevel {
 		this.value = (byte) value;
 	}
 
-	/**
-	 * @return the value
-	 */
 	public byte getValue() {
 		return value;
 	}

@@ -19,16 +19,10 @@ public class ItemCooldown {
 		this.useDelay = useDelay;
 	}
 
-	/**
-	 * @return the time
-	 */
 	public long getReuseTime() {
 		return time;
 	}
 
-	/**
-	 * @return the useDelay
-	 */
 	public int getUseDelay() {
 		return useDelay;
 	}

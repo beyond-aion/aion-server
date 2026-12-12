@@ -22,9 +22,6 @@ public class TeleporterTemplate {
 	@XmlElement(name = "locations")
 	private TeleLocIdData teleLocIdData;
 
-	/**
-	 * @return the npcId
-	 */
 	public List<Integer> getNpcIds() {
 		return npcIds;
 	}
@@ -33,16 +30,10 @@ public class TeleporterTemplate {
 		return npcIds.contains(npcId);
 	}
 
-	/**
-	 * @return the teleportId
-	 */
 	public int getTeleportId() {
 		return teleportId;
 	}
 
-	/**
-	 * @return the teleLocIdData
-	 */
 	public TeleLocIdData getTeleLocIdData() {
 		return teleLocIdData;
 	}

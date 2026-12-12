@@ -159,9 +159,6 @@ public class RecipeTemplate implements L10n {
 		return itemid;
 	}
 
-	/**
-	 * @return the nameid
-	 */
 	@Override
 	public int getL10nId() {
 		return nameid;
@@ -176,23 +173,14 @@ public class RecipeTemplate implements L10n {
 		return id;
 	}
 
-	/**
-	 * @return Returns the maxProductionCount.
-	 */
 	public Integer getMaxProductionCount() {
 		return maxProductionCount;
 	}
 
-	/**
-	 * @return Returns the craftDelayTime.
-	 */
 	public Integer getCraftDelayTime() {
 		return craftDelayTime;
 	}
 
-	/**
-	 * @return Returns the craftDelayId.
-	 */
 	public Integer getCraftDelayId() {
 		return craftDelayId;
 	}
