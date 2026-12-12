@@ -133,4 +133,233 @@
 			<gd_item id="185000111" /><!-- Dalia Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701022" /><!-- entwined chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="2" chance="50" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="2" chance="25" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="25" /><!-- Greater Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701022" /><!-- entwined chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="60" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" chance="30" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="10" /><!-- Greater Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701022" /><!-- entwined chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="80" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="15" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="5" /><!-- Greater Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701023" /><!-- large entwined chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="2" chance="50" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="2" chance="25" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="25" /><!-- Greater Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701023" /><!-- large entwined chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="60" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" chance="30" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="10" /><!-- Greater Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701023" /><!-- large entwined chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="80" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="15" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="5" /><!-- Greater Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701023" /><!-- large entwined chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" max_count="2" chance="80" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" max_count="2" chance="15" /><!-- Ancient Crown -->
+			<gd_item id="186000052" max_count="2" chance="5" /><!-- Greater Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Egg" chance="20">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701025" /><!-- sundries box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="190000050" /><!-- Whitebeard Manduri Egg -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="10">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701025" /><!-- sundries box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000096" /><!-- Platinum Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="95" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701025" /><!-- sundries box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" min_count="2" chance="50" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" min_count="2" chance="30" /><!-- Ancient Icon -->
+			<gd_item id="186000064" min_count="2" chance="15" /><!-- Greater Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="60" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701025" /><!-- sundries box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="30" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="2" chance="20" /><!-- Ancient Seal -->
+			<gd_item id="186000060" max_count="2" chance="10" /><!-- Greater Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="23" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701025" /><!-- sundries box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" max_count="2" chance="10" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" max_count="2" chance="8" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" max_count="2" chance="5" /><!-- Greater Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701025" /><!-- sundries box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" max_count="2" chance="5" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" max_count="2" chance="4" /><!-- Ancient Crown -->
+			<gd_item id="186000052" max_count="2" chance="2" /><!-- Greater Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="80">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701027" /><!-- laboratory treasure chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000096" max_count="2" /><!-- Platinum Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701027" /><!-- laboratory treasure chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" min_count="2" chance="50" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" min_count="2" chance="25" /><!-- Ancient Icon -->
+			<gd_item id="186000064" min_count="2" chance="25" /><!-- Greater Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701027" /><!-- laboratory treasure chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="3" chance="50" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="3" chance="35" /><!-- Ancient Seal -->
+			<gd_item id="186000060" max_count="3" chance="15" /><!-- Greater Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701027" /><!-- laboratory treasure chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" min_count="2" chance="40" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" min_count="2" chance="40" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" min_count="2" chance="20" /><!-- Greater Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300250000" /><!-- Esoterrace -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701027" /><!-- laboratory treasure chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" min_count="2" chance="80" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" min_count="2" chance="15" /><!-- Ancient Crown -->
+			<gd_item id="186000052" min_count="2" chance="5" /><!-- Greater Ancient Crown -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

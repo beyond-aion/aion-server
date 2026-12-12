@@ -382,4 +382,88 @@
 			<gd_item id="169405253" /><!-- Weapon Shard -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Ancient Manastone (Legend/Unique)" chance="100">
+		<gd_maps>
+			<gd_map map_id="301140000" /><!-- Seized Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233190" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="167020024" /><!-- Ancient Manastone: HP +105 -->
+			<gd_item id="167020026" /><!-- Ancient Manastone: Accuracy +31 -->
+			<gd_item id="167020027" /><!-- Ancient Manastone: Evasion +21 -->
+			<gd_item id="167020028" /><!-- Ancient Manastone: Parry +31 -->
+			<gd_item id="167020029" /><!-- Ancient Manastone: Block +31 -->
+			<gd_item id="167020030" /><!-- Ancient Manastone: Crit Strike +20 -->
+			<gd_item id="167020031" /><!-- Ancient Manastone: Strike Resist +21 -->
+			<gd_item id="167020032" /><!-- Ancient Manastone: Crit Spell +7 -->
+			<gd_item id="167020033" /><!-- Ancient Manastone: Magical Critical Resistance +8 -->
+			<gd_item id="167020034" /><!-- Ancient Manastone: Physical Defense +70 -->
+			<gd_item id="167020035" /><!-- Ancient Manastone: Resist Magic +19 -->
+			<gd_item id="167020036" /><!-- Ancient Manastone: Attack +6 -->
+			<gd_item id="167020037" /><!-- Ancient Manastone: Magical Accuracy +18 -->
+			<gd_item id="167020038" /><!-- Ancient Manastone: Magic Boost +30 -->
+			<gd_item id="167020039" /><!-- Ancient Manastone: Magic Suppression +40 -->
+			<gd_item id="167020040" /><!-- Ancient Manastone: Healing Boost +5 -->
+			<gd_item id="167020056" /><!-- Ancient Manastone: Accuracy +33 -->
+			<gd_item id="167020057" /><!-- Ancient Manastone: Evasion +23 -->
+			<gd_item id="167020058" /><!-- Ancient Manastone: Parry +33 -->
+			<gd_item id="167020059" /><!-- Ancient Manastone: Block +33 -->
+			<gd_item id="167020060" /><!-- Ancient Manastone: Physical Critical Resistance +22 -->
+			<gd_item id="167020061" /><!-- Ancient Manastone: Magical Critical Resistance +9 -->
+			<gd_item id="167020062" /><!-- Ancient Manastone: Physical Defense +80 -->
+			<gd_item id="167020063" /><!-- Ancient Manastone: Attack +7 -->
+			<gd_item id="167020064" /><!-- Ancient Manastone: Magical Accuracy +20 -->
+			<gd_item id="167020065" /><!-- Ancient Manastone: Magic Boost +32 -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Bundle" chance="75">
+		<gd_maps>
+			<gd_map map_id="301140000" /><!-- Seized Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233190" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053709" /><!-- Stolen Shelter Ancient Coin Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="AP Relics" chance="100">
+		<gd_maps>
+			<gd_map map_id="301140000" /><!-- Seized Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233190" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000247" chance="77" /><!-- Major Danuar Relic -->
+			<gd_item id="186000051" chance="67" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="47" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="47" /><!-- Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Kinah" chance="75">
+		<gd_maps>
+			<gd_map map_id="301140000" /><!-- Seized Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233190" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="2312" max_count="6120" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Power Shard" chance="70">
+		<gd_maps>
+			<gd_map map_id="301140000" /><!-- Seized Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233190" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="169000010" min_count="50" /><!-- Superior Power Shard -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

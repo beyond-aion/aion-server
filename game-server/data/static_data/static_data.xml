@@ -73,7 +73,6 @@
 	<import file="bounties/kill_bounties.xml" />
 	<import file="chests/chest_templates.xml" />
 	<import file="cosmetic_items/cosmetic_items.xml" />
-	<import file="custom_drop/custom_drop.xml" />
 	<import file="decomposable_items" singleRootTag="true" />
 	<import file="enchants/enchant_templates.xml" />
 	<import file="enchants/tempering_templates.xml" />

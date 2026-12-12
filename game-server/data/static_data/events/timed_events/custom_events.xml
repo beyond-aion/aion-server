@@ -3482,6 +3482,141 @@
 					<gd_item id="188053109" /><!-- [Event] Ahserion's Equipment Box -->
 				</gd_items>
 			</gd_rule>
+			<gd_rule rule_name="Birthday GUARANTEED" chance="100">
+				<gd_npcs>
+					<gd_npc npc_id="701952" /><!-- daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="162002030" min_count="20" /><!-- [Event] Premium Restoration Serum -->
+					<gd_item id="166000195" min_count="3" /><!-- Epsilon Enchantment Stone -->
+					<gd_item id="186000237" min_count="50" /><!-- Ancient Coin -->
+					<gd_item id="188052722" /><!-- [Event] Daeva's Day Kisk Present -->
+					<gd_item id="188051784" /><!-- Birthday Cake Bundle -->
+					<gd_item id="169000011" min_count="100" /><!-- Ancient Power Shard -->
+					<gd_item id="188053628" min_count="3" /><!-- Pallasite Bundle -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday COMMON" chance="25">
+				<gd_npcs>
+					<gd_npc npc_id="701952" /><!-- daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="166020000" min_count="2" /><!-- Omega Enchantment Stone -->
+					<gd_item id="166030005" min_count="2" /><!-- Tempering Solution -->
+					<gd_item id="160005052" min_count="3" /><!-- [Event] Spicy Banquet Victory Food -->
+					<gd_item id="160005053" min_count="3" /><!-- [Event] Sweet Banquet Victory Food -->
+					<gd_item id="186000243" min_count="5" /><!-- Fragmented Ceramium -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday UNCOMMON" chance="10">
+				<gd_npcs>
+					<gd_npc npc_id="701952" /><!-- daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="166500002" min_count="2" /><!-- Amplification Stone -->
+					<gd_item id="188053610" min_count="3" /><!-- [Event] Level 70 Composite Manastone Bundle -->
+					<gd_item id="188053845" /><!-- Summer-Loving Penguin Transformation Candy Box -->
+					<gd_item id="188053702" /><!-- Vasharti's Equipment Box -->
+					<gd_item id="164002224" /><!-- Administrator's Boon IV - 15-Day Pass -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday RARE" chance="5">
+				<gd_npcs>
+					<gd_npc npc_id="701952" /><!-- daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+					<gd_item id="188053614" /><!-- Illusion Godstone Bundle -->
+					<gd_item id="188053700" /><!-- Honorable Accessory Box of Conquest -->
+					<gd_item id="188053618" /><!-- Honorable Elim's Idian Bundle -->
+					<gd_item id="188950015" /><!-- Special Courier Pass (Eternal/Lv. 61-65) -->
+					<gd_item id="168310018" /><!-- Greater Blessed Augmentation: Level 2 -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday SUPER_RARE" chance="0.5">
+				<gd_npcs>
+					<gd_npc npc_id="701952" /><!-- daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="188053007" /><!-- [Event] Hyperion's Mythic Weapon Chest -->
+					<gd_item id="188053006" /><!-- [Event] Hyperion's Mythic Armor Chest -->
+					<gd_item id="188053728" /><!-- Beritra's Equipment Box -->
+					<gd_item id="188052936" /><!-- Shugo Icebox -->
+					<gd_item id="187000157" /><!-- Beritra's Phantom Wings -->
+					<gd_item id="188950019" /><!-- Special Courier Pass (Mythic/Lv. 61-65) -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday GUARANTEED" chance="100">
+				<gd_npcs>
+					<gd_npc npc_id="701983" /><!-- hidden daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="162002030" min_count="20" /><!-- [Event] Premium Restoration Serum -->
+					<gd_item id="166000195" min_count="3" /><!-- Epsilon Enchantment Stone -->
+					<gd_item id="186000237" min_count="50" /><!-- Ancient Coin -->
+					<gd_item id="188052722" /><!-- [Event] Daeva's Day Kisk Present -->
+					<gd_item id="188051784" /><!-- Birthday Cake Bundle -->
+					<gd_item id="169000011" min_count="100" /><!-- Ancient Power Shard -->
+					<gd_item id="188053628" min_count="3" /><!-- Pallasite Bundle -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday COMMON" chance="50">
+				<gd_npcs>
+					<gd_npc npc_id="701983" /><!-- hidden daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="166020000" min_count="2" /><!-- Omega Enchantment Stone -->
+					<gd_item id="166030005" min_count="2" /><!-- Tempering Solution -->
+					<gd_item id="160005052" min_count="3" /><!-- [Event] Spicy Banquet Victory Food -->
+					<gd_item id="160005053" min_count="3" /><!-- [Event] Sweet Banquet Victory Food -->
+					<gd_item id="186000243" min_count="5" /><!-- Fragmented Ceramium -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday UNCOMMON" chance="20">
+				<gd_npcs>
+					<gd_npc npc_id="701983" /><!-- hidden daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="166500002" min_count="2" /><!-- Amplification Stone -->
+					<gd_item id="188053610" min_count="3" /><!-- [Event] Level 70 Composite Manastone Bundle -->
+					<gd_item id="188053845" /><!-- Summer-Loving Penguin Transformation Candy Box -->
+					<gd_item id="188053702" /><!-- Vasharti's Equipment Box -->
+					<gd_item id="164002224" /><!-- Administrator's Boon IV - 15-Day Pass -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday RARE" chance="10">
+				<gd_npcs>
+					<gd_npc npc_id="701983" /><!-- hidden daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+					<gd_item id="188053614" /><!-- Illusion Godstone Bundle -->
+					<gd_item id="188053700" /><!-- Honorable Accessory Box of Conquest -->
+					<gd_item id="188053618" /><!-- Honorable Elim's Idian Bundle -->
+					<gd_item id="188950015" /><!-- Special Courier Pass (Eternal/Lv. 61-65) -->
+					<gd_item id="168310018" /><!-- Greater Blessed Augmentation: Level 2 -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday VERY_RARE" chance="7">
+				<gd_npcs>
+					<gd_npc npc_id="701983" /><!-- hidden daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="188052936" /><!-- Shugo Icebox -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Birthday SUPER_RARE" chance="1">
+				<gd_npcs>
+					<gd_npc npc_id="701983" /><!-- hidden daeva's day cake -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="188053007" /><!-- [Event] Hyperion's Mythic Weapon Chest -->
+					<gd_item id="188053006" /><!-- [Event] Hyperion's Mythic Armor Chest -->
+					<gd_item id="188053728" /><!-- Beritra's Equipment Box -->
+					<gd_item id="187000157" /><!-- Beritra's Phantom Wings -->
+					<gd_item id="188950019" /><!-- Special Courier Pass (Mythic/Lv. 61-65) -->
+				</gd_items>
+			</gd_rule>
 		</event_drops>
 		<spawns>
 			<!-- Sanctum -->

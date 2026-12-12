@@ -24,4 +24,708 @@
 			<gd_item id="188052600" /><!-- Balaur Supply Box -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Mythic Weapon" chance="33">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="100001585" /><!-- Bastion Aggressor Firm Sword -->
+			<gd_item id="100101223" /><!-- Bastion Aggressor Firm Mace -->
+			<gd_item id="100201393" /><!-- Bastion Aggressor Firm Dagger -->
+			<gd_item id="100501213" /><!-- Bastion Aggressor Firm Orb -->
+			<gd_item id="100601305" /><!-- Bastion Aggressor Firm Spellbook -->
+			<gd_item id="100901235" /><!-- Bastion Aggressor Firm Greatsword -->
+			<gd_item id="101301161" /><!-- Bastion Aggressor Firm Polearm -->
+			<gd_item id="101501249" /><!-- Bastion Aggressor Firm Staff -->
+			<gd_item id="101701264" /><!-- Bastion Aggressor Firm Bow -->
+			<gd_item id="101801070" /><!-- Bastion Aggressor Firm Pistol -->
+			<gd_item id="101901021" /><!-- Bastion Aggressor Firm Aethercannon -->
+			<gd_item id="102001095" /><!-- Bastion Aggressor Firm Harp -->
+			<gd_item id="102100847" /><!-- Bastion Aggressor Firm Cipher-Blade -->
+			<gd_item id="115001631" /><!-- Bastion Aggressor Firm Battle Shield -->
+			<gd_item id="115001633" /><!-- Bastion Aggressor Firm Scale Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Mythic Armor" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Mythic Cloth Armor -->
+			<gd_item id="110101686" /><!-- Bastion Defender Firm Tunic -->
+			<gd_item id="111101518" /><!-- Bastion Defender Firm Gloves -->
+			<gd_item id="112101471" /><!-- Bastion Defender Firm Pauldrons -->
+			<gd_item id="113101533" /><!-- Bastion Defender Firm Leggings -->
+			<gd_item id="114101567" /><!-- Bastion Defender Firm Shoes -->
+			<gd_item id="110101688" /><!-- Bastion Protector Firm Tunic -->
+			<gd_item id="111101520" /><!-- Bastion Protector Firm Gloves -->
+			<gd_item id="112101473" /><!-- Bastion Protector Firm Pauldrons -->
+			<gd_item id="113101535" /><!-- Bastion Protector Firm Leggings -->
+			<gd_item id="114101569" /><!-- Bastion Protector Firm Shoes -->
+			<!-- Mythic Leather Armor -->
+			<gd_item id="110301694" /><!-- Bastion Defender Firm Jerkin -->
+			<gd_item id="111301632" /><!-- Bastion Defender Firm Vambrace -->
+			<gd_item id="112301571" /><!-- Bastion Defender Firm Shoulderguards -->
+			<gd_item id="113301663" /><!-- Bastion Defender Firm Breeches -->
+			<gd_item id="114301700" /><!-- Bastion Defender Firm Boots -->
+			<gd_item id="110301696" /><!-- Bastion Protector Firm Jerkin -->
+			<gd_item id="111301634" /><!-- Bastion Protector Firm Vambrace -->
+			<gd_item id="112301573" /><!-- Bastion Protector Firm Shoulderguards -->
+			<gd_item id="113301665" /><!-- Bastion Protector Firm Breeches -->
+			<gd_item id="114301702" /><!-- Bastion Protector Firm Boots -->
+			<!-- Mythic Chain Armor -->
+			<gd_item id="110501523" /><!-- Bastion Defender Firm Hauberk -->
+			<gd_item id="111501478" /><!-- Bastion Defender Firm Handguards -->
+			<gd_item id="112501420" /><!-- Bastion Defender Firm Spaulders -->
+			<gd_item id="113501496" /><!-- Bastion Defender Firm Chausses -->
+			<gd_item id="114501505" /><!-- Bastion Defender Firm Brogans -->
+			<gd_item id="110501528" /><!-- Bastion Protector Firm Hauberk -->
+			<gd_item id="111501480" /><!-- Bastion Protector Firm Handguards -->
+			<gd_item id="112501422" /><!-- Bastion Protector Firm Spaulders -->
+			<gd_item id="113501498" /><!-- Bastion Protector Firm Chausses -->
+			<gd_item id="114501507" /><!-- Bastion Protector Firm Brogans -->
+			<gd_item id="110550929" /><!-- Bastion Defender Firm Magic Hauberk -->
+			<gd_item id="111501487" /><!-- Bastion Defender Firm Magic Handguards -->
+			<gd_item id="112501429" /><!-- Bastion Defender Firm Magic Spaulders -->
+			<gd_item id="113501505" /><!-- Bastion Defender Firm Magic Chausses -->
+			<gd_item id="114501514" /><!-- Bastion Defender Firm Magic Brogans -->
+			<!-- Mythic Plate Armor -->
+			<gd_item id="110601497" /><!-- Bastion Defender Firm Breastplate -->
+			<gd_item id="111601460" /><!-- Bastion Defender Firm Gauntlets -->
+			<gd_item id="112601441" /><!-- Bastion Defender Firm Shoulderplates -->
+			<gd_item id="113601443" /><!-- Bastion Defender Firm Greaves -->
+			<gd_item id="114601450" /><!-- Bastion Defender Firm Sabatons -->
+			<gd_item id="110601499" /><!-- Bastion Protector Firm Breastplate -->
+			<gd_item id="111601462" /><!-- Bastion Protector Firm Gauntlets -->
+			<gd_item id="112601443" /><!-- Bastion Protector Firm Shoulderplates -->
+			<gd_item id="113601445" /><!-- Bastion Protector Firm Greaves -->
+			<gd_item id="114601452" /><!-- Bastion Protector Firm Sabatons -->
+			<!-- Mythic Head -->
+			<gd_item id="125003748" /><!-- Bastion Defender Helm -->
+			<gd_item id="125003749" /><!-- Bastion Defender Chain Hood -->
+			<gd_item id="125003750" /><!-- Bastion Defender Hat -->
+			<gd_item id="125003751" /><!-- Bastion Defender Headband -->
+			<gd_item id="125003756" /><!-- Bastion Protector Firm Helm -->
+			<gd_item id="125003757" /><!-- Bastion Protector Firm Chain Hood -->
+			<gd_item id="125003758" /><!-- Bastion Protector Firm Hat -->
+			<gd_item id="125003759" /><!-- Bastion Protector Firm Headband -->
+			<gd_item id="125003783" /><!-- Bastion Defender Firm Mystic Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Epic Weapon" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="100001584" /><!-- Bastion Aggressor Sword -->
+			<gd_item id="100101222" /><!-- Bastion Aggressor Mace -->
+			<gd_item id="100201392" /><!-- Bastion Aggressor Dagger -->
+			<gd_item id="100501212" /><!-- Bastion Aggressor Orb -->
+			<gd_item id="100601304" /><!-- Bastion Aggressor Spellbook -->
+			<gd_item id="100901234" /><!-- Bastion Aggressor Greatsword -->
+			<gd_item id="101301160" /><!-- Bastion Aggressor Polearm -->
+			<gd_item id="101501248" /><!-- Bastion Aggressor Staff -->
+			<gd_item id="101701263" /><!-- Bastion Aggressor Bow -->
+			<gd_item id="101801069" /><!-- Bastion Aggressor Pistol -->
+			<gd_item id="101901020" /><!-- Bastion Aggressor Aethercannon -->
+			<gd_item id="102001094" /><!-- Bastion Aggressor Harp -->
+			<gd_item id="102100846" /><!-- Bastion Defender Cipher-Blade -->
+			<gd_item id="115001630" /><!-- Bastion Aggressor Battle Shield -->
+			<gd_item id="115001632" /><!-- Bastion Aggressor Scale Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Epic Armor" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Epic Cloth Armor -->
+			<gd_item id="110101685" /><!-- Bastion Defender Tunic -->
+			<gd_item id="111101517" /><!-- Bastion Defender Gloves -->
+			<gd_item id="112101470" /><!-- Bastion Defender Pauldrons -->
+			<gd_item id="113101532" /><!-- Bastion Defender Leggings -->
+			<gd_item id="114101566" /><!-- Bastion Defender Shoes -->
+			<gd_item id="110101687" /><!-- Bastion Protector Tunic -->
+			<gd_item id="111101519" /><!-- Bastion Protector Gloves -->
+			<gd_item id="112101472" /><!-- Bastion Protector Pauldrons -->
+			<gd_item id="113101534" /><!-- Bastion Protector Leggings -->
+			<gd_item id="114101568" /><!-- Bastion Protector Shoes -->
+			<!-- Epic Leather Armor -->
+			<gd_item id="110301693" /><!-- Bastion Defender Jerkin -->
+			<gd_item id="111301631" /><!-- Bastion Defender Vambrace -->
+			<gd_item id="112301570" /><!-- Bastion Defender Shoulderguards -->
+			<gd_item id="113301662" /><!-- Bastion Defender Breeches -->
+			<gd_item id="114301699" /><!-- Bastion Defender Boots -->
+			<gd_item id="110301695" /><!-- Bastion Protector Jerkin -->
+			<gd_item id="111301633" /><!-- Bastion Protector Vambrace -->
+			<gd_item id="112301572" /><!-- Bastion Protector Shoulderguards -->
+			<gd_item id="113301664" /><!-- Bastion Protector Breeches -->
+			<gd_item id="114301701" /><!-- Bastion Protector Boots -->
+			<!-- Epic Chain Armor -->
+			<gd_item id="110501522" /><!-- Bastion Defender Hauberk -->
+			<gd_item id="111501477" /><!-- Bastion Defender Handguards -->
+			<gd_item id="112501419" /><!-- Bastion Defender Spaulders -->
+			<gd_item id="113501495" /><!-- Bastion Defender Chausses -->
+			<gd_item id="114501504" /><!-- Bastion Defender Brogans -->
+			<gd_item id="110501527" /><!-- Bastion Protector Hauberk -->
+			<gd_item id="111501479" /><!-- Bastion Protector Handguards -->
+			<gd_item id="112501421" /><!-- Bastion Protector Spaulders -->
+			<gd_item id="113501497" /><!-- Bastion Protector Chausses -->
+			<gd_item id="114501506" /><!-- Bastion Protector Brogans -->
+			<gd_item id="110550929" /><!-- Bastion Defender Magic Hauberk -->
+			<gd_item id="111501487" /><!-- Bastion Defender Magic Handguards -->
+			<gd_item id="112501429" /><!-- Bastion Defender Magic Spaulders -->
+			<gd_item id="113501505" /><!-- Bastion Defender Magic Chausses -->
+			<gd_item id="114501514" /><!-- Bastion Defender Magic Brogans -->
+			<!-- Epic Plate Armor -->
+			<gd_item id="110601496" /><!-- Bastion Defender Breastplate -->
+			<gd_item id="111601459" /><!-- Bastion Defender Gauntlets -->
+			<gd_item id="112601440" /><!-- Bastion Defender Shoulderplates -->
+			<gd_item id="113601442" /><!-- Bastion Defender Greaves -->
+			<gd_item id="114601449" /><!-- Bastion Defender Sabatons -->
+			<gd_item id="110601498" /><!-- Bastion Protector Breastplate -->
+			<gd_item id="111601461" /><!-- Bastion Protector Gauntlets -->
+			<gd_item id="112601442" /><!-- Bastion Protector Shoulderplates -->
+			<gd_item id="113601444" /><!-- Bastion Protector Greaves -->
+			<gd_item id="114601451" /><!-- Bastion Protector Sabatons -->
+			<!-- Epic Helm -->
+			<gd_item id="125003744" /><!-- Bastion Defender Helm -->
+			<gd_item id="125003745" /><!-- Bastion Defender Chain Hood -->
+			<gd_item id="125003746" /><!-- Bastion Defender Hat -->
+			<gd_item id="125003747" /><!-- Bastion Defender Headband -->
+			<gd_item id="125003752" /><!-- Bastion Protector Helm -->
+			<gd_item id="125003753" /><!-- Bastion Protector Chain Hood -->
+			<gd_item id="125003754" /><!-- Bastion Protector Hat -->
+			<gd_item id="125003755" /><!-- Bastion Protector Headband -->
+			<gd_item id="125003782" /><!-- Bastion Defender Mystic Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Augment Bundle" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052614" /><!-- Defender's Augment Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Composite Bundle" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052599" max_count="4" /><!-- Defender's Supply Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Relic Bundle" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052607" /><!-- Major Relic Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone (Shared)" chance="10" level_based_chance_reduction="true" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest (Shared)" chance="10" level_based_chance_reduction="true" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Empyrean Plume Chest (Shared)" chance="5" level_based_chance_reduction="true" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Courier Pass" chance="5">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188950019" /><!-- Special Courier Pass (Mythic/Lv.61-65) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701913" /><!-- S-Grade Reward Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000409" min_count="58" /><!-- Daeva's Respite Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Epic Weapon" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="100001584" /><!-- Bastion Aggressor Sword -->
+			<gd_item id="100101222" /><!-- Bastion Aggressor Mace -->
+			<gd_item id="100201392" /><!-- Bastion Aggressor Dagger -->
+			<gd_item id="100501212" /><!-- Bastion Aggressor Orb -->
+			<gd_item id="100601304" /><!-- Bastion Aggressor Spellbook -->
+			<gd_item id="100901234" /><!-- Bastion Aggressor Greatsword -->
+			<gd_item id="101301160" /><!-- Bastion Aggressor Polearm -->
+			<gd_item id="101501248" /><!-- Bastion Aggressor Staff -->
+			<gd_item id="101701263" /><!-- Bastion Aggressor Bow -->
+			<gd_item id="101801069" /><!-- Bastion Aggressor Pistol -->
+			<gd_item id="101901020" /><!-- Bastion Aggressor Aethercannon -->
+			<gd_item id="102001094" /><!-- Bastion Aggressor Harp -->
+			<gd_item id="102100846" /><!-- Bastion Defender Cipher-Blade -->
+			<gd_item id="115001630" /><!-- Bastion Aggressor Battle Shield -->
+			<gd_item id="115001632" /><!-- Bastion Aggressor Scale Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Epic Armor" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Epic Cloth Armor -->
+			<gd_item id="110101685" /><!-- Bastion Defender Tunic -->
+			<gd_item id="111101517" /><!-- Bastion Defender Gloves -->
+			<gd_item id="112101470" /><!-- Bastion Defender Pauldrons -->
+			<gd_item id="113101532" /><!-- Bastion Defender Leggings -->
+			<gd_item id="114101566" /><!-- Bastion Defender Shoes -->
+			<gd_item id="110101687" /><!-- Bastion Protector Tunic -->
+			<gd_item id="111101519" /><!-- Bastion Protector Gloves -->
+			<gd_item id="112101472" /><!-- Bastion Protector Pauldrons -->
+			<gd_item id="113101534" /><!-- Bastion Protector Leggings -->
+			<gd_item id="114101568" /><!-- Bastion Protector Shoes -->
+			<!-- Epic Leather Armor -->
+			<gd_item id="110301693" /><!-- Bastion Defender Jerkin -->
+			<gd_item id="111301631" /><!-- Bastion Defender Vambrace -->
+			<gd_item id="112301570" /><!-- Bastion Defender Shoulderguards -->
+			<gd_item id="113301662" /><!-- Bastion Defender Breeches -->
+			<gd_item id="114301699" /><!-- Bastion Defender Boots -->
+			<gd_item id="110301695" /><!-- Bastion Protector Jerkin -->
+			<gd_item id="111301633" /><!-- Bastion Protector Vambrace -->
+			<gd_item id="112301572" /><!-- Bastion Protector Shoulderguards -->
+			<gd_item id="113301664" /><!-- Bastion Protector Breeches -->
+			<gd_item id="114301701" /><!-- Bastion Protector Boots -->
+			<!-- Epic Chain Armor -->
+			<gd_item id="110501522" /><!-- Bastion Defender Hauberk -->
+			<gd_item id="111501477" /><!-- Bastion Defender Handguards -->
+			<gd_item id="112501419" /><!-- Bastion Defender Spaulders -->
+			<gd_item id="113501495" /><!-- Bastion Defender Chausses -->
+			<gd_item id="114501504" /><!-- Bastion Defender Brogans -->
+			<gd_item id="110501527" /><!-- Bastion Protector Hauberk -->
+			<gd_item id="111501479" /><!-- Bastion Protector Handguards -->
+			<gd_item id="112501421" /><!-- Bastion Protector Spaulders -->
+			<gd_item id="113501497" /><!-- Bastion Protector Chausses -->
+			<gd_item id="114501506" /><!-- Bastion Protector Brogans -->
+			<gd_item id="110550929" /><!-- Bastion Defender Magic Hauberk -->
+			<gd_item id="111501487" /><!-- Bastion Defender Magic Handguards -->
+			<gd_item id="112501429" /><!-- Bastion Defender Magic Spaulders -->
+			<gd_item id="113501505" /><!-- Bastion Defender Magic Chausses -->
+			<gd_item id="114501514" /><!-- Bastion Defender Magic Brogans -->
+			<!-- Epic Plate Armor -->
+			<gd_item id="110601496" /><!-- Bastion Defender Breastplate -->
+			<gd_item id="111601459" /><!-- Bastion Defender Gauntlets -->
+			<gd_item id="112601440" /><!-- Bastion Defender Shoulderplates -->
+			<gd_item id="113601442" /><!-- Bastion Defender Greaves -->
+			<gd_item id="114601449" /><!-- Bastion Defender Sabatons -->
+			<gd_item id="110601498" /><!-- Bastion Protector Breastplate -->
+			<gd_item id="111601461" /><!-- Bastion Protector Gauntlets -->
+			<gd_item id="112601442" /><!-- Bastion Protector Shoulderplates -->
+			<gd_item id="113601444" /><!-- Bastion Protector Greaves -->
+			<gd_item id="114601451" /><!-- Bastion Protector Sabatons -->
+			<!-- Epic Helm -->
+			<gd_item id="125003744" /><!-- Bastion Defender Helm -->
+			<gd_item id="125003745" /><!-- Bastion Defender Chain Hood -->
+			<gd_item id="125003746" /><!-- Bastion Defender Hat -->
+			<gd_item id="125003747" /><!-- Bastion Defender Headband -->
+			<gd_item id="125003752" /><!-- Bastion Protector Helm -->
+			<gd_item id="125003753" /><!-- Bastion Protector Chain Hood -->
+			<gd_item id="125003754" /><!-- Bastion Protector Hat -->
+			<gd_item id="125003755" /><!-- Bastion Protector Headband -->
+			<gd_item id="125003782" /><!-- Bastion Defender Mystic Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Composite Bundle" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052599" max_count="3" /><!-- Defender's Supply Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Relic Bundle" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052608" /><!-- Greater Relic Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone (Shared)" chance="10" level_based_chance_reduction="true" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest (Shared)" chance="10" level_based_chance_reduction="true" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Empyrean Plume Chest (Shared)" chance="5" level_based_chance_reduction="true" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Courier Pass" chance="5">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188950019" /><!-- Special Courier Pass (Mythic/Lv.61-65) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701914" /><!-- A-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000409" min_count="50" /><!-- Daeva's Respite Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701915" /><!-- B-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Epic Armor" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701915" /><!-- B-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Epic Cloth Armor -->
+			<gd_item id="110101685" /><!-- Bastion Defender Tunic -->
+			<gd_item id="111101517" /><!-- Bastion Defender Gloves -->
+			<gd_item id="112101470" /><!-- Bastion Defender Pauldrons -->
+			<gd_item id="113101532" /><!-- Bastion Defender Leggings -->
+			<gd_item id="114101566" /><!-- Bastion Defender Shoes -->
+			<gd_item id="110101687" /><!-- Bastion Protector Tunic -->
+			<gd_item id="111101519" /><!-- Bastion Protector Gloves -->
+			<gd_item id="112101472" /><!-- Bastion Protector Pauldrons -->
+			<gd_item id="113101534" /><!-- Bastion Protector Leggings -->
+			<gd_item id="114101568" /><!-- Bastion Protector Shoes -->
+			<!-- Epic Leather Armor -->
+			<gd_item id="110301693" /><!-- Bastion Defender Jerkin -->
+			<gd_item id="111301631" /><!-- Bastion Defender Vambrace -->
+			<gd_item id="112301570" /><!-- Bastion Defender Shoulderguards -->
+			<gd_item id="113301662" /><!-- Bastion Defender Breeches -->
+			<gd_item id="114301699" /><!-- Bastion Defender Boots -->
+			<gd_item id="110301695" /><!-- Bastion Protector Jerkin -->
+			<gd_item id="111301633" /><!-- Bastion Protector Vambrace -->
+			<gd_item id="112301572" /><!-- Bastion Protector Shoulderguards -->
+			<gd_item id="113301664" /><!-- Bastion Protector Breeches -->
+			<gd_item id="114301701" /><!-- Bastion Protector Boots -->
+			<!-- Epic Chain Armor -->
+			<gd_item id="110501522" /><!-- Bastion Defender Hauberk -->
+			<gd_item id="111501477" /><!-- Bastion Defender Handguards -->
+			<gd_item id="112501419" /><!-- Bastion Defender Spaulders -->
+			<gd_item id="113501495" /><!-- Bastion Defender Chausses -->
+			<gd_item id="114501504" /><!-- Bastion Defender Brogans -->
+			<gd_item id="110501527" /><!-- Bastion Protector Hauberk -->
+			<gd_item id="111501479" /><!-- Bastion Protector Handguards -->
+			<gd_item id="112501421" /><!-- Bastion Protector Spaulders -->
+			<gd_item id="113501497" /><!-- Bastion Protector Chausses -->
+			<gd_item id="114501506" /><!-- Bastion Protector Brogans -->
+			<gd_item id="110550929" /><!-- Bastion Defender Magic Hauberk -->
+			<gd_item id="111501487" /><!-- Bastion Defender Magic Handguards -->
+			<gd_item id="112501429" /><!-- Bastion Defender Magic Spaulders -->
+			<gd_item id="113501505" /><!-- Bastion Defender Magic Chausses -->
+			<gd_item id="114501514" /><!-- Bastion Defender Magic Brogans -->
+			<!-- Epic Plate Armor -->
+			<gd_item id="110601496" /><!-- Bastion Defender Breastplate -->
+			<gd_item id="111601459" /><!-- Bastion Defender Gauntlets -->
+			<gd_item id="112601440" /><!-- Bastion Defender Shoulderplates -->
+			<gd_item id="113601442" /><!-- Bastion Defender Greaves -->
+			<gd_item id="114601449" /><!-- Bastion Defender Sabatons -->
+			<gd_item id="110601498" /><!-- Bastion Protector Breastplate -->
+			<gd_item id="111601461" /><!-- Bastion Protector Gauntlets -->
+			<gd_item id="112601442" /><!-- Bastion Protector Shoulderplates -->
+			<gd_item id="113601444" /><!-- Bastion Protector Greaves -->
+			<gd_item id="114601451" /><!-- Bastion Protector Sabatons -->
+			<!-- Epic Helm -->
+			<gd_item id="125003744" /><!-- Bastion Defender Helm -->
+			<gd_item id="125003745" /><!-- Bastion Defender Chain Hood -->
+			<gd_item id="125003746" /><!-- Bastion Defender Hat -->
+			<gd_item id="125003747" /><!-- Bastion Defender Headband -->
+			<gd_item id="125003752" /><!-- Bastion Protector Helm -->
+			<gd_item id="125003753" /><!-- Bastion Protector Chain Hood -->
+			<gd_item id="125003754" /><!-- Bastion Protector Hat -->
+			<gd_item id="125003755" /><!-- Bastion Protector Headband -->
+			<gd_item id="125003782" /><!-- Bastion Defender Mystic Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Composite Bundle" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701915" /><!-- B-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052599" max_count="2" /><!-- Defender's Supply Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Relic Bundle" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701915" /><!-- B-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052609" /><!-- Standard Relic Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701916" /><!-- C-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Composite Bundle" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701916" /><!-- C-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052599" max_count="2" /><!-- Defender's Supply Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Relic Bundle" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701916" /><!-- C-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052610" /><!-- Lesser Relic Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701917" /><!-- D-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Composite Bundle" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701917" /><!-- D-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052599" max_count="2" /><!-- Defender's Supply Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Relic Bundle" chance="100" member_limit="24">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701917" /><!-- D-Rank Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052611" /><!-- Minor Relic Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801268" /><!-- Supply Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="185000136" min_count="24" /><!-- Aetheric Power Crystal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801269" /><!-- Supply Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182006995" min_count="48" /><!-- Aetheric Cannonball -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="831328" /><!-- Cannon Supplies Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182006995" min_count="8" /><!-- Aetheric Cannonball -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="831329" /><!-- Ammo Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182006995" min_count="2" /><!-- Aetheric Cannonball -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="831329" /><!-- Ammo Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182006996" min_count="3" /><!-- Case Shot -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300540000" /><!-- The Eternal Bastion -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="831329" /><!-- Ammo Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182006997" min_count="2" /><!-- Armor-piercing Shot -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

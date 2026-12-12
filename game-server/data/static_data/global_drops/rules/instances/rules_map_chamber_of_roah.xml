@@ -50,4 +50,734 @@
 			<gd_item id="185000035" /><!-- Magic Abyss Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Medal" chance="50">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000030" chance="10" /><!-- Gold Medal -->
+			<gd_item id="186000031" chance="40" /><!-- Silver Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Quest Item" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182202182" /><!-- Gold Foil Paper -->
+			<gd_item id="182205678" /><!-- Balaur Document -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Material" chance="10">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000071" /><!-- Destruction Blade Fragment -->
+			<gd_item id="186000072" /><!-- Cold Hilt Fragment -->
+			<gd_item id="186000073" /><!-- Hot Hilt Fragment -->
+			<gd_item id="186000074" /><!-- Noble Ornament Fragment -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="101700617" /><!-- Ancient Reshanta Bow -->
+			<gd_item id="100200698" /><!-- Ancient Reshanta Dagger -->
+			<gd_item id="100900588" /><!-- Ancient Reshanta Greatsword -->
+			<gd_item id="100100578" /><!-- Ancient Reshanta Mace -->
+			<gd_item id="100500599" /><!-- Ancient Reshanta Orb -->
+			<gd_item id="101300561" /><!-- Ancient Reshanta Polearm -->
+			<gd_item id="100600633" /><!-- Ancient Reshanta Spellbook -->
+			<gd_item id="101500602" /><!-- Ancient Reshanta Staff -->
+			<gd_item id="100000763" /><!-- Ancient Reshanta Sword -->
+			<gd_item id="101800573" /><!-- Ancient Reshanta Pistol -->
+			<gd_item id="101900568" /><!-- Ancient Reshanta Aethercannon -->
+			<gd_item id="102000598" /><!-- Ancient Reshanta Harp -->
+			<gd_item id="102100521" /><!-- Ancient Reshanta Cipher-Blade -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000856" /><!-- Ancient Reshanta Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="114100898" /><!-- Ancient Reshanta Shoes -->
+			<gd_item id="114300923" /><!-- Ancient Reshanta Boots -->
+			<gd_item id="114500866" /><!-- Ancient Reshanta Brogans -->
+			<gd_item id="114600825" /><!-- Ancient Reshanta Sabatons -->
+			<gd_item id="110100969" /><!-- Ancient Reshanta Tunic -->
+			<gd_item id="110300914" /><!-- Ancient Reshanta Jerkin -->
+			<gd_item id="110500882" /><!-- Ancient Reshanta Hauberk -->
+			<gd_item id="110600866" /><!-- Ancient Reshanta Breastplate -->
+			<gd_item id="113100873" /><!-- Ancient Reshanta Leggings -->
+			<gd_item id="113300890" /><!-- Ancient Reshanta Breeches -->
+			<gd_item id="113500856" /><!-- Ancient Reshanta Chausses -->
+			<gd_item id="113600831" /><!-- Ancient Reshanta Greaves -->
+			<gd_item id="111100863" /><!-- Ancient Reshanta Gloves -->
+			<gd_item id="111300864" /><!-- Ancient Reshanta Vambrace -->
+			<gd_item id="111500854" /><!-- Ancient Reshanta Handguards -->
+			<gd_item id="111600842" /><!-- Ancient Reshanta Gauntlets -->
+			<gd_item id="112100820" /><!-- Ancient Reshanta Pauldrons -->
+			<gd_item id="112300814" /><!-- Ancient Reshanta Shoulderguards -->
+			<gd_item id="112500805" /><!-- Ancient Reshanta Spaulders -->
+			<gd_item id="112600816" /><!-- Ancient Reshanta Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="5" chance="50" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="4" chance="40" /><!-- Ancient Icon -->
+			<gd_item id="186000064" max_count="3" chance="30" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" max_count="2" chance="20" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="5" chance="45" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="4" chance="30" /><!-- Ancient Seal -->
+			<gd_item id="186000060" max_count="3" chance="20" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" max_count="2" chance="10" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" max_count="3" chance="50" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" max_count="2" chance="30" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" max_count="2" chance="20" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="10" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700472" /><!-- golden fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" max_count="2" chance="20" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" chance="15" /><!-- Ancient Crown -->
+			<gd_item id="186000052" chance="10" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000051" chance="5" /><!-- Major Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="50">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000030" chance="10" /><!-- Gold Medal -->
+			<gd_item id="186000031" chance="40" /><!-- Silver Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Quest Item" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182202182" /><!-- Gold Foil Paper -->
+			<gd_item id="182205678" /><!-- Balaur Document -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Material" chance="10">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000071" /><!-- Destruction Blade Fragment -->
+			<gd_item id="186000072" /><!-- Cold Hilt Fragment -->
+			<gd_item id="186000073" /><!-- Hot Hilt Fragment -->
+			<gd_item id="186000074" /><!-- Noble Ornament Fragment -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="101700617" /><!-- Ancient Reshanta Bow -->
+			<gd_item id="100200698" /><!-- Ancient Reshanta Dagger -->
+			<gd_item id="100900588" /><!-- Ancient Reshanta Greatsword -->
+			<gd_item id="100100578" /><!-- Ancient Reshanta Mace -->
+			<gd_item id="100500599" /><!-- Ancient Reshanta Orb -->
+			<gd_item id="101300561" /><!-- Ancient Reshanta Polearm -->
+			<gd_item id="100600633" /><!-- Ancient Reshanta Spellbook -->
+			<gd_item id="101500602" /><!-- Ancient Reshanta Staff -->
+			<gd_item id="100000763" /><!-- Ancient Reshanta Sword -->
+			<gd_item id="101800573" /><!-- Ancient Reshanta Pistol -->
+			<gd_item id="101900568" /><!-- Ancient Reshanta Aethercannon -->
+			<gd_item id="102000598" /><!-- Ancient Reshanta Harp -->
+			<gd_item id="102100521" /><!-- Ancient Reshanta Cipher-Blade -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000856" /><!-- Ancient Reshanta Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="114100898" /><!-- Ancient Reshanta Shoes -->
+			<gd_item id="114300923" /><!-- Ancient Reshanta Boots -->
+			<gd_item id="114500866" /><!-- Ancient Reshanta Brogans -->
+			<gd_item id="114600825" /><!-- Ancient Reshanta Sabatons -->
+			<gd_item id="110100969" /><!-- Ancient Reshanta Tunic -->
+			<gd_item id="110300914" /><!-- Ancient Reshanta Jerkin -->
+			<gd_item id="110500882" /><!-- Ancient Reshanta Hauberk -->
+			<gd_item id="110600866" /><!-- Ancient Reshanta Breastplate -->
+			<gd_item id="113100873" /><!-- Ancient Reshanta Leggings -->
+			<gd_item id="113300890" /><!-- Ancient Reshanta Breeches -->
+			<gd_item id="113500856" /><!-- Ancient Reshanta Chausses -->
+			<gd_item id="113600831" /><!-- Ancient Reshanta Greaves -->
+			<gd_item id="111100863" /><!-- Ancient Reshanta Gloves -->
+			<gd_item id="111300864" /><!-- Ancient Reshanta Vambrace -->
+			<gd_item id="111500854" /><!-- Ancient Reshanta Handguards -->
+			<gd_item id="111600842" /><!-- Ancient Reshanta Gauntlets -->
+			<gd_item id="112100820" /><!-- Ancient Reshanta Pauldrons -->
+			<gd_item id="112300814" /><!-- Ancient Reshanta Shoulderguards -->
+			<gd_item id="112500805" /><!-- Ancient Reshanta Spaulders -->
+			<gd_item id="112600816" /><!-- Ancient Reshanta Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="5" chance="50" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="4" chance="40" /><!-- Ancient Icon -->
+			<gd_item id="186000064" max_count="3" chance="30" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" max_count="2" chance="20" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="5" chance="45" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="4" chance="30" /><!-- Ancient Seal -->
+			<gd_item id="186000060" max_count="3" chance="20" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" max_count="2" chance="10" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" max_count="3" chance="50" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" max_count="2" chance="30" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" max_count="2" chance="20" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="10" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700473" /><!-- jeweled fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" max_count="2" chance="20" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" chance="15" /><!-- Ancient Crown -->
+			<gd_item id="186000052" chance="10" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000051" chance="5" /><!-- Major Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="80">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000030" chance="20" /><!-- Gold Medal -->
+			<gd_item id="186000031" chance="60" /><!-- Silver Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Quest Item" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182202182" /><!-- Gold Foil Paper -->
+			<gd_item id="182205678" /><!-- Balaur Document -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Material" chance="10">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000071" /><!-- Destruction Blade Fragment -->
+			<gd_item id="186000072" /><!-- Cold Hilt Fragment -->
+			<gd_item id="186000073" /><!-- Hot Hilt Fragment -->
+			<gd_item id="186000074" /><!-- Noble Ornament Fragment -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="101700617" /><!-- Ancient Reshanta Bow -->
+			<gd_item id="100200698" /><!-- Ancient Reshanta Dagger -->
+			<gd_item id="100900588" /><!-- Ancient Reshanta Greatsword -->
+			<gd_item id="100100578" /><!-- Ancient Reshanta Mace -->
+			<gd_item id="100500599" /><!-- Ancient Reshanta Orb -->
+			<gd_item id="101300561" /><!-- Ancient Reshanta Polearm -->
+			<gd_item id="100600633" /><!-- Ancient Reshanta Spellbook -->
+			<gd_item id="101500602" /><!-- Ancient Reshanta Staff -->
+			<gd_item id="100000763" /><!-- Ancient Reshanta Sword -->
+			<gd_item id="101800573" /><!-- Ancient Reshanta Pistol -->
+			<gd_item id="101900568" /><!-- Ancient Reshanta Aethercannon -->
+			<gd_item id="102000598" /><!-- Ancient Reshanta Harp -->
+			<gd_item id="102100521" /><!-- Ancient Reshanta Cipher-Blade -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000856" /><!-- Ancient Reshanta Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="114100898" /><!-- Ancient Reshanta Shoes -->
+			<gd_item id="114300923" /><!-- Ancient Reshanta Boots -->
+			<gd_item id="114500866" /><!-- Ancient Reshanta Brogans -->
+			<gd_item id="114600825" /><!-- Ancient Reshanta Sabatons -->
+			<gd_item id="110100969" /><!-- Ancient Reshanta Tunic -->
+			<gd_item id="110300914" /><!-- Ancient Reshanta Jerkin -->
+			<gd_item id="110500882" /><!-- Ancient Reshanta Hauberk -->
+			<gd_item id="110600866" /><!-- Ancient Reshanta Breastplate -->
+			<gd_item id="113100873" /><!-- Ancient Reshanta Leggings -->
+			<gd_item id="113300890" /><!-- Ancient Reshanta Breeches -->
+			<gd_item id="113500856" /><!-- Ancient Reshanta Chausses -->
+			<gd_item id="113600831" /><!-- Ancient Reshanta Greaves -->
+			<gd_item id="111100863" /><!-- Ancient Reshanta Gloves -->
+			<gd_item id="111300864" /><!-- Ancient Reshanta Vambrace -->
+			<gd_item id="111500854" /><!-- Ancient Reshanta Handguards -->
+			<gd_item id="111600842" /><!-- Ancient Reshanta Gauntlets -->
+			<gd_item id="112100820" /><!-- Ancient Reshanta Pauldrons -->
+			<gd_item id="112300814" /><!-- Ancient Reshanta Shoulderguards -->
+			<gd_item id="112500805" /><!-- Ancient Reshanta Spaulders -->
+			<gd_item id="112600816" /><!-- Ancient Reshanta Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="6" chance="60" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="5" chance="50" /><!-- Ancient Icon -->
+			<gd_item id="186000064" max_count="4" chance="40" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" max_count="4" chance="30" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="6" chance="55" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="5" chance="40" /><!-- Ancient Seal -->
+			<gd_item id="186000060" max_count="4" chance="30" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" max_count="3" chance="25" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" max_count="5" chance="50" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" max_count="4" chance="40" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" max_count="3" chance="30" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" max_count="2" chance="20" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="90" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700474" /><!-- magic fortress crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" max_count="3" chance="30" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" max_count="2" chance="25" /><!-- Ancient Crown -->
+			<gd_item id="186000052" max_count="2" chance="20" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000051" chance="15" /><!-- Major Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessory (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="120000862" /><!-- Guardian Centurion's Garnet Earrings -->
+			<gd_item id="121000788" /><!-- Guardian Centurion's Garnet Necklace -->
+			<gd_item id="122000908" /><!-- Guardian Centurion's Garnet Ring -->
+			<gd_item id="120000863" /><!-- Guardian Centurion's Lazuli Earrings -->
+			<gd_item id="121000789" /><!-- Guardian Centurion's Lazuli Necklace -->
+			<gd_item id="122000909" /><!-- Guardian Centurion's Lazuli Ring -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000812" /><!-- Guardian Centurion's Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Belt (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="123000897" /><!-- Guardian Centurion's Leather Belt -->
+			<gd_item id="123000898" /><!-- Guardian Centurion's Belt -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Head (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125001895" /><!-- Guardian Centurion's Headband -->
+			<gd_item id="125001896" /><!-- Guardian Centurion's Hat -->
+			<gd_item id="125001897" /><!-- Guardian Centurion's Chain Helm -->
+			<gd_item id="125001898" /><!-- Guardian Centurion's Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="114100852" /><!-- Guardian Centurion's Shoes -->
+			<gd_item id="114300878" /><!-- Guardian Centurion's Boots -->
+			<gd_item id="114301581" /><!-- Guardian Centurion's Magic Boots -->
+			<gd_item id="114500824" /><!-- Guardian Centurion's Brogans -->
+			<gd_item id="114600781" /><!-- Guardian Centurion's Sabatons -->
+			<gd_item id="110100912" /><!-- Guardian Centurion's Tunic -->
+			<gd_item id="110300867" /><!-- Guardian Centurion's Jerkin -->
+			<gd_item id="110301577" /><!-- Guardian Centurion's Magic Jerkin -->
+			<gd_item id="110500837" /><!-- Guardian Centurion's Hauberk -->
+			<gd_item id="110600822" /><!-- Guardian Centurion's Breastplate -->
+			<gd_item id="113100824" /><!-- Guardian Centurion's Leggings -->
+			<gd_item id="113300842" /><!-- Guardian Commando's Breeches -->
+			<gd_item id="113301543" /><!-- Guardian Centurion's Magic Breeches -->
+			<gd_item id="113500813" /><!-- Guardian Centurion's Chausses -->
+			<gd_item id="113600786" /><!-- Guardian Centurion's Greaves -->
+			<gd_item id="111100816" /><!-- Guardian Centurion's Gloves -->
+			<gd_item id="111300820" /><!-- Guardian Centurion's Vambrace -->
+			<gd_item id="111301515" /><!-- Guardian Centurion's Magic Vambrace -->
+			<gd_item id="111500803" /><!-- Guardian Centurion's Handguards -->
+			<gd_item id="111600795" /><!-- Guardian Centurion's Gauntlets -->
+			<gd_item id="112100774" /><!-- Guardian Centurion's Pauldrons -->
+			<gd_item id="112300771" /><!-- Guardian Centurion's Shoulderguards -->
+			<gd_item id="112301456" /><!-- Guardian Centurion's Magic Shoulderguards -->
+			<gd_item id="112500759" /><!-- Guardian Centurion's Spaulders -->
+			<gd_item id="112600770" /><!-- Guardian Centurion's Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="62.5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="2" chance="30" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="2" chance="15" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="10" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" chance="7.5" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="37.5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="15" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="2" chance="10" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701484" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="5" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="3" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="2" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="1" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessory (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="120000866" /><!-- Archon Centurion's Garnet Earrings -->
+			<gd_item id="121000792" /><!-- Archon Centurion's Garnet Necklace -->
+			<gd_item id="122000912" /><!-- Archon Centurion's Garnet Ring -->
+			<gd_item id="120000867" /><!-- Archon Centurion's Lazuli Earrings -->
+			<gd_item id="121000793" /><!-- Archon Centurion's Lazuli Necklace -->
+			<gd_item id="122000913" /><!-- Archon Centurion's Lazuli Ring -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000814" /><!-- Archon Centurion's Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Belt (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="123000901" /><!-- Archon Centurion's Leather Belt -->
+			<gd_item id="123000902" /><!-- Archon Centurion's Belt -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Head (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125001903" /><!-- Archon Centurion's Headband -->
+			<gd_item id="125001904" /><!-- Archon Centurion's Hat -->
+			<gd_item id="125001905" /><!-- Archon Centurion's Chain Helm -->
+			<gd_item id="125001906" /><!-- Archon Centurion's Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="114100854" /><!-- Archon Centurion's Shoes -->
+			<gd_item id="114300880" /><!-- Archon Centurion's Boots -->
+			<gd_item id="114500826" /><!-- Archon Centurion's Brogans -->
+			<gd_item id="114600783" /><!-- Archon Centurion's Sabatons -->
+			<gd_item id="110100914" /><!-- Archon Centurion's Tunic -->
+			<gd_item id="110300869" /><!-- Archon Centurion's Jerkin -->
+			<gd_item id="110500839" /><!-- Archon Centurion's Hauberk -->
+			<gd_item id="110600824" /><!-- Archon Centurion's Breastplate -->
+			<gd_item id="113100826" /><!-- Archon Centurion's Leggings -->
+			<gd_item id="113300844" /><!-- Archon Centurion's Breeches -->
+			<gd_item id="113500815" /><!-- Archon Centurion's Chausses -->
+			<gd_item id="113600788" /><!-- Archon Centurion's Greaves -->
+			<gd_item id="111100818" /><!-- Archon Centurion's Gloves -->
+			<gd_item id="111300822" /><!-- Archon Centurion's Vambrace -->
+			<gd_item id="111500805" /><!-- Archon Centurion's Handguards -->
+			<gd_item id="111600797" /><!-- Archon Centurion's Gauntlets -->
+			<gd_item id="112100776" /><!-- Archon Centurion's Pauldrons -->
+			<gd_item id="112300773" /><!-- Archon Centurion's Shoulderguards -->
+			<gd_item id="112500761" /><!-- Archon Centurion's Spaulders -->
+			<gd_item id="112600772" /><!-- Archon Centurion's Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="62.5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="2" chance="30" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="2" chance="15" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="10" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" chance="7.5" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="37.5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="15" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="2" chance="10" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300070000" /><!-- Chamber of Roah -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701489" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="5" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="3" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="2" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="1" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
 </global_rules>
