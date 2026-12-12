@@ -54,7 +54,8 @@ public class CM_WINDSTREAM extends AionClientPacket {
 					return;
 				}
 				if (!canEnter(player)) {
-					AuditLogger.log(player, "tried to enter windstream " + teleportId + " at " + progress + " from " + player.getPosition());
+					AuditLogger.log(player,
+						"tried to enter windstream " + teleportId + " (progress=" + progress + " ms) from " + player.getPosition());
 					sendPacket(new SM_WINDSTREAM(state, false));
 					return;
 				}
@@ -75,7 +76,8 @@ public class CM_WINDSTREAM extends AionClientPacket {
 					return;
 				boolean glideExit = state == WindstreamState.LEAVE_GLIDING;
 				if (!canUsePathPoint(player, glideExit ? MAX_GLIDE_EXIT_DISTANCE : MAX_EXIT_DISTANCE)) {
-					AuditLogger.log(player, "tried to leave windstream " + teleportId + " at " + progress + " from " + player.getPosition());
+					AuditLogger.log(player,
+						"tried to leave windstream " + teleportId + " (progress=" + progress + " ms) from " + player.getPosition());
 					sendPacket(new SM_WINDSTREAM(state, false));
 					return;
 				}
