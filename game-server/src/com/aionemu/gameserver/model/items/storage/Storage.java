@@ -772,40 +772,52 @@ public abstract class Storage implements IStorage {
 
 	public synchronized boolean canStore(Item item, long count) {
 		ItemTemplate template = item.getItemTemplate();
-		if (template.isStackable() && getStackRoom(template.getTemplateId()) >= count)
+		long freeSlots = getFreeSlots(template.getExtraInventoryId());
+		if (!template.isStackable())
+			return freeSlots > 0;
+		long maxStack = template.getMaxStackCount();
+		if (freeSlots >= Math.ceilDiv(count, maxStack))
 			return true;
-		return getFreeSlots(template.getExtraInventoryId()) > 0;
+		long rest = count - getStackRoom(template.getTemplateId());
+		return rest <= 0 || freeSlots >= Math.ceilDiv(rest, maxStack);
 	}
 
 	/**
 	 * Purchases top up the incomplete stacks of the same item first (see {@link #mergeStoreStackLocked}), so a full cube can still take them.
 	 * 
-	 * @param counts
-	 *          Items to store and their counts, in the order they will be stored.
 	 * @return True if the free slots of each cube suffice for what the stacks cannot take.
 	 */
 	public synchronized boolean canStore(Map<Item, Long> counts) {
+		if (counts.size() == 1) {
+			Map.Entry<Item, Long> entry = counts.entrySet().iterator().next();
+			return canStore(entry.getKey(), entry.getValue());
+		}
 		Map<Integer, Long> stackRoom = new HashMap<>();
-		int cubeSlots = 0;
-		int specialCubeSlots = 0;
+		long freeCubeSlots = getFreeSlots();
+		long freeSpecialCubeSlots = getSpecialCubeFreeSlots();
 		for (Map.Entry<Item, Long> entry : counts.entrySet()) {
 			ItemTemplate template = entry.getKey().getItemTemplate();
 			long count = entry.getValue();
+			long neededSlots = 1;
 			if (template.isStackable()) {
 				long room = stackRoom.computeIfAbsent(template.getTemplateId(), this::getStackRoom);
 				if (count <= room) {
 					stackRoom.put(template.getTemplateId(), room - count);
 					continue;
 				}
+				long rest = count - room;
+				long maxStack = template.getMaxStackCount();
+				neededSlots = Math.ceilDiv(rest, maxStack);
 				// the new stack takes later purchases of the same item
-				stackRoom.put(template.getTemplateId(), Math.max(0, template.getMaxStackCount() - (count - room)));
+				stackRoom.put(template.getTemplateId(), (maxStack - rest % maxStack) % maxStack);
 			}
-			if (template.getExtraInventoryId() > 0)
-				specialCubeSlots++;
-			else
-				cubeSlots++;
+			if (template.getExtraInventoryId() > 0) {
+				if ((freeSpecialCubeSlots -= neededSlots) < 0)
+					return false;
+			} else if ((freeCubeSlots -= neededSlots) < 0)
+				return false;
 		}
-		return (cubeSlots == 0 || getFreeSlots() >= cubeSlots) && (specialCubeSlots == 0 || getSpecialCubeFreeSlots() >= specialCubeSlots);
+		return true;
 	}
 
 	private long getStackRoom(int itemId) {
