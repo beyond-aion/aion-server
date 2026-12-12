@@ -69,9 +69,7 @@ public class _2239MalodorAntidote extends AbstractQuestHandler {
 					case CHECK_USER_HAS_QUEST_ITEM:
 						if (var == 1) {
 							if (QuestService.collectItemCheck(env, true)) {
-								if (!giveQuestItem(env, 182203227, 1)) { // Ampha antidote
-									return true;
-								}
+								giveQuestItem(env, 182203227, 1); // Ampha antidote
 								qs.setQuestVarById(0, qs.getQuestVarById(0) + 2);
 								updateQuestStatus(env);
 								return sendQuestDialog(env, 1779);

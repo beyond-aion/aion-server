@@ -70,8 +70,7 @@ public class _4078ALightThroughtheTrees extends AbstractQuestHandler {
 					return false;
 				case CHECK_USER_HAS_QUEST_ITEM:
 					if (player.getInventory().getItemCountByItemId(182209049) >= 9) {
-						if (!giveQuestItem(env, 182209050, 1))
-							return true;
+						giveQuestItem(env, 182209050, 1);
 						removeQuestItem(env, 182209049, 9);
 						qs.setQuestVarById(0, var + 1);
 						updateQuestStatus(env);

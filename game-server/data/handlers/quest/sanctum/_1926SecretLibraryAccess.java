@@ -75,10 +75,9 @@ public class _1926SecretLibraryAccess extends AbstractQuestHandler {
 					} else
 						return sendQuestDialog(env, 1097);
 				} else if (env.getDialogActionId() == SET_SUCCEED) {
-					if (giveQuestItem(env, 182206022, 1)) {
-						qs.setStatus(QuestStatus.REWARD);
-						updateQuestStatus(env);
-					}
+					giveQuestItem(env, 182206022, 1);
+					qs.setStatus(QuestStatus.REWARD);
+					updateQuestStatus(env);
 					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 0));
 					return true;
 				} else

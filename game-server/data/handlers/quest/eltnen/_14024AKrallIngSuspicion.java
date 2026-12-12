@@ -129,8 +129,7 @@ public class _14024AKrallIngSuspicion extends AbstractQuestHandler {
 					return false;
 				case SETPRO4:
 					if (var == 2) {
-						if (!giveQuestItem(env, 182201004, 1))
-							return true;
+						giveQuestItem(env, 182201004, 1);
 						changeQuestStep(env, 2, 2, true);
 						TeleportService.teleportTo(player, 210020000, 1608.11f, 1528.7f, 318.07f, (byte) 118, TeleportAnimation.FADE_OUT_BEAM);
 						return true;

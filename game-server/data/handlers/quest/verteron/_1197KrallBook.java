@@ -43,7 +43,8 @@ public class _1197KrallBook extends AbstractQuestHandler {
 			}
 		} else if (npc.getNpcId() == 700004) {
 			if (qs == null || qs.isStartable()) {
-				if (player.getInventory().getItemCountByItemId(182200558) == 0 && giveQuestItem(env, 182200558, 1)) {
+				if (player.getInventory().getItemCountByItemId(182200558) == 0) {
+					giveQuestItem(env, 182200558, 1);
 					npc.getController().deleteAndScheduleRespawn();
 				}
 			}

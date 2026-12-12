@@ -44,7 +44,8 @@ public class _3095ADecisiveClue extends AbstractQuestHandler {
 					return closeDialogWindow(env);
 				}
 			} else if (targetId == 700422) {
-				return giveQuestItem(env, 182208053, 1);
+				giveQuestItem(env, 182208053, 1);
+				return true;
 			}
 		}
 

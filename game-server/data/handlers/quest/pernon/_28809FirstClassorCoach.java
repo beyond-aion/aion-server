@@ -39,8 +39,7 @@ public class _28809FirstClassorCoach extends AbstractQuestHandler {
 						return sendQuestDialog(env, 1011);
 					case QUEST_ACCEPT_1:
 					case QUEST_ACCEPT_SIMPLE:
-						giveQuestItem(env, 190100013, 1);
-						return sendQuestStartDialog(env);
+						return sendQuestStartDialog(env, 190100013, 1);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {

@@ -61,11 +61,10 @@ public class _3967AndusDyeBox extends AbstractQuestHandler {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1352);
 				else if (env.getDialogActionId() == SETPRO1) {
-					if (giveQuestItem(env, 182206122, 1)) {
-						qs.setQuestVar(++var);
-						qs.setStatus(QuestStatus.REWARD);
-						updateQuestStatus(env);
-					}
+					giveQuestItem(env, 182206122, 1);
+					qs.setQuestVar(++var);
+					qs.setStatus(QuestStatus.REWARD);
+					updateQuestStatus(env);
 					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 					return true;
 				} else

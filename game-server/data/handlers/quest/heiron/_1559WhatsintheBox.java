@@ -50,7 +50,8 @@ public class _1559WhatsintheBox extends AbstractQuestHandler {
 				switch (env.getDialogActionId()) {
 					case USE_OBJECT:
 						if (player.getInventory().getItemCountByItemId(182201823) == 0) {
-							return giveQuestItem(env, 182201823, 1);
+							giveQuestItem(env, 182201823, 1);
+							return true;
 						}
 				}
 			}

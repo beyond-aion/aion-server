@@ -53,8 +53,7 @@ public class _2247TheGergersDisguise extends AbstractQuestHandler {
 						if (var == 0) {
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
-							if (!giveQuestItem(env, 182203231, 1))
-								return true;
+							giveQuestItem(env, 182203231, 1);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 							return true;
 						}

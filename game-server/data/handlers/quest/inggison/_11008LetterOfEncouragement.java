@@ -39,13 +39,8 @@ public class _11008LetterOfEncouragement extends AbstractQuestHandler {
 			if (targetId == 798927) {
 				if (env.getDialogActionId() == QUEST_SELECT) {
 					return sendQuestDialog(env, 1011);
-				} else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182206710, 1))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				}
+				return sendQuestStartDialog(env, 182206710, 1);
 			}
 		}
 

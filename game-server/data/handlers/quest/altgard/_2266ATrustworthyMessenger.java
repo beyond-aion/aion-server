@@ -42,12 +42,7 @@ public class _2266ATrustworthyMessenger extends AbstractQuestHandler {
 			if (targetId == 203558) {
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (dialogActionId == QUEST_ACCEPT_1) {
-					if (!giveQuestItem(env, 182203244, 1))
-						return true;
-					return sendQuestStartDialog(env);
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182203244, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVarById(0);

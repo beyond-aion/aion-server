@@ -58,8 +58,7 @@ public class _1158VillageSealFound extends AbstractQuestHandler {
 					case SELECT2_1:
 						return sendQuestDialog(env, 1353);
 					case SETPRO1:
-						if (!giveQuestItem(env, 182200502, 1))
-							return true;
+						giveQuestItem(env, 182200502, 1);
 						qs.setQuestVarById(0, 1);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);

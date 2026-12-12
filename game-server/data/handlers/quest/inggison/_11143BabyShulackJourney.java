@@ -44,7 +44,8 @@ public class _11143BabyShulackJourney extends AbstractQuestHandler {
 					return closeDialogWindow(env);
 				}
 			} else if (targetId == 700909) {
-				return giveQuestItem(env, 182206866, 1);
+				giveQuestItem(env, 182206866, 1);
+				return true;
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 798985) {

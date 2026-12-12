@@ -168,8 +168,7 @@ public class _1722RastinsHomesickness extends AbstractQuestHandler {
 					return false;
 				case SET_SUCCEED:
 					if (var == 7) {
-						if (!giveQuestItem(env, 182202101, 1))
-							return true;
+						giveQuestItem(env, 182202101, 1);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

@@ -116,8 +116,7 @@ public class _2722TheComfortsofHome extends AbstractQuestHandler {
 					return sendQuestDialog(env, 3398);
 
 				else if (env.getDialogActionId() == SET_SUCCEED) {
-					if (!giveQuestItem(env, 182205654, 1))
-						return true;
+					giveQuestItem(env, 182205654, 1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

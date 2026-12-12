@@ -91,8 +91,7 @@ public class _24023ABlazingRescue extends AbstractQuestHandler {
 							break;
 						case SETPRO2:
 							if (var == 1) {
-								if (!giveQuestItem(env, 182215369, 1))
-									return true;
+								giveQuestItem(env, 182215369, 1);
 								qs.setQuestVarById(0, 2);
 								updateQuestStatus(env);
 								PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

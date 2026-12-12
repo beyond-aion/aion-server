@@ -68,8 +68,7 @@ public class _24031EnemyAtTheDoorstep extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1693);
 						case SETPRO3:
-							if (!giveQuestItem(env, 182215394, 1))
-								return true;
+							giveQuestItem(env, 182215394, 1);
 							return defaultCloseDialog(env, 2, 3);
 					}
 					break;
@@ -78,8 +77,7 @@ public class _24031EnemyAtTheDoorstep extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 2375);
 						case SETPRO5:
-							if (!giveQuestItem(env, 182215395, 1))
-								return true;
+							giveQuestItem(env, 182215395, 1);
 							return defaultCloseDialog(env, 4, 5);
 					}
 					break;
@@ -94,8 +92,7 @@ public class _24031EnemyAtTheDoorstep extends AbstractQuestHandler {
 							}
 							return false;
 						case SETPRO7:
-							if (!giveQuestItem(env, 182215396, 1))
-								return true;
+							giveQuestItem(env, 182215396, 1);
 							return defaultCloseDialog(env, 6, 7);
 						case SETPRO9:
 							TeleportService.teleportTo(player, player.getWorldMapInstance(), 3028.1926f, 873.0997f, 362.875f, (byte) 15, TeleportAnimation.FADE_OUT_BEAM);

@@ -44,7 +44,8 @@ public class _1170HeadlessStoneStatue extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 700033) { // Head of Stone Statue
 				if (dialogActionId == USE_OBJECT) {
-					return giveQuestItem(env, 182200504, 1);
+					giveQuestItem(env, 182200504, 1);
+					return true;
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {

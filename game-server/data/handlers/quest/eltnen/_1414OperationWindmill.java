@@ -36,13 +36,7 @@ public class _1414OperationWindmill extends AbstractQuestHandler {
 			if (targetId == 203989) { // Tumblusen
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182201349, 1))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182201349, 1);
 			}
 
 		} else if (qs.getStatus() == QuestStatus.REWARD) {

@@ -52,15 +52,13 @@ public class _19014MasterArmorsmithsPotential extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1011);
 						case SETPRO10:
-							if (!giveQuestItem(env, 152201806, 1))
-								return true;
+							giveQuestItem(env, 152201806, 1);
 							qs.setQuestVarById(0, 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 							return true;
 						case SETPRO20:
-							if (!giveQuestItem(env, 152201807, 1))
-								return true;
+							giveQuestItem(env, 152201807, 1);
 							qs.setQuestVarById(0, 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

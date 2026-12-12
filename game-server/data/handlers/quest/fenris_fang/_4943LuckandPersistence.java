@@ -82,10 +82,7 @@ public class _4943LuckandPersistence extends AbstractQuestHandler {
 								return sendQuestDialog(env, 1352);
 							case SELECT2_1_1:
 								if (player.getInventory().tryDecreaseKinah(3400000)) {
-									if (player.getInventory().getItemCountByItemId(122001275) == 0) {
-										if (!giveQuestItem(env, 122001275, 1))
-											return true;
-									}
+									giveQuestItem(env, 122001275, 1);
 									changeQuestStep(env, 1, 2);
 									return sendQuestDialog(env, 1354);
 								} else {

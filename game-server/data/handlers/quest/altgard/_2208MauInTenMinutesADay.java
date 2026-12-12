@@ -43,12 +43,7 @@ public class _2208MauInTenMinutesADay extends AbstractQuestHandler {
 			if (targetId == 203591) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182203205, 1))
-						return sendQuestStartDialog(env);
-					return true;
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182203205, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 203589) {

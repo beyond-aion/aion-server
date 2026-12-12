@@ -72,7 +72,8 @@ public class _30241NewBow extends AbstractQuestHandler {
 				case 281419:
 				case 215795:
 					if (QuestService.collectItemCheck(env, true)) {
-						return giveQuestItem(env, 182209639, 1);
+						giveQuestItem(env, 182209639, 1);
+						return true;
 					}
 			}
 		}
