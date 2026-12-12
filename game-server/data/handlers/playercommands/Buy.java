@@ -47,7 +47,7 @@ public class Buy extends PlayerCommand {
 		addReward(188053618, 1, 200); // Honorable Elim's Idian Bundle
 		addReward(166500002, 2, 50); // Amplification Stone
 		addReward(166030005, 2, 80); // Tempering Solution
-		addReward(188053295, 1, 200); // Empyrean Plume Chest
+		addReward(188053295, 1, 150); // Empyrean Plume Chest
 		addReward(188950015, 1, 400); // Special Courier Pass (Eternal/Lv. 61-65)
 		addReward(188950019, 1, 500); // Special Courier Pass (Mythic/Lv. 61-65)
 		addReward(165020015, 1, 1000); // Armor Wrapping Scroll (Eternal/Lv. 65 and lower)
