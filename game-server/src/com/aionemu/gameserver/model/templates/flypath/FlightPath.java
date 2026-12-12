@@ -6,7 +6,7 @@ public class FlightPath {
 	// Stricter than retail: cap the credited duration so omitting the end packet cannot extend a boost for the entire path.
 	private static final int BOOST_DURATION = 5000;
 	private static final int BOOST_COOLDOWN = 15000;
-	// Retail 4.6 has no landing time check. Require progress near the end too, allowing for the last movement update.
+	// Retail 4.6 and 5.8 have no landing time check. Require progress near the end too, allowing for the last movement update.
 	private static final int LANDING_TOLERANCE = 500;
 	// Retail only logs jumps over 2000 ms between updates. Cap the total lead over elapsed time so small jumps cannot accumulate.
 	private static final int MAX_PROGRESS_LEAD = 500;
@@ -62,11 +62,18 @@ public class FlightPath {
 	}
 
 	/**
-	 * @return True for the first boost or if the previous one has ended and cooled down.
+	 * Only used to recover from a rejected landing. Elapsed time alone must never authorize landing at the destination.
 	 */
+	public boolean hasFlightTimeElapsed(int duration) {
+		return startDistance + getElapsedTime() + getBoostGain(distance) >= duration;
+	}
+
 	public boolean startBoost(int progress) {
-		if (progress < distance || boostStart >= 0 && (boostEnd < 0 || progress < boostStart + BOOST_COOLDOWN))
+		if (progress < distance || boostStart >= 0 && progress < boostStart + BOOST_COOLDOWN)
 			return false;
+		// Preserve the capped gain already used for position checks if the previous end was rejected.
+		if (boostStart >= 0 && boostEnd < 0)
+			endBoost(progress);
 		distance = progress;
 		boostStart = progress;
 		boostEnd = -1;

@@ -15,6 +15,20 @@ import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 
 class WindstreamTest {
 
+	private static class TestFlightPath extends FlightPath {
+
+		private long elapsed;
+
+		TestFlightPath(int id, int progress) {
+			super(Type.WINDSTREAM, id, progress);
+		}
+
+		@Override
+		public long getElapsedTime() {
+			return elapsed;
+		}
+	}
+
 	@Test
 	void confirmationMustMatchTheAcceptedEntryBeforeItExpires() {
 		WindstreamEntry entry = new WindstreamEntry(78001, 600, 5000);
@@ -26,12 +40,8 @@ class WindstreamTest {
 
 	@Test
 	void progressCannotGoBackOrSkipAheadFromAMidPathEntry() {
-		FlightPath flight = new FlightPath(Type.WINDSTREAM, 155001, 11100) {
-			@Override
-			public long getElapsedTime() {
-				return 672;
-			}
-		};
+		TestFlightPath flight = new TestFlightPath(155001, 11100);
+		flight.elapsed = 672;
 		assertTrue(flight.isProgressReachable(11100));
 		assertFalse(flight.isProgressReachable(0));
 		assertFalse(flight.isProgressReachable(Integer.MIN_VALUE));
@@ -51,6 +61,32 @@ class WindstreamTest {
 		assertFalse(flight.hasReachedEnd(17500));
 		flight.setDistance(17000);
 		assertTrue(flight.hasReachedEnd(17500));
+	}
+
+	@Test
+	void rejectedFinalUpdateAllowsRecoveryButNeverGrantsLanding() {
+		TestFlightPath flight = new TestFlightPath(153001, 600);
+		flight.setDistance(17400);
+		flight.elapsed = 16899;
+		assertFalse(flight.isProgressReachable(18000));
+		assertFalse(flight.hasFlightTimeElapsed(18000));
+		flight.elapsed = 17399;
+		assertFalse(flight.hasFlightTimeElapsed(18000));
+		flight.elapsed = 17400;
+		assertTrue(flight.hasFlightTimeElapsed(18000));
+		assertFalse(flight.hasReachedEnd(18000));
+	}
+
+	@Test
+	void recoveryAccountsForMidPathEntryAndOnlyCreditedBoostTime() {
+		TestFlightPath flight = new TestFlightPath(159001, 11000);
+		assertTrue(flight.startBoost(12000));
+		flight.setDistance(20000);
+		flight.elapsed = 12499;
+		assertFalse(flight.hasFlightTimeElapsed(26000));
+		flight.elapsed = 12500;
+		assertTrue(flight.hasFlightTimeElapsed(26000));
+		assertFalse(flight.hasReachedEnd(26000));
 	}
 
 	@Test
@@ -96,12 +132,25 @@ class WindstreamTest {
 	}
 
 	@Test
+	void missingBoostEndDoesNotBlockTheNextBoostOrDoubleItsGain() {
+		FlightPath flight = new FlightPath(Type.WINDSTREAM, 159001, 600);
+		assertTrue(flight.startBoost(2000));
+		assertFalse(flight.startBoost(16999));
+		assertEquals(2500, flight.getBoostGain(17000));
+		assertTrue(flight.startBoost(17000));
+		assertEquals(2500, flight.getBoostGain(17000));
+		assertFalse(flight.endBoost(7000));
+		assertEquals(3000, flight.getBoostGain(18000));
+		assertTrue(flight.endBoost(18000));
+		assertEquals(3000, flight.getBoostGain(18000));
+	}
+
+	@Test
 	void overlappingOrReversedBoostsCannotChangeTheGain() {
 		FlightPath flight = new FlightPath(Type.WINDSTREAM, 77001, 0);
 		assertFalse(flight.endBoost(1000));
 		assertTrue(flight.startBoost(2000));
 		assertFalse(flight.endBoost(1000));
-		assertFalse(flight.startBoost(17000));
 		assertTrue(flight.endBoost(7000));
 		assertFalse(flight.endBoost(8000));
 		assertFalse(flight.startBoost(16999));

@@ -4,7 +4,6 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
-import com.aionemu.gameserver.model.actions.PlayerMode;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.geometry.Point3D;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
@@ -16,8 +15,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_TRANSFORM;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_WINDSTREAM;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
-import com.aionemu.gameserver.services.RecallService;
-import com.aionemu.gameserver.services.RecallService.CancelReason;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -61,9 +58,6 @@ public class CM_WINDSTREAM extends AionClientPacket {
 					sendPacket(new SM_WINDSTREAM(state, false));
 					return;
 				}
-				player.unsetPlayerMode(PlayerMode.RIDE);
-				// unlike retail, which keeps it, a pending summon request is cancelled since accepting it would pull the player off the path mid-flight
-				RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 				player.getFlyController().prepareWindstream(teleportId, progress);
 			}
 			case ENTERED -> {
@@ -77,6 +71,8 @@ public class CM_WINDSTREAM extends AionClientPacket {
 				QuestEngine.getInstance().onEnterWindStream(new QuestEnv(null, player, 0), teleportId);
 			}
 			case LEAVE_GLIDING, LEAVE -> {
+				if (!player.isUsingFlightPath(FlightPath.Type.WINDSTREAM))
+					return;
 				boolean glideExit = state == WindstreamState.LEAVE_GLIDING;
 				if (!canUsePathPoint(player, glideExit ? MAX_GLIDE_EXIT_DISTANCE : MAX_EXIT_DISTANCE)) {
 					AuditLogger.log(player, "tried to leave windstream " + teleportId + " at " + progress + " from " + player.getPosition());

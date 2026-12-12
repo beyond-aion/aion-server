@@ -15,5 +15,6 @@ public class CM_BLINK extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
+		getConnection().getActivePlayer().getFlyController().onBlinkConfirmed();
 	}
 }

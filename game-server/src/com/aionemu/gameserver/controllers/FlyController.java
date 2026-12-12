@@ -6,14 +6,20 @@ import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.gameobjects.state.FlyState;
+import com.aionemu.gameserver.model.geometry.Point3D;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_BLINK;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.RecallService;
+import com.aionemu.gameserver.services.RecallService.CancelReason;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
+import com.aionemu.gameserver.world.World;
 
 /**
  * @author ATracer
@@ -23,10 +29,13 @@ public class FlyController {
 	private static final long FLY_REUSE_TIME = 10000;
 	// The client approaches the entry point at its current speed. This server timeout only expires unconfirmed requests.
 	private static final long WINDSTREAM_ENTRY_TIMEOUT = 5000;
-	// Retail 4.6 allows landing within 85 m. Require a closer approach to prevent early exits from locked paths.
+	// Retail 4.6 and 5.8 allow landing within 85 m. Require a closer approach to prevent early exits from locked paths.
 	private static final float MAX_WINDSTREAM_LANDING_DISTANCE = 30;
+	private static final long WINDSTREAM_BLINK_TIMEOUT = 2000;
 	private final Player player;
 	private volatile WindstreamEntry pendingWindstream;
+	private Point3D windstreamOrigin;
+	private long windstreamBlinkUntil;
 
 	record WindstreamEntry(int id, int progress, long expiresAt) {
 
@@ -98,6 +107,7 @@ public class FlyController {
 
 	private void endFlight(boolean sendLand, boolean sendStopGlide) {
 		pendingWindstream = null;
+		windstreamOrigin = null;
 		player.unsetFlyState(FlyState.FLYING);
 		player.unsetFlyState(FlyState.GLIDING);
 		player.unsetState(CreatureState.FLYING);
@@ -201,7 +211,14 @@ public class FlyController {
 	 * A final glide move can still arrive while the client aligns with the path. Keep normal movement and FP consumption until it confirms entry.
 	 */
 	public void prepareWindstream(int id, int progress) {
+		cancelWindstreamConflicts();
 		pendingWindstream = new WindstreamEntry(id, progress, System.currentTimeMillis() + WINDSTREAM_ENTRY_TIMEOUT);
+	}
+
+	private void cancelWindstreamConflicts() {
+		player.unsetPlayerMode(PlayerMode.RIDE);
+		// Retail keeps the summon request. Cancel it so accepting a recall cannot pull the player off the path.
+		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 	}
 
 	public boolean enterWindstream(int id, int progress) {
@@ -212,6 +229,9 @@ public class FlyController {
 		if (player.isUsingFlightTransporterOrWindstream() || !player.isFlying() || !canFlyAtAll(player))
 			return false;
 
+		// A mount or summon request can arrive while the player is still approaching the path.
+		cancelWindstreamConflicts();
+		windstreamOrigin = new Point3D(player.getX(), player.getY(), player.getZ());
 		player.setFlightPath(new FlightPath(FlightPath.Type.WINDSTREAM, id, progress));
 		player.unsetState(CreatureState.ACTIVE);
 		player.unsetState(CreatureState.GLIDING);
@@ -230,6 +250,41 @@ public class FlyController {
 	}
 
 	/**
+	 * Retail returns the player to the group start on any normal move during path flight. Ignore early moves and return to the
+	 * confirmed entry position so joining halfway cannot be used to teleport back to the start.
+	 */
+	public void recoverWindstream() {
+		FlightPath flight = player.getFlightPath();
+		FlyPathEntry path = player.getFlightPathTemplate();
+		Point3D origin = windstreamOrigin;
+		if (origin == null || flight == null || path == null || path.getStartWorldId() != player.getWorldId() || !player.isSpawned())
+			return;
+		if (!flight.hasFlightTimeElapsed(path.getTimeInMs()))
+			return;
+
+		player.getMoveController().abortMove();
+		World.getInstance().updatePosition(player, origin.getX(), origin.getY(), origin.getZ(), player.getHeading());
+		leaveWindstream(false);
+		// Check the next move against the corrected position, not the last point on the windstream.
+		player.getMoveController().onMoveFromClient();
+		player.getController().onMove();
+		PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.WINDSTREAM_EXIT), true);
+		PacketSendUtility.broadcastToSightedPlayers(player, new SM_POSITION(player));
+		// Discard moves sent before the client saw the correction. A missing acknowledgement must not block movement indefinitely.
+		windstreamBlinkUntil = System.currentTimeMillis() + WINDSTREAM_BLINK_TIMEOUT;
+		PacketSendUtility.sendPacket(player,
+			new SM_BLINK(origin.getX(), origin.getY(), origin.getZ(), player.getHeading(), SM_BLINK.BlinkReason.IN_PATH_FLIGHT));
+	}
+
+	public boolean isAwaitingWindstreamBlink() {
+		return windstreamBlinkUntil != 0 && System.currentTimeMillis() < windstreamBlinkUntil;
+	}
+
+	public void onBlinkConfirmed() {
+		windstreamBlinkUntil = 0;
+	}
+
+	/**
 	 * Ends the wind path the player was carried along: the glide exit keeps him gliding, a fall exit or a player who cannot fly drops him. The
 	 * cooldown is started on the glide exit because the client shows a fresh one there. Stricter than retail, which glides even a player who cannot fly
 	 * and lets its client force the glide; such a player falls here, so the caller closes his wings.
@@ -237,6 +292,7 @@ public class FlyController {
 	 * @return true if he keeps gliding
 	 */
 	public boolean leaveWindstream(boolean glideExit) {
+		windstreamOrigin = null;
 		boolean gliding = glideExit && canFlyAtAll(player);
 		player.unsetState(CreatureState.FLYING);
 		player.unsetFlyState(FlyState.FLYING);

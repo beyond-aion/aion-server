@@ -76,14 +76,18 @@ public class CM_MOVE extends AionClientPacket {
 		Player player = getConnection().getActivePlayer();
 		if (player.isDead() || player.getEffectController().isUnderFear() || player.getEffectController().isConfused()) // just in case of bad timing
 			return;
+		if (player.getFlyController().isAwaitingWindstreamBlink())
+			return;
 		if (handleBogusPacket(player))
 			return;
 		if (handleFlyingOutOfFlyZone(player))
 			return;
 		if (player.isUsingFlightPath(FlightPath.Type.WINDSTREAM)) {
 			// The first normal move can stand in for a missing landing action only at the end of the path.
-			if (!player.getFlyController().canLandFromWindstream())
+			if (!player.getFlyController().canLandFromWindstream()) {
+				player.getFlyController().recoverWindstream();
 				return;
+			}
 			player.getFlyController().leaveWindstream(false);
 		}
 
