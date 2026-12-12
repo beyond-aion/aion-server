@@ -1,10 +1,6 @@
 package com.aionemu.gameserver.model.templates.housing;
 
-import jakarta.xml.bind.annotation.XmlAccessType;
-import jakarta.xml.bind.annotation.XmlAccessorType;
-import jakarta.xml.bind.annotation.XmlAttribute;
-import jakarta.xml.bind.annotation.XmlSeeAlso;
-import jakarta.xml.bind.annotation.XmlType;
+import jakarta.xml.bind.annotation.*;
 
 /**
  * @author Rolandas
@@ -50,8 +46,6 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	 * How the object is allowed to be placed (stacks, ground, wall) ?
 	 * <p>
 	 * <code>TODO: check if it is needed and not handled by the client</code>
-	 * 
-	 * @return possible object is {@link PlaceLocation }
 	 */
 	public PlaceLocation getLocation() {
 		return location;
@@ -61,8 +55,6 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	 * Environment where the object is allowed to be placed (interior, exterior)
 	 * <p>
 	 * <code>TODO: check if it is needed and not handled by the client</code>
-	 * 
-	 * @return possible object is {@link PlaceArea }
 	 */
 	public PlaceArea getArea() {
 		return area;

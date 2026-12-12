@@ -10,23 +10,6 @@ import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.itemgroups.ItemRaceEntry;
 
 /**
- * <p>
- * Java class for CraftReward complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
- * <pre>
- * &lt;complexType name="CraftReward">
- *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
- *       &lt;attribute name="id" type="{http://www.w3.org/2001/XMLSchema}int" />
- *       &lt;attribute name="skill" type="{http://www.w3.org/2001/XMLSchema}int" />
- *       &lt;attribute name="race" type="{}Race" />
- *     &lt;/restriction>
- *   &lt;/complexContent>
- * &lt;/complexType>
- * </pre>
- * 
  * @author Rolandas
  */
 @XmlAccessorType(XmlAccessType.FIELD)
