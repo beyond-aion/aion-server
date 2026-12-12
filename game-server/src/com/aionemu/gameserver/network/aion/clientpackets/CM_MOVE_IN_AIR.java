@@ -16,7 +16,7 @@ import com.aionemu.gameserver.world.World;
  */
 public class CM_MOVE_IN_AIR extends AionClientPacket {
 
-	// Retail 5.8 allows 170 m. Interpolating up to the endpoint lets us reject larger detours while tolerating sampling error on bends.
+	// Retail allows 170 m. Use a smaller radius to limit detours while allowing for interpolation error on bends.
 	private static final float MAX_WINDSTREAM_DEVIATION = 40;
 
 	private int worldId;

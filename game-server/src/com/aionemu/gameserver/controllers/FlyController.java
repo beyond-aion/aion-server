@@ -29,7 +29,7 @@ public class FlyController {
 	private static final long FLY_REUSE_TIME = 10000;
 	// The client approaches the entry point at its current speed. This server timeout only expires unconfirmed requests.
 	private static final long WINDSTREAM_ENTRY_TIMEOUT = 5000;
-	// Retail 4.6 and 5.8 allow landing within 85 m. Require a closer approach to prevent early exits from locked paths.
+	// Retail allows landing within 85 m. A smaller radius prevents early exits from locked paths.
 	private static final float MAX_WINDSTREAM_LANDING_DISTANCE = 30;
 	private static final long WINDSTREAM_BLINK_TIMEOUT = 2000;
 	private final Player player;
@@ -250,8 +250,8 @@ public class FlyController {
 	}
 
 	/**
-	 * Retail returns the player to the group start on any normal move during path flight. Ignore early moves and return to the
-	 * confirmed entry position so joining halfway cannot be used to teleport back to the start.
+	 * Retail returns the player to the start of the route on any normal move. Wait until the flight is due to end and
+	 * return to the entry point so players who join halfway cannot use the windstream to travel backwards.
 	 */
 	public void recoverWindstream() {
 		FlightPath flight = player.getFlightPath();
@@ -285,11 +285,9 @@ public class FlyController {
 	}
 
 	/**
-	 * Ends the wind path the player was carried along: the glide exit keeps him gliding, a fall exit or a player who cannot fly drops him. The
-	 * cooldown is started on the glide exit because the client shows a fresh one there. Stricter than retail, which glides even a player who cannot fly
-	 * and lets its client force the glide; such a player falls here, so the caller closes his wings.
+	 * Retail allows a manual glide exit even when flight is blocked. Enforce flight restrictions here so the client cannot force a glide.
 	 *
-	 * @return true if he keeps gliding
+	 * @return true if the player starts gliding
 	 */
 	public boolean leaveWindstream(boolean glideExit) {
 		windstreamOrigin = null;
@@ -301,7 +299,7 @@ public class FlyController {
 		player.setFlightPath(null);
 		player.getMoveController().restartFalling(player.getZ());
 		if (gliding) {
-			startFlightCooldown();
+			startFlightCooldown(); // The client shows a fresh cooldown on a glide exit.
 			player.setFlyState(FlyState.GLIDING);
 			player.setState(CreatureState.GLIDING);
 			player.getLifeStats().triggerFpReduce();

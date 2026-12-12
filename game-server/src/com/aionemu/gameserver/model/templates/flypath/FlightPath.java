@@ -3,10 +3,10 @@ package com.aionemu.gameserver.model.templates.flypath;
 public class FlightPath {
 
 	private static final float BOOST_SPEED = 1.5f;
-	// Stricter than retail: cap the credited duration so omitting the end packet cannot extend a boost for the entire path.
+	// Retail counts the entire boost. Cap it so a missing end packet cannot extend it for the rest of the flight.
 	private static final int BOOST_DURATION = 5000;
 	private static final int BOOST_COOLDOWN = 15000;
-	// Retail 4.6 and 5.8 have no landing time check. Require progress near the end too, allowing for the last movement update.
+	// Retail has no landing time check. Check progress as well as position to prevent early landings.
 	private static final int LANDING_TOLERANCE = 500;
 	// Retail only logs jumps over 2000 ms between updates. Cap the total lead over elapsed time so small jumps cannot accumulate.
 	private static final int MAX_PROGRESS_LEAD = 500;
