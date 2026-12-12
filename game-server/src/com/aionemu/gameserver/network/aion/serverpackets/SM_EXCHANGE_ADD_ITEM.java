@@ -1,8 +1,6 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
@@ -12,27 +10,20 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
  */
 public class SM_EXCHANGE_ADD_ITEM extends AionServerPacket {
 
-	private Player player;
-	private int action;
-	private Item item;
+	private final int action;
+	private final Item item;
 
-	public SM_EXCHANGE_ADD_ITEM(int action, Item item, Player player) {
-		this.player = player;
+	public SM_EXCHANGE_ADD_ITEM(int action, Item item) {
 		this.action = action;
 		this.item = item;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		ItemTemplate itemTemplate = item.getItemTemplate();
-
 		writeC(action); // 0 -self 1-other
-
-		writeD(itemTemplate.getTemplateId());
+		writeD(item.getItemId());
 		writeD(item.getObjectId());
-		writeS(itemTemplate.getL10n());
-
-		ItemInfoBlob itemInfoBlob = ItemInfoBlob.getFullBlob(player, item);
-		itemInfoBlob.writeMe(getBuf());
+		writeS(item.getL10n());
+		ItemInfoBlob.getFullBlob(item).writeMe(getBuf());
 	}
 }

@@ -100,7 +100,7 @@ public class ItemChargeService {
 			return false;
 
 		if (item.getConditioningInfo().updateChargePoints(chargePointsToAdd))
-			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item, ItemUpdateType.CHARGE));
+			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item, ItemUpdateType.CHARGE));
 
 		if (improvement.getChargeWay() == 1) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ITEM_CHARGE_SUCCESS(item.getL10n(), level));

@@ -32,7 +32,7 @@ public class CM_UNWRAP_ITEM extends AionClientPacket {
 				sendPacket(new SM_UNWRAP_ITEM(objectId, item.getPackCount()));
 				item.setPackCount(item.getPackCount() * -1);
 				item.setPersistentState(PersistentState.UPDATE_REQUIRED);
-				PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item));
+				PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item));
 			}
 		}
 	}

@@ -96,7 +96,7 @@ public class PolishAction extends AbstractItemAction {
 			if (targetItem.isEquipped()) {
 				idianStone.onEquip(player, targetItem.getEquipmentSlot());
 			}
-			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, targetItem));
+			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(targetItem));
 		}, useDelay));
 
 	}

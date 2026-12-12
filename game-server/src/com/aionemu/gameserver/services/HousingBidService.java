@@ -70,8 +70,14 @@ public class HousingBidService {
 			return from <= today && to >= today;
 	}
 
-	public synchronized boolean auction(House house, long initialPrice) {
-		HouseBids houseBids = new HouseBids(house.getObjectId(), initialPrice);
+	public boolean auction(House house, long initialPrice) {
+		return auction(house, initialPrice, HouseBids.DEFAULT_MINIMUM_RAISE);
+	}
+
+	public synchronized boolean auction(House house, long initialPrice, long minimumRaise) {
+		if (!HouseBids.isValidAuctionAmount(initialPrice) || !HouseBids.isValidAuctionAmount(minimumRaise))
+			return false;
+		HouseBids houseBids = new HouseBids(house.getObjectId(), initialPrice, minimumRaise);
 		HouseBids.Bid bid = houseBids.getHighestBid();
 		if (bids.putIfAbsent(house.getObjectId(), houseBids) != null)
 			return false;
@@ -214,7 +220,7 @@ public class HousingBidService {
 			sendAuctionEnded(player);
 			return false;
 		}
-		if (bidOffer > 99_999_999_999L) {
+		if (bidOffer > HouseBids.MAXIMUM_BID) {
 			AuditLogger.log(player, "tried to bid more kinah on " + bidHouse + " than the client allows: " + bidOffer);
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_HOUSING_CANT_BID_EXCESS_ACCOUNT());
 			return false;

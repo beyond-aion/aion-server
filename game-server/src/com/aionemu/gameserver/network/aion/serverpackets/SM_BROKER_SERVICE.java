@@ -233,13 +233,13 @@ public class SM_BROKER_SERVICE extends AionServerPacket {
 		writeC(daysLeft);
 
 		EnchantInfoBlobEntry.writeInfo(getBuf(), item);
-		// ItemInfoBlob.newBlobEntry(ItemBlobType.PREMIUM_OPTION, null, item).writeThisBlob(getBuf());
+		// ItemInfoBlob.newBlobEntry(ItemBlobType.PREMIUM_OPTION, item).writeThisBlob(getBuf());
 
 		writeS(brokerItem.getItemCreator());
 		writeH(0);
 		writeC(0);
-		ItemInfoBlob.newBlobEntry(ItemBlobType.POLISH_INFO, null, item).writeThisBlob(getBuf());
-		ItemInfoBlob.newBlobEntry(ItemBlobType.WRAP_INFO, null, item).writeThisBlob(getBuf());
+		ItemInfoBlob.newBlobEntry(ItemBlobType.POLISH_INFO, item).writeThisBlob(getBuf());
+		ItemInfoBlob.newBlobEntry(ItemBlobType.WRAP_INFO, item).writeThisBlob(getBuf());
 		writeC(brokerItem.isSplittingAvailable() ? 1 : 0);
 	}
 
@@ -253,14 +253,14 @@ public class SM_BROKER_SERVICE extends AionServerPacket {
 		writeQ(item.getItemCount());
 
 		EnchantInfoBlobEntry.writeInfo(getBuf(), item);
-		// ItemInfoBlob.newBlobEntry(ItemBlobType.PREMIUM_OPTION, null, item).writeThisBlob(getBuf());
+		// ItemInfoBlob.newBlobEntry(ItemBlobType.PREMIUM_OPTION, item).writeThisBlob(getBuf());
 
 		writeS(PlayerService.getPlayerName(brokerItem.getSellerId()));
 		writeS(brokerItem.getItemCreator()); // creator
 		writeH(0);
 		writeC(0);
-		ItemInfoBlob.newBlobEntry(ItemBlobType.POLISH_INFO, null, item).writeThisBlob(getBuf());
-		ItemInfoBlob.newBlobEntry(ItemBlobType.WRAP_INFO, null, item).writeThisBlob(getBuf());
+		ItemInfoBlob.newBlobEntry(ItemBlobType.POLISH_INFO, item).writeThisBlob(getBuf());
+		ItemInfoBlob.newBlobEntry(ItemBlobType.WRAP_INFO, item).writeThisBlob(getBuf());
 		writeC(brokerItem.isSplittingAvailable() ? 1 : 0);
 	}
 }
