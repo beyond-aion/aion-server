@@ -6,6 +6,7 @@ import java.util.concurrent.Future;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
@@ -21,8 +22,10 @@ public abstract class CreatureLifeStats<T extends Creature> {
 
 	private int currentHp;
 	private int cachedMaxHp;
+	private boolean cachedMaxHpAbsolute;
 	private int currentMp;
 	private int cachedMaxMp;
+	private boolean cachedMaxMpAbsolute;
 	/**
 	 * Number of hits in flight that were lethal when they were calculated. Every hit that raised it lowers it again when it lands or is dropped,
 	 * whatever the outcome.
@@ -215,6 +218,10 @@ public abstract class CreatureLifeStats<T extends Creature> {
 		if (getOwner().getEffectController().isAbnormalSet(AbnormalState.DISEASE) || isDoomed()) // a doomed creature cannot be healed
 			return currentHp;
 
+		return addCurrentHp(type, value, effector, skillId, log, true);
+	}
+
+	private int addCurrentHp(TYPE type, int value, Creature effector, int skillId, LOG log, boolean reportAmount) {
 		int previousHp, newHp;
 		synchronized (this) {
 			if (isDead())
@@ -224,8 +231,12 @@ public abstract class CreatureLifeStats<T extends Creature> {
 			currentHp = newHp = Math.min(currentHp + value, getMaxHp());
 		}
 
-		if (newHp != previousHp || skillId != 0)
-			sendAttackStatusPacketUpdate(type, newHp - previousHp, skillId, log);
+		if (newHp != previousHp || skillId != 0) {
+			if (reportAmount)
+				sendAttackStatusPacketUpdate(type, newHp - previousHp, skillId, log);
+			else // A zero change refreshes the bar without reporting a heal in the combat log.
+				sendAttackStatusPacketUpdate(TYPE.REGULAR, 0, skillId, log);
+		}
 		if (newHp != previousHp)
 			onHpChanged(type, previousHp, newHp, effector == null ? getOwner() : effector);
 		return newHp;
@@ -239,6 +250,14 @@ public abstract class CreatureLifeStats<T extends Creature> {
 	 */
 	public int increaseMp(int value) {
 		return increaseMp(null, value, 0, null);
+	}
+
+	/**
+	 * Applies the current HP grant of an absolute stat set independently of healing restrictions.
+	 */
+	public void grantHp(int value) {
+		if (value > 0)
+			addCurrentHp(TYPE.REGULAR, value, getOwner(), 0, LOG.REGULAR, false);
 	}
 
 	public int increaseMp(TYPE type, int value, int skillId, LOG log) {
@@ -440,29 +459,47 @@ public abstract class CreatureLifeStats<T extends Creature> {
 
 	private void checkMaxHPChanged(Creature effector) {
 		int newHp;
+		boolean maxChanged;
 		synchronized (this) {
 			newHp = currentHp;
-			int currentMaxHp = getMaxHp();
-			if (cachedMaxHp != currentMaxHp) {
-				newHp = Math.max(1, Math.round((long) currentHp * currentMaxHp / (float) cachedMaxHp));
+			Stat2 maxHp = owner.getGameStats().getMaxHp();
+			int currentMaxHp = maxHp.getCurrent();
+			// an absolute maximum replaces the old one, so the current HP only has to fit into it instead of being scaled
+			boolean absoluteChange = cachedMaxHpAbsolute || maxHp.isAbsolute();
+			cachedMaxHpAbsolute = maxHp.isAbsolute();
+			maxChanged = cachedMaxHp != currentMaxHp;
+			if (maxChanged) {
+				newHp = absoluteChange || cachedMaxHp == 0 ? Math.min(currentHp, currentMaxHp)
+					: Math.clamp(currentHp + (int) ((long) currentHp * (currentMaxHp - cachedMaxHp) / cachedMaxHp), 1, currentMaxHp);
 				cachedMaxHp = currentMaxHp;
 			}
 		}
 		if (newHp != currentHp)
 			setCurrentHp(newHp, effector);
+		// the restore task stops once HP is full, so a maximum that grew leaves it idle until the next damage
+		if (maxChanged && !isDead() && currentHp < getMaxHp())
+			triggerRestoreTask();
 	}
 
 	private void checkMaxMPChanged() {
 		int newMp;
+		boolean maxChanged;
 		synchronized (this) {
 			newMp = currentMp;
-			int currentMaxMp = getMaxMp();
-			if (cachedMaxMp != currentMaxMp) {
-				newMp = Math.max(1, Math.round((long) currentMp * currentMaxMp / (float) cachedMaxMp));
+			Stat2 maxMp = owner.getGameStats().getMaxMp();
+			int currentMaxMp = maxMp.getCurrent();
+			boolean absoluteChange = cachedMaxMpAbsolute || maxMp.isAbsolute();
+			cachedMaxMpAbsolute = maxMp.isAbsolute();
+			maxChanged = cachedMaxMp != currentMaxMp;
+			if (maxChanged) {
+				newMp = absoluteChange || cachedMaxMp == 0 ? Math.min(currentMp, currentMaxMp)
+					: Math.clamp(currentMp + (int) ((long) currentMp * (currentMaxMp - cachedMaxMp) / cachedMaxMp), 0, currentMaxMp);
 				cachedMaxMp = currentMaxMp;
 			}
 		}
 		if (newMp != currentMp)
 			setCurrentMp(newMp);
+		if (maxChanged && currentMp < getMaxMp())
+			triggerRestoreTask();
 	}
 }

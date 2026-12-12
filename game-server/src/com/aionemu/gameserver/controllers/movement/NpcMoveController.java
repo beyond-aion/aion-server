@@ -25,6 +25,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.geometry.Point3D;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
+import com.aionemu.gameserver.model.stats.calc.StatCapUtil;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
@@ -321,10 +322,11 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 		byte mask = MovementMask.IMMEDIATE;
 		final Stat2 stat = owner.getGameStats().getMovementSpeed();
+		boolean slowed = stat.getCurrent() < StatCapUtil.clampStatValue(stat.getStat(), owner, stat.getBase());
 		if (owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
-			mask = stat.getBonus() < 0 ? MovementMask.NPC_RUN_FAST : MovementMask.NPC_RUN_SLOW;
+			mask = slowed ? MovementMask.NPC_RUN_FAST : MovementMask.NPC_RUN_SLOW;
 		} else if (owner.isInState(CreatureState.WALK_MODE) || owner.isInState(CreatureState.ACTIVE)) {
-			mask = stat.getBonus() < 0 ? MovementMask.NPC_WALK_FAST : MovementMask.NPC_WALK_SLOW;
+			mask = slowed ? MovementMask.NPC_WALK_FAST : MovementMask.NPC_WALK_SLOW;
 		}
 		if (owner.isFlying())
 			mask |= MovementMask.GLIDE;

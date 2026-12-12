@@ -2,6 +2,7 @@ package com.aionemu.gameserver.utils.stats;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.Set;
 
 import com.aionemu.commons.utils.Rnd;
@@ -22,7 +23,6 @@ import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.calc.StatCapUtil;
 import com.aionemu.gameserver.model.stats.container.*;
 import com.aionemu.gameserver.model.templates.item.WeaponStats;
-import com.aionemu.gameserver.model.templates.item.enums.ItemSubType;
 import com.aionemu.gameserver.model.templates.npc.NpcRating;
 import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
 import com.aionemu.gameserver.skillengine.effect.NoReduceSpellATKInstantEffect;
@@ -235,44 +235,49 @@ public class StatFunctions {
 			attackResultList.add(new AttackResult(0, AttackStatus.getBaseStatus(status)));
 			return attackResultList;
 		}
-		Stat2 mainHandAttack;
-		Stat2 offHandAttack = null;
-		HitType hitType = HitType.PHHIT;
-		if (element == SkillElement.NONE) {
-			mainHandAttack = attacker.getGameStats().getMainHandPAttack(calculationTypes);
-			if (attacker instanceof Player p)
-				offHandAttack = p.getGameStats().getOffHandPAttack(calculationTypes);
-		} else {
-			hitType = HitType.MAHIT;
-			mainHandAttack = attacker.getGameStats().getMainHandMAttack(calculationTypes);
-			if (attacker instanceof Player p)
-				offHandAttack = p.getGameStats().getOffHandMAttack(calculationTypes);
-		}
+		boolean physical = element == SkillElement.NONE;
+		HitType hitType = physical ? HitType.PHHIT : HitType.MAHIT;
+		CreatureGameStats<?> stats = attacker.getGameStats();
+		boolean skill = calculationTypes.contains(CalculationType.SKILL);
+		Stat2 hitCount = !skill && stats instanceof PlayerGameStats playerStats ? playerStats.getHitCount() : null;
+		boolean absoluteHitCount = hitCount != null && hitCount.isAbsolute();
+		if (absoluteHitCount && hitCount.getCurrent() <= 0)
+			return attackResultList;
 
+		Stat2 mainHandAttack = physical ? stats.getMainHandPAttack(calculationTypes) : stats.getMainHandMAttack(calculationTypes);
 		if (attacker instanceof Player p) {
+			PlayerGameStats gameStats = p.getGameStats();
+			if (mainHandAttack.isAbsolute()) {
+				attackResultList.add(new AttackResult(mainHandAttack.getExactCurrent(), status, hitType));
+				if (!skill && !absoluteHitCount && gameStats.getOffHandHitCount().getCurrent() > 0) {
+					OptionalInt offHandDamage = gameStats.rollAbsoluteWeaponDamage();
+					if (offHandDamage.isPresent())
+						attackResultList.add(new AttackResult(rollOffHandDamage(gameStats, offHandDamage.getAsInt()),
+							AttackStatus.getOffHandStats(status), hitType));
+				}
+				return attackResultList;
+			}
 			Equipment equipment = p.getEquipment();
 			Item mainHandWeapon = equipment.getMainHandWeapon();
 			if (mainHandWeapon != null) {
-				Item offHandWeapon = equipment.getOffHandWeapon();
+				Item offHandWeapon = absoluteHitCount ? null : gameStats.getOffHandAttackWeapon();
 				WeaponStats mainWeaponStats = mainHandWeapon.getItemTemplate().getWeaponStats();
-				WeaponStats offWeaponStats = (offHandWeapon == null || offHandWeapon.getItemTemplate().getItemSubType() == ItemSubType.SHIELD)
-						? null : offHandWeapon.getItemTemplate().getWeaponStats();
+				WeaponStats offWeaponStats = offHandWeapon == null ? null : offHandWeapon.getItemTemplate().getWeaponStats();
 				if (mainWeaponStats != null) {
 					float mainHandDamage = mainHandAttack.getExactCurrent();
-					float offHandDamage = offHandAttack.getExactCurrent();
-					if (calculationTypes.contains(CalculationType.SKILL)) { // 80% of damage is added on retail
-						if (offWeaponStats != null) {
-							float totalBaseDamage = (offHandAttack.getExactBaseWithoutBaseRate() * p.getGameStats().getSkillEfficiency() + mainHandAttack.getExactBaseWithoutBaseRate()) * 0.8f;
+					float offHandDamage = 0;
+					if (offWeaponStats != null) {
+						Stat2 offHandAttack = physical ? gameStats.getOffHandPAttack(calculationTypes) : gameStats.getOffHandMAttack(calculationTypes);
+						offHandDamage = offHandAttack.getExactCurrent();
+						if (skill) { // 80% of damage is added on retail
+							float skillEfficiency = gameStats.getSkillEfficiency();
+							float totalBaseDamage = (offHandAttack.getExactBaseWithoutBaseRate() * skillEfficiency
+								+ mainHandAttack.getExactBaseWithoutBaseRate()) * 0.8f;
 							mainHandDamage = (mainHandAttack.getExactCurrentWithoutFixedBonus() + totalBaseDamage * offHandAttack.getFixedBonusRate()) * 0.8f;
-							offHandDamage = (offHandAttack.getExactCurrentWithoutFixedBonus() + totalBaseDamage * mainHandAttack.getFixedBonusRate()) * 0.8f * p.getGameStats().getSkillEfficiency();
-						}
-					} else {
-						if (Rnd.nextInt(1000) >= p.getGameStats().getMaxDamageChance()) {
-							offHandDamage *= p.getGameStats().getMinDamageRatio();
-							if (offHandDamage <= 0 && offWeaponStats != null) {
-								offHandDamage = 1;
-							}
-						}
+							offHandDamage = (offHandAttack.getExactCurrentWithoutFixedBonus() + totalBaseDamage * mainHandAttack.getFixedBonusRate())
+								* 0.8f * skillEfficiency;
+						} else
+							offHandDamage = rollOffHandDamage(gameStats, offHandDamage);
 					}
 					attackResultList.add(new AttackResult(mainHandDamage, status, hitType));
 					if (offWeaponStats != null)
@@ -289,6 +294,13 @@ public class StatFunctions {
 			attackResultList.add(new AttackResult(mainHandAttack.getCurrent() * val / 100f, status, hitType));
 		}
 		return attackResultList;
+	}
+
+	private static float rollOffHandDamage(PlayerGameStats gameStats, float damage) {
+		if (Rnd.nextInt(1000) < gameStats.getMaxDamageChance())
+			return damage;
+		float reducedDamage = damage * gameStats.getMinDamageRatio();
+		return reducedDamage > 0 ? reducedDamage : 1;
 	}
 
 	/**
@@ -349,7 +361,8 @@ public class StatFunctions {
 			magicBoost -= tgs.getMBResist().getCurrent();
 			magicBoost = (int) Math.max(0, limit(StatEnum.BOOST_MAGICAL_SKILL, magicBoost));
 		}
-		int knowledge = useKnowledge ? sgs.getKnowledge().getCurrent() : 100;
+		boolean absoluteWeaponDamage = effector instanceof Player player && player.getGameStats().hasAbsoluteWeaponDamage();
+		int knowledge = useKnowledge && !absoluteWeaponDamage ? sgs.getKnowledge().getCurrent() : 100;
 		damage *= (magicBoost / 1000f) + (knowledge / 100f);
 
 		if (useBoostSpellAttack)

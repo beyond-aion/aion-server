@@ -138,6 +138,10 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	 * @return
 	 */
 	public int increaseFp(TYPE type, int value, int skillId, LOG log) {
+		return increaseFp(type, value, skillId, log, true);
+	}
+
+	private int increaseFp(TYPE type, int value, int skillId, LOG log, boolean reportAmount) {
 		synchronized (fpLock) {
 			if (isDead()) {
 				return 0;
@@ -149,12 +153,23 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 			}
 			if (currentFp != newFp) {
 				this.currentFp = newFp;
-				onIncreaseFp(type, value, skillId, log);
+				if (reportAmount)
+					onIncreaseFp(type, value, skillId, log);
+				else if (owner.isSpawned())
+					sendFpPacketUpdate();
 			}
 		}
 
 		return currentFp;
 
+	}
+
+	/**
+	 * Adds the one-time flight time of an absolute stat set. Only the bar is refreshed, the amount is not reported to the combat log.
+	 */
+	public void grantFp(int value) {
+		if (value > 0)
+			increaseFp(TYPE.REGULAR, value, 0, LOG.REGULAR, false);
 	}
 
 	/**
@@ -204,6 +219,20 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	protected void onReduceFp(TYPE type, int value, int skillId, LOG log) {
 		sendAttackStatusPacketUpdate(type, value, skillId, log);
 		sendFpPacketUpdate();
+	}
+
+	/**
+	 * Keeps the flight time in proportion to a changed maximum, or only caps it when an absolute stat set starts or ends.
+	 */
+	public void onMaxFpChanged(int oldMaxFp, int newMaxFp, boolean scale) {
+		synchronized (fpLock) {
+			int fp = scale ? currentFp + (int) (currentFp * (newMaxFp - oldMaxFp) / (float) oldMaxFp) : currentFp;
+			currentFp = Math.clamp(fp, 0, newMaxFp);
+		}
+		if (owner.isSpawned())
+			sendFpPacketUpdate();
+		if (owner.getFlyState() == 0 && !owner.isInSprintMode())
+			triggerFpRestore();
 	}
 
 	public void sendFpPacketUpdate() {

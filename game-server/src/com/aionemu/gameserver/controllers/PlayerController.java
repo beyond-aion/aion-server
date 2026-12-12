@@ -438,6 +438,11 @@ public class PlayerController extends CreatureController<Player> {
 			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.TARGET_TOO_FAR_AWAY(gameStats.getAttackCounter()));
 			return;
 		}
+		float attackGap = gameStats.getAttackGap().getCurrent() / 1000f;
+		if (attackGap > 0.1f && PositionUtil.isInRange(getOwner(), target, attackGap, false)) {
+			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_TOO_CLOSE_TO_ATTACK(gameStats.getAttackCounter()));
+			return;
+		}
 
 		if (!GeoService.getInstance().canSee(getOwner(), target)) {
 			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_OBSTACLE_IN_THE_WAY(gameStats.getAttackCounter()));

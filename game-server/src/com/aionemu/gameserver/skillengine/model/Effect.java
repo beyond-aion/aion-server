@@ -128,6 +128,11 @@ public class Effect implements StatOwner {
 	// Whether this effect is a sub effect of another effect
 	private boolean isSubEffect = false;
 	private boolean applyCriticalProcEffect = false;
+	/**
+	 * Whether this effect was restored from the database on login instead of being cast. Some effects grant one-time values when they start, which a
+	 * resumed effect must not repeat.
+	 */
+	private boolean resumedFromSave;
 	private final AtomicBoolean allowGodstoneActivation = new AtomicBoolean();
 
 	public Effect(Skill skill, Creature effected) {
@@ -1143,7 +1148,7 @@ public class Effect implements StatOwner {
 		boolean hasStatModifiers = false;
 		for (EffectTemplate template : successEffects.values()) {
 			template.endEffect(this);
-			if (!hasStatModifiers && (template.getChange() != null && !template.getChange().isEmpty() || template instanceof AbstractAbsoluteStatEffect))
+			if (!hasStatModifiers && template.hasStatModifiers())
 				hasStatModifiers = true;
 		}
 		if (hasStatModifiers)
@@ -1301,6 +1306,14 @@ public class Effect implements StatOwner {
 
 	public boolean isSubEffect() {
 		return isSubEffect;
+	}
+
+	public boolean isResumedFromSave() {
+		return resumedFromSave;
+	}
+
+	public void setResumedFromSave(boolean resumedFromSave) {
+		this.resumedFromSave = resumedFromSave;
 	}
 
 	public boolean tryActivateGodstone() {

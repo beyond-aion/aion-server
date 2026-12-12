@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.model.stats.container;
 
+import java.util.OptionalInt;
 import java.util.Set;
 
 import com.aionemu.commons.utils.Rnd;
@@ -12,6 +13,8 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.stats.calc.AdditionStat;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
+import com.aionemu.gameserver.model.stats.calc.StatCapUtil;
+import com.aionemu.gameserver.model.templates.item.ItemAttackType;
 import com.aionemu.gameserver.model.templates.item.enums.ItemSubType;
 import com.aionemu.gameserver.model.templates.ride.RideInfo;
 import com.aionemu.gameserver.model.templates.stats.StatsTemplate;
@@ -26,8 +29,11 @@ import com.aionemu.gameserver.utils.stats.CalculationType;
  */
 public class PlayerGameStats extends CreatureGameStats<Player> {
 
+	private static final ItemAttackType[] attackTypes = ItemAttackType.values();
+
 	private StatsTemplate statsTemplate;
-	private int cachedAttackSpeed;
+	private int cachedAttackSpeed, cachedMaxFp, cachedMaxDp;
+	private boolean cachedMaxFpAbsolute;
 	private int maxDamageChance;
 	private float minDamageRatio;
 	private float skillEfficiency;
@@ -40,8 +46,27 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 	@Override
 	protected void onStatsChange(Effect effect) {
 		super.onStatsChange(effect);
+		checkMaxFpChanged();
+		checkMaxDpChanged();
 		updateStatsVisually();
 		checkSpeedStats();
+	}
+
+	private synchronized void checkMaxFpChanged() {
+		Stat2 maxFp = getFlyTime();
+		int oldMaxFp = cachedMaxFp;
+		int newMaxFp = cachedMaxFp = maxFp.getCurrent();
+		boolean scale = !cachedMaxFpAbsolute && !maxFp.isAbsolute();
+		cachedMaxFpAbsolute = maxFp.isAbsolute();
+		if (oldMaxFp != 0 && oldMaxFp != newMaxFp)
+			owner.getLifeStats().onMaxFpChanged(oldMaxFp, newMaxFp, scale);
+	}
+
+	private synchronized void checkMaxDpChanged() {
+		int oldMaxDp = cachedMaxDp;
+		int newMaxDp = cachedMaxDp = getMaxDp().getCurrent();
+		if (oldMaxDp != 0 && oldMaxDp != newMaxDp)
+			owner.getCommonData().onMaxDpChanged(newMaxDp);
 	}
 
 	public void updateStatsAndSpeedVisually() {
@@ -74,6 +99,43 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 		this.statsTemplate = owner.getPlayerClass().createStatsTemplate(owner.getLevel());
 	}
 
+	public ItemAttackType getAbsoluteAttackType() {
+		int type = getStat(StatEnum.ATTACK_TYPE, -1).getCurrent();
+		return type >= 0 && type < attackTypes.length ? attackTypes[type] : null;
+	}
+
+	public Stat2 getHitCount() {
+		return getStat(StatEnum.HIT_COUNT, getBaseHitCount());
+	}
+
+	public int getBaseHitCount() {
+		Item mainHandWeapon = owner.getEquipment().getMainHandWeapon();
+		return mainHandWeapon == null ? 0 : mainHandWeapon.getItemTemplate().getWeaponStats().getHitCount();
+	}
+
+	/**
+	 * @return The number of hits of the off hand weapon, which gets the same bonuses as the main hand one. Zero if there is no off hand weapon.
+	 */
+	public Stat2 getOffHandHitCount() {
+		Item offHandWeapon = getOffHandAttackWeapon();
+		if (offHandWeapon == null)
+			return new AdditionStat(StatEnum.HIT_COUNT, 0, owner);
+		return getStat(StatEnum.HIT_COUNT, offHandWeapon.getItemTemplate().getWeaponStats().getHitCount());
+	}
+
+	public int getBaseOffHandHitCount() {
+		Item offHandWeapon = getOffHandAttackWeapon();
+		return offHandWeapon == null ? 0 : offHandWeapon.getItemTemplate().getWeaponStats().getHitCount();
+	}
+
+	/**
+	 * @return The weapon in the off hand, or null if it holds a shield or the main hand holds a two-handed weapon.
+	 */
+	public Item getOffHandAttackWeapon() {
+		Item weapon = owner.getEquipment().getOffHandWeapon();
+		return weapon != null && weapon.getItemTemplate().isWeapon() ? weapon : null;
+	}
+
 	public Stat2 getMaxDp() {
 		return getStat(StatEnum.MAXDP, 4000);
 	}
@@ -103,19 +165,21 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 		StatsTemplate pst = getStatsTemplate();
 		if (owner.isInPlayerMode(PlayerMode.RIDE)) {
 			RideInfo ride = owner.ride;
-			int runSpeed = (int) pst.getRunSpeed() * 1000;
+			StatEnum statEnum;
+			float speed;
 			if (owner.isInState(CreatureState.FLYING)) {
-				movementSpeed = new AdditionStat(StatEnum.FLY_SPEED, runSpeed, owner);
-				movementSpeed.addToBonus((int) (ride.getFlySpeed() * 1000) - runSpeed);
+				statEnum = StatEnum.FLY_SPEED;
+				speed = ride.getFlySpeed();
 			} else {
-				float speed = owner.isInSprintMode() ? ride.getSprintSpeed() : ride.getMoveSpeed();
-				movementSpeed = new AdditionStat(StatEnum.SPEED, runSpeed, owner);
-				movementSpeed.addToBonus((int) (speed * 1000) - runSpeed);
+				statEnum = StatEnum.SPEED;
+				speed = owner.isInSprintMode() ? ride.getSprintSpeed() : ride.getMoveSpeed();
 			}
+			movementSpeed = new AdditionStat(statEnum, Math.round(speed * 1000), owner);
+			StatCapUtil.calculateBaseValue(movementSpeed, owner);
 		} else if (owner.isInFlyingState())
 			movementSpeed = getStat(StatEnum.FLY_SPEED, Math.round(pst.getFlySpeed() * 1000));
 		else if (owner.isInState(CreatureState.FLYING) && !owner.isInState(CreatureState.RESTING))
-			movementSpeed = getStat(StatEnum.SPEED, 12000);
+			movementSpeed = new AdditionStat(StatEnum.SPEED, 12000, owner); // glide speed is fixed, no stat function applies to it
 		else if (owner.isInState(CreatureState.WALK_MODE))
 			movementSpeed = getStat(StatEnum.SPEED, Math.round(pst.getWalkSpeed() * 1000));
 		else
@@ -137,6 +201,14 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 		return getStat(StatEnum.ATTACK_RANGE, minWeaponRange == Integer.MAX_VALUE ? base : minWeaponRange);
 	}
 
+	/**
+	 * @return The distance in thousandths of a meter the target must be away at least to be auto attacked.
+	 */
+	public Stat2 getAttackGap() {
+		Item mainHandWeapon = owner.getEquipment().getMainHandWeapon();
+		return getStat(StatEnum.ATTACK_GAP, mainHandWeapon == null ? 0 : Math.round(mainHandWeapon.getItemTemplate().getAttackGap() * 1000));
+	}
+
 	@Override
 	public Stat2 getParry() {
 		int base = getStatsTemplate().getParry();
@@ -149,6 +221,9 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 
 	@Override
 	public Stat2 getMainHandPAttack(Set<CalculationType> calculationTypes) {
+		Stat2 absoluteAttack = getAbsoluteAttack(StatEnum.PHYSICAL_ATTACK, true, calculationTypes);
+		if (absoluteAttack != null)
+			return absoluteAttack;
 		float base = getStatsTemplate().getAttack();
 		Equipment equipment = owner.getEquipment();
 		Item mainHandWeapon = equipment.getMainHandWeapon();
@@ -174,6 +249,9 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 	}
 
 	public Stat2 getOffHandPAttack(Set<CalculationType> calculationTypes) {
+		Stat2 absoluteAttack = getAbsoluteAttack(StatEnum.PHYSICAL_ATTACK, false, calculationTypes);
+		if (absoluteAttack != null)
+			return absoluteAttack;
 		Equipment equipment = owner.getEquipment();
 		Item offHandWeapon = equipment.getOffHandWeapon();
 		if (offHandWeapon != null && !offHandWeapon.equals(equipment.getMainHandWeapon()) && offHandWeapon.getItemTemplate().isWeapon()) {
@@ -198,6 +276,9 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 
 	@Override
 	public Stat2 getMainHandMAttack(Set<CalculationType> calculationTypes) {
+		Stat2 absoluteAttack = getAbsoluteAttack(StatEnum.MAGICAL_ATTACK, true, calculationTypes);
+		if (absoluteAttack != null)
+			return absoluteAttack;
 		float base = getStatsTemplate().getMagicalAttack();
 		Equipment equipment = owner.getEquipment();
 		Item mainHandWeapon = equipment.getMainHandWeapon();
@@ -217,6 +298,9 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 	}
 
 	public Stat2 getOffHandMAttack(Set<CalculationType> calculationTypes) {
+		Stat2 absoluteAttack = getAbsoluteAttack(StatEnum.MAGICAL_ATTACK, false, calculationTypes);
+		if (absoluteAttack != null)
+			return absoluteAttack;
 		Equipment equipment = owner.getEquipment();
 		Item offHandWeapon = equipment.getOffHandWeapon();
 		if (offHandWeapon != null && !offHandWeapon.equals(equipment.getMainHandWeapon()) && offHandWeapon.getItemTemplate().isWeapon()) {
@@ -231,6 +315,44 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 			return applyStatFunctions(StatEnum.OFF_HAND_POWER, stat, calculationTypes);
 		}
 		return new AdditionStat(StatEnum.MAGICAL_ATTACK, 0, owner);
+	}
+
+	/**
+	 * @return True if an absolute stat set replaces the weapon damage.
+	 */
+	public boolean hasAbsoluteWeaponDamage() {
+		return getStat(StatEnum.MIN_DAMAGES, 0).isAbsolute();
+	}
+
+	public OptionalInt rollAbsoluteWeaponDamage() {
+		Stat2 minDamage = getStat(StatEnum.MIN_DAMAGES, 0);
+		if (!minDamage.isAbsolute())
+			return OptionalInt.empty();
+		int min = minDamage.getCurrent();
+		return OptionalInt.of(Rnd.get(min, getAbsoluteMaxDamage(min)));
+	}
+
+	/**
+	 * @return The attack an absolute stat set gives instead of the weapons, or null if no set replaces the weapon damage. Only the school the set names
+	 *         gets it, and the weapon, its power shards and all attack modifiers are left out. The off hand contributes no damage.
+	 */
+	private Stat2 getAbsoluteAttack(StatEnum stat, boolean mainHand, Set<CalculationType> calculationTypes) {
+		Stat2 minDamage = getStat(StatEnum.MIN_DAMAGES, 0);
+		if (!minDamage.isAbsolute())
+			return null;
+		int damage = 0;
+		if (mainHand && owner.getAttackType().isMagical() == (stat == StatEnum.MAGICAL_ATTACK)) {
+			int min = minDamage.getCurrent();
+			int max = getAbsoluteMaxDamage(min);
+			damage = calculationTypes.contains(CalculationType.DISPLAY) ? (min + max) / 2 : Rnd.get(min, max);
+		}
+		Stat2 attack = new AdditionStat(stat, damage, owner);
+		attack.setAbsolute(true);
+		return attack;
+	}
+
+	private int getAbsoluteMaxDamage(int min) {
+		return Math.max(min, getStat(StatEnum.MAX_DAMAGES, 0).getCurrent());
 	}
 
 	@Override
