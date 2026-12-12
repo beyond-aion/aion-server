@@ -1,7 +1,6 @@
 package admincommands;
 
 import java.util.Arrays;
-import java.util.List;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -9,11 +8,8 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.npcFaction.ENpcFactionQuestState;
 import com.aionemu.gameserver.model.gameobjects.player.npcFaction.NpcFaction;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
-import com.aionemu.gameserver.model.templates.quest.FinishedQuestCond;
-import com.aionemu.gameserver.model.templates.quest.XMLStartCondition;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_COMPLETED_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
@@ -124,7 +120,7 @@ public class Quest extends AdminCommand {
 		qs.setStatus(QuestStatus.START);
 		qs.setQuestVar(0);
 		qs.setRewardGroup(null);
-		PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(target, SM_QUEST_ACTION.update(qs));
 		sendInfo(admin, "Reset " + ChatUtil.quest(questId) + " for " + name(target) + ".");
 	}
 
@@ -143,23 +139,9 @@ public class Quest extends AdminCommand {
 		} else if (qs != null && qs.getStatus() == QuestStatus.COMPLETE && !qs.canRepeat()) {
 			sendInfo(admin, "Quest is already completed.");
 		} else {
-			StringBuilder sb = new StringBuilder();
-			List<XMLStartCondition> preconditions = template.getXMLStartConditions();
-			if (preconditions != null) {
-				for (XMLStartCondition condition : preconditions) {
-					List<FinishedQuestCond> finisheds = condition.getFinishedPreconditions();
-					if (finisheds != null) {
-						for (FinishedQuestCond fcondition : finisheds) {
-							QuestState qs1 = target.getQuestStateList().getQuestState(fcondition.getQuestId());
-							if (qs1 == null || qs1.getStatus() != QuestStatus.COMPLETE) {
-								sb.append("\n\t" + ChatUtil.quest(fcondition.getQuestId()));
-							}
-						}
-					}
-				}
-			}
-			sendInfo(admin,
-				"Quest not started. " + (sb.length() > 0 ? "These quest(s) must be completed first:" + sb.toString() : "Some preconditions failed."));
+			StringBuilder denialReason = new StringBuilder();
+			QuestService.checkStartConditions(target, questId, false, 0, false, false, false, denialReason::append);
+			sendInfo(admin, "Quest not started" + (denialReason.isEmpty() ? "." : ", " + target.getName() + " fails: " + denialReason));
 		}
 	}
 
@@ -202,10 +184,9 @@ public class Quest extends AdminCommand {
 		if (qs.getStatus() == QuestStatus.COMPLETE)
 			QuestEngine.getInstance().sendCompletedQuests(target); // rewrite completed quest list
 		else
-			PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(ActionType.ABANDON, qs));
+			PacketSendUtility.sendPacket(target, SM_QUEST_ACTION.abandon(qs.getQuestId()));
 		target.getController().updateNearbyQuests();
-		if (!admin.equals(target))
-			sendInfo(admin, "Deleted " + ChatUtil.quest(questId) + " for " + name(target) + ".");
+		sendInfo(admin, "Deleted " + ChatUtil.quest(questId) + " (was " + qs.getStatus() + ") for " + name(target) + ".");
 	}
 
 	private void showQuestStatus(Player admin, Player target, int questId) {
@@ -223,8 +204,11 @@ public class Quest extends AdminCommand {
 			for (int i = 0; i <= 5; i++)
 				sb.append(" " + qs.getQuestVarById(i));
 			sb.append(", encoded [" + qs.getQuestVars().getQuestVars() + "]");
-			sb.append("\n\tQuest flags: " + (qs.getFlags() & 0x3F) + " " + qs.getStepGroup()); // needs rework when flags are implemented like vars
+			sb.append("\n\tQuest flags: " + qs.getFlagValue() + ", step group: " + qs.getStepGroup());
 			sb.append(", encoded [" + qs.getFlags() + "]");
+			sb.append("\n\tComplete count: " + qs.getCompleteCount() + ", reward group: " + qs.getRewardGroup());
+			int timerQuestId = target.getController().getQuestTimers().getVisibleQuestId();
+			sb.append("\n\tQuest timer: " + (timerQuestId == 0 ? "none" : "running for " + ChatUtil.quest(timerQuestId)));
 		}
 		sendInfo(admin, sb.toString());
 	}
@@ -235,13 +219,13 @@ public class Quest extends AdminCommand {
 			return;
 		}
 		QuestState qs = target.getQuestStateList().getQuestState(questId);
-		ActionType actionType;
+		boolean addToJournal;
 		if (qs == null) { // player doesn't have that quest
-			actionType = ActionType.ADD;
+			addToJournal = true;
 			qs = new QuestState(questId, status);
 			target.getQuestStateList().addQuest(questId, qs);
 		} else {
-			actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
+			addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 			qs.setStatus(status);
 		}
 		if (status == QuestStatus.COMPLETE) {
@@ -255,10 +239,10 @@ public class Quest extends AdminCommand {
 			else
 				qs.setQuestVarById(varNum, var);
 		}
-		if (actionType == ActionType.ADD && status == QuestStatus.COMPLETE)
+		if (addToJournal && status == QuestStatus.COMPLETE)
 			PacketSendUtility.sendPacket(target, new SM_QUEST_COMPLETED_LIST(1, Arrays.asList(qs)));
 		else
-			PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(actionType, qs));
+			PacketSendUtility.sendPacket(target, addToJournal ? SM_QUEST_ACTION.add(qs) : SM_QUEST_ACTION.update(qs));
 		target.getController().updateNearbyQuests();
 		sendInfo(admin, "Set quest status of " + ChatUtil.quest(questId) + " for " + name(target) + ".");
 	}
@@ -274,7 +258,7 @@ public class Quest extends AdminCommand {
 			return;
 		}
 		qs.setFlags(flags);
-		PacketSendUtility.sendPacket(target, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(target, SM_QUEST_ACTION.update(qs));
 		sendInfo(admin, "Set " + name(target) + "'s quest flags to " + flags + ".");
 	}
 

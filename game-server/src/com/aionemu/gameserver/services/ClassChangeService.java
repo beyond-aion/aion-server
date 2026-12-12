@@ -10,7 +10,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ACTION_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAYER_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -39,13 +38,13 @@ public class ClassChangeService {
 		if (qs == null) {
 			qs = new QuestState(questId, QuestStatus.COMPLETE);
 			player.getQuestStateList().addQuest(questId, qs);
-			PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.ADD, qs));
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.add(qs));
 		} else {
 			qs.setStatus(QuestStatus.COMPLETE);
 		}
 		qs.setQuestVar(0);
 		qs.setRewardGroup(0);
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 	}
 
 	public static boolean setClass(Player player, PlayerClass newClass) {

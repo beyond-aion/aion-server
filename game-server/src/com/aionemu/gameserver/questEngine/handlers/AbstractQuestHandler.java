@@ -24,7 +24,6 @@ import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestActionType;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -111,6 +110,14 @@ public abstract class AbstractQuestHandler {
 				return true;
 		}
 		return false;
+	}
+
+	/**
+	 * @return True if this quest expects the player to interact with the given npc in its current state. Handlers which can't tell answer true, so
+	 *         they keep behaving as before.
+	 */
+	public boolean isWaitingForInteractionWith(Player player, int npcId) {
+		return true;
 	}
 
 	/**
@@ -297,7 +304,7 @@ public abstract class AbstractQuestHandler {
 	public void updateQuestStatus(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		if (qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.REWARD)
 			player.getController().updateNearbyQuests();
 	}
@@ -441,10 +448,8 @@ public abstract class AbstractQuestHandler {
 							npcHasActiveQuest = true; // TODO correct way to make sure that active quest can be continued at this npc
 					}
 				}
-				boolean npcHasNewQuest = false;
 				for (Integer questId : questNpc.getOnQuestStart()) { // all quest IDs that are registered to be started at this npc
 					if (QuestService.checkStartConditions(player, questId, false)) {
-						npcHasNewQuest = true;
 						QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 						for (XMLStartCondition startCondition : template.getXMLStartConditions()) {
 							List<FinishedQuestCond> finishedQuests = startCondition.getFinishedPreconditions();
@@ -461,7 +466,8 @@ public abstract class AbstractQuestHandler {
 						}
 					}
 				}
-				return npcHasActiveQuest || npcHasNewQuest ? sendQuestSelectionDialog(env) : closeDialogWindow(env);
+				// only an ongoing quest keeps the window open, quests the npc merely offers don't
+				return npcHasActiveQuest ? sendQuestSelectionDialog(env) : closeDialogWindow(env);
 			}
 		} else {
 			switch (dialogActionId) {
@@ -995,7 +1001,7 @@ public abstract class AbstractQuestHandler {
 
 		// Check the quests, that have to be done before starting this one and other start conditions, listed in quest_data
 		for (XMLStartCondition cond : template.getXMLStartConditions()) {
-			if (!cond.check(player, false)) {
+			if (!cond.check(player)) {
 				if (qs == null && template.isMission())
 					QuestService.addOrUpdateQuest(player, questId, QuestStatus.LOCKED);
 				return false;
@@ -1061,7 +1067,7 @@ public abstract class AbstractQuestHandler {
 		// Check the quests, that have to be done before starting this one and other start conditions, listed in quest_data
 		missingRequirement = false;
 		for (XMLStartCondition cond : template.getXMLStartConditions()) {
-			if (!cond.check(player, false)) {
+			if (!cond.check(player)) {
 				if (qs != null || !template.isMission()) // fast return if its already locked or no campaign quest
 					return false;
 				else if (hasAnyPreQuestFinished(qsl, cond)) { // recursive check

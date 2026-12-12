@@ -68,7 +68,7 @@ public class CM_QUEST_SHARE extends AionClientPacket {
 			if (!QuestService.checkStartConditions(member, questId, false)) {
 				PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1100003, member.getName())); // You failed to share the quest with %0.
 			} else {
-				PacketSendUtility.sendPacket(member, new SM_QUEST_ACTION(questId, player.getObjectId(), member.isInAlliance()));
+				PacketSendUtility.sendPacket(member, SM_QUEST_ACTION.shareOffer(questId, player.getObjectId(), member.isInAlliance()));
 				PacketSendUtility.sendPacket(player, new SM_SYSTEM_MESSAGE(1100002, member.getName())); // You shared the quest with %0.
 			}
 		}

@@ -77,7 +77,7 @@ public class CapturedDrakanScientistAI extends GeneralNpcAI {
 			synchronized (qs) {
 				if (qs.getQuestVarById(0) != 5) {
 					qs.setQuestVar(qs.getQuestVarById(0) + 1);
-					PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(SM_QUEST_ACTION.ActionType.UPDATE, qs));
+					PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 				}
 			}
 		}

@@ -7,7 +7,6 @@ import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
@@ -30,8 +29,8 @@ public class SetQuestStatusOperation extends QuestOperation {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null) {
 			qs.setStatus(status);
-			PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
-			if (qs.getStatus() == QuestStatus.COMPLETE)
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
+			if (qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.REWARD)
 				player.getController().updateNearbyQuests();
 		}
 	}
