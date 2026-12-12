@@ -59,9 +59,6 @@ public class GoodsList {
 		return limitedItems;
 	}
 
-	/**
-	 * Gets the value of the id property.
-	 */
 	public int getId() {
 		return id;
 	}
@@ -109,9 +106,6 @@ public class GoodsList {
 		@XmlAttribute(name = "buy_limit")
 		private Integer buyLimit;
 
-		/**
-		 * Gets the value of the id property.
-		 */
 		public int getId() {
 			return id;
 		}

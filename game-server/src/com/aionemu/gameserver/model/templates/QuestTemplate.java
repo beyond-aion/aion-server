@@ -130,11 +130,6 @@ public class QuestTemplate implements L10n {
 	@XmlAttribute(name = "data_driven")
 	private boolean dataDriven = false;
 
-	/**
-	 * Gets the value of the collectItems property.
-	 * 
-	 * @return possible object is {@link CollectItems }
-	 */
 	public CollectItems getCollectItems() {
 		return collectItems;
 	}
@@ -191,20 +186,10 @@ public class QuestTemplate implements L10n {
 		return classPermitted == null ? Collections.emptyList() : classPermitted;
 	}
 
-	/**
-	 * Gets the value of the genderPermitted property.
-	 * 
-	 * @return possible object is {@link Gender }
-	 */
 	public Gender getGenderPermitted() {
 		return genderPermitted;
 	}
 
-	/**
-	 * Gets the value of the questWorkItems property.
-	 * 
-	 * @return possible object is {@link QuestWorkItems }
-	 */
 	public QuestWorkItems getQuestWorkItems() {
 		return questWorkItems;
 	}

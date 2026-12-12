@@ -18,20 +18,6 @@ public class InventoryItems {
 	@XmlElement(name = "inventory_item")
 	protected List<InventoryItem> inventoryItems;
 
-	/**
-	 * Gets the value of the inventoryItems property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be
-	 * present inside the JAXB object. This is why there is not a <CODE>set</CODE> method for the collectItem property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getInventoryItem().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link InventoryItem }
-	 */
 	public List<InventoryItem> getInventoryItems() {
 		if (inventoryItems == null) {
 			return Collections.emptyList();

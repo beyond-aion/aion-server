@@ -37,16 +37,10 @@ public class CraftItem extends CraftReward {
 	@XmlAttribute(name = "maxLevel", required = true)
 	private int maxLevel;
 
-	/**
-	 * Gets the value of the minLevel property.
-	 */
 	public int getMinLevel() {
 		return minLevel;
 	}
 
-	/**
-	 * Gets the value of the maxLevel property.
-	 */
 	public int getMaxLevel() {
 		return maxLevel;
 	}

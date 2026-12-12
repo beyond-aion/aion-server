@@ -27,11 +27,6 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	@XmlAttribute
 	protected PlaceArea area;
 
-	/**
-	 * Gets the value of the useDays property.
-	 * 
-	 * @return null if not restricted
-	 */
 	public int getUseDays() {
 		if (useDays == null)
 			return 0;

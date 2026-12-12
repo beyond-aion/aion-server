@@ -52,11 +52,6 @@ public class GatherableTemplate extends VisibleObjectTemplate {
 	@XmlAttribute
 	protected int eraseValue;
 
-	/**
-	 * Gets the value of the materials property.
-	 * 
-	 * @return possible object is {@link Materials }
-	 */
 	public Materials getMaterials() {
 		return materials;
 	}
@@ -65,82 +60,39 @@ public class GatherableTemplate extends VisibleObjectTemplate {
 		return exmaterials;
 	}
 
-	/**
-	 * Gets the value of the id property.
-	 */
 	@Override
 	public int getTemplateId() {
 		return id;
 	}
 
-	/**
-	 * Gets the value of the aerialAdj property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getAerialAdj() {
 		return aerialAdj;
 	}
 
-	/**
-	 * Gets the value of the failureAdj property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getFailureAdj() {
 		return failureAdj;
 	}
 
-	/**
-	 * Gets the value of the successAdj property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getSuccessAdj() {
 		return successAdj;
 	}
 
-	/**
-	 * Gets the value of the harvestSkill property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getHarvestSkill() {
 		return harvestSkill;
 	}
 
-	/**
-	 * Gets the value of the skillLevel property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getSkillLevel() {
 		return skillLevel;
 	}
 
-	/**
-	 * Gets the value of the harvestCount property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getHarvestCount() {
 		return harvestCount;
 	}
 
-	/**
-	 * Gets the value of the sourceType property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
 	public String getSourceType() {
 		return sourceType;
 	}
 
-	/**
-	 * Gets the value of the name property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
 	@Override
 	public String getName() {
 		return name;

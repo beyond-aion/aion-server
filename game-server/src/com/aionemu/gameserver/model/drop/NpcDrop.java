@@ -29,9 +29,6 @@ public class NpcDrop {
 		return dropGroup;
 	}
 
-	/**
-	 * Gets the value of the npcId property.
-	 */
 	public int getNpcId() {
 		return npcId;
 	}

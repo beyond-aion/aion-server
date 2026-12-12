@@ -23,11 +23,6 @@ public class Material implements Comparable<Material>, L10n {
 	@XmlAttribute
 	protected int rate;
 
-	/**
-	 * Gets the value of the name property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
 	public String getName() {
 		return name;
 	}
@@ -36,21 +31,11 @@ public class Material implements Comparable<Material>, L10n {
 		return itemid;
 	}
 
-	/**
-	 * Gets the value of the nameid property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	@Override
 	public int getL10nId() {
 		return nameid;
 	}
 
-	/**
-	 * Gets the value of the rate property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getRate() {
 		return rate;
 	}

@@ -51,20 +51,6 @@ public class RecipeTemplate implements L10n {
 	@XmlAttribute
 	protected int id;
 
-	/**
-	 * Gets the value of the component property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be
-	 * present inside the JAXB object. This is why there is not a <CODE>set</CODE> method for the component property.
-	 * </p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getComponent().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Component}
-	 */
 	public List<ComponentsData> getComponents() {
 		return componentsData == null ? Collections.<ComponentsData> emptyList() : componentsData;
 	}
@@ -83,65 +69,30 @@ public class RecipeTemplate implements L10n {
 		return comboproduct.size();
 	}
 
-	/**
-	 * Gets the value of the quantity property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getQuantity() {
 		return quantity;
 	}
 
-	/**
-	 * Gets the value of the productid property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getProductId() {
 		return productid;
 	}
 
-	/**
-	 * Gets the value of the autolearn property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getAutoLearn() {
 		return autolearn;
 	}
 
-	/**
-	 * Gets the value of the dp property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getDp() {
 		return dp;
 	}
 
-	/**
-	 * Gets the value of the skillpoint property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getSkillpoint() {
 		return skillpoint;
 	}
 
-	/**
-	 * Gets the value of the race property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
 	public Race getRace() {
 		return race;
 	}
 
-	/**
-	 * Gets the value of the skillid property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getSkillId() {
 		return skillid;
 	}
@@ -150,11 +101,6 @@ public class RecipeTemplate implements L10n {
 		return skillid == PlayerSkillEntry.MORPH_SKILL_ID;
 	}
 
-	/**
-	 * Gets the value of the itemid property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getItemId() {
 		return itemid;
 	}
@@ -164,11 +110,6 @@ public class RecipeTemplate implements L10n {
 		return nameid;
 	}
 
-	/**
-	 * Gets the value of the id property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getId() {
 		return id;
 	}

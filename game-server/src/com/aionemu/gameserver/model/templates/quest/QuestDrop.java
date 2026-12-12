@@ -27,29 +27,14 @@ public class QuestDrop {
 	@XmlTransient
 	protected Integer questId;
 
-	/**
-	 * Gets the value of the npcId property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getNpcId() {
 		return npcId;
 	}
 
-	/**
-	 * Gets the value of the itemId property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getItemId() {
 		return itemId;
 	}
 
-	/**
-	 * Gets the value of the chance property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getChance() {
 		if (chance == null)
 			return 100;

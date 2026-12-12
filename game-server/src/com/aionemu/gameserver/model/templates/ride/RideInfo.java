@@ -37,11 +37,6 @@ public class RideInfo {
 	@XmlAttribute(required = true)
 	protected int id;
 
-	/**
-	 * Gets the value of the bounds property.
-	 * 
-	 * @return possible object is {@link Bounds }
-	 */
 	public Bounds getBounds() {
 		return bounds;
 	}

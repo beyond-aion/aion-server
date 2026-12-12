@@ -32,9 +32,6 @@ public class CraftRecipe extends CraftReward {
 	@XmlAttribute(name = "level", required = true)
 	private int level;
 
-	/**
-	 * Gets the value of the level property.
-	 */
 	public int getLevel() {
 		return level;
 	}

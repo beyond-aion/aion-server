@@ -16,9 +16,6 @@ public class Materials {
 
 	protected List<Material> material;
 
-	/**
-	 * Gets the value of the material property.
-	 */
 	public List<Material> getMaterial() {
 		if (material == null) {
 			material = new ArrayList<>();

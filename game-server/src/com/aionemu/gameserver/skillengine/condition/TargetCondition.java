@@ -23,11 +23,6 @@ public class TargetCondition extends Condition {
 	@XmlAttribute(required = true)
 	protected TargetAttribute value;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link TargetAttribute }
-	 */
 	public TargetAttribute getValue() {
 		return value;
 	}
