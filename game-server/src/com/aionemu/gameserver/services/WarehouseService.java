@@ -134,22 +134,22 @@ public class WarehouseService {
 
 			while (index + 10 < itemsSize) {
 				PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_INFO(items.subList(index, index + 10), StorageType.REGULAR_WAREHOUSE.getId(), whSize,
-					firstPacket, player));
+					firstPacket));
 				index += 10;
 				firstPacket = false;
 			}
 			PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_INFO(items.subList(index, itemsSize), StorageType.REGULAR_WAREHOUSE.getId(), whSize,
-				firstPacket, player));
+				firstPacket));
 		}
 
-		PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_INFO(null, StorageType.REGULAR_WAREHOUSE.getId(), whSize, false, player));
+		PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_INFO(null, StorageType.REGULAR_WAREHOUSE.getId(), whSize, false));
 
 		if (sendAccountWh) {
 			// account warehouse
 			PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_INFO(player.getStorage(StorageType.ACCOUNT_WAREHOUSE.getId()).getItemsWithKinah(),
-				StorageType.ACCOUNT_WAREHOUSE.getId(), 0, true, player));
+				StorageType.ACCOUNT_WAREHOUSE.getId(), 0, true));
 		}
 
-		PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_INFO(null, StorageType.ACCOUNT_WAREHOUSE.getId(), 0, false, player));
+		PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_INFO(null, StorageType.ACCOUNT_WAREHOUSE.getId(), 0, false));
 	}
 }

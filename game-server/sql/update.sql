@@ -22,3 +22,6 @@ CREATE TABLE IF NOT EXISTS `player_studio_scripts` (
   PRIMARY KEY (`player_id`,`script_id`),
   CONSTRAINT `player_studio_scripts_player_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `house_bids`
+	ADD COLUMN `step` bigint NOT NULL DEFAULT '100000' AFTER `bid`;

@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
@@ -14,13 +13,11 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
  */
 public class SM_VIEW_PLAYER_DETAILS extends AionServerPacket {
 
-	private List<Item> items;
-	private int itemSize;
-	private int targetObjId;
-	private Player player;
+	private final List<Item> items;
+	private final int itemSize;
+	private final int targetObjId;
 
 	public SM_VIEW_PLAYER_DETAILS(List<Item> items, Player player) {
-		this.player = player;
 		this.targetObjId = player.getObjectId();
 		this.items = items;
 		this.itemSize = items.size();
@@ -28,7 +25,6 @@ public class SM_VIEW_PLAYER_DETAILS extends AionServerPacket {
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-
 		writeD(targetObjId);
 		writeC(11);
 		writeH(itemSize);
@@ -38,13 +34,9 @@ public class SM_VIEW_PLAYER_DETAILS extends AionServerPacket {
 	}
 
 	private void writeItemInfo(Item item) {
-		ItemTemplate template = item.getItemTemplate();
-
 		writeD(0);
-		writeD(template.getTemplateId());
-		writeS(template.getL10n());
-
-		ItemInfoBlob itemInfoBlob = ItemInfoBlob.getFullBlob(player, item);
-		itemInfoBlob.writeMe(getBuf());
+		writeD(item.getItemId());
+		writeS(item.getL10n());
+		ItemInfoBlob.getFullBlob(item).writeMe(getBuf());
 	}
 }
