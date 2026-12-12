@@ -201,8 +201,6 @@ public class GameServerInfo {
 	}
 
 	/**
-	 * Get Account object from account on GameServer list.
-	 * 
 	 * @return Account object if account is on this game server or null.
 	 */
 	public final Account getAccountFromGameServer(int accountId) {

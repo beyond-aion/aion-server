@@ -87,8 +87,6 @@ public enum PlayerClass implements L10n {
 	}
 
 	/**
-	 * Returns <code>PlayerClass</code> object correlating with given classId.
-	 * 
 	 * @param classId
 	 *          - id of player class
 	 * @return PlayerClass that matches the given classId. If there isn't one, {@link IllegalArgumentException} is being thrown.

@@ -109,9 +109,7 @@ public class GameServerTable {
 	}
 
 	/**
-	 * Returns GameSererInfo object for given gameserverId.
-	 * 
-	 * @return GameSererInfo object for given gameserverId.
+	 * @return GameServerInfo object for given gameserverId.
 	 */
 	public static GameServerInfo getGameServerInfo(byte gameServerId) {
 		return gameservers.get(gameServerId);

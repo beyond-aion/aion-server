@@ -272,8 +272,6 @@ public class Player extends Creature {
 	}
 
 	/**
-	 * Get connection of this player.
-	 * 
 	 * @return AionConnection of this player.
 	 */
 	public AionConnection getClientConnection() {

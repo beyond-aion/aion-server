@@ -94,8 +94,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns account name
-	 * 
 	 * @return account name
 	 */
 	public String getName() {
@@ -113,8 +111,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns password hash
-	 * 
 	 * @return password hash
 	 */
 	public String getPasswordHash() {
@@ -143,8 +139,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns access level of account
-	 * 
 	 * @return access level of account
 	 */
 	public byte getAccessLevel() {
@@ -177,8 +171,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns activation status of account
-	 * 
 	 * @return activation status of account
 	 */
 	public byte getActivated() {
@@ -196,8 +188,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns last server that player visited
-	 * 
 	 * @return last server that player visited
 	 */
 	public byte getLastServer() {
@@ -215,8 +205,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns last ip that player played from
-	 * 
 	 * @return last ip that player played from
 	 */
 	public String getLastIp() {
@@ -234,8 +222,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns last mac that player played from
-	 * 
 	 * @return last mac that player played from
 	 */
 	public String getLastMac() {
@@ -253,8 +239,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns IP that player is forced to use with his account
-	 * 
 	 * @return ip that player is forced to use with his account
 	 */
 	public String getIpForce() {
@@ -294,8 +278,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns true if players name and password has are equals
-	 * 
 	 * @param o
 	 *          another player to check
 	 * @return true if names and password hash matches
@@ -322,8 +304,6 @@ public class Account {
 	}
 
 	/**
-	 * Returns player hashcode.
-	 * 
 	 * @return player hashcode
 	 */
 	@Override

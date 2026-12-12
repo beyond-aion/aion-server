@@ -30,8 +30,6 @@ public class Announcement {
 	}
 
 	/**
-	 * Return the id of the announcement
-	 * 
 	 * @return int - Announcement's id
 	 */
 	public int getId() {
@@ -39,8 +37,6 @@ public class Announcement {
 	}
 
 	/**
-	 * Return the announcement's text
-	 * 
 	 * @return String - Announcement's text
 	 */
 	public String getAnnounce() {
@@ -86,8 +82,6 @@ public class Announcement {
 	}
 
 	/**
-	 * Return the announcement's delay
-	 * 
 	 * @return int - Announcement's delay
 	 */
 	public int getDelay() {

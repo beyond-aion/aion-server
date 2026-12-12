@@ -113,8 +113,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 	}
 
 	/**
-	 * Returns true if {@link javax.tools.JavaFileObject.Kind#CLASS}
-	 * 
 	 * @param simpleName
 	 *          doesn't matter
 	 * @param kind
@@ -127,8 +125,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 	}
 
 	/**
-	 * Returns bytes of class
-	 * 
 	 * @return bytes of class
 	 */
 	public byte[] getBytes() {

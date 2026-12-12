@@ -49,8 +49,6 @@ public class FriendList implements Iterable<Friend> {
 	}
 
 	/**
-	 * Returns number of friends in list
-	 * 
 	 * @return Num Friends in list
 	 */
 	public int getSize() {
@@ -66,8 +64,6 @@ public class FriendList implements Iterable<Friend> {
 	}
 
 	/**
-	 * Gets the Friend by this name
-	 * 
 	 * @param name
 	 *          Name of friend
 	 * @return Friend matching name

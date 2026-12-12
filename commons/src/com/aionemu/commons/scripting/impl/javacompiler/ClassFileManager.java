@@ -44,8 +44,6 @@ public class ClassFileManager extends ForwardingJavaFileManager<JavaFileManager>
 	}
 
 	/**
-	 * Returns JavaFileObject that will be used to write class data into it by compiler
-	 *
 	 * @param location
 	 *          not used
 	 * @param className
