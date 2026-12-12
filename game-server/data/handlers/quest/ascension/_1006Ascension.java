@@ -86,8 +86,7 @@ public class _1006Ascension extends AbstractQuestHandler {
 								return sendQuestDialog(env, 2034);
 							return false;
 						case SETPRO1:
-							if (player.getInventory().getItemCountByItemId(182200007) == 0)
-								giveQuestItem(env, 182200007, 1);
+							giveQuestItem(env, 182200007, 1);
 							qs.setQuestVar(1);
 							updateQuestStatus(env);
 							TeleportService.teleportTo(player, 210010000, 657f, 1071f, 99.375f, (byte) 72, TeleportAnimation.FADE_OUT_BEAM);

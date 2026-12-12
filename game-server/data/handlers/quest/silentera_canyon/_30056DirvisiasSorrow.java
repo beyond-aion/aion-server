@@ -39,12 +39,7 @@ public class _30056DirvisiasSorrow extends AbstractQuestHandler {
 			if (targetId == 798929) {
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (dialogActionId == QUEST_ACCEPT_1) {
-					if (!giveQuestItem(env, 182209223, 1))
-						return true;
-					return sendQuestStartDialog(env);
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182209223, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 203901) {

@@ -27,11 +27,6 @@ public class QuestOperations {
 	@XmlAttribute
 	protected Boolean override;
 
-	/**
-	 * Gets the value of the override property.
-	 * 
-	 * @return possible object is {@link Boolean }
-	 */
 	public boolean isOverride() {
 		if (override == null) {
 			return true;

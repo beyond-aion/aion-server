@@ -11,9 +11,6 @@ public class AllianceDisbandEvent extends AlwaysTrueTeamEvent {
 
 	private final PlayerAlliance alliance;
 
-	/**
-	 * @param alliance
-	 */
 	public AllianceDisbandEvent(PlayerAlliance alliance) {
 		this.alliance = alliance;
 	}

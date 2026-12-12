@@ -13,10 +13,6 @@ public class ExchangeItem {
 
 	/**
 	 * Used when exchange item != original item
-	 * 
-	 * @param itemObjId
-	 * @param itemCount
-	 * @param item
 	 */
 	public ExchangeItem(int itemObjId, long itemCount, Item item) {
 		this.itemObjId = itemObjId;
@@ -24,39 +20,23 @@ public class ExchangeItem {
 		this.item = item;
 	}
 
-	/**
-	 * @param item
-	 *          the item to set
-	 */
 	public void setItem(Item item) {
 		this.item = item;
 	}
 
-	/**
-	 * @param countToAdd
-	 */
 	public void addCount(long countToAdd) {
 		this.itemCount += countToAdd;
 		this.item.setItemCount(itemCount);
 	}
 
-	/**
-	 * @return the newItem
-	 */
 	public Item getItem() {
 		return item;
 	}
 
-	/**
-	 * @return the itemObjId
-	 */
 	public int getItemObjId() {
 		return itemObjId;
 	}
 
-	/**
-	 * @return the itemCount
-	 */
 	public long getItemCount() {
 		return itemCount;
 	}

@@ -53,7 +53,7 @@ public class ItemActionService {
 				item.setEnchantBonus(Rnd.get(0, item.getItemTemplate().getMaxEnchantBonus()));
 				item.setTuneCount(item.getTuneCount() + 1); // not tuned have count = -1
 				player.getInventory().setPersistentState(PersistentState.UPDATE_REQUIRED);
-				PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item));
+				PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item));
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ITEM_IDENTIFY_SUCCEED(item.getL10n()));
 			}
 

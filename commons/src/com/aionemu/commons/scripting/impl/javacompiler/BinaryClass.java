@@ -46,8 +46,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 
 	/**
 	 * Throws {@link UnsupportedOperationException}
-	 * 
-	 * @return nothing
 	 */
 	@Override
 	public URI toUri() {
@@ -80,8 +78,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 
 	/**
 	 * Throws {@link UnsupportedOperationException}
-	 * 
-	 * @return nothing
 	 */
 	@Override
 	public CharSequence getCharContent(boolean ignoreEncodingErrors) throws IOException {
@@ -90,8 +86,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 
 	/**
 	 * Throws {@link UnsupportedOperationException}
-	 * 
-	 * @return nothing
 	 */
 	@Override
 	public Writer openWriter() throws IOException {
@@ -104,8 +98,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 
 	/**
 	 * Unsupported operation, always returns 0
-	 * 
-	 * @return 0
 	 */
 	@Override
 	public long getLastModified() {
@@ -114,8 +106,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 
 	/**
 	 * Unsupported operation, returns false
-	 * 
-	 * @return false
 	 */
 	@Override
 	public boolean delete() {
@@ -123,8 +113,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 	}
 
 	/**
-	 * Returns true if {@link javax.tools.JavaFileObject.Kind#CLASS}
-	 * 
 	 * @param simpleName
 	 *          doesn't matter
 	 * @param kind
@@ -137,8 +125,6 @@ public class BinaryClass extends SimpleJavaFileObject {
 	}
 
 	/**
-	 * Returns bytes of class
-	 * 
 	 * @return bytes of class
 	 */
 	public byte[] getBytes() {

@@ -69,8 +69,8 @@ public class _1004NeutralizingOdium extends AbstractQuestHandler {
 				switch (dialogActionId) {
 					case USE_OBJECT:
 						if (var == 1) {
-							if (giveQuestItem(env, 182200005, 1))
-								qs.setQuestVarById(0, var + 1);
+							giveQuestItem(env, 182200005, 1);
+							qs.setQuestVarById(0, var + 1);
 						} else if (var == 4) {
 							qs.setQuestVarById(0, var + 1);
 							removeQuestItem(env, 182200005, 1);
@@ -98,8 +98,7 @@ public class _1004NeutralizingOdium extends AbstractQuestHandler {
 						return false;
 					case SETPRO3:
 						if (var == 11) {
-							if (!giveQuestItem(env, 182200006, 1))
-								return true;
+							giveQuestItem(env, 182200006, 1);
 							qs.setQuestVarById(0, 4);
 							updateQuestStatus(env);
 							removeQuestItem(env, 182200006, 1);

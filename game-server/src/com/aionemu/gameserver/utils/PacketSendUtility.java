@@ -79,7 +79,6 @@ public class PacketSendUtility {
 	/**
 	 * Broadcasts a packet to all players, that the given player knows.
 	 *
-	 * @param player
 	 * @param packet
 	 *          ServerPacket that will be broadcast
 	 * @param toSelf
@@ -138,7 +137,6 @@ public class PacketSendUtility {
 	/**
 	 * Broadcasts a packet to all players that the given object knows and matches the filter.
 	 *
-	 * @param object
 	 * @param packet
 	 *          ServerPacket to be broadcast
 	 * @param toSelf

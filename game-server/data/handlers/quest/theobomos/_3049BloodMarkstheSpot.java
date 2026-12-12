@@ -42,7 +42,8 @@ public class _3049BloodMarkstheSpot extends AbstractQuestHandler {
 				}
 			} else if (targetId == 730149) {
 				env.getVisibleObject().getController().deleteAndScheduleRespawn();
-				return giveQuestItem(env, 182208034, 1);
+				giveQuestItem(env, 182208034, 1);
+				return true;
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 798211) {

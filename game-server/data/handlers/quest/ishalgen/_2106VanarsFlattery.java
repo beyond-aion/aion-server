@@ -39,10 +39,7 @@ public class _2106VanarsFlattery extends AbstractQuestHandler {
 					case ASK_QUEST_ACCEPT:
 						return sendQuestDialog(env, 4);
 					case QUEST_ACCEPT_1:
-						if (giveQuestItem(env, 182203106, 1)) {
-							return sendQuestStartDialog(env);
-						}
-						return false;
+						return sendQuestStartDialog(env, 182203106, 1);
 					case QUEST_REFUSE_1:
 						return sendQuestDialog(env, 1004);
 					case FINISH_DIALOG:

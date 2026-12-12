@@ -45,23 +45,14 @@ public enum AbyssRankEnum {
 		this.requiredGP = gloryPointsRequired;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}
 
-	/**
-	 * @return the pointsLost
-	 */
 	public int getPointsLost() {
 		return pointsLost;
 	}
 
-	/**
-	 * @return the pointsGained
-	 */
 	public int getPointsGained() {
 		return pointsGained;
 	}

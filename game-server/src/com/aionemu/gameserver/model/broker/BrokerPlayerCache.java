@@ -29,39 +29,22 @@ public class BrokerPlayerCache {
 		brokerListCache = brokerListCache.stream().filter(i -> !i.equals(item)).toList();
 	}
 
-	/**
-	 * @return the brokerMaskCache
-	 */
 	public int getBrokerMaskCache() {
 		return brokerMaskCache;
 	}
 
-	/**
-	 * @param brokerMaskCache
-	 *          the brokerMaskCache to set
-	 */
 	public void setBrokerMaskCache(int brokerMaskCache) {
 		this.brokerMaskCache = brokerMaskCache;
 	}
 
-	/**
-	 * @return the brokerSoftTypeCache
-	 */
 	public byte getBrokerSortTypeCache() {
 		return brokerSoftTypeCache;
 	}
 
-	/**
-	 * @param brokerSoftTypeCache
-	 *          the brokerSoftTypeCache to set
-	 */
 	public void setBrokerSortTypeCache(byte brokerSoftTypeCache) {
 		this.brokerSoftTypeCache = brokerSoftTypeCache;
 	}
 
-	/**
-	 * @return the brokerStartPageCache
-	 */
 	public int getBrokerStartPageCache() {
 		return brokerStartPageCache;
 	}
@@ -76,10 +59,6 @@ public class BrokerPlayerCache {
 		return this.itemList;
 	}
 
-	/**
-	 * @param brokerStartPageCache
-	 *          the brokerStartPageCache to set
-	 */
 	public void setBrokerStartPageCache(int brokerStartPageCache) {
 		this.brokerStartPageCache = brokerStartPageCache;
 	}

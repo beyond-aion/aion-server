@@ -74,11 +74,6 @@ public class NpcSkillTemplate {
 		return maxTime;
 	}
 
-	/**
-	 * Gets the value of the conjunction property.
-	 * 
-	 * @return possible object is {@link ConjunctionType }
-	 */
 	public ConjunctionType getConjunctionType() {
 		return conjunction;
 	}

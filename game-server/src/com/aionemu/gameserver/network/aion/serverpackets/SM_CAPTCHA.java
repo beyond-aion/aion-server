@@ -15,10 +15,6 @@ public class SM_CAPTCHA extends AionServerPacket {
 	private boolean isCorrect;
 	private int banTime;
 
-	/**
-	 * @param count
-	 * @param data
-	 */
 	public SM_CAPTCHA(int count, byte[] data) {
 		this.type = 1;
 		this.count = count;
@@ -26,9 +22,6 @@ public class SM_CAPTCHA extends AionServerPacket {
 		this.data = data;
 	}
 
-	/**
-	 * @param isCorrect
-	 */
 	public SM_CAPTCHA(boolean isCorrect, int banTime) {
 		this.type = 3;
 		this.isCorrect = isCorrect;

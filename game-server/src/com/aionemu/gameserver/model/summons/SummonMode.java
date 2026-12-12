@@ -17,9 +17,6 @@ public enum SummonMode {
 		this.id = id;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}

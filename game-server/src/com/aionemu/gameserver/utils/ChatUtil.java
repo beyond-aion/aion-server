@@ -56,7 +56,6 @@ public class ChatUtil {
 	 * Does not work in public chats. The valid message length is limited. In fact the message limit depends on the length of the internal link
 	 * parameters, the whole link becomes invalid when exceeding x characters.
 	 * 
-	 * @param message
 	 * @param r
 	 *          red component (0-255)
 	 * @param g
@@ -132,8 +131,6 @@ public class ChatUtil {
 	}
 
 	/**
-	 * @param linkName
-	 * @param npcId
 	 * @return The objects spawn point link, based on its ID.
 	 */
 	public static String path(String linkName, int npcId) {

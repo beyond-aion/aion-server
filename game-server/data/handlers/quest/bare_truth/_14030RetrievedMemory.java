@@ -79,8 +79,7 @@ public class _14030RetrievedMemory extends AbstractQuestHandler {
 							TeleportService.teleportTo(player, 210060000, 2012.37f, 438.231f, 126.020f, (byte) 7, TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 1, 2); // 2
 						case SETPRO4:
-							if (!giveQuestItem(env, 182215387, 1))
-								return false;
+							giveQuestItem(env, 182215387, 1);
 							TeleportService.teleportTo(player, WorldMapType.RESHANTA.getId(), 2241f, 2191.5f, 2190.1f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 3, 4); // 4
 					}

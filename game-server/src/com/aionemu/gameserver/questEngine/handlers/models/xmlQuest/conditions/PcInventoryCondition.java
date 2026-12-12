@@ -20,16 +20,10 @@ public class PcInventoryCondition extends QuestCondition {
 	@XmlAttribute(required = true)
 	protected long count;
 
-	/**
-	 * Gets the value of the itemId property.
-	 */
 	public int getItemId() {
 		return itemId;
 	}
 
-	/**
-	 * Gets the value of the count property.
-	 */
 	public long getCount() {
 		return count;
 	}

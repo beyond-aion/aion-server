@@ -200,8 +200,6 @@ public class ArtifactAI extends NpcAI {
 
 		/**
 		 *
-		 * @param artifact
-		 * @param activator
 		 * @param skill used by this artifact
 		 */
 		private ArtifactUseSkill(ArtifactLocation artifact, Player activator, SkillTemplate skill) {

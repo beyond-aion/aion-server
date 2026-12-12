@@ -21,11 +21,6 @@ public abstract class QuestCondition {
 	@XmlAttribute(required = true)
 	protected ConditionOperation op;
 
-	/**
-	 * Gets the value of the op property.
-	 * 
-	 * @return possible object is {@link ConditionOperation }
-	 */
 	public ConditionOperation getOp() {
 		return op;
 	}

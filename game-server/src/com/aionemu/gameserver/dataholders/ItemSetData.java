@@ -40,18 +40,10 @@ public class ItemSetData {
 		itemsetList = null;
 	}
 
-	/**
-	 * @param itemSetId
-	 * @return
-	 */
 	public ItemSetTemplate getItemSetTemplate(int itemSetId) {
 		return sets.get(itemSetId);
 	}
 
-	/**
-	 * @param itemId
-	 * @return
-	 */
 	public ItemSetTemplate getItemSetTemplateByItemId(int itemId) {
 		return setItems.get(itemId);
 	}

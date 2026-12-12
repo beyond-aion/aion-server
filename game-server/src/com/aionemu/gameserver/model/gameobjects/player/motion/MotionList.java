@@ -20,25 +20,16 @@ public class MotionList {
 	private Map<MotionType, Motion> activeMotions;
 	private Map<Integer, Motion> motions;
 
-	/**
-	 * @param owner
-	 */
 	public MotionList(Player owner) {
 		this.owner = owner;
 	}
 
-	/**
-	 * @return the activeMotions
-	 */
 	public Map<MotionType, Motion> getActiveMotions() {
 		if (activeMotions == null)
 			return Collections.emptyMap();
 		return activeMotions;
 	}
 
-	/**
-	 * @return the motions
-	 */
 	public Map<Integer, Motion> getMotions() {
 		if (motions == null)
 			return Collections.emptyMap();

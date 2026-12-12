@@ -231,7 +231,6 @@ public enum WorldMapType {
 	/**
 	 * @param id
 	 *          of world
-	 * @return WorldMapType
 	 */
 	public static WorldMapType getWorld(int id) {
 		for (WorldMapType type : values()) {

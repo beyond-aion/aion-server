@@ -73,8 +73,6 @@ public class IDFactory {
 	}
 
 	/**
-	 * Returns next free id.
-	 *
 	 * @return next free id
 	 * @throws IDFactoryError
 	 *           if there is no free id's

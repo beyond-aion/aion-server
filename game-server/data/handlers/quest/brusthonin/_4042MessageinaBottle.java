@@ -47,7 +47,8 @@ public class _4042MessageinaBottle extends AbstractQuestHandler {
 					return closeDialogWindow(env);
 				}
 			} else if (targetId == 730150) {
-				return giveQuestItem(env, 182209024, 1);
+				giveQuestItem(env, 182209024, 1);
+				return true;
 			}
 		}
 
@@ -57,8 +58,7 @@ public class _4042MessageinaBottle extends AbstractQuestHandler {
 					if (env.getDialogActionId() == QUEST_SELECT)
 						return sendQuestDialog(env, 1352);
 					else if (env.getDialogActionId() == SETPRO1) {
-						if (!giveQuestItem(env, 182209025, 1))
-							return true;
+						giveQuestItem(env, 182209025, 1);
 						removeQuestItem(env, 182209024, 1);
 						qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 						updateQuestStatus(env);

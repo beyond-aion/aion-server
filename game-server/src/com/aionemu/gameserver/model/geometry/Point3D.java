@@ -80,8 +80,6 @@ public class Point3D implements Cloneable, Serializable {
 	}
 
 	/**
-	 * Returns x coord
-	 * 
 	 * @return x coord
 	 */
 	public float getX() {
@@ -99,8 +97,6 @@ public class Point3D implements Cloneable, Serializable {
 	}
 
 	/**
-	 * Returns y coord of this point
-	 * 
 	 * @return y coord
 	 */
 	public float getY() {
@@ -118,8 +114,6 @@ public class Point3D implements Cloneable, Serializable {
 	}
 
 	/**
-	 * Returns z coord of this point
-	 * 
 	 * @return z coord
 	 */
 	public float getZ() {
@@ -164,8 +158,6 @@ public class Point3D implements Cloneable, Serializable {
 	 * result = 31 * result + z;
 	 * return result;
 	 * </pre>
-	 * 
-	 * @return hashcode
 	 */
 	@Override
 	public int hashCode() {

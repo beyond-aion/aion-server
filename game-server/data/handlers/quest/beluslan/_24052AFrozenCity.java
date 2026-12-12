@@ -77,9 +77,9 @@ public class _24052AFrozenCity extends AbstractQuestHandler {
 					playQuestMovie(env, 242);
 					break;
 				case SELECT1_2:
-					if (var == 0 && player.getInventory().getItemCountByItemId(182215378) != 1) {
-						if (giveQuestItem(env, 182215378, 1))
-							return sendQuestDialog(env, 1097);
+					if (var == 0) {
+						giveQuestItem(env, 182215378, 1);
+						return sendQuestDialog(env, 1097);
 					}
 					return false;
 				case SETPRO1:

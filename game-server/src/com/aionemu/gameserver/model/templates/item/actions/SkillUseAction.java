@@ -34,16 +34,10 @@ public class SkillUseAction extends AbstractItemAction {
 	@XmlAttribute(required = false)
 	private int mapid;
 
-	/**
-	 * Gets the value of the skillid property.
-	 */
 	public int getSkillId() {
 		return skillid;
 	}
 
-	/**
-	 * Gets the value of the level property.
-	 */
 	public int getLevel() {
 		return level;
 	}

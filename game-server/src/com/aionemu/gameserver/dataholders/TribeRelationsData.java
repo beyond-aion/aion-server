@@ -48,11 +48,6 @@ public class TribeRelationsData {
 			|| tribe2.getAggro().contains(tribeName1);
 	}
 
-	/**
-	 * @param tribeName1
-	 * @param tribeName2
-	 * @return
-	 */
 	public boolean isSupportRelation(TribeClass tribeName1, TribeClass tribeName2) {
 		Tribe tribe1 = tribeNameMap.get(tribeName1);
 		Tribe tribe2 = tribeNameMap.get(tribeName2);
@@ -62,11 +57,6 @@ public class TribeRelationsData {
 			|| tribe2.getSupport().contains(tribe1.getBase()) || tribe2.getSupport().contains(tribeName1);
 	}
 
-	/**
-	 * @param tribeName1
-	 * @param tribeName2
-	 * @return
-	 */
 	public boolean isFriendlyRelation(TribeClass tribeName1, TribeClass tribeName2) {
 		Tribe tribe1 = tribeNameMap.get(tribeName1);
 		Tribe tribe2 = tribeNameMap.get(tribeName2);
@@ -76,11 +66,6 @@ public class TribeRelationsData {
 			|| tribe2.getFriend().contains(tribeName1);
 	}
 
-	/**
-	 * @param tribeName1
-	 * @param tribeName2
-	 * @return
-	 */
 	public boolean isNeutralRelation(TribeClass tribeName1, TribeClass tribeName2) {
 		Tribe tribe1 = tribeNameMap.get(tribeName1);
 		Tribe tribe2 = tribeNameMap.get(tribeName2);
@@ -90,11 +75,6 @@ public class TribeRelationsData {
 			|| tribe2.getNeutral().contains(tribe1.getBase()) || tribe2.getNeutral().contains(tribeName1);
 	}
 
-	/**
-	 * @param tribeName1
-	 * @param tribeName2
-	 * @return
-	 */
 	public boolean isNoneRelation(TribeClass tribeName1, TribeClass tribeName2) {
 		Tribe tribe1 = tribeNameMap.get(tribeName1);
 		Tribe tribe2 = tribeNameMap.get(tribeName2);
@@ -104,11 +84,6 @@ public class TribeRelationsData {
 			|| tribe2.getNone().contains(tribeName1);
 	}
 
-	/**
-	 * @param tribeName1
-	 * @param tribeName2
-	 * @return
-	 */
 	public boolean isHostileRelation(TribeClass tribeName1, TribeClass tribeName2) {
 		Tribe tribe1 = tribeNameMap.get(tribeName1);
 		Tribe tribe2 = tribeNameMap.get(tribeName2);

@@ -97,86 +97,50 @@ public abstract class EffectTemplate {
 	@XmlAttribute(name = "max_damage_delta")
 	protected int maxDamageDelta;
 
-	/**
-	 * @return the value
-	 */
 	public int getValue() {
 		return value;
 	}
 
-	/**
-	 * @return the delta
-	 */
 	public int getDelta() {
 		return delta;
 	}
 
-	/**
-	 * @return the duration2
-	 */
 	public int getDuration2() {
 		return duration2;
 	}
 
-	/**
-	 * @return the duration1
-	 */
 	public int getDuration1() {
 		return duration1;
 	}
 
-	/**
-	 * @return the randomtime
-	 */
 	public int getRandomTime() {
 		return randomTime;
 	}
 
-	/**
-	 * @return the modifiers
-	 */
 	public ActionModifiers getModifiers() {
 		return modifiers;
 	}
 
-	/**
-	 * @return the change
-	 */
 	public List<Change> getChange() {
 		return change;
 	}
 
-	/**
-	 * @return the effectid
-	 */
 	public int getEffectId() {
 		return effectid;
 	}
 
-	/**
-	 * @return the position
-	 */
 	public int getPosition() {
 		return position;
 	}
 
-	/**
-	 * @return the basicLvl
-	 */
 	public int getBasicLvl() {
 		return basicLvl;
 	}
 
-	/**
-	 * @return the element
-	 */
 	public SkillElement getElement() {
 		return element;
 	}
 
-	/**
-	 * @return the preEffectProb
-	 */
 	public int getPreEffectProb() {
 		return preEffectProb;
 	}
@@ -193,16 +157,10 @@ public abstract class EffectTemplate {
 		this.noResist = noResist;
 	}
 
-	/**
-	 * @return the critAddDmg1
-	 */
 	public int getCritAddDmg1() {
 		return critAddDmg1;
 	}
 
-	/**
-	 * @return the critAddDmg2
-	 */
 	public int getCritAddDmg2() {
 		return critAddDmg2;
 	}
@@ -238,23 +196,14 @@ public abstract class EffectTemplate {
 		return null;
 	}
 
-	/**
-	 * @return the subEffect
-	 */
 	public SubEffect getSubEffect() {
 		return subEffect;
 	}
 
-	/**
-	 * @return the accMod1
-	 */
 	public int getAccMod1() {
 		return accMod1;
 	}
 
-	/**
-	 * @return the accMod2
-	 */
 	public int getAccMod2() {
 		return accMod2;
 	}
@@ -276,8 +225,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Calculate effect result
-	 *
-	 * @param effect
 	 */
 	public void calculate(Effect effect) {
 		calculate(effect, null, null, element);
@@ -291,10 +238,6 @@ public abstract class EffectTemplate {
 	 * 1) check conditions 2) check preeffect 3) check effectresistrate 4) check noresist 5) decide if its magical or physical effect 6) physical -
 	 * check cannotmiss 7) check magic resist / dodge 8) addsuccess exceptions: buffbind buffsilence buffsleep buffstun randommoveloc recallinstant
 	 * returneffect returnpoint shieldeffect signeteffect summoneffect xpboosteffect
-	 * 
-	 * @param effect
-	 * @param statEnum
-	 * @param spellStatus
 	 */
 	public boolean calculate(Effect effect, StatEnum statEnum, SpellStatus spellStatus, SkillElement element) {
 		if (effect.getSkillTemplate().isPassive()) {
@@ -378,8 +321,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Apply effect to effected
-	 * 
-	 * @param effect
 	 */
 	public abstract void applyEffect(Effect effect);
 
@@ -393,8 +334,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Start effect on effected
-	 * 
-	 * @param effect
 	 */
 	public void startEffect(Effect effect) {
 	}
@@ -410,9 +349,6 @@ public abstract class EffectTemplate {
 		}
 	}
 
-	/**
-	 * @param effect
-	 */
 	public void calculateSubEffect(Effect effect) {
 		if (subEffect == null)
 			return;
@@ -485,16 +421,12 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Do periodic effect on effected
-	 * 
-	 * @param effect
 	 */
 	public void onPeriodicAction(Effect effect) {
 	}
 
 	/**
 	 * End effect on effected
-	 * 
-	 * @param effect
 	 */
 	public void endEffect(Effect effect) {
 	}

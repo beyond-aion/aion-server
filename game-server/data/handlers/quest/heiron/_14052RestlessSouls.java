@@ -101,10 +101,7 @@ public class _14052RestlessSouls extends AbstractQuestHandler {
 					return false;
 				case SETPRO3:
 					if (var == 2) {
-						if (player.getInventory().getItemCountByItemId(182215340) == 0) {
-							if (!giveQuestItem(env, 182215340, 1))
-								return true;
-						}
+						giveQuestItem(env, 182215340, 1);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 						return true;
 					}
@@ -118,10 +115,7 @@ public class _14052RestlessSouls extends AbstractQuestHandler {
 					return false;
 				case SETPRO3:
 					if (var == 2) {
-						if (player.getInventory().getItemCountByItemId(182215341) == 0) {
-							if (!giveQuestItem(env, 182215341, 1))
-								return true;
-						}
+						giveQuestItem(env, 182215341, 1);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 						return true;
 					}
@@ -135,10 +129,7 @@ public class _14052RestlessSouls extends AbstractQuestHandler {
 					return false;
 				case SETPRO3:
 					if (var == 2) {
-						if (player.getInventory().getItemCountByItemId(182215342) == 0) {
-							if (!giveQuestItem(env, 182215342, 1))
-								return true;
-						}
+						giveQuestItem(env, 182215342, 1);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 						return true;
 					}
@@ -152,10 +143,7 @@ public class _14052RestlessSouls extends AbstractQuestHandler {
 					return false;
 				case SETPRO3:
 					if (var == 2) {
-						if (player.getInventory().getItemCountByItemId(182215343) == 0) {
-							if (!giveQuestItem(env, 182215343, 1))
-								return true;
-						}
+						giveQuestItem(env, 182215343, 1);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 						return true;
 					}

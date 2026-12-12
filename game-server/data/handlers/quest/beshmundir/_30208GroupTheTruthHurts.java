@@ -44,8 +44,8 @@ public class _30208GroupTheTruthHurts extends AbstractQuestHandler {
 		if (qs == null || qs.isStartable()) {
 			if (targetId == 798941) {
 				if (env.getDialogActionId() == QUEST_SELECT) {
-					if (giveQuestItem(env, 182209610, 1))
-						return sendQuestDialog(env, 4762);
+					giveQuestItem(env, 182209610, 1);
+					return sendQuestDialog(env, 4762);
 				} else
 					return sendQuestStartDialog(env);
 

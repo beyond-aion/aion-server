@@ -3,12 +3,7 @@ package com.aionemu.gameserver.controllers;
 import static com.aionemu.gameserver.model.DialogAction.*;
 import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,6 +28,7 @@ import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.player.PrivateStore;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureVisualState;
 import com.aionemu.gameserver.model.gameobjects.state.FlyState;
@@ -616,7 +612,9 @@ public class PlayerController extends CreatureController<Player> {
 	public void onDialogSelect(int dialogActionId, int prevDialogId, Player player, int questId, int extendedRewardIndex) {
 		switch (dialogActionId) {
 			case BUY:
-				PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(getOwner().getStore(), player));
+				PrivateStore store = getOwner().getStore();
+				if (store != null && getOwner().getRace() == player.getRace())
+					PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(store, player));
 				break;
 			case QUEST_ACCEPT_1:
 			case QUEST_ACCEPT_SIMPLE:

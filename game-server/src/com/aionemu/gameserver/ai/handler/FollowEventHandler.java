@@ -15,10 +15,6 @@ import com.aionemu.gameserver.utils.PositionUtil;
  */
 public class FollowEventHandler {
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void follow(NpcAI npcAI, Creature creature) {
 		if (npcAI.setStateIfNot(AIState.FOLLOWING)) {
 			npcAI.getOwner().setTarget(creature);
@@ -26,10 +22,6 @@ public class FollowEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void creatureMoved(NpcAI npcAI, Creature creature) {
 		if (npcAI.isInState(AIState.FOLLOWING)) {
 			if (npcAI.getOwner().isTargeting(creature.getObjectId()) && !creature.isDead()) {
@@ -38,9 +30,6 @@ public class FollowEventHandler {
 		}
 	}
 
-	/**
-	 * @param creature
-	 */
 	public static void checkFollowTarget(NpcAI npcAI, Creature creature) {
 		if (!isInRange(npcAI, creature)) {
 			npcAI.onGeneralEvent(AIEventType.TARGET_TOOFAR);
@@ -54,10 +43,6 @@ public class FollowEventHandler {
 		return PositionUtil.isInRange(ai.getOwner(), object, 2, false);
 	}
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void stopFollow(NpcAI npcAI, Creature creature) {
 		if (npcAI.setStateIfNot(AIState.IDLE)) {
 			npcAI.getOwner().setTarget(null);

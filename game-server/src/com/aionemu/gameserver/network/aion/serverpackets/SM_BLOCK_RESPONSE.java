@@ -39,8 +39,6 @@ public class SM_BLOCK_RESPONSE extends AionServerPacket {
 	private String playerName;
 
 	/**
-	 * Constructs a new block request response packet
-	 * 
 	 * @param code
 	 *          Message code to use - see class constants
 	 * @param playerName

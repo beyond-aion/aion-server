@@ -38,7 +38,7 @@ public class CM_TUNE_RESULT extends AionClientPacket {
 				itemToTune.setPendingTuneResult(null);
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ITEM_REIDENTIFY_APPLY_NO());
 			}
-			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, itemToTune));
+			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(itemToTune));
 		}
 	}
 

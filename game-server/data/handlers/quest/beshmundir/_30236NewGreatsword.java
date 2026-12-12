@@ -72,7 +72,8 @@ public class _30236NewGreatsword extends AbstractQuestHandler {
 				case 281419:
 				case 215795:
 					if (QuestService.collectItemCheck(env, true)) {
-						return giveQuestItem(env, 182209634, 1);
+						giveQuestItem(env, 182209634, 1);
+						return true;
 					}
 			}
 		}

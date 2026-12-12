@@ -31,8 +31,6 @@ public class JavaSourceFromString extends SimpleJavaFileObject {
 	}
 
 	/**
-	 * Returns class source code
-	 * 
 	 * @param ignoreEncodingErrors
 	 *          not used
 	 * @return class source code

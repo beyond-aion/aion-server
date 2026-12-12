@@ -143,7 +143,6 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	/**
 	 * Gets the player with the given object id in this world map instance
 	 * 
-	 * @param objId
 	 * @return Player or null if there is no player with this id on the map instance
 	 */
 	public Player getPlayer(int objId) {

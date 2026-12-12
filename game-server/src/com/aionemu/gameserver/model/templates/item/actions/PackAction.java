@@ -104,7 +104,7 @@ public class PackAction extends AbstractItemAction {
 		}
 		targetItem.setPackCount(++packCount);
 		targetItem.setPersistentState(PersistentState.UPDATE_REQUIRED);
-		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, targetItem));
+		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(targetItem));
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_PACK_ITEM_SUCCEED(targetItem.getL10n()));
 	}
 

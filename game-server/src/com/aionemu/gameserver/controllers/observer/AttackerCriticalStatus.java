@@ -20,46 +20,26 @@ public class AttackerCriticalStatus {
 		this.isPercent = isPercent;
 	}
 
-	/**
-	 * @return the count
-	 */
 	public int getCount() {
 		return count;
 	}
 
-	/**
-	 * @param count
-	 *          the count to set
-	 */
 	public void setCount(int count) {
 		this.count = count;
 	}
 
-	/**
-	 * @return the value
-	 */
 	public int getValue() {
 		return value;
 	}
 
-	/**
-	 * @return the isPercent
-	 */
 	public boolean isPercent() {
 		return isPercent;
 	}
 
-	/**
-	 * @return the result
-	 */
 	public boolean isResult() {
 		return result;
 	}
 
-	/**
-	 * @param result
-	 *          the result to set
-	 */
 	public void setResult(boolean result) {
 		this.result = result;
 	}

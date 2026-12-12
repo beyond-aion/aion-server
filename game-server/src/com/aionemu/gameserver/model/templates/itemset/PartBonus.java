@@ -27,9 +27,6 @@ public class PartBonus {
 		return modifiers != null ? modifiers.getModifiers() : null;
 	}
 
-	/**
-	 * @return the count
-	 */
 	public int getCount() {
 		return count;
 	}

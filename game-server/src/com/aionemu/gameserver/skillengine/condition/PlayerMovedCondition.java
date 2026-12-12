@@ -17,9 +17,6 @@ public class PlayerMovedCondition extends Condition {
 	@XmlAttribute(required = true)
 	protected boolean allow;
 
-	/**
-	 * Gets the value of the allow property.
-	 */
 	public boolean isAllow() {
 		return allow;
 	}

@@ -151,10 +151,9 @@ public class _1929ASliverofDarkness extends AbstractQuestHandler {
 							return false;
 						case SELECT5_3:
 							if (var == 98) {
-								if (giveQuestItem(env, getStoneId(player), 1)) {
-									PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 1));
-									return true;
-								}
+								giveQuestItem(env, getStoneId(player), 1);
+								PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 1));
+								return true;
 							}
 							return false;
 						case SELECT6_1_1_1_1:
@@ -269,11 +268,8 @@ public class _1929ASliverofDarkness extends AbstractQuestHandler {
 			case ASSASSIN:
 			case TEMPLAR:
 				return 140000003; // Ferocious Strike III (melee weapon required)
-			case SORCERER:
-			case SPIRIT_MASTER:
-				return 140000004; // Hydro Eruption II
 			default:
-				return 0;
+				return 140000004; // Hydro Eruption II
 		}
 	}
 

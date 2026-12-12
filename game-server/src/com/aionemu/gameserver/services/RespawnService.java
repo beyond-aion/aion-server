@@ -66,7 +66,6 @@ public class RespawnService {
 	 * Schedules respawn of the object. Objects without respawn time (like in instances) or without spawn templates will not respawn. If the object is a
 	 * creature type and there is already a respawn task registered, it will be replaced with this one.
 	 * 
-	 * @param visibleObject
 	 * @return The task, if the respawn task was initiated, else null.
 	 */
 	public static RespawnTask scheduleRespawn(VisibleObject visibleObject) {

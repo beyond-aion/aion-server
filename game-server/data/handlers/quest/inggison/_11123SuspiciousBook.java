@@ -42,7 +42,8 @@ public class _11123SuspiciousBook extends AbstractQuestHandler {
 					return closeDialogWindow(env);
 				}
 			} else if (targetId == 700616) {
-				return giveQuestItem(env, 182206798, 1);
+				giveQuestItem(env, 182206798, 1);
+				return true;
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 798991) {

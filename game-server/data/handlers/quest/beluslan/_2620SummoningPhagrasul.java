@@ -80,12 +80,7 @@ public class _2620SummoningPhagrasul extends AbstractQuestHandler {
 			if (targetId == 204787) {// Chieftain Akagitan
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 4762);
-				else if (dialogActionId == QUEST_ACCEPT_1) {
-					if (!giveQuestItem(env, 182204498, 1))
-						return true;
-					return sendQuestStartDialog(env);
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182204498, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVarById(0);

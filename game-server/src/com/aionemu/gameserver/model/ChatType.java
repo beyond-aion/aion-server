@@ -61,9 +61,6 @@ public enum ChatType {
 			chatTypes.put(ct.getId(), ct);
 	}
 
-	/**
-	 * Constructor client chat type integer representation
-	 */
 	private ChatType(int id) {
 		this(id, false);
 	}
@@ -94,7 +91,6 @@ public enum ChatType {
 	 *
 	 * @param integerValue
 	 *          integer value of chat type
-	 * @return ChatType
 	 * @throws IllegalArgumentException
 	 *           if can't find suitable chat type
 	 */

@@ -79,9 +79,6 @@ public class Mailbox {
 
 	/**
 	 * Get letter with specified letter id
-	 * 
-	 * @param letterObjId
-	 * @return
 	 */
 	public Letter getLetterFromMailbox(int letterObjId) {
 		return mails.get(letterObjId);
@@ -89,8 +86,6 @@ public class Mailbox {
 
 	/**
 	 * Check whether mailbox contains empty letters
-	 * 
-	 * @return
 	 */
 	public boolean haveUnread() {
 		for (Letter letter : mails.values()) {

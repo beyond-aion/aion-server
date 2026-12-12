@@ -93,8 +93,8 @@ public class _11116MunchingMookiePickles extends AbstractQuestHandler {
 					return false;
 				case SET_SUCCEED:
 					if (var == 2) {
-						if (!giveQuestItem(env, 182206792, 1))
-							qs.setQuestVarById(0, var + 1);
+						giveQuestItem(env, 182206792, 1);
+						qs.setQuestVarById(0, var + 1);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

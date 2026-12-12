@@ -52,10 +52,6 @@ public abstract class BufEffect extends EffectTemplate {
 			effected.getLifeStats().synchronizeWithMaxStats();
 	}
 
-	/**
-	 * @param effect
-	 * @return
-	 */
 	protected List<IStatFunction> getModifiers(Effect effect) {
 		int skillId = effect.getSkillId();
 		int skillLvl = effect.getSkillLevel();

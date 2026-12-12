@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
@@ -43,19 +42,15 @@ public class SM_INVENTORY_INFO extends AionServerPacket {
 	}
 
 	private void writeItemInfo(Item item) {
-		ItemTemplate itemTemplate = item.getItemTemplate();
-
 		writeD(item.getObjectId());
-		writeD(itemTemplate.getTemplateId());
-		writeS(itemTemplate.getL10n());
-
-		ItemInfoBlob itemInfoBlob = ItemInfoBlob.getFullBlob(player, item);
-		itemInfoBlob.writeMe(getBuf());
+		writeD(item.getItemId());
+		writeS(item.getL10n());
+		ItemInfoBlob.getFullBlob(item).writeMe(getBuf());
 
 		// invisible -1, visible is a slot
 		writeH((int) (item.getEquipmentSlot() & 0xFFFF));
 
 		// probably a right to equip the item, related to passive skill learn
-		writeC(itemTemplate.isCloth() ? 1 : 0);
+		writeC(item.getItemTemplate().isCloth() ? 1 : 0);
 	}
 }

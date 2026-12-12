@@ -85,8 +85,6 @@ public class ScriptManager {
 	}
 
 	/**
-	 * Returns unmodifiable set with script contexts
-	 * 
 	 * @return unmodifiable set of script contexts
 	 */
 	public synchronized Collection<ScriptContext> getScriptContexts() {

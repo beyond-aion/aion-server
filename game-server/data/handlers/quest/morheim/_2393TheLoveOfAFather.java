@@ -70,13 +70,7 @@ public class _2393TheLoveOfAFather extends AbstractQuestHandler {
 			if (qs == null || qs.isStartable()) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 4762);
-				else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182204162, 1))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182204162, 1);
 			} else if (qs.getStatus() == QuestStatus.REWARD) {
 				if (env.getDialogActionId() == QUEST_SELECT && qs.getStatus() == QuestStatus.REWARD)
 					return sendQuestDialog(env, 2375);

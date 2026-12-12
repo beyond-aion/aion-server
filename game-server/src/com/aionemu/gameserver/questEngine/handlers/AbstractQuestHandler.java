@@ -53,7 +53,6 @@ public abstract class AbstractQuestHandler {
 	protected List<QuestItems> workItems;
 	protected Set<Integer> actionItems;
 
-	/** Create a new AbstractQuestHandler object */
 	protected AbstractQuestHandler(int questId) {
 		this.questId = questId;
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
@@ -525,11 +524,8 @@ public abstract class AbstractQuestHandler {
 		int removeItemId, long removeItemCount) {
 		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
 		if (qs.getQuestVarById(0) == step) {
-			if (giveItemId != 0 && giveItemCount != 0) {
-				if (!giveQuestItem(env, giveItemId, giveItemCount)) {
-					return false;
-				}
-			}
+			if (giveItemId != 0 && giveItemCount != 0)
+				giveQuestItem(env, giveItemId, giveItemCount);
 			removeQuestItem(env, removeItemId, removeItemCount, qs.getStatus());
 			changeQuestStep(env, step, nextStep, reward);
 			if (sameNpc) {
@@ -553,11 +549,8 @@ public abstract class AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs.getQuestVarById(0) == step) {
 			if (QuestService.collectItemCheck(env, true)) {
-				if (giveItemId != 0 && giveItemCount != 0) {
-					if (!giveQuestItem(env, giveItemId, giveItemCount)) {
-						return false;
-					}
-				}
+				if (giveItemId != 0 && giveItemCount != 0)
+					giveQuestItem(env, giveItemId, giveItemCount);
 				changeQuestStep(env, step, nextStep, reward);
 				return sendQuestDialog(env, checkOkId);
 			} else {
@@ -573,11 +566,8 @@ public abstract class AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs.getQuestVarById(0) == step) {
 			if (QuestService.collectItemCheck(env, true)) {
-				if (giveItemId != 0 && giveItemCount != 0) {
-					if (!giveQuestItem(env, giveItemId, giveItemCount)) {
-						return false;
-					}
-				}
+				if (giveItemId != 0 && giveItemCount != 0)
+					giveQuestItem(env, giveItemId, giveItemCount);
 				changeQuestStep(env, step, nextStep, reward);
 				return sendQuestDialog(env, checkOkId);
 			} else
@@ -593,11 +583,8 @@ public abstract class AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs.getQuestVarById(0) == step) {
 			if (checkItemExistence(env, itemId, itemCount, remove)) {
-				if (giveItemId != 0 && giveItemCount != 0) {
-					if (!giveQuestItem(env, giveItemId, giveItemCount)) {
-						return false;
-					}
-				}
+				if (giveItemId != 0 && giveItemCount != 0)
+					giveQuestItem(env, giveItemId, giveItemCount);
 				changeQuestStep(env, step, nextStep, reward);
 				return sendQuestDialog(env, checkOkId);
 			} else {
@@ -629,29 +616,18 @@ public abstract class AbstractQuestHandler {
 	}
 
 	/** Give the quest item to player's inventory */
-	public boolean giveQuestItem(QuestEnv env, int itemId, long itemCount) {
-		return giveQuestItem(env, itemId, itemCount, ItemAddType.QUEST_WORK_ITEM, ItemUpdateType.INC_ITEM_COLLECT);
-	}
-
-	public boolean giveQuestItem(QuestEnv env, int itemId, long itemCount, ItemAddType addType) {
-		return giveQuestItem(env, itemId, itemCount, addType, ItemUpdateType.INC_ITEM_COLLECT);
-	}
-
-	public boolean giveQuestItem(QuestEnv env, int itemId, long itemCount, ItemAddType addType, ItemUpdateType updateType) {
-		Player player = env.getPlayer();
-		ItemTemplate item = DataManager.ITEM_DATA.getItemTemplate(itemId);
+	public void giveQuestItem(QuestEnv env, int itemId, long itemCount) {
 		if (itemId != 0 && itemCount != 0) {
+			Player player = env.getPlayer();
 			long existentItemCount = player.getInventory().getItemCountByItemId(itemId);
 			if (existentItemCount < itemCount) {
 				long itemsToGive = itemCount - existentItemCount; // some quest work items come from multiple quests, don't add again
-				ItemService.addItem(player, itemId, itemsToGive, true, new ItemService.ItemUpdatePredicate(addType, updateType));
-				return true;
+				ItemService.addItem(player, itemId, itemsToGive, true, new ItemService.ItemUpdatePredicate(ItemAddType.QUEST_WORK_ITEM, ItemUpdateType.INC_ITEM_COLLECT));
 			} else {
-				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CAN_NOT_GET_LORE_ITEM((item.getL10n())));
-				return true;
+				ItemTemplate item = DataManager.ITEM_DATA.getItemTemplate(itemId);
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CAN_NOT_GET_LORE_ITEM(item.getL10n()));
 			}
 		}
-		return false;
 	}
 
 	/** Remove the specified count of this quest item from player's inventory */
@@ -911,11 +887,8 @@ public abstract class AbstractQuestHandler {
 			return false;
 		}
 		if (qs.getQuestVarById(varNum) == step) {
-			if (addItemId != 0 && addItemCount != 0) {
-				if (!giveQuestItem(env, addItemId, addItemCount)) {
-					return false;
-				}
-			}
+			if (addItemId != 0 && addItemCount != 0)
+				giveQuestItem(env, addItemId, addItemCount);
 			if (removeItemId != 0 && removeItemCount != 0) {
 				removeQuestItem(env, removeItemId, removeItemCount);
 			}
@@ -975,11 +948,8 @@ public abstract class AbstractQuestHandler {
 					PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, 0, USE_SUCCESS), true);
 					removeQuestItem(env, itemId, 1);
 
-					if (addItemId != 0 && addItemCount != 0) {
-						if (!giveQuestItem(env, addItemId, addItemCount)) {
-							return;
-						}
-					}
+					if (addItemId != 0 && addItemCount != 0)
+						giveQuestItem(env, addItemId, addItemCount);
 					if (movieId != 0) {
 						playQuestMovie(env, movieId);
 					}
@@ -1205,19 +1175,7 @@ public abstract class AbstractQuestHandler {
 				if (env.getDialogActionId() == QUEST_SELECT) {
 					return sendQuestDialog(env, dialogPageId);
 				}
-				if (itemId != 0 && itemCout != 0) {
-					if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-						if (giveQuestItem(env, itemId, itemCout)) {
-							return sendQuestStartDialog(env);
-						} else {
-							return true;
-						}
-					} else {
-						return sendQuestStartDialog(env);
-					}
-				} else {
-					return sendQuestStartDialog(env);
-				}
+				return sendQuestStartDialog(env, itemId, itemCout);
 			}
 		}
 		return false;

@@ -12,10 +12,6 @@ public class ChallengeQuest implements Persistable {
 	private int completeCount;
 	private PersistentState persistentState;
 
-	/**
-	 * @param template
-	 * @param completeCount
-	 */
 	public ChallengeQuest(ChallengeQuestTemplate template, int completeCount) {
 		this.template = template;
 		this.completeCount = completeCount;

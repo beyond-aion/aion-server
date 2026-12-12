@@ -35,18 +35,9 @@ public class _11077AWeaponOfWorth extends AbstractQuestHandler {
 
 		if (qs == null || qs.isStartable()) {
 			if (targetId == 798926) {
-				switch (dialogActionId) {
-					case QUEST_SELECT:
-						return sendQuestDialog(env, 1011);
-					case QUEST_ACCEPT_1:
-						if (giveQuestItem(env, 182214016, 1))
-							return sendQuestStartDialog(env);
-						return true;
-					default: {
-
-						return sendQuestStartDialog(env);
-					}
-				}
+				if (dialogActionId == QUEST_SELECT)
+					return sendQuestDialog(env, 1011);
+				return sendQuestStartDialog(env, 182214016, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {

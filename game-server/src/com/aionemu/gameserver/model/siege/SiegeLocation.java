@@ -85,8 +85,6 @@ public class SiegeLocation implements ZoneHandler {
 
 	/**
 	 * Next State: 0 invulnerable 1 vulnerable
-	 * 
-	 * @return nextState
 	 */
 	public int getNextState() {
 		return nextState;
@@ -124,8 +122,6 @@ public class SiegeLocation implements ZoneHandler {
 	 * ±9 = strongest support buff<br>
 	 * <br>
 	 * Should only be used for {@link FortressLocation}.
-	 * 
-	 * @return factionBalance
 	 */
 	public int getFactionBalance() {
 		return factionBalance;
@@ -134,8 +130,6 @@ public class SiegeLocation implements ZoneHandler {
 	/**
 	 * In- or decrements the faction balance whether adjustment is positive or negative and limits
 	 * it to 9 or -9;
-	 * 
-	 * @param adjustment
 	 */
 	public void adjustFactionBalance(int adjustment) {
 		factionBalance = Math.clamp(factionBalance + Integer.signum(adjustment), -9, 9);

@@ -65,9 +65,6 @@ public class ClusteredNpc extends WalkerGroupShift {
 		return result;
 	}
 
-	/**
-	 * @return the x
-	 */
 	public float getX() {
 		return x;
 	}
@@ -76,17 +73,10 @@ public class ClusteredNpc extends WalkerGroupShift {
 		return walkTemplate.getRouteStep(0).getX() - x;
 	}
 
-	/**
-	 * @param x
-	 *          the x to set
-	 */
 	public void setX(float x) {
 		this.x = x;
 	}
 
-	/**
-	 * @return the y
-	 */
 	public float getY() {
 		return y;
 	}
@@ -95,17 +85,10 @@ public class ClusteredNpc extends WalkerGroupShift {
 		return walkTemplate.getRouteStep(0).getY() - y;
 	}
 
-	/**
-	 * @param y
-	 *          the y to set
-	 */
 	public void setY(float y) {
 		this.y = y;
 	}
 
-	/**
-	 * @return the walkTemplate
-	 */
 	public WalkerTemplate getWalkTemplate() {
 		return walkTemplate;
 	}

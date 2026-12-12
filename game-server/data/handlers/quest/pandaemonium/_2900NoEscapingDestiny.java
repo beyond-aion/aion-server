@@ -149,8 +149,8 @@ public class _2900NoEscapingDestiny extends AbstractQuestHandler {
 							}
 							return false;
 						case SELECT7_1:
-							if (giveQuestItem(env, getStoneId(player), 1))
-								changeQuestStep(env, 96, 99); // 99
+							giveQuestItem(env, getStoneId(player), 1);
+							changeQuestStep(env, 96, 99); // 99
 							return sendQuestDialog(env, 3058);
 						case SETPRO7:
 							if (var == 99) {

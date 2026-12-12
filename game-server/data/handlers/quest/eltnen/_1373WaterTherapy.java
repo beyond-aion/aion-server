@@ -57,12 +57,7 @@ public class _1373WaterTherapy extends AbstractQuestHandler {
 			if (targetId == 203949) { // Aerope
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (dialogActionId == QUEST_ACCEPT_1) {
-					if (!giveQuestItem(env, 182201372, 1))
-						return true;
-					return sendQuestStartDialog(env);
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182201372, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {

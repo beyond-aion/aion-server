@@ -72,7 +72,8 @@ public class _30240NewOrb extends AbstractQuestHandler {
 				case 281419:
 				case 215795:
 					if (QuestService.collectItemCheck(env, true)) {
-						return giveQuestItem(env, 182209638, 1);
+						giveQuestItem(env, 182209638, 1);
+						return true;
 					}
 			}
 		}

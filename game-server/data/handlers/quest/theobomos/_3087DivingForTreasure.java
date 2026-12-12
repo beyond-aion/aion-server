@@ -62,11 +62,7 @@ public class _3087DivingForTreasure extends AbstractQuestHandler {
 							return false;
 						}
 						case SETPRO1: {
-							if (player.getInventory().getItemCountByItemId(182208063) == 0) {
-								if (!giveQuestItem(env, 182208063, 1)) {
-									return true;
-								}
-							}
+							giveQuestItem(env, 182208063, 1);
 
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							qs.setStatus(QuestStatus.REWARD);

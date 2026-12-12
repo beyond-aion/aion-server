@@ -9,23 +9,6 @@ import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
- * Java class for GatherGroup complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
- * <pre>
- * &lt;complexType name="BonusItemGroup">
- *   &lt;complexContent>
- *     &lt;extension base="{}BonusItemGroup">
- *       &lt;sequence>
- *         &lt;element name="item" type="{}IdLevelReward" maxOccurs="unbounded" minOccurs="0"/>
- *       &lt;/sequence>
- *     &lt;/extension>
- *   &lt;/complexContent>
- * &lt;/complexType>
- * </pre>
- * 
  * @author Rolandas
  */
 @XmlAccessorType(XmlAccessType.FIELD)
