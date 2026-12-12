@@ -40,13 +40,7 @@ public class _3093RecetteSecretedeQuenelles extends AbstractQuestHandler {
 			if (targetId == 798185) { // Bororinerk
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182206062, 1))
-						return sendQuestStartDialog(env);
-				}
-
-				else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182206062, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) { // Reward
 			if (env.getDialogActionId() == QUEST_SELECT)

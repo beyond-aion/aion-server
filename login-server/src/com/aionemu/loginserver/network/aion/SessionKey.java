@@ -25,11 +25,6 @@ public class SessionKey {
 	 */
 	public final int playOk2;
 
-	/**
-	 * Create new SesionKey for this Account
-	 * 
-	 * @param acc
-	 */
 	public SessionKey(Account acc) {
 		this.accountId = acc.getId();
 		this.loginOk = Rnd.nextInt();
@@ -37,14 +32,6 @@ public class SessionKey {
 		this.playOk2 = Rnd.nextInt();
 	}
 
-	/**
-	 * Create new SesionKey with given values.
-	 * 
-	 * @param accountId
-	 * @param loginOk
-	 * @param playOk1
-	 * @param playOk2
-	 */
 	public SessionKey(int accountId, int loginOk, int playOk1, int playOk2) {
 		this.accountId = accountId;
 		this.loginOk = loginOk;
@@ -55,8 +42,6 @@ public class SessionKey {
 	/**
 	 * Check if given values are ok.
 	 * 
-	 * @param accountId
-	 * @param loginOk
 	 * @return true if accountId and loginOk match this SessionKey
 	 */
 	public boolean checkLogin(int accountId, int loginOk) {
@@ -66,7 +51,6 @@ public class SessionKey {
 	/**
 	 * Check if this SessionKey have the same values.
 	 * 
-	 * @param key
 	 * @return true if key match this SessionKey.
 	 */
 	public boolean checkSessionKey(SessionKey key) {

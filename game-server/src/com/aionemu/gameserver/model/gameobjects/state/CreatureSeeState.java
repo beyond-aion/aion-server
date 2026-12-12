@@ -18,9 +18,6 @@ public enum CreatureSeeState {
 		this.id = id;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}

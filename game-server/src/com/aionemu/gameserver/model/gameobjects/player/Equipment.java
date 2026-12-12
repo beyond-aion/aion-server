@@ -518,7 +518,7 @@ public class Equipment implements Persistable {
 	}
 
 	/**
-	 * @return <tt>WeaponType</tt> of current weapon in main hand or null
+	 * @return {@link ItemGroup} of current weapon in main hand or null
 	 */
 	public ItemGroup getMainHandWeaponType() {
 		Item mainHandItem = equipment.get(ItemSlot.MAIN_HAND.getSlotIdMask());
@@ -529,7 +529,7 @@ public class Equipment implements Persistable {
 	}
 
 	/**
-	 * @return <tt>WeaponType</tt> of current weapon in off hand or null
+	 * @return {@link ItemGroup} of current weapon in off hand or null
 	 */
 	public ItemGroup getOffHandWeaponType() {
 		Item offHandItem = equipment.get(ItemSlot.SUB_HAND.getSlotIdMask());
@@ -624,7 +624,7 @@ public class Equipment implements Persistable {
 
 		for (Item item : equippedWeapon) {
 			unequip(item);
-			PacketSendUtility.sendPacket(owner, new SM_INVENTORY_UPDATE_ITEM(owner, item, ItemUpdateType.EQUIP_UNEQUIP));
+			PacketSendUtility.sendPacket(owner, new SM_INVENTORY_UPDATE_ITEM(item, ItemUpdateType.EQUIP_UNEQUIP));
 			if (owner.getGameStats() != null) {
 				if ((item.getEquipmentSlot() & ItemSlot.MAIN_HAND.getSlotIdMask()) != 0
 					|| (item.getEquipmentSlot() & ItemSlot.SUB_HAND.getSlotIdMask()) != 0) {

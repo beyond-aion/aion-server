@@ -127,9 +127,6 @@ public class CollisionResults implements Iterable<CollisionResult> {
 
 	/**
 	 * Internal use only.
-	 * 
-	 * @param index
-	 * @return
 	 */
 	public CollisionResult getCollisionDirect(int index) {
 		return results.get(index);
@@ -156,9 +153,6 @@ public class CollisionResults implements Iterable<CollisionResult> {
 		return onlyFirst;
 	}
 
-	/**
-	 * @return the intention
-	 */
 	public byte getIntentions() {
 		return intentions;
 	}

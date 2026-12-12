@@ -136,7 +136,6 @@ public abstract class ChatCommand {
 	}
 
 	/**
-	 * @param player
 	 * @return True if player is allowed to use this command.
 	 */
 	abstract boolean validateAccess(Player player);
@@ -144,8 +143,6 @@ public abstract class ChatCommand {
 	/**
 	 * Handles processing of a chat command.
 	 * 
-	 * @param player
-	 * @param params
 	 * @return True if command was executed.
 	 */
 	abstract boolean process(Player player, String... params);

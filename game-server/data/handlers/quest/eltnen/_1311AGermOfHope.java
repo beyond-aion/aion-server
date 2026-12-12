@@ -38,10 +38,8 @@ public class _1311AGermOfHope extends AbstractQuestHandler {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
 				else if (env.getDialogActionId() == SELECT1_1_1) {
-					if (giveQuestItem(env, 182201305, 1))
-						return sendQuestDialog(env, 4);
-					else
-						return true;
+					giveQuestItem(env, 182201305, 1);
+					return sendQuestDialog(env, 4);
 				} else
 					return sendQuestStartDialog(env);
 			}

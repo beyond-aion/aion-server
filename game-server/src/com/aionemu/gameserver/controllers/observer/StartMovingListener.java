@@ -12,9 +12,6 @@ public class StartMovingListener extends ActionObserver {
 		super(ObserverType.MOVE);
 	}
 
-	/**
-	 * @return the effectorMoved
-	 */
 	public boolean isEffectorMoved() {
 		return effectorMoved;
 	}

@@ -30,12 +30,6 @@ public abstract class AbstractCraftTask extends AbstractInteractionTask {
 		}
 	}
 	
-	/**
-	 * @param requester
-	 * @param responder
-	 * @param successValue
-	 * @param failureValue
-	 */
 	public AbstractCraftTask(Player requester, VisibleObject responder, int skillLvlDiff) {
 		super(requester, responder);
 		this.skillLvlDiff = skillLvlDiff;

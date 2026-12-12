@@ -18,11 +18,6 @@ public class SM_STATUPDATE_EXP extends AionServerPacket {
 	private long curBoostExp = 0;
 	private long maxBoostExp = 0;
 
-	/**
-	 * @param currentExp
-	 * @param recoverableExp
-	 * @param maxExp
-	 */
 	public SM_STATUPDATE_EXP(long currentExp, long recoverableExp, long maxExp, long rep1, long rep2) {
 		this.currentExp = currentExp;
 		this.recoverableExp = recoverableExp;

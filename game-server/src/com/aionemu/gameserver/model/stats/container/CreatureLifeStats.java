@@ -234,7 +234,6 @@ public abstract class CreatureLifeStats<T extends Creature> {
 	/**
 	 * This method is called whenever caller wants to restore creatures's MP
 	 * 
-	 * @param value
 	 * @return currentMp
 	 */
 	public int increaseMp(int value) {

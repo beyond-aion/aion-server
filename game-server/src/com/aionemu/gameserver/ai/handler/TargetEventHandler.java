@@ -24,9 +24,6 @@ public class TargetEventHandler {
 	/** Milliseconds a fighting NPC stands after it gave up a target that went out of sight, before it chooses its next action. */
 	static final long GIVE_UP_PAUSE_MS = 1000;
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onTargetReached(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onTargetReached");
@@ -34,9 +31,6 @@ public class TargetEventHandler {
 		npcAI.activeState().onTargetReached(npcAI);
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onTargetTooFar(NpcAI npcAI) {
 		logTargetTooFar(npcAI);
 		npcAI.activeState().onTargetTooFar(npcAI);
@@ -57,9 +51,6 @@ public class TargetEventHandler {
 			AILogger.info(npcAI, "onTargetTooFar");
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onTargetGiveup(NpcAI npcAI) {
 		npcAI.clearPendingHiddenTarget();
 		npcAI.endFlightFromTarget();

@@ -3,9 +3,7 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.storage.ItemStorage;
-import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
@@ -17,11 +15,9 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 public class SM_INVENTORY_ADD_ITEM extends AionServerPacket {
 
 	private final List<Item> items;
-	private Player player;
-	private ItemAddType addType;
+	private final ItemAddType addType;
 
-	public SM_INVENTORY_ADD_ITEM(List<Item> items, Player player, ItemAddType addType) {
-		this.player = player;
+	public SM_INVENTORY_ADD_ITEM(List<Item> items, ItemAddType addType) {
 		this.items = items;
 		this.addType = addType;
 	}
@@ -42,14 +38,10 @@ public class SM_INVENTORY_ADD_ITEM extends AionServerPacket {
 	}
 
 	private void writeItemInfo(Item item) {
-		ItemTemplate itemTemplate = item.getItemTemplate();
-
 		writeD(item.getObjectId());
-		writeD(itemTemplate.getTemplateId());
-		writeS(itemTemplate.getL10n());
-
-		ItemInfoBlob.getFullBlob(player, item).writeMe(getBuf());
-
+		writeD(item.getItemId());
+		writeS(item.getL10n());
+		ItemInfoBlob.getFullBlob(item).writeMe(getBuf());
 		writeH((int) (item.getEquipmentSlot() & 0xFFFF));
 		writeC(item.getItemTemplate().isCloth() ? 1 : 0);
 	}

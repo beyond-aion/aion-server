@@ -44,10 +44,8 @@ public class _30308GroupSummonRespondentUtra extends AbstractQuestHandler {
 		if (qs == null || qs.isStartable()) {
 			if (targetId == 799322) {
 				if (env.getDialogActionId() == QUEST_SELECT) {
-					if (giveQuestItem(env, 182209710, 1))
-						return sendQuestDialog(env, 4762);
-					else
-						return true;
+					giveQuestItem(env, 182209710, 1);
+					return sendQuestDialog(env, 4762);
 				} else
 					return sendQuestStartDialog(env);
 			}

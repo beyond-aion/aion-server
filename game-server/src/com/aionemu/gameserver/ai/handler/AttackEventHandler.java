@@ -17,10 +17,6 @@ import com.aionemu.gameserver.skillengine.effect.AbnormalState;
  */
 public class AttackEventHandler {
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void onAttack(NpcAI npcAI, Creature creature) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onAttack");
@@ -67,16 +63,10 @@ public class AttackEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onForcedAttack(NpcAI npcAI) {
 		onAttack(npcAI, (Creature) npcAI.getOwner().getTarget());
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onAttackComplete(NpcAI npcAI) {
 		if (npcAI.isInState(AIState.FEAR) || npcAI.isInState(AIState.CONFUSE))
 			return;
@@ -87,9 +77,6 @@ public class AttackEventHandler {
 		npcAI.requestCombatAction();
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onFinishAttack(NpcAI npcAI) {
 		npcAI.forgetFleeTime(); // the fight is over: a flight time kept for a held strike is no longer valid
 		if (!npcAI.canThink()) {

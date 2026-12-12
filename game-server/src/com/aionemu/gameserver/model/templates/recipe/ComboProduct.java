@@ -15,9 +15,6 @@ public class ComboProduct {
 	@XmlAttribute
 	protected int itemid;
 
-	/**
-	 * @return the itemid
-	 */
 	public int getItemId() {
 		return itemid;
 	}

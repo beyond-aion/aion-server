@@ -39,9 +39,6 @@ public class ReturningEventHandler {
 	/** Delay after the look-at packet of a turn to the spawn heading, when the spawn heading is sent once more. */
 	private static final long HEADING_RESEND_DELAY_MS = 500;
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onNotAtHome(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onNotAtHome");
@@ -106,9 +103,6 @@ public class ReturningEventHandler {
 		npc.getMoveController().teleportToReturnGoalIfCurrent(routeStep, trip, true);
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onBackHome(NpcAI npcAI) {
 		if (npcAI.hasReturnTripCompletionContext()) {
 			NpcReturnTrip completedTrip = npcAI.consumeReturnTripCompletionContext();

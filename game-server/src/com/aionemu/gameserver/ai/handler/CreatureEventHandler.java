@@ -23,10 +23,6 @@ public class CreatureEventHandler {
 
 	private static final float HIGHER_LEVEL_SIGHT_FACTOR = 0.85f;
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void onCreatureMoved(NpcAI npcAI, Creature creature) {
 		checkAggro(npcAI, creature);
 		if (creature instanceof Player) {
@@ -35,10 +31,6 @@ public class CreatureEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void onCreatureSee(NpcAI npcAI, Creature creature) {
 		checkAggro(npcAI, creature);
 		if (creature instanceof Player) {

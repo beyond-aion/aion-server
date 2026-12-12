@@ -40,13 +40,8 @@ public class _11009MeiriaFriendlySuggestion extends AbstractQuestHandler {
 			if (qs == null) {
 				if (env.getDialogActionId() == QUEST_SELECT) {
 					return sendQuestDialog(env, 1011);
-				} else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182206711, 2))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				}
+				return sendQuestStartDialog(env, 182206711, 2);
 			}
 		}
 
@@ -79,8 +74,8 @@ public class _11009MeiriaFriendlySuggestion extends AbstractQuestHandler {
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-							if (giveQuestItem(env, 182206712, 1))
-								return true;
+							giveQuestItem(env, 182206712, 1);
+							return true;
 						}
 					}
 					return false;

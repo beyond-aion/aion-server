@@ -70,9 +70,6 @@ public class GlobalDropData {
 		return allowedNpcs;
 	}
 
-	/**
-	 * Gets the value of the globalDrop property.
-	 */
 	public List<GlobalRule> getAllRules() {
 		return globalDropRules;
 	}

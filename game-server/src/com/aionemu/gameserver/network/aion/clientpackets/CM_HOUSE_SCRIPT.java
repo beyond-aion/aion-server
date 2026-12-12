@@ -50,13 +50,13 @@ public class CM_HOUSE_SCRIPT extends AionClientPacket {
 			AuditLogger.log(player, "tried to modify script of house they don't own (address " + address + ")");
 			return;
 		}
-		if (!house.isOnLand(player))
-			return;
-		PlayerScripts scripts = house.getPlayerScripts();
-		if (totalSize == 0)
-			scripts.remove(scriptId);
-		else
-			scripts.set(scriptId, scriptContent, uncompressedSize);
-		PacketSendUtility.broadcastPacket(player, new SM_HOUSE_SCRIPTS(address, scripts.get(scriptId)));
+		synchronized (house) {
+			if (house.getOwnerId() != player.getObjectId() || house.isInactive() || !house.isOnLand(player))
+				return;
+			PlayerScripts scripts = house.getPlayerScripts();
+			boolean saved = totalSize == 0 ? scripts.remove(scriptId) : scripts.set(scriptId, scriptContent, uncompressedSize);
+			if (saved)
+				PacketSendUtility.broadcastPacket(player, new SM_HOUSE_SCRIPTS(address, scripts.get(scriptId)));
+		}
 	}
 }

@@ -33,8 +33,6 @@ public interface Area {
 	public boolean isInside2D(float x, float y);
 
 	/**
-	 * Returns true if point is inside area
-	 * 
 	 * @param point
 	 *          point to check
 	 * @return true if point is inside
@@ -42,8 +40,6 @@ public interface Area {
 	public boolean isInside3D(Point3D point);
 
 	/**
-	 * Returns true if coors are inside area
-	 * 
 	 * @param x
 	 *          x coord
 	 * @param y
@@ -166,15 +162,11 @@ public interface Area {
 	public Point3D getClosestPoint(float x, float y, float z);
 
 	/**
-	 * Return minimal z of this area
-	 * 
 	 * @return minimal z of this area
 	 */
 	public float getMinZ();
 
 	/**
-	 * Returns maximal z of this area
-	 * 
 	 * @return maximal z of this area
 	 */
 	public float getMaxZ();

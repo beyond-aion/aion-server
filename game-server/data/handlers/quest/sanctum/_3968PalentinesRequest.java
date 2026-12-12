@@ -55,11 +55,10 @@ public class _3968PalentinesRequest extends AbstractQuestHandler {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1352);
 				else if (env.getDialogActionId() == SETPRO1) {
-					if (giveQuestItem(env, 182206123, 1)) {
-						qs.setQuestVar(++var);
-						updateQuestStatus(env);
-						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-					}
+					giveQuestItem(env, 182206123, 1);
+					qs.setQuestVar(++var);
+					updateQuestStatus(env);
+					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 					return true;
 				} else
 					return sendQuestStartDialog(env);
@@ -69,11 +68,10 @@ public class _3968PalentinesRequest extends AbstractQuestHandler {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1693);
 				else if (env.getDialogActionId() == SETPRO2) {
-					if (giveQuestItem(env, 182206124, 1)) {
-						qs.setQuestVar(++var);
-						updateQuestStatus(env);
-						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-					}
+					giveQuestItem(env, 182206124, 1);
+					qs.setQuestVar(++var);
+					updateQuestStatus(env);
+					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 					return true;
 				} else
 					return sendQuestStartDialog(env);
@@ -83,12 +81,11 @@ public class _3968PalentinesRequest extends AbstractQuestHandler {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 2034);
 				else if (env.getDialogActionId() == SETPRO3) {
-					if (giveQuestItem(env, 182206125, 1)) {
-						qs.setQuestVar(++var);
-						qs.setStatus(QuestStatus.REWARD);
-						updateQuestStatus(env);
-						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-					}
+					giveQuestItem(env, 182206125, 1);
+					qs.setQuestVar(++var);
+					qs.setStatus(QuestStatus.REWARD);
+					updateQuestStatus(env);
+					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 					return true;
 				} else
 					return sendQuestStartDialog(env);

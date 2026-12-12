@@ -17,8 +17,6 @@ public class EmoteManager {
 
 	/**
 	 * Npc starts attacking from idle state
-	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartAttacking(Npc owner, Creature target) {
 		owner.unsetState(CreatureState.WALK_MODE);
@@ -32,8 +30,6 @@ public class EmoteManager {
 
 	/**
 	 * Npc stops attacking
-	 * 
-	 * @param owner
 	 */
 	public static final void emoteStopAttacking(Npc owner) {
 		owner.unsetState(CreatureState.WEAPON_EQUIPPED);
@@ -45,8 +41,6 @@ public class EmoteManager {
 
 	/**
 	 * Npc starts following other creature
-	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartFollowing(Npc owner) {
 		owner.unsetState(CreatureState.WALK_MODE);
@@ -56,8 +50,6 @@ public class EmoteManager {
 
 	/**
 	 * Npc starts walking (either random or path). A sitting npc stands up first, so the clients show it standing while it walks.
-	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartWalking(Npc owner) {
 		if (CreatureState.isSitting(owner.getState())) {
@@ -71,8 +63,6 @@ public class EmoteManager {
 
 	/**
 	 * Npc stops walking
-	 * 
-	 * @param owner
 	 */
 	public static final void emoteStopWalking(Npc owner) {
 		owner.unsetState(CreatureState.WALK_MODE);
@@ -80,8 +70,6 @@ public class EmoteManager {
 
 	/**
 	 * Npc starts returning to spawn location
-	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartReturning(Npc owner) {
 		// the return runs at run speed, not in walk mode; emoteStopAttacking has cleared WEAPON_EQUIPPED, so the stats cache sends run speed once (fight speed -> run speed)
@@ -92,8 +80,6 @@ public class EmoteManager {
 
 	/**
 	 * Npc starts idling
-	 * 
-	 * @param owner
 	 */
 	public static final void emoteStartIdling(Npc owner) {
 		owner.setState(CreatureState.WALK_MODE); // the speed packet follows from the caller (ReturningEventHandler.onBackHome) once the state is final

@@ -18,10 +18,6 @@ public class FollowEventHandler {
 	/** Distance in metres between the bounds of a following NPC and its target up to which the NPC counts as arrived. */
 	public static final float FOLLOW_RANGE = 2f;
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void follow(NpcAI npcAI, Creature creature) {
 		if (npcAI.setStateIfNot(AIState.FOLLOWING)) {
 			npcAI.getWorkQueue().cancelActionTimers();
@@ -30,10 +26,6 @@ public class FollowEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void creatureMoved(NpcAI npcAI, Creature creature) {
 		if (npcAI.isInState(AIState.FOLLOWING)) {
 			if (npcAI.getOwner().isTargeting(creature.getObjectId()) && !creature.isDead()) {
@@ -42,9 +34,6 @@ public class FollowEventHandler {
 		}
 	}
 
-	/**
-	 * @param creature
-	 */
 	public static void checkFollowTarget(NpcAI npcAI, Creature creature) {
 		if (!isInRange(npcAI, creature)) {
 			npcAI.onGeneralEvent(AIEventType.TARGET_TOOFAR);
@@ -58,10 +47,6 @@ public class FollowEventHandler {
 		return PositionUtil.isInRange(ai.getOwner(), object, FOLLOW_RANGE, false);
 	}
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void stopFollow(NpcAI npcAI, Creature creature) {
 		if (npcAI.setStateIfNot(AIState.IDLE)) {
 			npcAI.getWorkQueue().cancelActionTimers();

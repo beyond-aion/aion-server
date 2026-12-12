@@ -66,7 +66,6 @@ public class CubeExpandService {
 	/**
 	 * Expands the cubes
 	 *
-	 * @param player
 	 * @param type
 	 *          1 - npc // 2 - item // 3 - quest
 	 */

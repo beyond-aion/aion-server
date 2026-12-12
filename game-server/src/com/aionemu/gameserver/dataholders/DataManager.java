@@ -121,7 +121,7 @@ public final class DataManager {
 	private static Future<?> xmlValidationTask;
 
 	/**
-	 * Constructor creating <tt>DataManager</tt> instance.<br>
+	 * Constructor creating <code>DataManager</code> instance.<br>
 	 * NOTICE: calling constructor implies loading whole data from /data/static_data immediately
 	 */
 	public static DataManager getInstance() {

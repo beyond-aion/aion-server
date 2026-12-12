@@ -79,7 +79,6 @@ public class NetworkUtils {
 	}
 
 	/**
-	 * @param buffer
 	 * @param start index to start read from
 	 * @param end end index (exclusive)
 	 * @return Formatted hex string of the buffers data.
@@ -107,15 +106,12 @@ public class NetworkUtils {
 	}
 
 	/**
-	 * Writes bytes from the <tt>buffer</tt>'s startIndex (inclusive) to the endIndex (exclusive) as string representable characters into <tt>result</tt>:
+	 * Writes bytes from the <code>buffer</code>'s startIndex (inclusive) to the endIndex (exclusive) as string representable characters into <code>result</code>:
 	 * <ul>
 	 * <li>if byte represents char from partition 0x1F to 0x80 (which are normal ascii chars) then it's put into buffer as it is</li>
 	 * <li>otherwise dot is put into buffer</li>
 	 * </ul>
 	 *
-	 * @param buffer
-	 * @param result
-	 * @param startIndex
 	 * @param endIndex exclusive
 	 */
 	private static void toText(ByteBuf buffer, StringBuilder result, int startIndex, int endIndex) {

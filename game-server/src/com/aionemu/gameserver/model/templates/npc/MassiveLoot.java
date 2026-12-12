@@ -24,30 +24,18 @@ public class MassiveLoot {
 	@XmlAttribute(name = "m_loot_max_level")
 	private int massiveLootMaxLevel;
 
-	/**
-	 * @return the massiveLootCount
-	 */
 	public int getMLootCount() {
 		return massiveLootCount;
 	}
 
-	/**
-	 * @return the massiveLootItem
-	 */
 	public int getMLootItem() {
 		return massiveLootItem;
 	}
 
-	/**
-	 * @return the massiveLootMinLevel
-	 */
 	public int getMLootMinLevel() {
 		return massiveLootMinLevel;
 	}
 
-	/**
-	 * @return the massiveLootMaxLevel
-	 */
 	public int getMLootMaxLevel() {
 		return massiveLootMaxLevel;
 	}

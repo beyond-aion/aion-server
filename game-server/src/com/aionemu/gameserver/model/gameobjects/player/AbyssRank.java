@@ -70,8 +70,6 @@ public class AbyssRank implements Persistable {
 
 	/**
 	 * Add AP to a player (current player AP + added AP)
-	 *
-	 * @param additionalAp
 	 */
 	public void addAp(int additionalAp) {
 		if (additionalAp > 0) {
@@ -137,9 +135,6 @@ public class AbyssRank implements Persistable {
 		return currentAp;
 	}
 
-	/**
-	 * @return the rank
-	 */
 	public AbyssRankEnum getRank() {
 		return rank;
 	}
@@ -203,18 +198,11 @@ public class AbyssRank implements Persistable {
 		return lastAP;
 	}
 
-	/**
-	 * @return the persistentState
-	 */
 	@Override
 	public PersistentState getPersistentState() {
 		return persistentState;
 	}
 
-	/**
-	 * @param persistentState
-	 *          the persistentState to set
-	 */
 	@Override
 	public void setPersistentState(PersistentState persistentState) {
 		if (persistentState != PersistentState.UPDATE_REQUIRED || this.persistentState != PersistentState.NEW)

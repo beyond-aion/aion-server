@@ -162,7 +162,6 @@ public class VisibleObjectSpawner {
 	}
 
 	/**
-	 * @param owner
 	 * @author ViAl Spawns postman for express mail
 	 */
 	public static Npc spawnPostman(final Player owner) {

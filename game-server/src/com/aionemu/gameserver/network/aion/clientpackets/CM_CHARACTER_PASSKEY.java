@@ -83,10 +83,6 @@ public class CM_CHARACTER_PASSKEY extends AionClientPacket {
 		}
 	}
 
-	/**
-	 * @param accountId
-	 * @param wrongCount
-	 */
 	private void checkBlock(int accountId, int wrongCount) {
 		if (wrongCount >= SecurityConfig.PASSKEY_WRONG_MAXCOUNT) {
 			// TODO : Change the account to be blocked

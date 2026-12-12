@@ -19,10 +19,6 @@ public class AILogger {
 		}
 	}
 
-	/**
-	 * @param owner
-	 * @param message
-	 */
 	public static void moveinfo(Creature owner, String message) {
 		if (isMoveLogging(owner)) {
 			log.info("[AI] {} - {}", owner.getObjectId(), message);

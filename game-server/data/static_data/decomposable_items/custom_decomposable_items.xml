@@ -519,6 +519,36 @@
 			<item id="188051687" chance="15" /><!-- [Event] Ripe Enchantment Fruit Bundle -->
 		</set>
 	</decomposable>
+	<decomposable item_id="188051868" selectable="true" override="true"><!-- [Event] Strongest Inquin Form Candy Pouch -->
+		<set race="ELYOS" player_classes="ASSASSIN CHANTER GLADIATOR RANGER TEMPLAR">
+			<item id="160010176" count="3" /><!-- Invincible Red Inquin Form Candy -->
+			<item id="160010178" count="3" /><!-- Invincible Gold Inquin Form Candy -->
+			<item id="160010180" count="3" /><!-- Invincible Yellow Inquin Form Candy -->
+			<item id="160010182" count="3" /><!-- Invincible Green Inquin Form Candy -->
+			<item id="160010184" count="3" /><!-- Invincible Violet Inquin Form Candy -->
+		</set>
+		<set race="ELYOS" player_classes="BARD CLERIC GUNNER RIDER SORCERER SPIRIT_MASTER">
+			<item id="160010186" count="3" /><!-- Strongest Red Inquin Form Candy -->
+			<item id="160010188" count="3" /><!-- Strongest Gold Inquin Form Candy -->
+			<item id="160010190" count="3" /><!-- Strongest Yellow Inquin Form Candy -->
+			<item id="160010192" count="3" /><!-- Strongest Green Inquin Form Candy -->
+			<item id="160010194" count="3" /><!-- Strongest Violet Inquin Form Candy -->
+		</set>
+		<set race="ASMODIANS" player_classes="ASSASSIN CHANTER GLADIATOR RANGER TEMPLAR">
+			<item id="160010177" count="3" /><!-- Invincible Red Inquin Form Candy -->
+			<item id="160010179" count="3" /><!-- Invincible Gold Inquin Form Candy -->
+			<item id="160010181" count="3" /><!-- Invincible Yellow Inquin Form Candy -->
+			<item id="160010183" count="3" /><!-- Invincible Green Inquin Form Candy -->
+			<item id="160010185" count="3" /><!-- Invincible Violet Inquin Form Candy -->
+		</set>
+		<set race="ASMODIANS" player_classes="BARD CLERIC GUNNER RIDER SORCERER SPIRIT_MASTER">
+			<item id="160010187" count="3" /><!-- Strongest Red Inquin Form Candy -->
+			<item id="160010189" count="3" /><!-- Strongest Gold Inquin Form Candy -->
+			<item id="160010191" count="3" /><!-- Strongest Yellow Inquin Form Candy -->
+			<item id="160010193" count="3" /><!-- Strongest Green Inquin Form Candy -->
+			<item id="160010195" count="3" /><!-- Strongest Violet Inquin Form Candy -->
+		</set>
+	</decomposable>
 	<decomposable item_id="188052081" override="true"><!-- Premium Enchantment Stone Bundle -->
 		<set>
 			<item id="166020000" count="3" chance="33.34" /><!-- Omega Enchantment Stone -->
@@ -2485,6 +2515,26 @@
 	<decomposable item_id="188053512" override="true"><!-- [Event] Arcade Token Bundle -->
 		<set>
 			<item id="186000389" count="5" /><!-- Arcade Token -->
+		</set>
+	</decomposable>
+	<decomposable item_id="188053526" selectable="true" override="true"><!-- [Event] Aion's Steel Form Candy Box -->
+		<set race="ELYOS" player_classes="BARD CLERIC GUNNER RIDER SORCERER SPIRIT_MASTER">
+			<item id="160010317" count="5" /><!-- Wise Iron Cobalt Form Candy -->
+			<item id="160010323" count="5" /><!-- Wunderkind Iron Cobalt Form Candy -->
+			<item id="160010319" count="5" /><!-- Nimble Iron Cobalt Form Candy -->
+		</set>
+		<set race="ELYOS" player_classes="ASSASSIN CHANTER GLADIATOR RANGER TEMPLAR">
+			<item id="160010315" count="5" /><!-- Dignified Iron Cobalt Form Candy -->
+			<item id="160010321" count="5" /><!-- Courageous Iron Cobalt Form Candy -->
+		</set>
+		<set race="ASMODIANS" player_classes="BARD CLERIC GUNNER RIDER SORCERER SPIRIT_MASTER">
+			<item id="160010318" count="5" /><!-- Wise Iron Cobalt Form Candy -->
+			<item id="160010324" count="5" /><!-- Wunderkind Iron Cobalt Form Candy -->
+			<item id="160010320" count="5" /><!-- Nimble Iron Cobalt Form Candy -->
+		</set>
+		<set race="ASMODIANS" player_classes="ASSASSIN CHANTER GLADIATOR RANGER TEMPLAR">
+			<item id="160010316" count="5" /><!-- Dignified Iron Cobalt Form Candy -->
+			<item id="160010322" count="5" /><!-- Courageous Iron Cobalt Form Candy -->
 		</set>
 	</decomposable>
 	<decomposable item_id="188053542" override="true"><!-- [Event] Hirinerk's Gift -->

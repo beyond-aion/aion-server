@@ -1,7 +1,6 @@
 package quest.gelkmaros;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE.STR_MSG_FULL_INVENTORY;
 
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Item;
@@ -13,7 +12,6 @@ import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
 
@@ -83,16 +81,13 @@ public class _20032AllAboutAbnormalAether extends AbstractQuestHandler {
 						}
 						break;
 					case SETPRO3:
-						if (giveQuestItem(env, 182215592, 1) && giveQuestItem(env, 182215593, 1)) {
-							changeQuestStep(env, 2, 3); // 3
-							WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.TALOCS_HOLLOW.getId(), player);
-							TeleportService.teleportTo(player, newInstance, 202.26694f, 226.0532f, 1098.236f, (byte) 30,
-								TeleportAnimation.FADE_OUT_BEAM);
-							return closeDialogWindow(env);
-						} else {
-							PacketSendUtility.sendPacket(player, STR_MSG_FULL_INVENTORY());
-							return sendQuestSelectionDialog(env);
-						}
+						giveQuestItem(env, 182215592, 1);
+						giveQuestItem(env, 182215593, 1);
+						changeQuestStep(env, 2, 3); // 3
+						WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.TALOCS_HOLLOW.getId(), player);
+						TeleportService.teleportTo(player, newInstance, 202.26694f, 226.0532f, 1098.236f, (byte) 30,
+							TeleportAnimation.FADE_OUT_BEAM);
+						return closeDialogWindow(env);
 				}
 			}
 			/*

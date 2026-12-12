@@ -23,6 +23,7 @@ import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.custom.instance.CustomInstanceService;
 import com.aionemu.gameserver.custom.pvpmap.PvpMapService;
+import com.aionemu.gameserver.dao.InventoryDAO;
 import com.aionemu.gameserver.dao.PlayerDAO;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.StaticData;
@@ -58,7 +59,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneService;
 
 /**
- * <tt>GameServer</tt> is the main class of the application and represents the whole game server.<br>
+ * <code>GameServer</code> is the main class of the application and represents the whole game server.<br>
  * This class is also an entry point with main() method.
  * 
  * @author -Nemesiss-, SoulKeeper, cura, Neon
@@ -197,6 +198,7 @@ public class GameServer {
 
 	private static void initDatabase() {
 		DatabaseFactory.init();
+		InventoryDAO.deleteAllRepurchaseItems(); // no buy-back list survives a restart
 		PlayerDAO.setAllPlayersOffline();
 		if (CleaningConfig.CLEANING_ENABLE)
 			DatabaseCleaningService.deletePlayersOnInactiveAccounts();

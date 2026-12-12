@@ -79,8 +79,7 @@ public class _11032EverythingsBetterWithTentacles extends AbstractQuestHandler {
 							return false;
 						case SETPRO2:
 							if (var == 1) {
-								if (!giveQuestItem(env, 182206726, 1))
-									return true;
+								giveQuestItem(env, 182206726, 1);
 								qs.setQuestVarById(0, var + 1);
 								updateQuestStatus(env);
 							}

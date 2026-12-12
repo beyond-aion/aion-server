@@ -216,12 +216,12 @@ public class ExchangeService {
 		} else {
 			Item fakeItem = new Item(itemObjId, item.getItemTemplate());
 			fakeItem.setItemCount(item.getItemCount() - exchangeItem.getItemCount());
-			PacketSendUtility.sendPacket(activePlayer, new SM_INVENTORY_UPDATE_ITEM(activePlayer, fakeItem,
+			PacketSendUtility.sendPacket(activePlayer, new SM_INVENTORY_UPDATE_ITEM(fakeItem,
 				ItemPacketService.ItemUpdateType.PUT_TO_EXCHANGE));
 		}
 
-		PacketSendUtility.sendPacket(activePlayer, new SM_EXCHANGE_ADD_ITEM(0, exchangeItem.getItem(), activePlayer));
-		PacketSendUtility.sendPacket(partner, new SM_EXCHANGE_ADD_ITEM(1, exchangeItem.getItem(), partner));
+		PacketSendUtility.sendPacket(activePlayer, new SM_EXCHANGE_ADD_ITEM(0, exchangeItem.getItem()));
+		PacketSendUtility.sendPacket(partner, new SM_EXCHANGE_ADD_ITEM(1, exchangeItem.getItem()));
 	}
 
 	private void cancel(Player activePlayer) {
@@ -249,9 +249,9 @@ public class ExchangeService {
 					return;
 				}
 				if (realItem.getItemCount() == exItem.getItemCount()) {
-					PacketSendUtility.sendPacket(player, new SM_INVENTORY_ADD_ITEM(Arrays.asList(realItem), player, ItemPacketService.ItemAddType.PLAYER_EXCHANGE_GET_BACK));
+					PacketSendUtility.sendPacket(player, new SM_INVENTORY_ADD_ITEM(Arrays.asList(realItem), ItemPacketService.ItemAddType.PLAYER_EXCHANGE_GET_BACK));
 				} else {
-					PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, realItem, ItemPacketService.ItemUpdateType.INC_PLAYER_EXCHANGE_GET_BACK));
+					PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(realItem, ItemPacketService.ItemUpdateType.INC_PLAYER_EXCHANGE_GET_BACK));
 				}
 			}
 			PacketSendUtility.sendPacket(player, SM_CUBE_UPDATE.cubeSize(StorageType.CUBE, player));

@@ -59,57 +59,26 @@ public class GoodsList {
 		return limitedItems;
 	}
 
-	/**
-	 * Gets the value of the id property.
-	 */
 	public int getId() {
 		return id;
 	}
 
-	/**
-	 * @return the itemIdList
-	 */
 	public List<Integer> getItemIdList() {
 		return itemIdList;
 	}
 
-	/**
-	 * @return the legionLevel
-	 */
 	public int getLegionLevel() {
 		return legionLevel;
 	}
 
-	/**
-	 * @return the advertiseStringId
-	 */
 	public int getAdvertiseStringId() {
 		return advertiseStringId;
 	}
 
-	/**
-	 * @return the gossipStringId
-	 */
 	public int getGossipStringId() {
 		return gossipStringId;
 	}
 
-	/**
-	 * <p>
-	 * Java class for anonymous complex type.
-	 * <p>
-	 * The following schema fragment specifies the expected content contained within this class.
-	 * 
-	 * <pre>
-	 * &lt;complexType>
-	 *   &lt;complexContent>
-	 *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
-	 *       &lt;attribute name="id" type="{http://www.w3.org/2001/XMLSchema}int" />
-	 *     &lt;/restriction>
-	 *   &lt;/complexContent>
-	 * &lt;/complexType>
-	 * </pre>
-	 */
 	@XmlAccessorType(XmlAccessType.FIELD)
 	@XmlType(name = "")
 	public static class Item {
@@ -121,9 +90,6 @@ public class GoodsList {
 		@XmlAttribute(name = "buy_limit")
 		private Integer buyLimit;
 
-		/**
-		 * Gets the value of the id property.
-		 */
 		public int getId() {
 			return id;
 		}

@@ -123,12 +123,6 @@ public class WalkManager {
 		return true;
 	}
 
-	/**
-	 * @param npcAI
-	 * @param x
-	 * @param y
-	 * @param z
-	 */
 	public static void startForcedWalking(NpcAI npcAI, float x, float y, float z) {
 		npcAI.getWorkQueue().run(() -> startForcedWalkingInWorkQueue(npcAI, x, y, z));
 	}
@@ -143,10 +137,6 @@ public class WalkManager {
 			owner.getMoveController().forcedMoveToPoint(x, y, z);
 	}
 
-	/**
-	 * @param owner
-	 * @return
-	 */
 	protected static RouteStep findNextRoutStep(Npc owner) {
 		RouteStep currentStep = owner.getMoveController().getCurrentStep();
 		RouteStep nextStep = null;
@@ -158,10 +148,6 @@ public class WalkManager {
 		return nextStep;
 	}
 
-	/**
-	 * @param owner
-	 * @return
-	 */
 	protected static RouteStep findClosestRouteStep(Npc owner) {
 		List<RouteStep> route = owner.getMoveController().getWalkerTemplate().getRouteSteps();
 		RouteStep nextStep = null;
@@ -183,12 +169,6 @@ public class WalkManager {
 		return nextStep;
 	}
 
-	/**
-	 * @param owner
-	 * @param route
-	 * @param currentStep
-	 * @return
-	 */
 	protected static RouteStep findNextRouteStepAfterPause(Npc owner, RouteStep currentStep) {
 		if (PositionUtil.isInRange(owner, currentStep.getX(), currentStep.getY(), currentStep.getZ(), 1)) {
 			List<RouteStep> route = owner.getMoveController().getWalkerTemplate().getRouteSteps();
@@ -200,9 +180,6 @@ public class WalkManager {
 		return currentStep;
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void targetReached(final NpcAI npcAI) {
 		if (npcAI.isInState(AIState.WALKING)) {
 			npcAI.setReturningHome(false); // safety reset: a return flag must not outlive the walk state
@@ -234,9 +211,6 @@ public class WalkManager {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	protected static void chooseNextRouteStep(NpcAI npcAI) {
 		int walkPause = npcAI.getOwner().getMoveController().getCurrentStep().getRestTime();
 		if (walkPause == 0) {
@@ -262,9 +236,6 @@ public class WalkManager {
 			owner.getMoveController().moveToNextPoint();
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	private static void chooseNextRandomPoint(NpcAI npcAI) {
 		Npc owner = npcAI.getOwner();
 		owner.getMoveController().abortMove();
@@ -333,9 +304,6 @@ public class WalkManager {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void stopWalking(NpcAI npcAI) {
 		npcAI.getWorkQueue().run(() -> stopWalkingInWorkQueue(npcAI));
 	}
@@ -349,10 +317,6 @@ public class WalkManager {
 		EmoteManager.emoteStopWalking(npcAI.getOwner());
 	}
 
-	/**
-	 * @param npcAI
-	 * @return
-	 */
 	public static boolean isArrivedAtPoint(NpcAI npcAI) {
 		return npcAI.getOwner().getMoveController().isReachedPoint();
 	}

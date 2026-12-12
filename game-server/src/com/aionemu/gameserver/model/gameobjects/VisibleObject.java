@@ -52,12 +52,6 @@ public abstract class VisibleObject extends AionObject {
 	 */
 	private final SpawnTemplate spawnTemplate;
 
-	/**
-	 * Constructor.
-	 *
-	 * @param objId
-	 * @param objectTemplate
-	 */
 	public VisibleObject(int objId, VisibleObjectController<? extends VisibleObject> controller, SpawnTemplate spawnTemplate,
 		VisibleObjectTemplate objectTemplate, WorldPosition position, boolean autoReleaseObjectId) {
 		super(objId, autoReleaseObjectId);
@@ -201,8 +195,6 @@ public abstract class VisibleObject extends AionObject {
 
 	/**
 	 * Set KnownList to this VisibleObject
-	 *
-	 * @param knownlist
 	 */
 	public void setKnownlist(KnownList knownlist) {
 		this.knownlist = knownlist;
@@ -248,7 +240,6 @@ public abstract class VisibleObject extends AionObject {
 	}
 
 	/**
-	 * @param objectId
 	 * @return target is object with id equal to objectId
 	 */
 	public boolean isTargeting(int objectId) {
@@ -258,23 +249,15 @@ public abstract class VisibleObject extends AionObject {
 
 	/**
 	 * Return spawnTemplate template of this VisibleObject
-	 *
-	 * @return SpawnTemplate
 	 */
 	public SpawnTemplate getSpawn() {
 		return spawnTemplate;
 	}
 
-	/**
-	 * @return the objectTemplate
-	 */
 	public VisibleObjectTemplate getObjectTemplate() {
 		return objectTemplate;
 	}
 
-	/**
-	 * @param position
-	 */
 	public void setPosition(WorldPosition position) {
 		this.position = position;
 	}

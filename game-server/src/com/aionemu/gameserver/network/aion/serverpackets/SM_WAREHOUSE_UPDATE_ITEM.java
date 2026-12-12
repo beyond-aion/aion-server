@@ -1,8 +1,6 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
@@ -14,13 +12,11 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
  */
 public class SM_WAREHOUSE_UPDATE_ITEM extends AionServerPacket {
 
-	private Player player;
-	private Item item;
-	private int warehouseType;
-	private ItemUpdateType updateType;
+	private final Item item;
+	private final int warehouseType;
+	private final ItemUpdateType updateType;
 
-	public SM_WAREHOUSE_UPDATE_ITEM(Player player, Item item, int warehouseType, ItemUpdateType updateType) {
-		this.player = player;
+	public SM_WAREHOUSE_UPDATE_ITEM(Item item, int warehouseType, ItemUpdateType updateType) {
 		this.item = item;
 		this.warehouseType = warehouseType;
 		this.updateType = updateType;
@@ -28,13 +24,11 @@ public class SM_WAREHOUSE_UPDATE_ITEM extends AionServerPacket {
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		ItemTemplate itemTemplate = item.getItemTemplate();
-
 		writeD(item.getObjectId());
 		writeC(warehouseType);
-		writeS(itemTemplate.getL10n());
+		writeS(item.getL10n());
 
-		ItemInfoBlob itemInfoBlob = new ItemInfoBlob(player, item);
+		ItemInfoBlob itemInfoBlob = new ItemInfoBlob(item);
 		itemInfoBlob.addBlobEntry(ItemBlobType.GENERAL_INFO);
 		itemInfoBlob.writeMe(getBuf());
 

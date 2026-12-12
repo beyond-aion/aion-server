@@ -266,16 +266,10 @@ public class DropRegistrationService {
 		return item;
 	}
 
-	/**
-	 * @return dropRegistrationMap
-	 */
 	public Map<Integer, DropNpc> getDropRegistrationMap() {
 		return dropRegistrationMap;
 	}
 
-	/**
-	 * @return currentDropMap
-	 */
 	public Map<Integer, Set<DropItem>> getCurrentDropMap() {
 		return currentDropMap;
 	}
