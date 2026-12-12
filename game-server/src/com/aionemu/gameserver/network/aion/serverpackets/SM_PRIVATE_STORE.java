@@ -16,14 +16,12 @@ import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob;
  */
 public class SM_PRIVATE_STORE extends AionServerPacket {
 
-	private final Player player;
 	private final int sellerObjectId;
 	// Snapshot: the seller and the buyers change the offered items on their own threads while this packet waits for an I/O thread
 	private final List<TradePSItem> soldItems = new ArrayList<>();
 	private final List<Item> soldItemInstances = new ArrayList<>();
 
 	public SM_PRIVATE_STORE(PrivateStore store, Player player) {
-		this.player = player;
 		Player seller = store.getOwner();
 		sellerObjectId = seller.getObjectId();
 		List<Integer> shownItemObjIds = new ArrayList<>();
@@ -50,7 +48,7 @@ public class SM_PRIVATE_STORE extends AionServerPacket {
 			writeD(tradeItem.getItemId());
 			writeH((int) tradeItem.getCount());
 			writeQ(tradeItem.getPrice());
-			ItemInfoBlob.getFullBlob(player, soldItemInstances.get(i)).writeMe(getBuf());
+			ItemInfoBlob.getFullBlob(soldItemInstances.get(i)).writeMe(getBuf());
 		}
 	}
 }

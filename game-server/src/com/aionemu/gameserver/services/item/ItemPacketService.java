@@ -154,15 +154,15 @@ public class ItemPacketService {
 	}
 
 	public static void updateItemAfterInfoChange(Player player, Item item) {
-		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item));
+		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item));
 	}
 
 	public static void updateItemAfterInfoChange(Player player, Item item, ItemUpdateType updateType) {
-		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item, updateType));
+		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item, updateType));
 	}
 
 	public static void updateItemAfterEquip(Player player, Item item) {
-		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item, ItemUpdateType.EQUIP_UNEQUIP));
+		PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item, ItemUpdateType.EQUIP_UNEQUIP));
 	}
 
 	public static void sendItemPacket(Player player, StorageType storageType, Item item, ItemUpdateType updateType) {
@@ -192,7 +192,7 @@ public class ItemPacketService {
 	public static void sendItemUpdatePacket(Player player, StorageType storageType, Item item, ItemUpdateType updateType) {
 		switch (storageType) {
 			case CUBE:
-				PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item, updateType));
+				PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item, updateType));
 				break;
 			case LEGION_WAREHOUSE:
 				if (item.getItemTemplate().isKinah()) {
@@ -200,7 +200,7 @@ public class ItemPacketService {
 					break;
 				}
 			default:
-				PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_UPDATE_ITEM(player, item, storageType.getId(), updateType));
+				PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_UPDATE_ITEM(item, storageType.getId(), updateType));
 		}
 	}
 
@@ -215,7 +215,7 @@ public class ItemPacketService {
 	public static void sendStorageUpdatePacket(Player player, StorageType storageType, Item item, ItemAddType addType) {
 		switch (storageType) {
 			case CUBE:
-				PacketSendUtility.sendPacket(player, new SM_INVENTORY_ADD_ITEM(Collections.singletonList(item), player, addType));
+				PacketSendUtility.sendPacket(player, new SM_INVENTORY_ADD_ITEM(Collections.singletonList(item), addType));
 				break;
 			case LEGION_WAREHOUSE:
 				if (item.getItemTemplate().isKinah()) {
@@ -223,7 +223,7 @@ public class ItemPacketService {
 					break;
 				}
 			default:
-				PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_ADD_ITEM(item, storageType.getId(), player, addType));
+				PacketSendUtility.sendPacket(player, new SM_WAREHOUSE_ADD_ITEM(item, storageType.getId(), addType));
 		}
 		PacketSendUtility.sendPacket(player, SM_CUBE_UPDATE.cubeSize(storageType, player));
 	}

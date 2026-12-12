@@ -624,7 +624,7 @@ public class Equipment implements Persistable {
 
 		for (Item item : equippedWeapon) {
 			unequip(item);
-			PacketSendUtility.sendPacket(owner, new SM_INVENTORY_UPDATE_ITEM(owner, item, ItemUpdateType.EQUIP_UNEQUIP));
+			PacketSendUtility.sendPacket(owner, new SM_INVENTORY_UPDATE_ITEM(item, ItemUpdateType.EQUIP_UNEQUIP));
 			if (owner.getGameStats() != null) {
 				if ((item.getEquipmentSlot() & ItemSlot.MAIN_HAND.getSlotIdMask()) != 0
 					|| (item.getEquipmentSlot() & ItemSlot.SUB_HAND.getSlotIdMask()) != 0) {

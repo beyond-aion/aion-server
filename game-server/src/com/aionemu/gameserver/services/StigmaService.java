@@ -408,7 +408,7 @@ public class StigmaService {
 						addStigmaSkills(player, stigmaInfo, stigma.getEnchantLevel());
 					}
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_STIGMA_ENCHANT_SUCCESS(stigma.getL10n()));
-					PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, stigma));
+					PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(stigma));
 					if (stigma.getPersistentState() != PersistentState.DELETED) {
 						stigma.setPersistentState(PersistentState.UPDATE_REQUIRED);
 						if (stigma.isEquipped())
