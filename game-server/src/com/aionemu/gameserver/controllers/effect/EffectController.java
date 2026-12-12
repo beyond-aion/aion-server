@@ -13,6 +13,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABNORMAL_EFFECT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.skillengine.effect.*;
 import com.aionemu.gameserver.skillengine.model.*;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -739,6 +740,8 @@ public class EffectController {
 				var interactionTask = player.getInteractionTask();
 				if (interactionTask != null)
 					interactionTask.abort();
+				if (player.isLooting())
+					DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
 			}
 		}
 	}
