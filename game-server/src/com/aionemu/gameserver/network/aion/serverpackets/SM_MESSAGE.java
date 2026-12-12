@@ -66,30 +66,10 @@ public class SM_MESSAGE extends AionServerPacket {
 	private float y;
 	private float z;
 
-	/**
-	 * Constructs new <code>SM_MESSAGE</code> packet.
-	 * 
-	 * @param sender
-	 *          player who sent the message
-	 * @param message
-	 *          actual message
-	 * @param chatType
-	 *          what chat type should be used
-	 */
 	public SM_MESSAGE(Player sender, String message, ChatType chatType) {
 		this(sender, sender.getEffectController().isAbnormalSet(AbnormalState.HIDE) ? 0 : sender.getObjectId(), sender.getName(true), message, chatType);
 	}
 
-	/**
-	 * Constructs new <code>SM_MESSAGE</code> packet.
-	 * 
-	 * @param sender
-	 *          npc who sent the message
-	 * @param message
-	 *          actual message
-	 * @param chatType
-	 *          what chat type should be used
-	 */
 	public SM_MESSAGE(Npc sender, String message, ChatType chatType) {
 		this(sender, sender.getObjectId(), sender.getName(), message, chatType);
 	}

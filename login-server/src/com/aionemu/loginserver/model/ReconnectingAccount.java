@@ -17,9 +17,6 @@ public class ReconnectingAccount {
 	 */
 	private final int reconnectionKey;
 
-	/**
-	 * Constructor.
-	 */
 	public ReconnectingAccount(Account account, int reconnectionKey) {
 		this.account = account;
 		this.reconnectionKey = reconnectionKey;

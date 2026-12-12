@@ -21,8 +21,6 @@ public class SM_PLAYER_SEARCH extends AionServerPacket {
 	private List<Player> players;
 
 	/**
-	 * Constructs a new packet that will send these players
-	 * 
 	 * @param players
 	 *          List of players to show
 	 */

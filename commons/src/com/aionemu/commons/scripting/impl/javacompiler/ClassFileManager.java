@@ -34,8 +34,6 @@ public class ClassFileManager extends ForwardingJavaFileManager<JavaFileManager>
 	protected ScriptClassLoader parentClassLoader;
 
 	/**
-	 * Creates new ClassFileManager.
-	 *
 	 * @param compiler
 	 *          that will be used
 	 * @param listener

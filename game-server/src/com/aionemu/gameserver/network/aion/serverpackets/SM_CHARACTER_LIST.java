@@ -16,9 +16,6 @@ public class SM_CHARACTER_LIST extends AbstractPlayerInfoPacket {
 	 */
 	private final int playOk2;
 
-	/**
-	 * Constructs new <code>SM_CHARACTER_LIST </code> packet
-	 */
 	public SM_CHARACTER_LIST(int playOk2) {
 		this.playOk2 = playOk2;
 	}

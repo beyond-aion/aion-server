@@ -20,9 +20,6 @@ public class BlockList implements Iterable<BlockedPlayer> {
 	// Indexes blocked players by their player ID
 	private final Map<Integer, BlockedPlayer> blockedList;
 
-	/**
-	 * Constructs a new (empty) blocked list
-	 */
 	public BlockList() {
 		this.blockedList = new ConcurrentHashMap<>();
 	}

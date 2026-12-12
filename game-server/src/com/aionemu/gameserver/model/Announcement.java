@@ -13,9 +13,6 @@ public class Announcement {
 	private final String chatType;
 	private final int delay;
 
-	/**
-	 * Constructor with the ID of announcement
-	 */
 	public Announcement(int id, String announce, String faction, String chatType, int delay) {
 		this.id = id;
 		this.announce = announce;

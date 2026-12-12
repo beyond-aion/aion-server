@@ -59,9 +59,6 @@ public class GameServerInfo {
 	 */
 	private final Map<Integer, Account> accountsOnGameServer = new ConcurrentHashMap<>(); // changed by packets of game servers, which run concurrently
 
-	/**
-	 * Constructor.
-	 */
 	public GameServerInfo(byte id, String ipMask, String password) {
 		this.id = id;
 		this.ipMask = ipMask;

@@ -16,12 +16,6 @@ public class SM_NICKNAME_CHECK_RESPONSE extends AionServerPacket {
 	 */
 	private final int value;
 
-	/**
-	 * Constructs new <code>SM_NICKNAME_CHECK_RESPONSE</code> packet
-	 * 
-	 * @param value
-	 *          Response value
-	 */
 	public SM_NICKNAME_CHECK_RESPONSE(int value) {
 		this.value = value;
 	}
