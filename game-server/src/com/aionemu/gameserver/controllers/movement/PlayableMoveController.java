@@ -93,14 +93,17 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 
 		// abortMove() clears the destination to 0, 0, 0 before it unregisters him, and a tick of the move task already running in another thread would
 		// otherwise walk him towards the corner of the map, straight through the ground: at the end of a fear this put players hundreds of meters away
-		if (targetDestX == 0 && targetDestY == 0 && targetDestZ == 0)
+		float destX = targetDestX;
+		float destY = targetDestY;
+		float destZ = targetDestZ;
+		if (destX == 0 && destY == 0 && destZ == 0)
 			return;
 
 		float x = owner.getX();
 		float y = owner.getY();
 		float z = owner.getZ();
 
-		float dist = (float) PositionUtil.getDistance(x, y, z, targetDestX, targetDestY, targetDestZ);
+		float dist = (float) PositionUtil.getDistance(x, y, z, destX, destY, destZ);
 		if (dist < ARRIVAL_DISTANCE)
 			return;
 
@@ -113,9 +116,9 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 
 		float distXYFraction = futureXYDistPassed / dist;
 		float distZFraction = isJumping() ? futureZDistPassed / dist : distXYFraction;
-		float newX = (targetDestX - x) * distXYFraction + x;
-		float newY = (targetDestY - y) * distXYFraction + y;
-		float newZ = (targetDestZ - z) * distZFraction + z;
+		float newX = (destX - x) * distXYFraction + x;
+		float newY = (destY - y) * distXYFraction + y;
+		float newZ = (destZ - z) * distZFraction + z;
 		if (isControlled() && !owner.isFlying())
 			newZ = followGround(newX, newY, z, futureXYDistPassed);
 
