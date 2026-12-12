@@ -167,6 +167,7 @@ final class ControlledPlayerFall {
 		if (GeoDataConfig.MODE != GeoDataConfig.Mode.ON || player.isFlying() || player.isDead() || !player.isSpawned()
 			|| player.getEffectController().isAbnormalSet(AbnormalState.OPENAERIAL)) {
 			if (falling) { // whatever held him up took his speed, a fall afterwards starts from a standstill
+				falling = false;
 				fallSpeed = 0;
 				stopSliding();
 			}
@@ -196,7 +197,10 @@ final class ControlledPlayerFall {
 				player.getMoveController().stopFalling(groundZ);
 			}
 			standOnGround();
-			creep(groundZ);
+			if (isWedged())
+				creeping = false;
+			else
+				creep(groundZ);
 			return State.ON_GROUND;
 		}
 		boolean stepping = player.getMoveController().isMovingToDestination();
