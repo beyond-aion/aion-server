@@ -4,9 +4,10 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 
 /**
- * Manages the asking of and responding to <code>SM_QUESTION_WINDOW</code>
+ * Manages the asking of and responding to {@link SM_QUESTION_WINDOW}
  * 
  * @author Ben
  */

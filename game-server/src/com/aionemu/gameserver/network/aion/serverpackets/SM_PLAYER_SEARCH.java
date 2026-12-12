@@ -8,11 +8,12 @@ import com.aionemu.gameserver.model.gameobjects.player.DeniedStatus;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.clientpackets.CM_PLAYER_SEARCH;
 import com.aionemu.gameserver.utils.ChatUtil;
 
 /**
  * Sent to fill the search panel of a players social window<br />
- * I.E.: In response to a <code>CM_PLAYER_SEARCH</code>
+ * I.E.: In response to a {@link CM_PLAYER_SEARCH}
  * 
  * @author Ben
  */

@@ -58,6 +58,7 @@ import com.aionemu.gameserver.model.templates.ride.RideInfo;
 import com.aionemu.gameserver.model.templates.zone.ZoneType;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ASCENSION_MORPH;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_FRIEND_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATS_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -394,7 +395,7 @@ public class Player extends Creature {
 
 	/**
 	 * Sets this players friend list. <br />
-	 * Remember to send the player the <code>SM_FRIEND_LIST</code> packet.
+	 * Remember to send the player the {@link SM_FRIEND_LIST} packet.
 	 */
 	public void setFriendList(FriendList list) {
 		this.friendList = list;

@@ -1,9 +1,10 @@
 package com.aionemu.gameserver.model.gameobjects.player;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.network.aion.clientpackets.CM_QUESTION_RESPONSE;
 
 /**
- * Implemented by handlers of <code>CM_QUESTION_RESPONSE</code> responses
+ * Implemented by handlers of {@link CM_QUESTION_RESPONSE} responses
  * 
  * @author Ben, Lyahim
  */

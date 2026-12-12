@@ -8,6 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_FRIEND_NOTIFY;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_FRIEND_UPDATE;
+import com.aionemu.gameserver.services.player.PlayerService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.World;
 
@@ -58,7 +59,7 @@ public class FriendList implements Iterable<Friend> {
 
 	/**
 	 * Adds the given friend to the list<br />
-	 * To add a friend in the database, see <code>PlayerService</code>
+	 * To add a friend in the database, see {@link PlayerService}
 	 */
 	public void addFriend(Friend friend) {
 		friends.put(friend.getObjectId(), friend);
