@@ -135,6 +135,24 @@ public class GeoMap extends Node {
 		return closestCollision == null ? Float.NaN : closestCollision.getContactPoint().z;
 	}
 
+	/**
+	 * @return The upward unit normal of the surface whose z {@link #getZ(float, float, float, float, int)} returns for the same arguments, or null if
+	 *         there is none.
+	 */
+	public Vector3f getSurfaceNormal(float x, float y, float zMax, float zMin, int instanceId) {
+		if (zMax < zMin)
+			return null;
+		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
+		results.setCollectSurfaceNormals(true);
+		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
+		r.setLimit(zMax - zMin);
+		collideWith(r, results);
+		if (terrain != null)
+			terrain.collideAtOrigin(r, results);
+		CollisionResult closestCollision = results.getClosestCollision();
+		return closestCollision == null ? null : closestCollision.getSurfaceNormal();
+	}
+
 	public Vector3f getClosestCollision(float x, float y, float z, float targetX, float targetY, float targetZ, boolean atNearGroundZ, int instanceId,
 		byte intentions, IgnoreProperties ignoreProperties) {
 		Vector3f origin = new Vector3f(x, y, z + COLLISION_CHECK_Z_OFFSET);

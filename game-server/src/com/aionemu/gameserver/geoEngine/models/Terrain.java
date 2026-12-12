@@ -149,7 +149,8 @@ public class Terrain {
 			Vector3f resultPoint = new Vector3f(contactPoint);
 			if (results.shouldInvalidateSlopingSurface() && getMaximumZDiff(p1or4, p2, p3) > HEIGHTMAP_UNIT_SIZE) // height diff >2m means >45° elevation
 				resultPoint.setZ(Float.NaN);
-			results.addCollision(new CollisionResult(resultPoint, distance));
+			results.addCollision(new CollisionResult(resultPoint, distance,
+				results.shouldCollectSurfaceNormals() ? CollisionResult.upwardNormal(p1or4, p2, p3) : null));
 		}
 		return true;
 	}

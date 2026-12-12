@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.controllers.movement;
 
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
@@ -21,6 +22,16 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	 * the third, or the fourth in fly zones.
 	 */
 	private static final float MIN_FALL_DAMAGE_HEIGHT = 10, LETHAL_FALL_HEIGHT = 50, MAX_MIDAIR_FALL_HEIGHT = 50, MAX_MIDAIR_FALL_HEIGHT_IN_FLY_ZONE = 100;
+	/**
+	 * The client pulls a character in the air with this downward acceleration as long as he is above the height where he last touched the ground,
+	 * and with {@link #FALL_GRAVITY} below it. So a jump flies its arc with this back to the takeoff height, and a jump over lower ground goes on
+	 * from there as an ordinary fall, at the speed the arc ended with.
+	 */
+	public static final float JUMP_GRAVITY = 22;
+	/** Downward acceleration of an ordinary fall on foot. */
+	private static final float FALL_GRAVITY = 9.81f;
+	/** No jump lasts longer than this, a jump which seems to is one whose landing went unreported. */
+	private static final float MAX_JUMP_SECONDS = 3;
 
 	/**
 	 * Bounds of the client's stop answering a speed change, see {@link #consumeSpeedChangeStop}.
@@ -34,6 +45,9 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	private long lastPositionFromClientMillis;
 	private WorldPosition lastPositionFromClient;
 	private long lastRandomMoveLocEffectTimeMillis;
+	private boolean divingFromFlight;
+	private long jumpStartMillis;
+	private float jumpStartX, jumpStartY, jumpStartZ, jumpVelocityX, jumpVelocityY, jumpVelocityZ;
 	private volatile long speedInfoSentMillis;
 
 	public PlayerMoveController(Player owner) {
@@ -107,6 +121,18 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	}
 
 	/**
+	 * Marks the player as left in the air after flying or gliding: his client drops him more than twice as fast as one who fell on foot, until he
+	 * lands.
+	 */
+	public void setDivingFromFlight() {
+		divingFromFlight = true;
+	}
+
+	public boolean isDivingFromFlight() {
+		return divingFromFlight;
+	}
+
+	/**
 	 * Called for move packets in which the player falls. A fall packet that already touches the ground counts as landing.
 	 */
 	public void updateFalling(float newZ) {
@@ -114,6 +140,14 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 			stopFalling(newZ);
 			return;
 		}
+		updateAirborne(newZ);
+	}
+
+	/**
+	 * Follows a fall the server moves him through, without taking nearby ground for a landing: the server lands him itself, and a slide passes close
+	 * above the slope all the way down, so landing him there would split its height into pieces too short to hurt.
+	 */
+	public void updateAirborne(float newZ) {
 		if (isBelowWorld(newZ)) {
 			dieFromFall();
 			return;
@@ -163,6 +197,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	 * @param moved False if the packet is not movement, so a running cast does not count it.
 	 */
 	public void stopFalling(float newZ, boolean moved) {
+		divingFromFlight = false;
 		if (isBelowWorld(newZ)) {
 			dieFromFall();
 			return;
@@ -193,9 +228,56 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	}
 
 	/**
+	 * Remembers where and how fast a jump started: the client reports no position until it comes down again.
+	 */
+	public void onJumpStarted(float x, float y, float z, float velocityX, float velocityY, float velocityZ) {
+		jumpStartMillis = System.currentTimeMillis();
+		jumpStartX = x;
+		jumpStartY = y;
+		jumpStartZ = z;
+		jumpVelocityX = velocityX;
+		jumpVelocityY = velocityY;
+		jumpVelocityZ = velocityZ;
+	}
+
+	/**
+	 * @return The height the jump he started last took off from, or {@link Float#NaN} if he is not jumping.
+	 */
+	public float getJumpStartZ() {
+		return getJumpPosition() == null ? Float.NaN : jumpStartZ;
+	}
+
+	public void onJumpEnded() {
+		jumpStartMillis = 0;
+	}
+
+	/**
+	 * @return Where the jump he started last has carried him by now, ignoring whatever it ran into, or null if he is not jumping.
+	 */
+	public Vector3f getJumpPosition() {
+		if (jumpStartMillis == 0)
+			return null;
+		float seconds = (System.currentTimeMillis() - jumpStartMillis) / 1000f;
+		if (seconds > MAX_JUMP_SECONDS)
+			return null;
+		float arcSeconds = Math.max(0, 2 * jumpVelocityZ / JUMP_GRAVITY); // back at the takeoff height
+		float z;
+		if (seconds <= arcSeconds) {
+			z = jumpStartZ + jumpVelocityZ * seconds - JUMP_GRAVITY * seconds * seconds / 2;
+		} else {
+			float fallSeconds = seconds - arcSeconds;
+			z = jumpStartZ - jumpVelocityZ * fallSeconds - FALL_GRAVITY * fallSeconds * fallSeconds / 2;
+		}
+		// the horizontal speed stays the same all the way, the client has no air drag
+		return new Vector3f(jumpStartX + jumpVelocityX * seconds, jumpStartY + jumpVelocityY * seconds, z);
+	}
+
+	/**
 	 * Forgets where the current fall started, so a teleport or a landing from a flight path doesn't count as one.
 	 */
 	public void resetFalling() {
+		onJumpEnded();
+		divingFromFlight = false;
 		fallStartZ = Float.NaN;
 		lastZ = Float.NaN;
 	}
