@@ -16,10 +16,8 @@ import com.aionemu.gameserver.world.World;
  */
 public class CM_MOVE_IN_AIR extends AionClientPacket {
 
-	/**
-	 * Allowed distance between the reported position and the position on the windstream path at the reported progress.
-	 */
-	private static final float MAX_WINDSTREAM_DEVIATION = 170;
+	// Retail 5.8 allows 170 m. Interpolating up to the endpoint lets us reject larger detours while tolerating sampling error on bends.
+	private static final float MAX_WINDSTREAM_DEVIATION = 40;
 
 	private int worldId;
 	private float x, y, z;

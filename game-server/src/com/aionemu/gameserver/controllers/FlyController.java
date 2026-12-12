@@ -21,8 +21,10 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class FlyController {
 
 	private static final long FLY_REUSE_TIME = 10000;
+	// The client approaches the entry point at its current speed. This server timeout only expires unconfirmed requests.
 	private static final long WINDSTREAM_ENTRY_TIMEOUT = 5000;
-	private static final float MAX_WINDSTREAM_LANDING_DISTANCE = 85;
+	// Retail 4.6 allows landing within 85 m. Require a closer approach to prevent early exits from locked paths.
+	private static final float MAX_WINDSTREAM_LANDING_DISTANCE = 30;
 	private final Player player;
 	private volatile WindstreamEntry pendingWindstream;
 

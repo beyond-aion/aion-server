@@ -6,12 +6,10 @@ public class FlightPath {
 	// Stricter than retail: cap the credited duration so omitting the end packet cannot extend a boost for the entire path.
 	private static final int BOOST_DURATION = 5000;
 	private static final int BOOST_COOLDOWN = 15000;
-	private static final int LANDING_TOLERANCE = 1000;
-	/**
-	 * Stricter than retail, which only logs progress jumps of more than 2 s between two updates: progress ahead of the time elapsed since the start
-	 * by more than this many milliseconds is refused, so a client can't skip along the path. Remove the check to fall back to retail.
-	 */
-	private static final int MAX_PROGRESS_LEAD = 2000;
+	// Retail 4.6 has no landing time check. Require progress near the end too, allowing for the last movement update.
+	private static final int LANDING_TOLERANCE = 500;
+	// Retail only logs jumps over 2000 ms between updates. Cap the total lead over elapsed time so small jumps cannot accumulate.
+	private static final int MAX_PROGRESS_LEAD = 500;
 
 	private final Type type;
 	private final int id;
@@ -59,9 +57,6 @@ public class FlightPath {
 		return progress >= distance && progress - startDistance <= getElapsedTime() + MAX_PROGRESS_LEAD;
 	}
 
-	/**
-	 * Use the last accepted path update, allowing for one missing update at the end of the sequence.
-	 */
 	public boolean hasReachedEnd(int duration) {
 		return distance + getBoostGain(distance) >= duration - LANDING_TOLERANCE;
 	}

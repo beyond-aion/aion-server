@@ -2,11 +2,16 @@ package com.aionemu.gameserver.controllers;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.StringReader;
+
 import org.junit.jupiter.api.Test;
+
+import jakarta.xml.bind.JAXB;
 
 import com.aionemu.gameserver.controllers.FlyController.WindstreamEntry;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath.Type;
+import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 
 class WindstreamTest {
 
@@ -21,7 +26,12 @@ class WindstreamTest {
 
 	@Test
 	void progressCannotGoBackOrSkipAheadFromAMidPathEntry() {
-		FlightPath flight = new FlightPath(Type.WINDSTREAM, 155001, 11100);
+		FlightPath flight = new FlightPath(Type.WINDSTREAM, 155001, 11100) {
+			@Override
+			public long getElapsedTime() {
+				return 672;
+			}
+		};
 		assertTrue(flight.isProgressReachable(11100));
 		assertFalse(flight.isProgressReachable(0));
 		assertFalse(flight.isProgressReachable(Integer.MIN_VALUE));
@@ -29,14 +39,36 @@ class WindstreamTest {
 		flight.setDistance(11772);
 		assertFalse(flight.isProgressReachable(11100));
 		assertTrue(flight.isProgressReachable(11772));
+		assertTrue(flight.isProgressReachable(12272));
+		assertFalse(flight.isProgressReachable(12273));
 	}
 
 	@Test
 	void onlyTheLastPartOfThePathAllowsLanding() {
 		FlightPath flight = new FlightPath(Type.WINDSTREAM, 155001, 11100);
 		assertFalse(flight.hasReachedEnd(17500));
-		flight.setDistance(17491);
+		flight.setDistance(16999);
+		assertFalse(flight.hasReachedEnd(17500));
+		flight.setDistance(17000);
 		assertTrue(flight.hasReachedEnd(17500));
+	}
+
+	@Test
+	void lastSegmentUsesTheRemainingSequenceTime() {
+		FlyPathEntry path = JAXB.unmarshal(new StringReader("""
+			<flypath_location time="1.5" ex="30" ey="20" ez="10">
+				<windstream_point x="0" y="0" z="0"/>
+				<windstream_point x="10" y="20" z="30"/>
+			</flypath_location>
+			"""), FlyPathEntry.class);
+		assertEquals(5, path.getWindstreamPosition(500).getX());
+		assertEquals(10, path.getWindstreamPosition(1000).getX());
+		var midpoint = path.getWindstreamPosition(1250);
+		assertEquals(20, midpoint.getX());
+		assertEquals(20, midpoint.getY());
+		assertEquals(20, midpoint.getZ());
+		assertEquals(30, path.getWindstreamPosition(1500).getX());
+		assertEquals(30, path.getWindstreamPosition(1600).getX());
 	}
 
 	@Test
