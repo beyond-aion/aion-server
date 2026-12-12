@@ -27,7 +27,6 @@ public class SessionKey {
 
 	/**
 	 * Create new SesionKey for this Account
-	 * 
 	 */
 	public SessionKey(Account acc) {
 		this.accountId = acc.getId();
@@ -38,7 +37,6 @@ public class SessionKey {
 
 	/**
 	 * Create new SesionKey with given values.
-	 * 
 	 */
 	public SessionKey(int accountId, int loginOk, int playOk1, int playOk2) {
 		this.accountId = accountId;

@@ -30,7 +30,6 @@ public abstract class AbstractInteractionTask {
 
 	/**
 	 * Called on each interaction
-	 * 
 	 */
 	protected abstract boolean onInteraction();
 

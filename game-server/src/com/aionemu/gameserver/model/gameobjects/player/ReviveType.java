@@ -34,7 +34,6 @@ public enum ReviveType {
 
 	/**
 	 * Constructor.
-	 * 
 	 */
 	private ReviveType(int typeId) {
 		this.typeId = typeId;

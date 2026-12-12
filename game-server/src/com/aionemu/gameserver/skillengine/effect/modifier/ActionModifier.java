@@ -24,7 +24,6 @@ public abstract class ActionModifier {
 
 	/**
 	 * Applies modifier to original value
-	 * 
 	 */
 	public abstract int analyze(Effect effect);
 

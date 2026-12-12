@@ -13,7 +13,6 @@ public class FollowStartService {
 
 	/**
 	 * Schedule new following checker task
-	 * 
 	 */
 	public static final Future<?> newFollowingToTargetCheckTask(Summon follower, Creature leading) {
 		return ThreadPoolManager.getInstance().scheduleAtFixedRate(new FollowSummonTaskAI(leading, follower), 1000, 1000);

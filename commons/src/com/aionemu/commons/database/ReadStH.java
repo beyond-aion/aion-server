@@ -13,7 +13,6 @@ public interface ReadStH {
 
 	/**
 	 * Allows coder to read data after query execution. Automatically recycles connection and closes ResultSet.
-	 * 
 	 */
 	public void handleRead(ResultSet rset) throws SQLException;
 }

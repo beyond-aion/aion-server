@@ -52,7 +52,6 @@ public abstract class VisibleObject extends AionObject {
 
 	/**
 	 * Constructor.
-	 *
 	 */
 	public VisibleObject(int objId, VisibleObjectController<? extends VisibleObject> controller, SpawnTemplate spawnTemplate,
 		VisibleObjectTemplate objectTemplate, WorldPosition position, boolean autoReleaseObjectId) {
@@ -188,7 +187,6 @@ public abstract class VisibleObject extends AionObject {
 
 	/**
 	 * Set KnownList to this VisibleObject
-	 *
 	 */
 	public void setKnownlist(KnownList knownlist) {
 		this.knownlist = knownlist;
@@ -232,7 +230,6 @@ public abstract class VisibleObject extends AionObject {
 
 	/**
 	 * Return spawnTemplate template of this VisibleObject
-	 *
 	 */
 	public SpawnTemplate getSpawn() {
 		return spawnTemplate;

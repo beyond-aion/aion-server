@@ -58,7 +58,6 @@ public class BlockList implements Iterable<BlockedPlayer> {
 	 * <ul>
 	 * <li>Does not send packets or update the database</li>
 	 * </ul>
-	 * 
 	 */
 	public void remove(int objIdOfPlayer) {
 		blockedList.remove(objIdOfPlayer);

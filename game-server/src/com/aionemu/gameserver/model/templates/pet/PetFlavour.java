@@ -45,7 +45,6 @@ public class PetFlavour {
 
 	/**
 	 * Returns reward details if earned, otherwise null. Updates progress automatically
-	 * 
 	 */
 	public PetFeedResult processFeedResult(PetFeedProgress progress, FoodType foodType, int itemLevel, int playerLevel) {
 		PetRewards rewardGroup = null;

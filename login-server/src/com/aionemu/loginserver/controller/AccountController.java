@@ -345,7 +345,6 @@ public class AccountController {
 
 	/**
 	 * SM_SERVER_LIST call
-	 * 
 	 */
 	public static void sendServerListFor(int accountId) {
 		LoginConnection con = accountsOnLS.get(accountId);

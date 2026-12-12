@@ -127,7 +127,6 @@ public class CollisionResults implements Iterable<CollisionResult> {
 
 	/**
 	 * Internal use only.
-	 * 
 	 */
 	public CollisionResult getCollisionDirect(int index) {
 		return results.get(index);

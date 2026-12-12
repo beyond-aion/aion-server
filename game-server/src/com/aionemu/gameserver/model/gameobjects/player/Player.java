@@ -265,7 +265,6 @@ public class Player extends Creature {
 
 	/**
 	 * Set connection of this player.
-	 * 
 	 */
 	public void setClientConnection(AionConnection clientConnection) {
 		this.clientConnection = clientConnection;
@@ -306,7 +305,6 @@ public class Player extends Creature {
 
 	/**
 	 * Gets this players Friend List
-	 * 
 	 */
 	public FriendList getFriendList() {
 		return friendList;
@@ -323,7 +321,6 @@ public class Player extends Creature {
 
 	/**
 	 * Sets whether this player is looking for a group
-	 * 
 	 */
 	public void setLookingForGroup(boolean lookingForGroup) {
 		this.lookingForGroup = lookingForGroup;
@@ -398,7 +395,6 @@ public class Player extends Creature {
 	/**
 	 * Sets this players friend list. <br />
 	 * Remember to send the player the <code>SM_FRIEND_LIST</code> packet.
-	 * 
 	 */
 	public void setFriendList(FriendList list) {
 		this.friendList = list;
@@ -428,7 +424,6 @@ public class Player extends Creature {
 
 	/**
 	 * Gets the ResponseRequester for this player
-	 * 
 	 */
 	public ResponseRequester getResponseRequester() {
 		return requester;
@@ -724,7 +719,6 @@ public class Player extends Creature {
 
 	/**
 	 * CreatureState is unreliable for players returns true if player is flying or gliding
-	 * 
 	 */
 	@Override
 	public boolean isFlying() {
@@ -733,7 +727,6 @@ public class Player extends Creature {
 
 	/**
 	 * CreatureState is unreliable for players returns true if player is flying
-	 * 
 	 */
 	@Override
 	public boolean isInFlyingState() {
@@ -863,7 +856,6 @@ public class Player extends Creature {
 	 * - different race<br>
 	 * - duel partner<br>
 	 * - in pvp zone
-	 * 
 	 */
 	@Override
 	public boolean isEnemyFrom(Player enemy) {
@@ -1145,7 +1137,6 @@ public class Player extends Creature {
 
 	/**
 	 * Quest completion
-	 * 
 	 */
 	public boolean isCompleteQuest(int questId) {
 		QuestState qs = getQuestStateList().getQuestState(questId);
@@ -1397,7 +1388,6 @@ public class Player extends Creature {
 
 	/**
 	 * Stone Use Order determined by highest inventory slot. :( If player has two types, wrong one might be used.
-	 *
 	 */
 	public Item getSelfRezStone() {
 		Item item;

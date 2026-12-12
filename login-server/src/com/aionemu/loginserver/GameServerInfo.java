@@ -61,7 +61,6 @@ public class GameServerInfo {
 
 	/**
 	 * Constructor.
-	 * 
 	 */
 	public GameServerInfo(byte id, String ipMask, String password) {
 		this.id = id;
@@ -107,7 +106,6 @@ public class GameServerInfo {
 
 	/**
 	 * Set port for this GameServer.
-	 * 
 	 */
 	public void setPort(int port) {
 		this.port = port;
@@ -134,7 +132,6 @@ public class GameServerInfo {
 
 	/**
 	 * Returns active GsConnection for this GameServer or null if this GameServer is down.
-	 * 
 	 */
 	public final GsConnection getConnection() {
 		return gscHandler;
@@ -142,7 +139,6 @@ public class GameServerInfo {
 
 	/**
 	 * Set active GsConnection.
-	 * 
 	 */
 	public final void setConnection(GsConnection gscHandler) {
 		this.gscHandler = gscHandler;
@@ -167,7 +163,6 @@ public class GameServerInfo {
 
 	/**
 	 * Set max allowed players for this GameServer.
-	 * 
 	 */
 	public final void setMaxPlayers(int maxPlayers) {
 		this.maxPlayers = maxPlayers;
@@ -203,7 +198,6 @@ public class GameServerInfo {
 
 	/**
 	 * Add account to this GameServer
-	 * 
 	 */
 	public final void addAccountToGameServer(Account acc) {
 		accountsOnGameServer.put(acc.getId(), acc);

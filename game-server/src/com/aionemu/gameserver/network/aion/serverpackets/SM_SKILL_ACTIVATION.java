@@ -14,7 +14,6 @@ public class SM_SKILL_ACTIVATION extends AionServerPacket {
 
 	/**
 	 * For toggle skills
-	 * 
 	 */
 	public SM_SKILL_ACTIVATION(int skillId, boolean isActive) {
 		this.skillId = skillId;
@@ -24,7 +23,6 @@ public class SM_SKILL_ACTIVATION extends AionServerPacket {
 
 	/**
 	 * For stigma remove should work in 1.5.1.15
-	 * 
 	 */
 	public SM_SKILL_ACTIVATION(int skillId) {
 		this.skillId = skillId;

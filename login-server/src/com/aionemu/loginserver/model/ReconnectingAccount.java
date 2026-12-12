@@ -19,7 +19,6 @@ public class ReconnectingAccount {
 
 	/**
 	 * Constructor.
-	 * 
 	 */
 	public ReconnectingAccount(Account account, int reconnectionKey) {
 		this.account = account;
@@ -28,7 +27,6 @@ public class ReconnectingAccount {
 
 	/**
 	 * Return Account.
-	 * 
 	 */
 	public Account getAccount() {
 		return account;
@@ -36,7 +34,6 @@ public class ReconnectingAccount {
 
 	/**
 	 * Return reconnection key for this account
-	 * 
 	 */
 	public int getReconnectionKey() {
 		return reconnectionKey;

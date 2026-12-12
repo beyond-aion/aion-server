@@ -44,7 +44,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Attach client connection to this packet.
-	 *
 	 */
 	public void setConnection(T client) {
 		this.client = client;
@@ -97,7 +96,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read int from this packet buffer.
-	 *
 	 */
 	protected final int readD() {
 		return buf.readIntLE();
@@ -105,7 +103,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read byte from this packet buffer.
-	 *
 	 */
 	protected final byte readC() {
 		return buf.readByte();
@@ -113,7 +110,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read unsigned byte from this packet buffer.
-	 *
 	 */
 	protected final int readUC() {
 		return buf.readUnsignedByte();
@@ -121,7 +117,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read short from this packet buffer.
-	 *
 	 */
 	protected final short readH() {
 		return buf.readShortLE();
@@ -129,7 +124,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read unsigned short from this packet buffer.
-	 *
 	 */
 	protected final int readUH() {
 		return buf.readUnsignedShortLE();
@@ -137,7 +131,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read double from this packet buffer.
-	 *
 	 */
 	protected final double readDF() {
 		return buf.readDoubleLE();
@@ -145,7 +138,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read double from this packet buffer.
-	 *
 	 */
 	protected final float readF() {
 		return buf.readFloatLE();
@@ -153,7 +145,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read long from this packet buffer.
-	 *
 	 */
 	protected final long readQ() {
 		return buf.readLongLE();
@@ -161,7 +152,6 @@ public abstract class BaseClientPacket<T extends NettyConnection<?, ?>> extends 
 
 	/**
 	 * Read String from this packet buffer.
-	 *
 	 */
 	protected final String readS() {
 		StringBuilder sb = new StringBuilder();

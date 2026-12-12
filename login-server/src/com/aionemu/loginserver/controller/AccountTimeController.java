@@ -17,7 +17,6 @@ public class AccountTimeController {
 	/**
 	 * Update account time when character logins. The following field are being updated: - LastLoginTime (set to CurrentTime) - RestTime (set to
 	 * (RestTime + (CurrentTime-LastLoginTime - SessionDuration))
-	 * 
 	 */
 	public static void updateOnLogin(Account account) {
 		AccountTime accountTime = account.getAccountTime();
@@ -47,7 +46,6 @@ public class AccountTimeController {
 	/**
 	 * Update account time when character logouts. The following field are being updated: - SessionTime (set to CurrentTime - LastLoginTime) -
 	 * AccumulatedOnlineTime (set to AccumulatedOnlineTime + SessionTime)
-	 * 
 	 */
 	public static void updateOnLogout(Account account) {
 		AccountTime accountTime = account.getAccountTime();

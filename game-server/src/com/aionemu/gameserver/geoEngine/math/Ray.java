@@ -307,7 +307,6 @@ public final class Ray implements Cloneable, Collidable {
 	 * <code>getLimit</code> returns the limit or the ray, aka the length. If the limit is not infinity, then this ray is
 	 * a line with length <code>
 	 * limit</code>.
-	 * 
 	 */
 	public float getLimit() {
 		return limit;

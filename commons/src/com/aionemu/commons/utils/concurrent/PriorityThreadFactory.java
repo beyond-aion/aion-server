@@ -27,7 +27,6 @@ public class PriorityThreadFactory implements ThreadFactory {
 
 	/**
 	 * Constructor.
-	 * 
 	 */
 	public PriorityThreadFactory(String name, int prio) {
 		this.prio = prio;

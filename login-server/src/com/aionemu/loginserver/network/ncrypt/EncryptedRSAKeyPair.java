@@ -75,7 +75,6 @@ public class EncryptedRSAKeyPair {
 
 	/**
 	 * Get default RSA key pair
-	 * 
 	 */
 	public KeyPair getRSAKeyPair() {
 		return RSAKeyPair;
@@ -83,7 +82,6 @@ public class EncryptedRSAKeyPair {
 
 	/**
 	 * Get encrypted modulus to be transferred on the net.
-	 * 
 	 */
 	public byte[] getEncryptedModulus() {
 		return encryptedModulus;

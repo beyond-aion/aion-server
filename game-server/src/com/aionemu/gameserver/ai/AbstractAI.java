@@ -154,7 +154,6 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 
 	/**
 	 * Will be hidden for all AI's below NpcAI
-	 * 
 	 */
 	public T getOwner() {
 		return owner;

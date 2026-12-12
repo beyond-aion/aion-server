@@ -35,7 +35,6 @@ public class FullBonus {
 
 	/**
 	 * Sets number of items in the set (when this bonus applies)
-	 * 
 	 */
 	public void setNumberOfItems(int number) {
 		this.totalnumberofitems = number;

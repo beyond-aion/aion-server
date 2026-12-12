@@ -64,7 +64,6 @@ public interface AI {
 
 	/**
 	 * Used to manipulate any game stat of the owner.
-	 *
 	 */
 	void modifyOwnerStat(Stat2 stat);
 

@@ -472,7 +472,6 @@ public final class Vector3f implements Cloneable {
 	 * <code>multLocal</code> multiplies this vector by 3 scalars
 	 * internally, and returns a handle to this vector for easy chaining of
 	 * calls.
-	 *
 	 */
 	public Vector3f multLocal(float x, float y, float z) {
 		this.x *= x;
@@ -712,7 +711,6 @@ public final class Vector3f implements Cloneable {
 	 * <code>maxLocal</code> computes the maximum value for each
 	 * component in this and <code>other</code> vector. The result is stored
 	 * in this vector.
-	 * 
 	 */
 	public void maxLocal(Vector3f other) {
 		x = other.x > x ? other.x : x;
@@ -724,7 +722,6 @@ public final class Vector3f implements Cloneable {
 	 * <code>minLocal</code> computes the minimum value for each
 	 * component in this and <code>other</code> vector. The result is stored
 	 * in this vector.
-	 * 
 	 */
 	public void minLocal(Vector3f other) {
 		x = other.x < x ? other.x : x;

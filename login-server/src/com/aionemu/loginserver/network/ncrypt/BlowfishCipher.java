@@ -266,7 +266,6 @@ public class BlowfishCipher {
 
 	/**
 	 * The round (Feistel) function of Blowfish cipher
-	 * 
 	 */
 	private int F(int x) {
 		int a, b, c, d;

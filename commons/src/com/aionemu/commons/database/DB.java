@@ -146,7 +146,6 @@ public final class DB {
 
 	/**
 	 * Call stored procedure
-	 * 
 	 */
 	public static boolean call(String query, ReadStH reader) {
 		try (Connection con = DatabaseFactory.getConnection(); CallableStatement stmt = con.prepareCall(query)) {

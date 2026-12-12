@@ -14,7 +14,6 @@ public interface ParamReadStH extends ReadStH {
 
 	/**
 	 * Enables coder to manually modify statement parameters.
-	 * 
 	 */
 	public void setParams(PreparedStatement stmt) throws SQLException;
 }

@@ -22,7 +22,6 @@ public class ChallengeTask {
 
 	/**
 	 * Used for loading tasks from DAO.
-	 * 
 	 */
 	public ChallengeTask(int taskId, int ownerId, Map<Integer, ChallengeQuest> quests, Timestamp completeTime) {
 		this.taskId = taskId;
@@ -34,7 +33,6 @@ public class ChallengeTask {
 
 	/**
 	 * Used for creating new tasks in runtime.
-	 * 
 	 */
 	public ChallengeTask(int ownerId, ChallengeTaskTemplate template) {
 		this.taskId = template.getId();

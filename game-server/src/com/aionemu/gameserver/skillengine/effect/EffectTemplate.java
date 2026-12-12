@@ -276,7 +276,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Calculate effect result
-	 *
 	 */
 	public void calculate(Effect effect) {
 		calculate(effect, null, null, element);
@@ -290,7 +289,6 @@ public abstract class EffectTemplate {
 	 * 1) check conditions 2) check preeffect 3) check effectresistrate 4) check noresist 5) decide if its magical or physical effect 6) physical -
 	 * check cannotmiss 7) check magic resist / dodge 8) addsuccess exceptions: buffbind buffsilence buffsleep buffstun randommoveloc recallinstant
 	 * returneffect returnpoint shieldeffect signeteffect summoneffect xpboosteffect
-	 * 
 	 */
 	public boolean calculate(Effect effect, StatEnum statEnum, SpellStatus spellStatus, SkillElement element) {
 		if (effect.getSkillTemplate().isPassive()) {
@@ -374,7 +372,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Apply effect to effected
-	 * 
 	 */
 	public abstract void applyEffect(Effect effect);
 
@@ -388,7 +385,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Start effect on effected
-	 * 
 	 */
 	public void startEffect(Effect effect) {
 	}
@@ -476,14 +472,12 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Do periodic effect on effected
-	 * 
 	 */
 	public void onPeriodicAction(Effect effect) {
 	}
 
 	/**
 	 * End effect on effected
-	 * 
 	 */
 	public void endEffect(Effect effect) {
 	}

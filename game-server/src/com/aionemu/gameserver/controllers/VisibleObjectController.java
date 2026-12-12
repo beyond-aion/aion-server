@@ -21,7 +21,6 @@ public abstract class VisibleObjectController<T extends VisibleObject> {
 
 	/**
 	 * Set owner (controller object).
-	 * 
 	 */
 	public void setOwner(T owner) {
 		this.owner = owner;
@@ -36,21 +35,18 @@ public abstract class VisibleObjectController<T extends VisibleObject> {
 
 	/**
 	 * Called when controlled object is seeing other VisibleObject.
-	 * 
 	 */
 	public void see(VisibleObject object) {
 	}
 
 	/**
 	 * Called when controlled object no longer sees some other VisibleObject.
-	 * 
 	 */
 	public void notSee(VisibleObject object, ObjectDeleteAnimation animation) {
 	}
 
 	/**
 	 * Called when controlled object no longer knows some other VisibleObject.
-	 * 
 	 */
 	public void notKnow(VisibleObject object) {
 	}

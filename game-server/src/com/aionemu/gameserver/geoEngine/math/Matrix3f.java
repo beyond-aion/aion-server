@@ -871,7 +871,6 @@ public final class Matrix3f implements Cloneable {
 
     /**
      * Inverts this matrix locally.
-     * 
      */
     public Matrix3f invertLocal() {
         float det = determinant();

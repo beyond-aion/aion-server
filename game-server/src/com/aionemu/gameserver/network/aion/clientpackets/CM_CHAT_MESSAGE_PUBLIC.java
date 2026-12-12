@@ -109,7 +109,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all players that are not in blocklist (except GMs)
-	 *
 	 */
 	private void broadcastToPlayers(final Player player) {
 		PacketSendUtility.broadcastPacket(player, new SM_MESSAGE(player, message, type), true,
@@ -118,7 +117,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all group members.
-	 *
 	 */
 	private void broadcastToGroupMembers(final Player player) {
 		player.getCurrentGroup().sendPackets(new SM_MESSAGE(player, message, type));
@@ -126,7 +124,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all alliance members
-	 *
 	 */
 	private void broadcastToAllianceMembers(final Player player) {
 		player.getPlayerAlliance().sendPackets(new SM_MESSAGE(player, message, type));
@@ -134,7 +131,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all league members
-	 *
 	 */
 	private void broadcastToLeagueMembers(final Player player) {
 		player.getPlayerAlliance().getLeague().sendPackets(new SM_MESSAGE(player, message, type));
@@ -142,7 +138,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all legion members
-	 *
 	 */
 	private void broadcastToLegionMembers(final Player player) {
 		PacketSendUtility.broadcastToLegion(player.getLegion(), new SM_MESSAGE(player, message, type));

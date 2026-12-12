@@ -78,7 +78,6 @@ public class PlayerService {
 
 	/**
 	 * Stores player data into db
-	 *
 	 */
 	public static void storePlayer(Player player) {
 		PlayerDAO.storePlayer(player);
@@ -183,7 +182,6 @@ public class PlayerService {
 
 	/**
 	 * This method is used for creating new players
-	 *
 	 */
 	public static Player newPlayer(PlayerAccountData playerAccountData, Account account) {
 		PlayerCommonData playerCommonData = playerAccountData.getPlayerCommonData();

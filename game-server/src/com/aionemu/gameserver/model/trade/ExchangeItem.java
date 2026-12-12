@@ -13,7 +13,6 @@ public class ExchangeItem {
 
 	/**
 	 * Used when exchange item != original item
-	 * 
 	 */
 	public ExchangeItem(int itemObjId, long itemCount, Item item) {
 		this.itemObjId = itemObjId;

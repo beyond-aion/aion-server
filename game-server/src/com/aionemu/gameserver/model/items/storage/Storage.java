@@ -195,7 +195,6 @@ public abstract class Storage implements IStorage {
 	/**
 	 * This method should be called only for new items added to inventory (loading from DB) If item is equiped - will be put to equipment if item is
 	 * unequiped - will be put to default bag for now Kinah is stored separately as it will be used frequently
-	 * 
 	 */
 	@Override
 	public synchronized void onLoadHandler(Item item) {
@@ -239,7 +238,6 @@ public abstract class Storage implements IStorage {
 
 	/**
 	 * used only for character transfers
-	 * 
 	 */
 	public synchronized Item add_CharacterTransfer(Item item) {
 		return putLocked(item) ? item : null;

@@ -9,7 +9,6 @@ public class Util {
 
 	/**
 	 * Converts name to valid pattern For example : "atracer" -> "Atracer"
-	 * 
 	 */
 	public static String convertName(String name) {
 		if (!name.isEmpty()) {

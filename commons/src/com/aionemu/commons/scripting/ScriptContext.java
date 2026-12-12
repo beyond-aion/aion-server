@@ -75,7 +75,6 @@ public interface ScriptContext {
 
 	/**
 	 * Returns hashCoded of this ScriptContext. Hashcode is calculated using root file and parent context(if available)
-	 * 
 	 */
 	@Override
 	int hashCode();

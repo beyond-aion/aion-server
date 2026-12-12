@@ -342,7 +342,6 @@ public class BrokerItem implements Comparable<BrokerItem>, Persistable {
 	 * 2 - by level;<br>
 	 * 4 - by totalPrice;<br>
 	 * 6 - by price for piece (Math.round(item.getPrice() / item.getItemCount))<br>
-	 * 
 	 */
 	public static Comparator<BrokerItem> getComparatoryByType(byte sortType) {
 		switch (sortType) {

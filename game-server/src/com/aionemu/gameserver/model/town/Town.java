@@ -38,7 +38,6 @@ public class Town implements Persistable, L10n {
 
 	/**
 	 * Used only from DAO.
-	 * 
 	 */
 	public Town(int id, int level, int points, Race race, Timestamp levelUpDate) {
 		this.id = id;
@@ -54,7 +53,6 @@ public class Town implements Persistable, L10n {
 
 	/**
 	 * Used for initial import from house templates.
-	 * 
 	 */
 	public Town(int id, Race race) {
 		this(id, 1, 0, race, new Timestamp(60000));
