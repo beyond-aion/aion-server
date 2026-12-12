@@ -198,8 +198,7 @@ public class Npc extends Creature {
 	}
 
 	public int getShortAggroRange() {
-		int aggroRange = getAggroRange();
-		return aggroRange < 8 ? aggroRange / 2 : 4;
+		return getObjectTemplate().getShortAggroRange();
 	}
 
 	public int getAggroAngle() {

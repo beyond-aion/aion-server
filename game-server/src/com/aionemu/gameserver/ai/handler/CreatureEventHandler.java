@@ -89,15 +89,15 @@ public class CreatureEventHandler {
 	}
 
 	private static boolean isInSeeRange(Creature creature, Npc npc) {
-		if (npc.getAggroAngle() == 0 || npc.getAggroRange() == 0)
+		if (npc.getAggroRange() == 0)
 			return false;
-		if (!PositionUtil.isInRange(npc, creature, npc.getAggroRange(), false))
+		if (!PositionUtil.isInRangeWithOwnBounds(npc, creature, npc.getAggroRange()))
 			return false;
-		return PositionUtil.isInFrontOf(creature, npc, npc.getAggroAngle() / 2f) || PositionUtil.isInRange(npc, creature, npc.getShortAggroRange(), false);
+		return PositionUtil.isInFrontOf(creature, npc, npc.getAggroAngle() / 2f) || PositionUtil.isInRangeWithOwnBounds(npc, creature, npc.getShortAggroRange());
 	}
 
 	private static boolean validateAggro(Npc owner, Creature creature) {
 		return creature.getLevel() - owner.getLevel() < 10 || owner.getObjectTemplate().getNpcTemplateType() == NpcTemplateType.GUARD
-			|| owner.getObjectTemplate().getNpcTemplateType() == NpcTemplateType.ABYSS_GUARD;
+				|| owner.getObjectTemplate().getNpcTemplateType() == NpcTemplateType.ABYSS_GUARD;
 	}
 }
