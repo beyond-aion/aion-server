@@ -193,6 +193,8 @@ public abstract class CreatureLifeStats<T extends Creature> {
 
 	/**
 	 * This method is called whenever caller wants to restore creatures's HP
+	 * 
+	 * @return currentHp
 	 */
 	public int increaseHp(TYPE type, int value) {
 		return increaseHp(type, value, getOwner(), 0, LOG.REGULAR);
@@ -231,6 +233,8 @@ public abstract class CreatureLifeStats<T extends Creature> {
 
 	/**
 	 * This method is called whenever caller wants to restore creatures's MP
+	 * 
+	 * @return currentMp
 	 */
 	public int increaseMp(int value) {
 		return increaseMp(null, value, 0, null);

@@ -171,6 +171,7 @@ public class BoundingBox extends BoundingVolume {
 	 * 
 	 * @param volume
 	 *          the sphere to combine with this sphere.
+	 * @return this
 	 */
 	@Override
 	public BoundingVolume mergeLocal(BoundingVolume volume) {

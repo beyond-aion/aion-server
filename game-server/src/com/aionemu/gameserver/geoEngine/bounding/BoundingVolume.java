@@ -77,6 +77,7 @@ public abstract class BoundingVolume implements Collidable {
 	 * 
 	 * @param volume
 	 *          the volume to combine.
+	 * @return this
 	 */
 	public abstract BoundingVolume mergeLocal(BoundingVolume volume);
 
