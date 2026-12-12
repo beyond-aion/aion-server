@@ -101,7 +101,6 @@ public class AccountTime {
 	 * 
 	 * @param millis
 	 *          milliseconds
-	 * @return hours
 	 */
 	private static int toHours(long millis) {
 		return (int) (millis / 1000) / 3600;
@@ -113,7 +112,6 @@ public class AccountTime {
 	 * 
 	 * @param millis
 	 *          milliseconds
-	 * @return minutes
 	 */
 	private static int toMinutes(long millis) {
 		return (int) ((millis / 1000) % 3600) / 60;

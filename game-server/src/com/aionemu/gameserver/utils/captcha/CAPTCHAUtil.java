@@ -25,7 +25,6 @@ public class CAPTCHAUtil {
 	/**
 	 * create CAPTCHA
 	 * 
-	 * @param word
 	 * @return byte[]
 	 */
 	public static ByteBuffer createCAPTCHA(String word) {
@@ -38,7 +37,6 @@ public class CAPTCHAUtil {
 	 * 
 	 * @param word
 	 *          text word
-	 * @return BufferedImage
 	 */
 	private static BufferedImage createImage(String word) {
 		BufferedImage bImg;

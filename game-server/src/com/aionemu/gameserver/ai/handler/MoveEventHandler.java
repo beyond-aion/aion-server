@@ -7,9 +7,6 @@ import com.aionemu.gameserver.ai.NpcAI;
  */
 public class MoveEventHandler {
 
-	/**
-	 * @param npcAI
-	 */
 	public static final void onMoveValidate(NpcAI npcAI) {
 		if (npcAI.getOwner().canPerformMove()) {
 			npcAI.getOwner().getController().onMove();
@@ -17,9 +14,6 @@ public class MoveEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static final void onMoveArrived(NpcAI npcAI) {
 		npcAI.getOwner().getController().onMove();
 		TargetEventHandler.onTargetReached(npcAI);

@@ -14,10 +14,6 @@ public class WorldWalkerFormations {
 		formations = new ConcurrentHashMap<>();
 	}
 
-	/**
-	 * @param instanceId
-	 * @return
-	 */
 	protected InstanceWalkerFormations getInstanceFormations(int instanceId) {
 		InstanceWalkerFormations instanceFormation = formations.get(instanceId);
 		if (instanceFormation == null) {

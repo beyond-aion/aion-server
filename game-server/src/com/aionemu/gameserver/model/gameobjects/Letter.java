@@ -20,13 +20,6 @@ public class Letter extends AionObject implements Persistable {
 	private LetterType letterType;
 
 	/**
-	 * @param objId
-	 * @param attachedItem
-	 * @param attachedKinah
-	 * @param title
-	 * @param message
-	 * @param senderId
-	 * @param senderName
 	 * @param timeStamp
 	 *          new letter constructor
 	 */
@@ -126,9 +119,6 @@ public class Letter extends AionObject implements Persistable {
 		this.persistentState = state;
 	}
 
-	/**
-	 * @return the timeStamp
-	 */
 	public Timestamp getTimeStamp() {
 		return timeStamp;
 	}

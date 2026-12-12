@@ -22,54 +22,26 @@ public class InstancePenaltyAttr {
 	@XmlAttribute(required = true)
 	protected int value;
 
-	/**
-	 * Gets the value of the stat property.
-	 * 
-	 * @return possible object is {@link StatEnum }
-	 */
 	public StatEnum getStat() {
 		return stat;
 	}
 
-	/**
-	 * Sets the value of the stat property.
-	 * 
-	 * @param value
-	 *          allowed object is {@link StatEnum }
-	 */
 	public void setStat(StatEnum value) {
 		this.stat = value;
 	}
 
-	/**
-	 * Gets the value of the func property.
-	 * 
-	 * @return possible object is {@link Func }
-	 */
 	public Func getFunc() {
 		return func;
 	}
 
-	/**
-	 * Sets the value of the func property.
-	 * 
-	 * @param value
-	 *          allowed object is {@link Func }
-	 */
 	public void setFunc(Func value) {
 		this.func = value;
 	}
 
-	/**
-	 * Gets the value of the value property.
-	 */
 	public int getValue() {
 		return value;
 	}
 
-	/**
-	 * Sets the value of the value property.
-	 */
 	public void setValue(int value) {
 		this.value = value;
 	}

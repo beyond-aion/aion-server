@@ -13,9 +13,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write int to buffer.
-	 *
-	 * @param buf
-	 * @param value
 	 */
 	protected static void writeD(ByteBuf buf, int value) {
 		buf.writeIntLE(value);
@@ -23,9 +20,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write short to buffer.
-	 *
-	 * @param buf
-	 * @param value
 	 */
 	protected static void writeH(ByteBuf buf, int value) {
 		buf.writeShortLE(value);
@@ -33,9 +27,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write byte to buffer.
-	 *
-	 * @param buf
-	 * @param value
 	 */
 	protected static void writeC(ByteBuf buf, int value) {
 		buf.writeByte(value);
@@ -43,9 +34,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write double to buffer.
-	 *
-	 * @param buf
-	 * @param value
 	 */
 	protected static void writeDF(ByteBuf buf, double value) {
 		buf.writeDoubleLE(value);
@@ -53,9 +41,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write float to buffer.
-	 *
-	 * @param buf
-	 * @param value
 	 */
 	protected static void writeF(ByteBuf buf, float value) {
 		buf.writeFloatLE(value);
@@ -63,9 +48,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write long to buffer.
-	 *
-	 * @param buf
-	 * @param value
 	 */
 	protected static void writeQ(ByteBuf buf, long value) {
 		buf.writeLongLE(value);
@@ -73,9 +55,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write String to buffer
-	 *
-	 * @param buf
-	 * @param text
 	 */
 	protected static void writeS(ByteBuf buf, String text) {
 		if (text != null) {
@@ -88,10 +67,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write String to buffer
-	 *
-	 * @param buf
-	 * @param text
-	 * @param size
 	 */
 	protected static void writeS(ByteBuf buf, String text, int size) {
 		if (text == null) {
@@ -106,9 +81,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Write byte array to buffer.
-	 *
-	 * @param buf
-	 * @param data
 	 */
 	protected static void writeB(ByteBuf buf, byte[] data) {
 		buf.writeBytes(data);
@@ -116,9 +88,6 @@ public abstract class PacketWriteHelper {
 
 	/**
 	 * Skip specified amount of bytes
-	 *
-	 * @param buf
-	 * @param bytes
 	 */
 	protected static void skip(ByteBuf buf, int bytes) {
 		buf.writeZero(bytes);

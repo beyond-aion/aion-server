@@ -15,9 +15,6 @@ public class HousingStorage extends PlaceableHouseObject {
 	@XmlAttribute(name = "warehouse_id", required = true)
 	protected int warehouseId;
 
-	/**
-	 * Gets the value of the warehouseId property.
-	 */
 	public int getWarehouseId() {
 		return warehouseId;
 	}

@@ -53,16 +53,10 @@ public class EffectReserved implements Comparable<EffectReserved> {
 		this.send = send;
 	}
 
-	/**
-	 * @return the position
-	 */
 	public int getPosition() {
 		return position;
 	}
 
-	/**
-	 * @return the value
-	 */
 	public int getValue() {
 		return value;
 	}
@@ -74,23 +68,14 @@ public class EffectReserved implements Comparable<EffectReserved> {
 			return -this.value;
 	}
 
-	/**
-	 * @return the type
-	 */
 	public ResourceType getType() {
 		return type;
 	}
 
-	/**
-	 * @return the isDamage
-	 */
 	public boolean isDamage() {
 		return isDamage;
 	}
 
-	/**
-	 * @return the send
-	 */
 	public boolean isSend() {
 		return send;
 	}

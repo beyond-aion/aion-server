@@ -19,12 +19,12 @@ public class GameServerError extends Error {
 	}
 
 	/**
-	 * Constructs a new error with the specified cause and a detail message of <tt>(cause==null ? null : cause.toString())</tt> (which typically
-	 * contains the class and detail message of <tt>cause</tt>). This constructor is useful for errors that are little more than wrappers for other
+	 * Constructs a new error with the specified cause and a detail message of <code>(cause==null ? null : cause.toString())</code> (which typically
+	 * contains the class and detail message of <code>cause</code>). This constructor is useful for errors that are little more than wrappers for other
 	 * throwables.
 	 * 
 	 * @param cause
-	 *          the cause (which is saved for later retrieval by the {@link #getCause()} method). (A <tt>null</tt> value is permitted, and indicates
+	 *          the cause (which is saved for later retrieval by the {@link #getCause()} method). (A <code>null</code> value is permitted, and indicates
 	 *          that the cause is nonexistent or unknown.)
 	 * @since 1.4
 	 */
@@ -51,7 +51,7 @@ public class GameServerError extends Error {
 	 * @param message
 	 *          the detail message (which is saved for later retrieval by the {@link #getMessage()} method).
 	 * @param cause
-	 *          the cause (which is saved for later retrieval by the {@link #getCause()} method). (A <tt>null</tt> value is permitted, and indicates
+	 *          the cause (which is saved for later retrieval by the {@link #getCause()} method). (A <code>null</code> value is permitted, and indicates
 	 *          that the cause is nonexistent or unknown.)
 	 * @since 1.4
 	 */

@@ -55,9 +55,6 @@ public abstract class DamageEffect extends EffectTemplate {
 		return mode;
 	}
 
-	/**
-	 * @return the shared
-	 */
 	public boolean isShared() {
 		return shared;
 	}

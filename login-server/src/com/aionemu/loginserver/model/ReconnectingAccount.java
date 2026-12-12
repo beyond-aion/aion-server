@@ -17,12 +17,6 @@ public class ReconnectingAccount {
 	 */
 	private final int reconnectionKey;
 
-	/**
-	 * Constructor.
-	 * 
-	 * @param account
-	 * @param reconnectionKey
-	 */
 	public ReconnectingAccount(Account account, int reconnectionKey) {
 		this.account = account;
 		this.reconnectionKey = reconnectionKey;
@@ -30,8 +24,6 @@ public class ReconnectingAccount {
 
 	/**
 	 * Return Account.
-	 * 
-	 * @return account
 	 */
 	public Account getAccount() {
 		return account;
@@ -39,8 +31,6 @@ public class ReconnectingAccount {
 
 	/**
 	 * Return reconnection key for this account
-	 * 
-	 * @return reconnectionKey
 	 */
 	public int getReconnectionKey() {
 		return reconnectionKey;

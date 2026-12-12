@@ -284,8 +284,6 @@ public class Node extends Spatial implements Cloneable {
 	}
 
 	/**
-	 * Returns all children to this node.
-	 * 
 	 * @return an array containing all children to this node
 	 */
 	public Spatial[] getChildren() {

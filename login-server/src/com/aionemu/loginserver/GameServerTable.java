@@ -71,7 +71,6 @@ public class GameServerTable {
 	 *          maximum amount of players
 	 * @param password
 	 *          server password that is specified configs, used to check if gs can auth on ls
-	 * @return GsAuthResponse
 	 */
 	public static synchronized GsAuthResponse registerGameServer(GsConnection gsConnection, byte requestedId, String password, byte[] ip, int port,
 		byte minAccessLevel, int maxPlayers) {
@@ -110,10 +109,7 @@ public class GameServerTable {
 	}
 
 	/**
-	 * Returns GameSererInfo object for given gameserverId.
-	 * 
-	 * @param gameServerId
-	 * @return GameSererInfo object for given gameserverId.
+	 * @return GameServerInfo object for given gameserverId.
 	 */
 	public static GameServerInfo getGameServerInfo(byte gameServerId) {
 		return gameservers.get(gameServerId);

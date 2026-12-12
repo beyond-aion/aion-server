@@ -20,9 +20,6 @@ public class BlockList implements Iterable<BlockedPlayer> {
 	// Indexes blocked players by their player ID
 	private final Map<Integer, BlockedPlayer> blockedList;
 
-	/**
-	 * Constructs a new (empty) blocked list
-	 */
 	public BlockList() {
 		this.blockedList = new ConcurrentHashMap<>();
 	}
@@ -58,8 +55,6 @@ public class BlockList implements Iterable<BlockedPlayer> {
 	 * <ul>
 	 * <li>Does not send packets or update the database</li>
 	 * </ul>
-	 * 
-	 * @param objIdOfPlayer
 	 */
 	public void remove(int objIdOfPlayer) {
 		blockedList.remove(objIdOfPlayer);
@@ -68,7 +63,6 @@ public class BlockList implements Iterable<BlockedPlayer> {
 	/**
 	 * Returns the blocked player with this name if they exist
 	 * 
-	 * @param name
 	 * @return CommonData of player with this name, null if not blocked
 	 */
 	public BlockedPlayer getBlockedPlayer(String name) {

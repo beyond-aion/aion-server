@@ -54,7 +54,6 @@ public abstract class AbstractQuestHandler {
 	protected List<QuestItems> workItems;
 	protected Set<Integer> actionItems;
 
-	/** Create a new AbstractQuestHandler object */
 	protected AbstractQuestHandler(int questId) {
 		this.questId = questId;
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);

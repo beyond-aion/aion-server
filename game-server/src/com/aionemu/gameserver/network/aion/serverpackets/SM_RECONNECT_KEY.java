@@ -15,12 +15,6 @@ public class SM_RECONNECT_KEY extends AionServerPacket {
 	 */
 	private final int key;
 
-	/**
-	 * Constructs new <tt>SM_RECONNECT_KEY</tt> packet
-	 * 
-	 * @param key
-	 *          key for reconnection
-	 */
 	public SM_RECONNECT_KEY(int key) {
 		this.key = key;
 	}

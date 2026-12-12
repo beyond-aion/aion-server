@@ -26,14 +26,6 @@ public class SM_FRIEND_NOTIFY extends AionServerPacket {
 	private final byte code;
 	private final String name;
 
-	/**
-	 * Constructs a new notify packet
-	 * 
-	 * @param code
-	 *          Message code
-	 * @param name
-	 *          Name of friend
-	 */
 	public SM_FRIEND_NOTIFY(byte code, String name) {
 		this.code = code;
 		this.name = name;

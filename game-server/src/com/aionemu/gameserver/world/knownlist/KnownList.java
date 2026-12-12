@@ -112,7 +112,6 @@ public class KnownList {
 	/**
 	 * Removes VisibleObject from this KnownList and deletes it.
 	 * 
-	 * @param object
 	 * @param animation
 	 *          - the disappear animation others will see
 	 */

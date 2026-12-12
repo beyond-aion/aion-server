@@ -22,10 +22,6 @@ import com.aionemu.gameserver.world.geo.GeoService;
  */
 public class CreatureEventHandler {
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void onCreatureMoved(NpcAI npcAI, Creature creature) {
 		checkAggro(npcAI, creature);
 		if (creature instanceof Player) {
@@ -34,10 +30,6 @@ public class CreatureEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void onCreatureSee(NpcAI npcAI, Creature creature) {
 		if (npcAI.isInSubState(AISubState.TARGET_LOST) && creature.equals(npcAI.getTarget())) { // see target again after hide end
 			npcAI.setSubStateIfNot(AISubState.NONE);

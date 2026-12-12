@@ -41,7 +41,6 @@ public abstract class UseableHouseObject<T extends PlaceableHouseObject> extends
 	}
 
 	/**
-	 * @param player
 	 * @return True if the using player was released and the object is not occupied anymore.
 	 */
 	public final boolean releaseOccupant(Player player) {

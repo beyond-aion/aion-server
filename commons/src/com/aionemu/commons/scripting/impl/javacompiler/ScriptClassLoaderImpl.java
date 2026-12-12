@@ -63,8 +63,6 @@ public class ScriptClassLoaderImpl extends ScriptClassLoader {
 	}
 
 	/**
-	 * Returns ClassFileManager that is related to this ClassLoader
-	 * 
 	 * @return classFileManager of this classLoader
 	 */
 	public ClassFileManager getClassFileManager() {
@@ -78,8 +76,6 @@ public class ScriptClassLoaderImpl extends ScriptClassLoader {
 	}
 
 	/**
-	 * Returns list of classes that are members of a package
-	 * 
 	 * @param packageName
 	 *          package to search for classes
 	 * @return list of classes that are package members

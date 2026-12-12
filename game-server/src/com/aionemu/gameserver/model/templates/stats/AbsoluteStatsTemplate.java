@@ -23,9 +23,6 @@ public class AbsoluteStatsTemplate {
 		return this.modifiers;
 	}
 
-	/**
-	 * Gets the value of the id property.
-	 */
 	public int getId() {
 		return id;
 	}

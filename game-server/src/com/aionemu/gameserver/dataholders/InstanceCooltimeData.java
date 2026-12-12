@@ -34,10 +34,6 @@ public class InstanceCooltimeData {
 	private Map<Integer, InstanceCooltime> instanceCooltimes = new LinkedHashMap<>();
 	private Map<Integer, Integer> syncIdToMapId = new HashMap<>();
 
-	/**
-	 * @param u
-	 * @param parent
-	 */
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		for (InstanceCooltime tmp : instanceCooltime) {
 			instanceCooltimes.put(tmp.getWorldId(), tmp);

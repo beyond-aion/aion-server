@@ -66,22 +66,6 @@ public class TradeListTemplate {
 		return tradeTablist == null ? List.of() : tradeTablist;
 	}
 
-	/**
-	 * <p>
-	 * Java class for anonymous complex type.
-	 * <p>
-	 * The following schema fragment specifies the expected content contained within this class.
-	 * 
-	 * <pre>
-	 * &lt;complexType>
-	 *   &lt;complexContent>
-	 *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
-	 *       &lt;attribute name="id" type="{http://www.w3.org/2001/XMLSchema}int" />
-	 *     &lt;/restriction>
-	 *   &lt;/complexContent>
-	 * &lt;/complexType>
-	 * </pre>
-	 */
 	@XmlAccessorType(XmlAccessType.FIELD)
 	@XmlType(name = "Tradelist")
 	public static class TradeTab {
@@ -99,9 +83,6 @@ public class TradeListTemplate {
 		@XmlAttribute
 		protected Race race;
 
-		/**
-		 * Gets the value of the id property.
-		 */
 		public int getId() {
 			return id;
 		}

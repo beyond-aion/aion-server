@@ -168,8 +168,6 @@ public class Legion extends AionObject {
 
 	/**
 	 * This method will return the kinah price required to level up
-	 *
-	 * @return int
 	 */
 	public int getKinahPrice() {
 		switch (getLegionLevel()) {
@@ -193,8 +191,6 @@ public class Legion extends AionObject {
 
 	/**
 	 * This method will return the contribution points required to level up
-	 *
-	 * @return int
 	 */
 	public int getContributionPrice() {
 		switch (getLegionLevel()) {
@@ -218,8 +214,6 @@ public class Legion extends AionObject {
 
 	/**
 	 * This method will return true if a legion is able to add a member
-	 *
-	 * @return
 	 */
 	public boolean canAddMember() {
 		int memberSize = getMemberIds().size();
@@ -252,17 +246,10 @@ public class Legion extends AionObject {
 		this.announcement = announcement;
 	}
 
-	/**
-	 * @param disbandTime
-	 *          the disbandTime to set
-	 */
 	public void setDisbandTime(int disbandTime) {
 		this.disbandTime = disbandTime;
 	}
 
-	/**
-	 * @return the disbandTime
-	 */
 	public int getDisbandTime() {
 		return disbandTime;
 	}
@@ -277,24 +264,16 @@ public class Legion extends AionObject {
 	/**
 	 * This function checks if object id is in list
 	 *
-	 * @param playerObjId
 	 * @return true if ID is found in the list
 	 */
 	public boolean isMember(int playerObjId) {
 		return memberIds.contains(playerObjId);
 	}
 
-	/**
-	 * @param legionEmblem
-	 *          the legionEmblem to set
-	 */
 	public void setLegionEmblem(LegionEmblem legionEmblem) {
 		this.legionEmblem = legionEmblem;
 	}
 
-	/**
-	 * @return the legionEmblem
-	 */
 	public LegionEmblem getLegionEmblem() {
 		return legionEmblem;
 	}

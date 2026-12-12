@@ -12,36 +12,18 @@ import com.aionemu.gameserver.skillengine.model.Effect;
  */
 public class AttackCalcObserver {
 
-	/**
-	 * @param status
-	 * @return false
-	 */
 	public boolean checkStatus(AttackStatus status) {
 		return false;
 	}
 
-	/**
-	 * @param attackList
-	 * @param effect
-	 * @return value
-	 */
 	public void checkShield(List<AttackResult> attackList, Effect effect, Creature attacker) {
 
 	}
 
-	/**
-	 * @param status
-	 * @return
-	 */
 	public boolean checkAttackerStatus(AttackStatus status) {
 		return false;
 	}
 
-	/**
-	 * @param status
-	 * @param isSkill
-	 * @return
-	 */
 	public AttackerCriticalStatus checkAttackerCriticalStatus(AttackStatus status, boolean isSkill) {
 		return new AttackerCriticalStatus(false);
 	}

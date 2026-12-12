@@ -36,17 +36,10 @@ public class Homing extends SummonedObject<Creature> {
 		setLifeStats(new NpcLifeStats(this));
 	}
 
-	/**
-	 * @param attackCount
-	 *          the attackCount to set
-	 */
 	public void setAttackCount(int attackCount) {
 		this.attackCount = attackCount;
 	}
 
-	/**
-	 * @return the attackCount
-	 */
 	public int getAttackCount() {
 		return attackCount;
 	}

@@ -13,9 +13,6 @@ public class AIEventLog extends LinkedBlockingDeque<AIEventType> {
 		super();
 	}
 
-	/**
-	 * @param capacity
-	 */
 	public AIEventLog(int capacity) {
 		super(capacity);
 	}

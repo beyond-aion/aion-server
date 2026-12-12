@@ -56,9 +56,6 @@ public class BoundingBox extends BoundingVolume {
 
 	float xExtent, yExtent, zExtent;
 
-	/**
-	 * Default constructor instantiates a new <code>BoundingBox</code> object.
-	 */
 	public BoundingBox() {
 	}
 

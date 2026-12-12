@@ -69,9 +69,6 @@ public class BrokerItem implements Comparable<BrokerItem>, Persistable {
 		this.state = PersistentState.NOACTION;
 	}
 
-	/**
-	 * @return itemCreator
-	 */
 	public String getItemCreator() {
 		return itemCreator == null ? "" : itemCreator;
 	}
@@ -103,9 +100,6 @@ public class BrokerItem implements Comparable<BrokerItem>, Persistable {
 		return itemUniqueId;
 	}
 
-	/**
-	 * @return
-	 */
 	public long getPrice() {
 		return price;
 	}
@@ -114,16 +108,10 @@ public class BrokerItem implements Comparable<BrokerItem>, Persistable {
 		return sellerId;
 	}
 
-	/**
-	 * @return
-	 */
 	public BrokerRace getItemBrokerRace() {
 		return itemBrokerRace;
 	}
 
-	/**
-	 * @return
-	 */
 	public synchronized boolean isSold() {
 		return this.isSold;
 	}
@@ -354,9 +342,6 @@ public class BrokerItem implements Comparable<BrokerItem>, Persistable {
 	 * 2 - by level;<br>
 	 * 4 - by totalPrice;<br>
 	 * 6 - by price for piece (Math.round(item.getPrice() / item.getItemCount))<br>
-	 * 
-	 * @param sortType
-	 * @return
 	 */
 	public static Comparator<BrokerItem> getComparatoryByType(byte sortType) {
 		switch (sortType) {

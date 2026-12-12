@@ -15,8 +15,6 @@ public class PricesService {
 
 	/**
 	 * Used in SM_PRICES
-	 * 
-	 * @return buyingPrice
 	 */
 	public static int getGlobalPrices(Race playerRace) {
 		int defaultPrices = PricesConfig.DEFAULT_PRICES;
@@ -64,8 +62,6 @@ public class PricesService {
 
 	/**
 	 * Used in SM_TRADELIST.
-	 * 
-	 * @return buyPriceModifier
 	 */
 	public static int getVendorBuyModifier() {
 		return PricesConfig.VENDOR_BUY_MODIFIER;

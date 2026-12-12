@@ -20,9 +20,6 @@ public enum NpcObjectType {
 
 	private int id;
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}
