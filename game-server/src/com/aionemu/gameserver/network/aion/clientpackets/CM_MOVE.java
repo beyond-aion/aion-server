@@ -79,12 +79,18 @@ public class CM_MOVE extends AionClientPacket {
 				PacketSendUtility.sendPacket(player, new SM_EMOTION(player, EmotionType.STOP_GLIDE));
 			return;
 		}
+		if (player.getFlyController().isAwaitingWindstreamBlink())
+			return;
 		if (handleBogusPacket(player))
 			return;
 		if (handleFlyingOutOfFlyZone(player))
 			return;
 		if (player.isUsingFlightPath(FlightPath.Type.WINDSTREAM)) {
-			// a wind path ends at its last point without a leave packet, so the first ordinary move means the path is over
+			// The first normal move can stand in for a missing landing action only at the end of the path.
+			if (!player.getFlyController().canLandFromWindstream()) {
+				player.getFlyController().recoverWindstream();
+				return;
+			}
 			player.getFlyController().leaveWindstream(false);
 		}
 
@@ -103,9 +109,13 @@ public class CM_MOVE extends AionClientPacket {
 					&& (type & MovementMask.ABSOLUTE) != MovementMask.ABSOLUTE && (type & MovementMask.GLIDE) != MovementMask.GLIDE
 					&& (type & MovementMask.VEHICLE) != MovementMask.VEHICLE && z2 > z;
 			if ((type & MovementMask.GLIDE) == MovementMask.GLIDE) {
+				// A refused glide must not replace the fall with client-supplied movement, including on the first move after a windstream.
+				if (!player.isInGlidingState() && !player.getFlyController().switchToGliding()) {
+					m.movementMask = oldMask;
+					return;
+				}
 				m.glideFlag = glideFlag;
 				m.windBoxId = windBoxId;
-				player.getFlyController().switchToGliding();
 			} else // a move without the glide flag ends a running glide
 				player.getFlyController().onStopGliding();
 

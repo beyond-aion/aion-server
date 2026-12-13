@@ -689,7 +689,7 @@
 		<windstream_point x="1511" y="486.1" z="579" exit="false"/>
 		<windstream_point x="1565.9" y="504" z="555.5" exit="false"/>
 	</flypath_location>
-	<flypath_location id="153" sx="1610" sy="510" sz="540" sworld="210050000" ex="2430" ey="220" ez="470" eworld="210050000" time="20">
+	<flypath_location id="153" sx="1610" sy="510" sz="540" sworld="210050000" ex="2430" ey="220" ez="470" eworld="210050000" time="18">
 		<windstream_point x="1610" y="510" z="540" exit="false"/>
 		<windstream_point x="1640" y="510" z="540" exit="false"/>
 		<windstream_point x="1654.9" y="507.3" z="550.8" exit="false"/>
