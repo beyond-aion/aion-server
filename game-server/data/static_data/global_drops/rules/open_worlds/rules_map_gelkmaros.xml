@@ -1114,4 +1114,49 @@
 			<gd_item id="122001187" /><!-- Windchaser's Turquoise Ring -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Quest item" chance="100">
+		<gd_maps>
+			<gd_map map_id="220070000" /><!-- Gelkmaros -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="217075" /><!-- Gathering Kit -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000109" /><!-- Old Weathered Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Serum" chance="65">
+		<gd_maps>
+			<gd_map map_id="220070000" /><!-- Gelkmaros -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="217075" /><!-- Gathering Kit -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000050" min_count="10" max_count="15" /><!-- Major Recovery Serum -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Power Shard" chance="65">
+		<gd_maps>
+			<gd_map map_id="220070000" /><!-- Gelkmaros -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="217075" /><!-- Gathering Kit -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="169000010" min_count="15" max_count="25" /><!-- Superior Power Shard -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Essencetapping Material" chance="50" restriction_race="ASMODIANS">
+		<gd_maps>
+			<gd_map map_id="220070000" /><!-- Gelkmaros -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="217075" /><!-- Gathering Kit -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="169405038" min_count="5" max_count="20" /><!-- Lucia's Activator -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

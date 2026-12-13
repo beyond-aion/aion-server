@@ -58,4 +58,125 @@
 			<gd_item id="185000069" /><!-- Miren Treasure Room Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Boxes" chance="100" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="301290000" /><!-- Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702296" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052920" /><!-- Manastone Box -->
+			<gd_item id="188052921" /><!-- Ancient Relic Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Food" chance="25">
+		<gd_maps>
+			<gd_map map_id="301290000" /><!-- Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702296" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="160002418" /><!-- Fried Kucien -->
+			<gd_item id="160002421" /><!-- Pepento Salad -->
+			<gd_item id="160003586" /><!-- Refreshing Rava Juice -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Food" chance="25">
+		<gd_maps>
+			<gd_map map_id="301290000" /><!-- Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702296" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000122" /><!-- Superior Life Serum -->
+			<gd_item id="162000123" /><!-- Superior Mana Serum -->
+			<gd_item id="162000124" /><!-- Superior Recovery Serum -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Box" chance="100" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="301290000" /><!-- Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702297" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053451" /><!-- Ornate Abyss Fortress Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supply" chance="100" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="301290000" /><!-- Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702297" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052919" /><!-- Fortress Supplies -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Boxes" chance="100" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="301250000" /><!-- Legion's Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702298" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052743" /><!-- Manastone Box -->
+			<gd_item id="188052744" /><!-- Ancient Relic Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Food" chance="30">
+		<gd_maps>
+			<gd_map map_id="301250000" /><!-- Legion's Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702298" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="160002418" /><!-- Fried Kucien -->
+			<gd_item id="160002421" /><!-- Pepento Salad -->
+			<gd_item id="160003586" /><!-- Refreshing Rava Juice -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Food" chance="30">
+		<gd_maps>
+			<gd_map map_id="301250000" /><!-- Legion's Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702298" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000122" /><!-- Superior Life Serum -->
+			<gd_item id="162000123" /><!-- Superior Mana Serum -->
+			<gd_item id="162000124" /><!-- Superior Recovery Serum -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Box" chance="100" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="301250000" /><!-- Legion's Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702299" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053451" /><!-- Ornate Abyss Fortress Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supply" chance="100" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="301250000" /><!-- Legion's Miren Barracks -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702299" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052742" /><!-- Fortress Supplies -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

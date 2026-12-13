@@ -1,0 +1,1072 @@
+<?xml version="1.0" encoding="utf-8"?>
+<global_rules xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../global_rules.xsd">
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="49222" max_count="149766" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Legion Coin" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000199" min_count="2" /><!-- Legion Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Crafting Bundle" chance="30">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052087" /><!-- Abyssal Balaur Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supplements" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166100011" min_count="10" /><!-- Greater Supplements (Mythic) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown (Retail 2x this group)" chance="5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="0.5" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="0.75" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="1.25" /><!-- Ancient Crown -->
+			<gd_item id="186000054" chance="2.5" /><!-- Lesser Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet (Retail 2x this group)" chance="20" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" chance="2" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" chance="3" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="5" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" chance="10" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal (Retail 2x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" chance="12.5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="25" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon (Retail 2x this group)" chance="45" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701574" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="4.5" /><!-- Major Ancient Icon -->
+			<gd_item id="186000060" chance="6.75" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000061" chance="11.25" /><!-- Ancient Icon -->
+			<gd_item id="186000062" chance="22.5" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="249610" max_count="748830" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Legion Coin" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000199" max_count="2" /><!-- Legion Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Crafting Bundle" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052087" max_count="2" /><!-- Abyssal Balaur Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supplements" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166100011" min_count="25" /><!-- Greater Supplements (Mythic) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="112101297" /><!-- Unstable Abyssal Pauldrons -->
+			<gd_item id="112301278" /><!-- Unstable Abyssal Shoulderguards -->
+			<gd_item id="112501267" /><!-- Unstable Abyssal Spaulders -->
+			<gd_item id="112601286" /><!-- Unstable Abyssal Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="5" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="7.5" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="12.5" /><!-- Ancient Crown -->
+			<gd_item id="186000054" chance="25" /><!-- Lesser Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" chance="5" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" chance="7.5" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="12.5" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" chance="25" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" chance="12.5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="25" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon (Retail 3x this group)" chance="30" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701575" /><!-- Abyssal Treasure Box (Pazuzu) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="3" /><!-- Major Ancient Icon -->
+			<gd_item id="186000060" chance="4.5" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000061" chance="7.5" /><!-- Ancient Icon -->
+			<gd_item id="186000062" chance="15" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="49222" max_count="149766" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Legion Coin" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000199" min_count="2" /><!-- Legion Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Crafting Bundle" chance="30">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052087" /><!-- Abyssal Balaur Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supplements" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166100011" min_count="10" /><!-- Greater Supplements (Mythic) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown (Retail 2x this group)" chance="5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="0.5" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="0.75" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="1.25" /><!-- Ancient Crown -->
+			<gd_item id="186000054" chance="2.5" /><!-- Lesser Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet (Retail 2x this group)" chance="20" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" chance="2" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" chance="3" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="5" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" chance="10" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal (Retail 2x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" chance="12.5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="25" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon (Retail 2x this group)" chance="45" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701576" /><!-- Genesis Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="4.5" /><!-- Major Ancient Icon -->
+			<gd_item id="186000060" chance="6.75" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000061" chance="11.25" /><!-- Ancient Icon -->
+			<gd_item id="186000062" chance="22.5" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="249610" max_count="748830" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Key" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="185000104" /><!-- Abyssal Fragment -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Legion Coin" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000199" max_count="2" /><!-- Legion Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Crafting Bundle" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052087" max_count="2" /><!-- Abyssal Balaur Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supplements" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166100011" min_count="25" /><!-- Greater Supplements (Mythic) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="111601306" /><!-- Unstable Abyssal Gauntlets -->
+			<gd_item id="111101340" /><!-- Unstable Abyssal Gloves -->
+			<gd_item id="111501327" /><!-- Unstable Abyssal Handguards -->
+			<gd_item id="111301335" /><!-- Unstable Abyssal Vambrace -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="5" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="7.5" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="12.5" /><!-- Ancient Crown -->
+			<gd_item id="186000054" chance="25" /><!-- Lesser Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" chance="5" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" chance="7.5" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="12.5" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" chance="25" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" chance="12.5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="25" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon (Retail 3x this group)" chance="30" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="3" /><!-- Major Ancient Icon -->
+			<gd_item id="186000060" chance="4.5" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000061" chance="7.5" /><!-- Ancient Icon -->
+			<gd_item id="186000062" chance="15" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest" chance="5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701577" /><!-- Abyssal Treasure Box (Kaluva) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="249610" max_count="748830" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Legion Coin" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000199" max_count="2" /><!-- Legion Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Crafting Bundle" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052087" max_count="2" /><!-- Abyssal Balaur Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supplements" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166100011" min_count="25" /><!-- Greater Supplements (Mythic) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="114301394" /><!-- Unstable Abyssal Boots -->
+			<gd_item id="114501350" /><!-- Unstable Abyssal Brogans -->
+			<gd_item id="114601292" /><!-- Unstable Abyssal Sabatons -->
+			<gd_item id="114101388" /><!-- Unstable Abyssal Shoes -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="26">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="113301359" /><!-- Unstable Abyssal Breeches -->
+			<gd_item id="113501342" /><!-- Unstable Abyssal Chausses -->
+			<gd_item id="113601295" /><!-- Unstable Abyssal Greaves -->
+			<gd_item id="113101357" /><!-- Unstable Abyssal Leggings -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="5" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="7.5" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="12.5" /><!-- Ancient Crown -->
+			<gd_item id="186000054" chance="25" /><!-- Lesser Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" chance="5" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" chance="7.5" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="12.5" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" chance="25" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal (Retail 3x this group)" chance="50" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" chance="12.5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="25" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon (Retail 3x this group)" chance="30" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="3" /><!-- Major Ancient Icon -->
+			<gd_item id="186000060" chance="4.5" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000061" chance="7.5" /><!-- Ancient Icon -->
+			<gd_item id="186000062" chance="15" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest" chance="5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701578" /><!-- Abyssal Treasure Box (Dayshade) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="549142" max_count="1647426" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Legion Coin" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000199" max_count="3" /><!-- Legion Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Crafting Bundle" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052087" max_count="3" /><!-- Abyssal Balaur Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supplements" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166100011" min_count="25" /><!-- Greater Supplements (Mythic) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115001463" /><!-- Unstable Abyssal Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110601343" /><!-- Unstable Abyssal Breastplate -->
+			<gd_item id="110301394" /><!-- Unstable Abyssal Jerkin -->
+			<gd_item id="110501369" /><!-- Unstable Abyssal Hauberk -->
+			<gd_item id="110101486" /><!-- Unstable Abyssal Tunic -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Headband (Unique)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125003227" /><!-- Unstable Abyssal Headband -->
+			<gd_item id="125003229" /><!-- Unstable Abyssal Chain Hood -->
+			<gd_item id="125003228" /><!-- Unstable Abyssal Hat -->
+			<gd_item id="125003230" /><!-- Unstable Abyssal Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="10">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115001463" /><!-- Unstable Abyssal Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown (Retail 4x this group)" chance="80" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="8" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="12" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="20" /><!-- Ancient Crown -->
+			<gd_item id="186000054" chance="40" /><!-- Lesser Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet (Retail 4x this group)" chance="80" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" chance="8" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" chance="12" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="20" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" chance="40" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal (Retail 4x this group)" chance="70" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="7" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" chance="10.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" chance="17.5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="35" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon (Retail 4x this group)" chance="60" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="6" /><!-- Major Ancient Icon -->
+			<gd_item id="186000060" chance="9" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000061" chance="15" /><!-- Ancient Icon -->
+			<gd_item id="186000062" chance="30" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Empyrean Plume Chest (Shared)" chance="5" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Courier Pass" chance="5">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701579" /><!-- Abyssal Treasure Box (Yamennes Easy Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188950007" /><!-- Special Courier Pass (Eternal/Lv.56-60) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="549142" max_count="1647426" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Souvenir" chance="15">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="170490004" /><!-- [Souvenir] Yamennes Bust (Retail 8%) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000147" max_count="6" /><!-- Mithril Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Legion Coin" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000199" max_count="3" /><!-- Legion Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Crafting Bundle" chance="50">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052087" max_count="3" /><!-- Abyssal Balaur Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supplements" chance="40">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166100011" min_count="25" /><!-- Greater Supplements (Mythic) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon (Epic)" chance="100">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="100001448" chance="15" /><!-- Yamennes Painflare's Sword -->
+			<gd_item id="100101105" chance="15" /><!-- Yamennes Painflare's Warhammer -->
+			<gd_item id="100201266" chance="15" /><!-- Yamennes Painflare's Stiletto -->
+			<gd_item id="100501112" chance="15" /><!-- Yamennes Painflare's Jewel -->
+			<gd_item id="100601193" chance="15" /><!-- Yamennes Painflare's Tome -->
+			<gd_item id="100901121" chance="15" /><!-- Yamennes Painflare's Greatsword -->
+			<gd_item id="101301057" chance="15" /><!-- Yamennes Painflare's Spear -->
+			<gd_item id="101501138" chance="15" /><!-- Yamennes Painflare's Cane -->
+			<gd_item id="101701156" chance="15" /><!-- Yamennes Painflare's Longbow -->
+			<gd_item id="101800916" chance="15" /><!-- Yamennes Painflare' Pistol -->
+			<gd_item id="101900895" chance="15" /><!-- Yamennes Painflare' Aethercannon -->
+			<gd_item id="102000933" chance="15" /><!-- Yamennes Painflare' Harp -->
+			<gd_item id="102100771" chance="15" /><!-- Yamennes Painflare's Cipher-Blade -->
+			<gd_item id="115001476" chance="20" /><!-- Yamennes Painflare's Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="27">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115001463" /><!-- Unstable Abyssal Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="27">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110601343" /><!-- Unstable Abyssal Breastplate -->
+			<gd_item id="110301394" /><!-- Unstable Abyssal Jerkin -->
+			<gd_item id="110501369" /><!-- Unstable Abyssal Hauberk -->
+			<gd_item id="110101486" /><!-- Unstable Abyssal Tunic -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Headband (Unique)" chance="27">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125003227" /><!-- Unstable Abyssal Headband -->
+			<gd_item id="125003229" /><!-- Unstable Abyssal Chain Hood -->
+			<gd_item id="125003228" /><!-- Unstable Abyssal Hat -->
+			<gd_item id="125003230" /><!-- Unstable Abyssal Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon (Unique)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="100001413" /><!-- Unstable Abyssal Sword -->
+			<gd_item id="100501098" /><!-- Unstable Abyssal Jewel -->
+			<gd_item id="100601154" /><!-- Unstable Abyssal Tome -->
+			<gd_item id="100901106" /><!-- Unstable Abyssal Greatsword -->
+			<gd_item id="100101090" /><!-- Unstable Abyssal Warhammer -->
+			<gd_item id="100201252" /><!-- Unstable Abyssal Stiletto -->
+			<gd_item id="101301043" /><!-- Unstable Abyssal Spear -->
+			<gd_item id="101501124" /><!-- Unstable Abyssal Cane -->
+			<gd_item id="101701135" /><!-- Unstable Abyssal Longbow -->
+			<gd_item id="101800813" /><!-- Unstable Abyssal Pistol -->
+			<gd_item id="101900817" /><!-- Unstable Abyssal Aethercannon -->
+			<gd_item id="102000851" /><!-- Unstable Abyssal Harp -->
+			<gd_item id="102100712" /><!-- Unstable Abyssal Cipher-Blade -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown (Retail 4x this group)" chance="80" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="8" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="12" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" chance="20" /><!-- Ancient Crown -->
+			<gd_item id="186000054" chance="40" /><!-- Lesser Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet (Retail 4x this group)" chance="80" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" chance="8" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" chance="12" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="20" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" chance="40" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal (Retail 4x this group)" chance="70" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="7" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" chance="10.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" chance="17.5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="35" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon (Retail 4x this group)" chance="60" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" chance="6" /><!-- Major Ancient Icon -->
+			<gd_item id="186000060" chance="9" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000061" chance="15" /><!-- Ancient Icon -->
+			<gd_item id="186000062" chance="30" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Empyrean Plume Chest (Shared)" chance="5" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Courier Pass" chance="5">
+		<gd_maps>
+			<gd_map map_id="300600000" /><!-- Unstable Abyssal Splinter -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701580" /><!-- Abyssal Treasure Box (Yamennes Hard Mode) -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188950007" /><!-- Special Courier Pass (Eternal/Lv.56-60) -->
+		</gd_items>
+	</gd_rule>
+</global_rules>

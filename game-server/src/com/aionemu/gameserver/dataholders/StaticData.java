@@ -71,9 +71,6 @@ public class StaticData {
 	@XmlElement(name = "npc_templates")
 	public NpcData npcData;
 
-	@XmlElement(name = "custom_drop")
-	public CustomDrop customNpcDrop;
-
 	@XmlElement(name = "npc_shouts")
 	public NpcShoutData npcShoutData;
 
@@ -325,7 +322,6 @@ public class StaticData {
 		log.info("Loaded {} item bonus templates", itemRandomBonuses.size());
 		log.info("Loaded {} bonus item group templates and {} pet food items", itemGroupsData.bonusSize(), itemGroupsData.petFoodSize());
 		log.info("Loaded {} npc templates", npcData.size());
-		log.info("Loaded {} custom npc drops", customNpcDrop.size());
 		log.info("Loaded {} system mail templates", systemMailTemplates.size());
 		log.info("Loaded {} npc shout templates", npcShoutData.size());
 		log.info("Loaded {} pet templates and {} food flavours", petData.size(), petFeedData.size());
