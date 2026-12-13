@@ -31,7 +31,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	/** Downward acceleration of an ordinary fall on foot. */
 	private static final float FALL_GRAVITY = 9.81f;
 	/** No jump lasts longer than this, a jump which seems to is one whose landing went unreported. */
-	private static final float MAX_JUMP_SECONDS = 3;
+	private static final long MAX_JUMP_MILLIS = 3000;
 
 	/**
 	 * Bounds of the client's stop answering a speed change, see {@link #consumeSpeedChangeStop}.
@@ -240,11 +240,16 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		jumpVelocityZ = velocityZ;
 	}
 
+	@Override
+	public boolean isJumping() {
+		return jumpStartMillis != 0 && System.currentTimeMillis() - jumpStartMillis <= MAX_JUMP_MILLIS;
+	}
+
 	/**
 	 * @return The height the jump he started last took off from, or {@link Float#NaN} if he is not jumping.
 	 */
 	public float getJumpStartZ() {
-		return getJumpPosition() == null ? Float.NaN : jumpStartZ;
+		return isJumping() ? jumpStartZ : Float.NaN;
 	}
 
 	public void onJumpEnded() {
@@ -257,9 +262,10 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	public Vector3f getJumpPosition() {
 		if (jumpStartMillis == 0)
 			return null;
-		float seconds = (System.currentTimeMillis() - jumpStartMillis) / 1000f;
-		if (seconds > MAX_JUMP_SECONDS)
+		long elapsedMillis = System.currentTimeMillis() - jumpStartMillis;
+		if (elapsedMillis > MAX_JUMP_MILLIS)
 			return null;
+		float seconds = elapsedMillis / 1000f;
 		float arcSeconds = Math.max(0, 2 * jumpVelocityZ / JUMP_GRAVITY); // back at the takeoff height
 		float z;
 		if (seconds <= arcSeconds) {
