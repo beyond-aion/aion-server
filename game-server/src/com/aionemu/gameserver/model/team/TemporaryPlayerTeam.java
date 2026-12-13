@@ -23,8 +23,8 @@ public abstract class TemporaryPlayerTeam<TM extends TeamMember<Player>> extends
 	private volatile LootGroupRules lootGroupRules = new LootGroupRules();
 	protected final Map<Integer, Integer> targetIdsByBrandId = new ConcurrentHashMap<>();
 
-	public TemporaryPlayerTeam(int objId, boolean autoReleaseObjectId) {
-		super(objId, autoReleaseObjectId);
+	public TemporaryPlayerTeam(int objId) {
+		super(objId);
 	}
 
 	/**

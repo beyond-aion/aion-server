@@ -75,7 +75,7 @@ public class AutoHarmonyInstance extends AutoInstance {
 		players.remove(player);
 
 		if (players.isEmpty()) { // Create Group
-			PlayerGroup newGroup = PlayerGroupService.createGroup(player, player, TeamType.AUTO_GROUP, 0);
+			PlayerGroup newGroup = PlayerGroupService.createGroup(player, player, TeamType.AUTO_GROUP);
 			int groupId = newGroup.getObjectId();
 			if (!instance.isRegistered(groupId)) {
 				instance.register(groupId);

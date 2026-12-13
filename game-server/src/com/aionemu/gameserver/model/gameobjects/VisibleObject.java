@@ -51,12 +51,16 @@ public abstract class VisibleObject extends AionObject {
 	private final SpawnTemplate spawnTemplate;
 
 	public VisibleObject(int objId, VisibleObjectController<? extends VisibleObject> controller, SpawnTemplate spawnTemplate,
-		VisibleObjectTemplate objectTemplate, WorldPosition position, boolean autoReleaseObjectId) {
-		super(objId, autoReleaseObjectId);
+		VisibleObjectTemplate objectTemplate, WorldPosition position) {
+		super(objId);
 		this.controller = controller;
 		this.position = position;
 		this.spawnTemplate = spawnTemplate;
 		this.objectTemplate = objectTemplate;
+	}
+
+	public boolean isAutoReleaseObjectId() {
+		return false;
 	}
 
 	@Override

@@ -26,7 +26,7 @@ public class League extends GeneralTeam<PlayerAlliance, LeagueMember> {
 	private volatile LootGroupRules lootGroupRules = new LootGroupRules();
 
 	public League(LeagueMember leader) {
-		super(IDFactory.getInstance().nextId(), true);
+		super(IDFactory.getInstance().nextId());
 		setLeader(leader);
 	}
 

@@ -19,8 +19,10 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.services.ShieldService;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
+import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.container.PlayerContainer;
 import com.aionemu.gameserver.world.exceptions.AlreadySpawnedException;
 import com.aionemu.gameserver.world.exceptions.DuplicateAionObjectException;
@@ -87,13 +89,17 @@ public class World {
 
 	/**
 	 * Despawns (if spawned) and completely removes the object from the world.<br>
-	 * If the object was instantiated with {@code autoReleaseObjectId = true}, it's objectId will be released from IDFactory once it gets garbage
-	 * collected (see {@link AionObject#AionObject(int, boolean)}).
+	 * If the object was instantiated with {@code autoReleaseObjectId = true}, its objectId will be released from IDFactory (or deferred until its
+	 * pending respawn completes/cancels).
 	 * 
 	 * @return True if removed, false if the object wasn't in world
 	 */
-	@SuppressWarnings("SynchronizationOnLocalVariableOrMethodParameter")
 	public boolean removeObject(VisibleObject object) {
+		return removeObject(object, false);
+	}
+
+	@SuppressWarnings("SynchronizationOnLocalVariableOrMethodParameter")
+	public boolean removeObject(VisibleObject object, boolean scheduleRespawn) {
 		boolean removed = false;
 		synchronized (object) {
 			VisibleObject worldObject = allObjects.get(object.getObjectId());
@@ -116,6 +122,10 @@ public class World {
 			} else if (object instanceof Player player) {
 				allPlayers.remove(player);
 			}
+			if (scheduleRespawn && !RespawnService.hasRespawnTask(object))
+				RespawnService.scheduleRespawn(object);
+			if (object.isAutoReleaseObjectId() && !RespawnService.setAutoReleaseId(object.getObjectId()))
+				IDFactory.getInstance().releaseId(object.getObjectId());
 		}
 		return removed;
 	}

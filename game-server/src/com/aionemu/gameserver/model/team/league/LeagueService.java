@@ -16,6 +16,7 @@ import com.aionemu.gameserver.model.team.league.events.LeagueLeftEvent.LeaveReso
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.idfactory.IDFactory;
 
 /**
  * @author ATracer
@@ -139,7 +140,8 @@ public class LeagueService {
 	 */
 	public static void disband(League league) {
 		league.onEvent(new LeagueDisbandEvent(league));
-		leagues.remove(league.getTeamId());
+		if (leagues.remove(league.getTeamId()) != null)
+			IDFactory.getInstance().releaseId(league.getTeamId());
 	}
 
 	public static Collection<League> getLeagues() {

@@ -191,7 +191,7 @@ public class Player extends Creature {
 
 	public Player(PlayerAccountData playerAccountData, Account account) {
 		super(playerAccountData.getPlayerCommonData().getPlayerObjId(), new PlayerController(), null, playerAccountData.getPlayerCommonData(),
-			null, false);
+			null);
 		this.playerAccountData = playerAccountData;
 		this.playerAccount = account;
 
