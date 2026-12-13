@@ -36,8 +36,8 @@ public class FlyController {
 	private static final long WINDSTREAM_BLINK_TIMEOUT = 2000;
 	private final Player player;
 	private volatile WindstreamEntry pendingWindstream;
-	private Point3D windstreamOrigin;
-	private long windstreamBlinkUntil;
+	private volatile Point3D windstreamOrigin;
+	private volatile long windstreamBlinkUntil;
 
 	record WindstreamEntry(int id, int progress, long expiresAt) {
 
