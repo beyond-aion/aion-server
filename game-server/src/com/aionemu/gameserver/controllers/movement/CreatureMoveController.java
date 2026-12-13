@@ -23,7 +23,6 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 	protected float targetDestX;
 	protected float targetDestY;
 	protected float targetDestZ;
-	private boolean isJumping = false;
 
 	public CreatureMoveController(T owner) {
 		this.owner = owner;
@@ -86,11 +85,7 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 	}
 
 	public boolean isJumping() {
-		return isJumping;
-	}
-
-	public void setIsJumping(boolean isJumping) {
-		this.isJumping = isJumping;
+		return false;
 	}
 
 	public boolean isInMove() {

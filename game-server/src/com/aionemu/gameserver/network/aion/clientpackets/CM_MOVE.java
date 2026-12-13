@@ -4,15 +4,13 @@ import com.aionemu.gameserver.controllers.FlyController;
 import com.aionemu.gameserver.controllers.movement.GlideFlag;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.controllers.movement.PlayerMoveController;
+import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_BLINK;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION;
+import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.services.antihack.AntiHackService;
 import com.aionemu.gameserver.skillengine.effect.EffectType;
 import com.aionemu.gameserver.skillengine.model.Skill;
@@ -74,8 +72,13 @@ public class CM_MOVE extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player.isDead() || player.getEffectController().isUnderFear() || player.getEffectController().isConfused()) // just in case of bad timing
+		if (player.isDead())
 			return;
+		if (player.getEffectController().isUnderFear() || player.getEffectController().isConfused()) { // just in case of bad timing
+			if ((type & MovementMask.GLIDE) == MovementMask.GLIDE) // his client started a glide just before the effect reached it
+				PacketSendUtility.sendPacket(player, new SM_EMOTION(player, EmotionType.STOP_GLIDE));
+			return;
+		}
 		if (handleBogusPacket(player))
 			return;
 		if (handleFlyingOutOfFlyZone(player))
@@ -110,7 +113,7 @@ public class CM_MOVE extends AionClientPacket {
 				m.setNewDirection(x2, y2, z2, heading);
 				if ((type & MovementMask.ABSOLUTE) == MovementMask.ABSOLUTE) {
 					if (player.isInCustomState(CustomPlayerState.TELEPORTATION_MODE)) {
-						player.getMoveController().setIsJumping(false);
+						m.onJumpEnded();
 						World.getInstance().updatePosition(player, x2, y2, z2, heading);
 						m.onMoveFromClient();
 						PacketSendUtility.broadcastToSightedPlayers(player, new SM_POSITION(player), true);
@@ -144,7 +147,7 @@ public class CM_MOVE extends AionClientPacket {
 			player.getController().cancelCastOnMove();
 
 		if (!AntiHackService.canMove(player, x, y, z, type)) {
-			player.getMoveController().setIsJumping(false);
+			m.onJumpEnded();
 			return;
 		}
 
@@ -152,7 +155,10 @@ public class CM_MOVE extends AionClientPacket {
 			return;
 		if (player.isProtectionActive() && (player.getX() != x || player.getY() != y || player.getZ() > z + 0.5f))
 			player.getController().stopProtectionActiveTask();
-		player.getMoveController().setIsJumping(jumping);
+		if (jumping)
+			m.onJumpStarted(x, y, z, vectorX, vectorY, vectorZ);
+		else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
+			m.onJumpEnded();
 		World.getInstance().updatePosition(player, x, y, z, heading);
 		player.getFlyController().onMove();
 		m.onMoveFromClient();
@@ -187,7 +193,6 @@ public class CM_MOVE extends AionClientPacket {
 		boolean gliding = (type & MovementMask.GLIDE) == MovementMask.GLIDE && (type & (MovementMask.POSITION | MovementMask.FALL)) != 0;
 		if (gliding || player.isInCustomState(CustomPlayerState.FREE_FLY_MODE) || !player.getFlyController().isFlyingOutOfFlyZone(x, y, z))
 			return false;
-		player.getMoveController().setIsJumping(false);
 		if (!player.getWorldMapInstance().isInsideFlyZone(player.getX(), player.getY(), player.getZ())) // the player was flying there in free flight mode before
 			player.getFlyController().endFly(true);
 		PacketSendUtility.sendPacket(player,
