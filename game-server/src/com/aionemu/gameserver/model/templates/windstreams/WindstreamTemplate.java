@@ -18,16 +18,10 @@ public class WindstreamTemplate {
 	@XmlAttribute
 	protected int mapid;
 
-	/**
-	 * Gets the value of the locations property.
-	 */
 	public StreamLocations getLocations() {
 		return locations;
 	}
 
-	/**
-	 * Gets the value of the mapid property.
-	 */
 	public int getMapId() {
 		return mapid;
 	}

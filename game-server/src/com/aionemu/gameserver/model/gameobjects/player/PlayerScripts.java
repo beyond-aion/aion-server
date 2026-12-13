@@ -6,11 +6,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dao.HouseScriptsDAO;
-import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
-import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.house.PlayerScript;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HOUSE_SCRIPTS;
-import com.aionemu.gameserver.services.HousingService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.collections.DynamicServerPacketBodySplitList;
 import com.aionemu.gameserver.utils.collections.SplitList;
@@ -80,26 +77,17 @@ public class PlayerScripts {
 			if (streamLength < compressedXML.length)
 				compressedXML = Arrays.copyOf(compressedXML, streamLength);
 		}
-		if (storeInDb) {
-			House house = HousingService.getInstance().findHouseOrStudio(houseObjId);
-			if (house.getPersistentState() == PersistentState.NEW)
-				house.save(); // new houses must be inserted first, due to foreign key constraints
-			HouseScriptsDAO.storeScript(houseObjId, id, compressedXML, uncompressedSize);
-		}
+		if (storeInDb && !HouseScriptsDAO.storeScript(houseObjId, id, compressedXML, uncompressedSize))
+			return false;
 		scripts[id] = new PlayerScript(id, compressedXML, uncompressedSize);
 		return true;
 	}
 
-	public void remove(int scriptId) {
-		if (isInvalidScriptId(scriptId))
-			return;
-		HouseScriptsDAO.deleteScript(houseObjId, scriptId);
-		scripts[scriptId] = new PlayerScript(scriptId, null, 0);
-	}
-
-	public void removeAll() {
-		HouseScriptsDAO.deleteScriptsForHouse(houseObjId);
-		fillEmptyScriptsArray();
+	/**
+	 * Keeps the slot as an empty script instead of forgetting it, so later full lists tell clients to drop a cached copy.
+	 */
+	public boolean remove(int scriptId) {
+		return set(scriptId, new byte[0], 0);
 	}
 
 	public PlayerScript get(int scriptId) {
@@ -120,7 +108,8 @@ public class PlayerScripts {
 	public void sendToPlayer(Player player, int houseAddress) {
 		if (player == null)
 			return;
-		SplitList<PlayerScript> scriptSplitList = new DynamicServerPacketBodySplitList<>(Arrays.asList(scripts), false, SM_HOUSE_SCRIPTS.STATIC_BODY_SIZE,
+		var snapshot = Arrays.asList(scripts.clone());
+		SplitList<PlayerScript> scriptSplitList = new DynamicServerPacketBodySplitList<>(snapshot, false, SM_HOUSE_SCRIPTS.STATIC_BODY_SIZE,
 			SM_HOUSE_SCRIPTS.DYNAMIC_BODY_PART_SIZE_CALCULATOR);
 		scriptSplitList.forEach(part -> PacketSendUtility.sendPacket(player, new SM_HOUSE_SCRIPTS(houseAddress, part)));
 	}

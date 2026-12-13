@@ -31,16 +31,10 @@ public class ChargeSkillEntry {
 		return skills;
 	}
 
-	/**
-	 * Gets the value of the minTime property.
-	 */
 	public int getMinTime() {
 		return minTime;
 	}
 
-	/**
-	 * Gets the value of the id property.
-	 */
 	public int getId() {
 		return id;
 	}

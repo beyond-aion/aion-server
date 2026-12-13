@@ -19,7 +19,7 @@ public class Macros {
 	}
 
 	/**
-	 * @return <tt>true</tt> if given macro ID was not used before.
+	 * @return <code>true</code> if given macro ID was not used before.
 	 */
 	public synchronized boolean add(int macroId, String macroXML) {
 		if (!isValidId(macroId))

@@ -12,9 +12,6 @@ public class SM_STATUPDATE_DP extends AionServerPacket {
 
 	private int currentDp;
 
-	/**
-	 * @param currentDp
-	 */
 	public SM_STATUPDATE_DP(int currentDp) {
 		this.currentDp = currentDp;
 	}

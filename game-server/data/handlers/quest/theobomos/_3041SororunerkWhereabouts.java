@@ -61,11 +61,7 @@ public class _3041SororunerkWhereabouts extends AbstractQuestHandler {
 							return false;
 						}
 						case SETPRO1: {
-							if (player.getInventory().getItemCountByItemId(182208031) == 0) {
-								if (!giveQuestItem(env, 182208031, 1)) {
-									return true;
-								}
-							}
+							giveQuestItem(env, 182208031, 1);
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);

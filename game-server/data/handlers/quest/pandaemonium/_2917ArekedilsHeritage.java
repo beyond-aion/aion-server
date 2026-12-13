@@ -40,10 +40,7 @@ public class _2917ArekedilsHeritage extends AbstractQuestHandler {
 			if (qs == null || qs.isStartable()) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else {
-					giveQuestItem(env, 182207008, 1);
-					return sendQuestStartDialog(env);
-				}
+				return sendQuestStartDialog(env, 182207008, 1);
 			} else if (qs.getStatus() == QuestStatus.START) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 2375);

@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.network.aion.iteminfo;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.calc.functions.IStatFunction;
 import com.aionemu.gameserver.network.PacketWriteHelper;
 import com.aionemu.gameserver.network.aion.iteminfo.ItemInfoBlob.ItemBlobType;
@@ -17,7 +16,6 @@ import io.netty.buffer.ByteBuf;
 public abstract class ItemBlobEntry extends PacketWriteHelper {
 
 	private final ItemBlobType type;
-	Player owner;
 	Item ownerItem;
 	IStatFunction modifier;
 
@@ -25,8 +23,7 @@ public abstract class ItemBlobEntry extends PacketWriteHelper {
 		this.type = type;
 	}
 
-	void setOwner(Player owner, Item item, IStatFunction modifier) {
-		this.owner = owner;
+	void setOwner(Item item, IStatFunction modifier) {
 		this.ownerItem = item;
 		this.modifier = modifier;
 	}

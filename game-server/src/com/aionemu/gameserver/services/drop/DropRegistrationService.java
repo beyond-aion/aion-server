@@ -7,13 +7,11 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.configs.main.RatesConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.dataholders.GlobalNpcExclusionData;
 import com.aionemu.gameserver.model.Chance;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.drop.Drop;
 import com.aionemu.gameserver.model.drop.DropItem;
 import com.aionemu.gameserver.model.drop.DropModifiers;
-import com.aionemu.gameserver.model.drop.NpcDrop;
 import com.aionemu.gameserver.model.gameobjects.DropNpc;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -58,9 +56,6 @@ public class DropRegistrationService {
 	public void registerDrop(Npc npc, Player player, int highestLevel, Collection<Player> groupMembers) {
 		int npcObjId = npc.getObjectId();
 
-		// Getting all possible drops for this Npc
-		NpcDrop npcDrop = DataManager.CUSTOM_NPC_DROP.getNpcDrop(npc.getNpcId());
-
 		List<Player> allowedLooters = new ArrayList<>();
 		Player looter = player;
 		int winnerObj = 0;
@@ -75,9 +70,6 @@ public class DropRegistrationService {
 		Set<DropItem> droppedItems = ConcurrentHashMap.newKeySet();
 		DropModifiers dropModifiers = createDropModifiers(npc, looter, highestLevel);
 
-		if (npcDrop != null) // add custom drops
-			index = npcDrop.dropCalculator(droppedItems, index, dropModifiers, groupMembers);
-
 		// Updating current dropMap
 		currentDropMap.put(npcObjId, droppedItems);
 
@@ -86,16 +78,14 @@ public class DropRegistrationService {
 		// if npc ai == quest_use_item it will be always excluded from global drops
 		boolean isNpcQuest = npc.getAi().getName().equals("quest_use_item");
 		if (!isNpcQuest) {
-			boolean hasGlobalNpcExclusions = hasGlobalNpcExclusions(npc);
-			boolean isAllowedDefaultGlobalDropNpc = isAllowedDefaultGlobalDropNpc(npc, dropModifiers.isDropNpcChest());
-			// instances with WorldDropType.NONE must not have global drops (example Arenas)
-			if (!hasGlobalNpcExclusions && npc.getWorldDropType() != WorldDropType.NONE) {
-				index = addGlobalDrops(index, dropModifiers, looter, npc, isAllowedDefaultGlobalDropNpc, DataManager.GLOBAL_DROP_DATA.getAllRules(),
-					droppedItems, groupMembers, winnerObj);
-			}
-			if (!hasGlobalNpcExclusions || dropModifiers.isDropNpcChest())
-				addGlobalDrops(index, dropModifiers, looter, npc, isAllowedDefaultGlobalDropNpc, EventService.getInstance().getActiveEventDropRules(),
-					droppedItems, groupMembers, winnerObj);
+			boolean isAllowedDefaultGlobalDropNpc = isAllowedDefaultGlobalDropNpc(npc);
+			if (isAllowedDefaultGlobalDropNpc)
+				index = addGlobalDrops(index, dropModifiers, looter, npc, true, DataManager.GLOBAL_DROP_DATA.getGeneralRules(), droppedItems, groupMembers,
+					winnerObj);
+			index = addGlobalDrops(index, dropModifiers, looter, npc, isAllowedDefaultGlobalDropNpc,
+				DataManager.GLOBAL_DROP_DATA.getRulesForNpc(npc.getNpcId()), droppedItems, groupMembers, winnerObj);
+			addGlobalDrops(index, dropModifiers, looter, npc, isAllowedDefaultGlobalDropNpc, EventService.getInstance().getActiveEventDropRules(),
+				droppedItems, groupMembers, winnerObj);
 		}
 
 		npc.getPosition().getWorldMapInstance().getInstanceHandler().onDropRegistered(npc, winnerObj);
@@ -110,9 +100,6 @@ public class DropRegistrationService {
 
 	public DropModifiers createDropModifiers(Npc npc, Player player, int highestLevel) {
 		DropModifiers dropModifiers = new DropModifiers();
-		String dropType = npc.getGroupDrop().name().toLowerCase();
-		boolean isChest = npc.getAi().getName().equals("chest") || dropType.startsWith("treasure") || dropType.endsWith("box");
-		dropModifiers.setIsDropNpcChest(isChest);
 		dropModifiers.setDropRace(player.getRace());
 		dropModifiers.setBoostDropRate(calculateBoostDropRate(player, npc));
 		dropModifiers.setReductionDropRate(getReductionDropRate(npc, highestLevel));
@@ -164,7 +151,10 @@ public class DropRegistrationService {
 		return looter;
 	}
 
-	public boolean isAllowedDefaultGlobalDropNpc(Npc npc, boolean isChest) {
+	public boolean isAllowedDefaultGlobalDropNpc(Npc npc) {
+		// instances with WorldDropType.NONE must not have default global drops (example Arenas)
+		if (npc.getWorldDropType() == WorldDropType.NONE || DataManager.GLOBAL_EXCLUSION_DATA.isExcluded(npc.getObjectTemplate()))
+			return false;
 		// exclude most siege spawns, and inner base spawns
 		if (npc.getSpawn() instanceof SiegeSpawnTemplate && npc.getAbyssNpcType() != AbyssNpcType.DEFENDER)
 			return false;
@@ -172,12 +162,18 @@ public class DropRegistrationService {
 			&& npc.getSpawn().getHandlerType() != SpawnHandlerType.OUTRIDER_ENHANCED)
 			return false;
 		// if npc level == 1 means missing stats, so better exclude it from drops
-		if (npc.getLevel() < 2 && !isChest && npc.getWorldId() != WorldMapType.POETA.getId() && npc.getWorldId() != WorldMapType.ISHALGEN.getId())
+		if (npc.getLevel() < 2 && npc.getWorldId() != WorldMapType.POETA.getId() && npc.getWorldId() != WorldMapType.ISHALGEN.getId())
 			return false;
-		// if abyss type npc != null or npc is chest, the npc will be excluded from drops
-		if (isChest || npc.getAbyssNpcType() != AbyssNpcType.NONE && npc.getAbyssNpcType() != AbyssNpcType.DEFENDER)
+		if (npc.getAbyssNpcType() != AbyssNpcType.NONE && npc.getAbyssNpcType() != AbyssNpcType.DEFENDER)
+			return false;
+		if (isChest(npc))
 			return false;
 		return true;
+	}
+
+	private boolean isChest(Npc npc) {
+		String dropType = npc.getGroupDrop().name().toLowerCase();
+		return npc.getAi().getName().equals("chest") || dropType.startsWith("treasure") || dropType.endsWith("box");
 	}
 
 	private int addGlobalDrops(int index, DropModifiers dropModifiers, Player player, Npc npc, boolean isAllowedDefaultGlobalDropNpc,
@@ -232,7 +228,7 @@ public class DropRegistrationService {
 		if (!drops.isEmpty()) {
 			if (rule.getMemberLimit() > 1 && player.isInTeam()) {
 				List<Player> members = new ArrayList<>(groupMembers);
-				if (rule.getMemberLimit() > members.size())
+				if (rule.getMemberLimit() < members.size())
 					Collections.shuffle(members);
 				int distributedItems = 0;
 				for (Player member : members) {
@@ -266,33 +262,16 @@ public class DropRegistrationService {
 		return item;
 	}
 
-	/**
-	 * @return dropRegistrationMap
-	 */
 	public Map<Integer, DropNpc> getDropRegistrationMap() {
 		return dropRegistrationMap;
 	}
 
-	/**
-	 * @return currentDropMap
-	 */
 	public Map<Integer, Set<DropItem>> getCurrentDropMap() {
 		return currentDropMap;
 	}
 
 	public static DropRegistrationService getInstance() {
 		return SingletonHolder.instance;
-	}
-
-	public boolean hasGlobalNpcExclusions(Npc npc) {
-		GlobalNpcExclusionData gde = DataManager.GLOBAL_EXCLUSION_DATA;
-		if (!gde.isEmpty()) {
-			if (gde.getNpcIds().contains(npc.getNpcId()) || gde.getNpcNames().contains(npc.getName())
-				|| gde.getNpcTemplateTypes().contains(npc.getNpcTemplateType()) || npc.getTribe() != null && gde.getNpcTribes().contains(npc.getTribe())
-				|| gde.getNpcAbyssTypes().contains(npc.getAbyssNpcType()))
-				return true;
-		}
-		return false;
 	}
 
 	private boolean checkRuleRestrictions(GlobalRule rule, Race race, Npc npc) {
@@ -311,6 +290,8 @@ public class DropRegistrationService {
 		if (!checkGlobalRuleZones(rule, npc))
 			return false;
 		if (!checkGlobalRuleNpcs(rule, npc))
+			return false;
+		if (!checkGlobalRuleNpcNames(rule, npc))
 			return false;
 		if (!checkGlobalRuleNpcGroups(rule, npc)) // drop group from npc_templates
 			return false;
@@ -398,6 +379,16 @@ public class DropRegistrationService {
 		return true;
 	}
 
+	private boolean checkGlobalRuleNpcNames(GlobalRule rule, Npc npc) {
+		if (rule.getGlobalRuleNpcNames() != null) {
+			for (GlobalDropNpcName gdNpcName : rule.getGlobalRuleNpcNames().getGlobalDropNpcNames())
+				if (gdNpcName.matches(npc.getName()))
+					return true;
+			return false;
+		}
+		return true;
+	}
+
 	private boolean checkGlobalRuleNpcGroups(GlobalRule rule, Npc npc) {
 		if (rule.getGlobalRuleNpcGroups() != null) {
 			for (GlobalDropNpcGroup gdGroup : rule.getGlobalRuleNpcGroups().getGlobalDropNpcGroups())
@@ -444,12 +435,10 @@ public class DropRegistrationService {
 		return tempItems;
 	}
 
-	@SuppressWarnings("lossy-conversions")
 	private long getItemCount(GlobalDropItem item, Npc npc) {
-		long count = Rnd.get(item.getMinCount(), item.getMaxCount());
-		if (item.getId() == ItemId.KINAH)
-			count *= npc.getLevel() * Math.pow(getRankModifier(npc) * getRatingModifier(npc), 6);
-		return count;
+		if (item.getId() == ItemId.KINAH && item.getMinCount() == 1 && item.getMaxCount() == 1)
+			return (long) (Rnd.get(5, 25) * npc.getLevel() * Math.pow(getRankModifier(npc) * getRatingModifier(npc), 6));
+		return Rnd.get(item.getMinCount(), item.getMaxCount());
 	}
 
 	private float getRankModifier(Npc npc) {

@@ -35,9 +35,6 @@ public class ModifiersTemplate {
 		return modifiers;
 	}
 
-	/**
-	 * @return the chance
-	 */
 	public float getChance() {
 		return chance;
 	}

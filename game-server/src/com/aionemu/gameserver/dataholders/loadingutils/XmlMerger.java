@@ -532,7 +532,6 @@ public class XmlMerger {
 	 *          If true, the end root tag will not be imported.
 	 * @param writer
 	 *          Destination writer
-	 * @param metadata
 	 * @return The StartElement.
 	 */
 	private QName importFile(File file, boolean skipStartElement, boolean skipEndElement, XMLStreamWriter writer, Metadata metadata)

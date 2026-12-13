@@ -166,12 +166,17 @@ public class BeshmundirInstance extends GeneralInstanceHandler {
 
 	/**
 	 * Retail BIDCT_NPC_DebuffLich(_2/_3) despawns the current Macunbello (message 6981), so the condition spawn replaces it with the next weaker one.
+	 * The new Macunbello is spawned under the lock; the old one is deleted after the lock is released, so no thread waits for an NPC while it holds the lock.
 	 */
-	private synchronized void weakenMacunbello() {
-		if (macunbelloNpc == null || macunbelloNpc.isDead() || !macunbelloNpc.isSpawned())
-			return;
-		macunbelloNpc.getController().delete();
-		spawnMacunbello(isHardMode);
+	private void weakenMacunbello() {
+		Npc oldMacunbello;
+		synchronized (this) {
+			if (macunbelloNpc == null || macunbelloNpc.isDead() || !macunbelloNpc.isSpawned())
+				return;
+			oldMacunbello = macunbelloNpc;
+			spawnMacunbello(isHardMode);
+		}
+		oldMacunbello.getController().delete();
 	}
 
 	/**

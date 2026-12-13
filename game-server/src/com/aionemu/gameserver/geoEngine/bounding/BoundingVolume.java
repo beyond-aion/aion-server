@@ -113,7 +113,6 @@ public abstract class BoundingVolume implements Collidable {
 	 * 
 	 * @param point
 	 *          The point to get the distance to
-	 * @return distance
 	 */
 	public abstract float distanceToEdge(Vector3f point);
 

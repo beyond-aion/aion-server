@@ -33,7 +33,7 @@ public class SM_MESSAGE extends AionServerPacket {
 	public static final int MESSAGE_SIZE_LIMIT = 1022;
 
 	/**
-	 * ID of the object that is saying something or <tt>null</tt>.
+	 * ID of the object that is saying something or <code>null</code>.
 	 */
 	private int senderObjectId;
 
@@ -66,30 +66,10 @@ public class SM_MESSAGE extends AionServerPacket {
 	private float y;
 	private float z;
 
-	/**
-	 * Constructs new <tt>SM_MESSAGE</tt> packet.
-	 * 
-	 * @param sender
-	 *          player who sent the message
-	 * @param message
-	 *          actual message
-	 * @param chatType
-	 *          what chat type should be used
-	 */
 	public SM_MESSAGE(Player sender, String message, ChatType chatType) {
 		this(sender, sender.getEffectController().isAbnormalSet(AbnormalState.HIDE) ? 0 : sender.getObjectId(), sender.getName(true), message, chatType);
 	}
 
-	/**
-	 * Constructs new <tt>SM_MESSAGE</tt> packet.
-	 * 
-	 * @param sender
-	 *          npc who sent the message
-	 * @param message
-	 *          actual message
-	 * @param chatType
-	 *          what chat type should be used
-	 */
 	public SM_MESSAGE(Npc sender, String message, ChatType chatType) {
 		this(sender, sender.getObjectId(), sender.getName(), message, chatType);
 	}

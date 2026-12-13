@@ -206,7 +206,6 @@
 			<gd_npc npc_id="881435" /><!-- fierce gustafi -->
 			<gd_npc npc_id="881427" /><!-- fierce gustafi -->
 			<gd_npc npc_id="881419" /><!-- fierce gustafi -->
-			<gd_npc npc_id="881419" /><!-- fierce gustafi -->
 		</gd_npcs>
 		<gd_items>
 			<gd_item id="100001699" /><!-- Gustafi's Sword -->
@@ -235,7 +234,6 @@
 			<gd_npc npc_id="881411" /><!-- fierce gustafi -->
 			<gd_npc npc_id="881435" /><!-- fierce gustafi -->
 			<gd_npc npc_id="881427" /><!-- fierce gustafi -->
-			<gd_npc npc_id="881419" /><!-- fierce gustafi -->
 			<gd_npc npc_id="881419" /><!-- fierce gustafi -->
 		</gd_npcs>
 		<gd_items>

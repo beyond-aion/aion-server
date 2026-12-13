@@ -338,10 +338,6 @@ public class AccountController {
 			sendServerListFor(accountId);
 	}
 
-	/**
-	 * @param accountId
-	 * @return
-	 */
 	public static synchronized boolean hasAllGSCharacterCounts(int accountId) {
 		Map<Byte, Integer> characterCount = accountsGSCharacterCounts.get(accountId);
 		return characterCount != null && characterCount.size() == GameServerTable.size();
@@ -349,8 +345,6 @@ public class AccountController {
 
 	/**
 	 * SM_SERVER_LIST call
-	 * 
-	 * @param accountId
 	 */
 	public static void sendServerListFor(int accountId) {
 		LoginConnection con = accountsOnLS.get(accountId);
@@ -358,20 +352,11 @@ public class AccountController {
 			con.sendPacket(new SM_SERVER_LIST());
 	}
 
-	/**
-	 * @param accountId
-	 * @return
-	 */
 	public static synchronized Map<Byte, Integer> getGSCharacterCountsFor(int accountId) {
 		Map<Byte, Integer> characterCounts = accountsGSCharacterCounts.get(accountId);
 		return characterCounts == null ? Map.of() : Map.copyOf(characterCounts); // a copy, the caller reads it while game servers report their counts
 	}
 
-	/**
-	 * @param accountId
-	 * @param gsid
-	 * @param characterCount
-	 */
 	public static synchronized void addGSCharacterCountFor(int accountId, byte gsid, int characterCount) {
 		accountsGSCharacterCounts.computeIfAbsent(accountId, k -> new HashMap<>()).put(gsid, characterCount);
 	}

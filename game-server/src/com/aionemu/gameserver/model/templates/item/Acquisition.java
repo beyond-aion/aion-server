@@ -24,30 +24,18 @@ public class Acquisition {
 	@XmlAttribute(name = "type", required = true)
 	private AcquisitionType type;
 
-	/**
-	 * @return the type
-	 */
 	public AcquisitionType getType() {
 		return type;
 	}
 
-	/**
-	 * @return the itemId
-	 */
 	public int getItemId() {
 		return itemId;
 	}
 
-	/**
-	 * @return the itemCount
-	 */
 	public int getItemCount() {
 		return itemCount;
 	}
 
-	/**
-	 * @return the ap
-	 */
 	public int getRequiredAp() {
 		return ap;
 	}

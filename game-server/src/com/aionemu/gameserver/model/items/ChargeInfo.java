@@ -91,7 +91,7 @@ public class ChargeInfo extends ActionObserver {
 	private void sendItemUpdate() {
 		Player player = getPlayer();
 		if (player != null)
-			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(player, item, ItemPacketService.ItemUpdateType.CHARGE));
+			PacketSendUtility.sendPacket(player, new SM_INVENTORY_UPDATE_ITEM(item, ItemPacketService.ItemUpdateType.CHARGE));
 	}
 
 }

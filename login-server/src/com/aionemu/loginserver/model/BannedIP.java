@@ -34,8 +34,6 @@ public class BannedIP {
 	}
 
 	/**
-	 * Returns ban id
-	 * 
 	 * @return ban id
 	 */
 	public Integer getId() {
@@ -53,8 +51,6 @@ public class BannedIP {
 	}
 
 	/**
-	 * Retuns ip mask
-	 * 
 	 * @return ip mask
 	 */
 	public String getMask() {
@@ -72,8 +68,6 @@ public class BannedIP {
 	}
 
 	/**
-	 * Returns expiration time of ban
-	 * 
 	 * @return expiration time of ban
 	 */
 	public Timestamp getTimeEnd() {

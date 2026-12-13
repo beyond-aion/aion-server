@@ -40,13 +40,8 @@ public class _11012PracticalNursing extends AbstractQuestHandler {
 			if (qs == null) {
 				if (env.getDialogActionId() == QUEST_SELECT) {
 					return sendQuestDialog(env, 4762);
-				} else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182206715, 3))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				}
+				return sendQuestStartDialog(env, 182206715, 3);
 			}
 		}
 

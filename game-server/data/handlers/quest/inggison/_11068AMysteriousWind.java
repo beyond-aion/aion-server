@@ -63,8 +63,8 @@ public class _11068AMysteriousWind extends AbstractQuestHandler {
 					return false;
 				case SETPRO1:
 					if (var == 0) {
-						if (giveQuestItem(env, 182206858, 1))
-							qs.setQuestVarById(0, var + 1);
+						giveQuestItem(env, 182206858, 1);
+						qs.setQuestVarById(0, var + 1);
 						updateQuestStatus(env);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 						return true;

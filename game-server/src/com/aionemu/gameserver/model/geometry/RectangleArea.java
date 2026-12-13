@@ -18,30 +18,18 @@ public class RectangleArea extends AbstractArea {
 	 */
 	private final float minX;
 
-	/**
-	 * @return the minX
-	 */
 	public float getMinX() {
 		return minX;
 	}
 
-	/**
-	 * @return the maxX
-	 */
 	public float getMaxX() {
 		return maxX;
 	}
 
-	/**
-	 * @return the minY
-	 */
 	public float getMinY() {
 		return minY;
 	}
 
-	/**
-	 * @return the maxY
-	 */
 	public float getMaxY() {
 		return maxY;
 	}

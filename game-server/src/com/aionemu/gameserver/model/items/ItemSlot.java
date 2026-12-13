@@ -87,9 +87,6 @@ public enum ItemSlot {
 		return slotIdMask;
 	}
 
-	/**
-	 * @return the combo
-	 */
 	public boolean isCombo() {
 		return combo;
 	}

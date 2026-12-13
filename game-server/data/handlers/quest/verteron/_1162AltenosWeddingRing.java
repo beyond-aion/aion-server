@@ -55,10 +55,7 @@ public class _1162AltenosWeddingRing extends AbstractQuestHandler {
 								return sendQuestDialog(env, 3739);
 							}
 							case SETPRO1: {
-								if (player.getInventory().getItemCountByItemId(182200563) == 0) {
-									if (!giveQuestItem(env, 182200563, 1))
-										return true;
-								}
+								giveQuestItem(env, 182200563, 1);
 								return defaultCloseDialog(env, 0, 1);
 							}
 						}

@@ -13,7 +13,6 @@ import com.aionemu.gameserver.model.geometry.Area;
 import com.aionemu.gameserver.model.templates.zone.ZoneClassName;
 import com.aionemu.gameserver.model.templates.zone.ZoneInfo;
 import com.aionemu.gameserver.model.templates.zone.ZoneTemplate;
-import com.aionemu.gameserver.questEngine.task.checker.ZoneChecker;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.world.zone.handler.AdvancedZoneHandler;
 import com.aionemu.gameserver.world.zone.handler.ZoneHandler;
@@ -59,8 +58,7 @@ public class ZoneInstance {
 	 * @return true if this zone is irrelevant to the creature, meaning that it should not be tracked by it
 	 */
 	public boolean isIgnored(Creature creature) {
-		return ignoreRegularNpcs && creature instanceof Npc npc && !(npc instanceof SummonedObject<?>)
-			&& !npc.getAi().getName().equals(ZoneChecker.FOLLOWING_AI_NAME);
+		return ignoreRegularNpcs && creature instanceof Npc && !(creature instanceof SummonedObject<?>);
 	}
 
 	public synchronized boolean onEnter(Creature creature) {
@@ -94,7 +92,7 @@ public class ZoneInstance {
 	}
 
 	public boolean isInsideCreature(Creature creature) {
-		return creatures.contains(creature);
+		return isIgnored(creature) ? creature.isSpawned() && revalidate(creature) : creatures.contains(creature);
 	}
 
 	public boolean isInsideCoordinate(float x, float y, float z) {

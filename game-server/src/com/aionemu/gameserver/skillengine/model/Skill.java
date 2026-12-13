@@ -914,66 +914,38 @@ public class Skill {
 		boostSkillCost = value;
 	}
 
-	/**
-	 * @return the changeMpConsumptionValue
-	 */
 	public int getBoostSkillCost() {
 		return boostSkillCost;
 	}
 
-	/**
-	 * @return the effectedList
-	 */
 	public List<Creature> getEffectedList() {
 		return effectedList;
 	}
 
-	/**
-	 * @return the effector
-	 */
 	public Creature getEffector() {
 		return effector;
 	}
 
-	/**
-	 * @return the skillLevel
-	 */
 	public int getSkillLevel() {
 		return skillLevel;
 	}
 
-	/**
-	 * @return the skillId
-	 */
 	public int getSkillId() {
 		return skillTemplate.getSkillId();
 	}
 
-	/**
-	 * @return the conditionChangeListener
-	 */
 	public StartMovingListener getMoveListener() {
 		return moveListener;
 	}
 
-	/**
-	 * @return the skillTemplate
-	 */
 	public SkillTemplate getSkillTemplate() {
 		return skillTemplate;
 	}
 
-	/**
-	 * @return the firstTarget
-	 */
 	public Creature getFirstTarget() {
 		return firstTarget;
 	}
 
-	/**
-	 * @param firstTarget
-	 *          the firstTarget to set
-	 */
 	public void setFirstTarget(Creature firstTarget) {
 		this.firstTarget = firstTarget;
 	}
@@ -985,9 +957,6 @@ public class Skill {
 		return skillTemplate.getActivationAttribute() == ActivationAttribute.PASSIVE;
 	}
 
-	/**
-	 * @return the firstTargetRangeCheck
-	 */
 	public boolean isFirstTargetRangeCheck() {
 		return firstTargetRangeCheck;
 	}
@@ -1036,10 +1005,6 @@ public class Skill {
 		return getFirstTargetAttribute() == FirstTargetAttribute.POINT;
 	}
 
-	/**
-	 * @param firstTargetRangeCheck
-	 *          the firstTargetRangeCheck to set
-	 */
 	public void setFirstTargetRangeCheck(boolean firstTargetRangeCheck) {
 		this.firstTargetRangeCheck = firstTargetRangeCheck;
 	}

@@ -98,10 +98,6 @@ public class GlobalRule {
 		return gdNpcs;
 	}
 
-	public void setNpcs(GlobalDropNpcs value) {
-		this.gdNpcs = value;
-	}
-
 	public GlobalDropNpcNames getGlobalRuleNpcNames() {
 		return gdNpcNames;
 	}

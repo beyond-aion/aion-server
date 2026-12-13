@@ -120,7 +120,8 @@ public class _14016AGateAgape extends AbstractQuestHandler {
 			if (var == 2) {
 				if (env.getTargetId() == 233873) {
 					if (player.getInventory().getItemCountByItemId(182215317) < 1) {
-						return giveQuestItem(env, 182215317, 1);
+						giveQuestItem(env, 182215317, 1);
+						return true;
 					}
 				}
 			}

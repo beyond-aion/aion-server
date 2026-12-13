@@ -17,9 +17,6 @@ public class DialogIdCondition extends QuestCondition {
 	@XmlAttribute(required = true)
 	protected int value;
 
-	/**
-	 * Gets the value of the value property.
-	 */
 	public int getValue() {
 		return value;
 	}

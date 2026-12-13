@@ -28,7 +28,6 @@ public class QuestStateList {
 	}
 
 	/**
-	 * @param questId
 	 * @return True if there is a quest in the list with this id.
 	 */
 	public boolean hasQuest(int questId) {
@@ -45,7 +44,6 @@ public class QuestStateList {
 	}
 
 	/**
-	 * @param questId
 	 * @return The quest that was deleted, null if it didn't exist in the list.
 	 */
 	public synchronized QuestState deleteQuest(int questId) {

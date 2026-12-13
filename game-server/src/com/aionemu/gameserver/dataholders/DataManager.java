@@ -1,6 +1,5 @@
 package com.aionemu.gameserver.dataholders;
 
-import java.util.Collection;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
@@ -11,7 +10,6 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.GameServerError;
 import com.aionemu.gameserver.dataholders.loadingutils.XmlDataLoader;
 import com.aionemu.gameserver.model.templates.mail.Mails;
-import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 
 /**
  * This class is holding whole static data, that is loaded from /data/static_data directory.<br>
@@ -37,7 +35,6 @@ public final class DataManager {
 	public static ChestData CHEST_DATA;
 	public static CosmeticItemsData COSMETIC_ITEMS_DATA;
 	public static CubeExpandData CUBEEXPANDER_DATA;
-	public static CustomDrop CUSTOM_NPC_DROP;
 	public static DecomposableItemsData DECOMPOSABLE_ITEMS_DATA;
 	public static EnchantData ENCHANT_DATA;
 	public static EventData EVENT_DATA;
@@ -121,7 +118,7 @@ public final class DataManager {
 	private static Future<?> xmlValidationTask;
 
 	/**
-	 * Constructor creating <tt>DataManager</tt> instance.<br>
+	 * Constructor creating <code>DataManager</code> instance.<br>
 	 * NOTICE: calling constructor implies loading whole data from /data/static_data immediately
 	 */
 	public static DataManager getInstance() {
@@ -132,7 +129,6 @@ public final class DataManager {
 		long start = System.currentTimeMillis();
 		StaticData data = XmlDataLoader.loadStaticData();
 		NPC_DATA = data.npcData;
-		CUSTOM_NPC_DROP = data.customNpcDrop;
 		WORLD_MAPS_DATA = data.worldMapsData;
 		MATERIAL_DATA = data.materiaData;
 		MAP_WEATHER_DATA = data.mapWeatherData;
@@ -229,9 +225,7 @@ public final class DataManager {
 
 		// subsequent data processing (must be called after initializing DataManager fields)
 		ITEM_DATA.cleanup();
-		Collection<NpcTemplate> npcTemplates = NPC_DATA.getNpcData();
-		GLOBAL_DROP_DATA.processRules(npcTemplates);
-		TRADE_LIST_DATA.validateBuyLists(npcTemplates);
+		TRADE_LIST_DATA.validateBuyLists(NPC_DATA.getNpcData());
 		SKILL_DATA.validateMotions();
 
 		long time = System.currentTimeMillis() - start;

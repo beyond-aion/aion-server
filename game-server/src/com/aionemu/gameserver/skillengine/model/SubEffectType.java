@@ -21,9 +21,6 @@ public enum SubEffectType {
 		this.id = (byte) id;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public byte getId() {
 		return id;
 	}

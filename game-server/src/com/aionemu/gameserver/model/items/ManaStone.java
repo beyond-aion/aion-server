@@ -22,9 +22,6 @@ public class ManaStone extends ItemStone {
 		}
 	}
 
-	/**
-	 * @return modifiers
-	 */
 	public List<StatFunction> getModifiers() {
 		return modifiers;
 	}

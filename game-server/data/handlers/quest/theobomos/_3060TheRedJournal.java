@@ -54,7 +54,8 @@ public class _3060TheRedJournal extends AbstractQuestHandler {
 					return sendQuestEndDialog(env);
 				}
 			} else if (targetId == 730148) {
-				return giveQuestItem(env, 182208043, 1);
+				giveQuestItem(env, 182208043, 1);
+				return true;
 			}
 		} else if (targetId == 798190) {
 			if (qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 0) {
