@@ -46,6 +46,7 @@ abstract class ForcedMovementTask implements Runnable {
 	private static final float MAX_SHORT_STEP_SLOPE = 1;
 
 	protected final Creature effected;
+	private Effect effect;
 	/** Only a player can be left in the air or on a slope, the server walks everyone else along ground it found itself. */
 	private final ControlledPlayerFall fall;
 	private final int stepInterval;
@@ -76,6 +77,7 @@ abstract class ForcedMovementTask implements Runnable {
 		takeOverMovement(effected);
 		if (!GeoDataConfig.FEAR_ENABLE || effected instanceof Summon)
 			return;
+		task.effect = effect;
 		ScheduledFuture<?> future = ThreadPoolManager.getInstance().scheduleAtFixedRate(task, task.tickInterval, task.tickInterval);
 		effect.setPeriodicTask(future, position);
 	}
@@ -105,8 +107,14 @@ abstract class ForcedMovementTask implements Runnable {
 
 	@Override
 	public void run() {
-		if (!isInControl())
-			return;
+		synchronized (effect) {
+			if (effect.hasEnded() || !effected.getMoveController().canStartMove() || !isInControl())
+				return;
+			runTick();
+		}
+	}
+
+	private void runTick() {
 		// the interval runs on no matter what the target does, so a landing does not trigger a step of its own
 		boolean isStepDue = --ticksUntilNextStep <= 0;
 		if (isStepDue)
