@@ -44,8 +44,7 @@ record FearTask(Effect effect, Creature effector, Creature effected) implements 
 				byte moveAwayHeading = PositionUtil.convertAngleToHeading(angle);
 				effected.getMoveController().setNewDirection(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ(), moveAwayHeading);
 				effected.getMoveController().startMovingToDestination();
-				// like the original, every fear step tells the NPCs where the player or summon is (once per second). The original sets the position to
-				// the step's target at once and checks there; we move it in 200 ms steps and check at the current position instead.
+				// every fear step tells the NPCs where the player or summon is (once per second).
 				effected.updateKnownlist();
 				CreatureMoveNotifier.notifyMove(effected);
 			}

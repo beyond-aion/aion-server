@@ -66,6 +66,14 @@ final class NpcStepTracker {
 		step = null;
 	}
 
+	/**
+	 * Replaces the running step by the same step at a new speed, see {@link MoveStep#atSpeedFrom}. The step number stays: no step starts, so
+	 * callers that check the number still see the same step. The step is not null.
+	 */
+	void replaceKeepingNumber(MoveStep changed) {
+		step = changed;
+	}
+
 	void setStageContinuesStep(boolean value) {
 		stageContinuesStep = value;
 	}
@@ -144,7 +152,7 @@ final class NpcStepTracker {
 		}
 		MoveStep running = step;
 		float[] position = running.positionAt(System.currentTimeMillis());
-		World.getInstance().updatePosition(owner, position[0], position[1], position[2], running.heading(), false);
+		World.getInstance().updatePositionByOwnMovement(owner, position[0], position[1], position[2], running.heading(), false);
 		markPositionCommitted();
 	}
 

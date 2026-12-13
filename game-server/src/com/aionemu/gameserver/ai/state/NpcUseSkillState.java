@@ -1,6 +1,5 @@
 package com.aionemu.gameserver.ai.state;
 
-import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.skillengine.model.Skill;
@@ -57,7 +56,7 @@ public final class NpcUseSkillState extends NpcState {
 	}
 
 	/**
-	 * Starts the result deadline of this cast: the cast time plus 1000 ms, as the original sets it when the skill is sent.
+	 * Starts the result deadline of this cast: the cast time plus 1000 ms.
 	 * Replaces the deadline the constructor set.
 	 */
 	public void expectResultWithin(long castDurationMs) {
@@ -85,20 +84,6 @@ public final class NpcUseSkillState extends NpcState {
 	@Override
 	public boolean isTemporary() {
 		return true;
-	}
-
-	/** Entering the skill use: only logged. */
-	@Override
-	public void onEnter(NpcAI ai) {
-		if (ai.isLogging())
-			AILogger.info(ai, "skill use state entered, skill " + skillId);
-	}
-
-	/** Leaving the skill use: only logged, the state below is not left. */
-	@Override
-	public void onExit(NpcAI ai) {
-		if (ai.isLogging())
-			AILogger.info(ai, "skill use state left, skill " + skillId);
 	}
 
 	@Override

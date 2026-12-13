@@ -11,14 +11,13 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.state.NpcUseSkillState;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.ai.manager.SkillAttackManager;
+import com.aionemu.gameserver.ai.state.NpcUseSkillState;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.SecurityConfig;
-import com.aionemu.gameserver.controllers.NpcController;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.observer.StartMovingListener;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -36,6 +35,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
+import com.aionemu.gameserver.services.EarlyForcedMoveService;
+import com.aionemu.gameserver.services.HitDelayService;
 import com.aionemu.gameserver.services.NpcMotionService;
 import com.aionemu.gameserver.services.RecallService;
 import com.aionemu.gameserver.services.abyss.AbyssService;
@@ -43,12 +44,14 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.action.Action;
 import com.aionemu.gameserver.skillengine.action.Actions;
-import com.aionemu.gameserver.skillengine.condition.ChainCondition;
-import com.aionemu.gameserver.skillengine.condition.Condition;
-import com.aionemu.gameserver.skillengine.condition.Conditions;
-import com.aionemu.gameserver.skillengine.condition.SkillChargeCondition;
-import com.aionemu.gameserver.skillengine.condition.TargetFlyingCondition;
+import com.aionemu.gameserver.skillengine.condition.*;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
+import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
+import com.aionemu.gameserver.skillengine.effect.EffectType;
+import com.aionemu.gameserver.skillengine.effect.FearEffect;
+import com.aionemu.gameserver.skillengine.effect.HideEffect;
+import com.aionemu.gameserver.skillengine.effect.RootEffect;
+import com.aionemu.gameserver.skillengine.effect.SleepEffect;
 import com.aionemu.gameserver.skillengine.properties.FirstTargetAttribute;
 import com.aionemu.gameserver.skillengine.properties.Properties;
 import com.aionemu.gameserver.skillengine.properties.Properties.CastState;
@@ -350,7 +353,8 @@ public class Skill {
 		if (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM) {
 			castStartTime = System.currentTimeMillis();
 			startCast();
-			if (effector instanceof Npc npc && !(npc.getAi() instanceof NpcAI npcAI && npcAI.isInState(AIState.FIGHT))) npc.getMoveController().pauseForSkill(); // fighting NPCs already stopped in stopForFightCast
+			if (effector instanceof Npc npc && !(npc.getAi() instanceof NpcAI npcAI && npcAI.isInState(AIState.FIGHT)))
+				npc.getMoveController().pauseForSkill(); // fighting NPCs already stopped in stopForFightCast
 		}
 
 		if (effector instanceof Player && (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM))
@@ -380,7 +384,9 @@ public class Skill {
 		return true;
 	}
 
-	/** Runs the end (or cancel) of this cast after the delay, ordered with the other events of an NPC effector. */
+	/**
+	 * Runs the end (or cancel) of this cast after the delay, ordered with the other events of an NPC effector.
+	 */
 	private void scheduleCastEnd(Runnable action, long delayMs) {
 		if (effector instanceof Npc npc)
 			npc.getWorkQueue().runLater(action, delayMs);
@@ -388,7 +394,9 @@ public class Skill {
 			ThreadPoolManager.getInstance().schedule(action, delayMs);
 	}
 
-	/** Runs the end of this cast right away, ordered with the other events of an NPC effector. */
+	/**
+	 * Runs the end of this cast right away, ordered with the other events of an NPC effector.
+	 */
 	private void runCastEnd(Runnable action) {
 		if (effector instanceof Npc npc)
 			npc.getWorkQueue().run(action);
@@ -441,7 +449,8 @@ public class Skill {
 		}
 		float speedRatio = switch (chargeTimeBonusType) {
 			case PHYSICAL -> effector.getGameStats().getAttackSpeedRate();
-			case MAGICAL -> isCastDurationAffectedByCastSpeed() ? (float) calculateMagicalCastDuration() / baseCastDuration : 1f;
+			case MAGICAL ->
+					isCastDurationAffectedByCastSpeed() ? (float) calculateMagicalCastDuration() / baseCastDuration : 1f;
 			default -> 1f;
 		};
 		return (int) (baseCastDuration * (1 - (1 - speedRatio) / 2)); // charge skills are only affected by half of the speed bonus
@@ -493,11 +502,13 @@ public class Skill {
 
 	protected void updateHitTime(boolean checkAnimation) {
 		hitTime = clientHitTime;
-		if (effector instanceof Npc npc && skillMethod == SkillMethod.CAST) {
+		if (!checkAnimation || skillMethod != SkillMethod.CAST && skillMethod != SkillMethod.ITEM)
+			return;
+		if (effector instanceof Npc npc) {
 			hitTime = NpcMotionService.calculateSkillHitTime(npc, firstTarget, skillTemplate);
 			return;
 		}
-		if (!checkAnimation || !(effector instanceof Player player) || skillMethod != SkillMethod.CAST && skillMethod != SkillMethod.ITEM)
+		if (!(effector instanceof Player player))
 			return;
 
 		float animationTimeUntilFirstHit = DataManager.MOTION_DATA.calculateAnimationTimeUntilFirstHit(player, this);
@@ -520,7 +531,7 @@ public class Skill {
 				List<String> uncertainties = collectUncertaintyFactorsForHitTime(player, toleranceMillis);
 				String uncertaintyFactors = uncertainties.isEmpty() ? "" : " Uncertainty factors: " + String.join(", ", uncertainties);
 				AuditLogger.log(player,
-					"modified hit time for skill %d (client < server: %d/%d).%s".formatted(getSkillId(), clientHitTime, serverHitTime, uncertaintyFactors));
+						"modified hit time for skill %d (client < server: %d/%d).%s".formatted(getSkillId(), clientHitTime, serverHitTime, uncertaintyFactors));
 			}
 		}
 	}
@@ -581,8 +592,8 @@ public class Skill {
 			switch (targetType) {
 				case 0: // PlayerObjectId as Target
 					PacketSendUtility.broadcastPacketAndReceive(effector,
-						new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, targetObjId, castDuration,
-							castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
+							new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, targetObjId, castDuration,
+									castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
 					if (effector instanceof Npc) {
 						if (effector.getAi() instanceof NpcAI npcAI)
 							ShoutEventHandler.onCast(npcAI, firstTarget);
@@ -591,21 +602,21 @@ public class Skill {
 
 				case 3: // Target not in sight?
 					PacketSendUtility.broadcastPacketAndReceive(effector,
-						new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, targetObjId, castDuration,
-							castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
+							new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, targetObjId, castDuration,
+									castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
 					break;
 
 				case 1: // XYZ as Target
 					PacketSendUtility.broadcastPacketAndReceive(effector,
-						new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, x, y, z, castDuration,
-							castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
+							new SM_CASTSPELL(effector, skillTemplate.getSkillId(), skillLevel, targetType, x, y, z, castDuration,
+									castSpeedForAnimationBoostAndChargeSkills, allowAnimationBoostByCastSpeed()));
 					break;
 			}
 			if (effector instanceof Player player)
 				player.setNextSkillUse(System.currentTimeMillis() + GSConfig.MIN_SKILL_CAST_INTERVAL_MILLIS);
 		} else if (skillMethod == SkillMethod.ITEM && castDuration > 0) {
 			PacketSendUtility.broadcastPacketAndReceive(effector, new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(), firstTarget.getObjectId(),
-				itemObjectId, itemTemplate.getTemplateId(), castDuration, USE_START));
+					itemObjectId, itemTemplate.getTemplateId(), castDuration, USE_START));
 		}
 	}
 
@@ -648,7 +659,7 @@ public class Skill {
 		// only clear the shown target if it is still the one this cast aimed at (a scripted cast can aim at another creature)
 		if (effector.compareAndSetTarget(firstTarget, null)) {
 			if (effector instanceof Npc npc)
-				((NpcController) npc.getController()).onCastTargetLost(firstTarget, firstTarget);
+				npc.getController().onCastTargetLost(firstTarget, firstTarget);
 			else
 				effector.getController().onTargetChanged(firstTarget, null);
 		}
@@ -716,7 +727,9 @@ public class Skill {
 		effector.getWorldMapInstance().getInstanceHandler().onEndCastSkill(this);
 	}
 
-	/** Creates and applies the effects of the finished cast and runs the AI end-of-cast hooks. */
+	/**
+	 * Creates and applies the effects of the finished cast and runs the AI end-of-cast hooks.
+	 */
 	private void applyCastEnd(NpcSkillEntry endingNpcSkill) {
 		// Create effects and precalculate result
 		int dashStatus = 0;
@@ -799,14 +812,26 @@ public class Skill {
 			sentCastSpellResultPacket = sendCastSpellEnd(dashStatus, effects);
 
 		// item skills apply their effects immediately, hitTime only tells the client when to display the hit
-		if (isInstantSkill() || isItemSkill)
+		// a damage skill without hitTime is applied a moment later, so the hit does not land before the client shows the cast
+		boolean zeroHitTimeDamage = isZeroHitTimeDamageSkill();
+		boolean applyLater = !isItemSkill && !(isInstantSkill() && !zeroHitTimeDamage);
+		boolean statesBeforeHit = false;
+		if (applyLater) {
+			int effectDelay = zeroHitTimeDamage ? HitDelayService.zeroHitTimeDamageSkillDelayMillis() : HitDelayService.skillEffectHitDelayMillis(hitTime);
+			// the abnormal states start at the hit time, while the effects are applied earlier
+			setStateDelayMillis(effects, HitDelayService.stateDelayMillis(hitTime, effectDelay));
+			statesBeforeHit = hitTime < effectDelay;
+			ThreadPoolManager.getInstance().schedule(() -> applyEffect(effects), effectDelay);
+		} else {
 			applyEffect(effects);
-		else
-			ThreadPoolManager.getInstance().schedule(() -> applyEffect(effects), hitTime);
+		}
 
 		if (skillMethod == SkillMethod.PENALTY || skillMethod == SkillMethod.CAST || isItemSkill) {
 			if (!isItemSkill)
 				sentCastSpellResultPacket = sendCastSpellEnd(dashStatus, effects);
+			if (applyLater && skillMethod == SkillMethod.CAST)
+				for (Effect effect : effects)
+					EarlyForcedMoveService.schedule(List.of(effect), hitTime, sentCastSpellResultPacket && EarlyForcedMoveService.castResultCarriesPosition(effect));
 			if (sentCastSpellResultPacket && skillMethod != SkillMethod.PENALTY && effector instanceof Player player) {
 				// animation times must be calculated after applyEffect of instant skills in order to honor speed buffs from this skill
 				AnimationTimes animation = DataManager.MOTION_DATA.calculateAnimationTimesAfterLastHit(player, this);
@@ -821,6 +846,8 @@ public class Skill {
 					player.setNextSkillUse(Math.max(player.getNextSkillUse(), nowMillis + animation.lastHitMillis()));
 			}
 		}
+		if (statesBeforeHit)
+			startStatesBeforeHit(effects);
 
 		if (skillTemplate.isDeityAvatar() && effector instanceof Player player) {
 			AbyssService.announceAbyssSkillUsage(player, skillTemplate.getL10n());
@@ -840,13 +867,60 @@ public class Skill {
 			return;
 		}
 		effects.stream()
-			.filter(
-				effect -> effect.getTauntHate() >= 0 && (effect.getAttackStatus() == AttackStatus.RESIST || effect.getAttackStatus() == AttackStatus.DODGE))
-			.forEach(effect -> {
-				effect.getEffected().getAggroList().addHate(effector, 1);
-				effect.getEffected().getKnownList()
-					.forEachNpc(object -> object.getAi().onCreatureEvent(AIEventType.CREATURE_NEEDS_SUPPORT, effect.getEffected()));
-			});
+				.filter(
+						effect -> effect.getTauntHate() >= 0 && (effect.getAttackStatus() == AttackStatus.RESIST || effect.getAttackStatus() == AttackStatus.DODGE))
+				.forEach(effect -> {
+					effect.getEffected().getAggroList().addHate(effector, 1);
+					effect.getEffected().getKnownList()
+							.forEachNpc(object -> object.getAi().onCreatureEvent(AIEventType.CREATURE_NEEDS_SUPPORT, effect.getEffected()));
+				});
+	}
+
+	/**
+	 * Sets the delay of the abnormal states of the effects and of their sub effects.
+	 */
+	private static void setStateDelayMillis(List<Effect> effects, int stateDelayMillis) {
+		for (Effect effect : effects) {
+			effect.setStateDelayMillis(stateDelayMillis);
+			if (effect.getSubEffect() != null)
+				effect.getSubEffect().setStateDelayMillis(stateDelayMillis);
+		}
+	}
+
+	/**
+	 * Starts the timed effects before their hit when the states start before the hit is applied, as with a damage skill without hit time. Effects which
+	 * end on damage keep starting with the hit.
+	 */
+	private void startStatesBeforeHit(List<Effect> effects) {
+		for (Effect effect : effects) {
+			startStateBeforeHit(effect);
+			Effect subEffect = effect.getSubEffect();
+			if (subEffect != null && !effect.isSubEffectAbortedBySubConditions())
+				startStateBeforeHit(subEffect);
+		}
+	}
+
+	private void startStateBeforeHit(Effect effect) {
+		if (effect.getEffected() == null || effect.isToggle() || effect.getSuccessEffects().isEmpty() || endsOnDamage(effect))
+			return;
+		effect.fixDuration();
+		if (effect.getDuration() <= 0)
+			return;
+		if (hitTime == 0)
+			effect.addToEffectedController();
+		else
+			ThreadPoolManager.getInstance().schedule(effect::addToEffectedController, hitTime);
+	}
+
+	/**
+	 * @return True if a template of the effect ends it on damage, through observers or a cancel on damage. Those effects are never started before their hit.
+	 */
+	private static boolean endsOnDamage(Effect effect) {
+		for (EffectTemplate template : effect.getSuccessEffects()) {
+			if (template instanceof SleepEffect || template instanceof HideEffect || template instanceof RootEffect || template instanceof FearEffect)
+				return true;
+		}
+		return false;
 	}
 
 	private void applyEffect(List<Effect> effects) {
@@ -887,7 +961,7 @@ public class Skill {
 		boolean sentCastSpellPacket = false;
 		if (itemTemplate != null && !itemTemplate.isCombatActivated()) {
 			PacketSendUtility.broadcastPacketAndReceive(effector,
-				new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(), firstTarget.getObjectId(), itemObjectId, itemTemplate.getTemplateId(), 0, USE_SUCCESS));
+					new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(), firstTarget.getObjectId(), itemObjectId, itemTemplate.getTemplateId(), 0, USE_SUCCESS));
 		} else {
 			AIEventType et = skillTemplate.getSubType() == SkillSubType.ATTACK ? AIEventType.CREATURE_NEEDS_HELP : null;
 			switch (targetType) {
@@ -898,7 +972,7 @@ public class Skill {
 					break;
 				case 1: // XYZ as Target
 					PacketSendUtility.broadcastPacketAndReceive(effector,
-						new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus, targetType), et);
+							new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus, targetType), et);
 					sentCastSpellPacket = true;
 					break;
 			}
@@ -975,8 +1049,7 @@ public class Skill {
 	}
 
 	/**
-	 * @param value
-	 *          is the changeMpConsumptionValue to set
+	 * @param value is the changeMpConsumptionValue to set
 	 */
 	public void setBoostSkillCost(int value) {
 		boostSkillCost = value;
@@ -1056,7 +1129,7 @@ public class Skill {
 	 */
 	public boolean isSelfBuff() {
 		return getFirstTargetAttribute() == FirstTargetAttribute.ME && getTargetRangeAttribute() == TargetRangeAttribute.ONLYONE
-			&& skillTemplate.getSubType() == SkillSubType.BUFF && !skillTemplate.isDeityAvatar();
+				&& skillTemplate.getSubType() == SkillSubType.BUFF && !skillTemplate.isDeityAvatar();
 	}
 
 	/**
@@ -1174,11 +1247,11 @@ public class Skill {
 
 	/**
 	 * @return True if this skill is aimed at a point and places its effect there (summoned areas, traps, totems, gates), instead of hitting the
-	 *         creatures around it.
+	 * creatures around it.
 	 */
 	private boolean isPlacedAtPoint() {
 		return skillTemplate.getProperties().getFirstTarget() == FirstTargetAttribute.POINT
-			&& skillTemplate.getProperties().getTargetType() == TargetRangeAttribute.POINT;
+				&& skillTemplate.getProperties().getTargetType() == TargetRangeAttribute.POINT;
 	}
 
 	public int getMultiCastCount() {
@@ -1187,6 +1260,16 @@ public class Skill {
 
 	public long getCastStartTime() {
 		return castStartTime;
+	}
+
+	/**
+	 * @return True, if this cast deals physical or magical damage without a hit time, so its effects are applied after a short delay. Item, passive,
+	 *         provoked and penalty skills are never delayed.
+	 */
+	private boolean isZeroHitTimeDamageSkill() {
+		return hitTime == 0 && skillMethod == SkillMethod.CAST && skillTemplate.hasAnyEffect(EffectType.SKILLATTACKINSTANT, EffectType.SKILLATKDRAININSTANT,
+			EffectType.SPELLATTACKINSTANT, EffectType.SPELLATKDRAININSTANT, EffectType.NOREDUCESPELLATKINSTANT, EffectType.DELAYEDSPELLATTACKINSTANT,
+			EffectType.PROCATKINSTANT, EffectType.SPELLATTACK, EffectType.SPELLATKDRAIN);
 	}
 
 	public boolean isInstantSkill() {

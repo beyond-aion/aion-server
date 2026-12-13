@@ -16,14 +16,11 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * Handles a position change of a creature at once, like the original server, where every position change of a user, every client controlled move of an
+ * Handles a position change of a creature at once. Every position change of a user, every client controlled move of an
  * NPC (summon) and every movement step of an NPC checks sight at once: the NPCs that know the creature are told that it
  * moved, and a moving NPC also checks every creature it knows. The check runs in the general thread pool, so the calling thread (network thread, movement
  * step) is not blocked. While a check of a creature is pending, further position changes do not add another one: the pending check reads the newest
  * position.
- * <p>
- * Difference to the original: the original server checks an NPC at the end point of the step it starts (its stored position jumps there), and a
- * player in fear or confusion at the end point of the fear step. We check at the creature's current position instead.
  */
 public final class CreatureMoveNotifier {
 

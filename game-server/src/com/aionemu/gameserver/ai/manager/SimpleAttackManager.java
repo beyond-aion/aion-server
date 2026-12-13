@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.ai.manager;
 
 import com.aionemu.gameserver.ai.AILogger;
+import com.aionemu.gameserver.ai.AiLogCategory;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.NpcTimer;
@@ -20,9 +21,14 @@ import com.aionemu.gameserver.world.geo.GeoService;
  */
 public class SimpleAttackManager {
 
+	/** A target behind an obstacle is given up after this long without a successful step of the NPC. */
+	private static final long NO_PROGRESS_GIVE_UP_MILLIS = 10_000;
+	/** ...and only if the NPC's own last attack is also more than this many seconds ago. */
+	private static final int NO_ATTACK_GIVE_UP_SECONDS = 10;
+
 	public static void performAttack(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "performAttack");
+			AILogger.info(npcAI, AiLogCategory.ATTACK, "performAttack");
 		}
 		attackAction(npcAI);
 	}
@@ -60,29 +66,28 @@ public class SimpleAttackManager {
 			return;
 		}
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "attackAction");
+			AILogger.info(npcAI, AiLogCategory.ATTACK, "attackAction");
 		}
 		Npc npc = npcAI.getOwner();
 		Creature mostHated = npc.getAggroList().getTarget(AggroTarget.MOST_HATED);
 		if (mostHated != null && !mostHated.equals(npc.getChaseTarget())) {
 			npcAI.onCreatureEvent(AIEventType.TARGET_CHANGED, mostHated);
 		} else if (!(npc.getChaseTarget() instanceof Creature target) || target.isDead()) {
-			npcAI.onGeneralEvent(AIEventType.TARGET_GIVEUP);
+			npcAI.giveUpInvalidTarget();
 		} else if (!npc.canSee(target)) {
 			npc.getController().abortCast();
 			npcAI.onGeneralEvent(AIEventType.TARGET_TOOFAR);
 		} else if (!isTargetInAttackRange(npc)) {
 			npcAI.onGeneralEvent(AIEventType.TARGET_TOOFAR);
 		} else if (!GeoService.getInstance().canSee(npc, target)) { // delete geo check when we've implemented a pathfinding system
-			npc.getController().cancelCurrentSkill(null);
 			if (npc.getMoveController().navigationApplies()) {
 				// in range but behind an obstacle: the navigation walks the NPC to a point it can attack from
 				npcAI.onGeneralEvent(AIEventType.TARGET_TOOFAR);
 				return;
 			}
-			if (((System.currentTimeMillis() - npc.getMoveController().getLastMoveUpdate()) > 15000)
-				&& npc.getGameStats().getLastAttackedTimeDelta() > 15) {
-				npcAI.onGeneralEvent(AIEventType.TARGET_GIVEUP);
+			if ((System.currentTimeMillis() - npc.getMoveController().getLastMoveUpdate()) > NO_PROGRESS_GIVE_UP_MILLIS
+				&& npc.getGameStats().getLastAttackTimeDelta() > NO_ATTACK_GIVE_UP_SECONDS) {
+				npcAI.giveUpTarget(); // path: no progress behind an obstacle
 			} else {
 				npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 			}
@@ -101,9 +106,9 @@ public class SimpleAttackManager {
 	}
 
 	/**
-	 * Like the original (the end of the attack motion sets the time of the next attack decision), the NPC does not
-	 * attack again before its auto attack animation is over, but it is not held: a running step goes on and the chase is not blocked (like the
-	 * original, where only a skill cast blocks movement). Then it checks at once whether its target is still in reach.
+	 * The end of the attack motion sets the time of the next attack decision, so the NPC does not
+	 * attack again before its auto attack animation is over, but it is not held: a running step goes on and the chase is not blocked (only a skill cast blocks movement).
+	 * Then it checks at once whether its target is still in reach.
 	 */
 	private static void holdUntilAttackAnimationEnds(NpcAI npcAI) {
 		Npc npc = npcAI.getOwner();

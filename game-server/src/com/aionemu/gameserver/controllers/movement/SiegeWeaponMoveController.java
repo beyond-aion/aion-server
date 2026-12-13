@@ -32,21 +32,33 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	 * @return if destination reached
 	 */
 	@Override
-	public synchronized void moveToDestination() {
-		if (!owner.canPerformMove()) {
+	public void moveToDestination() {
+		boolean arrived;
+		synchronized (this) {
+			arrived = moveToDestinationHoldingLock();
+		}
+		if (arrived) {
+			owner.getAi().onGeneralEvent(AIEventType.MOVE_ARRIVED);
+		}
+	}
+
+	/**
+	 * Runs the body of moveToDestination. The caller must hold the lock of this controller.
+	 *
+	 * @return true if the destination was reached at distance 0; the caller fires MOVE_ARRIVED after releasing the lock
+	 */
+	private boolean moveToDestinationHoldingLock() {
+		if (!owner.canPerformMove() || owner.isCasting()) {
 			if (started.compareAndSet(true, false)) {
 				movementGeneration++;
 				cancelPositionTask();
 				setAndSendStopMove(owner);
 				float x = currentX(), y = currentY(), z = currentZ();
-				World.getInstance().updatePosition(owner, x, y, z, heading, true);
 				step = null;
+				World.getInstance().updatePosition(owner, x, y, z, heading, true);
 				updateLastMove();
 			}
-			return;
-		} else if (started.compareAndSet(false, true)) {
-			updateLastMove();
-			setAndSendStartMove(owner);
+			return false;
 		}
 
 		VisibleObject target = owner.getTarget();
@@ -55,15 +67,32 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 			pointY = target.getY();
 			pointZ = target.getZ();
 		}
-		moveToLocation(pointX, pointY, pointZ);
+		if (started.compareAndSet(false, true)) {
+			updateLastMove();
+			// same heading rule as moveToLocation, applied before the start packet so it carries the new destination
+			if (pointX != targetDestX || pointY != targetDestY) {
+				heading = PositionUtil.getHeadingTowards(currentX(), currentY(), pointX, pointY);
+			}
+			targetDestX = pointX;
+			targetDestY = pointY;
+			targetDestZ = pointZ;
+			setAndSendStartMove(owner);
+		}
+		return moveToLocation(pointX, pointY, pointZ);
 	}
 
 	@Override
-	public synchronized void moveToTargetObject() {
-		movementGeneration++;
-		cancelPositionTask();
-		updateLastMove();
-		moveToDestination();
+	public void moveToTargetObject() {
+		boolean arrived;
+		synchronized (this) {
+			movementGeneration++;
+			cancelPositionTask();
+			updateLastMove();
+			arrived = moveToDestinationHoldingLock();
+		}
+		if (arrived) {
+			owner.getAi().onGeneralEvent(AIEventType.MOVE_ARRIVED);
+		}
 	}
 
 	@Override
@@ -72,8 +101,9 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 		cancelPositionTask();
 		MoveStep current = step;
 		if (current != null && owner.isSpawned()) {
-			World.getInstance().updatePosition(owner, currentX(), currentY(), currentZ(), heading, true);
+			float x = currentX(), y = currentY(), z = currentZ();
 			step = null;
+			World.getInstance().updatePosition(owner, x, y, z, heading, true);
 		}
 		super.abortMove();
 	}
@@ -112,16 +142,18 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	private void runPositionStep(long generation) {
 		boolean arrived;
 		synchronized (this) {
-			if (generation != movementGeneration || !owner.isSpawned())
+			if (generation != movementGeneration || !owner.isSpawned()) {
 				return;
+			}
 			positionTask = null;
 			float x = currentX(), y = currentY(), z = currentZ();
+			step = null;
 			World.getInstance().updatePosition(owner, x, y, z, heading, true);
 			updateLastMove();
-			step = null;
 			arrived = owner.getAi().isDestinationReached();
-			if (arrived)
+			if (arrived) {
 				started.set(false);
+			}
 		}
 		owner.revalidateZones();
 		if (arrived) {
@@ -129,19 +161,29 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 			return;
 		}
 		owner.getAi().onGeneralEvent(AIEventType.MOVE_VALIDATE);
+		boolean arrivedAtStart = false;
 		synchronized (this) {
-			if (generation == movementGeneration && owner.isSpawned())
-				moveToDestination();
+			if (generation == movementGeneration && owner.isSpawned()) {
+				arrivedAtStart = moveToDestinationHoldingLock();
+			}
+		}
+		if (arrivedAtStart) {
+			owner.getAi().onGeneralEvent(AIEventType.MOVE_ARRIVED);
 		}
 	}
 
 	private void cancelPositionTask() {
 		ScheduledFuture<?> task = positionTask;
-		if (task != null) task.cancel(false);
+		if (task != null) {
+			task.cancel(false);
+		}
 		positionTask = null;
 	}
 
-	protected void moveToLocation(float targetX, float targetY, float targetZ) {
+	/**
+	 * @return true if the target is the current position, meaning the destination is reached at once
+	 */
+	protected boolean moveToLocation(float targetX, float targetY, float targetZ) {
 		boolean destinationChanged = targetX != targetDestX || targetY != targetDestY || targetZ != targetDestZ;
 		float ownerX = currentX();
 		float ownerY = currentY();
@@ -158,14 +200,15 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 		float dist = (float) PositionUtil.getDistance(ownerX, ownerY, ownerZ, targetX, targetY, targetZ);
 
 		if (dist == 0) {
-			World.getInstance().updatePosition(owner, ownerX, ownerY, ownerZ, heading, true);
 			step = null;
+			World.getInstance().updatePosition(owner, ownerX, ownerY, ownerZ, heading, true);
 			started.set(false);
-			return;
+			setAndSendStopMove(owner);
+			return true;
 		}
 		float speed = Math.max(0.01f, owner.getGameStats().getMovementSpeedFloat());
 		int durationMs = Math.max(1, (int) (dist / speed * 1000));
-		step = new MoveStep(new float[] { ownerX, ownerY, ownerZ }, new float[] { targetX, targetY, targetZ }, new float[] { targetX, targetY, targetZ }, heading, MovementMask.NPC_MOVE_TO_GOAL, System.currentTimeMillis(), durationMs, speed);
+		step = new MoveStep(new float[]{ownerX, ownerY, ownerZ}, new float[]{targetX, targetY, targetZ}, new float[]{targetX, targetY, targetZ}, heading, MovementMask.NPC_MOVE_TO_GOAL, System.currentTimeMillis(), durationMs, speed);
 		updateLastMove();
 		if (destinationChanged) {
 			movementMask = MovementMask.NPC_MOVE_TO_GOAL;
@@ -175,6 +218,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 		long generation = movementGeneration;
 		cancelPositionTask();
 		schedulePositionStep(generation, Math.min(POSITION_STEP_MS, Math.max(1, (long) (dist / speed * 1000))));
+		return false;
 	}
 
 }

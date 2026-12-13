@@ -181,6 +181,11 @@ public class Summon extends Creature {
 	}
 
 	@Override
+	public float[] getCoordinates() {
+		return moveController instanceof SiegeWeaponMoveController siegeMoveController ? new float[] { siegeMoveController.currentX(), siegeMoveController.currentY(), siegeMoveController.currentZ() } : super.getCoordinates();
+	}
+
+	@Override
 	public Race getRace() {
 		return getMaster().getRace();
 	}

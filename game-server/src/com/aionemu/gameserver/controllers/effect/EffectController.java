@@ -4,6 +4,8 @@ import java.util.*;
 import java.util.concurrent.locks.StampedLock;
 import java.util.function.Predicate;
 
+import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.PlayerClass;
@@ -23,12 +25,21 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  */
 public class EffectController {
 
+	/** Pause of an NPC after a movement or combat restriction ended, before it decides again. */
+	private static final long RESTRICTION_RECOVERY_MS = 100;
+
 	private final Creature owner;
 	private final StampedLock lock = new StampedLock();
 	private volatile Map<String, Effect> passiveEffectMap = Collections.emptyMap();
 	private final Map<String, Effect> abnormalEffectMap = new LinkedHashMap<>();
 	private Set<Effect> noFlySources;
 	private volatile int abnormals;
+	/** Until this time a delayed knockback of the owner is pending, so another knockback must not start in the meantime. */
+	private volatile long forcedMoveLockedUntilMillis;
+	/** Delayed effects whose abnormal states start at their hit, with the states they will set. Changed under the write lock. */
+	private final Map<Effect, Integer> pendingEffects = new HashMap<>();
+	/** Union of the states in {@link #pendingEffects}, read without the lock. */
+	private volatile int pendingAbnormals;
 
 	public EffectController(Creature owner) {
 		this.owner = owner;
@@ -747,12 +758,33 @@ public class EffectController {
 			lock.unlockWrite(stamp);
 		}
 		if (changed)
-			notifyNpcMovementRestrictionChanged(state);
+			notifyNpcRestrictionReleased(state);
 	}
 
 	private void notifyNpcMovementRestrictionChanged(AbnormalState state) {
 		if ((state.getId() & AbnormalState.CANT_MOVE_STATE.getId()) != 0 && owner instanceof Npc npc)
 			npc.getMoveController().onMovementRestrictionChanged();
+	}
+
+	/**
+	 * The end of a movement or combat restriction of an NPC. The NPC re-evaluates its movement and its combat decision only after
+	 * {@link #RESTRICTION_RECOVERY_MS}, through the {@link NpcTimer#RESTRICTION_RECOVERY} timer. The flags are already released here, so the restarted
+	 * combat decision sees them cleared. A start of a restriction is not delayed, see {@link #setAbnormal}.
+	 */
+	private void notifyNpcRestrictionReleased(AbnormalState state) {
+		if (!(owner instanceof Npc npc))
+			return;
+		boolean movement = (state.getId() & AbnormalState.CANT_MOVE_STATE.getId()) != 0;
+		if (!movement && (state.getId() & AbnormalState.CANT_ATTACK_STATE.getId()) == 0)
+			return;
+		// The combat decision is restarted in any case: one that came due in the pause was held back. A dead or despawned NPC is safe here: its timers are
+		// cancelled at death and despawn, and the movement and combat re-evaluations check the life state themselves.
+		npc.getWorkQueue().schedule(NpcTimer.RESTRICTION_RECOVERY, System.currentTimeMillis() + RESTRICTION_RECOVERY_MS, () -> {
+			if (movement)
+				npc.getMoveController().onMovementRestrictionChanged();
+			if (npc.getAi() instanceof NpcAI npcAi)
+				npcAi.onCantAttackStateReleased();
+		});
 	}
 
 	/**
@@ -785,6 +817,86 @@ public class EffectController {
 		} finally {
 			lock.unlockWrite(stamp);
 		}
+	}
+
+	/**
+	 * Blocks new knockbacks until the given time, as a delayed knockback starts at its hit time
+	 */
+	public void lockForcedMove(long untilMillis) {
+		forcedMoveLockedUntilMillis = Math.max(forcedMoveLockedUntilMillis, untilMillis);
+	}
+
+	public boolean isForcedMoveLocked() {
+		return System.currentTimeMillis() < forcedMoveLockedUntilMillis;
+	}
+
+	/**
+	 * Registers an effect whose abnormal states start at its hit, so they count as pending until it is removed. Ignores an empty state mask.
+	 */
+	public void addPendingEffect(Effect effect, int states) {
+		if (states == 0)
+			return;
+		long stamp = lock.writeLock();
+		try {
+			pendingEffects.put(effect, states);
+			pendingAbnormals = unionOfPendingEffects();
+		} finally {
+			lock.unlockWrite(stamp);
+		}
+	}
+
+	/**
+	 * Removes a delayed effect, whether its states were set or it ended or was dropped before. An NPC whose last pending CANT_ATTACK_STATE went without a
+	 * set state requests a new combat decision, so a held decision is not lost.
+	 */
+	public void removePendingEffect(Effect effect) {
+		int removedStates;
+		long stamp = lock.writeLock();
+		try {
+			Integer states = pendingEffects.remove(effect);
+			if (states == null)
+				return;
+			removedStates = states;
+			pendingAbnormals = unionOfPendingEffects();
+		} finally {
+			lock.unlockWrite(stamp);
+		}
+		if ((removedStates & AbnormalState.CANT_ATTACK_STATE.getId()) != 0 && !isInAnyAbnormalStateOrPending(AbnormalState.CANT_ATTACK_STATE)
+			&& owner instanceof Npc npc && npc.getAi() instanceof NpcAI npcAi)
+			npcAi.onCantAttackStateReleased();
+	}
+
+	/** Must be called under the write lock. */
+	private int unionOfPendingEffects() {
+		int union = 0;
+		for (int states : pendingEffects.values())
+			union |= states;
+		return union;
+	}
+
+	/**
+	 * @return the abnormal states of delayed effects which are not set yet, as a bit mask of {@link AbnormalState} ids
+	 */
+	public int getPendingAbnormals() {
+		return pendingAbnormals;
+	}
+
+	/**
+	 * Used for checking unique abnormal states, which counts the states of delayed effects that are pending as set
+	 */
+	public boolean isAbnormalSetOrPending(AbnormalState state) {
+		if (state == AbnormalState.NONE)
+			return abnormals == 0 && pendingAbnormals == 0;
+		return ((abnormals | pendingAbnormals) & state.getId()) == state.getId();
+	}
+
+	/**
+	 * Used for compound abnormal state checks, which counts the states of delayed effects that are pending as set
+	 */
+	public boolean isInAnyAbnormalStateOrPending(AbnormalState state) {
+		if (state == AbnormalState.NONE)
+			return abnormals == 0 && pendingAbnormals == 0;
+		return ((abnormals | pendingAbnormals) & state.getId()) != 0;
 	}
 
 	/**

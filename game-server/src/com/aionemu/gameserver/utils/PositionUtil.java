@@ -170,12 +170,16 @@ public class PositionUtil {
 	public static float getDirectionalBound(VisibleObject object1, VisibleObject object2, boolean inverseTarget) {
 		float angle = 90 - (inverseTarget ? calculateAngleTowards(object2, object1) : calculateAngleTowards(object1, object2));
 		double radians = Math.toRadians(angle);
-		float x1 = (float) (object1.getX() + object1.getObjectTemplate().getBoundRadius().getSide() * Math.cos(radians));
-		float y1 = (float) (object1.getY() + object1.getObjectTemplate().getBoundRadius().getFront() * Math.sin(radians));
-		float x2 = (float) (object2.getX() + object2.getObjectTemplate().getBoundRadius().getSide() * Math.cos(Math.PI + radians));
-		float y2 = (float) (object2.getY() + object2.getObjectTemplate().getBoundRadius().getFront() * Math.sin(Math.PI + radians));
-		float bound1 = (float) getDistance(object1.getX(), object1.getY(), x1, y1);
-		float bound2 = (float) getDistance(object2.getX(), object2.getY(), x2, y2);
+		float object1X = object1.getX();
+		float object1Y = object1.getY();
+		float object2X = object2.getX();
+		float object2Y = object2.getY();
+		float x1 = (float) (object1X + object1.getObjectTemplate().getBoundRadius().getSide() * Math.cos(radians));
+		float y1 = (float) (object1Y + object1.getObjectTemplate().getBoundRadius().getFront() * Math.sin(radians));
+		float x2 = (float) (object2X + object2.getObjectTemplate().getBoundRadius().getSide() * Math.cos(Math.PI + radians));
+		float y2 = (float) (object2Y + object2.getObjectTemplate().getBoundRadius().getFront() * Math.sin(Math.PI + radians));
+		float bound1 = (float) getDistance(object1X, object1Y, x1, y1);
+		float bound2 = (float) getDistance(object2X, object2Y, x2, y2);
 		return bound1 - bound2;
 	}
 
@@ -273,11 +277,23 @@ public class PositionUtil {
 		return isInRange(coordinates[0], coordinates[1], coordinates[2], coordinates2[0], coordinates2[1], coordinates2[2], range);
 	}
 
+	/**
+	 * @return True if the other object is within the range plus the NPC's own bounds (see the factor variant).
+	 */
 	public static boolean isInRangeWithOwnBounds(VisibleObject npc, VisibleObject other, float range) {
+		return isInRangeWithOwnBounds(npc, other, range, 1f);
+	}
+
+	/**
+	 * The NPC's bound radius is added to the range before the factor is applied, so the factor scales the whole range.
+	 * A range of 0 or less never matches, the bound radius doesn't change that.
+	 *
+	 * @return True if the other object is within factor * (range + bound) of the NPC.
+	 */
+	public static boolean isInRangeWithOwnBounds(VisibleObject npc, VisibleObject other, float range, float factor) {
 		if (range <= 0)
 			return false;
-		float rangeWithBounds = range + npc.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide();
-		return isInRange(npc, other, rangeWithBounds);
+		return isInRange(npc, other, factor * (range + getBoundRadius(npc)));
 	}
 
 	public static boolean isInRange(VisibleObject obj, float x, float y, float z, float range) {
@@ -328,7 +344,7 @@ public class PositionUtil {
 
 	/**
 	 * @return Milliseconds a projectile at the given speed in meters per second flies from one creature to the other, centre to centre; 0 if the
-	 *         creatures are on different maps, at most 10 seconds
+	 * creatures are on different maps, at most 10 seconds
 	 */
 	public static int calculateFlightMillis(Creature from, Creature to, int ammoSpeed) {
 		if (from.getWorldId() != to.getWorldId() || from.getInstanceId() != to.getInstanceId())

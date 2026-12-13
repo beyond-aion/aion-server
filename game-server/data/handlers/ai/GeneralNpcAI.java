@@ -107,7 +107,7 @@ public class GeneralNpcAI extends NpcAI {
 	protected boolean canHandleEvent(AIEventType eventType) {
 		switch (eventType) {
 			case CREATURE_NEEDS_SUPPORT:
-				return getState() == AIState.IDLE || getState() == AIState.WALKING;
+				return isIdleLikeState();
 		}
 		return super.canHandleEvent(eventType);
 	}

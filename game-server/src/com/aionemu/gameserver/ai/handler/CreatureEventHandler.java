@@ -43,7 +43,8 @@ public class CreatureEventHandler {
 		if (ai.isInState(AIState.FIGHT))
 			return;
 
-		if (ai.isInState(AIState.RETURNING))
+		// the walk home after a give-up of a target that cannot be attacked any more is idle-like: it notices creatures like an idle NPC
+		if (ai.isInState(AIState.RETURNING) && !ai.reactsLikeIdle())
 			return;
 
 		if (ai.isInState(AIState.FLEE)) // the flight and its pause after the give-up do not aggro, like the way home
@@ -87,10 +88,12 @@ public class CreatureEventHandler {
 	}
 
 	private static boolean isInSeeRange(Creature creature, Npc npc) {
+		// range 0: nothing notices creatures, the short range does not help either
 		if (npc.getAggroRange() == 0)
 			return false;
 		if (!PositionUtil.isInRangeWithOwnBounds(npc, creature, npc.getAggroRange()))
 			return false;
+		// short range 0: only the front cone counts
 		return PositionUtil.isInFrontOf(creature, npc, npc.getAggroAngle() / 2f) || PositionUtil.isInRangeWithOwnBounds(npc, creature, npc.getShortAggroRange());
 	}
 
@@ -105,7 +108,7 @@ public class CreatureEventHandler {
 		if (levelsAbove >= 10)
 			return false;
 		if (levelsAbove >= 3)
-			return PositionUtil.isInRangeWithOwnBounds(owner, creature, owner.getAggroRange() * HIGHER_LEVEL_SIGHT_FACTOR);
+			return PositionUtil.isInRangeWithOwnBounds(owner, creature, owner.getAggroRange(), HIGHER_LEVEL_SIGHT_FACTOR);
 		return true;
 	}
 }

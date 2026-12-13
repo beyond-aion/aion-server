@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.ai.manager;
 
 import com.aionemu.gameserver.ai.AILogger;
+import com.aionemu.gameserver.ai.AiLogCategory;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -14,7 +15,7 @@ public class FollowManager {
 	public static void targetTooFar(NpcAI npcAI) {
 		Npc npc = npcAI.getOwner();
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "Follow manager - targetTooFar");
+			AILogger.info(npcAI, AiLogCategory.TARGET, "Follow manager - targetTooFar");
 		}
 		if (npcAI.isMoveSupported()) {
 			VisibleObject target = npc.getTarget();

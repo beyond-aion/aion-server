@@ -6,16 +6,12 @@ import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
 import com.aionemu.gameserver.skillengine.model.Effect;
-import com.aionemu.gameserver.skillengine.model.SubEffectType;
 import com.aionemu.gameserver.skillengine.model.SpellStatus;
-import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.skillengine.model.SubEffectType;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -26,7 +22,13 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class StumbleEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.STUMBLE;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
+		moveEffectedToTarget(effect, effect.getEffector());
 		effect.addToEffectedController();
 	}
 
@@ -42,22 +44,15 @@ public class StumbleEffect extends EffectTemplate {
 			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
 		}
-		if (effected instanceof Npc npc)
-			npc.getMoveController().moveByEffect(effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading(), true);
-		else
-			World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading());
-		// TODO: FI_RobustCrash_G1 or FI_Whirlwind_G1 don't send anything, find pattern
-		if (effected instanceof Player)
-			PacketSendUtility.broadcastPacketAndReceive(effected, new SM_FORCED_MOVE(effect.getEffector(), effected.getObjectId(),
-					effect.getTargetX(), effect.getTargetY(), effect.getTargetZ()));
 	}
 
 	@Override
 	public void calculate(Effect effect) {
-		if (effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.OPENAERIAL)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.PULLED)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.STUMBLE)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.STAGGER)) {
+		if (effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.OPENAERIAL)
+				|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.PULLED)
+				|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.STUMBLE)
+				|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.STAGGER)
+				|| effect.getEffected().getEffectController().isForcedMoveLocked()) {
 			return;
 		}
 

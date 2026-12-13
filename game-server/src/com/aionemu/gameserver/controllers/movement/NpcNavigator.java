@@ -507,7 +507,8 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	 * The predicted offset of a target that meets the NPC at {@code time} (see {@link #meetingTime}). Its horizontal part leads to the point the NPC
 	 * reaches at that time: the NPC walks {@code speed * time} metres straight towards the target's position at that time, so the NPC ends
 	 * {@code range} metres from the target there. The z part is the target's height change over the time. The offset is taken from the target's
-	 * current position, as {@link #predictedOffsetOf} is.
+	 * current position, as {@link #predictedOffsetOf} is. If the NPC already stands on the predicted point, there is no direction to walk in, and the
+	 * offset is the target's own movement over the time.
 	 *
 	 * @return the offset {x, y, z}
 	 */
@@ -515,6 +516,8 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		float px = target[0] + velocity[0] * time - npc[0];
 		float py = target[1] + velocity[1] * time - npc[1];
 		float length = (float) Math.sqrt(px * px + py * py);
+		if (length <= 0f)
+			return new float[]{velocity[0] * time, velocity[1] * time, velocity[2] * time};
 		float along = speed * time / length;
 		return new float[]{npc[0] + px * along - target[0], npc[1] + py * along - target[1], velocity[2] * time};
 	}
@@ -683,9 +686,9 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	 */
 	private long failTimeMs;
 	/**
-	 * Goal of the last failure: a search to a goal within {@link #LAST_FAIL_RANGE2} of it is not run again. It is zeroed at construction and on teleport, so a fresh NPC has the goal (0, 0, 0).
+	 * Goal of the last failure: a search to a goal within {@link #LAST_FAIL_RANGE2} of it is not run again. It is cleared to {@link #noFailGoal()} at construction, on teleport and after a found path, so a fresh NPC has no failed goal.
 	 */
-	private float[] lastFailGoal = new float[3];
+	private float[] lastFailGoal = noFailGoal();
 	/**
 	 * The blocked-node snapshot of the last failure. A changed snapshot (a door opened or closed) makes the failed goal worth a new search.
 	 */
@@ -713,11 +716,18 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	private final float[] advanceEnd = new float[3];
 
 	/**
+	 * The "no failed goal" value: all NaN, so no comparison with it holds and no search is skipped because of it.
+	 */
+	private static float[] noFailGoal() {
+		return new float[]{Float.NaN, Float.NaN, Float.NaN};
+	}
+
+	/**
 	 * Resets the state to that of a fresh NPC (on creation and on teleport).
 	 */
 	void reset() {
 		storedPath = null;
-		lastFailGoal = new float[3];
+		lastFailGoal = noFailGoal();
 		lastFailSnapshot = null;
 		stage = 0;
 		failTimeMs = 0;
@@ -950,10 +960,10 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 	}
 
 	/**
-	 * The ring approach. Candidates lie on the ring of radius f times sqrt(range2) around the goal xy, in the NPC's attack direction
-	 * . The ground query starts at the goal height plus 2.0, and the candidate takes the xyz of its output (the ground height
-	 * is out.z). The candidate must pass, in this order: the ground query, the distance to the target within range2 (3D, with the ground
-	 * z), the shortcut test, and the view from the candidate on the target ({@link #seesFrom}). The first candidate that passes is returned.
+	 * The ring approach. Candidates lie on the ring of radius f times sqrt(range2) around the goal xy, in the NPC's attack direction.
+	 * The ground query starts at the goal height plus 2.0, and the candidate takes the xyz of its output (the ground height is out.z).
+	 * The candidate must pass, in this order: the ground query, the distance to the target within range2 (3D, with the ground z), the
+	 * shortcut test, and the view from the candidate on the target ({@link #seesFrom}). The first candidate that passes is returned.
 	 *
 	 * @return the candidate, or null when none passes
 	 */
@@ -1148,7 +1158,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 		}
 		// a changed set of blocked nodes (a door opened or closed) makes the failed goal worth a new search
 		if (blockedSnapshot != lastFailSnapshot) {
-			lastFailGoal = new float[3];
+			lastFailGoal = noFailGoal();
 		}
 		if (sq3(target, lastFailGoal) <= LAST_FAIL_RANGE2) {
 			return FAILED;
@@ -1177,6 +1187,7 @@ public final class NpcNavigator implements GroundProbe, EdgeObstacles {
 			path.setIndex(1);
 			storedPath = path;
 			stage = 0;
+			lastFailGoal = noFailGoal(); // a found path ends the run of failures
 			int code = walk(target, ignoreId, range2, flags);
 			if (AILogger.isMoveLogging(owner) && (code != MOVED || !controller.isStepCurved())) {
 				NavigationDebug.renderNpcPath(owner, found);

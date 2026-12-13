@@ -48,10 +48,13 @@ public class TalkEventHandler {
 
 	public static void onSimpleTalk(NpcAI npcAI, Creature creature) {
 		if (npcAI.getOwner().getObjectTemplate().isDialogNpc()) {
-			npcAI.setSubStateIfNot(AISubState.TALK);
 			// the walk stops before the target is set: the stop packet and the step settle would otherwise overwrite the heading towards the player
-			if (npcAI.isInState(AIState.WALKING) || npcAI.isInState(AIState.FORCED_WALKING))
+			if (npcAI.isInState(AIState.WALKING) || npcAI.isInState(AIState.FORCED_WALKING)) {
+				// the walk stop takes its TALK branch from the sub state, and it resets the sub state (the state is replaced), so TALK is set again after it
+				npcAI.setSubStateIfNot(AISubState.TALK);
 				WalkManager.targetReached(npcAI);
+			}
+			npcAI.setSubStateIfNot(AISubState.TALK);
 			npcAI.getOwner().setTarget(creature);
 		}
 	}

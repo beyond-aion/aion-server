@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.ai.state;
 
 import com.aionemu.gameserver.ai.AILogger;
+import com.aionemu.gameserver.ai.AiLogCategory;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.handler.ThinkEventHandler;
@@ -54,7 +55,7 @@ public final class NpcAttackState extends NpcState {
 		Npc npc = ai.getOwner();
 		Creature target = ai.releaseAttackSlot();
 		if (target != null && ai.isLogging())
-			AILogger.info(ai, "attack slot released, attackers left: " + target.getAttackSlots().count());
+			AILogger.info(ai, AiLogCategory.ATTACK, "attack slot released, attackers left: " + target.getAttackSlots().count());
 		npc.setCombatTarget(null);
 	}
 }

@@ -17,6 +17,11 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 public class StunEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.STUN;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
 		effect.addToEffectedController();
 	}

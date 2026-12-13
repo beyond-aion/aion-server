@@ -24,6 +24,8 @@ public class AggroEventHandler {
 	}
 
 	public static boolean onCreatureNeedsSupport(NpcAI npcAI, Creature creatureAskingForSupport) {
+		if (npcAI.isReturnBlocked())
+			return false;
 		Npc owner = npcAI.getOwner();
 		if (!(enemyOf(creatureAskingForSupport) instanceof Creature attacker) || owner.getAggroList().isHating(attacker))
 			return false;
@@ -35,6 +37,8 @@ public class AggroEventHandler {
 	}
 
 	public static boolean onCreatureNeedsSupportByGuard(NpcAI npcAI, Creature creatureAskingForSupport) {
+		if (npcAI.isReturnBlocked())
+			return false;
 		Npc owner = npcAI.getOwner();
 		if (owner.getNpcTemplateType() != NpcTemplateType.GUARD && !owner.getTribe().isGuard())
 			return false;

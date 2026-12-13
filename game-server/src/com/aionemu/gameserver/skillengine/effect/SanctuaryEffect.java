@@ -8,6 +8,11 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 public class SanctuaryEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.SANCTUARY;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
 		effect.addToEffectedController();
 		if (effect.getEffector().equals(effect.getEffected()))

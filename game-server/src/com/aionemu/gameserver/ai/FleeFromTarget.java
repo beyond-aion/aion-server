@@ -28,8 +28,11 @@ import com.aionemu.gameserver.world.geo.GeoService;
  */
 public final class FleeFromTarget {
 
-	/** Length of one flight in milliseconds of running time; held time is not counted. */
-	public static final long DURATION_MS = 5000;
+	/**
+	 * Length of one flight in milliseconds of running time; held time is not counted. As on the original server, a flight lasts about 5.4 s, and a hidden
+	 * target does not end it.
+	 */
+	public static final long DURATION_MS = 5400;
 	/** Center to center distance in meters beyond which the fight is given up at once. */
 	public static final float MAX_DISTANCE = 100f;
 	/** Attempts to find a walkable flee point for one step, with the offset widened on each attempt. */
@@ -40,10 +43,6 @@ public final class FleeFromTarget {
 	public static final long CHECK_PERIOD_MS = 500;
 	/** The smallest reach in meters: the sum of both bound radii and the attack range is counted with at least this value. */
 	public static final float MIN_REACH_METERS = 2f;
-	/** The base of the AI tick period is 2000 ms; the offset of 0 to 200 ms per NPC is derived from the object id, see {@link #tickPeriodMs}. */
-	public static final long TICK_BASE_MS = 2000;
-	/** Number of offsets of the AI tick period: the offsets are the object id modulo this value. */
-	public static final int TICK_OFFSETS = 201;
 	/**
 	 * A random walker counts as near home when it is within its random walk range plus this many meters of its spawn point. The random walk range is the
 	 * area the walker walks in, so this margin is the only value of this server's choice.
@@ -89,18 +88,11 @@ public final class FleeFromTarget {
 	}
 
 	/**
-	 * The period of the AI tick of an NPC in milliseconds: 2000 plus the object id modulo 201, so 2000 to 2200 ms.
-	 */
-	public static long tickPeriodMs(int objectId) {
-		return TICK_BASE_MS + Math.floorMod(objectId, TICK_OFFSETS);
-	}
-
-	/**
 	 * The first tick of an NPC at or after the given time: the ticks are the multiples of the period counted from the spawn time.
 	 *
 	 * @param now the current time in epoch milliseconds
 	 * @param spawnedAt the spawn time in epoch milliseconds
-	 * @param periodMs the tick period, see {@link #tickPeriodMs}
+	 * @param periodMs the tick period, see {@link NpcTick#periodMs}
 	 */
 	public static long nextTickAt(long now, long spawnedAt, long periodMs) {
 		long elapsed = now - spawnedAt;

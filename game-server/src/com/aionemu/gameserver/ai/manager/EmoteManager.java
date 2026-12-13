@@ -79,9 +79,20 @@ public class EmoteManager {
 	}
 
 	/**
+	 * @param owner
+	 * @param putWeaponAway true after a fight, where the walk home sends the put-away emote; false for a NPC that never drew its weapon, which sends none
+	 */
+	public static final void emoteStartWalkingHome(Npc owner, boolean putWeaponAway) {
+		owner.setState(CreatureState.WALK_MODE);
+		owner.getGameStats().updateSpeedIfChanged(); // walk speed, one packet only if it changed
+		if (putWeaponAway)
+			PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.NEUTRALMODE_IN_MOVE, 0, 0));
+	}
+
+	/**
 	 * Npc starts idling
 	 */
-	public static final void emoteStartIdling(Npc owner) {
+	public static void emoteStartIdling(Npc owner) {
 		owner.setState(CreatureState.WALK_MODE); // the speed packet follows from the caller (ReturningEventHandler.onBackHome) once the state is final
 		PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.NEUTRALMODE_IN_MOVE, 0, 0));
 	}

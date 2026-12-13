@@ -5,21 +5,48 @@ package com.aionemu.gameserver.ai;
  * inside the work queue of the NPC (the NOT_AT_HOME, ATTACK and BACK_HOME handlers, the RETURN_DEADLINE and MOVE_ACTION timers, the movement code that
  * reports the arrival, and the return methods of the move controller, which hand calls from outside to the work queue). The work queue hands them from one
  * owning thread to the next under its lock.
+ *
+ * The kind is fixed at the start. The blocked mark is set when a movement-restricting effect hits the NPC during the trip, from the thread that applies
+ * the effect, so it is volatile.
  */
 public final class NpcReturnTrip {
+	private final ReturnKind kind;
 	private final long deadlineAt;
+	private volatile boolean blocked;
 	private boolean timeoutScheduled;
 	private boolean timeoutClaimed;
 	private boolean completionClaimed;
 	/** The completion context of one BACK_HOME dispatch can be consumed once. */
 	private boolean completionContextConsumed;
 
-	NpcReturnTrip(long deadlineAt) {
+	NpcReturnTrip(ReturnKind kind, long deadlineAt) {
+		this.kind = kind;
 		this.deadlineAt = deadlineAt;
 	}
 
+	public ReturnKind kind() {
+		return kind;
+	}
+
+	/** The return deadline; only meaningful for a {@link ReturnKind#RUN_HOME} trip. */
 	public long deadlineAt() {
 		return deadlineAt;
+	}
+
+	/**
+	 * True when the deadline has come. Only a run home has a deadline; a walk home never counts as past its deadline, whatever the time.
+	 */
+	public boolean isDeadlinePassed(long now) {
+		return kind == ReturnKind.RUN_HOME && now >= deadlineAt;
+	}
+
+	/** True once a movement-restricting effect hit the NPC during this trip. A blocked NPC waits for its teleport and does not fight. */
+	public boolean isBlocked() {
+		return blocked;
+	}
+
+	void block() {
+		blocked = true;
 	}
 
 	/** Returns true only for the first call: the deadline timer of this trip is scheduled once. */

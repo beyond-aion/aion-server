@@ -5,10 +5,13 @@ import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.FleeFromTarget;
 import com.aionemu.gameserver.ai.FlyingTargetResponse;
 import com.aionemu.gameserver.ai.NpcAI;
+import com.aionemu.gameserver.ai.NpcTick;
 import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.ai.handler.TargetEventHandler;
 import com.aionemu.gameserver.ai.handler.ThinkEventHandler;
 import com.aionemu.gameserver.ai.manager.AttackManager;
+import com.aionemu.gameserver.ai.manager.ChaseTimeLimit;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
@@ -38,7 +41,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
  * counts a low flight) and runs again at its next wake-up with the message, for the remaining time.
  *
  * <p>Early end, at once: the target is dead, gone, in another world or instance, or farther than {@link FleeFromTarget#MAX_DISTANCE}, or the
- * give-up distance rules of the fight apply. That is TARGET_GIVEUP through the existing give-up path.
+ * give-up distance rules of the fight apply. That is TARGET_GIVEUP through the existing give-up path. A chase time that ran out ends the flight at the end of
+ * its running step, or now when nothing runs (see {@link AttackManager#giveUpWhenIdle}).
  *
  * <p>End by time: the fight is given up silently (the target's hate removed, attack slot and combat target released, shown target cleared). The NPC
  * stops and acts at its next wake-up: a random walker near home walks randomly, anything else goes home through the normal end of a fight. Until then it
@@ -164,7 +168,7 @@ public final class NpcFleeState extends NpcState {
 		Npc owner = ai.getOwner();
 		long sinceSpawn = owner.getMillisSinceSpawn();
 		long spawnedAt = sinceSpawn < 0 ? now : now - sinceSpawn;
-		long tick = FleeFromTarget.nextTickAt(now, spawnedAt, FleeFromTarget.tickPeriodMs(owner.getObjectId()));
+		long tick = FleeFromTarget.nextTickAt(now, spawnedAt, NpcTick.periodMs(owner.getObjectId()));
 		long stepEnd = owner.getMoveController().isInMove() ? dueOf(ai, NpcTimer.STEP_END) : 0;
 		long attackEnd = Math.max(dueOf(ai, NpcTimer.COMBAT_DECISION), dueOf(ai, NpcTimer.CHASE_AFTER_ATTACK));
 		return FleeFromTarget.wakeUpAt(now, tick, stepEnd, attackEnd);
@@ -277,14 +281,25 @@ public final class NpcFleeState extends NpcState {
 	/**
 	 * Applies the early end: the target is lost, or the give-up distance rules of the fight apply. The fight is given up at once through the existing
 	 * TARGET_GIVEUP path. Returns true if the flight ended here.
+	 *
+	 * <p>A target that hides does not count as lost here: as on the original server, the flight runs its full time, see {@link FleeFromTarget#DURATION_MS}.
 	 */
 	private boolean endsAtOnce(NpcAI ai) {
 		Npc owner = ai.getOwner();
+		if (ChaseTimeLimit.isExpired(owner)) {
+			// the chase time runs out at the end of the running action (see giveUpWhenIdle): the flight ends here only if the give-up ran now
+			AttackManager.giveUpWhenIdle(ai);
+			return ai.activeState() != this;
+		}
 		boolean gone = target.isDead() || !target.isSpawned();
 		boolean sameWorld = owner.getWorldId() == target.getWorldId() && owner.getInstanceId() == target.getInstanceId();
-		double distance = sameWorld ? PositionUtil.getDistance(owner, target) : 0;
+		// the 100 m rule of the flight is a distance rule to the target: only sp NPCs apply it, the others keep the target by their chase time
+		double distance = sameWorld && AttackManager.usesDistanceRules(owner) ? PositionUtil.getDistance(owner, target) : 0;
 		if (AttackManager.checkGiveupDistance(ai) || FleeFromTarget.targetLost(gone, sameWorld, distance)) {
-			ai.onGeneralEvent(AIEventType.TARGET_GIVEUP);
+			if (gone || !sameWorld)
+				ai.giveUpInvalidTarget();
+			else
+				ai.giveUpTarget();
 			return true;
 		}
 		return false;
@@ -327,7 +342,7 @@ public final class NpcFleeState extends NpcState {
 		// only the flying target was given up: another enemy in reach keeps the fight going, and the hate list is reset only when none is left
 		Creature other = AttackManager.otherReachableEnemy(ai.getOwner(), target);
 		if (other != null && ai.isInState(AIState.FIGHT)) {
-			ai.onCreatureEvent(AIEventType.TARGET_CHANGED, other);
+			TargetEventHandler.switchToOtherEnemy(ai, other);
 			return;
 		}
 		if (walkRandomlyAfter) {

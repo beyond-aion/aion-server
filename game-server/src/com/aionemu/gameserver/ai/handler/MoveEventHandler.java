@@ -9,7 +9,7 @@ public class MoveEventHandler {
 
 	public static final void onMoveValidate(NpcAI npcAI) {
 		if (npcAI.getOwner().canPerformMove()) {
-			// like the original, every step checks sight at once, but at the current position, not at the step's end
+			// every step checks sight at once, but at the current position, not at the step's end
 			if (npcAI.getOwner().getMoveController().pollMoved())
 				npcAI.getOwner().getController().onMove();
 			TargetEventHandler.onTargetTooFar(npcAI);

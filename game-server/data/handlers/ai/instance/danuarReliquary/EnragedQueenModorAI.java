@@ -222,6 +222,7 @@ public class EnragedQueenModorAI extends AggressiveNpcAI implements HpPhases.Pha
 								PositionUtil.getHeadingTowards(nextPosition.getX(), nextPosition.getY(), 256.62f, 257.79f));
 						break;
 				}
+				getOwner().getMoveController().forgetSentMovement(); // a forced move shows the new position: the remembered movement is no longer valid
 				PacketSendUtility.broadcastPacket(getOwner(), new SM_HEADING_UPDATE(getOwner()));
 				PacketSendUtility.broadcastPacket(getOwner(), new SM_FORCED_MOVE(getOwner(), getOwner()));
 			}

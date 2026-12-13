@@ -19,7 +19,7 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 	protected boolean isInMove = false;
 	protected transient AtomicBoolean started = new AtomicBoolean(false);
 
-	public byte movementMask;
+	public volatile byte movementMask;
 	protected float targetDestX;
 	protected float targetDestY;
 	protected float targetDestZ;

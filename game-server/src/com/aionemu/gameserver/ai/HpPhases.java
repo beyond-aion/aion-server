@@ -22,7 +22,7 @@ public class HpPhases {
 	}
 
 	public <T extends NpcAI & PhaseHandler> void tryEnterNextPhase(T ai) {
-		if (!ai.getOwner().isSpawned() || ai.isDead() || ai.isInState(AIState.RETURNING))
+		if (!ai.getOwner().isSpawned() || ai.isDead() || (ai.isInState(AIState.RETURNING) && !ai.acceptsAggroWhileReturning()))
 			return;
 		synchronized (phaseHpPercents) {
 			if (currentPhase >= phaseHpPercents.size())

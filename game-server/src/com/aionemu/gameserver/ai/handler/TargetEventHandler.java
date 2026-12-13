@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.ai.handler;
 
 import com.aionemu.gameserver.ai.AILogger;
+import com.aionemu.gameserver.ai.AiLogCategory;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.NpcTimer;
@@ -26,7 +27,7 @@ public class TargetEventHandler {
 
 	public static void onTargetReached(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "onTargetReached");
+			AILogger.info(npcAI, AiLogCategory.MOVE, "onTargetReached");
 		}
 		npcAI.activeState().onTargetReached(npcAI);
 	}
@@ -48,17 +49,17 @@ public class TargetEventHandler {
 
 	private static void logTargetTooFar(NpcAI npcAI) {
 		if (npcAI.isLogging())
-			AILogger.info(npcAI, "onTargetTooFar");
+			AILogger.info(npcAI, AiLogCategory.TARGET, "onTargetTooFar");
 	}
 
 	public static void onTargetGiveup(NpcAI npcAI) {
-		npcAI.clearPendingHiddenTarget();
+		npcAI.clearPendingGiveUp();
 		npcAI.endFlightFromTarget();
 		npcAI.forgetFleeTime();
 		npcAI.getOwner().getMoveController().forgetUnreachableTarget(); // the fight with this target is over: its give-ups do not carry into a later fight
 		npcAI.getWorkQueue().cancelActionTimers();
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "onTargetGiveup");
+			AILogger.info(npcAI, AiLogCategory.TARGET, "onTargetGiveup");
 		}
 		VisibleObject target = npcAI.getOwner().getChaseTarget();
 		if (target != null)
@@ -66,26 +67,31 @@ public class TargetEventHandler {
 		if (npcAI.isMoveSupported()) {
 			npcAI.getOwner().getMoveController().abortMoveDeferStop(GIVEUP_STOP_DELAY_MS);
 		}
-		if (!npcAI.isDead())
-			npcAI.think();
+		try {
+			if (!npcAI.isDead())
+				npcAI.think(); // the walk home starts here and reads the kind of the give-up
+		} finally {
+			npcAI.settleReturnKind();
+		}
 	}
 
 	/**
-	 * Gives up a chase target that went out of sight (see {@link AttackManager#giveUpHiddenTarget}). Like {@link #onTargetGiveup} it removes the hate of the
+	 * Gives up a chase target that went out of sight (see {@link AttackManager#runDeferredGiveUp}). Like {@link #onTargetGiveup} it removes the hate of the
 	 * target and aborts the walk with a deferred stop, but it does not decide at once: the next decision waits {@link #GIVE_UP_PAUSE_MS} in the work queue
 	 * (timer {@link NpcTimer#GIVE_UP_PAUSE}). Until then the NPC neither thinks nor attacks, unless a combat decision of a new fight is already planned, which the
 	 * pause then leaves alone.
 	 */
 	public static void onHiddenTargetGiveup(NpcAI npcAI, Creature hidden) {
 		Npc owner = npcAI.getOwner();
-		npcAI.clearPendingHiddenTarget();
+		npcAI.clearPendingGiveUp();
+		npcAI.markInvalidTargetGiveUp(); // a hidden target cannot be attacked: the walk home that may follow accepts hate again
 		npcAI.endFlightFromTarget();
 		npcAI.forgetFleeTime();
 		owner.getMoveController().forgetUnreachableTarget();
 		npcAI.cancelCombatActions(); // no decision of the given-up fight may run during the pause
 		npcAI.getWorkQueue().cancel(NpcTimer.THINK_AFTER_TARGET_LOSS);
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "onHiddenTargetGiveup");
+			AILogger.info(npcAI, AiLogCategory.TARGET, "onHiddenTargetGiveup");
 		}
 		owner.getAggroList().stopHating(hidden);
 		npcAI.dropCombatTarget(hidden); // the hidden creature is no longer the enemy the NPC walks to or attacks, whatever its shown target is
@@ -101,6 +107,14 @@ public class TargetEventHandler {
 	 * decision of a new fight.
 	 */
 	private static void endGiveUpPause(NpcAI npcAI) {
+		try {
+			decideAfterGiveUpPause(npcAI);
+		} finally {
+			npcAI.settleReturnKind(); // the kind of the hidden target stays only while the walk home it started runs
+		}
+	}
+
+	private static void decideAfterGiveUpPause(NpcAI npcAI) {
 		Npc owner = npcAI.getOwner();
 		if (!owner.isSpawned() || npcAI.isDead() || !npcAI.isInState(AIState.FIGHT))
 			return; // dead, despawned, or the fight already ended in another way
@@ -114,7 +128,7 @@ public class TargetEventHandler {
 	 */
 	public static void onTargetChange(NpcAI npcAI, Creature creature) {
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "onTargetChange");
+			AILogger.info(npcAI, AiLogCategory.TARGET, "onTargetChange");
 		}
 		if (npcAI.isInState(AIState.FIGHT)) {
 			if (!npcAI.getOwner().isSpawned() || npcAI.isDead())
@@ -130,7 +144,7 @@ public class TargetEventHandler {
 			long animationEnd = npcAI.getOwner().getGameStats().getAnimationEnd();
 			if (System.currentTimeMillis() < animationEnd) {
 				if (npcAI.isLogging())
-					AILogger.info(npcAI, "onTargetChange: target kept for " + (animationEnd - System.currentTimeMillis()) + " ms");
+					AILogger.info(npcAI, AiLogCategory.TARGET, "onTargetChange: target kept for " + (animationEnd - System.currentTimeMillis()) + " ms");
 				npcAI.deferCombatTargetChange(animationEnd, () -> {
 					try {
 						if (npcAI.isInState(AIState.FIGHT) && npcAI.getOwner().isSpawned() && !npcAI.isDead()

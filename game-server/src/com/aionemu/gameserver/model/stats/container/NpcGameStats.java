@@ -23,6 +23,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 
 	private long lastAttackTime = 0;
 	private long lastAttackedTime = 0;
+	private long lastHateTime = 0;
 	private long lastSkillTime = 0;
 	private int nextSkillDelay = 0;
 	private NpcSkillEntry lastSkill = null;
@@ -40,6 +41,19 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	protected void onStatsChange(Effect effect) {
 		super.onStatsChange(effect);
 		checkSpeedStats();
+	}
+
+	/**
+	 * Sends the speed when it changed. A running long step of the NPC is then recomputed at the new speed, see
+	 * {@code NpcMoveController#onSpeedChanged}.
+	 */
+	@Override
+	protected boolean checkSpeedStats() {
+		boolean changed = super.checkSpeedStats();
+		if (changed) {
+			owner.getMoveController().onSpeedChanged();
+		}
+		return changed;
 	}
 
 	@Override
@@ -126,6 +140,26 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 
 	public void renewLastAttackedTime() {
 		this.lastAttackedTime = System.currentTimeMillis();
+	}
+
+	/** @return time (epoch milliseconds) of the last normal attack the NPC completed in this fight, 0 if none */
+	public long getLastAttackTime() {
+		return lastAttackTime;
+	}
+
+	/** @return time (epoch milliseconds) of the last attack the NPC took in this fight, 0 if none */
+	public long getLastAttackedTime() {
+		return lastAttackedTime;
+	}
+
+	/** Records that the NPC received hate; the chase time limit restarts from it. */
+	public void renewLastHateTime() {
+		this.lastHateTime = System.currentTimeMillis();
+	}
+
+	/** @return time (epoch milliseconds) of the last hate the NPC received in this fight, 0 if none */
+	public long getLastHateTime() {
+		return lastHateTime;
 	}
 
 	public void setFightStartingTime() {
@@ -242,6 +276,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	public void resetFightStats() {
 		lastAttackTime = 0;
 		lastAttackedTime = 0;
+		lastHateTime = 0;
 		lastChangeTarget = 0;
 		fightStartingTime = 0;
 		lastSkillTime = 0;

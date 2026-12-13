@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 
 import com.aionemu.gameserver.ai.AILogger;
+import com.aionemu.gameserver.ai.AiLogCategory;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
@@ -69,8 +70,12 @@ public class SkillAttackManager {
 		VisibleObject target = owner.getChaseTarget();
 		NpcSkillEntry skill = owner.getGameStats().getLastSkill();
 		if (!(target instanceof Creature) || ((Creature) target).isDead() || skill == null) {
+			boolean targetInvalid = !(target instanceof Creature targetCreature) || targetCreature.isDead();
 			npcAI.endSkillUse();
-			npcAI.onGeneralEvent(AIEventType.TARGET_GIVEUP);
+			if (targetInvalid)
+				npcAI.giveUpInvalidTarget();
+			else
+				npcAI.giveUpTarget();
 			return;
 		}
 		if (owner.getObjectTemplate().getAttackRange() == 0 && !PositionUtil.isInRange(owner, target, owner.getAggroRange())) {
@@ -81,7 +86,7 @@ public class SkillAttackManager {
 		SkillTemplate template = skill.getSkillTemplate();
 		NpcUseSkillState skillUseState = npcAI.currentSkillUseState();
 		if (npcAI.isLogging()) {
-			AILogger.info(npcAI, "Using skill " + skill.getSkillId() + " level: " + skill.getSkillLevel() + " duration: " + template.getDuration());
+			AILogger.info(npcAI, AiLogCategory.SKILL, "Using skill " + skill.getSkillId() + " level: " + skill.getSkillLevel() + " duration: " + template.getDuration());
 		}
 		if (cantUseSkill(skill, owner)) {
 			afterUseSkill(npcAI, skillUseState);
@@ -106,7 +111,7 @@ public class SkillAttackManager {
 
 	public static boolean cantUseSkill(NpcSkillEntry skill, Creature owner) {
 		return owner.isTransformed() && owner.getTransformModel().cantUseSkills()
-			|| owner.getEffectController().isInAnyAbnormalState(AbnormalState.CANT_ATTACK_STATE)
+			|| owner.getEffectController().isInAnyAbnormalStateOrPending(AbnormalState.CANT_ATTACK_STATE)
 			|| owner.getEffectController().isAbnormalSet(AbnormalState.SILENCE) && skill.getSkillTemplate().getType() == SkillType.MAGICAL
 			|| owner.getEffectController().isAbnormalSet(AbnormalState.BIND) && skill.getSkillTemplate().getType() == SkillType.PHYSICAL;
 	}

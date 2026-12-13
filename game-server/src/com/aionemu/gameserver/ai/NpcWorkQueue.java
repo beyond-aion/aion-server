@@ -14,8 +14,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
- * The work queue of one NPC: its ordered execution context. Events, timers and controller hooks of one NPC never run concurrently and run in arrival order,
- * like the original server, which receives all messages of one NPC through one connection and executes them one after another.
+ * The work queue of one NPC: its ordered execution context. Events, timers and controller hooks of one NPC never run concurrently and run in arrival order.
  * <ul>
  * <li>{@link #run} queues an action behind the current owner, or runs it at once when the work queue is free. It never blocks.</li>
  * <li>{@link #runNow} is for lifecycle events (spawn, despawn, death): it waits (bounded) until the work queue is free, so the event is fully executed before the caller continues.</li>

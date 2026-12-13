@@ -5,6 +5,7 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.NpcTimer;
 import com.aionemu.gameserver.ai.event.AIEventType;
@@ -39,6 +40,7 @@ import com.aionemu.gameserver.services.drop.DropRegistrationService;
 import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.services.instance.InstanceScaler;
+import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.HopType;
 import com.aionemu.gameserver.skillengine.model.Skill;
@@ -120,8 +122,8 @@ public class NpcController extends CreatureController<Npc> {
 		if (!getOwner().isDead()) {
 			if (newTarget == null && getOwner().getObjectTemplate().getTalkInfo() != null) {
 				getOwner().getWorkQueue().schedule(NpcTimer.THINK_AFTER_TARGET_LOSS, System.currentTimeMillis() + 750, () -> {
-					// a hidden target waits for its give-up at the step end; that give-up cancels this timer and the pause decides later
-					if (getOwner().getTarget() == null && !(getOwner().getAi() instanceof NpcAI npcAI && npcAI.pendingHiddenTarget() != null)) {
+					// a pending give-up waits for the end of the running action and decides then
+					if (getOwner().getTarget() == null && !(getOwner().getAi() instanceof NpcAI npcAI && npcAI.pendingGiveUp() != null)) {
 						getOwner().getAi().think();
 					}
 				});
@@ -198,6 +200,7 @@ public class NpcController extends CreatureController<Npc> {
 		owner.getPosition().getWorldMapInstance().getInstanceHandler().onDespawn(owner);
 		owner.getAi().onGeneralEvent(AIEventType.DESPAWNED);
 		getOwner().getObserveController().clear();
+		owner.getMoveController().forgetSentMovement(); // a spawn after this starts with the clients' state unknown
 		super.onDespawn();
 	}
 
@@ -387,6 +390,17 @@ public class NpcController extends CreatureController<Npc> {
 			ShoutEventHandler.onEnemyAttack(npcAI, attacker);
 		if (actingCreature instanceof Player)
 			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
+	}
+
+	/**
+	 * Every hit that lowers the HP of the NPC passes here, whichever path delivered it. An NPC hit on its way home starts its regeneration, since no fight follows
+	 * that would start it at its end. A feared or confused NPC does not start it, and a dead one gets no task from the life stats.
+	 */
+	@Override
+	protected void afterDamageApplied() {
+		if (getOwner().getAi().isInState(AIState.RETURNING) && !getOwner().getEffectController().isAbnormalSet(AbnormalState.FEAR)
+			&& !getOwner().getEffectController().isAbnormalSet(AbnormalState.CONFUSE))
+			getOwner().getLifeStats().triggerRestoreTask();
 	}
 
 	@Override

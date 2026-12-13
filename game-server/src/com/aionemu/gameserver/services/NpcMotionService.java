@@ -26,7 +26,7 @@ public class NpcMotionService {
 	private static final int DEFAULT_SKILL_ANIMATION_MILLIS = 800;
 
 	/**
-	 * Wait of an NPC after its skill was cancelled, like the original: it replaces the wait of the cancelled skill.
+	 * Wait of an NPC after its skill was cancelled: it replaces the wait of the cancelled skill.
 	 */
 	public static final int SKILL_CANCEL_WAIT_MILLIS = 100;
 
@@ -63,7 +63,8 @@ public class NpcMotionService {
 	}
 
 	/**
-	 * Milliseconds from the end of an NPC's cast to the hit of its skill: the hit time of the skill animation plus the flight time of the projectile.
+	 * Milliseconds from the end of an NPC's cast to the hit of its skill: the hit time of the skill animation scaled by the motion speed of the skill, plus
+	 * the pre-effect delay of the motion and the flight time of the projectile. Instant skills hit at once.
 	 */
 	public static int calculateSkillHitTime(Npc npc, Creature target, SkillTemplate skill) {
 		Motion motion = skill.getMotion();
@@ -71,19 +72,47 @@ public class NpcMotionService {
 			return 0;
 		NpcTimes times = getNpcTimes(npc, motion == null ? null : motion.getName());
 		int[] hitTimes = times == null ? null : times.getHitTimes();
-		int hitTime = hitTimes == null || hitTimes.length == 0 ? DEFAULT_HIT_MILLIS : hitTimes[0];
-		if (skill.getAmmoSpeed() > 0 && target != null)
-			hitTime += PositionUtil.calculateFlightMillis(npc, target, skill.getAmmoSpeed());
-		return hitTime;
+		boolean animationKnown = motion != null && hitTimes != null && hitTimes.length > 0;
+		int animationHitMillis = animationKnown ? hitTimes[0] : DEFAULT_HIT_MILLIS;
+		int speedPercent = animationKnown ? motion.getSpeed() : 100;
+		int flightMillis = skill.getAmmoSpeed() > 0 && target != null ? PositionUtil.calculateFlightMillis(npc, target, skill.getAmmoSpeed()) : 0;
+		return sumSkillHitMillis(animationHitMillis, speedPercent, getDelay(motion), flightMillis);
 	}
 
 	/**
-	 * Milliseconds from the end of an NPC's cast until its next action: the length of the skill animation; attack speed does not scale it.
+	 * Milliseconds from the end of an NPC's cast until its next action: the length of the skill animation scaled by the motion speed of the skill, minus
+	 * the pre-effect delay of the motion. Without animation length it is the default of 800 ms.
 	 */
 	public static int calculateSkillRecoveryMillis(Npc npc, SkillTemplate skill) {
 		Motion motion = skill.getMotion();
 		NpcTimes times = getNpcTimes(npc, motion == null ? null : motion.getName());
-		return times == null || times.getLength() == null ? DEFAULT_SKILL_ANIMATION_MILLIS : times.getLength();
+		if (motion == null || times == null || times.getLength() == null)
+			return DEFAULT_SKILL_ANIMATION_MILLIS;
+		return remainingRecoveryMillis(times.getLength(), motion.getSpeed(), getDelay(motion));
+	}
+
+	/**
+	 * @return Milliseconds from the end of a cast to the hit of a skill: the animation hit time scaled to the motion speed in percent, plus the pre-effect
+	 * delay and the flight time, never below 0
+	 */
+	static int sumSkillHitMillis(int animationHitMillis, int speedPercent, int preFxDelayMillis, int flightMillis) {
+		return Math.max(0, scaleByPercent(animationHitMillis, speedPercent) + preFxDelayMillis + flightMillis);
+	}
+
+	/**
+	 * @return Milliseconds of the skill animation after the cast that remain once the pre-effect delay has passed, the animation length scaled to the motion
+	 * speed in percent, never below 0
+	 */
+	static int remainingRecoveryMillis(int animationLengthMillis, int speedPercent, int preFxDelayMillis) {
+		return Math.max(0, scaleByPercent(animationLengthMillis, speedPercent) - preFxDelayMillis);
+	}
+
+	private static int scaleByPercent(int millis, int percent) {
+		return Math.round(millis * percent / 100f);
+	}
+
+	private static int getDelay(Motion motion) {
+		return motion == null ? 0 : motion.getDelay();
 	}
 
 	private static NpcTimes getNpcTimes(Npc npc, String motionName) {

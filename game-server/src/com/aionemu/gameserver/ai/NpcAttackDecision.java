@@ -100,19 +100,20 @@ final class NpcAttackDecision {
 			return false; // the deferred target change decides first and requests the next decision itself
 		if (!isFighting())
 			return false;
-		if (ai.getOwner().getEffectController().isInAnyAbnormalState(AbnormalState.CANT_ATTACK_STATE))
+		if (ai.getOwner().getEffectController().isInAnyAbnormalStateOrPending(AbnormalState.CANT_ATTACK_STATE))
 			return false; // the effect's end callback requests a fresh decision after all overlapping restrictions end
+		if (workQueue().isPending(NpcTimer.RESTRICTION_RECOVERY))
+			return false; // the pause after a restriction ended; its timer requests the next decision
 		if (ai.getSubState() != AISubState.NONE || ai.isUsingSkill() || ai.getOwner().isCasting())
 			return false;
-		if (ai.pendingHiddenTarget() != null) {
+		if (ai.pendingGiveUp() != null) {
 			if (workQueue().isPending(NpcTimer.STEP_END)) {
-				long now = System.currentTimeMillis();
-				// the end of the running step gives the hidden target up; this decision follows only if the step is cut short
-				requestNotBefore(Math.max(workQueue().dueTime(NpcTimer.STEP_END), now) + NpcAI.HIDDEN_TARGET_STEP_END_MARGIN_MS);
+				// the end of the running step runs the pending give-up; this decision follows only if the step is cut short
+				ai.wakeAfterRunningAction();
 				return false;
 			}
-			if (AttackManager.giveUpHiddenTarget(ai))
-				return false;
+			if (AttackManager.runDeferredGiveUp(ai) || ai.pendingGiveUp() != null)
+				return false; // the give-up ran, or it waits for the end of an animation
 		}
 		long now = System.currentTimeMillis();
 		if (animationEndTime() > now || ai.getOwner().getGameStats().getAttackCooldownRemaining() > 0)
@@ -124,7 +125,7 @@ final class NpcAttackDecision {
 			if (replacement != null && !replacement.isDead() && replacement.isSpawned())
 				ai.onCreatureEvent(AIEventType.TARGET_CHANGED, replacement);
 			else
-				ai.onGeneralEvent(AIEventType.TARGET_GIVEUP);
+				ai.giveUpInvalidTarget();
 		} else {
 			AttackManager.executeAttackIntention(ai, ai.chooseAttackIntention());
 		}

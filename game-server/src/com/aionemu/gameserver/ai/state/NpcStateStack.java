@@ -6,7 +6,7 @@ import java.util.Deque;
 import com.aionemu.gameserver.ai.NpcAI;
 
 /**
- * The state stack of one NPC, like the state stack of the original server (push, pop, replace, pop if): only the top state
+ * The state stack of one NPC (push, pop, replace, pop if): only the top state
  * is active. The bottom state is never popped. Every change leaves the old top state and enters the new one. Not thread safe: the caller holds
  * the AI's lock.
  */

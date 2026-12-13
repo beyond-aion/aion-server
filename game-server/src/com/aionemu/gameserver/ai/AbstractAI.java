@@ -34,7 +34,8 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	private AISubState currentSubState;
 	private boolean thinking;
 
-	private volatile boolean logging;
+	/** The AI debug session of this NPC, or null while the logging is off; see {@link AILogger#enable}. */
+	private volatile AiLogSession logSession;
 
 	private volatile AIEventLog eventLog;
 
@@ -75,9 +76,19 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		return annotation == null ? "noname" : annotation.value();
 	}
 
+	/**
+	 * Whether the NPC acts like an idle one now, so it notices creatures and is noticed as an idle NPC is. Idle and walking NPCs are idle-like; NpcAI adds
+	 * the walk home after a target that cannot be attacked any more.
+	 */
+	public boolean isIdleLikeState() {
+		AIState state = getState();
+		return state == AIState.IDLE || state == AIState.WALKING;
+	}
+
 	protected boolean canHandleEvent(AIEventType eventType) {
 		switch (eventType) {
 			case CREATURE_MOVED:
+				return isIdleLikeState();
 			case DIALOG_START:
 			case DIALOG_FINISH:
 				AIState state = getState();
@@ -98,30 +109,37 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		if (this.currentState == newState)
 			return false;
 
-		if (isLogging()) {
-			AILogger.info(this, "Setting AI state to " + newState);
-			if (this.currentState == AIState.DIED && newState == AIState.FIGHT) {
-				StackTraceElement[] stack = new Throwable().getStackTrace();
-				for (StackTraceElement elem : stack)
-					AILogger.info(this, elem.toString());
-			}
-		}
+		AIState oldState = this.currentState;
 		this.currentState = newState;
+		logStateChange(oldState, newState);
 		return true;
 	}
 
 	public synchronized boolean setSubStateIfNot(AISubState newSubState) {
-		if (this.currentSubState == newSubState) {
-			if (isLogging()) {
-				AILogger.info(this, "Can't change substate to " + newSubState + " from " + currentSubState);
-			}
+		if (this.currentSubState == newSubState)
 			return false;
-		}
-		if (isLogging()) {
-			AILogger.info(this, "Setting AI substate to " + newSubState);
-		}
+
+		AISubState oldSubState = this.currentSubState;
 		this.currentSubState = newSubState;
+		logSubStateChange(oldSubState, newSubState);
 		return true;
+	}
+
+	/** Logs a state change that has just happened, with its cause. A death that turns into a fight also logs the stack, as a debugging aid. */
+	protected void logStateChange(AIState oldState, AIState newState) {
+		if (!isLogging())
+			return;
+		AILogger.transition(this, AiLogCategory.STATE, oldState + " -> " + newState);
+		if (oldState == AIState.DIED && newState == AIState.FIGHT) {
+			for (StackTraceElement elem : new Throwable().getStackTrace())
+				AILogger.info(this, AiLogCategory.EVENT, elem.toString());
+		}
+	}
+
+	/** Logs a substate change that has just happened, with its cause. */
+	protected void logSubStateChange(AISubState oldSubState, AISubState newSubState) {
+		if (isLogging())
+			AILogger.transition(this, AiLogCategory.STATE, "substate " + oldSubState + " -> " + newSubState);
 	}
 
 	/**
@@ -133,6 +151,23 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	 */
 	protected void serialize(AIEventType event, Runnable action) {
 		action.run();
+	}
+
+	/**
+	 * Runs the application of an effect on the owner, and the reactions of the owner to it are run after the whole application. The default runs the
+	 * application at once; NpcAI holds the reactions until the application is done.
+	 *
+	 * @param application the application of the effect, including its sub effects
+	 */
+	public void applyThenReact(Runnable application) {
+		application.run();
+	}
+
+	/**
+	 * Called when the abnormal states of a delayed effect are set. The default does nothing; NpcAI reacts to restricting states here.
+	 */
+	@Override
+	public void onEffectStateSet(Effect effect) {
 	}
 
 	@Override
@@ -219,11 +254,23 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 
 	@Override
 	public final boolean isLogging() {
-		return logging;
+		return logSession != null;
 	}
 
+	/** Turns the standard AI debug logging on or off, without a GM who gets the chat lines. */
 	public void setLogging(boolean logging) {
-		this.logging = logging;
+		if (logging)
+			AILogger.enable(this, null, AILogger.standardCategories());
+		else
+			AILogger.disable(this);
+	}
+
+	public AiLogSession getLogSession() {
+		return logSession;
+	}
+
+	public void setLogSession(AiLogSession logSession) {
+		this.logSession = logSession;
 	}
 
 	protected abstract void handleActivate();
@@ -287,9 +334,6 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	public abstract boolean onPatternShout(ShoutEventType event, String pattern, int skillNumber);
 
 	protected void handleGeneralEvent(AIEventType event) {
-		if (isLogging()) {
-			AILogger.info(this, "Handle general event " + event);
-		}
 		logEvent(event);
 
 		switch (event) {

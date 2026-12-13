@@ -10,6 +10,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.SummonedObject;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -79,6 +80,8 @@ public class AggroList {
 		boolean isNewInAggroList = ai.getHate() == 0;
 		ai.addDamage(damage);
 		ai.addHate(hate);
+		if (hate > 0 && owner instanceof Npc npc)
+			npc.getGameStats().renewLastHateTime();
 		owner.getController().onAddHate(creature, isNewInAggroList);
 	}
 
@@ -87,7 +90,7 @@ public class AggroList {
 	 * kill on the way home is rewarded; see {@link #addDamage}.
 	 */
 	private boolean isIgnoringAggroWhileReturning() {
-		return owner.getAi() instanceof NpcAI npcAI && npcAI.isReturningHome();
+		return owner.getAi() instanceof NpcAI npcAI && npcAI.isIgnoringAggroWhileReturning();
 	}
 
 	private boolean shouldAddHateToMaster(Creature creature) {

@@ -2,6 +2,9 @@ package admincommands;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.slf4j.LoggerFactory;
 
@@ -24,14 +27,16 @@ public class Ai extends AdminCommand {
 
 	public Ai() {
 		super("ai", "Modifies and shows AI details.", """
-			info - Show AI info for your target.
+			info - Show the AI state, target, hate, speed, step and skill of your target.
 			set <aiName> - Changes the AI of your target.
 			state <stateName> [substateName] - Changes the AI state.
 			event <eventName> - Fires the AI event for the given name.
 			event2 <eventName> <creatureObjId> - Fires the creature AI event for the given name and creature.
 			events - Shows last AI events for your target.
-			log - Toggles AI logging for your target on and off.
-			<createlog|eventlog|movelog> - Toggles logging on and off.
+			log - Toggles the AI log of your target (state, target, skill, flee and return lines in your chat).
+			log <kind>... - Adds kinds to the log: state, target, skill, flee, attack, path, move, event.
+			log all - Shows all kinds. log off - Stops the log of your target.
+			<createlog|eventlog|movelog> - Toggles logging on and off (movelog is needed for move and path lines).
 			marker [text] - Prints a marker with the optional text in log.
 			""");
 	}
@@ -63,17 +68,9 @@ public class Ai extends AdminCommand {
 				return;
 			}
 			if (params[0].equalsIgnoreCase("info")) {
-				String info = "[AI info]\n\tName: " + npc.getAi().getName() + "\n\tState: " + npc.getAi().getState() + "\n\tSubstate: " + npc.getAi().getSubState();
-				if (npc.getAi() instanceof NpcAI npcAI) {
-					info += "\n\tActive state: " + npcAI.describeActiveState();
-					info += "\n\tCombat schedule: " + npcAI.describeCombatSchedule() + "\n\tMovement: " + npcAI.getOwner().getMoveController().describeMovementState();
-					info += "\n\tShown target: " + npc.getTarget() + "\n\tCombat target: " + npcAI.getOwner().getChaseTarget();
-				}
-				sendInfo(admin, info);
+				sendInfo(admin, AiInfoReport.describe(npc));
 			} else if (params[0].equalsIgnoreCase("log")) {
-				boolean oldValue = npc.getAi().isLogging();
-				npc.getAi().setLogging(!oldValue);
-				sendInfo(admin, "New log value: " + !oldValue);
+				changeLog(admin, npc, params);
 			} else if (params[0].equalsIgnoreCase("events")) {
 				AIEventLog eventLog = npc.getAi().getEventLog();
 				if (eventLog == null || eventLog.isEmpty()) {
@@ -134,6 +131,52 @@ public class Ai extends AdminCommand {
 				sendInfo(admin);
 			}
 		}
+	}
+
+	/**
+	 * "log" toggles the standard kinds. "log off" stops, "log all" shows every kind, and "log &lt;kind&gt;..." adds the named kinds to the standard ones or to a
+	 * running log.
+	 */
+	private static void changeLog(Player admin, Creature npc, String... params) {
+		AbstractAI<? extends Creature> ai = npc.getAi();
+		if (params.length == 1) {
+			if (ai.isLogging()) {
+				AILogger.disable(ai);
+				sendInfo(admin, "AI log off");
+			} else {
+				AILogger.enable(ai, admin, AILogger.standardCategories());
+				sendInfo(admin, "AI log on: " + describeKinds(AILogger.standardCategories()));
+			}
+			return;
+		}
+		String word = params[1];
+		if (word.equalsIgnoreCase("off")) {
+			AILogger.disable(ai);
+			sendInfo(admin, "AI log off");
+			return;
+		}
+		if (word.equalsIgnoreCase("all")) {
+			AILogger.enable(ai, admin, EnumSet.allOf(AiLogCategory.class));
+			sendInfo(admin, "AI log on: " + describeKinds(AILogger.activeCategories(ai)));
+			return;
+		}
+		Set<AiLogCategory> kinds = EnumSet.noneOf(AiLogCategory.class);
+		for (int i = 1; i < params.length; i++) {
+			AiLogCategory kind = AILogger.parseCategory(params[i]);
+			if (kind == null) {
+				sendInfo(admin, "Unknown AI log kind " + params[i] + ", valid: state, target, skill, flee, attack, path, move, event, all, off");
+				return;
+			}
+			kinds.add(kind);
+		}
+		AILogger.addCategories(ai, admin, kinds);
+		sendInfo(admin, "AI log on: " + describeKinds(AILogger.activeCategories(ai)));
+		if (!AIConfig.MOVE_DEBUG && (kinds.contains(AiLogCategory.MOVE) || kinds.contains(AiLogCategory.PATH)))
+			sendInfo(admin, "Move and path lines need the movelog setting (AIConfig.MOVE_DEBUG), it is off now");
+	}
+
+	private static String describeKinds(Set<AiLogCategory> kinds) {
+		return kinds.stream().map(AiLogCategory::name).collect(Collectors.joining(", "));
 	}
 
 }

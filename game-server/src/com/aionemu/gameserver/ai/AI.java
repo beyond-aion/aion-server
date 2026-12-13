@@ -78,6 +78,9 @@ public interface AI {
 
 	void onEffectApplied(Effect effect);
 
+	/** The abnormal states of an effect with a state delay are set now, after onEffectApplied. */
+	void onEffectStateSet(Effect effect);
+
 	void onEffectEnd(Effect effect);
 
 	AttackTypeAnimation getAttackTypeAnimation(Creature target);

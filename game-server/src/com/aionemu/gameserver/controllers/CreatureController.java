@@ -41,6 +41,8 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SKILL_CANCEL;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.EarlyForcedMoveService;
+import com.aionemu.gameserver.services.HitDelayService;
 import com.aionemu.gameserver.services.NpcMotionService;
 import com.aionemu.gameserver.services.item.ItemPacketService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
@@ -59,7 +61,7 @@ import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 
 /**
  * This class is for controlling Creatures [npc's, players etc]
- * 
+ *
  * @author -Nemesiss-, ATracer(2009-09-29), Sarynth, Wakizashi
  */
 public abstract class CreatureController<T extends Creature> extends VisibleObjectController<T> {
@@ -169,7 +171,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			getOwner().setState(CreatureState.DEAD);
 		getOwner().getObserveController().notifyDeathObservers(lastAttacker);
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(),
-			new SM_EMOTION(getOwner(), EmotionType.DIE, 0, getOwner().equals(lastAttacker) ? 0 : lastAttacker.getObjectId()));
+				new SM_EMOTION(getOwner(), EmotionType.DIE, 0, getOwner().equals(lastAttacker) ? 0 : lastAttacker.getObjectId()));
 		getOwner().getKnownList().forEachObject(o -> {
 			if (o instanceof Creature creature) {
 				creature.getAggroList().stopHating(getOwner());
@@ -215,17 +217,12 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 
 	/**
 	 * Perform tasks when Creature was attacked
-	 * 
-	 * @param attacker
-	 *          creature the damage is credited to, which is not always the effector (reflected and protected damage)
-	 * @param effect
-	 *          effect which dealt the damage, null for auto attacks
-	 * @param notifyAttack
-	 *          whether the hit may interrupt casts and notify attack observers
-	 * @param criticalProcEffect
-	 *          stumble which procced from an earlier critical hit and is applied on top of this damage, null if none procced
-	 * @param criticalHit
-	 *          whether the attack status packet must mark this damage as a critical hit
+	 *
+	 * @param attacker           creature the damage is credited to, which is not always the effector (reflected and protected damage)
+	 * @param effect             effect which dealt the damage, null for auto attacks
+	 * @param notifyAttack       whether the hit may interrupt casts and notify attack observers
+	 * @param criticalProcEffect stumble which procced from an earlier critical hit and is applied on top of this damage, null if none procced
+	 * @param criticalHit        whether the attack status packet must mark this damage as a critical hit
 	 */
 	private void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (!getOwner().isSpawned())
@@ -256,6 +253,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		// notify all NPC's around that creature is attacking me
 		getOwner().getKnownList().forEachNpc(npc -> npc.getAi().onCreatureEvent(AIEventType.CREATURE_NEEDS_SUPPORT, getOwner()));
 		getOwner().getLifeStats().reduceHp(type, damage, effect == null ? 0 : effect.getSkillId(), logId, attacker, criticalHit);
+		afterDamageApplied();
 		getOwner().incrementAttackedCount();
 
 		if (!getOwner().isDead() && attacker instanceof Player player) {
@@ -267,6 +265,12 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		}
 		if (effect != null && type == TYPE.DELAYDAMAGE)
 			effect.broadcastHate();
+	}
+
+	/**
+	 * Called after a hit has lowered the HP of this creature, whichever path delivered it: direct attacks, damage over time and delayed hits.
+	 */
+	protected void afterDamageApplied() {
 	}
 
 	private void calculateGodStoneEffects(Player attacker) {
@@ -323,7 +327,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	public void attackTarget(Creature target, int time, AttackAnimation animation, boolean skipChecks) {
 		boolean addAttackObservers = true;
 		if (!skipChecks
-			&& (target == null || getOwner().isDeadOrDoomed() || !getOwner().canAttack() || !getOwner().isSpawned())) {
+				&& (target == null || getOwner().isDeadOrDoomed() || !getOwner().canAttack() || !getOwner().isSpawned())) {
 			return;
 		}
 		if (getOwner() instanceof Player player)
@@ -364,9 +368,12 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			if (criticalProcEffect != null && (criticalProcEffect.getEffectResult() == EffectResult.DODGE || criticalProcEffect.getEffectResult() == EffectResult.RESIST))
 				criticalProcEffect = null;
 		}
+		int attackNo = getOwner().getGameStats().getAttackCounter();
+		if (criticalProcEffect != null)
+			criticalProcEffect.setForcedMoveType(attackNo & 0x0F);
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(),
-			new SM_ATTACK(getOwner(), target, getOwner().getGameStats().getAttackCounter(), time, attackTypeAnimation, attackAnimation, attackResult, criticalProcEffect),
-			AIEventType.CREATURE_NEEDS_HELP);
+				new SM_ATTACK(getOwner(), target, attackNo, time, attackTypeAnimation, attackAnimation, attackResult, criticalProcEffect),
+				AIEventType.CREATURE_NEEDS_HELP);
 
 		getOwner().getGameStats().increaseAttackCounter();
 		if (addAttackObservers) {
@@ -380,8 +387,14 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			ShieldDamage.applyAll(shieldDamages, false);
 		} else {
 			boolean lethalHitLatched = target.getLifeStats().latchLethalHit(getOwner(), damage);
+			if (criticalProcEffect != null) {
+				// the proc applies with the hit, its target position is already sent with SM_ATTACK
+				criticalProcEffect.setStateDelayMillis(HitDelayService.stateDelayMillis(time, HitDelayService.autoAttackHitDelayMillis(time)));
+				EarlyForcedMoveService.schedule(List.of(criticalProcEffect), time, true);
+			}
 			ThreadPoolManager.getInstance().schedule(
-				new DelayedOnAttack(target, getOwner(), damage, firstAttackStatus, criticalProcEffect, shieldDamages, lethalHitLatched), time);
+					new DelayedOnAttack(target, getOwner(), damage, firstAttackStatus, criticalProcEffect, shieldDamages, lethalHitLatched),
+					HitDelayService.autoAttackHitDelayMillis(time));
 		}
 	}
 
@@ -532,7 +545,9 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		return abortCast(null);
 	}
 
-	/** Aborts the cast only while the expected skill instance is still current. */
+	/**
+	 * Aborts the cast only while the expected skill instance is still current.
+	 */
 	public Skill abortCast(Skill expectedSkill) {
 		Creature creature = getOwner();
 		Skill castingSkill;

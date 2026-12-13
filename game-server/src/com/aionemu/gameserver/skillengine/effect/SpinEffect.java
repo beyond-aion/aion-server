@@ -18,17 +18,22 @@ import com.aionemu.gameserver.skillengine.model.SpellStatus;
 public class SpinEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.SPIN;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
 		effect.addToEffectedController();
 	}
 
 	@Override
 	public void calculate(Effect effect) {
-		if (effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.PULLED)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.SPIN)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.OPENAERIAL)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.STAGGER)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.STUMBLE))
+		if (effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.PULLED)
+			|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.SPIN)
+			|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.OPENAERIAL)
+			|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.STAGGER)
+			|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.STUMBLE))
 			return;
 		super.calculate(effect, StatEnum.SPIN_RESISTANCE, SpellStatus.SPIN);
 	}

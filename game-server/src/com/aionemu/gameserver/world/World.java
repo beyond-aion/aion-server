@@ -131,6 +131,13 @@ public class World {
 					log.error("{} did not leave world cleanly", object, e);
 				}
 				removed = allObjects.remove(objectId, object);
+				if (removed) {
+					if (object instanceof SiegeNpc siegeNpc) {
+						localSiegeNpcs.get(siegeNpc.getSiegeId()).remove(siegeNpc);
+					} else if (object instanceof Player player) {
+						allPlayers.remove(player);
+					}
+				}
 			} else if (worldObject != null) {
 				log.warn("Attempt to remove {} from world but ID already belongs to {}", object, worldObject, new Exception());
 			}
@@ -138,13 +145,6 @@ public class World {
 			removingThreads.remove(objectId);
 			removalsInProgress.remove(objectId);
 			done.countDown();
-		}
-		if (removed) {
-			if (object instanceof SiegeNpc siegeNpc) {
-				localSiegeNpcs.get(siegeNpc.getSiegeId()).remove(siegeNpc);
-			} else if (object instanceof Player player) {
-				allPlayers.remove(player);
-			}
 		}
 		return removed;
 	}
@@ -220,7 +220,7 @@ public class World {
 	}
 
 	public void updatePosition(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList) {
-		updatePosition(object, newX, newY, newZ, newHeading, updateKnownList, true);
+		updatePosition(object, newX, newY, newZ, newHeading, updateKnownList, true, true);
 	}
 
 	/**
@@ -228,10 +228,19 @@ public class World {
 	 * controller of the creature always calls onMove, onStartMove or onStopMove right after this, because those notify the move already.
 	 */
 	public void updatePositionBeforeControllerNotice(VisibleObject object, float newX, float newY, float newZ, byte newHeading) {
-		updatePosition(object, newX, newY, newZ, newHeading, true, false);
+		updatePosition(object, newX, newY, newZ, newHeading, true, false, true);
 	}
 
-	private void updatePosition(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList, boolean notifyMove) {
+	/**
+	 * Same as {@link #updatePosition(VisibleObject, float, float, float, byte, boolean)}, but for the own movement of an NPC: the clients get the new position
+	 * by its movement packets, so the movement the clients were told is not forgotten.
+	 */
+	public void updatePositionByOwnMovement(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList) {
+		updatePosition(object, newX, newY, newZ, newHeading, updateKnownList, true, false);
+	}
+
+	private void updatePosition(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList, boolean notifyMove,
+		boolean forgetSentMovement) {
 		if (!object.isSpawned()) { // despawned objects should never move
 			log.warn("Can't update position of despawned object: {}", object, new Throwable());
 			return;
@@ -258,6 +267,8 @@ public class World {
 		}
 
 		position.setXYZH(newX, newY, newZ, newHeading);
+		if (forgetSentMovement && object instanceof Npc npc)
+			npc.getMoveController().forgetSentMovement(); // the clients get this position without a movement packet of the NPC
 
 		if (newRegion != oldRegion) {
 			if (object instanceof Creature creature) {
@@ -271,7 +282,7 @@ public class World {
 
 		if (updateKnownList) {
 			object.updateKnownlist();
-			// a creature whose position the server or the client changed: sight and aggro are checked at once, like the original server.
+			// a creature whose position the server or the client changed: sight and aggro are checked at once.
 			// The server side step of a player every 200 ms and the movement steps of an NPC pass updateKnownList = false and do not trigger this
 			// (an NPC step notifies through its controller's onMove). updatePositionBeforeControllerNotice skips this notification for the callers
 			// whose controller notifies the move right after the update.

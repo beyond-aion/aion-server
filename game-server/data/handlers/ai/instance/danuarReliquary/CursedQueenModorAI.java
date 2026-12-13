@@ -253,6 +253,7 @@ public class CursedQueenModorAI extends AggressiveNpcAI implements HpPhases.Phas
 					default:
 						break;
 				}
+				getOwner().getMoveController().forgetSentMovement(); // a forced move shows the new position: the remembered movement is no longer valid
 				PacketSendUtility.broadcastPacket(getOwner(), new SM_HEADING_UPDATE(getOwner()));
 				PacketSendUtility.broadcastPacket(getOwner(), new SM_FORCED_MOVE(getOwner(), getOwner()));
 			}

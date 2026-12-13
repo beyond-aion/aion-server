@@ -17,6 +17,11 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 public class ParalyzeEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.PARALYZE;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
 		effect.addToEffectedController();
 	}

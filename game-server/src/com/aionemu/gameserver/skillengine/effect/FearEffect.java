@@ -33,6 +33,11 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 @XmlType(name = "FearEffect")
 public class FearEffect extends EffectTemplate {
 
+	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.FEAR;
+	}
+
 	@XmlAttribute
 	protected int resistchance = 100;
 
@@ -104,7 +109,11 @@ public class FearEffect extends EffectTemplate {
 		}
 		boolean survivingNpcRestriction = effected instanceof Npc && effected.getAi() instanceof NpcAI
 			&& (effected.getEffectController().isUnderFear() || effected.getEffectController().isConfused());
-		if (!survivingNpcRestriction)
-			PacketSendUtility.broadcastPacketAndReceive(effected, new SM_POSITION(effected));
+		if (!survivingNpcRestriction) {
+			if (effected instanceof Npc npc)
+				npc.getMoveController().broadcastPositionSnapshot(); // the position packet forgets what the clients were told, see NpcMoveController
+			else
+				PacketSendUtility.broadcastPacketAndReceive(effected, new SM_POSITION(effected));
+		}
 	}
 }

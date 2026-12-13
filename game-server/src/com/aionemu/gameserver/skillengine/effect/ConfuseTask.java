@@ -45,8 +45,7 @@ record ConfuseTask(Effect effect, Creature effected) implements Runnable {
 				byte heading = PositionUtil.convertAngleToHeading(angle);
 				effected.getMoveController().setNewDirection(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ(), heading);
 				effected.getMoveController().startMovingToDestination();
-				// like the original, every confusion step tells the NPCs where the player or summon is (once per second). The original sets the position to
-				// the step's target at once and checks there; we move it in 200 ms steps and check at the current position instead.
+				// every confusion step tells the NPCs where the player or summon is (once per second).
 				effected.updateKnownlist();
 				CreatureMoveNotifier.notifyMove(effected);
 			}
