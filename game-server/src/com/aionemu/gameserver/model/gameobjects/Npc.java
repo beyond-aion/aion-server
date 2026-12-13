@@ -57,8 +57,8 @@ public class Npc extends Creature {
 	private volatile int attackDirIndex = 0;
 	/**
 	 * The enemy this NPC fights: the last creature it targeted that is not itself and is an enemy. The shown target ({@link #getTarget()}) can
-	 * differ, for example the NPC itself while it casts a skill on itself; the NPC still walks to and measures its range to this enemy, like the
-	 * attack state of the original server. Null when the NPC does not fight.
+	 * differ, for example the NPC itself while it casts a skill on itself; the NPC still walks to and measures its range to this enemy.
+	 * Null when the NPC does not fight.
 	 */
 	private final AtomicReference<Creature> combatTarget = new AtomicReference<>();
 	private CreatureType overriddenType = null;

@@ -110,6 +110,13 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute(name = "can_pass_wall")
 	private boolean canPassWall;
 
+	/**
+	 * Seconds a fighting NPC keeps its target without a renewal (normal attack, skill, damage, hate). 0 means it never gives up because of time. -1 is the
+	 * sp mode of the original, an area rule that is not implemented: it is not limited by this timer, the same as 0.
+	 */
+	@XmlAttribute(name = "max_chase_time")
+	private int maxChaseTimeSeconds;
+
 	@XmlElement(name = "bound_radius")
 	private BoundRadius boundRadius;
 
@@ -338,6 +345,24 @@ public class NpcTemplate extends CreatureTemplate {
 
 	public boolean canPassWall() {
 		return canPassWall;
+	}
+
+	/** @return the chase time in seconds, 0 for never and -1 for the sp mode */
+	public int getMaxChaseTimeSeconds() {
+		return maxChaseTimeSeconds;
+	}
+
+	/** @return true if a fighting NPC of this template gives its target up when the chase time runs out, false for 0 (never) and -1 (sp mode) */
+	public boolean isChaseTimeLimited() {
+		return maxChaseTimeSeconds > 0;
+	}
+
+	/**
+	 * @return true for the sp mode (max_chase_time -1), the only template for which the distance and home rules of a fighting NPC apply. Every other
+	 *         template, including 0 (never) and a missing value, gives its target up by the chase time alone, like the original.
+	 */
+	public boolean isChaseAreaMode() {
+		return maxChaseTimeSeconds == -1;
 	}
 
 	public GroupDropType getGroupDrop() {
