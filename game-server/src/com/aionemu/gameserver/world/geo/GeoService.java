@@ -189,8 +189,8 @@ public class GeoService implements GameEngine {
 				targetZ += direction.getZ();
 			}
 		}
-		return geoMaps.get(creature.getWorldId()).getCollisions(x, y, z, targetX, targetY, targetZ, creature.getInstanceId(),
-			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE).getClosestCollision() != null;
+		return geoMaps.get(creature.getWorldId()).hasCollision(x, y, z, targetX, targetY, targetZ, creature.getInstanceId(),
+			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
 	}
 
 	private Vector3f calculateCurrentGeoPosition(Player player) {
