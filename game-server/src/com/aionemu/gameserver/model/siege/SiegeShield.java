@@ -5,8 +5,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import com.aionemu.gameserver.controllers.observer.ActionObserver;
 import com.aionemu.gameserver.controllers.observer.CollisionDieActor;
-import com.aionemu.gameserver.geoEngine.scene.DespawnableNode;
-import com.aionemu.gameserver.geoEngine.scene.Spatial;
+import com.aionemu.gameserver.geoEngine.scene.Geometry;
+import com.aionemu.gameserver.geoEngine.scene.ShieldNode;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.services.SiegeService;
@@ -21,24 +21,18 @@ import com.aionemu.gameserver.world.zone.handler.ZoneHandler;
 public class SiegeShield implements ZoneHandler {
 
 	private final Map<Integer, ActionObserver> observed = new ConcurrentHashMap<>();
-	private final Spatial geometry;
-	private int siegeLocationId;
+	private final Geometry geometry;
+	private final ShieldNode shieldNode;
 
-	public SiegeShield(Spatial geometry) {
+	public SiegeShield(Geometry geometry, ShieldNode shieldNode) {
 		this.geometry = geometry;
-		if (geometry.getParent() instanceof DespawnableNode despawnableNode) {
-			despawnableNode.setType(DespawnableNode.DespawnableType.SHIELD);
-		}
-	}
-
-	public Spatial getGeometry() {
-		return geometry;
+		this.shieldNode = shieldNode;
 	}
 
 	@Override
 	public void onEnterZone(Creature creature, ZoneInstance zone) {
 		if (creature instanceof Player player) {
-			FortressLocation loc = SiegeService.getInstance().getFortress(siegeLocationId);
+			FortressLocation loc = SiegeService.getInstance().getFortress(shieldNode.getSiegeLocationId());
 			if (loc.getRace() != SiegeRace.getByRace(player.getRace())) {
 				CollisionDieActor shieldObserver = new CollisionDieActor(creature, geometry, loc);
 				creature.getObserveController().addObserver(shieldObserver);
@@ -53,17 +47,4 @@ public class SiegeShield implements ZoneHandler {
 		if (actionObserver != null)
 			creature.getObserveController().removeObserver(actionObserver);
 	}
-
-	public void setSiegeLocationId(int siegeLocationId) {
-		this.siegeLocationId = siegeLocationId;
-		if (geometry.getParent() instanceof DespawnableNode despawnableNode) {
-			despawnableNode.setId(siegeLocationId);
-		}
-	}
-
-	@Override
-	public String toString() {
-		return "LocId=" + siegeLocationId + "; Name=" + geometry.getName() + "; Bounds=" + geometry.getWorldBound();
-	}
-
 }

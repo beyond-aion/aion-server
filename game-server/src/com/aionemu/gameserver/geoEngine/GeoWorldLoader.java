@@ -126,7 +126,6 @@ public class GeoWorldLoader {
 				String name = new String(nameByte);
 				Node node = new Node(null);
 				byte intentions = 0;
-				int singleChildMaterialId = 0;
 				int modelCount = geo.get() & 0xFF;
 				for (int c = 0; c < modelCount; c++) {
 					Mesh m = new Mesh();
@@ -153,14 +152,11 @@ public class GeoWorldLoader {
 						continue;
 					if (node.getName() == null && (m.getMaterialId() == 11 || DataManager.MATERIAL_DATA.getTemplate(m.getMaterialId()) != null))
 						node.setName(name);
-					if (modelCount == 1)
-						singleChildMaterialId = m.getMaterialId();
 					node.attachChild(new Geometry(name, m));
 				}
 				if (node.getQuantity() == 0)
 					continue;
 				node.setCollisionIntentions(intentions);
-				node.setMaterialId((byte) singleChildMaterialId);
 				if (!name.contains("|")) {
 					geoms.put(name, node);
 				} else {
@@ -208,34 +204,22 @@ public class GeoWorldLoader {
 				Node node = models.get(name);
 				if (node != null) {
 					if (type > 0) {
-						DespawnableNode despawnableNode = new DespawnableNode();
+						DespawnableNode despawnableNode = isShield(node) ? new ShieldNode() : createDespawnableNode(type, id, level);
 						despawnableNode.copyFrom(node);
-						despawnableNode.type = DespawnableNode.DespawnableType.getById(type);
-						despawnableNode.id = id;
-						if (despawnableNode.type == DespawnableNode.DespawnableType.TOWN_OBJECT) {
-							if (level > 8)
-								throw new IllegalArgumentException(level + " doesn't fit in bit mask");
-							despawnableNode.levelBitMask = level < 1 ? 0 : (byte) (1 << (level - 1));
-						} else if (level != 0) {
-							throw new IllegalArgumentException("Unexpected value in town level field for non-town entity");
-						}
 						node = despawnableNode;
 					}
 					Spatial attached = attachToMapAndCreateZones(map, node, matrix3f, loc, scale);
-					if (attached instanceof DespawnableNode townEntity && townEntity.type == DespawnableNode.DespawnableType.TOWN_OBJECT) {
+					if (attached instanceof TownObjectNode townEntity) {
 						// replicate client logic: find .cgfs for higher town levels or reuse current one
 						for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
 							String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
 							Node model = models.get(townEntityName);
 							if (model == null) {
-								townEntity.levelBitMask |= (byte) (1 << (townLevel - 1));
+								townEntity.addLevel(townLevel);
 							} else {
-								DespawnableNode townNode = new DespawnableNode();
+								TownObjectNode townNode = new TownObjectNode(townEntity.getTownId(), (byte) townLevel);
 								townNode.copyFrom(model);
-								townNode.type = townEntity.type;
-								townNode.id = townEntity.id;
-								townNode.levelBitMask = (byte) (1 << (townLevel - 1));
-								townEntity = (DespawnableNode) attachToMapAndCreateZones(map, townNode, matrix3f, loc, scale);
+								townEntity = (TownObjectNode) attachToMapAndCreateZones(map, townNode, matrix3f, loc, scale);
 							}
 						}
 					}
@@ -249,17 +233,33 @@ public class GeoWorldLoader {
 		map.updateModelBound();
 	}
 
+	private static DespawnableNode createDespawnableNode(byte type, int id, byte level) {
+		if (type != 5 && level != 0)
+			throw new IllegalArgumentException("Unexpected value in town level field for non-town entity");
+		return switch (type) {
+			case 1 -> new EventNode(id);
+			case 2 -> new PlaceableNode(id);
+			case 3 -> new HouseNode(id);
+			case 4 -> new HouseDoorNode(id);
+			case 5 -> new TownObjectNode(id, level);
+			case 6 -> new DoorNode(id, false);
+			case 7 -> new DoorNode(id, true);
+			default -> throw new IllegalArgumentException("Invalid despawnable type " + type);
+		};
+	}
+
+	private static boolean isShield(Node node) {
+		for (Spatial child : node.getChildren()) {
+			if (child instanceof Geometry geom && geom.getMaterialId() == 11)
+				return true;
+		}
+		return false;
+	}
+
 	private static Spatial attachToMapAndCreateZones(GeoMap map, Node node, Matrix3f matrix3f, Vector3f loc, Vector3f scale) throws CloneNotSupportedException {
 		Spatial target = !(node instanceof DespawnableNode) && node.getQuantity() == 1 ? node.getChild(0) : node;
 		Spatial attached = attachChild(map, target, matrix3f, loc, scale);
-		if (attached instanceof Node nodeClone) {
-			Spatial[] children = nodeClone.getChildren();
-			for (int c = 0; c < children.length; c++) {
-				createZone(children[c], map.getMapId(), children.length == 1 ? 0 : c + 1);
-			}
-		} else {
-			createZone(attached, map.getMapId(), 0);
-		}
+		createZones(attached, map.getMapId(), 0);
 		return attached;
 	}
 
@@ -271,7 +271,17 @@ public class GeoWorldLoader {
 		return nodeClone;
 	}
 
-	private static void createZone(Spatial geometry, int worldId, int childNumber) {
+	private static void createZones(Spatial spatial, int worldId, int childNumber) {
+		switch (spatial) {
+			case Node node -> {
+				for (int i = 0; i < node.getQuantity(); i++)
+					createZones(node.getChild(i), worldId, node.getQuantity() == 1 ? 0 : i + 1);
+			}
+			case Geometry geometry -> createZone(geometry, worldId, childNumber);
+		}
+	}
+
+	private static void createZone(Geometry geometry, int worldId, int childNumber) {
 		if ((geometry.getCollisionIntentions() & CollisionIntention.MATERIAL.getId()) != 0) {
 			BoundingVolume wb = geometry.getWorldBound();
 			int regionId = getVectorHash(wb.getCenterX(), wb.getCenterY(), wb.getCenterZ());

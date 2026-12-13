@@ -53,7 +53,7 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
  * @author Gregg Patton
  * @author Joshua Slack
  */
-public class Node extends Spatial implements Cloneable {
+public non-sealed class Node extends Spatial implements Cloneable {
 
 	private static final Spatial[] EMPTY = new Spatial[0];
 
@@ -63,7 +63,6 @@ public class Node extends Spatial implements Cloneable {
 	protected Spatial[] children = EMPTY;
 
 	protected byte collisionIntentions;
-	protected byte materialId;
 
 	/**
 	 * Do not use this constructor. Serialization purposes only.
@@ -419,6 +418,12 @@ public class Node extends Spatial implements Cloneable {
 		}
 	}
 
+	public void copyFrom(Node source) throws CloneNotSupportedException {
+		this.name = source.name;
+		this.collisionIntentions = source.collisionIntentions;
+		copyChildrenFrom(source);
+	}
+
 	protected void copyChildrenFrom(Node source) throws CloneNotSupportedException {
 		if (source.children.length == 0) {
 			children = EMPTY;
@@ -444,7 +449,6 @@ public class Node extends Spatial implements Cloneable {
 	public Node clone() throws CloneNotSupportedException {
 		Node node = new Node(name);
 		node.collisionIntentions = collisionIntentions;
-		node.materialId = materialId;
 		node.copyChildrenFrom(this);
 		return node;
 	}
@@ -457,15 +461,5 @@ public class Node extends Spatial implements Cloneable {
 	@Override
 	public void setCollisionIntentions(byte collisionIntentions) {
 		this.collisionIntentions = collisionIntentions;
-	}
-
-	@Override
-	public int getMaterialId() {
-		return (this.materialId & 0xFF);
-	}
-
-	@Override
-	public void setMaterialId(byte materialId) {
-		this.materialId = materialId;
 	}
 }
