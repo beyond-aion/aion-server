@@ -78,8 +78,10 @@ public final class Graph {
 			sectorFirstNodeIds[i] = source[i].firstNodeId();
 		}
 		Map<ByteBuffer, byte[]> sharedEdgeLayers = new HashMap<>();
+		// One scratch buffer for all sectors of this build: only the copy that is kept per sector is a new array
+		float[] terrainScratch = new float[CELLS_PER_SECTOR];
 		for (int i = 0; i < source.length; i++) {
-			Sector sector = source[i].isSparse() ? sparse(source[i]) : dense(source, source[i], terrain);
+			Sector sector = source[i].isSparse() ? sparse(source[i]) : dense(source, source[i], terrain, terrainScratch);
 			if (!sector.isSparse()) {
 				byte[][] edgeLayers = sector.edgeLayers();
 				for (int d = 0; d < 4; d++) {
@@ -117,8 +119,8 @@ public final class Graph {
 				null, cells, sector.recordZ(), links, toArray(farSlots), toArray(farTargets));
 	}
 
-	private static Sector dense(RawSector[] source, RawSector sector, TerrainHeightResolver terrain) {
-		float[] heights = resolveTerrain(sector, terrain);
+	private static Sector dense(RawSector[] source, RawSector sector, TerrainHeightResolver terrain, float[] terrainScratch) {
+		float[] heights = resolveTerrain(sector, terrain, terrainScratch);
 		byte[] intraLinks = cutsLinks(sector.intraLinks(), heights) ? sector.intraLinks() : null;
 		byte[][] edgeLayers = new byte[4][CELLS_PER_SIDE];
 		List<Integer> explicitIndices = new ArrayList<>(), explicitTargets = new ArrayList<>();
@@ -154,15 +156,15 @@ public final class Graph {
 
 	/**
 	 * Replaces the stored BLOCKED/TERRAIN markers of a dense or uniform sector with the heights they stand for. A sector
-	 * whose resolved cells all agree keeps a single height.
+	 * whose resolved cells all agree keeps a single height. The cells are first written into the given scratch buffer; only a
+	 * sector that keeps its per-cell heights gets its own copy.
 	 */
-	private static float[] resolveTerrain(RawSector sector, TerrainHeightResolver terrain) {
+	private static float[] resolveTerrain(RawSector sector, TerrainHeightResolver terrain, float[] resolved) {
 		float[] stored = sector.heights();
 		byte[] kinds = sector.cellKinds();
 		if (stored.length == 1 && kinds[0] != NodeType.TERRAIN.ordinal()) {
 			return stored;
 		}
-		float[] resolved = new float[CELLS_PER_SECTOR];
 		for (int c = 0; c < CELLS_PER_SECTOR; c++) {
 			int kind = kinds.length == 1 ? kinds[0] : kinds[c];
 			float h = stored.length == 1 ? stored[0] : stored[c];
@@ -178,7 +180,7 @@ public final class Graph {
 		}
 		for (int c = 1; c < CELLS_PER_SECTOR; c++) {
 			if (Float.floatToIntBits(resolved[c]) != Float.floatToIntBits(resolved[0])) {
-				return resolved;
+				return Arrays.copyOf(resolved, CELLS_PER_SECTOR);
 			}
 		}
 		return new float[]{resolved[0]};

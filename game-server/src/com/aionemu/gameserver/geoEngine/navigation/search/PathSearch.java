@@ -186,7 +186,7 @@ public final class PathSearch {
 			}
 			pool.closed[slot] = true;
 			expand(slot);
-			// The goal is recognised after its node was expanded, as in the original.
+			// The goal is recognised after its node was expanded.
 			if (pool.nodeIds[slot] == goalNode) {
 				return path(slot);
 			}

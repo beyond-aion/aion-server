@@ -18,7 +18,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
  */
 public final class GeoGroundProbe implements GroundProbe, EdgeObstacles {
 
-	/** How far above and below checkZ the ground is searched, in metres. The original server has no limit. */
+	/** How far above and below checkZ the ground is searched, in metres. */
 	private static final float GROUND_SEARCH_DISTANCE = 100f;
 
 	private final GeoService geo;

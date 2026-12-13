@@ -211,7 +211,7 @@ public class Terrain {
 	/**
 	 * Height used for navigation cell heights and terrain ground queries:
 	 * a 4-corner bilinear blend in a fixed float operation order.
-	 * Samples marked as holes give NaN; the extra outer row and column are zero.
+	 * Samples marked as holes give NaN; the perimeter (x = 0 or y = 0) and the extra outer row and column are zero, as in getZ.
 	 * The two low bits of each sample hold a cell type, not height, so they are masked out.
 	 */
 	public float getBilinearZAt(float x, float y) {
@@ -231,7 +231,8 @@ public class Terrain {
 	}
 
 	private float getSample(int xIndex, int yIndex) {
-		if (xIndex == heightmapXSize || yIndex == heightmapYSize)
+		// same border rule as getZ: the perimeter is overwritten with 0 (before the hole check), the outer row and column are 0
+		if (xIndex == 0 || yIndex == 0 || xIndex == heightmapXSize || yIndex == heightmapYSize)
 			return 0;
 		short sample = heightmap.length == 1 ? heightmap[0] : heightmap[yIndex + (xIndex * heightmapYSize)];
 		return sample == -1 ? Float.NaN : Short.toUnsignedInt(sample) & 0xFFFC;

@@ -8,7 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
- * Movement check of one walk step from {@code from} to {@code to} (like the walk check of the original). Pure logic: the ground and ray queries come from a {@link GroundProbe}, the NPC state from the {@link Npc}.
+ * Movement check of one walk step from {@code from} to {@code to}. Pure logic: the ground and ray queries come from a {@link GroundProbe}, the NPC state from the {@link Npc}.
  *
  * <p>Order: a sitting NPC is blocked. Unless the NPC is in the Attack state, the target must lie inside the map ({@link PositionUtil#isInsideMap}). A
  * flier with pass-wall is free. A flier then takes the map bounds of the target and one ray without lift. A ground NPC takes the step
@@ -130,7 +130,7 @@ public final class MovementCheck implements WalkChecks {
 	}
 
 	/**
-	 * Ground NPC geometry (like the original). A segment shorter than {@link #SAME_POINT} is free. A free ray over the
+	 * Ground NPC geometry. A segment shorter than {@link #SAME_POINT} is free. A free ray over the
 	 * whole segment is free. A segment of at most 2r is blocked. A longer one is walked in sub-steps of 2r along its 3D length, each
 	 * step advancing in xy by 2r·|Δxy|/|AB|. The last piece runs to {@code to}.
 	 *
