@@ -40,7 +40,7 @@ import com.aionemu.gameserver.geoEngine.math.Matrix3f;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 
-public class Geometry extends Spatial {
+public non-sealed class Geometry extends Spatial {
 
 	/**
 	 * The mesh contained herein
@@ -207,12 +207,10 @@ public class Geometry extends Spatial {
 		mesh.setCollisionIntentions(collisionIntentions);
 	}
 
-	@Override
 	public int getMaterialId() {
 		return mesh.getMaterialId();
 	}
 
-	@Override
 	public void setMaterialId(byte materialId) {
 		mesh.setMaterialId(materialId);
 	}

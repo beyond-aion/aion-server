@@ -23,7 +23,7 @@ class ResourceAttackTest {
 		attack.noResist = true;
 		attack.value = 10;
 		attack.delta = 20;
-		Creature target = new Creature(0, null, null, new NpcTemplate(), null, false) {
+		Creature target = new Creature(0, null, null, new NpcTemplate(), null) {
 
 			@Override
 			public byte getLevel() {

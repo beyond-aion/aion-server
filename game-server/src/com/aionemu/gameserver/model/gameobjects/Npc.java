@@ -69,11 +69,16 @@ public class Npc extends Creature {
 
 	public Npc(NpcController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate) {
 		Objects.requireNonNull(objectTemplate);
-		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()), true);
+		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()));
 		controller.setOwner(this);
 		moveController = new NpcMoveController(this);
 		skillList = DataManager.NPC_SKILL_DATA.getOrCreateNpcSkillList(getNpcId());
 		setupStatContainers();
+	}
+
+	@Override
+	public boolean isAutoReleaseObjectId() {
+		return true;
 	}
 
 	@Override

@@ -172,7 +172,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	}
 
 	private float[] getControlledOffset(float seconds) {
-		if (!started.get() || !owner.canPerformMove()) {
+		if (!isStarted() || !owner.canPerformMove()) {
 			return new float[3];
 		}
 		float[] from = {owner.getX(), owner.getY(), owner.getZ()};

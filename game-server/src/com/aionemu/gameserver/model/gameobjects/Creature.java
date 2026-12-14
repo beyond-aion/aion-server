@@ -64,8 +64,8 @@ public abstract class Creature extends VisibleObject {
 	private final AttackSlots attackSlots = new AttackSlots();
 
 	public Creature(int objId, CreatureController<? extends Creature> controller, SpawnTemplate spawnTemplate, CreatureTemplate objectTemplate,
-		WorldPosition position, boolean autoReleaseObjectId) {
-		super(objId, controller, spawnTemplate, objectTemplate, position, autoReleaseObjectId);
+		WorldPosition position) {
+		super(objId, controller, spawnTemplate, objectTemplate, position);
 		String aiName = objectTemplate.getAiName();
 		if (spawnTemplate != null && spawnTemplate.getAiName() != null)
 			aiName = SpawnTemplate.NO_AI.equals(spawnTemplate.getAiName()) ? null : spawnTemplate.getAiName();

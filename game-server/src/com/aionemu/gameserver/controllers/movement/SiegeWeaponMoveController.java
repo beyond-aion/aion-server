@@ -49,7 +49,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	 */
 	private boolean moveToDestinationHoldingLock() {
 		if (!owner.canPerformMove() || owner.isCasting()) {
-			if (started.compareAndSet(true, false)) {
+			if (setStarted(false)) {
 				movementGeneration++;
 				cancelPositionTask();
 				setAndSendStopMove(owner);
@@ -67,7 +67,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 			pointY = target.getY();
 			pointZ = target.getZ();
 		}
-		if (started.compareAndSet(false, true)) {
+		if (setStarted(true)) {
 			updateLastMove();
 			// same heading rule as moveToLocation, applied before the start packet so it carries the new destination
 			if (pointX != targetDestX || pointY != targetDestY) {
@@ -152,7 +152,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 			updateLastMove();
 			arrived = owner.getAi().isDestinationReached();
 			if (arrived) {
-				started.set(false);
+				setStarted(false);
 			}
 		}
 		owner.revalidateZones();
@@ -202,7 +202,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 		if (dist == 0) {
 			step = null;
 			World.getInstance().updatePosition(owner, ownerX, ownerY, ownerZ, heading, true);
-			started.set(false);
+			setStarted(false);
 			setAndSendStopMove(owner);
 			return true;
 		}
@@ -214,7 +214,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 			movementMask = MovementMask.NPC_MOVE_TO_GOAL;
 			PacketSendUtility.broadcastPacket(owner, new SM_MOVE(owner));
 		}
-		started.set(true);
+		setStarted(true);
 		long generation = movementGeneration;
 		cancelPositionTask();
 		schedulePositionStep(generation, Math.min(POSITION_STEP_MS, Math.max(1, (long) (dist / speed * 1000))));

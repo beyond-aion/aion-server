@@ -8,7 +8,7 @@ import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.controllers.observer.AbstractCollisionObserver.CheckType;
 import com.aionemu.gameserver.controllers.observer.AbstractMaterialSkillActor;
 import com.aionemu.gameserver.controllers.observer.ZoneCollisionMaterialActor;
-import com.aionemu.gameserver.geoEngine.scene.Spatial;
+import com.aionemu.gameserver.geoEngine.scene.Geometry;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -23,11 +23,11 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
 public class MaterialZoneHandler implements ZoneHandler {
 
 	private final Map<Integer, AbstractMaterialSkillActor> observed = new ConcurrentHashMap<>();
-	private final Spatial geometry;
+	private final Geometry geometry;
 	private final MaterialTemplate template;
 	private Race ownerRace = Race.NONE;
 
-	public MaterialZoneHandler(Spatial geometry, MaterialTemplate template) {
+	public MaterialZoneHandler(Geometry geometry, MaterialTemplate template) {
 		this.geometry = geometry;
 		this.template = template;
 		String name = geometry.getName();

@@ -22,9 +22,11 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.services.ShieldService;
 import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
+import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.container.PlayerContainer;
 import com.aionemu.gameserver.world.exceptions.AlreadySpawnedException;
 import com.aionemu.gameserver.world.exceptions.DuplicateAionObjectException;
@@ -101,8 +103,8 @@ public class World {
 
 	/**
 	 * Despawns (if spawned) and completely removes the object from the world.<br>
-	 * If the object was instantiated with {@code autoReleaseObjectId = true}, it's objectId will be released from IDFactory once it gets garbage
-	 * collected (see {@link AionObject#AionObject(int, boolean)}).
+	 * If the object was instantiated with {@code autoReleaseObjectId = true}, its objectId will be released from IDFactory (or deferred until its
+	 * pending respawn completes/cancels).
 	 * 
 	 * If the object is already being removed by another thread, this call waits (at most 2 s) until that removal is done, unless it is a nested call of
 	 * that removal or the caller runs the work queue of the NPC; it then returns false at once. The removal does not hold a monitor of the object, so it
@@ -111,6 +113,13 @@ public class World {
 	 * @return True if removed by this call, false if the object wasn't in world or its removal is already running
 	 */
 	public boolean removeObject(VisibleObject object) {
+		return removeObject(object, false);
+	}
+
+	/**
+	 * Like {@link #removeObject(VisibleObject)}, but the object gets its respawn scheduled when this call removes it and {@code scheduleRespawn} is true.
+	 */
+	public boolean removeObject(VisibleObject object, boolean scheduleRespawn) {
 		int objectId = object.getObjectId();
 		CountDownLatch done = new CountDownLatch(1);
 		CountDownLatch running = removalsInProgress.putIfAbsent(objectId, done);
@@ -137,6 +146,10 @@ public class World {
 					} else if (object instanceof Player player) {
 						allPlayers.remove(player);
 					}
+					if (scheduleRespawn && !RespawnService.hasRespawnTask(object))
+						RespawnService.scheduleRespawn(object);
+					if (object.isAutoReleaseObjectId() && !RespawnService.setAutoReleaseId(object.getObjectId()))
+						IDFactory.getInstance().releaseId(object.getObjectId());
 				}
 			} else if (worldObject != null) {
 				log.warn("Attempt to remove {} from world but ID already belongs to {}", object, worldObject, new Exception());

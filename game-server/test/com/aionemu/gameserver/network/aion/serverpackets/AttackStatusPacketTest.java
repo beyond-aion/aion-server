@@ -16,7 +16,7 @@ class AttackStatusPacketTest {
 
 	@Test
 	void flightPointDamageIsNegativeAndRingRecoveryIsPositive() {
-		Creature target = new Creature(123, null, null, new NpcTemplate(), null, false) {
+		Creature target = new Creature(123, null, null, new NpcTemplate(), null) {
 
 			@Override
 			public byte getLevel() {

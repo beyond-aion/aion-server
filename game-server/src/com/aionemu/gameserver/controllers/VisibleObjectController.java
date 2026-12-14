@@ -63,11 +63,10 @@ public abstract class VisibleObjectController<T extends VisibleObject> {
 	/**
 	 * Despawns the object (if spawned) and deletes it from the world. If allowed, a respawn task will be scheduled on successful deletion.
 	 *
-	 * @see World#removeObject(VisibleObject)
+	 * @see World#removeObject(VisibleObject, boolean)
 	 */
 	public final void deleteAndScheduleRespawn() {
-		if (delete() && !RespawnService.hasRespawnTask(getOwner()))
-			RespawnService.scheduleRespawn(getOwner());
+		World.getInstance().removeObject(getOwner(), true);
 	}
 
 	/**

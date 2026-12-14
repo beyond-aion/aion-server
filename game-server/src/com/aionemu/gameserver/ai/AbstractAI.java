@@ -31,7 +31,7 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 
 	private final T owner;
 	private volatile AIState currentState;
-	private AISubState currentSubState;
+	private volatile AISubState currentSubState;
 	private boolean thinking;
 
 	/** The AI debug session of this NPC, or null while the logging is off; see {@link AILogger#enable}. */
@@ -107,6 +107,8 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 
 	public synchronized boolean setStateIfNot(AIState newState) {
 		if (this.currentState == newState)
+			return false;
+		if (newState != AIState.DESPAWNED && !owner.isSpawned())
 			return false;
 
 		AIState oldState = this.currentState;

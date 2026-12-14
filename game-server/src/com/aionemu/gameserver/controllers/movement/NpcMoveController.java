@@ -163,7 +163,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	 * and region deadlines. A new intent, an abort or a reset cancels a pending evaluation.
 	 */
 	public void startMovement() {
-		if (!started.get()) {
+		if (!isStarted()) {
 			return;
 		}
 		timers.schedule(NpcTimer.MOVE_EVALUATION, 0, () -> moveToDestination(intentNo));
@@ -191,7 +191,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	 */
 	public String describeMovementState() {
 		long now = System.currentTimeMillis();
-		return "started=" + started.get() + ", inMove=" + isInMove() + ", destination=" + goal.destination() + ", step=" + stepTracker.hasStep()
+		return "started=" + isStarted() + ", inMove=" + isInMove() + ", destination=" + goal.destination() + ", step=" + stepTracker.hasStep()
 				+ ", pausedForRestriction=" + pausedForRestriction + ", pausedForSkill=" + pausedForSkill + ", retryPending=" + retry.isRetryPending()
 				+ ", retryWaitMs=" + retry.remainingWaitMs(now) + ", canPerformMove=" + owner.canPerformMove();
 	}
@@ -204,7 +204,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			runInWorkQueue(this::stopForFightCast);
 			return;
 		}
-		if (owner.getAi().getState() == AIState.FIGHT && started.get()) {
+		if (owner.getAi().getState() == AIState.FIGHT && isStarted()) {
 			abortMove();
 		}
 	}
@@ -218,7 +218,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			runInWorkQueue(this::pauseForSkill);
 			return;
 		}
-		if (started.get() && !pausedForSkill) {
+		if (isStarted() && !pausedForSkill) {
 			stepTracker.interruptStep();
 			pausedForSkill = true;
 			if (isInMove()) // no stop packet for an NPC the clients never saw walking
@@ -249,7 +249,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		timers.cancel(NpcTimer.SKILL_RESUME);
 		pausedForSkill = false;
 		resume = true;
-		if (resume && started.get()) {
+		if (resume && isStarted()) {
 			onMovementRestrictionChanged();
 		}
 	}
@@ -258,7 +258,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		boolean retryBlocked;
 		long intent;
 		intent = intentNo;
-		if (!started.get()) {
+		if (!isStarted()) {
 			return;
 		}
 		if (owner.isDead() || !owner.isSpawned()) {
@@ -289,7 +289,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			navigationTick(intent);
 		} catch (RuntimeException e) {
 			log.error("Navigation retry of {} failed", owner, e);
-			if (isIntentCurrent(intent) && started.get() && owner.isSpawned() && !owner.isDead()
+			if (isIntentCurrent(intent) && isStarted() && owner.isSpawned() && !owner.isDead()
 					&& !stepTracker.hasStep() && !retry.isRetryPending()) {
 				retry.recordFailedGoal();
 				retry.schedule(NpcNavigationRetry.RETRY_DELAY_MS);
@@ -304,7 +304,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	 */
 	private ArrivalCheck checkAndNotifyArrival(int expectedStepNo, long intent) {
 		if (!isIntentCurrent(intent) || stepTracker.number() != expectedStepNo || !stepTracker.hasStep()
-				|| !owner.isSpawned() || owner.isDead() || !started.get() || !owner.canPerformMove() || isFightMovementBlockedByCast()) {
+				|| !owner.isSpawned() || owner.isDead() || !isStarted() || !owner.canPerformMove() || isFightMovementBlockedByCast()) {
 			return ArrivalCheck.STALE;
 		}
 		boolean fightBeforeCheck = owner.getAi().isInState(AIState.FIGHT);
@@ -312,7 +312,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			return ArrivalCheck.NOT_REACHED;
 		}
 		if (!isIntentCurrent(intent) || stepTracker.number() != expectedStepNo || !stepTracker.hasStep()
-				|| !owner.isSpawned() || owner.isDead() || !started.get() || !owner.canPerformMove()) {
+				|| !owner.isSpawned() || owner.isDead() || !isStarted() || !owner.canPerformMove()) {
 			return ArrivalCheck.STALE;
 		}
 		if (!stepTracker.movedExternally()) {
@@ -371,9 +371,9 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	private boolean startChase() {
 		boolean startedMoving;
 		boolean restarted = false;
-		startedMoving = started.compareAndSet(false, true);
+		startedMoving = setStarted(true);
 		// a walk that is started but has no running step, no retry and no pause waits for nothing: nothing would wake it, so it starts again
-		restarted = !startedMoving && !stepTracker.hasStep() && !retry.isRetryPending() && !pausedForRestriction && !pausedForSkill;
+		restarted = !startedMoving && isStarted() && !stepTracker.hasStep() && !retry.isRetryPending() && !pausedForRestriction && !pausedForSkill;
 		if (startedMoving || restarted) {
 			beginIntent();
 			goal.setDestination(Destination.TARGET_OBJECT);
@@ -424,7 +424,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		if (preparation.intent() < 0) {
 			return;
 		}
-		if (!started.get() || goal.destination() != Destination.TARGET_OBJECT
+		if (!isStarted() || goal.destination() != Destination.TARGET_OBJECT
 				|| !isIntentCurrent(preparation.intent())
 				|| !owner.isSpawned() || owner.isDead() || owner.getAi().getState() != AIState.FIGHT
 				|| !(expectedTarget instanceof Creature target) || owner.getChaseTarget() != expectedTarget
@@ -459,7 +459,10 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		}
 		boolean startedMoving;
 		boolean changedIntent;
-		startedMoving = started.compareAndSet(false, true);
+		startedMoving = setStarted(true);
+		if (!isStarted()) {
+			return false;
+		}
 		if (!startedMoving && !takeOver && goal.destination() != Destination.POINT) {
 			return false;
 		}
@@ -499,7 +502,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			return callInWorkQueue(() -> forcedMoveToPoint(x, y, z));
 		}
 		boolean startedMoving;
-		startedMoving = started.compareAndSet(false, true);
+		startedMoving = setStarted(true);
 		if (startedMoving) {
 			beginIntent();
 			retry.clear();
@@ -526,7 +529,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			return callInWorkQueue(this::moveToNextPoint);
 		}
 		boolean startedMoving;
-		startedMoving = started.compareAndSet(false, true);
+		startedMoving = setStarted(true);
 		if (startedMoving) {
 			beginIntent();
 			retry.clear();
@@ -560,7 +563,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			if (!owner.isSpawned() || owner.isDead()) {
 				return;
 			}
-			if (!started.get()) {
+			if (!isStarted()) {
 				return;
 			}
 			moveToDestination(intentNo);
@@ -574,7 +577,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		if (isMoveLogging()) {
 			AILogger.moveinfo(owner, "moveToDestination destination: " + goal.destination());
 		}
-		if (owner.isDead()) {
+		if (!canStartMove()) {
 			abortMove();
 			return;
 		}
@@ -607,7 +610,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		pausedForRestriction = false;
 		pausedForSkill = false;
 		if (isIntentCurrent(intent)
-				&& started.compareAndSet(false, true)) {
+				&& setStarted(true)) {
 			startedMoving = true;
 			if (useNavigation || isWalkStage()) {
 				// there is no separate start packet: the packet of the first step is the start (also for a walk stage)
@@ -641,7 +644,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	 * the walk waits for the movement evaluation that follows the end of the restriction.
 	 */
 	private void stopForRestriction(long intent) {
-		if (!isIntentCurrent(intent) || !started.get()) {
+		if (!isIntentCurrent(intent) || !isStarted()) {
 			return;
 		}
 		boolean hadStep = stepTracker.hasStep();
@@ -747,7 +750,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		boolean tellArrivedHome;
 		boolean standingStill;
 		if (stepTracker.number() != expectedStepNo || intent != intentNo
-				|| !owner.isSpawned() || owner.isDead() || !started.get()) {
+				|| !owner.isSpawned() || owner.isDead() || !isStarted()) {
 			return;
 		}
 		if (stepTracker.hasStep() && !owner.canPerformMove()) {
@@ -772,13 +775,13 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			}
 		}
 		newStepStarted = stepTracker.hasStep();
-		stopNeeded = hadStep && !newStepStarted && started.get();
+		stopNeeded = hadStep && !newStepStarted && isStarted();
 		MoveSignal signal = giveUpTracker.take();
 		giveUp = signal == MoveSignal.POINT_UNREACHABLE;
 		tellArrivedHome = signal == MoveSignal.ARRIVED_HOME;
 		giveUpTarget = signal == MoveSignal.CHASE_FAILED;
 		// no new step: the walk stands still, so reportStandstill reports its arrival or searches again after one step
-		standingStill = !newStepStarted && !giveUpTarget && !giveUp && !tellArrivedHome && started.get() && !stepTracker.hasStep();
+		standingStill = !newStepStarted && !giveUpTarget && !giveUp && !tellArrivedHome && isStarted() && !stepTracker.hasStep();
 		if (!giveUpTarget && !giveUp && !tellArrivedHome) {
 			if (!newStepStarted && stopNeeded) {
 				queueStopMove(owner);
@@ -818,7 +821,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			return;
 		}
 		boolean stillStanding;
-		stillStanding = started.get() && !stepTracker.hasStep() && !retry.isRetryPending() && !pausedForRestriction && !pausedForSkill;
+		stillStanding = isStarted() && !stepTracker.hasStep() && !retry.isRetryPending() && !pausedForRestriction && !pausedForSkill;
 		if (!stillStanding) {
 			return;
 		}
@@ -843,7 +846,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		Destination goalKind;
 		goalKind = goal.destination();
 		giveUp = giveUpTracker.countStandstillRetryExceedsLimit();
-		if (!giveUp && isIntentCurrent(intent) && started.get() && !stepTracker.hasStep() && !retry.isRetryPending()) {
+		if (!giveUp && isIntentCurrent(intent) && isStarted() && !stepTracker.hasStep() && !retry.isRetryPending()) {
 			retry.recordFailedGoal();
 			retry.schedule(NpcNavigationRetry.RETRY_DELAY_MS);
 		}
@@ -888,7 +891,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		boolean committed = false;
 		long intent;
 		intent = intentNo;
-		if (!stepTracker.hasStep() || !owner.isSpawned() || owner.isDead() || !started.get()) {
+		if (!stepTracker.hasStep() || !owner.isSpawned() || owner.isDead() || !isStarted()) {
 			return;
 		}
 		if (stepTracker.movedExternally()) {
@@ -1419,6 +1422,11 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	}
 
 	@Override
+	public boolean canStartMove() {
+		return super.canStartMove() && owner.getAi().getState() != AIState.DESPAWNED;
+	}
+
+	@Override
 	public void abortMove() {
 		abortMove(false, 0);
 	}
@@ -1448,7 +1456,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		long intent;
 		intent = beginIntent();
 		retry.clear();
-		wasStarted = started.get();
+		wasStarted = isStarted();
 		if (wasStarted) {
 			packets.dropDeferredStop(); // the stop of this abort replaces an earlier deferred one
 			resetMoveState();
@@ -1513,7 +1521,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		packets.flushDeferredStop();
 		movementMask = MovementMask.IMMEDIATE;
 		stepTracker.interruptStep();
-		started.set(false);
+		setStarted(false);
 		pausedForRestriction = false;
 		pausedForSkill = false;
 		timers.cancel(NpcTimer.SKILL_RESUME);
@@ -1560,7 +1568,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	 * Whether the NPC stands on the point it walks to. An NPC that does not walk counts as arrived.
 	 */
 	public boolean isAtWalkPoint() {
-		return !started.get() || isReachedPoint();
+		return !isStarted() || isReachedPoint();
 	}
 
 	public boolean isNextRouteStepChosen() {
@@ -1576,17 +1584,17 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 	@Override
 	public final float getTargetX2() {
-		return started.get() ? targetDestX : owner.getX();
+		return isStarted() ? targetDestX : owner.getX();
 	}
 
 	@Override
 	public final float getTargetY2() {
-		return started.get() ? targetDestY : owner.getY();
+		return isStarted() ? targetDestY : owner.getY();
 	}
 
 	@Override
 	public final float getTargetZ2() {
-		return started.get() ? targetDestZ : owner.getZ();
+		return isStarted() ? targetDestZ : owner.getZ();
 	}
 
 	public boolean isStop() {
@@ -1675,7 +1683,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	 */
 	void endWalkAfterEffect() {
 		packets.rememberStandingAfterEffect();
-		if (!started.get()) {
+		if (!isStarted()) {
 			return;
 		}
 		long intent = intentNo;

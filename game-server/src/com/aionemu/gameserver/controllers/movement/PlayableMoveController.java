@@ -56,7 +56,9 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	public void startMovingToDestination() {
 		updateLastMove();
 		if (owner.canPerformMove() && isControlled()) {
-			started.set(true);
+			setStarted(true);
+			if (!isStarted())
+				return;
 			// anything which stops his movement, like a knockback, unregisters him, and without registering him again every step he would never move
 			PlayerMoveTaskManager.getInstance().addPlayer(owner);
 			if (sendMovePacket) { // send a new direction right away, instead of letting the next scheduled position update send it
@@ -86,7 +88,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	@Override
 	public void moveToDestination() {
 		if (!owner.canPerformMove()) {
-			if (started.compareAndSet(true, false)) {
+			if (setStarted(false)) {
 				setAndSendStopMove(owner);
 				updateLastMove();
 				onMovementStopped();
@@ -156,20 +158,20 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 * @return True while the server walks him to a destination, until something stops him, even after he arrived.
 	 */
 	public boolean isMovingToDestination() {
-		return started.get();
+		return isStarted();
 	}
 
 	/**
 	 * @return True while the server walks him to a destination he has not reached yet.
 	 */
 	public boolean isWalkingToDestination() {
-		return started.get()
+		return isStarted()
 			&& PositionUtil.getDistance(owner.getX(), owner.getY(), owner.getZ(), targetDestX, targetDestY, targetDestZ) >= ARRIVAL_DISTANCE;
 	}
 
 	@Override
 	public void abortMove() {
-		started.set(false);
+		setStarted(false);
 		onMovementStopped();
 		PlayerMoveTaskManager.getInstance().removePlayer(owner);
 		targetDestX = 0;

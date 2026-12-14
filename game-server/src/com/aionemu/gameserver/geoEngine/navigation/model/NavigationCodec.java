@@ -5,7 +5,6 @@ import java.nio.ByteBuffer;
 import java.util.*;
 
 import com.aionemu.gameserver.geoEngine.navigation.LoadedNavigation;
-import com.aionemu.gameserver.geoEngine.scene.DespawnableNode.DespawnableType;
 
 
 public final class NavigationCodec {

@@ -38,11 +38,7 @@ public abstract class HouseObject<T extends PlaceableHouseObject> extends Visibl
 	private PersistentState persistentState = PersistentState.NEW;
 
 	public HouseObject(HouseRegistry registry, int objId, int templateId) {
-		this(registry, objId, templateId, false);
-	}
-
-	public HouseObject(HouseRegistry registry, int objId, int templateId, boolean autoReleaseObjectId) {
-		super(objId, new PlaceableObjectController<T>(), null, DataManager.HOUSING_OBJECT_DATA.getTemplateById(templateId), null, autoReleaseObjectId);
+		super(objId, new PlaceableObjectController<T>(), null, DataManager.HOUSING_OBJECT_DATA.getTemplateById(templateId), null);
 		this.registry = registry;
 		getController().setOwner(this);
 		setKnownlist(new PlayerAwareKnownList(this));

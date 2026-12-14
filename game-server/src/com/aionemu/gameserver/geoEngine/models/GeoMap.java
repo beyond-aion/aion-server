@@ -15,11 +15,8 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
-import com.aionemu.gameserver.geoEngine.scene.DespawnableNode;
-import com.aionemu.gameserver.geoEngine.scene.DespawnableNode.DespawnableType;
-import com.aionemu.gameserver.geoEngine.scene.Geometry;
-import com.aionemu.gameserver.geoEngine.scene.Node;
-import com.aionemu.gameserver.geoEngine.scene.Spatial;
+import com.aionemu.gameserver.geoEngine.navigation.model.DespawnableType;
+import com.aionemu.gameserver.geoEngine.scene.*;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -48,10 +45,10 @@ public class GeoMap extends Node {
 	private Terrain terrain;
 	private final Map<Integer, Node> chunkById = new HashMap<>();
 
-	private final Map<Integer, DespawnableNode> despawnables = new HashMap<>();
-	private final Map<Integer, List<DespawnableNode>> despawnableTownObjects = new HashMap<>();
-	private final Map<Integer, DespawnableNode> despawnableHouseDoors = new HashMap<>();
-	private final Map<Integer, DespawnableNode[]> despawnableDoors = new HashMap<>();
+	private final Map<Integer, PlaceableNode> despawnables = new HashMap<>();
+	private final Map<Integer, List<TownObjectNode>> despawnableTownObjects = new HashMap<>();
+	private final Map<Integer, HouseDoorNode> despawnableHouseDoors = new HashMap<>();
+	private final Map<Integer, DoorNode[]> despawnableDoors = new HashMap<>();
 	private final int mapId;
 
 	public GeoMap(int mapId) {
@@ -65,29 +62,15 @@ public class GeoMap extends Node {
 
 	@Override
 	public int attachChild(Spatial child) {
-		if (child instanceof DespawnableNode desp) {
-			switch (desp.type) {
-				case EVENT: // event object
-					break;
-				case PLACEABLE: // placeable
-					despawnables.put(desp.id, desp);
-					break;
-				case HOUSE: // house
-					break;
-				case HOUSE_DOOR: // house door
-					despawnableHouseDoors.put(desp.id, desp);
-					break;
-				case TOWN_OBJECT: // town object
-					despawnableTownObjects.computeIfAbsent(desp.id, k -> new ArrayList<>()).add(desp);
-					break;
-				case DOOR_STATE1: // normal door state 1 (closed)
-				case DOOR_STATE2: // normal door state 2 (opened)
-					DespawnableNode[] doorStates = despawnableDoors.computeIfAbsent(desp.id, k -> new DespawnableNode[2]);
-					doorStates[desp.type == DespawnableType.DOOR_STATE1 ? 0 : 1] = desp;
-					break;
-				default:
-					throw new IllegalArgumentException(desp.type + " is not implemented");
+		switch (child) {
+			case PlaceableNode placeable -> despawnables.put(placeable.getStaticId(), placeable);
+			case HouseDoorNode houseDoor -> despawnableHouseDoors.put(houseDoor.getHouseAddress(), houseDoor);
+			case TownObjectNode townObject -> despawnableTownObjects.computeIfAbsent(townObject.getTownId(), k -> new ArrayList<>()).add(townObject);
+			case DoorNode door -> {
+				DoorNode[] doorStates = despawnableDoors.computeIfAbsent(door.getStaticId(), k -> new DoorNode[2]);
+				doorStates[door.isOpenState() ? 1 : 0] = door;
 			}
+			default -> {}
 		}
 		getOrCreateChunk(child).attachChild(child);
 		return 0;
@@ -361,14 +344,14 @@ public class GeoMap extends Node {
 	}
 
 	public void spawnPlaceableObject(int instanceId, int staticId) {
-		DespawnableNode node = despawnables.get(staticId);
+		PlaceableNode node = despawnables.get(staticId);
 		if (node != null) {
 			node.setActive(instanceId, true);
 		}
 	}
 
 	public void despawnPlaceableObject(int instanceId, int staticId) {
-		DespawnableNode node = despawnables.get(staticId);
+		PlaceableNode node = despawnables.get(staticId);
 		if (node != null) {
 			node.setActive(instanceId, false);
 		}
@@ -376,21 +359,20 @@ public class GeoMap extends Node {
 
 	public void updateTownToLevel(int townId, int level) {
 		if (despawnableTownObjects.containsKey(townId) && !despawnableTownObjects.get(townId).isEmpty()) {
-			for (DespawnableNode despawnableNode : despawnableTownObjects.get(townId)) {
-				int levelBitMask = 1 << (level - 1);
-				despawnableNode.setActive(1, (despawnableNode.levelBitMask & levelBitMask) != 0);
+			for (TownObjectNode townObjectNode : despawnableTownObjects.get(townId)) {
+				townObjectNode.updateToLevel(level);
 			}
 		}
 	}
 
 	public void setHouseDoorState(int instanceId, int houseAddress, HouseDoorState state) {
-		DespawnableNode houseDoor = despawnableHouseDoors.get(houseAddress);
+		HouseDoorNode houseDoor = despawnableHouseDoors.get(houseAddress);
 		if (houseDoor != null)
 			houseDoor.setActive(instanceId, state != HouseDoorState.OPEN);
 	}
 
 	public void setDoorState(int instanceId, int doorId, boolean open) {
-		DespawnableNode[] doors = despawnableDoors.get(doorId);
+		DoorNode[] doors = despawnableDoors.get(doorId);
 		if (doors == null) {
 			if (GeoDataConfig.MODE == Mode.ON && !getIgnorableDoorIds().contains(doorId))
 				log.warn("No geometry found for door {} in world {}", doorId, mapId);
@@ -412,12 +394,12 @@ public class GeoMap extends Node {
 	 * Clears the despawnable states of a destroyed instance. Town objects are not listed, they always use instance 1 of their map.
 	 */
 	public void removeInstance(int instanceId) {
-		for (DespawnableNode node : despawnables.values())
+		for (ToggleableNode node : despawnables.values())
 			node.setActive(instanceId, false);
-		for (DespawnableNode node : despawnableHouseDoors.values())
+		for (ToggleableNode node : despawnableHouseDoors.values())
 			node.setActive(instanceId, false);
-		for (DespawnableNode[] doors : despawnableDoors.values()) {
-			for (DespawnableNode door : doors) {
+		for (DoorNode[] doors : despawnableDoors.values()) {
+			for (DoorNode door : doors) {
 				if (door != null)
 					door.setActive(instanceId, false);
 			}
@@ -435,16 +417,16 @@ public class GeoMap extends Node {
 		return switch (despawnableType) {
 			case EVENT -> EventService.getInstance().getEventTheme().getId() == id;
 			case PLACEABLE -> {
-				DespawnableNode placeable = despawnables.get(id);
+				ToggleableNode placeable = despawnables.get(id);
 				yield placeable != null && placeable.isActive(instanceId);
 			}
 			case HOUSE_DOOR -> {
-				DespawnableNode houseDoor = despawnableHouseDoors.get(id);
+				ToggleableNode houseDoor = despawnableHouseDoors.get(id);
 				yield houseDoor != null && houseDoor.isActive(instanceId);
 			}
 			case DOOR_STATE1, DOOR_STATE2 -> {
-				DespawnableNode[] doors = despawnableDoors.get(id);
-				DespawnableNode door = doors == null ? null : doors[despawnableType == DespawnableType.DOOR_STATE1 ? 0 : 1];
+				DoorNode[] doors = despawnableDoors.get(id);
+				DoorNode door = doors == null ? null : doors[despawnableType == DespawnableType.DOOR_STATE1 ? 0 : 1];
 				yield door != null && door.isActive(instanceId);
 			}
 			default -> false;
@@ -455,10 +437,10 @@ public class GeoMap extends Node {
 	 * @return The bounds of the door geometry (preferably in closed state) or null if the door has no geometry.
 	 */
 	public BoundingBox getDoorBounds(int doorId) {
-		DespawnableNode[] doors = despawnableDoors.get(doorId);
+		DoorNode[] doors = despawnableDoors.get(doorId);
 		if (doors == null)
 			return null;
-		DespawnableNode door = doors[0] != null ? doors[0] : doors[1];
+		DoorNode door = doors[0] != null ? doors[0] : doors[1];
 		return door != null && door.getWorldBound() instanceof BoundingBox box ? box : null;
 	}
 
