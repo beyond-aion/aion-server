@@ -29,6 +29,7 @@ public class CM_EQUIP_ITEM extends AionClientPacket {
 	protected void runImpl() {
 		final Player activePlayer = getConnection().getActivePlayer();
 
+		activePlayer.getHotspot().cancel();
 		activePlayer.getController().cancelUseItem();
 
 		if (!PlayerRestrictions.canChangeEquip(activePlayer))

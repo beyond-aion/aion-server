@@ -287,6 +287,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onDie(Creature lastAttacker) {
 		Player player = getOwner();
+		player.getHotspot().cancel();
 		player.getController().cancelCurrentSkill(null);
 		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 		setRebirthReviveInfo();
@@ -597,6 +598,35 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void cancelUseItem() {
 		getOwner().getObserveController().abortItemUseObservers(); // each observer knows its item and cancels its own task, message and animation
+	}
+
+	/**
+	 * Ends whatever the player is busy with before an action of his own: the skill cast, item use, gathering or crafting and the map teleport cast.
+	 */
+	public void cancelAllActions() {
+		cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the item use, gathering or crafting and the map teleport cast after the player's target changed, unless the server lets them survive a
+	 * target change. Skill casts keep running.
+	 */
+	public void cancelActionsOnTargetChange() {
+		if (!CustomConfig.CANCEL_ITEM_USE_ON_TARGET_CHANGE)
+			return;
+		if (getOwner().isCastingItemSkill())
+			cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	private void cancelActionsExceptSkill() {
+		Player player = getOwner();
+		cancelUseItem();
+		var interactionTask = player.getInteractionTask();
+		if (interactionTask != null)
+			interactionTask.abort();
+		player.getHotspot().cancel();
 	}
 
 	@Override

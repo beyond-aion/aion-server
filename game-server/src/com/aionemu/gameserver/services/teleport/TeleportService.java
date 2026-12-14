@@ -28,6 +28,7 @@ import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
+import com.aionemu.gameserver.model.templates.hotspot.HotspotTemplate;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.portal.InstanceExit;
 import com.aionemu.gameserver.model.templates.portal.PortalLoc;
@@ -177,18 +178,29 @@ public class TeleportService {
 		else {
 			// the player stays in the world until the client confirms the animation; dying in the meantime cancels the teleport
 			PacketSendUtility.sendPacket(player, new SM_TELEPORT_LOC(worldId, instanceId, x, y, z, h, animation));
-			// task will be triggered from CM_TELEPORT_ANIMATION_DONE
-			PendingTeleport teleportTask = new PendingTeleport(spawnTask);
-			player.getController().addTask(TaskId.TELEPORT, teleportTask);
-			// stricter than retail: prevents a client to keep the teleport in reserve and use it later, for example to leave a fight.
-			ThreadPoolManager.getInstance().schedule(() -> {
-				if (player.getController().removeTask(TaskId.TELEPORT, teleportTask) && !teleportTask.isDone())
-					teleportTask.run();
-			}, CONFIRMATION_TIMEOUT_MILLIS);
+			// The timeout prevents a player from keeping the teleport in reserve until a fight.
+			scheduleTeleport(spawnTask, CONFIRMATION_TIMEOUT_MILLIS);
 		}
 	}
 
+	static void scheduleHotspotTeleport(Player player, HotspotTemplate hotspot) {
+		player.unblockQuitting();
+		scheduleTeleport(new SpawnTask(player, hotspot.getWorldId(), player.getInstanceId(), hotspot.getX(), hotspot.getY(), hotspot.getZ(),
+			player.getHeading(), TeleportAnimation.NONE, null), 600);
+	}
+
+	private static void scheduleTeleport(SpawnTask spawnTask, long delayMillis) {
+		Player player = spawnTask.player();
+		PendingTeleport teleportTask = new PendingTeleport(spawnTask);
+		player.getController().addTask(TaskId.TELEPORT, teleportTask);
+		ThreadPoolManager.getInstance().schedule(() -> {
+			if (player.getController().removeTask(TaskId.TELEPORT, teleportTask) && !teleportTask.isDone())
+				teleportTask.run();
+		}, delayMillis);
+	}
+
 	private static void abortPlayerActions(Player player) {
+		player.getHotspot().cancel();
 		if (DuelService.getInstance().isDueling(player))
 			DuelService.getInstance().loseDuel(player);
 		if (player.hasStore())
@@ -467,9 +479,13 @@ public class TeleportService {
 	}
 
 	private static boolean canChangeChannelNow(Player player, WorldMap map) {
+		return map.getInstanceCount() > 1 && canRelocateOnMap(player);
+	}
+
+	static boolean canRelocateOnMap(Player player) {
 		if (player.isDead() || !player.isSpawned() || player.hasStore() || player.isTrading() || player.isLooting())
 			return false;
-		// retail does not check combat, but then a forged packet would let players escape a fight
+		// Block attempts to escape a fight by sending the request directly.
 		if (player.getController().isInCombat())
 			return false;
 		if (player.isFlying() || player.isUsingFlightTransporterOrWindstream() || player.isInPlayerMode(PlayerMode.RIDE))
@@ -478,7 +494,7 @@ public class TeleportService {
 			return false;
 		if ((player.getMoveController().getMovementMask() & MovementMask.VEHICLE) != 0 || player.getController().hasTask(TaskId.TELEPORT))
 			return false;
-		if (map.getInstanceCount() <= 1 || player.getInteractionTask() != null) // gathering or crafting
+		if (player.getInteractionTask() != null) // gathering or crafting
 			return false;
 		return GeoDataConfig.MODE != Mode.ON || !Float.isNaN(GeoService.getInstance().getZ(player, player.getZ() + 0.3f, player.getZ() - 0.3f));
 	}
@@ -535,12 +551,13 @@ public class TeleportService {
 	 */
 	public static void executePendingTeleport(Player player) {
 		Future<?> task = player.getController().getTask(TaskId.TELEPORT);
-		if (task instanceof PendingTeleport pending && player.getController().removeTask(TaskId.TELEPORT, task) && !task.isDone())
+		if (task instanceof PendingTeleport pending && pending.spawnTask.animation() != TeleportAnimation.NONE
+			&& player.getController().removeTask(TaskId.TELEPORT, task) && !task.isDone())
 			pending.run();
 	}
 
 	/**
-	 * Cancels a scheduled teleport (PvPZone, PlayerReviveService) or one that still waits for the client's confirmation.
+	 * Cancels a scheduled teleport, including a paid hotspot move or one still waiting for client confirmation.
 	 * 
 	 * @return The destination of the removed teleport, or null if none was pending, the player died, or the target instance is gone.
 	 */

@@ -30,7 +30,7 @@ public class HotspotTemplate {
 	protected float z;
 
 	@XmlAttribute(name = "race")
-	protected Race race;
+	protected Race race = Race.PC_ALL;
 
 	@XmlAttribute(name = "price")
 	protected long price;

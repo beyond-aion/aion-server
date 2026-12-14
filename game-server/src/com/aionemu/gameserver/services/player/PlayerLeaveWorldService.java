@@ -51,6 +51,7 @@ public class PlayerLeaveWorldService {
 	 * will not be rescheduled.
 	 */
 	public static void registerLeaveWorld(Player player) {
+		player.getHotspot().cancel();
 		leaveWorldTaskByPlayer.computeIfAbsent(player, LeaveWorldTask::new).schedule();
 	}
 
@@ -77,6 +78,7 @@ public class PlayerLeaveWorldService {
 		AionConnection con = player.getClientConnection();
 		player.setClientConnection(null); // this sets the player semi-offline, PacketSendUtility will not send packets anymore
 
+		player.getHotspot().cancel();
 		WorldPosition pos = player.getPosition();
 		if (pos == null || pos.getMapRegion() == null) { // ensure safe logout
 			log.warn("{} had invalid position: {} so he was reset to bind point", player, pos);

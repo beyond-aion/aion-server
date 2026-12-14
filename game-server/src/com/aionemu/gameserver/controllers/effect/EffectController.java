@@ -737,6 +737,7 @@ public class EffectController {
 			if ((state.getId() & AbnormalState.CANCEL_ITEM_USE.getId()) != 0) {
 				if (player.isProtectionActive())
 					player.getController().stopProtectionActiveTask();
+				player.getHotspot().cancel();
 				var interactionTask = player.getInteractionTask();
 				if (interactionTask != null)
 					interactionTask.abort();

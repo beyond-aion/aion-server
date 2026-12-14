@@ -71,6 +71,7 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 			return;
 		if (owner.isProtectionActive())
 			owner.getController().stopProtectionActiveTask();
+		owner.getHotspot().cancel();
 		owner.getController().cancelUseItem();
 		var interactionTask = owner.getInteractionTask();
 		if (interactionTask != null)
