@@ -12,21 +12,23 @@ import com.aionemu.gameserver.world.World;
  */
 public class CM_CHAT_PLAYER_INFO extends AionClientPacket {
 
-	private String playerName;
+	private String targetName;
 
 	@Override
 	protected void readImpl() {
-		playerName = readS();
+		targetName = readS();
 	}
 
 	@Override
 	protected void runImpl() {
-		Player target = World.getInstance().getPlayer(ChatUtil.getRealCharName(playerName));
-		if (target == null) {
-			sendPacket(SM_SYSTEM_MESSAGE.STR_NO_SUCH_USER(playerName));
+		if (targetName.isEmpty() || targetName.length() > 25)
 			return;
-		}
-		if (!getConnection().getActivePlayer().getKnownList().knows(target))
+		Player target = World.getInstance().getPlayer(ChatUtil.getRealCharName(targetName));
+		if (target == null)
+			sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_ASK_PCINFO_LOGOFF());
+		else if (target.getRace() != getConnection().getActivePlayer().getRace())
+			sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_ASK_PCINFO_OTHER_RACE());
+		else
 			sendPacket(new SM_CHAT_WINDOW(target, false));
 	}
 }

@@ -9,37 +9,30 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  */
 public class SM_GROUP_DATA_EXCHANGE extends AionServerPacket {
 
-	private final ClientBroadcastType type;
-	private final int tag;
-	private final byte[] data;
+	private final ClientBroadcastType broadcastType;
+	private final byte teamTag;
+	private final byte[] payload;
 
-	/**
-	 * @param tag
-	 *          the client's own tag of team data, passed on unchanged
-	 */
-	public SM_GROUP_DATA_EXCHANGE(int tag, byte[] data) {
-		this(ClientBroadcastType.TEAM, tag, data);
+	// Forward unknown team tags unchanged.
+	public SM_GROUP_DATA_EXCHANGE(byte teamTag, byte[] payload) {
+		this.broadcastType = ClientBroadcastType.TEAM;
+		this.teamTag = teamTag;
+		this.payload = payload;
 	}
 
-	/**
-	 * House data, which always goes out as {@link ClientBroadcastType#HOUSE}, whichever house type it was sent as.
-	 */
-	public SM_GROUP_DATA_EXCHANGE(byte[] data) {
-		this(ClientBroadcastType.HOUSE, 0, data);
-	}
-
-	private SM_GROUP_DATA_EXCHANGE(ClientBroadcastType type, int tag, byte[] data) {
-		this.type = type;
-		this.tag = tag;
-		this.data = data;
+	// All house broadcasts use HOUSE on the receiving client.
+	public SM_GROUP_DATA_EXCHANGE(byte[] payload) {
+		this.broadcastType = ClientBroadcastType.HOUSE;
+		this.teamTag = 0;
+		this.payload = payload;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		writeC(type.getId());
-		if (type == ClientBroadcastType.TEAM)
-			writeC(tag);
-		writeD(data.length);
-		writeB(data);
+		writeC(broadcastType.getId());
+		if (broadcastType == ClientBroadcastType.TEAM)
+			writeC(teamTag);
+		writeD(payload.length);
+		writeB(payload);
 	}
 }

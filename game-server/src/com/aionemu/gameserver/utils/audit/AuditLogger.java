@@ -18,6 +18,12 @@ public class AuditLogger {
 
 	private static final Logger log = LoggerFactory.getLogger("AUDIT_LOG");
 
+	// Reporting a player must never punish the reporter.
+	public static void logPlayerReport(Player reporter, Player target) {
+		if (LoggingConfig.LOG_AUDIT)
+			log.info("{} reported player {} ({})", reporter, sanitize(target.getName()), target.getObjectId());
+	}
+
 	/**
 	 * Replaces control characters so a client cannot forge log lines
 	 */
