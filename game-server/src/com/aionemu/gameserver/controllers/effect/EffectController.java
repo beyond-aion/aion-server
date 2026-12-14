@@ -16,6 +16,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABNORMAL_EFFECT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.skillengine.effect.*;
 import com.aionemu.gameserver.skillengine.model.*;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -734,11 +735,26 @@ public class EffectController {
 		notifyNpcMovementRestrictionChanged(state);
 
 		// TODO move to observer?
-		// if player is sitting when setting certain abnormal states, he is forcefully made to stand up
-		if (owner instanceof Player && owner.isInState(CreatureState.RESTING)) {
-			if (isInAnyAbnormalState(AbnormalState.AUTOMATICALLY_STANDUP)) {
-				owner.unsetState(CreatureState.RESTING);
-				PacketSendUtility.broadcastPacket((Player) owner, new SM_EMOTION(owner, EmotionType.STAND), true);
+		if (owner instanceof Player player) {
+			// if player is sitting when setting certain abnormal states, he is forcefully made to stand up. The looting, chair and dead states share the
+			// resting bit without being a rest, and unsetting it there would leave him in a state neither he nor his client can make sense of
+			boolean isResting = player.isInState(CreatureState.RESTING) && !player.isInState(CreatureState.FLYING)
+				&& !player.isInState(CreatureState.FLOATING_CORPSE);
+			if (isResting && isInAnyAbnormalState(AbnormalState.AUTOMATICALLY_STANDUP)) {
+				player.unsetState(CreatureState.RESTING);
+				PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.STAND), true);
+			}
+			if ((state.getId() & AbnormalState.CANT_GLIDE.getId()) != 0)
+				player.getFlyController().stopGlidingByServer();
+			// the states which interrupt an item use leave him no control over himself, so the rest of what he was busy with ends as well
+			if ((state.getId() & AbnormalState.CANCEL_ITEM_USE.getId()) != 0) {
+				if (player.isProtectionActive())
+					player.getController().stopProtectionActiveTask();
+				var interactionTask = player.getInteractionTask();
+				if (interactionTask != null)
+					interactionTask.abort();
+				if (player.isLooting())
+					DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
 			}
 		}
 	}
@@ -775,7 +791,7 @@ public class EffectController {
 		if (!(owner instanceof Npc npc))
 			return;
 		boolean movement = (state.getId() & AbnormalState.CANT_MOVE_STATE.getId()) != 0;
-		if (!movement && (state.getId() & AbnormalState.CANT_ATTACK_STATE.getId()) == 0)
+		if (!movement && (state.getId() & npc.getCantAttackState().getId()) == 0)
 			return;
 		// The combat decision is restarted in any case: one that came due in the pause was held back. A dead or despawned NPC is safe here: its timers are
 		// cancelled at death and despawn, and the movement and combat re-evaluations check the life state themselves.
@@ -861,8 +877,8 @@ public class EffectController {
 		} finally {
 			lock.unlockWrite(stamp);
 		}
-		if ((removedStates & AbnormalState.CANT_ATTACK_STATE.getId()) != 0 && !isInAnyAbnormalStateOrPending(AbnormalState.CANT_ATTACK_STATE)
-			&& owner instanceof Npc npc && npc.getAi() instanceof NpcAI npcAi)
+		if (owner instanceof Npc npc && npc.getAi() instanceof NpcAI npcAi && (removedStates & npc.getCantAttackState().getId()) != 0
+			&& !isInAnyAbnormalStateOrPending(npc.getCantAttackState()))
 			npcAi.onCantAttackStateReleased();
 	}
 

@@ -53,6 +53,11 @@ public class MovementMask {
 	 */
 	public static final byte PATH_FLY = (byte) (MOVE | ARC); // 130
 
+	/**
+	 * A position with a movement vector which clients integrate as a ballistic curve, the one combination that makes them animate a drop rather than
+	 * walk the creature to a point.
+	 */
+	public static final byte ARC_MOVE = (byte) (MOVE | HAS_DATA | ARC); // 194
 
 	/** The NPC turns on the spot first, then moves (adds 300 ms). */
 	public static final byte NPC_TURN = (byte) 0x02; // 2

@@ -13,9 +13,9 @@ public final class NpcFearState extends NpcState {
 		return AIState.FEAR;
 	}
 
+	/** The fear effect issues the next step as this one arrives, stopping here would halt the NPC between two steps. */
 	@Override
 	public void onTargetReached(NpcAI ai) {
-		ai.getOwner().getMoveController().abortMove();
 	}
 
 	@Override
@@ -24,6 +24,6 @@ public final class NpcFearState extends NpcState {
 
 	@Override
 	public boolean isDestinationReached(NpcAI ai) {
-		return ai.getOwner().getMoveController().isAtWalkPoint();
+		return ai.getOwner().getMoveController().isReachedPoint();
 	}
 }

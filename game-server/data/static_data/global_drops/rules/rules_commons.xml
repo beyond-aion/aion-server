@@ -22,8 +22,8 @@
 			<gd_race race="UNDEAD" />
 		</gd_races>
 		<gd_items>
-			<!-- Level 1 -->
-			<gd_item id="182400001" min_count="5" max_count="25" /><!-- Kinah -->
+			<!-- Level 1 (omitting min_count/max_count uses the dynamic Kinah formula based on NPC level, rank and rating) -->
+			<gd_item id="182400001" /><!-- Kinah -->
 		</gd_items>
 	</gd_rule>
 	<!-- Buff Food -->
@@ -1141,6 +1141,15 @@
 		</gd_npcs>
 		<gd_items>
 			<gd_item id="188950019" /><!-- Special Courier Pass (Mythic/Lv.61-65) -->
+		</gd_items>
+	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Box" chance="100">
+		<gd_npcs>
+			<gd_npc npc_id="832865" /><!-- abyss treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053450" /><!-- Abyss Fortress Box -->
 		</gd_items>
 	</gd_rule>
 </global_rules>

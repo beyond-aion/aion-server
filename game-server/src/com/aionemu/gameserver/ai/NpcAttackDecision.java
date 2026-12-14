@@ -100,7 +100,7 @@ final class NpcAttackDecision {
 			return false; // the deferred target change decides first and requests the next decision itself
 		if (!isFighting())
 			return false;
-		if (ai.getOwner().getEffectController().isInAnyAbnormalStateOrPending(AbnormalState.CANT_ATTACK_STATE))
+		if (ai.getOwner().getEffectController().isInAnyAbnormalStateOrPending(ai.getOwner().getCantAttackState()))
 			return false; // the effect's end callback requests a fresh decision after all overlapping restrictions end
 		if (workQueue().isPending(NpcTimer.RESTRICTION_RECOVERY))
 			return false; // the pause after a restriction ended; its timer requests the next decision

@@ -22,6 +22,7 @@ import com.aionemu.gameserver.geoEngine.scene.Node;
 import com.aionemu.gameserver.geoEngine.scene.Spatial;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.services.event.EventService;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.RegionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
 
@@ -210,6 +211,24 @@ public class GeoMap extends Node {
 		return closestCollision == null ? null : closestCollision.getContactPoint();
 	}
 
+	/**
+	 * @return The upward unit normal of the surface whose z {@link #getZ(float, float, float, float, int)} returns for the same arguments, or null if
+	 *         there is none.
+	 */
+	public Vector3f getSurfaceNormal(float x, float y, float zMax, float zMin, int instanceId) {
+		if (zMax < zMin)
+			return null;
+		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
+		results.setCollectSurfaceNormals(true);
+		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
+		r.setLimit(zMax - zMin);
+		collideWith(r, results);
+		if (terrain != null)
+			terrain.collideAtOrigin(r, results);
+		CollisionResult closestCollision = results.getClosestCollision();
+		return closestCollision == null ? null : closestCollision.getSurfaceNormal();
+	}
+
 	public Vector3f getClosestCollision(float x, float y, float z, float targetX, float targetY, float targetZ, boolean atNearGroundZ, int instanceId,
 		byte intentions, IgnoreProperties ignoreProperties) {
 		Vector3f origin = new Vector3f(x, y, z + COLLISION_CHECK_Z_OFFSET);
@@ -296,19 +315,23 @@ public class GeoMap extends Node {
 		return results;
 	}
 
-	public boolean canSee(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, IgnoreProperties ignoreProperties) {
+	public boolean hasCollision(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, byte intentions,
+		IgnoreProperties ignoreProperties) {
 		Vector3f origin = new Vector3f(x, y, z);
 		Vector3f target = new Vector3f(targetX, targetY, targetZ);
-		float distance = origin.distance(target);
-		if (distance > 80f)
-			return false;
+		float limit = origin.distance(target);
 		target.subtractLocal(origin).normalizeLocal(); // convert to direction vector
-		Ray ray = new Ray(origin, target);
-		ray.setLimit(distance);
-		if (terrain != null && terrain.collide(ray, targetX, targetY, null))
-			return false;
-		CollisionResults results = new CollisionResults(CollisionIntention.CANT_SEE_COLLISIONS.getId(), instanceId, true, ignoreProperties);
-		return collideWith(ray, results) == 0;
+		Ray r = new Ray(origin, target);
+		r.setLimit(limit);
+		if (terrain != null && terrain.collide(r, targetX, targetY, null))
+			return true;
+		CollisionResults results = new CollisionResults(intentions, instanceId, true, ignoreProperties);
+		return collideWith(r, results) != 0;
+	}
+
+	public boolean canSee(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, IgnoreProperties ignoreProperties) {
+		return PositionUtil.isInRange(x, y, z, targetX, targetY, targetZ, 80)
+			&& !hasCollision(x, y, z, targetX, targetY, targetZ, instanceId, CollisionIntention.CANT_SEE_COLLISIONS.getId(), ignoreProperties);
 	}
 
 	/**

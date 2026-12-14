@@ -60,8 +60,7 @@ public class AttackEventHandler {
 	}
 
 	private static boolean allowsFight(NpcAI npcAI) {
-		return npcAI.getState() != AIState.FEAR && npcAI.getState() != AIState.FLEE && !npcAI.getOwner().getEffectController().isAbnormalSetOrPending(AbnormalState.FEAR)
-			&& npcAI.getState() != AIState.CONFUSE && !npcAI.getOwner().getEffectController().isAbnormalSetOrPending(AbnormalState.CONFUSE);
+		return npcAI.getState() != AIState.FEAR && npcAI.getState() != AIState.FLEE && !npcAI.getOwner().getEffectController().isAbnormalSetOrPending(AbnormalState.FEAR);
 	}
 
 	/**
@@ -124,7 +123,7 @@ public class AttackEventHandler {
 	}
 
 	public static void onAttackComplete(NpcAI npcAI) {
-		if (npcAI.isInState(AIState.FEAR) || npcAI.isInState(AIState.CONFUSE))
+		if (npcAI.isInState(AIState.FEAR))
 			return;
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, AiLogCategory.ATTACK, "onAttackComplete: " + npcAI.getOwner().getGameStats().getLastAttackTimeDelta());

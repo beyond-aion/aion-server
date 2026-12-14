@@ -41,7 +41,6 @@ public class StumbleEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.STUMBLE);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
 		}
 	}

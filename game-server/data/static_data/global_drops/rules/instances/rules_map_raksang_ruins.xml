@@ -77,4 +77,74 @@
 			<gd_item id="125004220" /><!-- Nasto Legionnaire's Chain Combat Helmet -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Key" chance="100">
+		<gd_maps>
+			<gd_map map_id="300610000" /><!-- Raksang Ruins -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701369" /><!-- sealed key box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188100028" /><!-- Corridor Key Piece -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Key" chance="100">
+		<gd_maps>
+			<gd_map map_id="300610000" /><!-- Raksang Ruins -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701370" /><!-- sealed key box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188100029" /><!-- Fear Key Piece -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Key" chance="100">
+		<gd_maps>
+			<gd_map map_id="300610000" /><!-- Raksang Ruins -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701371" /><!-- sealed key box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188100030" /><!-- Fire Key Piece -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Headband (Unique)" chance="10">
+		<gd_maps>
+			<gd_map map_id="300610000" /><!-- Raksang Ruins -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701372" /><!-- ancient drakan's treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125002604" /><!-- Raksha Legionary's Headband -->
+			<gd_item id="125002605" /><!-- Raksha Legionary's Hat -->
+			<gd_item id="125002606" /><!-- Raksha Legionary's Chain Hood -->
+			<gd_item id="125002607" /><!-- Raksha Legionary's Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Guestbloom (Unique)" chance="5">
+		<gd_maps>
+			<gd_map map_id="300610000" /><!-- Raksang Ruins -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701372" /><!-- ancient drakan's treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="170195108" /><!-- Raksha Legionary's Guestbloom -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Bombs" chance="100">
+		<gd_maps>
+			<gd_map map_id="300610000" /><!-- Raksang Ruins -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702694" /><!-- supplies box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000342" min_count="20" /><!-- Improved Life Drain Bomb -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

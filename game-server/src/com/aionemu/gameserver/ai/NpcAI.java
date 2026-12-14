@@ -929,7 +929,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	 * Creates or claims the current skill state for this exact cast instance before it is published as casting.
 	 */
 	public synchronized NpcUseSkillState registerSkillUse(Skill skill, int skillId) {
-		if (combatTeardown || getOwner().getEffectController().isInAnyAbnormalStateOrPending(AbnormalState.CANT_ATTACK_STATE))
+		if (combatTeardown || getOwner().getEffectController().isInAnyAbnormalStateOrPending(getOwner().getCantAttackState()))
 			return null;
 		if (!isUsingSkill()) {
 			beginSkillUse(skillId);
@@ -1012,7 +1012,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	}
 
 	public void requestCombatAction() {
-		if (combatLifecycleActive && !getOwner().getEffectController().isInAnyAbnormalState(AbnormalState.CANT_ATTACK_STATE))
+		if (combatLifecycleActive && !getOwner().getEffectController().isInAnyAbnormalState(getOwner().getCantAttackState()))
 			attackDecision.request();
 	}
 
@@ -1020,7 +1020,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	 * Requests a combat decision at the given time at the earliest, for example 100 ms after a refused skill.
 	 */
 	public void requestCombatActionNotBefore(long time) {
-		if (combatLifecycleActive && !getOwner().getEffectController().isInAnyAbnormalState(AbnormalState.CANT_ATTACK_STATE))
+		if (combatLifecycleActive && !getOwner().getEffectController().isInAnyAbnormalState(getOwner().getCantAttackState()))
 			attackDecision.requestNotBefore(time);
 	}
 
@@ -1117,9 +1117,10 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	}
 
 	/**
-	 * Crowd control runs in the NPC's work queue: immediately when the work queue is free, otherwise right after the action that is running.
+	 * Fear interrupts the NPC's fight. It runs in the work queue: immediately when the work queue is free, otherwise right after the action that is running.
+	 * Confusion does not reach the NPC's AI at all, a confused NPC keeps fighting.
 	 */
-	public void interruptForCrowdControl(Creature effector) {
+	public void interruptForFear(Creature effector) {
 		getWorkQueue().run(() -> {
 			if (combatTeardown)
 				return;
@@ -1127,10 +1128,9 @@ public abstract class NpcAI extends AITemplate<Npc> {
 			synchronized (this) {
 				if (combatTeardown)
 					return;
-				AIState activeRestriction = effects.isUnderFear() ? AIState.FEAR : effects.isConfused() ? AIState.CONFUSE : null;
-				if (activeRestriction == null)
-					return; // fear and confusion both ended before this action ran: nothing to interrupt
-				if (!setStateIfNot(activeRestriction))
+				if (!effects.isUnderFear())
+					return; // the fear ended before this action ran: nothing to interrupt
+				if (!setStateIfNot(AIState.FEAR))
 					return;
 			}
 			cancelCombatActions();
@@ -1140,10 +1140,10 @@ public abstract class NpcAI extends AITemplate<Npc> {
 	}
 
 	/**
-	 * Re-evaluates fear/confuse ownership after an effect itself has been released. Runs in the work queue as one ordered action; the caller decides about
+	 * Re-evaluates fear ownership after the fear effect itself has been released. Runs in the work queue as one ordered action; the caller decides about
 	 * the position packet itself.
 	 */
-	public void onFearOrConfuseEffectEnded() {
+	public void onFearEnded() {
 		getWorkQueue().run(() -> {
 			EffectController effects = getOwner().getEffectController();
 			synchronized (this) {
@@ -1153,17 +1153,13 @@ public abstract class NpcAI extends AITemplate<Npc> {
 					setStateIfNot(AIState.FEAR);
 					return;
 				}
-				if (effects.isConfused()) {
-					setStateIfNot(AIState.CONFUSE);
-					return;
-				}
-				if (getState() != AIState.FEAR && getState() != AIState.CONFUSE || !setStateIfNot(AIState.IDLE))
+				if (getState() != AIState.FEAR || !setStateIfNot(AIState.IDLE))
 					return;
 			}
 			getOwner().getMoveController().abortMove();
 			boolean restricted;
 			synchronized (this) {
-				restricted = effects.isUnderFear() || effects.isConfused() || combatTeardown || getState() != AIState.IDLE;
+				restricted = effects.isUnderFear() || combatTeardown || getState() != AIState.IDLE;
 			}
 			if (!restricted)
 				onCreatureEvent(AIEventType.ATTACK, getOwner());

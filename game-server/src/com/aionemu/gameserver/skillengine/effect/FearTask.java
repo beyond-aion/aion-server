@@ -1,53 +1,42 @@
 package com.aionemu.gameserver.skillengine.effect;
 
-import com.aionemu.gameserver.ai.AIState;
-import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
-import com.aionemu.gameserver.skillengine.model.Effect;
-import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
-import com.aionemu.gameserver.world.geo.GeoService;
 
-record FearTask(Effect effect, Creature effector, Creature effected) implements Runnable {
-	//The flee point is farther than the target travels per tick (1 sec):
-	//the target never reaches it between ticks and keeps running smoothly.
-	private static final float FLEE_SECONDS = 2.5f;
+final class FearTask extends ForcedMovementTask {
 
-	@Override
-	public void run() {
-		NpcAI npcAI = effected instanceof Npc npc && npc.getAi() instanceof NpcAI ai ? ai : null;
-		if (npcAI != null)
-			ThreadPoolManager.getInstance().execute(() -> npcAI.getWorkQueue().run(() -> tick(npcAI)));
-		else
-			tick(null);
+	/** Maximum heading deviation from the direct escape route, in heading units (3° each), one entry per attempt. */
+	private static final byte[] PLAYER_HEADING_DEVIATIONS = { 6, 6, 6, 6 };
+	/** Npcs try harder to get away, so their deviation cone widens with each attempt. */
+	private static final byte[] NPC_HEADING_DEVIATIONS = { 6, 17, 28, 38, 49 };
+	/** No step is taken while the target is farther away from the source of its fear than this. */
+	private static final int LEASH_DISTANCE = 100;
+	/** Closer than this the direction away from the source is undefined, and the target runs where the source faces. */
+	private static final float MIN_ESCAPE_DISTANCE = 0.05f;
+
+	private final Creature effector;
+
+	FearTask(Creature effector, Creature effected) {
+		super(effected);
+		this.effector = effector;
 	}
 
-	private void tick(NpcAI npcAI) {
-		if (effect.isEnding())
-			return;
-		if (npcAI == null && (!effected.isSpawned() || effected.isDead() || !effected.canPerformMove()))
-			return;
-		if (npcAI != null && !npcAI.isInState(AIState.FEAR))
-			return;
-		if (effected.getEffectController().isUnderFear() && PositionUtil.isInRange(effected, effector, 40)) {
-			float angle = PositionUtil.calculateAngleFrom(effector, effected);
-			float maxDistance = effected.getGameStats().getMovementSpeedFloat() * FLEE_SECONDS;
-			Vector3f closestCollision = GeoService.getInstance().findMovementCollision(effected, angle, maxDistance);
-			if (effected instanceof Npc npc) {
-				if (effect.isEnding())
-					return;
-				npc.getMoveController().moveToPoint(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ());
-			} else {
-				byte moveAwayHeading = PositionUtil.convertAngleToHeading(angle);
-				effected.getMoveController().setNewDirection(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ(), moveAwayHeading);
-				effected.getMoveController().startMovingToDestination();
-				// every fear step tells the NPCs where the player or summon is (once per second).
-				effected.updateKnownlist();
-				CreatureMoveNotifier.notifyMove(effected);
-			}
-		}
+	@Override
+	protected boolean isInControl() {
+		return effected.getEffectController().isUnderFear();
+	}
+
+	@Override
+	protected boolean act() {
+		if (!PositionUtil.isInRangeLimited(effected, effector, 0, LEASH_DISTANCE))
+			return false;
+		return step(getEscapeHeading(), effected instanceof Npc ? NPC_HEADING_DEVIATIONS : PLAYER_HEADING_DEVIATIONS);
+	}
+
+	private byte getEscapeHeading() {
+		if (Math.abs(effected.getX() - effector.getX()) < MIN_ESCAPE_DISTANCE && Math.abs(effected.getY() - effector.getY()) < MIN_ESCAPE_DISTANCE)
+			return effector.getHeading();
+		return PositionUtil.convertAngleToHeading(PositionUtil.calculateAngleFrom(effector, effected));
 	}
 }

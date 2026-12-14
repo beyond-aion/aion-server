@@ -80,7 +80,6 @@ public abstract class NpcState {
 			case FIGHT -> new NpcAttackState();
 			case FEAR -> new NpcFearState();
 			case FLEE -> throw new IllegalArgumentException("the flight from a flying target needs its target and deadline, see FleeFromTarget.start");
-			case CONFUSE -> new NpcConfuseState();
 			case FOLLOWING -> new NpcFollowState();
 			case WALKING -> new NpcWayPointWalkState();
 			case FORCED_WALKING -> new NpcPointWalkState();

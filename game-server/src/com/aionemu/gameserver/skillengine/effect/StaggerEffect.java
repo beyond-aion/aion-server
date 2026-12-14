@@ -40,7 +40,6 @@ public class StaggerEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.STAGGER);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
 		}
 	}

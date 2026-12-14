@@ -46,7 +46,6 @@ public class SpinEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.SPIN);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getMoveController().abortMove();
 		}
 	}

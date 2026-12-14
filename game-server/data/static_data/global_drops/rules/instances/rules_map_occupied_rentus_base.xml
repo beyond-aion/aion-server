@@ -174,4 +174,70 @@
 			<gd_item id="185000229" /><!-- Rentus Supplies Storage Box Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Equipment Box" chance="25" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="833048" /><!-- rentus quality supplies storage box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053702" /><!-- Vasharti's Equipment Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Supply Box" chance="25" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="833048" /><!-- rentus quality supplies storage box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053706" /><!-- Rentus Base Supplies -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Stigma Bundle" chance="25">
+		<gd_maps>
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="833048" /><!-- rentus quality supplies storage box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053783" /><!-- Stigma Sack -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessoire (Epic)" chance="35">
+		<gd_maps>
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="833048" /><!-- rentus quality supplies storage box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125004267" /><!-- Vasharti Legionnaire's Plate Helmet -->
+			<gd_item id="125004268" /><!-- Vasharti Legionnaire's Magic Chain Helm -->
+			<gd_item id="125004269" /><!-- Vasharti Legionnaire's Magic Chain Helm -->
+			<gd_item id="125004270" /><!-- Vasharti Legionnaire's Magic Hat -->
+			<gd_item id="125004271" /><!-- Vasharti Legionnaire's Magic Hat -->
+			<gd_item id="125004272" /><!-- Vasharti Legionnaire's Cloth Hat -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Epic)" chance="35">
+		<gd_maps>
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="236705" /><!-- kuhara's treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="113101703" /><!-- Vasharti Legionnaire's Leggings -->
+			<gd_item id="113301838" /><!-- Vasharti Legionnaire's Legguards -->
+			<gd_item id="113301839" /><!-- Vasharti Legionnaire's Magic Legguards -->
+			<gd_item id="113501775" /><!-- Vasharti Legionnaire's Chausses -->
+			<gd_item id="113501776" /><!-- Vasharti Legionnaire's Magic Chausses -->
+			<gd_item id="113601610" /><!-- Vasharti Legionnaire's Greaves -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

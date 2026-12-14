@@ -40,7 +40,6 @@ public class RootEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.ROOT);
 		// PacketSendUtility.broadcastPacketAndReceive(effected, new SM_POSITION(effected));
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getMoveController().abortMove();
 		}
 

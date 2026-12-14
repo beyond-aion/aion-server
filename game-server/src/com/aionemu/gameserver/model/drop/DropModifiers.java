@@ -4,19 +4,10 @@ import com.aionemu.gameserver.model.Race;
 
 public class DropModifiers {
 
-	private boolean isDropNpcChest;
 	private Race dropRace;
 	private float boostDropRate;
 	private Float reductionDropRate;
 	private Integer maxDropsPerGroup;
-
-	public boolean isDropNpcChest() {
-		return isDropNpcChest;
-	}
-
-	public void setIsDropNpcChest(boolean dropNpcChest) {
-		isDropNpcChest = dropNpcChest;
-	}
 
 	public Race getDropRace() {
 		return dropRace;

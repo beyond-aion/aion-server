@@ -39,7 +39,6 @@ public class StunEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.STUN);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getMoveController().abortMove();
 		}
 	}

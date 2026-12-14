@@ -62,7 +62,6 @@ public class OpenAerialEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.OPENAERIAL);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
 		}
 	}

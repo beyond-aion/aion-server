@@ -18,7 +18,6 @@ public enum AIState {
 	FIGHT,
 	FEAR,
 	FLEE,
-	CONFUSE,
 	FORCED_WALKING(AIEventType.MOVE_ARRIVED, AIEventType.MOVE_VALIDATE, AIEventType.DESPAWNED, AIEventType.DIED);
 
 	private final EnumSet<AIEventType> handledAiEvents;

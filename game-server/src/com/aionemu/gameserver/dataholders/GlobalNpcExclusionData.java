@@ -13,6 +13,7 @@ import jakarta.xml.bind.annotation.XmlTransient;
 
 import com.aionemu.gameserver.model.TribeClass;
 import com.aionemu.gameserver.model.templates.npc.AbyssNpcType;
+import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplateType;
 
 /**
@@ -71,5 +72,13 @@ public class GlobalNpcExclusionData {
 
 	public boolean isEmpty() {
 		return isEmpty;
+	}
+
+	public boolean isExcluded(NpcTemplate npc) {
+		if (isEmpty)
+			return false;
+		return getNpcIds().contains(npc.getTemplateId()) || getNpcNames().contains(npc.getName())
+			|| getNpcTemplateTypes().contains(npc.getNpcTemplateType()) || npc.getTribe() != null && getNpcTribes().contains(npc.getTribe())
+			|| getNpcAbyssTypes().contains(npc.getAbyssNpcType());
 	}
 }

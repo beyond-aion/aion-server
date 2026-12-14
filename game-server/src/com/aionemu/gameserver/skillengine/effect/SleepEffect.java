@@ -39,7 +39,6 @@ public class SleepEffect extends EffectTemplate {
 		effected.getEffectController().setAbnormal(AbnormalState.SLEEP);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getMoveController().abortMove();
 		}
 		effect.setCancelOnDmg(true);

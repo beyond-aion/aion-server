@@ -378,14 +378,17 @@ public class BIHTree {
 			// fix invisible walls
 			if (!(worldSpaceDist <= r.limit)) // inverted check to catch Infinity/NaN as well
 				continue;
+			boolean collectSurfaceNormals = results.shouldCollectSurfaceNormals();
+			Vector3f planeNormal = collectSurfaceNormals ? CollisionResult.upwardNormal(v1, v2, v3) : null;
 			if (results.shouldInvalidateSlopingSurface()) {
 				// taken from https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/geometry-of-a-triangle
-				Vector3f planeNormal = v2.subtractLocal(v1).crossLocal(v3.subtractLocal(v1)).normalizeLocal();
+				if (planeNormal == null)
+					planeNormal = v2.subtractLocal(v1).crossLocal(v3.subtractLocal(v1)).normalizeLocal();
 				double elevationAngleRad = Math.acos(Math.min(Math.abs(planeNormal.z), 1f));
 				if (elevationAngleRad > results.getSlopingSurfaceAngleRad())
 					tempContactPoint.setZ(Float.NaN);
 			}
-			results.addCollision(new CollisionResult(new Vector3f(tempContactPoint), worldSpaceDist));
+			results.addCollision(new CollisionResult(new Vector3f(tempContactPoint), worldSpaceDist, collectSurfaceNormals ? planeNormal : null));
 			cols++;
 			if (results.isOnlyFirst())
 				break;
