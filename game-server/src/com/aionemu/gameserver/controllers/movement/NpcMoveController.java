@@ -76,8 +76,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	/**
 	 * Move to current target
 	 */
-	public void moveToTargetObject() {
-		if (started.compareAndSet(false, true)) {
+	public synchronized void moveToTargetObject() {
+		if (setStarted(true)) {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "MC: moveToTarget started");
 			}
@@ -87,9 +87,11 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		}
 	}
 
-	public boolean moveToPoint(float x, float y, float z) {
-		boolean startedMoving = started.compareAndSet(false, true);
-		if (!startedMoving && destination != Destination.POINT)
+	public synchronized boolean moveToPoint(float x, float y, float z) {
+		if (isStarted() && destination != Destination.POINT)
+			return false;
+		boolean startedMoving = setStarted(true);
+		if (!isStarted())
 			return false;
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "MC: moveToPoint (startedMoving=" + startedMoving + ")");
@@ -104,8 +106,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		return true;
 	}
 
-	public void forcedMoveToPoint(float x, float y, float z) {
-		if (started.compareAndSet(false, true)) {
+	public synchronized void forcedMoveToPoint(float x, float y, float z) {
+		if (setStarted(true)) {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "MC: forcedMoveToPoint started");
 			}
@@ -118,8 +120,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		}
 	}
 
-	public void moveToNextPoint() {
-		if (started.compareAndSet(false, true)) {
+	public synchronized void moveToNextPoint() {
+		if (setStarted(true)) {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "MC: moveToNextPoint started");
 			}
@@ -134,7 +136,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "moveToDestination destination: " + destination);
 		}
-		if (owner.isDead()) {
+		if (!canStartMove()) {
 			abortMove();
 			return;
 		}
@@ -142,13 +144,13 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "moveToDestination can't perform move");
 			}
-			if (started.compareAndSet(true, false)) {
+			if (setStarted(false)) {
 				setAndSendStopMove(owner);
 				updateLastMove();
 			}
 			return;
 		}
-		if (started.compareAndSet(false, true)) {
+		if (setStarted(true)) {
 			updateLastMove();
 			setAndSendStartMove(owner);
 		}
@@ -332,8 +334,13 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	}
 
 	@Override
-	public void abortMove() {
-		if (!started.get())
+	public boolean canStartMove() {
+		return super.canStartMove() && owner.getAi().getState() != AIState.DESPAWNED;
+	}
+
+	@Override
+	public synchronized void abortMove() {
+		if (!isStarted())
 			return;
 		resetMove();
 		setAndSendStopMove(owner);
@@ -342,12 +349,12 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	/**
 	 * Initialize values to default ones
 	 */
-	public void resetMove() {
+	public synchronized void resetMove() {
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "MC perform stop");
 		}
 		owner.getController().onStopMove();
-		started.set(false);
+		setStarted(false);
 		targetDestX = 0;
 		targetDestY = 0;
 		targetDestZ = 0;
@@ -419,17 +426,17 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 	@Override
 	public final float getTargetX2() {
-		return started.get() ? targetDestX : owner.getX();
+		return isStarted() ? targetDestX : owner.getX();
 	}
 
 	@Override
 	public final float getTargetY2() {
-		return started.get() ? targetDestY : owner.getY();
+		return isStarted() ? targetDestY : owner.getY();
 	}
 
 	@Override
 	public final float getTargetZ2() {
-		return started.get() ? targetDestZ : owner.getZ();
+		return isStarted() ? targetDestZ : owner.getZ();
 	}
 
 	public boolean isStop() {

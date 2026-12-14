@@ -1,10 +1,5 @@
 package com.aionemu.gameserver.model.gameobjects;
 
-import java.lang.ref.Cleaner;
-
-import com.aionemu.gameserver.services.RespawnService;
-import com.aionemu.gameserver.utils.idfactory.IDFactory;
-
 /**
  * This is the base class for all "in-game" objects, that player can interact with, such as: npcs, monsters, players, items.<br>
  * <br>
@@ -14,25 +9,13 @@ import com.aionemu.gameserver.utils.idfactory.IDFactory;
  */
 public abstract class AionObject {
 
-	private static final Cleaner CLEANER = Cleaner.create();
-
 	/**
 	 * Unique id, for all game objects such as: items, players, monsters.
 	 */
 	private final int objectId;
 
 	public AionObject(int objId) {
-		this(objId, false);
-	}
-
-	public AionObject(int objId, boolean autoReleaseObjectId) {
 		this.objectId = objId;
-		if (objectId != 0 && autoReleaseObjectId) {
-			CLEANER.register(this, () -> {
-				if (!RespawnService.setAutoReleaseId(objId)) // try to register auto-release after respawn/respawn cancel
-					IDFactory.getInstance().releaseId(objId); // otherwise release ID now
-			});
-		}
 	}
 
 	/**

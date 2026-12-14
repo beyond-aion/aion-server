@@ -10,7 +10,8 @@ import com.aionemu.commons.scripting.classlistener.AggregatedClassListener;
 import com.aionemu.commons.scripting.classlistener.OnClassLoadUnloadListener;
 import com.aionemu.gameserver.configs.main.WorldConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.geoEngine.scene.Spatial;
+import com.aionemu.gameserver.geoEngine.scene.Geometry;
+import com.aionemu.gameserver.geoEngine.scene.ShieldNode;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
 import com.aionemu.gameserver.model.templates.materials.MaterialTemplate;
@@ -129,12 +130,10 @@ public final class ZoneService implements GameEngine {
 		return null;
 	}
 
-	public synchronized void createMaterialZoneTemplate(Spatial geometry, int worldId) {
+	public synchronized void createMaterialZoneTemplate(Geometry geometry, int worldId) {
 		ZoneHandler handler;
-		if (geometry.getMaterialId() == 11) {
-			handler = ShieldService.getInstance().tryRegisterShield(worldId, geometry);
-			if (handler == null)
-				return;
+		if (geometry.getParent() instanceof ShieldNode shieldNode) {
+			handler = ShieldService.getInstance().registerShield(worldId, geometry, shieldNode);
 		} else {
 			MaterialTemplate template = DataManager.MATERIAL_DATA.getTemplate(geometry.getMaterialId());
 			if (template == null)

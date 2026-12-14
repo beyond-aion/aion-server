@@ -2,6 +2,8 @@ package com.aionemu.gameserver.services.teleport;
 
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,7 +64,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class TeleportService {
 
 	private static final Logger log = LoggerFactory.getLogger(TeleportService.class);
-	private static final long CONFIRMATION_TIMEOUT_MILLIS = 5_000;
+	private static final long MIN_ANIMATION_MILLIS = 1_800;
+	private static final long CONFIRMATION_TIMEOUT_MILLIS = 4_000;
 	private static double[] eventPosAsmodians;
 	private static double[] eventPosElyos;
 
@@ -178,7 +181,8 @@ public class TeleportService {
 		else {
 			// the player stays in the world until the client confirms the animation; dying in the meantime cancels the teleport
 			PacketSendUtility.sendPacket(player, new SM_TELEPORT_LOC(worldId, instanceId, x, y, z, h, animation));
-			// The timeout prevents a player from keeping the teleport in reserve until a fight.
+			// task will be triggered from CM_TELEPORT_ANIMATION_DONE
+			// stricter than retail: prevents a client to keep the teleport in reserve and use it later, for example to leave a fight.
 			scheduleTeleport(spawnTask, CONFIRMATION_TIMEOUT_MILLIS);
 		}
 	}
@@ -193,10 +197,7 @@ public class TeleportService {
 		Player player = spawnTask.player();
 		PendingTeleport teleportTask = new PendingTeleport(spawnTask);
 		player.getController().addTask(TaskId.TELEPORT, teleportTask);
-		ThreadPoolManager.getInstance().schedule(() -> {
-			if (player.getController().removeTask(TaskId.TELEPORT, teleportTask) && !teleportTask.isDone())
-				teleportTask.run();
-		}, delayMillis);
+		ThreadPoolManager.getInstance().schedule(teleportTask::complete, delayMillis);
 	}
 
 	private static void abortPlayerActions(Player player) {
@@ -485,7 +486,7 @@ public class TeleportService {
 	static boolean canRelocateOnMap(Player player) {
 		if (player.isDead() || !player.isSpawned() || player.hasStore() || player.isTrading() || player.isLooting())
 			return false;
-		// Block attempts to escape a fight by sending the request directly.
+		// retail does not check combat, but then a forged packet would let players escape a fight
 		if (player.getController().isInCombat())
 			return false;
 		if (player.isFlying() || player.isUsingFlightTransporterOrWindstream() || player.isInPlayerMode(PlayerMode.RIDE))
@@ -551,9 +552,8 @@ public class TeleportService {
 	 */
 	public static void executePendingTeleport(Player player) {
 		Future<?> task = player.getController().getTask(TaskId.TELEPORT);
-		if (task instanceof PendingTeleport pending && pending.spawnTask.animation() != TeleportAnimation.NONE
-			&& player.getController().removeTask(TaskId.TELEPORT, task) && !task.isDone())
-			pending.run();
+		if (task instanceof PendingTeleport pending && pending.spawnTask.animation() != TeleportAnimation.NONE)
+			pending.confirm();
 	}
 
 	/**
@@ -576,10 +576,28 @@ public class TeleportService {
 	private static final class PendingTeleport extends FutureTask<Void> {
 
 		private final SpawnTask spawnTask;
+		private final long earliestCompletion;
+		private final AtomicBoolean confirmed = new AtomicBoolean();
 
 		private PendingTeleport(SpawnTask spawnTask) {
 			super(spawnTask, null);
 			this.spawnTask = spawnTask;
+			earliestCompletion = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(MIN_ANIMATION_MILLIS);
+		}
+
+		private void confirm() {
+			if (isDone() || !confirmed.compareAndSet(false, true))
+				return;
+			long remaining = earliestCompletion - System.nanoTime();
+			if (remaining > 0)
+				ThreadPoolManager.getInstance().schedule(this::complete, remaining, TimeUnit.NANOSECONDS);
+			else
+				complete();
+		}
+
+		private void complete() {
+			if (spawnTask.player().getController().removeTask(TaskId.TELEPORT, this))
+				run();
 		}
 
 		@Override
