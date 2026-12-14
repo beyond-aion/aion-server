@@ -25,7 +25,7 @@ public class PlayerAlliance extends TemporaryPlayerTeam<PlayerAllianceMember> {
 	private League league;
 
 	public PlayerAlliance(PlayerAllianceMember leader, TeamType type) {
-		super(IDFactory.getInstance().nextId(), true);
+		super(IDFactory.getInstance().nextId());
 		this.type = type;
 		setLeader(leader);
 		for (int groupId = 1000; groupId <= 1003; groupId++) {

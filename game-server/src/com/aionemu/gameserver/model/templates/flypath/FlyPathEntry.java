@@ -101,15 +101,24 @@ public class FlyPathEntry {
 	 * @return The interpolated position on the windstream path, or the end point if the progress exceeds the path.
 	 */
 	public Point3D getWindstreamPosition(int progress) {
-		int index = Math.max(0, progress) / 1000;
-		if (index >= windstreamPoints.size() - 1) {
-			WindstreamPoint end = windstreamPoints.getLast();
-			return new Point3D(end.getX(), end.getY(), end.getZ());
+		int duration = getTimeInMs();
+		if (progress >= duration)
+			return new Point3D(endX, endY, endZ);
+
+		progress = Math.max(0, progress);
+		int index = Math.min(progress / 1000, windstreamPoints.size() - 1);
+		WindstreamPoint from = windstreamPoints.get(index);
+		if (index == windstreamPoints.size() - 1) {
+			// The last sample can precede the endpoint by a fraction of a second.
+			int start = index * 1000;
+			return interpolate(from, endX, endY, endZ, (float) (progress - start) / (duration - start));
 		}
-		float ratio = (Math.max(0, progress) % 1000) / 1000f;
-		WindstreamPoint from = windstreamPoints.get(index), to = windstreamPoints.get(index + 1);
-		return new Point3D(from.getX() + (to.getX() - from.getX()) * ratio, from.getY() + (to.getY() - from.getY()) * ratio,
-			from.getZ() + (to.getZ() - from.getZ()) * ratio);
+		WindstreamPoint to = windstreamPoints.get(index + 1);
+		return interpolate(from, to.getX(), to.getY(), to.getZ(), (progress % 1000) / 1000f);
+	}
+
+	private static Point3D interpolate(WindstreamPoint from, float x, float y, float z, float ratio) {
+		return new Point3D(from.getX() + (x - from.getX()) * ratio, from.getY() + (y - from.getY()) * ratio, from.getZ() + (z - from.getZ()) * ratio);
 	}
 
 	/**

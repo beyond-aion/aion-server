@@ -1242,6 +1242,10 @@ public class Effect implements StatOwner {
 		this.effectResult = effectResult;
 	}
 
+	public boolean hasEnded() {
+		return hasEnded.get();
+	}
+
 	public boolean isEndedByTime() {
 		return endedByTime;
 	}

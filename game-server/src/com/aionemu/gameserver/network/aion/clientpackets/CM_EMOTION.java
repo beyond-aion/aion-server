@@ -8,6 +8,7 @@ import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.actions.PlayerMode;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
+import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -100,6 +101,11 @@ public class CM_EMOTION extends AionClientPacket {
 		Player player = getConnection().getActivePlayer();
 		if (player.isDead()) {
 			return;
+		}
+
+		if (player.isUsingFlightPath(FlightPath.Type.WINDSTREAM)) {
+			if (emotionType == EmotionType.LAND || emotionType == EmotionType.LAND_FLYTELEPORT && !player.getFlyController().canLandFromWindstream())
+				return;
 		}
 
 		if (emotionType != EmotionType.SELECT_TARGET && emotionType != EmotionType.ATTACKMODE_IN_MOVE

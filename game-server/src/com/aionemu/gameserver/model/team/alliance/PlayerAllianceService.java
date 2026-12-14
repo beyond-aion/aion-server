@@ -28,6 +28,7 @@ import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.findgroup.FindGroupService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.utils.TimeUtil;
 
 /**
@@ -189,9 +190,11 @@ public class PlayerAllianceService {
 		if (onBefore && league != null)
 			league.onEvent(new LeagueLeftEvent(league, alliance));
 		alliance.onEvent(new AllianceDisbandEvent(alliance));
-		alliances.remove(alliance.getTeamId());
+		boolean removed = alliances.remove(alliance.getTeamId()) != null;
 		if (!onBefore && league != null)
 			league.onEvent(new LeagueLeftEvent(league, alliance));
+		if (removed)
+			IDFactory.getInstance().releaseId(alliance.getTeamId());
 	}
 
 	public static void changeLeader(Player player) {

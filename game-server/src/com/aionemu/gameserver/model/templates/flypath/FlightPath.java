@@ -3,12 +3,13 @@ package com.aionemu.gameserver.model.templates.flypath;
 public class FlightPath {
 
 	private static final float BOOST_SPEED = 1.5f;
+	// Retail counts the entire boost. Cap it so a missing end packet cannot extend it for the rest of the flight.
+	private static final int BOOST_DURATION = 5000;
 	private static final int BOOST_COOLDOWN = 15000;
-	/**
-	 * Stricter than retail, which only logs progress jumps of more than 2 s between two updates: progress ahead of the time elapsed since the start
-	 * by more than this many milliseconds is refused, so a client can't skip along the path. Remove the check to fall back to retail.
-	 */
-	private static final int MAX_PROGRESS_LEAD = 2000;
+	// Retail has no landing time check. Check progress as well as position to prevent early landings.
+	private static final int LANDING_TOLERANCE = 500;
+	// Retail only logs jumps over 2000 ms between updates. Cap the total lead over elapsed time so small jumps cannot accumulate.
+	private static final int MAX_PROGRESS_LEAD = 500;
 
 	private final Type type;
 	private final int id;
@@ -53,25 +54,38 @@ public class FlightPath {
 	 * @return True if the progress (in milliseconds) can have been reached by now.
 	 */
 	public boolean isProgressReachable(int progress) {
-		return progress - startDistance <= System.currentTimeMillis() - startTime + MAX_PROGRESS_LEAD;
+		return progress >= distance && progress - startDistance <= getElapsedTime() + MAX_PROGRESS_LEAD;
+	}
+
+	public boolean hasReachedEnd(int duration) {
+		return distance + getBoostGain(distance) >= duration - LANDING_TOLERANCE;
 	}
 
 	/**
-	 * @return False if the last boost started less than {@link #BOOST_COOLDOWN} ms of progress ago.
+	 * Only used to recover from a rejected landing. Elapsed time alone must never authorize landing at the destination.
 	 */
+	public boolean hasFlightTimeElapsed(int duration) {
+		return startDistance + getElapsedTime() + getBoostGain(distance) >= duration;
+	}
+
 	public boolean startBoost(int progress) {
-		if (boostStart >= 0 && progress < boostStart + BOOST_COOLDOWN)
+		if (progress < distance || boostStart >= 0 && progress < boostStart + BOOST_COOLDOWN)
 			return false;
+		// Preserve the capped gain already used for position checks if the previous end was rejected.
+		if (boostStart >= 0 && boostEnd < 0)
+			endBoost(progress);
+		distance = progress;
 		boostStart = progress;
 		boostEnd = -1;
 		return true;
 	}
 
 	public boolean endBoost(int progress) {
-		if (boostStart < 0 || boostEnd >= 0)
+		if (boostStart < 0 || boostEnd >= 0 || progress < distance)
 			return false;
+		distance = progress;
 		boostEnd = progress;
-		boostedTime += progress - boostStart;
+		boostedTime += Math.min(progress - boostStart, BOOST_DURATION);
 		return true;
 	}
 
@@ -81,7 +95,9 @@ public class FlightPath {
 	 * @return The progress (in milliseconds) gained by boosting until the given progress.
 	 */
 	public int getBoostGain(int progress) {
-		int time = boostStart < 0 || boostEnd >= 0 || progress <= boostStart ? boostedTime : boostedTime + progress - boostStart;
+		int time = boostedTime;
+		if (boostStart >= 0 && boostEnd < 0 && progress > boostStart)
+			time += Math.min(progress - boostStart, BOOST_DURATION);
 		return (int) (time * (BOOST_SPEED - 1));
 	}
 

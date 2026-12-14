@@ -28,12 +28,12 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 	@Override
 	public void moveToDestination() {
 		if (!owner.canPerformMove() || (owner.getAi().getSubState() == AISubState.CAST)) {
-			if (started.compareAndSet(true, false)) {
+			if (setStarted(false)) {
 				setAndSendStopMove(owner);
 				updateLastMove();
 			}
 			return;
-		} else if (started.compareAndSet(false, true)) {
+		} else if (setStarted(true)) {
 			updateLastMove();
 			setAndSendStartMove(owner);
 		}
