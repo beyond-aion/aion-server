@@ -63,7 +63,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class TeleportService {
 
 	private static final Logger log = LoggerFactory.getLogger(TeleportService.class);
-	private static final long MIN_FADE_MILLIS = 1_800;
+	private static final long MIN_ANIMATION_MILLIS = 1_800;
 	private static final long CONFIRMATION_TIMEOUT_MILLIS = 4_000;
 	private static double[] eventPosAsmodians;
 	private static double[] eventPosElyos;
@@ -565,15 +565,11 @@ public class TeleportService {
 		private PendingTeleport(SpawnTask spawnTask) {
 			super(spawnTask, null);
 			this.spawnTask = spawnTask;
-			long delay = switch (spawnTask.animation()) {
-				case FADE_OUT_BEAM, FADE_OUT -> MIN_FADE_MILLIS;
-				default -> 0;
-			};
-			earliestCompletion = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(delay);
+			earliestCompletion = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(MIN_ANIMATION_MILLIS);
 		}
 
 		private void confirm() {
-			if (!confirmed.compareAndSet(false, true))
+			if (isDone() || !confirmed.compareAndSet(false, true))
 				return;
 			long remaining = earliestCompletion - System.nanoTime();
 			if (remaining > 0)
