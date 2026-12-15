@@ -23,7 +23,6 @@ import com.aionemu.gameserver.world.geo.GeoService;
  * Applies the skills of the terrain or mesh surface material the creature stands on (lava, fire, healing fountains, etc.).
  *
  * @see GeoService#getSkillMaterialAt(Creature)
- * @author Yeats, Neon
  */
 public class SurfaceMaterialSkillActor extends ActionObserver {
 
