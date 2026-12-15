@@ -103,7 +103,8 @@ public class AIActions {
 
 					@Override
 					public void tooFar() {
-						request.denyRequest(requester, responder);
+						if (responder.getResponseRequester().remove(requestId))
+							request.denyRequest(requester, responder);
 					}
 				});
 			}
