@@ -197,6 +197,8 @@ public class PlayerReviveService {
 	}
 
 	public static void revive(Player player, int hpPercent, int mpPercent, boolean setSoulSickness, int resurrectionSkill) {
+		player.getController().cancelTask(TaskId.TELEPORT);
+		player.getController().cancelTask(TaskId.RESURRECTION_TIMEOUT);
 		player.unblockQuitting();
 		player.getKnownList().forEachPlayer(p -> {
 			if (player.equals(p.getTarget()))
@@ -273,6 +275,8 @@ public class PlayerReviveService {
 	 * waits until the client would have allowed it, and a dropped one is ignored.
 	 */
 	public static void reviveAsChosen(Player player, ReviveType reviveType) {
+		if (player.getController().hasTask(TaskId.TELEPORT))
+			return;
 		ReviveType type = isLimitedToBindRevive(player) ? ReviveType.BIND_REVIVE : reviveType;
 		if ((type == ReviveType.REBIRTH_REVIVE || type == ReviveType.ITEM_SELF_REVIVE) && player.getController().isSelfReviveExpired())
 			return;
