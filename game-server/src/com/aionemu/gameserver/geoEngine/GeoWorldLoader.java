@@ -188,43 +188,48 @@ public class GeoWorldLoader {
 		try (FileChannel roChannel = FileChannel.open((geoFile))) {
 			MappedByteBuffer geo = roChannel.map(FileChannel.MapMode.READ_ONLY, 0, roChannel.size());
 			while (geo.hasRemaining()) {
-				int nameLength = geo.getShort();
-				byte[] nameByte = new byte[nameLength];
+				byte[] nameByte = new byte[geo.getShort() & 0xFFFF];
 				geo.get(nameByte);
 				String name = new String(nameByte);
-				Vector3f loc = new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
-				Matrix3f matrix3f = new Matrix3f();
-				for (int i = 0; i < 3; i++)
-					for (int j = 0; j < 3; j++)
-						matrix3f.set(i, j, geo.getFloat());
-				Vector3f scale = new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
-				byte type = geo.get();
-				short id = geo.getShort();
-				byte level = geo.get();
-				Node node = models.get(name);
-				if (node != null) {
-					if (type > 0) {
-						DespawnableNode despawnableNode = isShield(node) ? new ShieldNode() : createDespawnableNode(type, id, level);
-						despawnableNode.copyFrom(node);
-						node = despawnableNode;
-					}
-					Spatial attached = attachToMapAndCreateZones(map, node, matrix3f, loc, scale);
-					if (attached instanceof TownObjectNode townEntity) {
-						// replicate client logic: find .cgfs for higher town levels or reuse current one
-						for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
-							String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
-							Node model = models.get(townEntityName);
-							if (model == null) {
-								townEntity.addLevel(townLevel);
-							} else {
-								TownObjectNode townNode = new TownObjectNode(townEntity.getTownId(), (byte) townLevel);
-								townNode.copyFrom(model);
-								townEntity = (TownObjectNode) attachToMapAndCreateZones(map, townNode, matrix3f, loc, scale);
+				int entryCount = geo.getShort() & 0xFFFF;
+				Node model = models.get(name);
+				for (int n = 0; n < entryCount; n++) {
+					Vector3f loc = new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
+					Matrix3f matrix3f = new Matrix3f();
+					for (int i = 0; i < 3; i++)
+						for (int j = 0; j < 3; j++)
+							matrix3f.set(i, j, geo.getFloat());
+					byte typeAndFlags = geo.get();
+					byte type = (byte) (typeAndFlags & 0x7F);
+					boolean unitScale = (typeAndFlags & 0x80) != 0; // scale (1, 1, 1) is not stored
+					Vector3f scale = unitScale ? Vector3f.UNIT_XYZ : new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
+					short id = geo.getShort();
+					byte level = geo.get();
+					Node node = model;
+					if (node != null) {
+						if (type > 0) {
+							DespawnableNode despawnableNode = isShield(node) ? new ShieldNode() : createDespawnableNode(type, id, level);
+							despawnableNode.copyFrom(node);
+							node = despawnableNode;
+						}
+						Spatial attached = attachToMapAndCreateZones(map, node, matrix3f, loc, scale);
+						if (attached instanceof TownObjectNode townEntity) {
+							// replicate client logic: find .cgfs for higher town levels or reuse current one
+							for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
+								String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
+								Node townModel = models.get(townEntityName);
+								if (townModel == null) {
+									townEntity.addLevel(townLevel);
+								} else {
+									TownObjectNode townNode = new TownObjectNode(townEntity.getTownId(), (byte) townLevel);
+									townNode.copyFrom(townModel);
+									townEntity = (TownObjectNode) attachToMapAndCreateZones(map, townNode, matrix3f, loc, scale);
+								}
 							}
 						}
+					} else if (GeoDataConfig.MODE != Mode.MATERIALS_ONLY) {
+						missingMeshes.add(name);
 					}
-				} else if (GeoDataConfig.MODE != Mode.MATERIALS_ONLY) {
-					missingMeshes.add(name);
 				}
 			}
 		} catch (Exception e) {
