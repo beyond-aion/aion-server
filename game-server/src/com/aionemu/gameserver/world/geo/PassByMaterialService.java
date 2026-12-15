@@ -25,7 +25,7 @@ import com.aionemu.gameserver.world.WorldMapType;
  * <li>11: Fortress shields apply the fortress' shield skill to players and pets of other races while the shield is up during a siege.</li>
  * <li>13: Applies its skill to anyone.</li>
  * <li>14, 15: The fields around the Elyos and Asmodian start areas in the Abyss apply their skill to enemy players and their summoned pets.
- * Players can also be hit without crossing the field, on a move inside the enemy start area, once per life.</li>
+ * Players are also hit without crossing the field, on a move inside the enemy start area.</li>
  * <li>16: The flame gate around the Abyss core applies its skill to anyone.</li>
  * </ul>
  * Summoned pets have the race of their master, so a pet passes the shield of its master's race like its master does.
@@ -45,7 +45,7 @@ public class PassByMaterialService {
 			return;
 		Geometry geometry = GeoService.getInstance().findPassByMaterialGeometry(creature, fromX, fromY, fromZ);
 		int materialId = geometry == null ? 0 : geometry.getMaterialId();
-		if (creature instanceof Player player && !player.getController().isHitByAbyssDefense())
+		if (creature instanceof Player player)
 			materialId = findStartAreaMaterial(player, materialId);
 		if (materialId == 0)
 			return;
@@ -82,17 +82,20 @@ public class PassByMaterialService {
 		int skillId = fortress.getTemplate().getShieldSkillId();
 		if (skillId == 0)
 			return;
+		Runnable applySkill = () -> SkillEngine.getInstance().applyEffectDirectly(skillId, 1, creature, creature, null, Effect.ForceType.MATERIAL_SKILL);
 		if (creature instanceof Player player)
-			player.getController().setHitByAbyssDefense(true); // before the skill, its death resets it
-		SkillEngine.getInstance().applyEffectDirectly(skillId, 1, creature, creature, null, Effect.ForceType.MATERIAL_SKILL);
+			player.getController().applyAbyssDefenseSkill(applySkill);
+		else
+			applySkill.run();
 	}
 
 	private static void applyStartAreaSkill(Creature creature, int materialId, Race affectedRace) {
 		if (creature.getRace() != affectedRace)
 			return;
 		if (creature instanceof Player player)
-			player.getController().setHitByAbyssDefense(true); // before the skill, its death resets it
-		applyMaterialSkills(creature, materialId);
+			player.getController().applyAbyssDefenseSkill(() -> applyMaterialSkills(creature, materialId));
+		else
+			applyMaterialSkills(creature, materialId);
 	}
 
 	private static void applyMaterialSkills(Creature creature, int materialId) {

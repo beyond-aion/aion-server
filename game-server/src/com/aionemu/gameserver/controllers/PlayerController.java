@@ -93,10 +93,9 @@ public class PlayerController extends CreatureController<Player> {
 	private long lastAttackedMillis = 0;
 	private long lastAutoAttackMillis = 0;
 	private StanceObserver stanceObserver;
-	private volatile boolean hitByAbyssDefense;
 	private volatile long deathWindowMillis;
 	private volatile long selfReviveExpiryMillis;
-	private boolean dyingFromFall;
+	private boolean forcedDeath;
 	private final Set<House> registeredHouses = new HashSet<>();
 
 	@Override
@@ -294,8 +293,6 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onDie(Creature lastAttacker) {
 		Player player = getOwner();
-		boolean wasHitByAbyssDefense = hitByAbyssDefense;
-		hitByAbyssDefense = false;
 		player.getController().cancelCurrentSkill(null);
 		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 		setRebirthReviveInfo();
@@ -354,7 +351,7 @@ public class PlayerController extends CreatureController<Player> {
 		onDieInWorld(lastAttacker, master, instanceHandler);
 
 		// after the death handlers, which can revive the player or schedule a revive
-		if ((dyingFromFall || wasHitByAbyssDefense) && !instanceHandler.showResurrectionOptionsAfterForcedDeath()) {
+		if (forcedDeath && !instanceHandler.showResurrectionOptionsAfterForcedDeath()) {
 			PlayerReviveService.scheduleForcedDeathRevive(player);
 		} else if (player.isDead() && !hasTask(TaskId.TELEPORT)) {
 			showResurrectionOptions();
@@ -367,11 +364,11 @@ public class PlayerController extends CreatureController<Player> {
 	 * active kisk or at the bind point. A revive already scheduled on death, like the one of PvP zones, is kept.
 	 */
 	public void dieFromFall() {
-		dyingFromFall = true;
+		forcedDeath = true;
 		try {
 			die(TYPE.FALL_DAMAGE, LOG.REGULAR, getOwner());
 		} finally {
-			dyingFromFall = false;
+			forcedDeath = false;
 		}
 	}
 
@@ -870,14 +867,16 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * @return True if a fortress shield or the field of a start area in the Abyss hit the player in this life.
+	 * Applies the skill of a fortress shield or the field of a start area in the Abyss. Death by it is handled like a lethal fall.
+	 *
 	 * @see com.aionemu.gameserver.world.geo.PassByMaterialService
 	 */
-	public boolean isHitByAbyssDefense() {
-		return hitByAbyssDefense;
-	}
-
-	public void setHitByAbyssDefense(boolean hitByAbyssDefense) {
-		this.hitByAbyssDefense = hitByAbyssDefense;
+	public void applyAbyssDefenseSkill(Runnable applySkill) {
+		forcedDeath = true;
+		try {
+			applySkill.run();
+		} finally {
+			forcedDeath = false;
+		}
 	}
 }
