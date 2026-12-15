@@ -211,12 +211,14 @@ public class Terrain {
 		float fy = gridY - yIndexWest;
 		float z2 = getZ(xIndexNorth, yIndexWest + 1);
 		float z3 = getZ(xIndexNorth + 1, yIndexWest);
-		if (fx + fy <= 1) {
+		float sum = fx + fy;
+		if (sum <= 1f) {
 			float z1 = getZ(xIndexNorth, yIndexWest);
-			return Math.fma(fy, z2 - z1, Math.fma(fx, z3 - z1, z1));
+			if (!Float.isNaN(z1) || sum < 1f)
+				return Math.fma(fy, z2 - z1, Math.fma(fx, z3 - z1, z1));
 		}
 		float z4 = getZ(xIndexNorth + 1, yIndexWest + 1);
-		return Math.fma(1 - fy, z3 - z4, Math.fma(1 - fx, z2 - z4, z4));
+		return Math.fma(1f - fy, z3 - z4, Math.fma(1f - fx, z2 - z4, z4));
 	}
 
 	/**
