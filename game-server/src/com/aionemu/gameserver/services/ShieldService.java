@@ -80,7 +80,7 @@ public class ShieldService {
 		if (wb instanceof BoundingBox bb) {
 			var min = bb.getMin(null);
 			var max = bb.getMax(null);
-			if (shieldNode.getChild(0).getName().equals("PR_A_AIRBUNKER_EFFECT_01A_CHILD1_324011"))
+			if (shieldNode.getChild(0).getName().equals("PR_A_AIRBUNKER_EFFECT_01A_324011"))
 				min.z -= 6;
 			RectangleArea rectangleArea = new RectangleArea(min.x, min.y, max.x, max.y, min.z, max.z);
 			if (location.getZone().stream().anyMatch(z -> z.getAreaTemplate().intersectsRectangle(rectangleArea))) {
