@@ -351,6 +351,8 @@ public class GeoMap extends Node {
 			groundRank = rankMaterialSurface(groundTestZ - terrainZ);
 		}
 		for (CollisionResult collision : meshCollisions) {
+			if (isPassByMaterial(collision.getGeometry().getMaterialId()))
+				continue;
 			float surfaceZ = collision.getContactPoint().getZ();
 			float rank = rankMaterialSurface(groundTestZ - surfaceZ);
 			if (rank < groundRank) {
