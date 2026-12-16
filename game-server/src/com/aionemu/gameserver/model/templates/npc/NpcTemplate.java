@@ -46,7 +46,7 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlElement(name = "kisk_stats")
 	private KiskStatsTemplate kiskStatsTemplate;
 
-	@XmlElement(name = "ammo_speed")
+	@XmlAttribute(name = "ammo_speed")
 	private int ammoSpeed = 0;
 
 	@XmlAttribute(name = "rank")
@@ -56,10 +56,13 @@ public class NpcTemplate extends CreatureTemplate {
 	private NpcRating rating;
 
 	@XmlAttribute(name = "srange")
-	private int aggrorange;
+	private int aggrorange = 20;
 
 	@XmlAttribute(name = "sangle")
-	private int aggroAngle = 360;
+	private int aggroAngle = 240;
+
+	@XmlAttribute(name = "srange_short")
+	private int shortAggroRange = 3;
 
 	@XmlAttribute(name = "arange")
 	private int attackRange;
@@ -79,6 +82,9 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute(name = "war_flag")
 	private int warFlagGroupId;
 
+	@XmlAttribute(name = "mesh")
+	private String mesh;
+
 	@XmlAttribute(name = "hpgauge")
 	private int hpGauge;
 
@@ -96,6 +102,20 @@ public class NpcTemplate extends CreatureTemplate {
 
 	@XmlAttribute
 	private boolean floatcorpse;
+
+	@XmlAttribute(name = "follow_unreachable_flying")
+	private boolean followsUnreachableFlying;
+
+	/** Whether the NPC ignores walls: its line of sight is always free, and a flying NPC moves in a straight line through walls. */
+	@XmlAttribute(name = "can_pass_wall")
+	private boolean canPassWall;
+
+	/**
+	 * Seconds a fighting NPC keeps its target without a renewal (normal attack, skill, damage, hate). 0 means it never gives up because of time. -1 is the
+	 * sp mode of the original, an area rule that is not implemented: it is not limited by this timer, the same as 0.
+	 */
+	@XmlAttribute(name = "max_chase_time")
+	private int maxChaseTimeSeconds;
 
 	@XmlElement(name = "bound_radius")
 	private BoundRadius boundRadius;
@@ -193,6 +213,10 @@ public class NpcTemplate extends CreatureTemplate {
 		return aggroAngle;
 	}
 
+	public int getShortAggroRange() {
+		return shortAggroRange;
+	}
+
 	public int getMinimumShoutRange() {
 		if (aggrorange < 10)
 			return 10;
@@ -209,6 +233,13 @@ public class NpcTemplate extends CreatureTemplate {
 
 	public int getCastSpeed() {
 		return castSpeed;
+	}
+
+	/**
+	 * @return Meters per second the projectile of an auto attack of this NPC flies, zero if its attacks land instantly
+	 */
+	public int getAmmoSpeed() {
+		return ammoSpeed;
 	}
 
 	public int getAttackSpeed() {
@@ -308,7 +339,37 @@ public class NpcTemplate extends CreatureTemplate {
 		return floatcorpse;
 	}
 
+	public boolean followsUnreachableFlying() {
+		return followsUnreachableFlying;
+	}
+
+	public boolean canPassWall() {
+		return canPassWall;
+	}
+
+	/** @return the chase time in seconds, 0 for never and -1 for the sp mode */
+	public int getMaxChaseTimeSeconds() {
+		return maxChaseTimeSeconds;
+	}
+
+	/** @return true if a fighting NPC of this template gives its target up when the chase time runs out, false for 0 (never) and -1 (sp mode) */
+	public boolean isChaseTimeLimited() {
+		return maxChaseTimeSeconds > 0;
+	}
+
+	/**
+	 * @return true for the sp mode (max_chase_time -1), the only template for which the distance and home rules of a fighting NPC apply. Every other
+	 *         template, including 0 (never) and a missing value, gives its target up by the chase time alone, like the original.
+	 */
+	public boolean isChaseAreaMode() {
+		return maxChaseTimeSeconds == -1;
+	}
+
 	public GroupDropType getGroupDrop() {
 		return groupDrop;
+	}
+
+	public String getMesh() {
+		return mesh;
 	}
 }

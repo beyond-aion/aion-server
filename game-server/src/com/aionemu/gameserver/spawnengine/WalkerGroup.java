@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.spawnengine;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -12,10 +13,14 @@ import com.aionemu.gameserver.ai.AILogger;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.manager.WalkManager;
+import com.aionemu.gameserver.configs.main.GeoDataConfig;
+import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
+import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
  * @author vlog, Rolandas
@@ -23,6 +28,8 @@ import com.aionemu.gameserver.model.templates.zone.Point2D;
 public class WalkerGroup {
 
 	private static final Logger log = LoggerFactory.getLogger(WalkerGroup.class);
+	/** Half height of the window in which the ground of a group member is searched, so a member cannot snap to a floor 3 m or more above or below. */
+	private static final float GROUND_SEARCH_RANGE = 3;
 
 	private List<ClusteredNpc> members;
 	private WalkerGroupType type;
@@ -184,21 +191,33 @@ public class WalkerGroup {
 		return new WalkerGroupShift(dx, dy);
 	}
 
+	/**
+	 * Records the route step of a member. Members call it from their own work queues, so it takes the group lock like {@link #targetReached}.
+	 */
 	public void setStep(Npc member, int step) {
-		int currentStep = 0;
-		for (int i = 0; i < members.size(); i++) {
-			if (memberSteps[i] > currentStep)
-				currentStep = memberSteps[i];
-			if (members.get(i).getNpc().equals(member)) {
-				AILogger.info(members.get(i).getNpc().getAi(), "Setting step to " + step);
-				memberSteps[i] = step;
+		synchronized (members) {
+			int currentStep = 0;
+			for (int i = 0; i < members.size(); i++) {
+				if (memberSteps[i] > currentStep)
+					currentStep = memberSteps[i];
+				if (members.get(i).getNpc().equals(member)) {
+					AILogger.info(members.get(i).getNpc().getAi(), "Setting step to " + step);
+					memberSteps[i] = step;
+				}
 			}
+			if (step > currentStep || step == 0)
+				groupStep = step;
 		}
-		if (step > currentStep || step == 0)
-			groupStep = step;
 	}
 
+	/**
+	 * Called in the work queue of a member that arrived at its route point. Under the group lock it decides which waiting members keep waiting and which walk
+	 * on. Each member then gets its order in its own work queue (the arrived member at once, the others queued if busy), where the member checks that it still
+	 * waits for the group. No member's movement is changed from the work queue of another member.
+	 */
 	public void targetReached(NpcAI npcAI) {
+		List<Npc> keepWaiting = new ArrayList<>();
+		List<Npc> walkOn = new ArrayList<>();
 		synchronized (members) {
 			npcAI.setSubStateIfNot(AISubState.WALK_WAIT_GROUP);
 			boolean allArrived = true;
@@ -213,12 +232,26 @@ public class WalkerGroup {
 				ClusteredNpc snpc = members.get(i);
 				if (!snpc.getNpc().isDead() && snpc.getNpc().getAi().getSubState() == AISubState.WALK_WAIT_GROUP) {
 					if (memberSteps[i] == groupStep && !allArrived)
-						snpc.getNpc().getMoveController().abortMove();
+						keepWaiting.add(snpc.getNpc());
 					else
-						WalkManager.targetReached((NpcAI) (snpc.getNpc().getAi()));
+						walkOn.add(snpc.getNpc());
 				}
 			}
 		}
+		for (Npc npc : keepWaiting)
+			npc.getWorkQueue().run(() -> {
+				if (isWaitingForGroup(npc))
+					npc.getMoveController().abortMove();
+			});
+		for (Npc npc : walkOn)
+			npc.getWorkQueue().run(() -> {
+				if (isWaitingForGroup(npc))
+					WalkManager.targetReached((NpcAI) npc.getAi());
+			});
+	}
+
+	private static boolean isWaitingForGroup(Npc npc) {
+		return !npc.isDead() && npc.getAi().getSubState() == AISubState.WALK_WAIT_GROUP;
 	}
 
 	public boolean isSpawned() {
@@ -227,7 +260,7 @@ public class WalkerGroup {
 
 	public void spawn() {
 		for (ClusteredNpc snpc : members) {
-			float height = getHeight(snpc.getX(), snpc.getY(), snpc.getNpc().getSpawn());
+			float height = getHeight(snpc);
 			snpc.spawn(height);
 		}
 		isSpawned = true;
@@ -238,13 +271,17 @@ public class WalkerGroup {
 			ClusteredNpc snpc = members.get(index);
 			if (snpc.getNpc().getNpcId() == npc.getNpcId() && (npc.getSpawn().getWalkerIndex() == null && snpc.getNpc().isDead()
 				|| npc.getSpawn().getWalkerIndex() != null && npc.getSpawn().getWalkerIndex() == snpc.getWalkerIndex())) {
+				RouteStep step;
+				int stepIndex;
 				synchronized (members) {
 					memberSteps[index] = Math.max(0, groupStep - 1);
-					RouteStep step = snpc.getWalkTemplate().getRouteStep(memberSteps[index]);
-					npc.getMoveController().setWalkerTemplate(snpc.getWalkTemplate(), memberSteps[index]);
+					stepIndex = memberSteps[index];
+					step = snpc.getWalkTemplate().getRouteStep(stepIndex);
 					snpc.setNpc(npc, step);
-					snpc.spawn(step.getZ());
 				}
+				float z = getGroundZ(npc, npc.getSpawn().getWorldId(), snpc.getInstance(), snpc.getX(), snpc.getY(), step.getZ());
+				npc.getMoveController().setWalkerTemplate(snpc.getWalkTemplate(), stepIndex);
+				snpc.spawn(z);
 				break;
 			}
 		}
@@ -270,11 +307,33 @@ public class WalkerGroup {
 		return null;
 	}
 
-	private float getHeight(float x, float y, SpawnTemplate template) {
-		/*
-		 * if (GeoService.getInstance().isGeoOn()) { return GeoService.getInstance().getZ(template.getWorldId(), x, y, z, ); }
-		 */
-		return template.getZ();
+	private static float getHeight(ClusteredNpc snpc) {
+		SpawnTemplate template = snpc.getNpc().getSpawn();
+		return getGroundZ(snpc.getNpc(), template.getWorldId(), snpc.getInstance(), snpc.getX(), snpc.getY(), template.getZ());
+	}
+
+	/**
+	 * Height of a group member at its own x/y. Searches the ground within {@link #GROUND_SEARCH_RANGE} around z, so the member follows slopes instead of
+	 * keeping the height of the route centre line. Returns z when geo data is not used, when the npc flies or will fly once spawned, or when no ground is found.
+	 */
+	public static float getGroundZ(Npc npc, int worldId, int instanceId, float x, float y, float z) {
+		if (!GeoDataConfig.GEO_NPC_MOVE || GeoDataConfig.MODE != Mode.ON || spawnsFlying(npc))
+			return z;
+		float groundZ = GeoService.getInstance().getZ(worldId, x, y, z + GROUND_SEARCH_RANGE, z - GROUND_SEARCH_RANGE, instanceId);
+		return Float.isNaN(groundZ) ? z : groundZ;
+	}
+
+	/**
+	 * Whether the NPC flies once spawned: the state it gets on spawn, chosen like in NpcController#onBeforeSpawn.
+	 */
+	private static boolean spawnsFlying(Npc npc) {
+		if (npc.isInFlyingState())
+			return true;
+		SpawnTemplate spawn = npc.getSpawn();
+		int state = spawn.getState() > 0 ? spawn.getState() : npc.getObjectTemplate().getState();
+		if (state <= 0)
+			return spawn.isAerialSpawn();
+		return (state & CreatureState.FLYING.getId()) != 0 && (state & CreatureState.RESTING.getId()) == 0;
 	}
 
 	public int getPool() {

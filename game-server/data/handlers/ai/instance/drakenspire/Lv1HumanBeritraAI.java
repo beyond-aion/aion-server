@@ -332,7 +332,7 @@ public class Lv1HumanBeritraAI extends AggressiveNoLootNpcAI {
 			if (mostHated != null)
 				onCreatureEvent(AIEventType.TARGET_CHANGED, mostHated);
 			else
-				onGeneralEvent(AIEventType.TARGET_GIVEUP);
+				giveUpTarget(); // left the arena: a distance rule, the walk home ignores hate
 			return;
 		}
 		super.handleTargetTooFar();

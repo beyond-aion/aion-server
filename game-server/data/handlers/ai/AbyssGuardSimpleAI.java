@@ -52,7 +52,7 @@ public class AbyssGuardSimpleAI extends AggressiveNpcAI {
 		if (isInState(AIState.FIGHT))
 			return;
 
-		if (isInState(AIState.RETURNING))
+		if (isInState(AIState.RETURNING) && !reactsLikeIdle())
 			return;
 
 		Npc owner = getOwner();

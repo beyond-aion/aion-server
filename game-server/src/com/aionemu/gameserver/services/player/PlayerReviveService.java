@@ -21,6 +21,7 @@ import com.aionemu.gameserver.services.panesterra.PanesterraService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.services.vortex.DimensionalVortex;
 import com.aionemu.gameserver.skillengine.model.Effect;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -213,6 +214,7 @@ public class PlayerReviveService {
 			PlayerAllianceService.updateAlliance(player, PlayerAllianceEvent.MOVEMENT);
 		}
 		PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.RESURRECT), true);
+		CreatureMoveNotifier.notifyMove(player);
 	}
 
 	public static void itemSelfRevive(Player player) {

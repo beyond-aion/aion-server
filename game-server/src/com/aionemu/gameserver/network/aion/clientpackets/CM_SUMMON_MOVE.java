@@ -32,7 +32,7 @@ public class CM_SUMMON_MOVE extends AionClientPacket {
 		z = readF();
 		heading = readC();
 		type = readC();
-		if ((type & MovementMask.POSITION) == MovementMask.POSITION && (type & MovementMask.MANUAL) == MovementMask.MANUAL) {
+		if ((type & MovementMask.MOVE) == MovementMask.MOVE && (type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA) {
 			if ((type & MovementMask.ABSOLUTE) == 0) {
 				// this type is sent when the summon is in move and it receives or resists movement restricting effects, like stun, stagger, etc.
 				// summon's x/y/z is expected to be immediately updated to the sent x/y/z values and no vector or x2/y2/z2 coords are sent
@@ -72,7 +72,7 @@ public class CM_SUMMON_MOVE extends AionClientPacket {
 
 		if (type == MovementMask.IMMEDIATE) {
 			summonOrMercenary.getController().onStopMove();
-		} else if ((type & MovementMask.POSITION) == MovementMask.POSITION && (type & MovementMask.MANUAL) == MovementMask.MANUAL) {
+		} else if ((type & MovementMask.MOVE) == MovementMask.MOVE && (type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA) {
 			if ((type & MovementMask.ABSOLUTE) == 0) // skip position update since the server has already set the correct position for stun or resist
 				return;
 			summonOrMercenary.getMoveController().setNewDirection(x2, y2, z2, heading);
@@ -90,7 +90,7 @@ public class CM_SUMMON_MOVE extends AionClientPacket {
 		World.getInstance().updatePosition(summonOrMercenary, x, y, z, heading);
 		m.updateLastMove();
 
-		if ((type & MovementMask.POSITION) == MovementMask.POSITION || type == MovementMask.IMMEDIATE)
+		if ((type & MovementMask.MOVE) == MovementMask.MOVE || type == MovementMask.IMMEDIATE)
 			PacketSendUtility.broadcastToSightedPlayers(summonOrMercenary, new SM_MOVE(summonOrMercenary));
 	}
 }

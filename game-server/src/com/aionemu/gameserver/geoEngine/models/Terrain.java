@@ -208,4 +208,34 @@ public class Terrain {
 	private float getMaximumZDiff(Vector3f v1, Vector3f v2, Vector3f v3) {
 		return Math.max(v1.z, Math.max(v2.z, v3.z)) - Math.min(v1.z, Math.min(v2.z, v3.z));
 	}
+
+	/**
+	 * Height used for navigation cell heights and terrain ground queries:
+	 * a 4-corner bilinear blend in a fixed float operation order.
+	 * Samples marked as holes give NaN; the perimeter (x = 0 or y = 0) and the extra outer row and column are zero, as in getZ.
+	 * The two low bits of each sample hold a cell type, not height, so they are masked out.
+	 */
+	public float getBilinearZAt(float x, float y) {
+		if (!hasHeightmap() || !(x >= 0) || !(y >= 0))
+			return Float.NaN;
+		float gridX = x * .5f;
+		float gridY = y * .5f;
+		int left = (int) gridX;
+		int bottom = (int) gridY;
+		if (left >= heightmapXSize || bottom >= heightmapYSize)
+			return Float.NaN;
+		float lowLow = getSample(left, bottom), highLow = getSample(left + 1, bottom);
+		float lowHigh = getSample(left, bottom + 1), highHigh = getSample(left + 1, bottom + 1);
+		float fractionX = gridX - left, fractionY = gridY - bottom;
+		float restX = 1 - fractionX, restY = 1 - fractionY;
+		return ((lowLow * restX + highLow * fractionX) * restY + (lowHigh * restX + highHigh * fractionX) * fractionY) * HEIGHTMAP_MAX_Z_EXCLUSIVE / (0xFFFF + 1f);
+	}
+
+	private float getSample(int xIndex, int yIndex) {
+		// same border rule as getZ: the perimeter is overwritten with 0 (before the hole check), the outer row and column are 0
+		if (xIndex == 0 || yIndex == 0 || xIndex == heightmapXSize || yIndex == heightmapYSize)
+			return 0;
+		short sample = heightmap.length == 1 ? heightmap[0] : heightmap[yIndex + (xIndex * heightmapYSize)];
+		return sample == -1 ? Float.NaN : Short.toUnsignedInt(sample) & 0xFFFC;
+	}
 }

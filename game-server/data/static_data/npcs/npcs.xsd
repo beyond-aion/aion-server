@@ -30,14 +30,16 @@
 		<xs:attribute name="ammo_speed" type="xs:int"/>
 		<xs:attribute name="rating" type="NpcRating"/>
 		<xs:attribute name="rank" type="NpcRank"/>
-		<xs:attribute name="srange" type="xs:int" default="0"/>
-		<xs:attribute name="sangle" type="xs:int" default="360"/>
+		<xs:attribute name="srange" type="xs:int" default="20"/>
+		<xs:attribute name="srange_short" type="xs:int" default="3"/>
+		<xs:attribute name="sangle" type="xs:int" default="240"/>
 		<xs:attribute name="tribe" type="TribeClass"/>
 		<xs:attribute name="type" type="NpcTemplateType"/>
 		<xs:attribute name="abyss_type" type="AbyssType"/>
 		<xs:attribute name="ai" type="xs:string"/>
 		<xs:attribute name="race" type="Race"/>
 		<xs:attribute name="hpgauge" type="xs:int"/>
+		<xs:attribute name="mesh" type="xs:string"/>
 		<xs:attribute name="arange" type="xs:int"/>
 		<xs:attribute name="cast_speed" type="xs:int" default="1000"/>
 		<xs:attribute name="cancel_level" type="xs:int" default="100"/>
@@ -49,6 +51,9 @@
 		<xs:attribute name="mobile_event" type="xs:int"/>
 		<xs:attribute name="flag_type" type="xs:int"/>
 		<xs:attribute name="war_flag" type="xs:int"/>
+		<xs:attribute name="follow_unreachable_flying" type="xs:boolean" default="false"/>
+		<xs:attribute name="can_pass_wall" type="xs:boolean" default="false"/>
+		<xs:attribute name="max_chase_time" type="xs:int" default="0"/>
 	</xs:complexType>
 	<xs:complexType name="npcEquipmentList">
 		<xs:sequence>

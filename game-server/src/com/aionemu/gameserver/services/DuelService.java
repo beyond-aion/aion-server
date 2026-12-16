@@ -18,6 +18,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.services.player.PlayerService;
 import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.SkillTargetSlot;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
@@ -188,6 +189,8 @@ public class DuelService {
 		PacketSendUtility.sendPacket(requester, SM_DUEL.duelStarted(responder.getObjectId()));
 		PacketSendUtility.sendPacket(responder, SM_DUEL.duelStarted(requester.getObjectId()));
 		registerDuel(requester.getObjectId(), responder.getObjectId());
+		CreatureMoveNotifier.notifyMove(requester);
+		CreatureMoveNotifier.notifyMove(responder);
 		scheduleDuelStart(requester, responder);
 	}
 
@@ -295,6 +298,10 @@ public class DuelService {
 			duels.remove(opponentId);
 			removeAndEndTask(player.getObjectId());
 			removeAndEndTask(opponentId);
+			CreatureMoveNotifier.notifyMove(player);
+			Player opponent = World.getInstance().getPlayer(opponentId);
+			if (opponent != null)
+				CreatureMoveNotifier.notifyMove(opponent);
 		}
 	}
 

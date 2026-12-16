@@ -33,7 +33,21 @@ public class SM_MOVE extends AionServerPacket {
 	}
 
 	public SM_MOVE(Creature creature, byte movementMask) {
-		this(creature, movementMask, null);
+		this(creature, movementMask, creature.getHeading());
+	}
+
+	/**
+	 * The heading is passed in because the packet of a random walk stage carries the heading the creature had before the stage.
+	 */
+	public SM_MOVE(Creature creature, byte movementMask, byte heading) {
+		this(creature, movementMask, heading, null);
+	}
+
+	/**
+	 * A move the server drives itself, with the movement vector it drives the creature along.
+	 */
+	public SM_MOVE(Creature creature, byte movementMask, Vector3f vector) {
+		this(creature, movementMask, creature.getHeading(), vector);
 	}
 
 	/**
@@ -42,14 +56,15 @@ public class SM_MOVE extends AionServerPacket {
 	 *
 	 * @param vector the movement vector of a move the server drives itself, or null for the one the client reported last
 	 */
-	public SM_MOVE(Creature creature, byte movementMask, Vector3f vector) {
+	private SM_MOVE(Creature creature, byte movementMask, byte heading, Vector3f vector) {
 		CreatureMoveController<?> mc = creature.getMoveController();
 		PlayableMoveController<?> pmc = mc instanceof PlayableMoveController ? (PlayableMoveController<?>) mc : null;
 		this.objectId = creature.getObjectId();
-		this.x = creature.getX();
-		this.y = creature.getY();
-		this.z = creature.getZ();
-		this.heading = creature.getHeading();
+		float[] position = creature.getCoordinates();
+		this.x = position[0];
+		this.y = position[1];
+		this.z = position[2];
+		this.heading = heading;
 		this.movementMask = movementMask;
 		this.playable = pmc != null;
 		this.targetX = mc.getTargetX2();
@@ -87,7 +102,7 @@ public class SM_MOVE extends AionServerPacket {
 
 		writeC(movementMask);
 
-		if ((movementMask & MovementMask.POSITION) == MovementMask.POSITION && (movementMask & MovementMask.MANUAL) == MovementMask.MANUAL) {
+		if ((movementMask & MovementMask.MOVE) == MovementMask.MOVE && (movementMask & MovementMask.HAS_DATA) == MovementMask.HAS_DATA) {
 			if (playable && (movementMask & MovementMask.ABSOLUTE) == 0) {
 				writeF(vectorX);
 				writeF(vectorY);

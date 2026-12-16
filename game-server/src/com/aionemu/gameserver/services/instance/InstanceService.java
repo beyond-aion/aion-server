@@ -26,6 +26,7 @@ import com.aionemu.gameserver.spawnengine.WalkerFormator;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.*;
+import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
@@ -103,6 +104,7 @@ public class InstanceService {
 		}
 		instance.getInstanceHandler().onInstanceDestroy();
 		WalkerFormator.onInstanceDestroy(worldId, instanceId);
+		GeoService.getInstance().removeInstance(worldId, instanceId);
 	}
 
 	public static WorldMapInstance getOrRegisterInstance(int worldId, Player player) {

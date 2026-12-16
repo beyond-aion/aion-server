@@ -24,12 +24,16 @@ public class SM_NPC_INFO extends AionServerPacket {
 	private int creatorId;
 	private String masterName;
 	private CreatureType creatureType;
+	private float x, y, z;
+	private float targetX, targetY, targetZ;
+	private byte movementMask;
 
 	public SM_NPC_INFO(Npc npc, Player player) {
 		this.npc = npc;
 		creatorId = npc.getCreatorId();
 		masterName = npc.getMasterName();
 		creatureType = npc.getType(player);
+		takeMovementSnapshot();
 	}
 
 	public SM_NPC_INFO(Summon summon, Player player) {
@@ -38,16 +42,31 @@ public class SM_NPC_INFO extends AionServerPacket {
 		creatorId = owner.getObjectId();
 		masterName = owner.getName();
 		creatureType = summon.getType(player);
+		takeMovementSnapshot();
+	}
+
+	/**
+	 * Samples the position and the movement state once, at construction. The target is read before the mask: a reset writes the mask first.
+	 */
+	private void takeMovementSnapshot() {
+		float[] position = npc.getCoordinates();
+		x = position[0];
+		y = position[1];
+		z = position[2];
+		CreatureMoveController<?> mc = npc.getMoveController();
+		targetX = mc.getTargetX2();
+		targetY = mc.getTargetY2();
+		targetZ = mc.getTargetZ2();
+		movementMask = mc.getMovementMask();
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
 		NpcTemplate npcTemplate = (NpcTemplate) npc.getObjectTemplate();
-		CreatureMoveController<?> mc = npc.getMoveController();
 
-		writeF(npc.getX());
-		writeF(npc.getY());
-		writeF(npc.getZ());
+		writeF(x);
+		writeF(y);
+		writeF(z);
 		writeD(npc.getObjectId());
 		writeD(npcTemplate.getTemplateId()); // npc id reference for hp gauge + talk properties
 		writeD(npcTemplate.getTemplateId()); // npc id reference for visual appearance
@@ -67,9 +86,9 @@ public class SM_NPC_INFO extends AionServerPacket {
 		writeD(npcTemplate.getL10nId());
 		writeD(npcTemplate.getTitleId());// TODO: implement fortress titles
 
-		writeH(0x00);// unk
-		writeC(0x00);// unk
-		writeD(0x00);// unk
+		writeC(0x00); // stance
+		writeD(0x00); // legion id, 0 for npcs
+		writeS(""); // legion name
 
 		/*
 		 * Creator/Master Info (Summon, Kisk, Etc)
@@ -104,22 +123,16 @@ public class SM_NPC_INFO extends AionServerPacket {
 		writeH(npcTemplate.getAttackSpeed());
 		writeH(npcTemplate.getAttackSpeed());
 		writeC(npc.isFlag() ? 0x13 : npc.isNewSpawn() ? 0x01 : 0x00);
-		writeF(mc.getTargetX2());
-		writeF(mc.getTargetY2());
-		writeF(mc.getTargetZ2());
-		writeC(mc.getMovementMask()); // move type
+		writeF(targetX);
+		writeF(targetY);
+		writeF(targetZ);
+		writeC(movementMask); // move type
 		writeH(npc.getSpawn() == null ? 0 : npc.getSpawn().getStaticId());
-		writeC(0);
-		writeC(0); // all unknown
-		writeC(0);
-		writeC(0);
-		writeC(0);
-		writeC(0);
-		writeC(0);
-		writeC(0);
+		writeD(0); // flight path id
+		writeD(0); // flight path distance
 		writeC(npc.getVisualState()); // visualState
 		writeH(npc.getNpcObjectType().getId());
-		writeC(0x00); // unk
+		writeC(0); // unk > 1 -> enables loot effect?
 		writeD(npc.getTarget() == null ? 0 : npc.getTarget().getObjectId());
 		writeD(TownService.getInstance().getTownIdByPosition(npc));
 		writeD(0);// unk 4.7.5

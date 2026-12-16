@@ -22,9 +22,9 @@ public class BuffSleepEffect extends SleepEffect {
 	@Override
 	public void startEffect(final Effect effect) {
 		final Creature effected = effect.getEffected();
-		effected.getController().cancelCurrentSkill(effect.getEffector());
 		effect.setAbnormal(AbnormalState.SLEEP);
 		effected.getEffectController().setAbnormal(AbnormalState.SLEEP);
+		effected.getController().cancelCurrentSkill(effect.getEffector());
 	}
 
 }

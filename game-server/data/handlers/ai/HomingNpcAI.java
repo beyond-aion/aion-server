@@ -22,7 +22,7 @@ public class HomingNpcAI extends GeneralNpcAI {
 
 	@Override
 	public AttackIntention chooseAttackIntention() {
-		if (getTarget() != null && chooseSkillAttack(false))
+		if (getOwner().getChaseTarget() != null && chooseSkillAttack(false))
 			return AttackIntention.SKILL_ATTACK;
 
 		return AttackIntention.SIMPLE_ATTACK;

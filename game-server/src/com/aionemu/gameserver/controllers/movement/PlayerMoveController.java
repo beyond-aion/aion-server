@@ -49,6 +49,24 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	private long jumpStartMillis;
 	private float jumpStartX, jumpStartY, jumpStartZ, jumpVelocityX, jumpVelocityY, jumpVelocityZ;
 	private volatile long speedInfoSentMillis;
+	private static final float[] NO_VELOCITY = new float[3];
+	/**
+	 * The predicted velocity (x, y, z) in meters per second. Rule: a published array is never written again; every change assigns a new array, so a reader
+	 * on another thread always sees one complete vector.
+	 */
+	private volatile float[] velocity = NO_VELOCITY;
+	/**
+	 * The clicked point (x, y, z) from a click on a point until the client sends a direction or a stop, or the server stops the movement; null otherwise.
+	 * The position reports of such a move carry the absolute flag too, so their direction is the one towards this point, at which the offsets of
+	 * {@link #getPredictedOffset} are cut. Like the velocity, this array is never mutated: a new array is stored on every change.
+	 */
+	private volatile float[] clickTarget;
+	/**
+	 * Squared length (about 7 cm) below which the direction the client sent counts as no direction: the velocity is then zero.
+	 * The length is that of the movement vector, or of the clicked point minus the position in a click move. It is not the
+	 * distance the player moved, so a player who pushes against an obstacle still sends a full vector and keeps a velocity.
+	 */
+	private static final float MIN_MOVE_DISTANCE_SQUARED = 0.005f;
 
 	public PlayerMoveController(Player owner) {
 		super(owner);
@@ -75,6 +93,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	 */
 	public void onMoveFromClient() {
 		updateLastMove();
+		updateVelocity();
 		lastMovementMask = getMovementMask();
 		lastPositionFromClientMillis = System.currentTimeMillis();
 		if (lastPositionFromClient == null || lastPositionFromClient.getMapId() != owner.getWorldId())
@@ -82,6 +101,120 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 		else
 			lastPositionFromClient.setXYZH(owner.getX(), owner.getY(), owner.getZ(), owner.getHeading());
 		updateMovementModifiers();
+	}
+
+	/**
+	 * The direction is the one the client sends: the movement vector, or the clicked point for a click move. It is not the displacement since the previous
+	 * packet, which still shows the old direction after a turn. On the ground the height is not predicted, and a keyboard direction gets the sideways or
+	 * backward speed of {@link StatFunctions#adjustSpeedByMovementModifier}.
+	 */
+	private void updateVelocity() {
+		byte mask = getMovementMask();
+		MoveRequest request = getMoveRequest(mask);
+		float[] target = clickTarget;
+		if (request == MoveRequest.POINT)
+			target = new float[] { getTargetX2(), getTargetY2(), getTargetZ2() };
+		else if (request == MoveRequest.DIRECTION || request == MoveRequest.STOP)
+			target = null;
+		float dx = 0, dy = 0, dz = 0;
+		float speed = owner.getGameStats().getMovementSpeedFloat();
+		if ((mask & MovementMask.MOVE) == MovementMask.MOVE) {
+			if ((mask & MovementMask.ABSOLUTE) != MovementMask.ABSOLUTE) {
+				dx = vectorX;
+				dy = vectorY;
+				dz = vectorZ;
+				speed = StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), speed);
+			} else if (target != null) { // null for reports which were still on their way when the server stopped the movement, their target is gone
+				dx = target[0] - owner.getX();
+				dy = target[1] - owner.getY();
+				dz = target[2] - owner.getZ();
+			}
+		}
+		velocity = velocityOf(dx, dy, dz, speed, owner.isFlying());
+		clickTarget = target;
+	}
+
+	/**
+	 * The velocity (x, y, z) of a direction, scaled to the given speed. Without a direction long enough to count, the velocity is zero.
+	 *
+	 * @param keepHeight False to drop the height part of the direction, as on the ground, where a jump does not move the player forward.
+	 * @return a new array, or {@link #NO_VELOCITY}, which the caller must not modify
+	 */
+	static float[] velocityOf(float dx, float dy, float dz, float speed, boolean keepHeight) {
+		if (!keepHeight)
+			dz = 0;
+		float lengthSquared = dx * dx + dy * dy + dz * dz;
+		if (lengthSquared < MIN_MOVE_DISTANCE_SQUARED)
+			return NO_VELOCITY;
+		float factor = speed / (float) Math.sqrt(lengthSquared);
+		return new float[] { dx * factor, dy * factor, dz * factor };
+	}
+
+	/**
+	 * The offset the player covers in the given time at the current velocity, in meters. In a click move the offset is cut at the clicked point, the
+	 * target of the last move packet, so the prediction never overshoots it. Under fear or confusion it follows the flee point of the server instead, see
+	 * {@link #getControlledOffset}.
+	 *
+	 * @param seconds the time to predict, in seconds
+	 * @return the offset (x, y, z), a new array
+	 */
+	public float[] getPredictedOffset(float seconds) {
+		if (isControlled()) {
+			return getControlledOffset(seconds);
+		}
+		float[] v = velocity;
+		float[] target = clickTarget;
+		float[] offset = {v[0] * seconds, v[1] * seconds, v[2] * seconds};
+		if (target == null) {
+			return offset;
+		}
+		return limitOffset(offset, new float[]{owner.getX(), owner.getY(), owner.getZ()}, target);
+	}
+
+	private float[] getControlledOffset(float seconds) {
+		if (!isStarted() || !owner.canPerformMove()) {
+			return new float[3];
+		}
+		float[] from = {owner.getX(), owner.getY(), owner.getZ()};
+		float[] to = {targetDestX, targetDestY, targetDestZ};
+		float dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
+		float distance = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+		if (distance < 0.01f) {
+			return new float[3];
+		}
+		float factor = getControlledSpeed() * seconds / distance;
+		return limitOffset(new float[]{dx * factor, dy * factor, dz * factor}, from, to);
+	}
+
+	/**
+	 * Shortens an offset to the distance from {@code from} to {@code to}, keeping its direction. An offset that does not reach {@code to} is returned as it is.
+	 */
+	static float[] limitOffset(float[] offset, float[] from, float[] to) {
+		float rx = to[0] - from[0], ry = to[1] - from[1], rz = to[2] - from[2];
+		float remaining = (float) Math.sqrt(rx * rx + ry * ry + rz * rz);
+		float length = (float) Math.sqrt(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]);
+		if (length <= remaining) {
+			return offset.clone();
+		}
+		float factor = remaining / length;
+		return new float[]{offset[0] * factor, offset[1] * factor, offset[2] * factor};
+	}
+
+	/**
+	 * Forgets the predicted movement until the next move packet: the server stopped or moved the player.
+	 */
+	public void clearPrediction() {
+		clickTarget = null;
+		velocity = NO_VELOCITY;
+	}
+
+	/**
+	 * A stop of the server ends the click move and the prediction as well, before the target is cleared, so no prediction runs towards the old target.
+	 */
+	@Override
+	public void abortMove() {
+		clearPrediction();
+		super.abortMove();
 	}
 
 	private void updateMovementModifiers() {
@@ -93,13 +226,13 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	}
 
 	/**
-	 * Only packets with both POSITION and MANUAL carry a new movement request. All others keep the current direction as long as the movement goes on
-	 * (POSITION) or the player is airborne (FALL), so neither turning in mid air nor a plain position update restarts the activation timer.
+	 * Only packets with both MOVE and HAS_DATA carry a new movement request. All others keep the current direction as long as the movement goes on
+	 * (MOVE) or the player is airborne (FALL), so neither turning in mid air nor a plain position update restarts the activation timer.
 	 */
 	static MoveRequest getMoveRequest(byte movementMask) {
-		if ((movementMask & MovementMask.POSITION) == MovementMask.POSITION && (movementMask & MovementMask.MANUAL) == MovementMask.MANUAL)
+		if ((movementMask & MovementMask.MOVE) == MovementMask.MOVE && (movementMask & MovementMask.HAS_DATA) == MovementMask.HAS_DATA)
 			return (movementMask & MovementMask.ABSOLUTE) == MovementMask.ABSOLUTE ? MoveRequest.POINT : MoveRequest.DIRECTION;
-		if ((movementMask & MovementMask.POSITION) == 0 && (movementMask & MovementMask.FALL) == 0)
+		if ((movementMask & MovementMask.MOVE) == 0 && (movementMask & MovementMask.FALL) == 0)
 			return MoveRequest.STOP;
 		return MoveRequest.CONTINUE;
 	}

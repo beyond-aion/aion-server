@@ -10,9 +10,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.ai.state.NpcUseSkillState;
 import com.aionemu.gameserver.controllers.attack.AttackResult;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.AttackUtil;
@@ -22,7 +22,7 @@ import com.aionemu.gameserver.controllers.observer.TerrainZoneCollisionMaterialA
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.TaskId;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
+import com.aionemu.gameserver.model.animations.AttackAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -41,13 +41,16 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SKILL_CANCEL;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.EarlyForcedMoveService;
+import com.aionemu.gameserver.services.HitDelayService;
+import com.aionemu.gameserver.services.NpcMotionService;
 import com.aionemu.gameserver.services.item.ItemPacketService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.condition.SkillChargeCondition;
 import com.aionemu.gameserver.skillengine.model.*;
 import com.aionemu.gameserver.skillengine.model.Skill.SkillMethod;
 import com.aionemu.gameserver.skillengine.properties.Properties.CastState;
-import com.aionemu.gameserver.taskmanager.tasks.MovementNotifyTask;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -58,7 +61,7 @@ import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 
 /**
  * This class is for controlling Creatures [npc's, players etc]
- * 
+ *
  * @author -Nemesiss-, ATracer(2009-09-29), Sarynth, Wakizashi
  */
 public abstract class CreatureController<T extends Creature> extends VisibleObjectController<T> {
@@ -71,8 +74,12 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	@Override
 	public void notSee(VisibleObject object, ObjectDeleteAnimation animation) {
 		super.notSee(object, animation);
-		if (object.equals(getOwner().getTarget()) && getOwner().getAi().getSubState() != AISubState.TARGET_LOST)
-			getOwner().setTarget(null);
+		if (object.equals(getOwner().getTarget()))
+			clearTargetWhenNotSeen(object);
+	}
+
+	protected void clearTargetWhenNotSeen(VisibleObject target) {
+		getOwner().setTarget(null);
 	}
 
 	@Override
@@ -127,7 +134,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * Notify everyone in knownlist about move event
 	 */
 	protected void notifyAIOnMove() {
-		MovementNotifyTask.getInstance().add(getOwner());
+		CreatureMoveNotifier.notifyMove(getOwner());
 	}
 
 	/**
@@ -164,10 +171,13 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			getOwner().setState(CreatureState.DEAD);
 		getOwner().getObserveController().notifyDeathObservers(lastAttacker);
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(),
-			new SM_EMOTION(getOwner(), EmotionType.DIE, 0, getOwner().equals(lastAttacker) ? 0 : lastAttacker.getObjectId()));
+				new SM_EMOTION(getOwner(), EmotionType.DIE, 0, getOwner().equals(lastAttacker) ? 0 : lastAttacker.getObjectId()));
 		getOwner().getKnownList().forEachObject(o -> {
-			if (o instanceof Creature creature)
+			if (o instanceof Creature creature) {
 				creature.getAggroList().stopHating(getOwner());
+				if (creature instanceof Npc npc && npc.getChaseTarget() == getOwner() && npc.getAi() instanceof NpcAI npcAI)
+					npcAI.requestCombatAction();
+			}
 		});
 	}
 
@@ -207,17 +217,12 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 
 	/**
 	 * Perform tasks when Creature was attacked
-	 * 
-	 * @param attacker
-	 *          creature the damage is credited to, which is not always the effector (reflected and protected damage)
-	 * @param effect
-	 *          effect which dealt the damage, null for auto attacks
-	 * @param notifyAttack
-	 *          whether the hit may interrupt casts and notify attack observers
-	 * @param criticalProcEffect
-	 *          stumble which procced from an earlier critical hit and is applied on top of this damage, null if none procced
-	 * @param criticalHit
-	 *          whether the attack status packet must mark this damage as a critical hit
+	 *
+	 * @param attacker           creature the damage is credited to, which is not always the effector (reflected and protected damage)
+	 * @param effect             effect which dealt the damage, null for auto attacks
+	 * @param notifyAttack       whether the hit may interrupt casts and notify attack observers
+	 * @param criticalProcEffect stumble which procced from an earlier critical hit and is applied on top of this damage, null if none procced
+	 * @param criticalHit        whether the attack status packet must mark this damage as a critical hit
 	 */
 	private void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (!getOwner().isSpawned())
@@ -248,6 +253,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		// notify all NPC's around that creature is attacking me
 		getOwner().getKnownList().forEachNpc(npc -> npc.getAi().onCreatureEvent(AIEventType.CREATURE_NEEDS_SUPPORT, getOwner()));
 		getOwner().getLifeStats().reduceHp(type, damage, effect == null ? 0 : effect.getSkillId(), logId, attacker, criticalHit);
+		afterDamageApplied();
 		getOwner().incrementAttackedCount();
 
 		if (!getOwner().isDead() && attacker instanceof Player player) {
@@ -259,6 +265,12 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		}
 		if (effect != null && type == TYPE.DELAYDAMAGE)
 			effect.broadcastHate();
+	}
+
+	/**
+	 * Called after a hit has lowered the HP of this creature, whichever path delivered it: direct attacks, damage over time and delayed hits.
+	 */
+	protected void afterDamageApplied() {
 	}
 
 	private void calculateGodStoneEffects(Player attacker) {
@@ -306,9 +318,16 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	}
 
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
+		attackTarget(target, time, null, skipChecks);
+	}
+
+	/**
+	 * @param animation the auto attack animation that the hit time belongs to, or null to pick it here
+	 */
+	public void attackTarget(Creature target, int time, AttackAnimation animation, boolean skipChecks) {
 		boolean addAttackObservers = true;
 		if (!skipChecks
-			&& (target == null || getOwner().isDeadOrDoomed() || !getOwner().canAttack() || !getOwner().isSpawned())) {
+				&& (target == null || getOwner().isDeadOrDoomed() || !getOwner().canAttack() || !getOwner().isSpawned())) {
 			return;
 		}
 		if (getOwner() instanceof Player player)
@@ -317,7 +336,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			player.blockQuitting();
 
 		// Calculate and apply damage
-		AttackHandAnimation attackHandAnimation = AttackHandAnimation.MAIN_HAND;
+		AttackAnimation attackAnimation = AttackAnimation.ANIMATION_0;
 		AttackTypeAnimation attackTypeAnimation = AttackTypeAnimation.MELEE;
 		List<AttackResult> attackResult;
 
@@ -328,10 +347,10 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			attackResult = AttackUtil.calculatePhysAttackResult(getOwner(), target, calculationTypes);
 		else {
 			attackResult = AttackUtil.calculateMagAttackResult(getOwner(), target, getOwner().getAttackType().getMagicalElement(), calculationTypes);
-			attackHandAnimation = AttackHandAnimation.OFF_HAND;
+			attackAnimation = AttackAnimation.ANIMATION_1;
 		}
+		if (animation != null) attackAnimation = animation;
 		if (getOwner() instanceof Npc) {
-			attackHandAnimation = getOwner().getAi().modifyAttackHandAnimation(attackHandAnimation);
 			attackTypeAnimation = getOwner().getAi().getAttackTypeAnimation(target);
 		}
 
@@ -349,9 +368,12 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			if (criticalProcEffect != null && (criticalProcEffect.getEffectResult() == EffectResult.DODGE || criticalProcEffect.getEffectResult() == EffectResult.RESIST))
 				criticalProcEffect = null;
 		}
+		int attackNo = getOwner().getGameStats().getAttackCounter();
+		if (criticalProcEffect != null)
+			criticalProcEffect.setForcedMoveType(attackNo & 0x0F);
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(),
-			new SM_ATTACK(getOwner(), target, getOwner().getGameStats().getAttackCounter(), time, attackTypeAnimation, attackHandAnimation, attackResult, criticalProcEffect),
-			AIEventType.CREATURE_NEEDS_HELP);
+				new SM_ATTACK(getOwner(), target, attackNo, time, attackTypeAnimation, attackAnimation, attackResult, criticalProcEffect),
+				AIEventType.CREATURE_NEEDS_HELP);
 
 		getOwner().getGameStats().increaseAttackCounter();
 		if (addAttackObservers) {
@@ -365,8 +387,14 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			ShieldDamage.applyAll(shieldDamages, false);
 		} else {
 			boolean lethalHitLatched = target.getLifeStats().latchLethalHit(getOwner(), damage);
+			if (criticalProcEffect != null) {
+				// the proc applies with the hit, its target position is already sent with SM_ATTACK
+				criticalProcEffect.setStateDelayMillis(HitDelayService.stateDelayMillis(time, HitDelayService.autoAttackHitDelayMillis(time)));
+				EarlyForcedMoveService.schedule(List.of(criticalProcEffect), time, true);
+			}
 			ThreadPoolManager.getInstance().schedule(
-				new DelayedOnAttack(target, getOwner(), damage, firstAttackStatus, criticalProcEffect, shieldDamages, lethalHitLatched), time);
+					new DelayedOnAttack(target, getOwner(), damage, firstAttackStatus, criticalProcEffect, shieldDamages, lethalHitLatched),
+					HitDelayService.autoAttackHitDelayMillis(time));
 		}
 	}
 
@@ -514,15 +542,44 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	}
 
 	public Skill abortCast() {
+		return abortCast(null);
+	}
+
+	/**
+	 * Aborts the cast only while the expected skill instance is still current.
+	 */
+	public Skill abortCast(Skill expectedSkill) {
 		Creature creature = getOwner();
-		Skill castingSkill = creature.getCastingSkill();
-		if (castingSkill != null) {
-			castingSkill.cancelCast();
-			creature.setCasting(null);
+		Skill castingSkill;
+		boolean nothingCasting;
+		NpcUseSkillState expectedState = null;
+		synchronized (creature.getCastLock()) {
+			castingSkill = creature.getCastingSkill();
+			nothingCasting = castingSkill == null && expectedSkill == null;
+			if (!nothingCasting) {
+				if (castingSkill == null || expectedSkill != null && castingSkill != expectedSkill)
+					return null;
+				if (creature instanceof Npc npc)
+					if (npc.getAi() instanceof NpcAI npcAI)
+						expectedState = npcAI.currentSkillUseState();
+				castingSkill.cancelCast();
+				if (!creature.clearCasting(castingSkill))
+					return null;
+			}
+		}
+		if (nothingCasting) {
+			if (creature instanceof Npc npc) {
+				if (npc.getAi() instanceof NpcAI npcAI)
+					npcAI.endSkillUse(); // also drops a chosen but not yet started NPC skill
+				npc.getGameStats().setLastSkill(null);
+			}
+			return null;
 		}
 		if (creature instanceof Npc npc) {
-			creature.getAi().setSubStateIfNot(AISubState.NONE);
+			if (npc.getAi() instanceof NpcAI npcAI)
+				npcAI.finishSkillUse(expectedState, castingSkill);
 			npc.getGameStats().setLastSkill(null);
+			npc.getGameStats().setAnimationEnd(System.currentTimeMillis() + NpcMotionService.SKILL_CANCEL_WAIT_MILLIS);
 		}
 		return castingSkill;
 	}
@@ -536,12 +593,22 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 */
 	public void cancelCurrentSkill(Creature lastAttacker, SM_SYSTEM_MESSAGE msg) {
 		Skill castingSkill = abortCast();
+		finishCancelCurrentSkill(castingSkill, lastAttacker, msg);
+	}
+
+	/** Cancels the expected cast instance, if it is still current. */
+	public void cancelCurrentSkill(Skill expectedSkill, Creature lastAttacker, SM_SYSTEM_MESSAGE msg) {
+		Skill castingSkill = expectedSkill == null ? null : abortCast(expectedSkill);
+		finishCancelCurrentSkill(castingSkill, lastAttacker, msg);
+	}
+
+	private void finishCancelCurrentSkill(Skill castingSkill, Creature lastAttacker, SM_SYSTEM_MESSAGE msg) {
 		if (castingSkill == null)
 			return;
 
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(), new SM_SKILL_CANCEL(getOwner(), castingSkill.getSkillTemplate().getSkillId()));
 		if (getOwner().getAi() instanceof NpcAI npcAI) {
-				npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
+			npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);
 		}
 		if (lastAttacker instanceof Player) {
 			PacketSendUtility.sendPacket((Player) lastAttacker, SM_SYSTEM_MESSAGE.STR_SKILL_TARGET_SKILL_CANCELED());
@@ -581,47 +648,6 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		cancelTask(TaskId.DECAY);
 		getOwner().getMoveController().abortMove();
 		getOwner().getAggroList().clear();
-	}
-
-	private static final class DelayedOnAttack implements Runnable {
-
-		private Creature target;
-		private Creature creature;
-		private int finalDamage;
-		private AttackStatus attackStatus;
-		private Effect criticalProcEffect;
-		private final List<ShieldDamage> shieldDamages;
-		private final boolean lethalHitLatched;
-
-		private DelayedOnAttack(Creature target, Creature creature, int finalDamage, AttackStatus attackStatus, Effect criticalProcEffect,
-			List<ShieldDamage> shieldDamages, boolean lethalHitLatched) {
-			this.target = target;
-			this.creature = creature;
-			this.finalDamage = finalDamage;
-			this.attackStatus = attackStatus;
-			this.criticalProcEffect = criticalProcEffect;
-			this.shieldDamages = shieldDamages;
-			this.lethalHitLatched = lethalHitLatched;
-		}
-
-		@Override
-		public void run() {
-			try {
-				ShieldDamage.applyAll(shieldDamages, true); // reflected damage hits the attacker before the hit itself lands
-				target.getController().onAttack(creature, finalDamage, attackStatus, criticalProcEffect);
-			} finally {
-				try {
-					ShieldDamage.applyAll(shieldDamages, false); // protected damage
-				} finally {
-					if (lethalHitLatched)
-						target.getLifeStats().releaseLethalHit();
-					target = null;
-					creature = null;
-					criticalProcEffect = null;
-				}
-			}
-		}
-
 	}
 
 }

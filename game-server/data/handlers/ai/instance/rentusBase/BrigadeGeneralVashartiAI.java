@@ -149,11 +149,12 @@ public class BrigadeGeneralVashartiAI extends AggressiveNpcAI implements HpPhase
 
 	@Override
 	public boolean isDestinationReached() {
-		if (getState() == AIState.FORCED_WALKING && PositionUtil.getDistance(getOwner().getX(), getOwner().getY(), 188.17f, 414.06f) <= 1f
+		boolean reached = super.isDestinationReached(); // evaluated first, because the skill cast below switches the state to FIGHT and super would then check attack range
+		if (reached && getState() == AIState.FORCED_WALKING && PositionUtil.getDistance(getOwner().getX(), getOwner().getY(), 188.17f, 414.06f) <= 1f
 			&& isInFlameShowerEvent.compareAndSet(false, true)) {
 			SkillEngine.getInstance().getSkill(getOwner(), 20533, 1, getOwner()).useSkill(); // off (skill name)
 		}
-		return super.isDestinationReached();
+		return reached;
 	}
 
 	private void clearSpawns() {

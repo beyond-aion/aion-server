@@ -13,7 +13,7 @@ public class AIConfig {
 	 * Debug (for developers)
 	 */
 	@Property(key = "gameserver.ai.move.debug", defaultValue = "true")
-	public static boolean MOVE_DEBUG;
+	public static volatile boolean MOVE_DEBUG;
 
 	@Property(key = "gameserver.ai.event.debug", defaultValue = "false")
 	public static boolean EVENT_DEBUG;

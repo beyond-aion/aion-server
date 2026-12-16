@@ -15,8 +15,10 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
+import com.aionemu.gameserver.geoEngine.navigation.model.DespawnableType;
 import com.aionemu.gameserver.geoEngine.scene.*;
 import com.aionemu.gameserver.model.house.HouseDoorState;
+import com.aionemu.gameserver.services.event.EventService;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.RegionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -29,6 +31,14 @@ public class GeoMap extends Node {
 	private static final Logger log = LoggerFactory.getLogger(GeoMap.class);
 	public static final float COLLISION_CHECK_Z_OFFSET = 1;
 	private static final float COLLISION_BOUND_OFFSET = 0.5f;
+	/**
+	 * A surface more than this above the check point is penalised.
+	 */
+	private static final float GROUND_ABOVE_TOLERANCE = 0.1f;
+	/**
+	 * Penalty added to a surface more than {@link #GROUND_ABOVE_TOLERANCE} above the check point.
+	 */
+	private static final float GROUND_ABOVE_PENALTY = 10000f;
 	private static final int NODE_CHUNK_SIZE = 256;
 	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
 
@@ -78,6 +88,10 @@ public class GeoMap extends Node {
 		this.terrain = terrain;
 	}
 
+	public Terrain getTerrain() {
+		return terrain;
+	}
+
 	private Node getOrCreateChunk(Spatial child) {
 		int chunkId = RegionUtil.get2DRegionId(NODE_CHUNK_SIZE, child.getWorldBound().getCenterX(), child.getWorldBound().getCenterY());
 		Node node = chunkById.get(chunkId);
@@ -116,6 +130,68 @@ public class GeoMap extends Node {
 			terrain.collideAtOrigin(r, results);
 		CollisionResult closestCollision = results.getClosestCollision();
 		return closestCollision == null ? Float.NaN : closestCollision.getContactPoint().z;
+	}
+
+	/**
+	 * Ground height at (x, y) that is closest to checkZ. The candidates are the terrain height, when it lies within maxDistance of
+	 * checkZ, and every surface that a vertical ray from checkZ + maxDistance down to checkZ - maxDistance hits at (x, y).
+	 * A candidate scores its distance to checkZ. A candidate above checkZ also gets a large penalty when it is more than
+	 * {@link #GROUND_ABOVE_TOLERANCE} above. The candidate with the smallest score wins. On equal scores the earlier candidate wins:
+	 * the terrain first, then the surfaces in hit order. Siege shields are not ground.
+	 *
+	 * @return the best height, or {@link Float#NaN} when there is no candidate
+	 */
+	public float getBestGroundZ(float x, float y, float checkZ, float maxDistance, int instanceId) {
+		// Surfaces that let sight through (gratings, bridges) count as ground too, so a physical-only scan is not enough
+		CollisionResults results = new CollisionResults((byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId()), instanceId,
+				IgnoreProperties.ANY_RACE);
+		Ray r = new Ray(new Vector3f(x, y, checkZ + maxDistance), DOWN);
+		r.setLimit(2 * maxDistance);
+		collideWith(r, results);
+
+		float best = Float.NaN;
+		float bestScore = 0f;
+		float terrainHeight = terrain == null ? Float.NaN : terrain.getBilinearZAt(x, y);
+		if (!Float.isNaN(terrainHeight) && Math.abs(checkZ - terrainHeight) <= maxDistance) {
+			best = terrainHeight;
+			bestScore = groundScore(checkZ, terrainHeight);
+		}
+		for (CollisionResult result : results) {
+			float h = result.getContactPoint().z;
+			float score = groundScore(checkZ, h);
+			if (Float.isNaN(best) || score < bestScore) {
+				best = h;
+				bestScore = score;
+			}
+		}
+		return best;
+	}
+
+	/**
+	 * How far a candidate height is from the check height: the distance, plus a penalty when the candidate lies above the check height by
+	 * more than the tolerance.
+	 */
+	private static float groundScore(float checkZ, float height) {
+		float d = checkZ - height;
+		float score = d;
+		if (d < 0) {
+			score = -d;
+			if (score > GROUND_ABOVE_TOLERANCE)
+				score += GROUND_ABOVE_PENALTY;
+		}
+		return score;
+	}
+
+	/**
+	 * Nearest hit on the segment from (x, y, z) to (targetX, targetY, targetZ). Unlike {@link #getClosestCollision} there is no z offset
+	 * and no step back from the hit. Uses the same collision query as {@link #getCollisions}.
+	 *
+	 * @return the contact point of the nearest hit, or null when the segment is free
+	 */
+	public Vector3f getNearestCollisionPoint(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, byte intentions,
+		IgnoreProperties ignoreProperties) {
+		CollisionResult closestCollision = getCollisions(x, y, z, targetX, targetY, targetZ, instanceId, intentions, ignoreProperties).getClosestCollision();
+		return closestCollision == null ? null : closestCollision.getContactPoint();
 	}
 
 	/**
@@ -312,6 +388,49 @@ public class GeoMap extends Node {
 				log.warn("Door state 2 not available for door {} in world {}", doorId, mapId);
 			}
 		}
+	}
+
+	/**
+	 * Clears the despawnable states of a destroyed instance. Town objects are not listed, they always use instance 1 of their map.
+	 */
+	public void removeInstance(int instanceId) {
+		for (ToggleableNode node : despawnables.values())
+			node.setActive(instanceId, false);
+		for (ToggleableNode node : despawnableHouseDoors.values())
+			node.setActive(instanceId, false);
+		for (DoorNode[] doors : despawnableDoors.values()) {
+			for (DoorNode door : doors) {
+				if (door != null)
+					door.setActive(instanceId, false);
+			}
+		}
+	}
+
+	/**
+	 * Whether the despawnable with the baked type and id is active for the instance. The rules are those of
+	 * {@link DespawnableNode#collideWith}: an event is active when its theme is running, a placeable, house door or door state when its
+	 * node is active in the instance. Type and id are the geobuilder's entry type and object id. Unknown ids of objects are not active;
+	 * type ids are checked when the navigation file is loaded.
+	 */
+	public boolean isDespawnableActive(int type, int id, int instanceId) {
+		DespawnableType despawnableType = DespawnableType.getById((byte) type);
+		return switch (despawnableType) {
+			case EVENT -> EventService.getInstance().getEventTheme().getId() == id;
+			case PLACEABLE -> {
+				ToggleableNode placeable = despawnables.get(id);
+				yield placeable != null && placeable.isActive(instanceId);
+			}
+			case HOUSE_DOOR -> {
+				ToggleableNode houseDoor = despawnableHouseDoors.get(id);
+				yield houseDoor != null && houseDoor.isActive(instanceId);
+			}
+			case DOOR_STATE1, DOOR_STATE2 -> {
+				DoorNode[] doors = despawnableDoors.get(id);
+				DoorNode door = doors == null ? null : doors[despawnableType == DespawnableType.DOOR_STATE1 ? 0 : 1];
+				yield door != null && door.isActive(instanceId);
+			}
+			default -> false;
+		};
 	}
 
 	/**

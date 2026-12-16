@@ -9,12 +9,9 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SubEffectType;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -25,17 +22,23 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class PulledEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.PULLED;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
+		moveEffectedToTarget(effect, effect.isReflected() ? effect.getOriginalEffected() : effect.getEffector());
 		effect.addToEffectedController();
 	}
 
 	@Override
 	public void calculate(Effect effect) {
 		EffectController ec = effect.getEffected().getEffectController();
-		if (ec.isAbnormalSet(AbnormalState.PULLED) || ec.isAbnormalSet(AbnormalState.STUMBLE) || ec.isAbnormalSet(AbnormalState.OPENAERIAL))
+		if (ec.isAbnormalSetOrPending(AbnormalState.PULLED) || ec.isAbnormalSetOrPending(AbnormalState.STUMBLE) || ec.isAbnormalSetOrPending(AbnormalState.OPENAERIAL) || ec.isForcedMoveLocked())
 			return;
 
-		if (!GeoService.getInstance().canSee(effect.getEffected(),effect.getEffector())) {
+		if (!GeoService.getInstance().canSee(effect.getEffected(), effect.getEffector())) {
 			return;
 		}
 		if (!super.calculate(effect, StatEnum.PULLED_RESISTANCE, null))
@@ -48,26 +51,21 @@ public class PulledEffect extends EffectTemplate {
 		float z = effector.getZ();
 		final float x1 = (float) Math.cos(radian) * 1.5f;
 		final float y1 = (float) Math.sin(radian) * 1.5f;
-		Vector3f closestCollision = GeoService.getInstance().getClosestCollision(effect.getEffected(),effector.getX() + x1, effector.getY() + y1, z);
+		Vector3f closestCollision = GeoService.getInstance().getClosestCollision(effect.getEffected(), effector.getX() + x1, effector.getY() + y1, z);
 		effect.setTargetLoc(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ());
 	}
 
 	@Override
 	public void startEffect(Effect effect) {
 		Creature effected = effect.getEffected();
+		effect.setAbnormal(AbnormalState.PULLED);
+		effected.getEffectController().setAbnormal(AbnormalState.PULLED);
 		if (!effect.isReflected()) {
 			effected.getController().cancelCurrentSkill(effect.getEffector());
 			if (effected instanceof Player player) {
 				player.getController().onStopMove();
 			}
 		}
-		World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading());
-		if (effected instanceof Player)
-			PacketSendUtility.broadcastPacketAndReceive(effected,
-					new SM_FORCED_MOVE(effect.isReflected() ? effect.getOriginalEffected() : effect.getEffector(), effected.getObjectId(), effect.getTargetX(),
-							effect.getTargetY(), effect.getTargetZ()));
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.PULLED);
-		effect.setAbnormal(AbnormalState.PULLED);
 	}
 
 	@Override

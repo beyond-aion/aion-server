@@ -146,8 +146,12 @@ abstract class ForcedMovementTask implements Runnable {
 			return;
 		if (effected.getEffectController().isInAnyAbnormalState(AbnormalState.CANT_BE_FORCE_MOVED))
 			return; // another effect is holding or throwing it around, and it knows better than us where it is
-		if (!act() && fall != null) // an npc is stopped by its own movement once it arrived
-			holdPosition((Player) effected);
+		if (!act()) {
+			if (fall != null)
+				holdPosition((Player) effected);
+			else if (effected instanceof Npc npc) // no step was taken: an npc that arrived at its last step does not stop by itself
+				npc.getMoveController().abortMove();
+		}
 	}
 
 	/**

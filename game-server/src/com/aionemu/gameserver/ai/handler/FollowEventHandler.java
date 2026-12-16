@@ -15,8 +15,12 @@ import com.aionemu.gameserver.utils.PositionUtil;
  */
 public class FollowEventHandler {
 
+	/** Distance in metres between the bounds of a following NPC and its target up to which the NPC counts as arrived. */
+	public static final float FOLLOW_RANGE = 2f;
+
 	public static void follow(NpcAI npcAI, Creature creature) {
 		if (npcAI.setStateIfNot(AIState.FOLLOWING)) {
+			npcAI.getWorkQueue().cancelActionTimers();
 			npcAI.getOwner().setTarget(creature);
 			EmoteManager.emoteStartFollowing(npcAI.getOwner());
 		}
@@ -40,11 +44,12 @@ public class FollowEventHandler {
 		if (object == null) {
 			return false;
 		}
-		return PositionUtil.isInRange(ai.getOwner(), object, 2, false);
+		return PositionUtil.isInRange(ai.getOwner(), object, FOLLOW_RANGE, false);
 	}
 
 	public static void stopFollow(NpcAI npcAI, Creature creature) {
 		if (npcAI.setStateIfNot(AIState.IDLE)) {
+			npcAI.getWorkQueue().cancelActionTimers();
 			npcAI.getOwner().setTarget(null);
 			npcAI.getOwner().getMoveController().abortMove();
 			AIActions.scheduleRespawn(npcAI);
