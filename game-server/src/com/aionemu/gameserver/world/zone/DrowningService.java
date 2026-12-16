@@ -1,5 +1,7 @@
 package com.aionemu.gameserver.world.zone;
 
+import java.util.concurrent.ScheduledFuture;
+
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
@@ -32,14 +34,20 @@ public class DrowningService {
 	}
 
 	private static void startDrowning(Player player) {
-		player.getController().addTask(TaskId.DROWN, ThreadPoolManager.getInstance().scheduleAtFixedRate(() -> {
-			if (!isDrowning(player)) {
+		ScheduledFuture<?> task = ThreadPoolManager.getInstance().scheduleAtFixedRate(() -> {
+			if (!isDrowning(player) || drown(player))
 				player.getController().cancelTask(TaskId.DROWN);
-				return;
-			}
-			int value = player.getLifeStats().getMaxHp() / 20;
-			if (player.getLifeStats().reduceHp(TYPE.DROWNING, value, 0, LOG.REGULAR, player) == 0)
-				player.getController().cancelTask(TaskId.DROWN);
-		}, 0, DROWN_PERIOD));
+		}, DROWN_PERIOD, DROWN_PERIOD);
+		if (!player.getController().addTaskIfNotScheduled(TaskId.DROWN, task)) {
+			task.cancel(false);
+			return;
+		}
+		if (drown(player))
+			player.getController().cancelTask(TaskId.DROWN);
+	}
+
+	private static boolean drown(Player player) {
+		int value = player.getLifeStats().getMaxHp() / 20;
+		return player.getLifeStats().reduceHp(TYPE.DROWNING, value, 0, LOG.REGULAR, player) == 0;
 	}
 }
