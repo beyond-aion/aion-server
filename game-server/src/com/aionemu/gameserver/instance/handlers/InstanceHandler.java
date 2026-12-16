@@ -111,7 +111,7 @@ public interface InstanceHandler {
 	boolean showResurrectionOptionsAfterForcedDeath();
 
 	/**
-	 * @return Milliseconds after death until the death window allows the revive at the resurrection point of the instance or area.
+	 * @return Milliseconds after the death window opens until it allows the revive at the resurrection point of the instance or area.
 	 */
 	int getResurrectionPointWaitMillis();
 }
