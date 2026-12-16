@@ -47,6 +47,8 @@ import com.aionemu.gameserver.geoEngine.utils.TempVars;
  */
 public final class Ray implements Cloneable, Collidable {
 
+	private static final float FLT_EPSILON = Math.ulp(1f);
+
 	/** The ray's begining point. */
 	public Vector3f origin;
 	/** The direction of the ray. */
@@ -107,7 +109,6 @@ public final class Ray implements Cloneable, Collidable {
 	 *          storage vector - if null, no intersection is calc'd
 	 * @param doPlanar
 	 *          true if we are calcing planar results.
-	 * @param quad
 	 * @return true if ray intersects triangle
 	 */
 	private boolean intersects(Vector3f v0, Vector3f v1, Vector3f v2, Vector3f store, boolean doPlanar, boolean quad) {
@@ -121,9 +122,9 @@ public final class Ray implements Cloneable, Collidable {
 
 		float dirDotNorm = direction.dot(norm);
 		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
+		if (dirDotNorm > FLT_EPSILON) {
 			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
+		} else if (dirDotNorm < -FLT_EPSILON) {
 			sign = -1f;
 			dirDotNorm = -dirDotNorm;
 		} else {
@@ -193,9 +194,9 @@ public final class Ray implements Cloneable, Collidable {
 		float diffZ = origin.z - v0.z;
 
 		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
+		if (dirDotNorm > FLT_EPSILON) {
 			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
+		} else if (dirDotNorm < -FLT_EPSILON) {
 			sign = -1f;
 			dirDotNorm = -dirDotNorm;
 		} else {
@@ -306,8 +307,6 @@ public final class Ray implements Cloneable, Collidable {
 	 * <code>getLimit</code> returns the limit or the ray, aka the length. If the limit is not infinity, then this ray is
 	 * a line with length <code>
 	 * limit</code>.
-	 * 
-	 * @return
 	 */
 	public float getLimit() {
 		return limit;

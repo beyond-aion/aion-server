@@ -351,4 +351,27 @@
 			<gd_item id="185000024" /><!-- Silikor's Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Armor (Rare)" chance="10">
+		<gd_maps>
+			<gd_map map_id="310110000" /><!-- Theobomos Lab -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700826" /><!-- antique treasure chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110900040" /><!-- Gentlewoman's Dress -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessory (Rare)" chance="30">
+		<gd_maps>
+			<gd_map map_id="310110000" /><!-- Theobomos Lab -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700826" /><!-- antique treasure chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125002031" /><!-- Gentlewoman's Tiara -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

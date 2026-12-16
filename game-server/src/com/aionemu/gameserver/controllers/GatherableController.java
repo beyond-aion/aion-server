@@ -148,14 +148,17 @@ public class GatherableController extends VisibleObjectController<Gatherable> {
 	}
 
 	public void completeInteraction() {
+		boolean harvested;
 		synchronized (this) {
 			gatheringTask = null;
-			if (++gatherCount == getOwner().getObjectTemplate().getHarvestCount()) {
-				if (getOwner().isInInstance())
-					getOwner().getController().delete();
-				else
-					getOwner().getController().deleteAndScheduleRespawn();
-			}
+			harvested = ++gatherCount == getOwner().getObjectTemplate().getHarvestCount();
+		}
+		// deleted after the lock is released, so the deletion does not wait for other threads while holding this lock
+		if (harvested) {
+			if (getOwner().isInInstance())
+				getOwner().getController().delete();
+			else
+				getOwner().getController().deleteAndScheduleRespawn();
 		}
 	}
 

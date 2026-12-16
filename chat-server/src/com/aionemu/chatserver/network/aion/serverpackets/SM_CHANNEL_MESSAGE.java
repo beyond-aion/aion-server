@@ -1,18 +1,17 @@
 package com.aionemu.chatserver.network.aion.serverpackets;
 
 import com.aionemu.chatserver.model.message.Message;
-import com.aionemu.chatserver.network.aion.AbstractServerPacket;
 import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionServerPacket;
 
 /**
  * @author ATracer
  */
-public class SM_CHANNEL_MESSAGE extends AbstractServerPacket {
+public class SM_CHANNEL_MESSAGE extends AionServerPacket {
 
 	private final Message message;
 
 	public SM_CHANNEL_MESSAGE(Message message) {
-		super(0x1A);
 		this.message = message;
 	}
 

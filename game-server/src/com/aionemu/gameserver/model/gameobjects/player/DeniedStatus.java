@@ -17,9 +17,6 @@ public enum DeniedStatus {
 		this.id = id;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}

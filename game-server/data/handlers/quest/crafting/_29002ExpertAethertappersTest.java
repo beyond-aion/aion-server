@@ -50,8 +50,7 @@ public class _29002ExpertAethertappersTest extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1011);
 						case SETPRO1:
-							if (!giveQuestItem(env, 122001251, 1))
-								return true;
+							giveQuestItem(env, 122001251, 1);
 							qs.setQuestVarById(0, 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

@@ -17,16 +17,10 @@ public class SurveyTemplate {
 	@XmlAttribute(name = "count")
 	private long count;
 
-	/**
-	 * @return the count
-	 */
 	public long getCount() {
 		return this.count;
 	}
 
-	/**
-	 * @return the itemId
-	 */
 	public int getItemId() {
 		return this.itemId;
 	}

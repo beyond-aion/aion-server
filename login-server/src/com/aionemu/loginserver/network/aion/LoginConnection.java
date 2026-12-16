@@ -32,11 +32,8 @@ import io.netty.util.concurrent.GlobalEventExecutor;
  * 
  * @author -Nemesiss-
  */
-public class LoginConnection extends NettyConnection<AionServerPacket> {
+public class LoginConnection extends NettyConnection<AionServerPacket, LoginConnection.State> {
 
-	/**
-	 * Logger for this class.
-	 */
 	private static final Logger log = LoggerFactory.getLogger(LoginConnection.class);
 
 	private static final int MAX_PACKET_SIZE = 8192 * 2;
@@ -46,13 +43,10 @@ public class LoginConnection extends NettyConnection<AionServerPacket> {
 	static volatile long joinTimeoutMillis = 60_000;
 	private volatile ScheduledFuture<?> joinTimeout;
 
-	/**
-	 * Unique Session Id of this connection
-	 */
 	private int sessionId = hashCode();
 
 	/**
-	 * Account object for this connection. if state = AUTHED_LOGIN account cant be null.
+	 * Account object for this connection. If state = AUTHED_LOGIN, account can't be null.
 	 */
 	private volatile Account account;
 
@@ -61,29 +55,10 @@ public class LoginConnection extends NettyConnection<AionServerPacket> {
 	 */
 	private final CryptEngine cryptEngine = new CryptEngine();
 
-	/**
-	 * True if this user is connecting to GS.
-	 */
 	private volatile boolean joinedGs; // set by a packet of the game server, read when this connection closes
-
-	/**
-	 * Scrambled key pair for RSA
-	 */
 	private EncryptedRSAKeyPair encryptedRSAKeyPair;
-
-	/**
-	 * Session Key for this connection.
-	 */
 	private volatile SessionKey sessionKey;
 
-	/**
-	 * Current state of this connection
-	 */
-	private volatile State state = State.CONNECTED;
-
-	/**
-	 * Possible states of AionConnection
-	 */
 	public enum State {
 		/**
 		 * Means that client just connects
@@ -102,7 +77,7 @@ public class LoginConnection extends NettyConnection<AionServerPacket> {
 	}
 
 	public LoginConnection(Channel channel, Executor packetExecutor) {
-		super(channel, packetExecutor);
+		super(channel, packetExecutor, State.CONNECTED);
 	}
 
 	/**
@@ -121,14 +96,9 @@ public class LoginConnection extends NettyConnection<AionServerPacket> {
 	@Override
 	protected BaseClientPacket<?> createPacket(ByteBuf data) {
 		BaseClientPacket<?> packet = AionPacketHandlerFactory.handle(data, this);
-		if (packet == null && state != State.AUTHED_LOGIN) // the client sends nothing else before the login, so it's not a client
+		if (packet == null && getState() != State.AUTHED_LOGIN) // the client sends nothing else before the login, so it's not a client
 			getChannel().close();
 		return packet;
-	}
-
-	@Override
-	protected void writePacket(AionServerPacket packet, ByteBuf buffer) {
-		packet.write(this, buffer);
 	}
 
 	@Override
@@ -155,7 +125,7 @@ public class LoginConnection extends NettyConnection<AionServerPacket> {
 
 	@Override
 	protected boolean isAuthenticated() {
-		return state == State.AUTHED_LOGIN;
+		return getState() == State.AUTHED_LOGIN;
 	}
 
 	@Override
@@ -187,83 +157,33 @@ public class LoginConnection extends NettyConnection<AionServerPacket> {
 			joinTimeout.cancel(false);
 	}
 
-	/**
-	 * Return Scrambled modulus
-	 * 
-	 * @return Scrambled modulus
-	 */
 	public final byte[] getEncryptedModulus() {
 		return encryptedRSAKeyPair.getEncryptedModulus();
 	}
 
-	/**
-	 * Return RSA private key
-	 * 
-	 * @return rsa private key
-	 */
 	public final RSAPrivateKey getRSAPrivateKey() {
 		return (RSAPrivateKey) encryptedRSAKeyPair.getRSAKeyPair().getPrivate();
 	}
 
-	/**
-	 * Returns unique sessionId of this connection.
-	 * 
-	 * @return SessionId
-	 */
 	public final int getSessionId() {
 		return sessionId;
 	}
 
 	/**
-	 * Current state of this connection
-	 * 
-	 * @return state
-	 */
-	public final State getState() {
-		return state;
-	}
-
-	/**
-	 * Set current state of this connection
-	 * 
-	 * @param state
-	 */
-	public final void setState(State state) {
-		this.state = state;
-	}
-
-	/**
-	 * Returns Account object that this client logged in or null
-	 * 
-	 * @return Account
+	 * @return Account object that this client logged in, or null
 	 */
 	public final Account getAccount() {
 		return account;
 	}
 
-	/**
-	 * Set Account object for this connection.
-	 * 
-	 * @param account
-	 */
 	public final void setAccount(Account account) {
 		this.account = account;
 	}
 
-	/**
-	 * Returns Session Key of this connection
-	 * 
-	 * @return SessionKey
-	 */
 	public final SessionKey getSessionKey() {
 		return sessionKey;
 	}
 
-	/**
-	 * Set Session Key for this connection
-	 * 
-	 * @param sessionKey
-	 */
 	public final void setSessionKey(SessionKey sessionKey) {
 		this.sessionKey = sessionKey;
 	}
@@ -272,16 +192,10 @@ public class LoginConnection extends NettyConnection<AionServerPacket> {
 		return joinedGs;
 	}
 
-	/**
-	 * Set joinedGs value to true
-	 */
 	public final void setJoinedGs() {
 		joinedGs = true;
 	}
 
-	/**
-	 * @return String info about this connection
-	 */
 	@Override
 	public String toString() {
 		Account account = this.account;

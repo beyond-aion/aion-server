@@ -5,7 +5,6 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
-import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.StaticDoor;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -87,10 +86,9 @@ public class StaticDoorService {
 		BoundingBox box = GeoService.getInstance().getDoorBounds(door.getWorldId(), doorId);
 		if (box == null)
 			return PositionUtil.isInRange(player, door, MAX_DOOR_POSITION_DISTANCE);
-		Vector3f center = box.getCenter();
-		return Math.abs(player.getX() - center.x) <= box.getXExtent() + MAX_DOOR_DISTANCE
-			&& Math.abs(player.getY() - center.y) <= box.getYExtent() + MAX_DOOR_DISTANCE
-			&& Math.abs(player.getZ() - center.z) <= box.getZExtent() + MAX_DOOR_DISTANCE;
+		return Math.abs(player.getX() - box.getCenterX()) <= box.getXExtent() + MAX_DOOR_DISTANCE
+			&& Math.abs(player.getY() - box.getCenterY()) <= box.getYExtent() + MAX_DOOR_DISTANCE
+			&& Math.abs(player.getZ() - box.getCenterZ()) <= box.getZExtent() + MAX_DOOR_DISTANCE;
 	}
 
 	private boolean checkStaticDoorKey(Player player, StaticDoor door, int keyId) {

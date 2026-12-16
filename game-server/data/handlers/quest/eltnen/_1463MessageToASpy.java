@@ -61,9 +61,7 @@ public class _1463MessageToASpy extends AbstractQuestHandler {
 							return false;
 						}
 						case SETPRO1: {
-							if (player.getInventory().getItemCountByItemId(182201382) == 0)
-								if (!giveQuestItem(env, 182201382, 1))
-									return true;
+							giveQuestItem(env, 182201382, 1);
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
@@ -89,9 +87,7 @@ public class _1463MessageToASpy extends AbstractQuestHandler {
 						case SETPRO2: {
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							removeQuestItem(env, 182201382, 1);
-							if (player.getInventory().getItemCountByItemId(182201383) == 0)
-								if (!giveQuestItem(env, 182201383, 1))
-									return true;
+							giveQuestItem(env, 182201383, 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 							return true;

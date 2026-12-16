@@ -44,11 +44,36 @@ public class CollisionResult implements Comparable<CollisionResult> {
 
 	private final Vector3f contactPoint;
 	private final float distance;
+	private final Vector3f surfaceNormal;
 	private Geometry geometry;
 
 	public CollisionResult(Vector3f contactPoint, float distance) {
+		this(contactPoint, distance, null);
+	}
+
+	/**
+	 * @param surfaceNormal
+	 *          unit normal of the triangle that was hit, pointing up (z >= 0), or null if unknown
+	 */
+	public CollisionResult(Vector3f contactPoint, float distance, Vector3f surfaceNormal) {
 		this.contactPoint = contactPoint;
 		this.distance = distance;
+		this.surfaceNormal = surfaceNormal;
+	}
+
+	/**
+	 * Unit normal of the triangle that was hit, pointing up, or null if unknown.
+	 */
+	public Vector3f getSurfaceNormal() {
+		return surfaceNormal;
+	}
+
+	/**
+	 * @return The upward unit normal of the triangle a, b, c.
+	 */
+	public static Vector3f upwardNormal(Vector3f a, Vector3f b, Vector3f c) {
+		Vector3f normal = new Vector3f(b).subtractLocal(a).crossLocal(new Vector3f(c).subtractLocal(a)).normalizeLocal();
+		return normal.getZ() < 0 ? normal.negateLocal() : normal;
 	}
 
 	@Override

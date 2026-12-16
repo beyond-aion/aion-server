@@ -7,8 +7,6 @@ import com.aionemu.loginserver.network.aion.LoginConnection.State;
 import com.aionemu.loginserver.network.aion.serverpackets.SM_AUTH_GG;
 import com.aionemu.loginserver.network.aion.serverpackets.SM_LOGIN_FAIL;
 
-import io.netty.buffer.ByteBuf;
-
 /**
  * @author -Nemesiss-
  */
@@ -18,16 +16,6 @@ public class CM_AUTH_GG extends AionClientPacket {
 	 * session id - its should match sessionId that was send in Init packet.
 	 */
 	private int sessionId;
-
-	/**
-	 * Constructs new instance of <tt>CM_AUTH_GG</tt> packet.
-	 * 
-	 * @param buf
-	 * @param client
-	 */
-	public CM_AUTH_GG(ByteBuf buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
 
 	@Override
 	protected void readFields() {

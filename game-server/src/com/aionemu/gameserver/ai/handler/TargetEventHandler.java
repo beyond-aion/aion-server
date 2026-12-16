@@ -16,9 +16,6 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
  */
 public class TargetEventHandler {
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onTargetReached(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onTargetReached");
@@ -54,9 +51,6 @@ public class TargetEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onTargetTooFar(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onTargetTooFar");
@@ -78,9 +72,6 @@ public class TargetEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onTargetGiveup(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onTargetGiveup");
@@ -98,9 +89,6 @@ public class TargetEventHandler {
 			npcAI.think();
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onTargetChange(NpcAI npcAI, Creature creature) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onTargetChange");

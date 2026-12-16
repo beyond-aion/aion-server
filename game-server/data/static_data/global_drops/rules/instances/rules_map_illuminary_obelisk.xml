@@ -68,4 +68,29 @@
 			<gd_item id="187000130" chance="70" /><!-- Bulwark Burster -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Instance Item" chance="100">
+		<gd_maps>
+			<gd_map map_id="301230000" /><!-- Illuminary Obelisk -->
+			<gd_map map_id="301370000" /><!-- Infernal Illuminary Obelisk -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="730884" /><!-- flourishing idium -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000289" /><!-- Crystalline Idium Piece -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Cannonball" chance="100">
+		<gd_maps>
+			<gd_map map_id="301230000" /><!-- Illuminary Obelisk -->
+			<gd_map map_id="301370000" /><!-- Infernal Illuminary Obelisk -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="730885" /><!-- danuar cannonballs -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000290" /><!-- Danuar Cannonball -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

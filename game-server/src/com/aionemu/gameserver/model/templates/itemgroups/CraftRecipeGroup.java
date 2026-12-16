@@ -11,23 +11,6 @@ import jakarta.xml.bind.annotation.XmlType;
 import com.aionemu.gameserver.model.templates.rewards.CraftRecipe;
 
 /**
- * <p>
- * Java class for CraftRecipeGroup complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
- * <pre>
- * &lt;complexType name="CraftRecipeGroup">
- *   &lt;complexContent>
- *     &lt;extension base="{}BonusItemGroup">
- *       &lt;sequence>
- *         &lt;element name="item" type="{}CraftRecipe" maxOccurs="unbounded" minOccurs="0"/>
- *       &lt;/sequence>
- *     &lt;/extension>
- *   &lt;/complexContent>
- * &lt;/complexType>
- * </pre>
- * 
  * @author Rolandas
  */
 @XmlAccessorType(XmlAccessType.FIELD)

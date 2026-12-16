@@ -2,25 +2,18 @@ package com.aionemu.chatserver.network.aion.clientpackets;
 
 import java.nio.charset.StandardCharsets;
 
-import com.aionemu.chatserver.network.aion.AbstractClientPacket;
-import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionClientPacket;
 import com.aionemu.chatserver.service.ChatService;
-
-import io.netty.buffer.ByteBuf;
 
 /**
  * Request to join a system or language channel (language channels are actually user/private channels)
  * 
  * @author ATracer
  */
-public class CM_CHANNEL_REQUEST extends AbstractClientPacket {
+public class CM_CHANNEL_REQUEST extends AionClientPacket {
 
 	private int channelRequestId;
 	private byte[] channelIdentifier;
-
-	public CM_CHANNEL_REQUEST(ByteBuf buf, AionConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
 
 	@Override
 	protected void readImpl() {

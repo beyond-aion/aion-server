@@ -2,14 +2,12 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
-import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.loginserver.LoginServer;
 
 /**
@@ -22,10 +20,6 @@ public class CM_MAC_ADDRESS extends AionClientPacket {
 	private static final Logger log = LoggerFactory.getLogger(CM_MAC_ADDRESS.class);
 
 	private String macAddress, hddSerial;
-
-	public CM_MAC_ADDRESS(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

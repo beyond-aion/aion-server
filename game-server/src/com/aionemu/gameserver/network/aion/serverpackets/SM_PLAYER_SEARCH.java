@@ -8,11 +8,12 @@ import com.aionemu.gameserver.model.gameobjects.player.DeniedStatus;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.clientpackets.CM_PLAYER_SEARCH;
 import com.aionemu.gameserver.utils.ChatUtil;
 
 /**
  * Sent to fill the search panel of a players social window<br />
- * I.E.: In response to a <tt>CM_PLAYER_SEARCH</tt>
+ * I.E.: In response to a {@link CM_PLAYER_SEARCH}
  * 
  * @author Ben
  */
@@ -21,8 +22,6 @@ public class SM_PLAYER_SEARCH extends AionServerPacket {
 	private List<Player> players;
 
 	/**
-	 * Constructs a new packet that will send these players
-	 * 
 	 * @param players
 	 *          List of players to show
 	 */

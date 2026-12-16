@@ -35,13 +35,7 @@ public class _28808OpenSaysMe extends AbstractQuestHandler {
 			if (targetId == 830392) {
 				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				if (dialogActionId == QUEST_ACCEPT_SIMPLE || dialogActionId == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182213216, 1))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182213216, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVarById(0);

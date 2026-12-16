@@ -29,8 +29,9 @@ class PetDopingPacketTest {
 	private static void assertDopingBody(SM_PET packet, int action, int... values) {
 		ByteBuf buffer = Unpooled.buffer(12);
 		try {
-			packet.setBuf(buffer);
-			packet.writeImpl(null);
+			packet.write(null, buffer);
+			assertEquals(buffer.readableBytes(), buffer.readUnsignedShortLE());
+			buffer.skipBytes(5); // encoded opcode, static byte, inverted opcode
 
 			assertEquals(13, buffer.readShortLE());
 			assertEquals(2, buffer.readByte());

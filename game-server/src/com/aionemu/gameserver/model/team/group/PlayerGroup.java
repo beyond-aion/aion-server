@@ -12,8 +12,8 @@ public class PlayerGroup extends TemporaryPlayerTeam<PlayerGroupMember> {
 	private final PlayerGroupStats playerGroupStats;
 	private TeamType type;
 
-	public PlayerGroup(PlayerGroupMember leader, TeamType type, int id) {
-		super(id == 0 ? IDFactory.getInstance().nextId() : id, id == 0);
+	public PlayerGroup(PlayerGroupMember leader, TeamType type) {
+		super(IDFactory.getInstance().nextId());
 		this.playerGroupStats = new PlayerGroupStats(this);
 		this.type = type;
 		setLeader(leader);

@@ -14,10 +14,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
-import org.junit.jupiter.api.Assumptions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.*;
 
 import com.aionemu.commons.network.netty.NettyServer;
 import com.aionemu.commons.network.netty.Transport;
@@ -39,10 +36,11 @@ import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
  * transport: many threads broadcast shared packet instances to all connections at once, as PacketSendUtility does, and every client decrypts and
  * checks every packet. A packet written by two I/O threads at the same time would come out mixed up and fail the checks.
  */
+@Tag("stress")
 public class AionTransportStressTest {
 
 	private static final byte[] STATIC_KEY = "nKO/WctQ0AVLbpzfBkS6NevDYT8ourG5CRlmdjyJ72aswx4EPq1UgZhFMXH?3iI9".getBytes(StandardCharsets.US_ASCII);
-	private static final int OPCODE = 39;
+	private static final int OPCODE = 998;
 	private static final int CONNECTIONS = Integer.getInteger("stress.connections", 1000);
 	private static final int SENDERS = Integer.getInteger("stress.senders", 8);
 	private static final int BROADCASTS_PER_SENDER = Integer.getInteger("stress.broadcasts", 200);
@@ -144,10 +142,13 @@ public class AionTransportStressTest {
 	 */
 	static class StressPacket extends AionServerPacket {
 
+		static {
+			register(OPCODE, StressPacket.class);
+		}
+
 		final int sender, seq;
 
 		StressPacket(int sender, int seq) {
-			super(OPCODE);
 			this.sender = sender;
 			this.seq = seq;
 		}

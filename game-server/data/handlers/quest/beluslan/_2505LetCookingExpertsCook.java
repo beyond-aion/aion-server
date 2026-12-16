@@ -40,13 +40,7 @@ public class _2505LetCookingExpertsCook extends AbstractQuestHandler {
 			if (qs == null || qs.isStartable()) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
-					if (giveQuestItem(env, 182204404, 1))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182204404, 1);
 			}
 		}
 		if (qs == null)
@@ -74,8 +68,8 @@ public class _2505LetCookingExpertsCook extends AbstractQuestHandler {
 				case SETPRO1:
 					if (var == 0) {
 						removeQuestItem(env, 182204404, 1);
-						if (giveQuestItem(env, 182204405, 1))
-							qs.setQuestVarById(0, var + 1);
+						giveQuestItem(env, 182204405, 1);
+						qs.setQuestVarById(0, var + 1);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

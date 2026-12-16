@@ -5,12 +5,9 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.chatserver.network.gameserver.GsAuthResponse;
 import com.aionemu.chatserver.network.gameserver.GsClientPacket;
-import com.aionemu.chatserver.network.gameserver.GsConnection;
-import com.aionemu.chatserver.network.gameserver.GsConnection.GameServerConnectionState;
+import com.aionemu.chatserver.network.gameserver.GsConnection.State;
 import com.aionemu.chatserver.network.gameserver.serverpackets.SM_GS_AUTH_RESPONSE;
 import com.aionemu.chatserver.service.GameServerService;
-
-import io.netty.buffer.ByteBuf;
 
 /**
  * @author ATracer
@@ -20,10 +17,6 @@ public class CM_CS_AUTH extends GsClientPacket {
 	private static final Logger log = LoggerFactory.getLogger(CM_CS_AUTH.class);
 	private String password;
 	private byte gameServerId;
-
-	public CM_CS_AUTH(ByteBuf buf, GsConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -36,7 +29,7 @@ public class CM_CS_AUTH extends GsClientPacket {
 		GsAuthResponse resp = GameServerService.getInstance().registerGameServer(getConnection(), gameServerId, password);
 		switch (resp) {
 			case AUTHED -> {
-				getConnection().setState(GameServerConnectionState.AUTHED);
+				getConnection().setState(State.AUTHED);
 				log.info("Game server #{} is now online", gameServerId);
 			}
 			case NOT_AUTHED -> log.warn("Game server #{} (IP: {}) tried to register with an invalid password", gameServerId, getConnection().getIP());

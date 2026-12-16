@@ -237,7 +237,6 @@ public final class PlayerEnterWorldService {
 			player.getTitleList().setBonusTitle(pcd.getBonusTitleId());
 		}
 		client.sendPacket(SM_MOTION.list(player.getMotions().getMotions().values()));
-		client.sendPacket(new SM_AFTER_TIME_CHECK_4_7_5());// it is also sent after enter world check
 
 		byte[] uiSettings = player.getPlayerSettings().getUiSettings();
 		byte[] shortcuts = player.getPlayerSettings().getShortcuts();
@@ -471,14 +470,14 @@ public final class PlayerEnterWorldService {
 				continue;
 			IStorage storage = player.getStorage(i);
 			if (storage == null || storage.getItemsWithKinah().size() == 0) {
-				client.sendPacket(new SM_WAREHOUSE_INFO(null, i, 0, true, player));
+				client.sendPacket(new SM_WAREHOUSE_INFO(null, i, 0, true));
 				continue;
 			}
 			SplitList<Item> warehouseItemSplitList = new FixedElementCountSplitList<>(storage.getItemsWithKinah(), true, 10);
 			int storageType = i;
-			warehouseItemSplitList.forEach(part -> client.sendPacket(new SM_WAREHOUSE_INFO(part, storageType, 0, part.isFirst(), player)));
-			client.sendPacket(new SM_WAREHOUSE_INFO(null, storageType, 0, false, player));
-			client.sendPacket(new SM_WAREHOUSE_INFO(null, i, 0, false, player));
+			warehouseItemSplitList.forEach(part -> client.sendPacket(new SM_WAREHOUSE_INFO(part, storageType, 0, part.isFirst())));
+			client.sendPacket(new SM_WAREHOUSE_INFO(null, storageType, 0, false));
+			client.sendPacket(new SM_WAREHOUSE_INFO(null, i, 0, false));
 		}
 	}
 }

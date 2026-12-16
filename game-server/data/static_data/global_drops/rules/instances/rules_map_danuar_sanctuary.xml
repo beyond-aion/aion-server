@@ -315,4 +315,78 @@
 			<gd_item id="169405253" /><!-- Weapon Shard -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Ancient Manastone (Legend)" chance="70">
+		<gd_maps>
+			<gd_map map_id="301380000" /><!-- Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233191" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="167020024" /><!-- Ancient Manastone: HP +105 -->
+			<gd_item id="167020026" /><!-- Ancient Manastone: Accuracy +31 -->
+			<gd_item id="167020027" /><!-- Ancient Manastone: Evasion +21 -->
+			<gd_item id="167020028" /><!-- Ancient Manastone: Parry +31 -->
+			<gd_item id="167020029" /><!-- Ancient Manastone: Block +31 -->
+			<gd_item id="167020030" /><!-- Ancient Manastone: Crit Strike +20 -->
+			<gd_item id="167020031" /><!-- Ancient Manastone: Strike Resist +21 -->
+			<gd_item id="167020032" /><!-- Ancient Manastone: Crit Spell +7 -->
+			<gd_item id="167020033" /><!-- Ancient Manastone: Magical Critical Resistance +8 -->
+			<gd_item id="167020034" /><!-- Ancient Manastone: Physical Defense +70 -->
+			<gd_item id="167020035" /><!-- Ancient Manastone: Resist Magic +19 -->
+			<gd_item id="167020036" /><!-- Ancient Manastone: Attack +6 -->
+			<gd_item id="167020037" /><!-- Ancient Manastone: Magical Accuracy +18 -->
+			<gd_item id="167020038" /><!-- Ancient Manastone: Magic Boost +30 -->
+			<gd_item id="167020039" /><!-- Ancient Manastone: Magic Suppression +40 -->
+			<gd_item id="167020040" /><!-- Ancient Manastone: Healing Boost +5 -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Bundle" chance="45">
+		<gd_maps>
+			<gd_map map_id="301380000" /><!-- Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233191" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052581" /><!-- Sanctuary Ancient Coin Bundle -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="AP Relics" chance="100">
+		<gd_maps>
+			<gd_map map_id="301380000" /><!-- Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233191" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000056" chance="60" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" chance="70" /><!-- Ancient Goblet -->
+			<gd_item id="186000061" chance="70" /><!-- Ancient Seal -->
+			<gd_item id="186000062" chance="75" /><!-- Lesser Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Kinah" chance="75">
+		<gd_maps>
+			<gd_map map_id="301380000" /><!-- Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233191" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="1712" max_count="4020" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Power Shard" chance="65">
+		<gd_maps>
+			<gd_map map_id="301380000" /><!-- Danuar Sanctuary -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233191" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="169000010" min_count="25" /><!-- Superior Power Shard -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

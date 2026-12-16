@@ -23,7 +23,7 @@ public class Road extends VisibleObject {
 
 	public Road(RoadTemplate template, Integer instanceId) {
 		super(IDFactory.getInstance().nextId(), new RoadController(), null, null, World.getInstance().createPosition(template.getMap(),
-			template.getCenter().getX(), template.getCenter().getY(), template.getCenter().getZ(), (byte) 0, instanceId), true);
+			template.getCenter().getX(), template.getCenter().getY(), template.getCenter().getZ(), (byte) 0, instanceId));
 
 		((RoadController) getController()).setOwner(this);
 		this.template = template;
@@ -41,6 +41,11 @@ public class Road extends VisibleObject {
 
 	public RoadTemplate getTemplate() {
 		return template;
+	}
+
+	@Override
+	public boolean isAutoReleaseObjectId() {
+		return true;
 	}
 
 	@Override

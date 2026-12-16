@@ -18,10 +18,6 @@ public class CM_GS_AUTH_RESPONSE extends LsClientPacket {
 	private int response;
 	private int serverCount;
 
-	public CM_GS_AUTH_RESPONSE(int opCode) {
-		super(opCode);
-	}
-
 	@Override
 	public void readImpl() {
 		response = readUC();

@@ -40,7 +40,6 @@ public interface AI {
 	/**
 	 * Ask AI instance for the answer to the specified question.
 	 * 
-	 * @param question
 	 * @return The answer, true or false.
 	 */
 	boolean ask(AIQuestion question);
@@ -48,7 +47,6 @@ public interface AI {
 	boolean isLogging();
 
 	/**
-	 * @param attacker
 	 * @param damage
 	 *          - The calculated damage from given attacker
 	 * @param effect
@@ -60,16 +58,12 @@ public interface AI {
 	/**
 	 * @param damage
 	 *          - The calculated damage output of this creature
-	 * @param effected
-	 * @param effect
 	 * @return The effective damage output of this creature
 	 */
 	float modifyOwnerDamage(float damage, Creature effected, Effect effect);
 
 	/**
 	 * Used to manipulate any game stat of the owner.
-	 *
-	 * @param stat
 	 */
 	void modifyOwnerStat(Stat2 stat);
 

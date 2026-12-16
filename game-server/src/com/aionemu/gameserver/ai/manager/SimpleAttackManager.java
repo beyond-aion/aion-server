@@ -36,7 +36,7 @@ public class SimpleAttackManager {
 	}
 
 	protected static void attackAction(final NpcAI npcAI) {
-		if (!npcAI.isInState(AIState.FIGHT)) {
+		if (!npcAI.isInState(AIState.FIGHT) || !npcAI.getOwner().isSpawned()) {
 			return;
 		}
 		if (npcAI.isInSubState(AISubState.CAST)) { // a skill was chosen in the meantime and takes this attack's place

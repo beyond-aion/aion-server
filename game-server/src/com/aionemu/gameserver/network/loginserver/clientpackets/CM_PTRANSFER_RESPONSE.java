@@ -10,10 +10,6 @@ import com.aionemu.gameserver.services.transfers.PlayerTransferService;
  */
 public class CM_PTRANSFER_RESPONSE extends LsClientPacket {
 
-	public CM_PTRANSFER_RESPONSE(int opCode) {
-		super(opCode);
-	}
-
 	@Override
 	protected void readImpl() {
 		int actionId = this.readD();

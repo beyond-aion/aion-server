@@ -14,7 +14,6 @@ import com.aionemu.gameserver.model.templates.tradelist.TradeNpcType;
 import com.aionemu.gameserver.model.trade.RepurchaseList;
 import com.aionemu.gameserver.model.trade.TradeList;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.services.DialogService;
 import com.aionemu.gameserver.services.PrivateStoreService;
@@ -28,15 +27,13 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
  */
 public class CM_BUY_ITEM extends AionClientPacket {
 
+	private static final int MAX_ITEM_ROWS = 200;
+
 	private int sellerObjId;
 	private TradeAction tradeAction;
 	private boolean isAudit;
 	private TradeList tradeList;
 	private RepurchaseList repurchaseList;
-
-	public CM_BUY_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -48,7 +45,7 @@ public class CM_BUY_ITEM extends AionClientPacket {
 
 		if (tradeAction == null)
 			return;
-		if (amount > 36) {
+		if (amount > MAX_ITEM_ROWS) {
 			isAudit = true;
 			AuditLogger.log(player, "might be abusing CM_BUY_ITEM amount: " + amount);
 			return;

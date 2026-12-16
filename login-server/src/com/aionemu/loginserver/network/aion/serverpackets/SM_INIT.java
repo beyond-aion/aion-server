@@ -7,18 +7,11 @@ import com.aionemu.loginserver.network.aion.LoginConnection;
 
 public final class SM_INIT extends AionServerPacket {
 
-	/**
-	 * Session Id of this connection
-	 */
 	private final int sessionId;
-
 	/**
-	 * public Rsa key that client will use to encrypt login and password that will be send in RequestAuthLogin client packet.
+	 * Public RSA key that the client will use to encrypt login and password in CM_LOGIN.
 	 */
 	private final byte[] publicRsaKey;
-	/**
-	 * blowfish key for packet encryption/decryption.
-	 */
 	private final byte[] blowfishKey;
 
 	public SM_INIT(LoginConnection client, SecretKey blowfishKey) {
@@ -26,7 +19,6 @@ public final class SM_INIT extends AionServerPacket {
 	}
 
 	private SM_INIT(byte[] publicRsaKey, byte[] blowfishKey, int sessionId) {
-		super(0x00);
 		this.sessionId = sessionId;
 		this.publicRsaKey = publicRsaKey;
 		this.blowfishKey = blowfishKey;

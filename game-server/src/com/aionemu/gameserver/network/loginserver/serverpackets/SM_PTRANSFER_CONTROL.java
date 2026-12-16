@@ -1,10 +1,6 @@
 package com.aionemu.gameserver.network.loginserver.serverpackets;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -51,26 +47,22 @@ public class SM_PTRANSFER_CONTROL extends LsServerPacket {
 	private int taskId;
 
 	public SM_PTRANSFER_CONTROL(byte type, int taskId) {
-		super(13);
 		this.type = type;
 		this.taskId = taskId;
 	}
 
 	public SM_PTRANSFER_CONTROL(byte type, TransferablePlayer tp) {
-		super(13);
 		this.type = type;
 		this.taskId = tp.taskId;
 		this.player = tp.player;
 	}
 
 	public SM_PTRANSFER_CONTROL(byte type, TransferablePlayer tp, String result) {
-		super(13);
 		this.type = type;
 		this.result = result;
 	}
 
 	public SM_PTRANSFER_CONTROL(byte type, int taskId, String result) {
-		super(13);
 		this.type = type;
 		this.taskId = taskId;
 		this.result = result;

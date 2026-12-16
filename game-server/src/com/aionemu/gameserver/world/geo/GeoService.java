@@ -70,6 +70,13 @@ public class GeoService implements GameEngine {
 	}
 
 	/**
+	 * @return The upward unit normal of the surface {@link #getZ(int, float, float, float, float, int)} finds, or null if there is none.
+	 */
+	public Vector3f getSurfaceNormal(int worldId, float x, float y, float zMax, float zMin, int instanceId) {
+		return geoMaps.get(worldId).getSurfaceNormal(x, y, zMax, zMin, instanceId);
+	}
+
+	/**
 	 * @return The surface Z coordinate at the objects position, nearest to the given zMax value, or {@link Float#NaN} if not found / less than zMin /
 	 *         too steep to stand on.
 	 */
@@ -77,9 +84,14 @@ public class GeoService implements GameEngine {
 		return geoMaps.get(object.getWorldId()).getZ(object.getX(), object.getY(), zMax, zMin, object.getInstanceId(), true);
 	}
 
-	public CollisionResults getCollisions(VisibleObject object, float x, float y, float z, byte intentions, IgnoreProperties ignoreProperties) {
+	public CollisionResults getCollisions(VisibleObject object, float x, float y, float z) {
 		return geoMaps.get(object.getWorldId()).getCollisions(object.getX(), object.getY(), object.getZ() + getSeeCheckOffset(object), x, y, z,
-			object.getInstanceId(), intentions, ignoreProperties);
+			object.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), null);
+	}
+
+	public CollisionResults getCollisions(VisibleObject object, float objectZ, float x, float y, float z) {
+		return geoMaps.get(object.getWorldId()).getCollisions(object.getX(), object.getY(), objectZ, x, y, z, object.getInstanceId(),
+			CollisionIntention.DEFAULT_COLLISIONS.getId(), null);
 	}
 
 	/**
@@ -123,7 +135,7 @@ public class GeoService implements GameEngine {
 			object.getInstanceId(), ignoreProperties);
 	}
 
-	private float getSeeCheckOffset(VisibleObject object) {
+	public float getSeeCheckOffset(VisibleObject object) {
 		float height = object.getObjectTemplate().getBoundRadius().getUpper();
 		if (object instanceof Player p && p.isTransformed() && p.getTransformModel().cantMove()) {
 			NpcTemplate t = DataManager.NPC_DATA.getNpcTemplate(p.getTransformModel().getModelId());
@@ -161,6 +173,24 @@ public class GeoService implements GameEngine {
 		} else
 			startPos = new Vector3f(creature.getX(), creature.getY(), creature.getZ());
 		return map.findMovementCollision(startPos, startPos.getX() + x1, startPos.getY() + y1, creature.getInstanceId());
+	}
+
+	/**
+	 * @return True if anything blocks the straight segment between the two points. The cast runs on past the target by the given distance, so a wall
+	 *         touching its edge blocks too.
+	 */
+	public boolean isSegmentBlocked(Creature creature, float x, float y, float z, float targetX, float targetY, float targetZ, float extension) {
+		if (extension != 0) {
+			Vector3f direction = new Vector3f(targetX - x, targetY - y, targetZ - z);
+			if (direction.length() > 0.001f) {
+				direction.normalizeLocal().multLocal(extension);
+				targetX += direction.getX();
+				targetY += direction.getY();
+				targetZ += direction.getZ();
+			}
+		}
+		return geoMaps.get(creature.getWorldId()).hasCollision(x, y, z, targetX, targetY, targetZ, creature.getInstanceId(),
+			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
 	}
 
 	private Vector3f calculateCurrentGeoPosition(Player player) {

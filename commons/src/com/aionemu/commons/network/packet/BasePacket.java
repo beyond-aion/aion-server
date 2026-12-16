@@ -1,5 +1,7 @@
 package com.aionemu.commons.network.packet;
 
+import java.util.function.ToIntFunction;
+
 /**
  * Basic superclass for packets.
  * <p/>
@@ -9,71 +11,28 @@ package com.aionemu.commons.network.packet;
  */
 public abstract class BasePacket {
 
-	/**
-	 * Packet opCode field
-	 */
-	private int opCode;
+	private final int opcode;
 
-	/**
-	 * Constructs a new packet.<br>
-	 * If this constructor is used, then setOpcode() must be used just after it.
-	 */
-	protected BasePacket() {
+	protected BasePacket(ToIntFunction<Class<?>> opcodeLookup) {
+		this.opcode = opcodeLookup.applyAsInt(getClass());
 	}
 
-	/**
-	 * Constructs a new packet with specified id.
-	 * 
-	 * @param opCode
-	 *          Id of packet
-	 */
-	protected BasePacket(int opCode) {
-		this.opCode = opCode;
+	public int getOpcode() {
+		return opcode;
 	}
 
-	/**
-	 * Returns packet opCode.
-	 * 
-	 * @return packet id
-	 */
-	public final int getOpCode() {
-		return opCode;
-	}
-
-	protected final void setOpCode(int opCode) {
-		this.opCode = opCode;
-	}
-
-	/**
-	 * Returns packet name.
-	 * <p/>
-	 * Actually packet name is a simple name of the underlying class.
-	 * 
-	 * @return packet name
-	 * @see Class#getSimpleName()
-	 */
 	public final String getPacketName() {
 		return getClass().getSimpleName();
 	}
 
-	protected int getOpCodeZeroPadding() {
-		return 3;
-	}
-
 	public String toFormattedPacketNameString() {
-		return toFormattedPacketNameString(getOpCodeZeroPadding(), getOpCode(), getPacketName());
+		return toFormattedPacketNameString(getOpcode(), getPacketName());
 	}
 
-	public static String toFormattedPacketNameString(int zeroPadding, int opcode, String packetName) {
-		return String.format("[%0" + zeroPadding + "d] %s", opcode, packetName);
+	public static String toFormattedPacketNameString(int opcode, String packetName) {
+		return "[%03d] %s".formatted(opcode, packetName);
 	}
 
-	/**
-	 * Returns string representation of this packet based on opCode and name.
-	 * 
-	 * @return packet type string
-	 * @see #toFormattedPacketNameString
-	 */
 	@Override
 	public String toString() {
 		return toFormattedPacketNameString();

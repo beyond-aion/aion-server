@@ -74,8 +74,6 @@ public class DropService {
 
 	/**
 	 * After NPC despawns
-	 *
-	 * @param npc
 	 */
 	public void unregisterDrop(Npc npc) {
 		int npcObjId = npc.getObjectId();
@@ -106,9 +104,6 @@ public class DropService {
 
 	/**
 	 * When player clicks on dead NPC to request drop list
-	 *
-	 * @param player
-	 * @param npcObjectId
 	 */
 	public void requestDropList(Player player, int npcObjectId) {
 		DropNpc dropNpc = DropRegistrationService.getInstance().getDropRegistrationMap().get(npcObjectId);
@@ -162,9 +157,6 @@ public class DropService {
 
 	/**
 	 * This method will change looted corpse to not in use
-	 *
-	 * @param player
-	 * @param npcObjectId
 	 */
 	public void closeDropList(Player player, int npcObjectId) {
 		DropNpc dropNpc = DropRegistrationService.getInstance().getDropRegistrationMap().get(npcObjectId);

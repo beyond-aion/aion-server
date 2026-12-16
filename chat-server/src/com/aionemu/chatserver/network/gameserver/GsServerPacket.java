@@ -1,33 +1,18 @@
 package com.aionemu.chatserver.network.gameserver;
 
+import com.aionemu.chatserver.network.gameserver.serverpackets.SM_GS_AUTH_RESPONSE;
+import com.aionemu.chatserver.network.gameserver.serverpackets.SM_PLAYER_AUTH_RESPONSE;
 import com.aionemu.commons.network.packet.BaseServerPacket;
 
-import io.netty.buffer.ByteBuf;
-
 /**
- * Base class for every LS -> GameServer Server Packet.
+ * Base class for every CS -> GameServer Server Packet.
  * 
  * @author -Nemesiss-
  */
-public abstract class GsServerPacket extends BaseServerPacket {
+public abstract class GsServerPacket extends BaseServerPacket<GsConnection> {
 
-	protected GsServerPacket() {
-		super(0);
+	static {
+		register(0, SM_GS_AUTH_RESPONSE.class);
+		register(1, SM_PLAYER_AUTH_RESPONSE.class);
 	}
-
-	/**
-	 * Write this packet data for given connection, to given buffer.
-	 */
-	public final void write(GsConnection con, ByteBuf buffer) {
-		setBuf(buffer);
-		int start = buf.writerIndex();
-		buf.writeShortLE(0);
-		writeImpl(con);
-		buf.setShortLE(start, buf.writerIndex() - start);
-	}
-
-	/**
-	 * Write data that this packet represents to given byte buffer.
-	 */
-	protected abstract void writeImpl(GsConnection con);
 }

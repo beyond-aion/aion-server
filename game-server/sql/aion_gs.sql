@@ -295,6 +295,7 @@ CREATE TABLE `house_bids` (
   `player_id` int NOT NULL,
   `house_id` int NOT NULL,
   `bid` bigint NOT NULL,
+  `step` bigint NOT NULL DEFAULT '100000',
   `bid_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`player_id`,`house_id`,`bid`),
   KEY `house_id_ibfk_1` (`house_id`),
@@ -327,6 +328,19 @@ CREATE TABLE `house_scripts` (
   PRIMARY KEY (`house_id`,`script_id`),
   CONSTRAINT `houses_id_ibfk_1` FOREIGN KEY (`house_id`) REFERENCES `houses` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=COMPRESSED KEY_BLOCK_SIZE=16;
+
+-- ----------------------------
+-- Table structure for `player_studio_scripts`
+-- ----------------------------
+DROP TABLE IF EXISTS `player_studio_scripts`;
+CREATE TABLE `player_studio_scripts` (
+  `player_id` int NOT NULL,
+  `script_id` tinyint NOT NULL,
+  `script` blob NOT NULL,
+  `uncompressed_size` int NOT NULL,
+  PRIMARY KEY (`player_id`,`script_id`),
+  CONSTRAINT `player_studio_scripts_player_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Table structure for `houses`

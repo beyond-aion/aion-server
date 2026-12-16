@@ -13,10 +13,6 @@ public class SM_STATUPDATE_MP extends AionServerPacket {
 	private int currentMp;
 	private int maxMp;
 
-	/**
-	 * @param currentMp
-	 * @param maxMp
-	 */
 	public SM_STATUPDATE_MP(int currentMp, int maxMp) {
 		this.currentMp = currentMp;
 		this.maxMp = maxMp;

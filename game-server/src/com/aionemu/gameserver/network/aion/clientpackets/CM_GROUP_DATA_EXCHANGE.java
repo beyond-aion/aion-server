@@ -1,12 +1,10 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.util.List;
-import java.util.Set;
 
 import com.aionemu.gameserver.model.ClientBroadcastType;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GROUP_DATA_EXCHANGE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -23,10 +21,6 @@ public class CM_GROUP_DATA_EXCHANGE extends AionClientPacket {
 	private int tag;
 	private int dataSize;
 	private byte[] data;
-
-	public CM_GROUP_DATA_EXCHANGE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

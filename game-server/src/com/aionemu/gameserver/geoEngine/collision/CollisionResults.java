@@ -45,6 +45,7 @@ public class CollisionResults implements Iterable<CollisionResult> {
 	private final boolean onlyFirst;
 	private final IgnoreProperties ignoreProperties;
 	private boolean invalidateSlopingSurface;
+	private boolean collectSurfaceNormals;
 
 	public CollisionResults(byte intentions, int instanceId, IgnoreProperties ignoreProperties) {
 		this(intentions, instanceId, false, ignoreProperties);
@@ -127,9 +128,6 @@ public class CollisionResults implements Iterable<CollisionResult> {
 
 	/**
 	 * Internal use only.
-	 * 
-	 * @param index
-	 * @return
 	 */
 	public CollisionResult getCollisionDirect(int index) {
 		return results.get(index);
@@ -156,9 +154,6 @@ public class CollisionResults implements Iterable<CollisionResult> {
 		return onlyFirst;
 	}
 
-	/**
-	 * @return the intention
-	 */
 	public byte getIntentions() {
 		return intentions;
 	}
@@ -181,5 +176,16 @@ public class CollisionResults implements Iterable<CollisionResult> {
 
 	public void setInvalidateSlopingSurface(boolean invalidateSlopingSurface) {
 		this.invalidateSlopingSurface = invalidateSlopingSurface;
+	}
+
+	/**
+	 * @return True if each collision should carry the normal of the surface that was hit, which costs a few allocations per hit.
+	 */
+	public boolean shouldCollectSurfaceNormals() {
+		return collectSurfaceNormals;
+	}
+
+	public void setCollectSurfaceNormals(boolean collectSurfaceNormals) {
+		this.collectSurfaceNormals = collectSurfaceNormals;
 	}
 }

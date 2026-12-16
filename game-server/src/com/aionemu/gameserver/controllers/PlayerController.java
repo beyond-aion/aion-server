@@ -3,10 +3,7 @@ package com.aionemu.gameserver.controllers;
 import static com.aionemu.gameserver.model.DialogAction.*;
 import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,6 +31,7 @@ import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.player.PrivateStore;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureVisualState;
 import com.aionemu.gameserver.model.gameobjects.state.FlyState;
@@ -100,6 +98,7 @@ public class PlayerController extends CreatureController<Player> {
 	private long lastAttackMillis = 0;
 	private long lastAttackedMillis = 0;
 	private StanceObserver stanceObserver;
+	private final Set<House> registeredHouses = new HashSet<>();
 
 	@Override
 	public void see(VisibleObject object) {
@@ -107,6 +106,8 @@ public class PlayerController extends CreatureController<Player> {
 		if (object instanceof Creature creature) {
 			if (creature instanceof Npc npc) {
 				PacketSendUtility.sendPacket(getOwner(), new SM_NPC_INFO(npc, getOwner()));
+				if (npc instanceof SummonedHouseNpc houseNpc)
+					sendHouseScriptsIfButler(houseNpc);
 				if (npc instanceof Kisk) {
 					if (getOwner().getRace() == ((Kisk) npc).getOwnerRace())
 						PacketSendUtility.sendPacket(getOwner(), new SM_KISK_UPDATE((Kisk) npc));
@@ -127,11 +128,39 @@ public class PlayerController extends CreatureController<Player> {
 			PacketSendUtility.sendPacket(getOwner(), SM_PET.spawned(pet));
 			if (pet.getMaster().isInFlyingState())
 				PacketSendUtility.sendPacket(getOwner(), new SM_PET_EMOTE(pet, PetEmote.FLY_START));
-		} else if (object instanceof House) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_HOUSE_RENDER((House) object));
+		} else if (object instanceof House house) {
+			seeHouse(house);
 		} else if (object instanceof HouseObject) {
 			PacketSendUtility.sendPacket(getOwner(), new SM_HOUSE_OBJECT((HouseObject<?>) object));
 		}
+	}
+
+	private void seeHouse(House house) {
+		synchronized (registeredHouses) {
+			if (getOwner().isSpawned() && house.isInSameInstance(getOwner()))
+				registerHouse(house);
+		}
+	}
+
+	public void registerHouse(House house) {
+		Player player = getOwner();
+		synchronized (registeredHouses) {
+			if (!registeredHouses.add(house))
+				return;
+			if (house.isStudio()) // a studio is announced with its building info, to visitors as well
+				PacketSendUtility.sendPacket(player, new SM_HOUSE_UPDATE(house));
+			else
+				PacketSendUtility.sendPacket(player, new SM_HOUSE_RENDER(house));
+		}
+	}
+
+	/**
+	 * The script list follows the butler's spawn packet, and only the butler of an owned house hands it out.
+	 */
+	private void sendHouseScriptsIfButler(SummonedHouseNpc houseNpc) {
+		House house = houseNpc.getCreator();
+		if (house.getOwnerId() != 0 && houseNpc.getNpcId() == house.getLand().getManagerNpcId())
+			house.sendScripts(getOwner());
 	}
 
 	private void sendPlayerInfoPackets(Player player) {
@@ -146,12 +175,17 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void notSee(VisibleObject object, ObjectDeleteAnimation animation) {
 		super.notSee(object, animation);
+		if (object instanceof House house) {
+			synchronized (registeredHouses) {
+				if (registeredHouses.remove(house) && getOwner().isSpawned() && !house.isStudio())
+					PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_HOUSE(house.getAddress().getId()));
+			}
+			return;
+		}
 		if (!getOwner().isSpawned()) // player is teleporting, no need to send deletion packets
 			return;
 		if (object instanceof Pet) {
 			PacketSendUtility.sendPacket(getOwner(), SM_PET.dismissed(object.getObjectId()));
-		} else if (object instanceof House) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_HOUSE(((House) object).getAddress().getId()));
 		} else if (object instanceof HouseObject) {
 			PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_HOUSE_OBJECT(object.getObjectId()));
 		} else if (object instanceof Npc && ((Npc) object).isFlag()) {
@@ -351,6 +385,9 @@ public class PlayerController extends CreatureController<Player> {
 	public void onDespawn() {
 		if (getOwner().isLooting())
 			DropService.getInstance().closeDropList(getOwner(), getOwner().getLootingNpcOid());
+		synchronized (registeredHouses) {
+			registeredHouses.clear();
+		}
 		super.onDespawn();
 	}
 
@@ -405,23 +442,29 @@ public class PlayerController extends CreatureController<Player> {
 	 *          True if the client flagged an attack delay changed in its memory
 	 */
 	public void attackTarget(Creature target, int time, int reportedAnimation, boolean attackDelayModified) {
-		if (!PlayerRestrictions.canAttack(getOwner(), target))
-			return;
+		attackTarget(target, time, reportedAnimation, attackDelayModified, false);
+	}
 
+	private void attackTarget(Creature target, int time, int reportedAnimation, boolean attackDelayModified, boolean skipChecks) {
 		PlayerGameStats gameStats = getOwner().getGameStats();
-		// client allows attacking from +0.̅9 meters further away
-		float attackRange = 1 + gameStats.getAttackRange().getCurrent() / 1000f;
-		// client can send CM_ATTACK before in range (even before sending CM_MOVE). we only allow it on first hit to minimize exploit potential
-		if (!target.getAggroList().isHating(getOwner()))
-			attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
-		if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange)) {
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.TARGET_TOO_FAR_AWAY(gameStats.getAttackCounter()));
-			return;
-		}
+		if (!skipChecks) { // all of these police what the client asked for, an attack the server itself orders (like a confused player does) skips them
+			if (!PlayerRestrictions.canAttack(getOwner(), target))
+				return;
 
-		if (!GeoService.getInstance().canSee(getOwner(), target)) {
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_OBSTACLE_IN_THE_WAY(gameStats.getAttackCounter()));
-			return;
+			// client allows attacking from +0.̅9 meters further away
+			float attackRange = 1 + gameStats.getAttackRange().getCurrent() / 1000f;
+			// client can send CM_ATTACK before in range (even before sending CM_MOVE). we only allow it on first hit to minimize exploit potential
+			if (!target.getAggroList().isHating(getOwner()))
+				attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
+			if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange)) {
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.TARGET_TOO_FAR_AWAY(gameStats.getAttackCounter()));
+				return;
+			}
+
+			if (!GeoService.getInstance().canSee(getOwner(), target)) {
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_OBSTACLE_IN_THE_WAY(gameStats.getAttackCounter()));
+				return;
+			}
 		}
 
 		if (target instanceof Npc) {
@@ -440,7 +483,7 @@ public class PlayerController extends CreatureController<Player> {
 
 	@Override
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
-		attackTarget(target, time, 0, false);
+		attackTarget(target, time, 0, false, skipChecks);
 	}
 
 	@Override
@@ -520,6 +563,17 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStartMove();
 		PlayerMoveTaskManager.getInstance().addPlayer(getOwner());
 		cancelUseItem();
+	}
+
+	/**
+	 * Called for every move packet of the client, a turn in place too.
+	 */
+	public void cancelCastOnMove() {
+		Skill castingSkill = getOwner().getCastingSkill();
+		if (castingSkill == null || !castingSkill.getSkillTemplate().isCastCanceledByMove())
+			return;
+		if (System.currentTimeMillis() - castingSkill.getCastStartTime() < Skill.MOVE_CANCEL_GRACE_MILLIS)
+			return;
 		cancelCurrentSkill(null);
 	}
 
@@ -530,11 +584,18 @@ public class PlayerController extends CreatureController<Player> {
 			TeamMoveUpdater.getInstance().add(getOwner());
 	}
 
+	/**
+	 * A stop forced by an effect, it ends the cast in any case.
+	 */
 	@Override
 	public void onStopMove() {
+		onStopMoveFromClient();
+		cancelCurrentSkill(null);
+	}
+
+	public void onStopMoveFromClient() {
 		super.onStopMove();
 		PlayerMoveTaskManager.getInstance().removePlayer(getOwner());
-		cancelCurrentSkill(null);
 		updateZone();
 	}
 
@@ -587,7 +648,9 @@ public class PlayerController extends CreatureController<Player> {
 	public void onDialogSelect(int dialogActionId, int prevDialogId, Player player, int questId, int extendedRewardIndex) {
 		switch (dialogActionId) {
 			case BUY:
-				PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(getOwner().getStore(), player));
+				PrivateStore store = getOwner().getStore();
+				if (store != null && getOwner().getRace() == player.getRace())
+					PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(store, player));
 				break;
 			case QUEST_ACCEPT_1:
 			case QUEST_ACCEPT_SIMPLE:

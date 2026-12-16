@@ -10,10 +10,7 @@ import java.util.List;
 import java.util.concurrent.*;
 import java.util.stream.Stream;
 
-import org.junit.jupiter.api.Assumptions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.*;
 
 import com.aionemu.commons.network.netty.NettyServer;
 import com.aionemu.commons.network.netty.Transport;
@@ -33,6 +30,7 @@ import io.netty.util.ReferenceCountUtil;
  * Shutdown of the game client network under load: a third of the clients reads, a third doesn't read at all (full send buffers), a third resets
  * its connection while the server is writing to it. {@link NettyServer#shutdown()} has to return within a few seconds on every transport.
  */
+@Tag("stress")
 public class AionShutdownStressTest {
 
 	private static final int CLIENTS = Integer.getInteger("shutdown.clients", 300);
@@ -99,13 +97,7 @@ public class AionShutdownStressTest {
 					for (int s = 0; s < 4; s++) {
 						senders.execute(() -> {
 							for (int p = 0; p < PACKETS / 4; p++) {
-								AionTransportStressTest.StressPacket packet = new AionTransportStressTest.StressPacket(0, p) {
-
-									@Override
-									protected void writeImpl(AionConnection con) {
-										writeB(new byte[4000]);
-									}
-								};
+								AionServerPacket packet = new DummyPacket();
 								for (AionConnection c : connections)
 									c.sendPacket(packet);
 							}
@@ -131,6 +123,18 @@ public class AionShutdownStressTest {
 				if (!server.isShuttingDown())
 					server.shutdown();
 			}
+		}
+	}
+
+	private static class DummyPacket extends AionServerPacket {
+
+		static {
+			register(997, DummyPacket.class);
+		}
+
+		@Override
+		protected void writeImpl(AionConnection con) {
+			writeB(new byte[4000]);
 		}
 	}
 }

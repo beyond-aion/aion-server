@@ -383,4 +383,44 @@
 			<gd_item id="182208041" /><!-- Stone of Mabolo -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Armor (Rare)" chance="30">
+		<gd_maps>
+			<gd_map map_id="210060000" /><!-- Theobomos -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="213919" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="111100664" /><!-- Theobomos Gloves -->
+			<gd_item id="111300666" /><!-- Theobomos Vambrace -->
+			<gd_item id="111500653" /><!-- Theobomos Handguards -->
+			<gd_item id="111600645" /><!-- Theobomos Gauntlets -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Rare)" chance="30">
+		<gd_maps>
+			<gd_map map_id="210060000" /><!-- Theobomos -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="213921" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="112100623" /><!-- Theobomos Pauldrons -->
+			<gd_item id="112300623" /><!-- Theobomos Shoulderguards -->
+			<gd_item id="112500611" /><!-- Theobomos Spaulders -->
+			<gd_item id="112600619" /><!-- Theobomos Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Rare)" chance="30">
+		<gd_maps>
+			<gd_map map_id="210060000" /><!-- Theobomos -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="214627" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000825" /><!-- Shipwreck Shield -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

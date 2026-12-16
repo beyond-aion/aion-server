@@ -132,9 +132,7 @@ public class _1901KrallicPotion extends AbstractQuestHandler {
 								case QUEST_SELECT:
 									return sendQuestDialog(env, 2375);
 								case SETPRO5:
-									if (player.getInventory().getItemCountByItemId(182206000) == 0)
-										if (!giveQuestItem(env, 182206000, 1))
-											return true;
+									giveQuestItem(env, 182206000, 1);
 									qs.setQuestVarById(0, var + 1);// var==4
 									updateQuestStatus(env);
 									PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

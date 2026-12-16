@@ -8,6 +8,7 @@ import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Arrays;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -101,7 +102,7 @@ public class RoundTripTest {
 		long[] millis = new long[10000];
 		int count = 0;
 		long end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(PING_DURATION_MILLIS);
-		byte[] frame = { 6, 0, 1, 2, 3, 4 };
+		byte[] frame = { 7, 0, 1, 1, 2, 3, 4 };
 		byte[] echo = new byte[frame.length];
 		while (System.nanoTime() < end && count < millis.length) {
 			long start = System.nanoTime();
@@ -118,26 +119,38 @@ public class RoundTripTest {
 		return result;
 	}
 
-	private static class EchoPacket extends BaseServerPacket {
+	private enum State {
+		CONNECTED
+	}
+
+	private static class EchoPacket extends BaseServerPacket<EchoConnection> {
+
+		static {
+			register(1, EchoPacket.class);
+		}
 
 		private final int value;
 
 		EchoPacket(int value) {
-			super(1);
 			this.value = value;
 		}
 
-		void write(ByteBuf out) {
-			out.writeShortLE(6).writeIntLE(value);
+		@Override
+		protected void writeImpl(EchoConnection con) {
+			writeD(value);
 		}
 	}
 
 	private static class PingPacket extends BaseClientPacket<EchoConnection> {
 
+		static {
+			register(1, PingPacket.class, Set.of(State.CONNECTED));
+		}
+
 		private int value;
 
-		PingPacket(ByteBuf buf, EchoConnection connection) {
-			super(1, buf, connection);
+		PingPacket(EchoConnection connection) {
+			setConnection(connection);
 		}
 
 		@Override
@@ -149,27 +162,17 @@ public class RoundTripTest {
 		protected void runImpl() {
 			getConnection().sendPacket(new EchoPacket(value));
 		}
-
-		@Override
-		public void run() {
-			runImpl();
-		}
 	}
 
-	private static class EchoConnection extends NettyConnection<EchoPacket> {
+	private static class EchoConnection extends NettyConnection<EchoPacket, State> {
 
 		EchoConnection(io.netty.channel.Channel channel) {
-			super(channel, Runnable::run);
+			super(channel, Runnable::run, State.CONNECTED);
 		}
 
 		@Override
 		protected BaseClientPacket<?> createPacket(ByteBuf data) {
-			return new PingPacket(data, this);
-		}
-
-		@Override
-		protected void writePacket(EchoPacket packet, ByteBuf buffer) {
-			packet.write(buffer);
+			return data.readUnsignedByte() == 1 ? new PingPacket(this) : null;
 		}
 
 		@Override

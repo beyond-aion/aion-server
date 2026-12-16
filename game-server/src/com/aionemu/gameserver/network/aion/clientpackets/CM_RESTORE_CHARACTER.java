@@ -1,11 +1,8 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.account.Account;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_RESTORE_CHARACTER;
 import com.aionemu.gameserver.services.player.PlayerService;
 
@@ -25,15 +22,6 @@ public class CM_RESTORE_CHARACTER extends AionClientPacket {
 	 * ObjectId of character that deletion should be canceled
 	 */
 	private int chaOid;
-
-	/**
-	 * Constructs new instance of <tt>CM_RESTORE_CHARACTER </tt> packet
-	 * 
-	 * @param opcode
-	 */
-	public CM_RESTORE_CHARACTER(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

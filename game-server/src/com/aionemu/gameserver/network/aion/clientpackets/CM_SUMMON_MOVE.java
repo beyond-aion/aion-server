@@ -1,7 +1,5 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
@@ -9,7 +7,6 @@ import com.aionemu.gameserver.controllers.movement.SummonMoveController;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -26,10 +23,6 @@ public class CM_SUMMON_MOVE extends AionClientPacket {
 	private float x, y, z, x2, y2, z2, vehicleX, vehicleY, vehicleZ;
 	private byte glideFlag;
 	private int vehicleId, vehiclePartId;
-
-	public CM_SUMMON_MOVE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

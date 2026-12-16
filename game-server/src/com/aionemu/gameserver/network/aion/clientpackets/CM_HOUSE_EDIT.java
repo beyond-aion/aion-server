@@ -1,7 +1,5 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.Race;
@@ -16,7 +14,6 @@ import com.aionemu.gameserver.model.house.HousingContainer;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.item.actions.DecorateAction;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HOUSE_EDIT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HOUSE_REGISTRY;
 import com.aionemu.gameserver.questEngine.QuestEngine;
@@ -37,10 +34,6 @@ public class CM_HOUSE_EDIT extends AionClientPacket {
 	private float x, y, z;
 	private int rotation;
 	private int buildingId;
-
-	public CM_HOUSE_EDIT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

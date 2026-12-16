@@ -1,11 +1,8 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.item.ItemPurificationService;
 
 /**
@@ -17,10 +14,6 @@ public class CM_ITEM_PURIFICATION extends AionClientPacket {
 	private int playerObjectId, requireItemObjectId1, requireItemObjectId2, requireItemObjectId3, requireItemObjectId4, requireItemObjectId5;
 	private int upgradedItemObjectId;
 	private int resultItemId;
-
-	public CM_ITEM_PURIFICATION(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

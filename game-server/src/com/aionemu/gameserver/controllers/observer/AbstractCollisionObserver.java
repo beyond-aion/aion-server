@@ -34,6 +34,8 @@ public abstract class AbstractCollisionObserver extends ActionObserver {
 			this.oldPos = new Vector3f(lastPos.getX(), lastPos.getY(), lastPos.getZ());
 		else
 			this.oldPos = new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		if (checkType == CheckType.PASS)
+			this.oldPos.z += GeoMap.COLLISION_CHECK_Z_OFFSET;
 		this.intentions = intentions;
 		this.checkType = checkType;
 	}
@@ -56,17 +58,16 @@ public abstract class AbstractCollisionObserver extends ActionObserver {
 							dir = new Vector3f(pos.getX(), pos.getY(), zMin);
 						} else { // check if we passed the geometry (either entering or leaving)
 							pos = new Vector3f(creature.getX(), creature.getY(), creature.getZ() + GeoMap.COLLISION_CHECK_Z_OFFSET);
-							dir = oldPos.clone();
-							dir.setZ(dir.getZ() + GeoMap.COLLISION_CHECK_Z_OFFSET);
+							dir = oldPos;
 						}
-						Float limit = pos.distance(dir);
+						oldPos = pos;
+						float limit = pos.distance(dir);
 						dir.subtractLocal(pos).normalizeLocal();
 						Ray r = new Ray(pos, dir);
 						r.setLimit(limit);
 						CollisionResults results = new CollisionResults(intentions, creature.getInstanceId(), true);
 						geometry.collideWith(r, results);
 						onMoved(results);
-						oldPos = pos;
 					} finally {
 						isRunning.set(false);
 					}

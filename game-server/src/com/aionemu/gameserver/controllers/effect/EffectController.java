@@ -13,6 +13,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABNORMAL_EFFECT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.skillengine.effect.*;
 import com.aionemu.gameserver.skillengine.model.*;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -26,7 +27,8 @@ public class EffectController {
 	private final StampedLock lock = new StampedLock();
 	private volatile Map<String, Effect> passiveEffectMap = Collections.emptyMap();
 	private final Map<String, Effect> abnormalEffectMap = new LinkedHashMap<>();
-	private int abnormals;
+	private Set<Effect> noFlySources;
+	private volatile int abnormals;
 
 	public EffectController(Creature owner) {
 		this.owner = owner;
@@ -305,6 +307,13 @@ public class EffectController {
 		int slot = effect != null ? effect.getTargetSlot().getId() : SkillTargetSlot.FULLSLOTS;
 		List<Effect> effects = getAbnormalEffects();
 		PacketSendUtility.broadcastPacket(getOwner(), new SM_ABNORMAL_EFFECT(getOwner(), abnormals, effects, slot));
+	}
+
+	/**
+	 * Also clears the client's generic NOFLY icon, which belongs to the debuff row even when the effect is on a summon.
+	 */
+	public void refreshAbnormalStatus() {
+		broadCastEffects(null);
 	}
 
 	public void clearEffect(Effect effect, boolean broadCastEffects) {
@@ -705,32 +714,81 @@ public class EffectController {
 
 	public void setAbnormal(AbnormalState state) {
 		owner.getObserveController().notifyAbnormalSettedObservers(state);
-		abnormals |= state.getId();
+		long stamp = lock.writeLock();
+		try {
+			abnormals |= state.getId();
+		} finally {
+			lock.unlockWrite(stamp);
+		}
 
 		// TODO move to observer?
-		// if player is sitting when setting certain abnormal states, he is forcefully made to stand up
-		if (owner instanceof Player && owner.isInState(CreatureState.RESTING)) {
-			if (isInAnyAbnormalState(AbnormalState.AUTOMATICALLY_STANDUP)) {
-				owner.unsetState(CreatureState.RESTING);
-				PacketSendUtility.broadcastPacket((Player) owner, new SM_EMOTION(owner, EmotionType.STAND), true);
+		if (owner instanceof Player player) {
+			// if player is sitting when setting certain abnormal states, he is forcefully made to stand up. The looting, chair and dead states share the
+			// resting bit without being a rest, and unsetting it there would leave him in a state neither he nor his client can make sense of
+			boolean isResting = player.isInState(CreatureState.RESTING) && !player.isInState(CreatureState.FLYING)
+				&& !player.isInState(CreatureState.FLOATING_CORPSE);
+			if (isResting && isInAnyAbnormalState(AbnormalState.AUTOMATICALLY_STANDUP)) {
+				player.unsetState(CreatureState.RESTING);
+				PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.STAND), true);
+			}
+			if ((state.getId() & AbnormalState.CANT_GLIDE.getId()) != 0)
+				player.getFlyController().stopGlidingByServer();
+			// the states which interrupt an item use leave him no control over himself, so the rest of what he was busy with ends as well
+			if ((state.getId() & AbnormalState.CANCEL_ITEM_USE.getId()) != 0) {
+				if (player.isProtectionActive())
+					player.getController().stopProtectionActiveTask();
+				var interactionTask = player.getInteractionTask();
+				if (interactionTask != null)
+					interactionTask.abort();
+				if (player.isLooting())
+					DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
 			}
 		}
 	}
 
 	public void unsetAbnormal(AbnormalState state) {
-		int count = 0;
-		long stamp = lock.readLock();
+		long stamp = lock.writeLock();
 		try {
-			for (Effect effect : abnormalEffectMap.values()) {
-				if ((effect.getAbnormals() & state.getId()) == state.getId()) {
-					if (++count == 2)
-						return;
-				}
-			}
+			int count = 0;
+			for (Effect effect : abnormalEffectMap.values())
+				if ((effect.getAbnormals() & state.getId()) == state.getId() && ++count == 2)
+					return;
+			abnormals &= ~state.getId();
 		} finally {
-			lock.unlockRead(stamp);
+			lock.unlockWrite(stamp);
 		}
-		abnormals &= ~state.getId();
+	}
+
+	/**
+	 * NOFLY can come from the owner or its summon. Count both here since the effect lists are updated separately.
+	 */
+	public void addNoFlySource(Effect source) {
+		long stamp = lock.writeLock();
+		try {
+			if (noFlySources == null)
+				noFlySources = new HashSet<>();
+			if (!noFlySources.add(source))
+				return;
+			abnormals |= AbnormalState.NOFLY.getId();
+		} finally {
+			lock.unlockWrite(stamp);
+		}
+		owner.getObserveController().notifyAbnormalSettedObservers(AbnormalState.NOFLY);
+	}
+
+	public boolean removeNoFlySource(Effect source) {
+		long stamp = lock.writeLock();
+		try {
+			if (noFlySources == null || !noFlySources.remove(source))
+				return false;
+			if (noFlySources.isEmpty()) {
+				noFlySources = null;
+				abnormals &= ~AbnormalState.NOFLY.getId();
+			}
+			return true;
+		} finally {
+			lock.unlockWrite(stamp);
+		}
 	}
 
 	/**

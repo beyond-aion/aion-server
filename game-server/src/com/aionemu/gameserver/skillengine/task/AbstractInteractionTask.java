@@ -20,10 +20,6 @@ public abstract class AbstractInteractionTask {
 	protected final Player requester;
 	protected final VisibleObject responder;
 
-	/**
-	 * @param requester
-	 * @param responder
-	 */
 	public AbstractInteractionTask(Player requester, VisibleObject responder) {
 		this.requester = requester;
 		if (responder == null)
@@ -34,8 +30,6 @@ public abstract class AbstractInteractionTask {
 
 	/**
 	 * Called on each interaction
-	 * 
-	 * @return
 	 */
 	protected abstract boolean onInteraction();
 

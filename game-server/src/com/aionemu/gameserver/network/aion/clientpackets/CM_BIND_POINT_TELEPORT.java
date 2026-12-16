@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.teleport.BindPointTeleportService;
 
 /**
@@ -15,10 +12,6 @@ public class CM_BIND_POINT_TELEPORT extends AionClientPacket {
 	private byte action;
 	private int locId;
 	private long kinah;
-
-	public CM_BIND_POINT_TELEPORT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

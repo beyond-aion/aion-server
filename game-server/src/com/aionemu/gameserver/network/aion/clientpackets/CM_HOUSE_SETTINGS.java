@@ -2,15 +2,12 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import static com.aionemu.gameserver.network.aion.serverpackets.AbstractHouseInfoPacket.SIGN_NOTICE_MAX_LENGTH;
 
-import java.util.Set;
-
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HOUSE_ACQUIRE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -24,10 +21,6 @@ public class CM_HOUSE_SETTINGS extends AionClientPacket {
 	private boolean showOwnerName;
 	private String signNotice;
 
-	public CM_HOUSE_SETTINGS(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
-
 	@Override
 	protected void readImpl() {
 		doorState = readC();
@@ -38,15 +31,14 @@ public class CM_HOUSE_SETTINGS extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player == null)
+		if (signNotice.length() > SIGN_NOTICE_MAX_LENGTH) {
+			AuditLogger.log(player, "sent house notice with " + signNotice.length() + " chars (the client only allows " + SIGN_NOTICE_MAX_LENGTH + ")");
 			return;
-
-		if (signNotice.length() > SIGN_NOTICE_MAX_LENGTH) { // client limits sign notices to 64 chars but technically it supports more
-			AuditLogger.log(player, "sent string with more than 64 chars for house notice: " + signNotice);
-			signNotice = signNotice.substring(0, SIGN_NOTICE_MAX_LENGTH);
 		}
-		HouseDoorState doorState = HouseDoorState.get(this.doorState);
 		House house = player.getActiveHouse();
+		if (house == null)
+			return;
+		HouseDoorState doorState = HouseDoorState.get(this.doorState);
 		if (doorState == null)
 			LoggerFactory.getLogger(getClass()).warn("{} sent unknown door state {} for {}", player, this.doorState, house);
 		else

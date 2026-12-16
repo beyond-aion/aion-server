@@ -263,10 +263,6 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 		return nextGeoZUpdate;
 	}
 
-	/**
-	 * @param nextGeoZUpdate
-	 *          the nextGeoZUpdate to set
-	 */
 	public void setNextGeoZUpdate(long nextGeoZUpdate) {
 		this.nextGeoZUpdate = nextGeoZUpdate;
 	}

@@ -10,6 +10,9 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.network.netty.NettyPipeline;
 import com.aionemu.commons.network.netty.NettyServer;
+import com.aionemu.gameserver.configs.administration.AdminConfig;
+import com.aionemu.gameserver.configs.administration.CommandsConfig;
+import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.SecurityConfig;
 import com.aionemu.gameserver.configs.network.NetworkConfig;
 import com.aionemu.gameserver.model.account.Account;
@@ -20,6 +23,7 @@ import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 import com.aionemu.gameserver.network.BannedMacManager;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_L2AUTH_LOGIN_CHECK;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LAUNCHER_ARGS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_RECONNECT_KEY;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.network.loginserver.LoginServerConnection.State;
@@ -297,6 +301,22 @@ public class LoginServer {
 		log.info("{} authed with MAC: {} and HDD serial: {}", account, client.getMacAddress(), client.getHddSerial());
 		client.sendPacket(new SM_L2AUTH_LOGIN_CHECK(true, accountName));
 		sendPacket(new SM_ACCOUNT_CONNECTION_INFO(account.getId(), System.currentTimeMillis(), client.getIP(), client.getMacAddress(), client.getHddSerial()));
+		List<String> cvars = collectCVars(accessLevel);
+		if (!cvars.isEmpty())
+			client.sendPacket(SM_LAUNCHER_ARGS.cvars(cvars));
+	}
+
+	private List<String> collectCVars(byte accessLevel) {
+		List<String> cvars = new ArrayList<>(CustomConfig.CLIENT_CVARS);
+		// re-enable UI cooldowns in case the player logged out in no-CD mode, as the client remembers its disabled UI cooldown setting
+		Byte disableUICooldownsPermission = CommandsConfig.ACCESS_LEVELS.get("remove_skill_delay_all");
+		if (disableUICooldownsPermission != null && accessLevel >= disableUICooldownsPermission)
+			cvars.add("g_ignoreUICoolTime=0");
+		if (accessLevel >= AdminConfig.CONSOLE) {
+			cvars.add("con_disable_console=0");
+			cvars.add("con_auto_complete=1");
+		}
+		return cvars;
 	}
 
 	private synchronized AionConnection removeLoginRequest(int accountId) {

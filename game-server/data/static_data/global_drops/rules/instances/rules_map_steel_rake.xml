@@ -479,4 +479,29 @@
 			<gd_item id="185000053" /><!-- Weapon Military Supply Base Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Treasure Key" chance="100">
+		<gd_maps>
+			<gd_map map_id="300100000" /><!-- Steel Rake -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700553" /><!-- key box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="185000076" /><!-- Steel Rake Treasure Chest Key -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Box (Unique)" chance="10">
+		<gd_maps>
+			<gd_map map_id="300100000" /><!-- Steel Rake -->
+			<gd_map map_id="300460000" /><!-- Steel Rake Cabin -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700554" /><!-- pirate ship treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188051413" /><!-- Koakoa's Fabled Pants Chest -->
+			<gd_item id="188051415" /><!-- Lahulahu's Fabled Jacket Chest -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

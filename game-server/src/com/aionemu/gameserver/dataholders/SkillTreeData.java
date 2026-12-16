@@ -63,9 +63,6 @@ public class SkillTreeData {
 	/**
 	 * Perform search for all skill templates that match the given class, level and race.
 	 * 
-	 * @param playerClass
-	 * @param level
-	 * @param race
 	 * @return SkillLearnTemplate[]
 	 */
 	public List<SkillLearnTemplate> getTemplatesFor(PlayerClass playerClass, int level, Race race) {
@@ -83,10 +80,6 @@ public class SkillTreeData {
 	}
 
 	/**
-	 * @param skillId
-	 * @param playerClass
-	 * @param race
-	 * @param maxLevel
 	 * @return All skills that are of the same skill stack for this skill ID. Class and race are necessary but playerLevel can be set to -1 if you want
 	 *         the full skill list. It's needed since every level of a certain skill has its own ID since 4.8. If you would only add the current skill
 	 *         ID, you wouldn't be able to use the lower level versions of a skill.
@@ -128,9 +121,6 @@ public class SkillTreeData {
 	}
 
 	/**
-	 * @param skillId
-	 * @param playerClass
-	 * @param race
 	 * @return All skill learn templates with the specified skill ID, that match the players class and race. Should return 1 template max. If more, most
 	 *         probably skill_tree.xml is parsed incorrectly.
 	 */
@@ -147,7 +137,6 @@ public class SkillTreeData {
 	}
 
 	/**
-	 * @param skillId
 	 * @return The skill id with the highest skill level of this skills' stack.
 	 */
 	private int getHighestSkill(int skillId) {

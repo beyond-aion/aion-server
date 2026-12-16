@@ -58,6 +58,7 @@ import com.aionemu.gameserver.model.templates.ride.RideInfo;
 import com.aionemu.gameserver.model.templates.zone.ZoneType;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ASCENSION_MORPH;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_FRIEND_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATS_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -199,7 +200,7 @@ public class Player extends Creature {
 
 	public Player(PlayerAccountData playerAccountData, Account account) {
 		super(playerAccountData.getPlayerCommonData().getPlayerObjId(), new PlayerController(), null, playerAccountData.getPlayerCommonData(),
-			null, false);
+			null);
 		this.playerAccountData = playerAccountData;
 		this.playerAccount = account;
 
@@ -274,16 +275,12 @@ public class Player extends Creature {
 
 	/**
 	 * Set connection of this player.
-	 * 
-	 * @param clientConnection
 	 */
 	public void setClientConnection(AionConnection clientConnection) {
 		this.clientConnection = clientConnection;
 	}
 
 	/**
-	 * Get connection of this player.
-	 * 
 	 * @return AionConnection of this player.
 	 */
 	public AionConnection getClientConnection() {
@@ -316,8 +313,6 @@ public class Player extends Creature {
 
 	/**
 	 * Gets this players Friend List
-	 * 
-	 * @return FriendList
 	 */
 	public FriendList getFriendList() {
 		return friendList;
@@ -334,8 +329,6 @@ public class Player extends Creature {
 
 	/**
 	 * Sets whether this player is looking for a group
-	 * 
-	 * @param lookingForGroup
 	 */
 	public void setLookingForGroup(boolean lookingForGroup) {
 		this.lookingForGroup = lookingForGroup;
@@ -409,9 +402,7 @@ public class Player extends Creature {
 
 	/**
 	 * Sets this players friend list. <br />
-	 * Remember to send the player the <tt>SM_FRIEND_LIST</tt> packet.
-	 * 
-	 * @param list
+	 * Remember to send the player the {@link SM_FRIEND_LIST} packet.
 	 */
 	public void setFriendList(FriendList list) {
 		this.friendList = list;
@@ -441,8 +432,6 @@ public class Player extends Creature {
 
 	/**
 	 * Gets the ResponseRequester for this player
-	 * 
-	 * @return ResponseRequester
 	 */
 	public ResponseRequester getResponseRequester() {
 		return requester;
@@ -491,9 +480,6 @@ public class Player extends Creature {
 		return (byte) getCommonData().getLevel();
 	}
 
-	/**
-	 * @return the inventory
-	 */
 
 	public Equipment getEquipment() {
 		return equipment;
@@ -514,17 +500,10 @@ public class Player extends Creature {
 		this.store = store;
 	}
 
-	/**
-	 * @return the questStatesList
-	 */
 	public QuestStateList getQuestStateList() {
 		return questStateList;
 	}
 
-	/**
-	 * @param questStateList
-	 *          the QuestStateList to set
-	 */
 	public void setQuestStateList(QuestStateList questStateList) {
 		this.questStateList = questStateList;
 	}
@@ -591,17 +570,10 @@ public class Player extends Creature {
 		return inventory;
 	}
 
-	/**
-	 * @return the playerSettings
-	 */
 	public PlayerSettings getPlayerSettings() {
 		return playerSettings;
 	}
 
-	/**
-	 * @param playerSettings
-	 *          the playerSettings to set
-	 */
 	public void setPlayerSettings(PlayerSettings playerSettings) {
 		this.playerSettings = playerSettings;
 	}
@@ -623,17 +595,10 @@ public class Player extends Creature {
 		this.playerGroup = playerGroup;
 	}
 
-	/**
-	 * @return the abyssRank
-	 */
 	public AbyssRank getAbyssRank() {
 		return abyssRank;
 	}
 
-	/**
-	 * @param abyssRank
-	 *          the abyssRank to set
-	 */
 	public void setAbyssRank(AbyssRank abyssRank) {
 		this.abyssRank = abyssRank;
 	}
@@ -650,24 +615,14 @@ public class Player extends Creature {
 		return legionMember != null;
 	}
 
-	/**
-	 * @param legionMember
-	 *          the legionMember to set
-	 */
 	public void setLegionMember(LegionMember legionMember) {
 		this.legionMember = legionMember;
 	}
 
-	/**
-	 * @return the legionMember
-	 */
 	public LegionMember getLegionMember() {
 		return legionMember;
 	}
 
-	/**
-	 * @return the legion
-	 */
 	public Legion getLegion() {
 		return legionMember != null ? legionMember.getLegion() : null;
 	}
@@ -713,9 +668,6 @@ public class Player extends Creature {
 		getWarehouse().setLimit(StorageType.REGULAR_WAREHOUSE.getLimit() + (getWarehouseExpansions() * getWarehouse().getRowLength()));
 	}
 
-	/**
-	 * @return regularWarehouse
-	 */
 	public Storage getWarehouse() {
 		return regularWarehouse;
 	}
@@ -741,8 +693,6 @@ public class Player extends Creature {
 
 	/**
 	 * CreatureState is unreliable for players returns true if player is flying or gliding
-	 * 
-	 * @return boolean
 	 */
 	@Override
 	public boolean isFlying() {
@@ -751,8 +701,6 @@ public class Player extends Creature {
 
 	/**
 	 * CreatureState is unreliable for players returns true if player is flying
-	 * 
-	 * @return boolean
 	 */
 	@Override
 	public boolean isInFlyingState() {
@@ -797,17 +745,10 @@ public class Player extends Creature {
 		return mailbox;
 	}
 
-	/**
-	 * @return the flyController
-	 */
 	public FlyController getFlyController() {
 		return flyController;
 	}
 
-	/**
-	 * @param flyController
-	 *          the flyController to set
-	 */
 	public void setFlyController(FlyController flyController) {
 		this.flyController = flyController;
 	}
@@ -851,7 +792,6 @@ public class Player extends Creature {
 	}
 
 	/**
-	 * @param accessLevel
 	 * @return True if the player has the specified access level or higher
 	 */
 	public boolean hasAccess(byte accessLevel) {
@@ -883,9 +823,6 @@ public class Player extends Creature {
 	 * - different race<br>
 	 * - duel partner<br>
 	 * - in pvp zone
-	 * 
-	 * @param enemy
-	 * @return
 	 */
 	@Override
 	public boolean isEnemyFrom(Player enemy) {
@@ -1167,9 +1104,6 @@ public class Player extends Creature {
 
 	/**
 	 * Quest completion
-	 * 
-	 * @param questId
-	 * @return
 	 */
 	public boolean isCompleteQuest(int questId) {
 		QuestState qs = getQuestStateList().getQuestState(questId);
@@ -1368,17 +1302,10 @@ public class Player extends Creature {
 		return playerAccount.getMembership() >= perm;
 	}
 
-	/**
-	 * @return Returns the emotions.
-	 */
 	public EmotionList getEmotions() {
 		return emotions;
 	}
 
-	/**
-	 * @param emotions
-	 *          The emotions to set.
-	 */
 	public void setEmotions(EmotionList emotions) {
 		this.emotions = emotions;
 	}
@@ -1429,55 +1356,32 @@ public class Player extends Creature {
 			&& Arrays.stream(dialogActionIds).anyMatch(id -> npc.getObjectTemplate().supportsAction(id));
 	}
 
-	/**
-	 * @return the motions
-	 */
 	public MotionList getMotions() {
 		return motions;
 	}
 
-	/**
-	 * @param motions
-	 *          the motions to set
-	 */
 	public void setMotions(MotionList motions) {
 		this.motions = motions;
 	}
 
-	/**
-	 * @return the npcFactions
-	 */
 	public NpcFactions getNpcFactions() {
 		return npcFactions;
 	}
 
-	/**
-	 * @param npcFactions
-	 *          the npcFactions to set
-	 */
 	public void setNpcFactions(NpcFactions npcFactions) {
 		this.npcFactions = npcFactions;
 	}
 
-	/**
-	 * @return the flyReuseTime
-	 */
 	public long getFlyReuseTime() {
 		return flyReuseTime;
 	}
 
-	/**
-	 * @param flyReuseTime
-	 *          the flyReuseTime to set
-	 */
 	public void setFlyReuseTime(long flyReuseTime) {
 		this.flyReuseTime = flyReuseTime;
 	}
 
 	/**
 	 * Stone Use Order determined by highest inventory slot. :( If player has two types, wrong one might be used.
-	 *
-	 * @return selfRezItem
 	 */
 	public Item getSelfRezStone() {
 		Item item;

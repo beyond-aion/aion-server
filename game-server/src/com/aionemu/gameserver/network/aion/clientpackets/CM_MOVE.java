@@ -1,22 +1,19 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.controllers.FlyController;
 import com.aionemu.gameserver.controllers.movement.GlideFlag;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.controllers.movement.PlayerMoveController;
+import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_BLINK;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION;
+import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.services.antihack.AntiHackService;
+import com.aionemu.gameserver.skillengine.effect.EffectType;
+import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.audit.MotionAudit;
@@ -35,10 +32,6 @@ public class CM_MOVE extends AionClientPacket {
 	private byte glideFlag;
 	private int vehicleId, vehiclePartId;
 	private int windBoxId;
-
-	public CM_MOVE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -80,16 +73,30 @@ public class CM_MOVE extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
-		if (player.isDead() || player.getEffectController().isUnderFear() || player.getEffectController().isConfused()) // just in case of bad timing
+		if (player.isDead())
+			return;
+		if (player.getEffectController().isUnderFear() || player.getEffectController().isConfused()) { // just in case of bad timing
+			if ((type & MovementMask.GLIDE) == MovementMask.GLIDE) // his client started a glide just before the effect reached it
+				PacketSendUtility.sendPacket(player, new SM_EMOTION(player, EmotionType.STOP_GLIDE));
+			return;
+		}
+		if (player.getFlyController().isAwaitingWindstreamBlink())
 			return;
 		if (handleBogusPacket(player))
 			return;
 		if (handleFlyingOutOfFlyZone(player))
 			return;
 		if (player.isUsingFlightPath(FlightPath.Type.WINDSTREAM)) {
-			// a wind path ends at its last point without a leave packet, so the first ordinary move means the path is over
+			// The first normal move can stand in for a missing landing action only at the end of the path.
+			if (!player.getFlyController().canLandFromWindstream()) {
+				player.getFlyController().recoverWindstream();
+				return;
+			}
 			player.getFlyController().leaveWindstream(false);
 		}
+
+		if (isMoveWhileEscaping(player))
+			return;
 
 		PlayerMoveController m = player.getMoveController();
 		boolean jumping = false;
@@ -103,9 +110,13 @@ public class CM_MOVE extends AionClientPacket {
 					&& (type & MovementMask.ABSOLUTE) != MovementMask.ABSOLUTE && (type & MovementMask.GLIDE) != MovementMask.GLIDE
 					&& (type & MovementMask.VEHICLE) != MovementMask.VEHICLE && z2 > z;
 			if ((type & MovementMask.GLIDE) == MovementMask.GLIDE) {
+				// A refused glide must not replace the fall with client-supplied movement, including on the first move after a windstream.
+				if (!player.isInGlidingState() && !player.getFlyController().switchToGliding()) {
+					m.movementMask = oldMask;
+					return;
+				}
 				m.glideFlag = glideFlag;
 				m.windBoxId = windBoxId;
-				player.getFlyController().switchToGliding();
 			} else // a move without the glide flag ends a running glide
 				player.getFlyController().onStopGliding();
 
@@ -113,7 +124,7 @@ public class CM_MOVE extends AionClientPacket {
 				m.setNewDirection(x2, y2, z2, heading);
 				if ((type & MovementMask.ABSOLUTE) == MovementMask.ABSOLUTE) {
 					if (player.isInCustomState(CustomPlayerState.TELEPORTATION_MODE)) {
-						player.getMoveController().setIsJumping(false);
+						m.onJumpEnded();
 						World.getInstance().updatePosition(player, x2, y2, z2, heading);
 						m.onMoveFromClient();
 						PacketSendUtility.broadcastToSightedPlayers(player, new SM_POSITION(player), true);
@@ -141,8 +152,13 @@ public class CM_MOVE extends AionClientPacket {
 			}
 		}
 
+		// before the position update: compares with the position the server had
+		boolean speedChangeStop = player.isCasting() && m.consumeSpeedChangeStop(oldMask, x, y, z);
+		if (!speedChangeStop)
+			player.getController().cancelCastOnMove();
+
 		if (!AntiHackService.canMove(player, x, y, z, type)) {
-			player.getMoveController().setIsJumping(false);
+			m.onJumpEnded();
 			return;
 		}
 
@@ -150,13 +166,19 @@ public class CM_MOVE extends AionClientPacket {
 			return;
 		if (player.isProtectionActive() && (player.getX() != x || player.getY() != y || player.getZ() > z + 0.5f))
 			player.getController().stopProtectionActiveTask();
-		if (jumping && !m.isJumping())
-			MotionAudit.recordJump(player);
-		player.getMoveController().setIsJumping(jumping);
+		if (jumping) {
+			if (!m.isJumping())
+				MotionAudit.recordJump(player);
+			m.onJumpStarted(x, y, z, vectorX, vectorY, vectorZ);
+		} else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
+			m.onJumpEnded();
 		World.getInstance().updatePosition(player, x, y, z, heading);
 		player.getFlyController().onMove();
 		m.onMoveFromClient();
-		notifyControllers(player, oldMask);
+		if (speedChangeStop)
+			player.getFlyController().onStopGliding();
+		else
+			notifyControllers(player, oldMask);
 
 		if (isSeenByOthers())
 			PacketSendUtility.broadcastToSightedPlayers(player, new SM_MOVE(player));
@@ -171,7 +193,7 @@ public class CM_MOVE extends AionClientPacket {
 		} else {
 			if ((oldMask & MovementMask.FALL) == MovementMask.FALL)
 				MotionAudit.recordLanding(player);
-			m.stopFalling(z);
+			m.stopFalling(z, !speedChangeStop);
 		}
 	}
 
@@ -186,7 +208,6 @@ public class CM_MOVE extends AionClientPacket {
 		boolean gliding = (type & MovementMask.GLIDE) == MovementMask.GLIDE && (type & (MovementMask.POSITION | MovementMask.FALL)) != 0;
 		if (gliding || player.isInCustomState(CustomPlayerState.FREE_FLY_MODE) || !player.getFlyController().isFlyingOutOfFlyZone(x, y, z))
 			return false;
-		player.getMoveController().setIsJumping(false);
 		if (!player.getWorldMapInstance().isInsideFlyZone(player.getX(), player.getY(), player.getZ())) // the player was flying there in free flight mode before
 			player.getFlyController().endFly(true);
 		PacketSendUtility.sendPacket(player,
@@ -202,6 +223,18 @@ public class CM_MOVE extends AionClientPacket {
 		boolean startOrTurn = (type & (MovementMask.POSITION | MovementMask.MANUAL)) == (MovementMask.POSITION | MovementMask.MANUAL);
 		boolean runningOrFalling = (type & (MovementMask.POSITION | MovementMask.FALL)) != 0;
 		return startOrTurn || !runningOrFalling;
+	}
+
+	/**
+	 * A move while casting Escape is refused and the player put back, the cast goes on.
+	 */
+	private boolean isMoveWhileEscaping(Player player) {
+		Skill castingSkill = player.getCastingSkill();
+		if (castingSkill == null || !castingSkill.getSkillTemplate().hasAnyEffect(EffectType.ESCAPE))
+			return false;
+		PacketSendUtility.sendPacket(player,
+			new SM_BLINK(player.getX(), player.getY(), player.getZ(), player.getHeading(), SM_BLINK.BlinkReason.MOVE_IN_ESCAPE_SKILL_CASTING));
+		return true;
 	}
 
 	private boolean handleBogusPacket(Player player) {
@@ -238,7 +271,7 @@ public class CM_MOVE extends AionClientPacket {
 			if (oldMovementMask == MovementMask.IMMEDIATE) // turning
 				player.getController().onMove();
 			// notify arrived
-			player.getController().onStopMove();
+			player.getController().onStopMoveFromClient();
 			player.getFlyController().onStopGliding();
 		} else if ((type & MovementMask.POSITION) == MovementMask.POSITION && (type & MovementMask.MANUAL) == MovementMask.MANUAL
 			&& !player.getMoveController().isInMove()) { // start move or change direction

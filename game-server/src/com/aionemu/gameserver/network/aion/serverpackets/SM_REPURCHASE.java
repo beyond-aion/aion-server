@@ -24,7 +24,7 @@ public class SM_REPURCHASE extends AionServerPacket {
 		int size = 7 + 4 + 4 + 2; // header, targetObjectId, 1, count
 		for (Item item : RepurchaseService.getInstance().getRepurchaseItems(player.getObjectId())) {
 			String l10n = item.getL10n();
-			ItemInfoBlob blob = ItemInfoBlob.getFullBlob(player, item);
+			ItemInfoBlob blob = ItemInfoBlob.getFullBlob(item);
 			size += 4 + 4 + (l10n != null ? l10n.length() * 2 + 2 : 2) + blob.size() + 2 + 8; // objectId, id, l10n, blob (+ size field), price
 			// The client has no limit on the number of items, but a packet larger than it can receive would not be sent at all. The items that don't
 			// fit can be bought back once others have been.

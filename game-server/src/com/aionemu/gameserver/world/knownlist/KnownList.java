@@ -112,7 +112,6 @@ public class KnownList {
 	/**
 	 * Removes VisibleObject from this KnownList and deletes it.
 	 * 
-	 * @param object
 	 * @param animation
 	 *          - the disappear animation others will see
 	 */
@@ -179,7 +178,7 @@ public class KnownList {
 			});
 		}
 		for (MapRegion region : position.getMapRegion().getNeighbours()) {
-			for (VisibleObject newObject : region.getObjects().values()) {
+			for (VisibleObject newObject : region.getObjects()) {
 				if (!isAwareOf(newObject))
 					continue;
 

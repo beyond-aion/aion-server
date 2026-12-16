@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.calc.functions.IStatFunction;
 import com.aionemu.gameserver.model.stats.calc.functions.StatFunction;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
@@ -21,12 +20,10 @@ import io.netty.buffer.ByteBuf;
  */
 public class ItemInfoBlob extends PacketWriteHelper {
 
-	private final Player player;
 	private final Item item;
 	private final List<ItemBlobEntry> itemBlobEntries = new ArrayList<>();
 
-	public ItemInfoBlob(Player player, Item item) {
-		this.player = player;
+	public ItemInfoBlob(Item item) {
 		this.item = item;
 	}
 
@@ -39,26 +36,26 @@ public class ItemInfoBlob extends PacketWriteHelper {
 
 	public void addBlobEntry(ItemBlobType type) {
 		ItemBlobEntry ent = type.newBlobEntry();
-		ent.setOwner(player, item, null);
+		ent.setOwner(item, null);
 		itemBlobEntries.add(ent);
 	}
 
 	public void addBonusBlobEntry(IStatFunction modifier) {
 		ItemBlobEntry ent = ItemBlobType.STAT_BONUSES.newBlobEntry();
-		ent.setOwner(player, item, modifier);
+		ent.setOwner(item, modifier);
 		itemBlobEntries.add(ent);
 	}
 
-	public static ItemBlobEntry newBlobEntry(ItemBlobType type, Player player, Item item) {
+	public static ItemBlobEntry newBlobEntry(ItemBlobType type, Item item) {
 		if (type == ItemBlobType.STAT_BONUSES)
 			throw new UnsupportedOperationException();
 		ItemBlobEntry ent = type.newBlobEntry();
-		ent.setOwner(player, item, null);
+		ent.setOwner(item, null);
 		return ent;
 	}
 
-	public static ItemInfoBlob getFullBlob(Player player, Item item) {
-		ItemInfoBlob blob = new ItemInfoBlob(player, item);
+	public static ItemInfoBlob getFullBlob(Item item) {
+		ItemInfoBlob blob = new ItemInfoBlob(item);
 
 		ItemTemplate itemTemplate = item.getItemTemplate();
 

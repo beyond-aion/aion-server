@@ -1,6 +1,6 @@
 package com.aionemu.gameserver.taskmanager.tasks;
 
-import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.LoggerFactory;
@@ -16,7 +16,7 @@ import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 public class MoveTaskManager extends AbstractPeriodicTaskManager {
 
 	private static final int UPDATE_PERIOD = 200;
-	private final Map<Integer, Creature> movingCreatures = new ConcurrentHashMap<>();
+	private final Set<Creature> movingCreatures = ConcurrentHashMap.newKeySet();
 
 	private MoveTaskManager() {
 		super(UPDATE_PERIOD);
@@ -28,16 +28,16 @@ public class MoveTaskManager extends AbstractPeriodicTaskManager {
 				.warn("Failed attempt to add {} to moving creatures (despawned objects cannot move)", creature, new UnsupportedOperationException());
 			return;
 		}
-		movingCreatures.putIfAbsent(creature.getObjectId(), creature);
+		movingCreatures.add(creature);
 	}
 
 	public boolean removeCreature(Creature creature) {
-		return movingCreatures.remove(creature.getObjectId()) != null;
+		return movingCreatures.remove(creature);
 	}
 
 	@Override
 	public void run() {
-		movingCreatures.values().parallelStream().forEach(creature -> {
+		movingCreatures.parallelStream().forEach(creature -> {
 			if (!creature.isSpawned()) { // can despawn concurrently, while this thread is already running
 				if (removeCreature(creature)) // should have been removed via onDespawn (MoveController#abortMove())
 					LoggerFactory.getLogger(MoveTaskManager.class).warn("{} was still in moving creatures list but already despawned", creature);

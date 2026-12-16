@@ -28,6 +28,7 @@ import com.aionemu.gameserver.model.templates.npcskill.QueuedNpcSkillTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CUSTOM_SETTINGS;
 import com.aionemu.gameserver.services.TribeRelationService;
+import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.skillengine.effect.SummonOwner;
 import com.aionemu.gameserver.spawnengine.WalkerGroup;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -54,11 +55,21 @@ public class Npc extends Creature {
 
 	public Npc(NpcController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate) {
 		Objects.requireNonNull(objectTemplate);
-		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()), true);
+		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()));
 		controller.setOwner(this);
 		moveController = new NpcMoveController(this);
 		skillList = DataManager.NPC_SKILL_DATA.getOrCreateNpcSkillList(getNpcId());
 		setupStatContainers();
+	}
+
+	@Override
+	public boolean isAutoReleaseObjectId() {
+		return true;
+	}
+
+	@Override
+	public AbnormalState getCantAttackState() {
+		return AbnormalState.NPC_CANT_ATTACK_STATE;
 	}
 
 	@Override

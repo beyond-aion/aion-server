@@ -1,8 +1,8 @@
 package com.aionemu.gameserver.utils.idfactory;
 
-import java.util.BitSet;
-import java.util.Collection;
-import java.util.concurrent.locks.ReentrantLock;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,27 +45,34 @@ public class IDFactory {
 	 */
 	private static final int INVALID_ID_BIT_MASK = 0b0010011111100110101111111111100;
 	private static final int INVALID_ID_BITCHECK = 0b0000000000000000001100101010100; // 6484
+	static final long RELEASE_COOLDOWN_NANOS = TimeUnit.MINUTES.toNanos(15);
+	private static final int MAX_DRAIN_PER_NEXT_ID = 16;
 
 	/**
 	 * Bitset that is used for all id's.<br>
 	 * We are allowing BitSet to grow over time, so in the end it can be as big as {@link Integer#MAX_VALUE}
 	 */
 	private final BitSet idList = new BitSet();
+	private final Map<Integer, Long> pendingReleases = new LinkedHashMap<>();
 
-	/**
-	 * Synchronization of bitset
-	 */
-	private final ReentrantLock lock = new ReentrantLock();
+	private final LongSupplier nanoTimeSupplier;
 
 	/**
 	 * Id that will be used as minimal on next id request
 	 */
-	private volatile int nextMinId = 1;
+	private int nextMinId = 1;
 
 	private IDFactory() {
+		this(true, System::nanoTime);
+	}
+
+	IDFactory(boolean initializeUsedIds, LongSupplier nanoTimeSupplier) {
+		this.nanoTimeSupplier = nanoTimeSupplier;
 		lockIds(0);
-		initializeUsedIds();
-		log.info("IDFactory: {} IDs used", getUsedCount());
+		if (initializeUsedIds) {
+			initializeUsedIds();
+			log.info("IDFactory: {} IDs used", getUsedCount());
+		}
 	}
 
 	public static IDFactory getInstance() {
@@ -73,61 +80,52 @@ public class IDFactory {
 	}
 
 	/**
-	 * Returns next free id.
-	 *
 	 * @return next free id
 	 * @throws IDFactoryError
 	 *           if there is no free id's
 	 */
-	public int nextId() {
-		lock.lock();
-		try {
-			int id = nextValidId(nextMinId);
-			idList.set(id);
-			nextMinId = id + 1;
-			return id;
-		} finally {
-			lock.unlock();
-		}
+	public synchronized int nextId() {
+		if (!pendingReleases.isEmpty())
+			drainExpired(nanoTimeSupplier.getAsLong());
+		int id = nextValidId(nextMinId);
+		idList.set(id);
+		nextMinId = id + 1;
+		return id;
 	}
 
 	public void releaseId(int id) {
-		lock.lock();
-		try {
-			if (!release(id)) {
-				log.warn("Couldn't release ID {} because it wasn't taken", id, new IllegalArgumentException());
-			}
-		} finally {
-			lock.unlock();
+		boolean released;
+		synchronized (this) {
+			released = release(id, nanoTimeSupplier.getAsLong() + RELEASE_COOLDOWN_NANOS);
 		}
+		if (!released)
+			log.warn("Couldn't release ID {} because it wasn't taken", id, new IllegalArgumentException());
 	}
 
 	public void releaseObjectIds(Collection<? extends AionObject> unusedObjects) {
 		if (GenericValidator.isBlankOrNull(unusedObjects))
 			return;
 
-		lock.lock();
-		try {
-			unusedObjects.forEach(obj -> {
-				if (!release(obj.getObjectId())) {
-					log.warn("Couldn't release object ID of {} (ID wasn't taken)", obj, new IllegalArgumentException());
+		List<AionObject> notTaken = null;
+		synchronized (this) {
+			long releaseAt = nanoTimeSupplier.getAsLong() + RELEASE_COOLDOWN_NANOS;
+			for (AionObject obj : unusedObjects) {
+				if (!release(obj.getObjectId(), releaseAt)) {
+					if (notTaken == null)
+						notTaken = new ArrayList<>();
+					notTaken.add(obj);
 				}
-			});
-		} finally {
-			lock.unlock();
+			}
 		}
+		if (notTaken != null)
+			log.warn("Couldn't release object IDs (IDs weren't taken): {}", notTaken, new IllegalArgumentException());
 	}
 
 	/**
 	 * @return amount of used ids
 	 */
-	public int getUsedCount() {
-		lock.lock();
-		try {
-			return idList.cardinality();
-		} finally {
-			lock.unlock();
-		}
+	public synchronized int getUsedCount() {
+		return idList.cardinality();
 	}
 
 	private void initializeUsedIds() {
@@ -142,11 +140,15 @@ public class IDFactory {
 	}
 
 	private int nextValidId(int searchIndex) {
-		int id = idList.nextClearBit(searchIndex);
-		if (id == Integer.MIN_VALUE) {
-			throw new IDFactoryError("All IDs are used, please clear your database");
+		while (searchIndex >= 0) {
+			int id = idList.nextClearBit(searchIndex);
+			if (id < 0)
+				break;
+			if (!isInvalidId(id))
+				return id;
+			searchIndex = id + 1;
 		}
-		return isInvalidId(id) ? nextValidId(id + 1) : id;
+		throw new IDFactoryError("All IDs are used, please clear your database");
 	}
 
 	private boolean isInvalidId(int id) {
@@ -175,13 +177,27 @@ public class IDFactory {
 	 * 
 	 * @return True if the ID could be released, false if it was not taken
 	 */
-	private boolean release(int id) {
-		if (!idList.get(id))
+	private boolean release(int id, long releaseAtNanos) {
+		if (id <= 0 || !idList.get(id))
 			return false;
+		return pendingReleases.putIfAbsent(id, releaseAtNanos) == null;
+	}
+
+	private void drainExpired(long nowNanos) {
+		Iterator<Map.Entry<Integer, Long>> it = pendingReleases.entrySet().iterator();
+		for (int drained = 0; drained < MAX_DRAIN_PER_NEXT_ID && it.hasNext(); drained++) {
+			Map.Entry<Integer, Long> entry = it.next();
+			if (nowNanos - entry.getValue() < 0)
+				return;
+			it.remove();
+			clearId(entry.getKey());
+		}
+	}
+
+	private void clearId(int id) {
 		idList.clear(id);
-		if (id < nextMinId || nextMinId == Integer.MIN_VALUE)
+		if (id < nextMinId || nextMinId < 0)
 			nextMinId = id;
-		return true;
 	}
 
 	private static class SingletonHolder {

@@ -17,20 +17,10 @@ public class CollectItem {
 	@XmlAttribute
 	protected Integer count;
 
-	/**
-	 * Gets the value of the itemId property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getItemId() {
 		return itemId;
 	}
 
-	/**
-	 * Gets the value of the count property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getCount() {
 		return count;
 	}

@@ -42,10 +42,6 @@ public class SkillEngine {
 
 	/**
 	 * This method is used for skills that were learned by player
-	 * 
-	 * @param player
-	 * @param skillId
-	 * @return Skill
 	 */
 	public Skill getSkillFor(Player player, int skillId, VisibleObject firstTarget) {
 		SkillTemplate template = DataManager.SKILL_DATA.getSkillTemplate(skillId);
@@ -58,11 +54,6 @@ public class SkillEngine {
 
 	/**
 	 * This method is used for skills that were learned by player
-	 * 
-	 * @param player
-	 * @param template
-	 * @param firstTarget
-	 * @return
 	 */
 	public Skill getSkillFor(Player player, SkillTemplate template, VisibleObject firstTarget) {
 		// Only learned skills may be cast by the client; item, NPC and provoked skills are created with getSkill(...).
@@ -86,11 +77,6 @@ public class SkillEngine {
 
 	/**
 	 * This method is used for not learned skills (item skills etc)
-	 * 
-	 * @param creature
-	 * @param skillId
-	 * @param skillLevel
-	 * @return Skill
 	 */
 	public Skill getSkill(Creature creature, int skillId, int skillLevel, VisibleObject firstTarget) {
 		return getSkill(creature, skillId, skillLevel, firstTarget, null);

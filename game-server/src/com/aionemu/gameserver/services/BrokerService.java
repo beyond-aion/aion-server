@@ -97,7 +97,7 @@ public class BrokerService {
 			System.currentTimeMillis() - startTime);
 	}
 
-	public void showRequestedItems(Player player, int clientMask, byte sortType, int startPage, List<Integer> itemList) {
+	public void showRequestedItems(Player player, int clientMask, byte sortType, int startPage, Set<Integer> itemList) {
 		List<BrokerItem> searchItems;
 		int playerBrokerMaskCache = getPlayerMask(player);
 		BrokerItemMask brokerMaskById = BrokerItemMask.getBrokerMaskById(clientMask);

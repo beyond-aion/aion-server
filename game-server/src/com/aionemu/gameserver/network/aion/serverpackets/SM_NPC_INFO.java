@@ -1,14 +1,11 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import java.util.Map.Entry;
-
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
 import com.aionemu.gameserver.model.CreatureType;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.Summon;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.items.NpcEquippedGear;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
@@ -91,10 +88,10 @@ public class SM_NPC_INFO extends AionServerPacket {
 			writeD(gear.getItemsMask());
 			boolean hasWeapon = false;
 			// getting it from template (later if we make sure that npcs actually use items, we'll make Item from it)
-			for (Entry<ItemSlot, ItemTemplate> item : gear) {
+			for (ItemTemplate item : gear.getItems()) {
 				if (!hasWeapon)
-					hasWeapon = item.getValue().isWeapon();
-				writeD(item.getValue().getTemplateId());
+					hasWeapon = item.isWeapon();
+				writeD(item.getTemplateId());
 				writeD(0x00);
 				writeD(0x00);
 				writeH(0x00);

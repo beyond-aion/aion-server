@@ -7,8 +7,6 @@ import com.aionemu.loginserver.network.aion.AionClientPacket;
 import com.aionemu.loginserver.network.aion.LoginConnection;
 import com.aionemu.loginserver.network.aion.serverpackets.SM_LOGIN_FAIL;
 
-import io.netty.buffer.ByteBuf;
-
 /**
  * @author -Nemesiss-
  */
@@ -22,10 +20,6 @@ public class CM_SERVER_LIST extends AionClientPacket {
 	 * loginOk is part of session key - its used for security purposes
 	 */
 	private int loginOk;
-
-	public CM_SERVER_LIST(ByteBuf buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
 
 	@Override
 	protected void readFields() {

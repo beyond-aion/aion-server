@@ -132,44 +132,26 @@ public enum RiftEnum {
 		return id;
 	}
 
-	/**
-	 * @return the master
-	 */
 	public String getMaster() {
 		return master;
 	}
 
-	/**
-	 * @return the slave
-	 */
 	public String getSlave() {
 		return slave;
 	}
 
-	/**
-	 * @return the entries
-	 */
 	public int getEntries() {
 		return entries;
 	}
 
-	/**
-	 * @return the minLevel
-	 */
 	public int getMinLevel() {
 		return minLevel;
 	}
 
-	/**
-	 * @return the maxLevel
-	 */
 	public int getMaxLevel() {
 		return maxLevel;
 	}
 
-	/**
-	 * @return the destination
-	 */
 	public Race getDestination() {
 		return destination;
 	}

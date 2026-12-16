@@ -58,8 +58,8 @@ public abstract class Creature extends VisibleObject {
 	private int attackedCount;
 
 	public Creature(int objId, CreatureController<? extends Creature> controller, SpawnTemplate spawnTemplate, CreatureTemplate objectTemplate,
-		WorldPosition position, boolean autoReleaseObjectId) {
-		super(objId, controller, spawnTemplate, objectTemplate, position, autoReleaseObjectId);
+		WorldPosition position) {
+		super(objId, controller, spawnTemplate, objectTemplate, position);
 		String aiName = objectTemplate.getAiName();
 		if (spawnTemplate != null && spawnTemplate.getAiName() != null)
 			aiName = SpawnTemplate.NO_AI.equals(spawnTemplate.getAiName()) ? null : spawnTemplate.getAiName();
@@ -204,8 +204,15 @@ public abstract class Creature extends VisibleObject {
 	 * All abnormal effects are checked that disable attack
 	 */
 	public boolean canAttack() {
-		return (!getEffectController().isInAnyAbnormalState(AbnormalState.CANT_ATTACK_STATE) && !isCasting() && !isInState(CreatureState.RESTING)
+		return (!getEffectController().isInAnyAbnormalState(getCantAttackState()) && !isCasting() && !isInState(CreatureState.RESTING)
 			&& !isInState(CreatureState.PRIVATE_SHOP));
+	}
+
+	/**
+	 * @return The abnormal states which keep this creature from attacking and using skills.
+	 */
+	public AbnormalState getCantAttackState() {
+		return AbnormalState.CANT_ATTACK_STATE;
 	}
 
 	public int getState() {

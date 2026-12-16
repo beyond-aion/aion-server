@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,6 +22,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 public class ChatProcessor implements GameEngine {
 
 	private static final Logger log = LoggerFactory.getLogger(ChatProcessor.class);
+	/** Splits on spaces outside square brackets so item links etc. stay intact. */
+	private static final Pattern PARAM_SPLIT_PATTERN = Pattern.compile(" ++(?![^\\[\\]]*+])");
 	private final Map<String, ChatCommand> commandHandlers = new HashMap<>();
 
 	private ChatProcessor() {
@@ -83,11 +86,9 @@ public class ChatProcessor implements GameEngine {
 	}
 
 	private String[] getParamsFromString(String params) {
-		if (params == null || params.trim().isEmpty())
+		if (params == null || (params = params.trim()).isEmpty())
 			return new String[0];
-
-		// advanced split to keep item links etc. in one piece (splitting on spaces, but only outside of square brackets)
-		return params.trim().split(" +(?=[^\\]]*(\\[|$))");
+		return PARAM_SPLIT_PATTERN.split(params);
 	}
 
 	/**
