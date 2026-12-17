@@ -37,8 +37,6 @@ public class CM_REPORT_PLAYER extends AionClientPacket {
 			sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_ACCUSE_COUNT_INFO(Integer.toString(reports.getRemaining())));
 			return;
 		}
-		if (targetName.isEmpty())
-			return;
 		String realName = ChatUtil.getRealCharName(targetName);
 		Player target = World.getInstance().getPlayer(realName);
 		if (target == null) {

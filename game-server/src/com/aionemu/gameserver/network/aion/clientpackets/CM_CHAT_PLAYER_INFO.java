@@ -21,12 +21,11 @@ public class CM_CHAT_PLAYER_INFO extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
-		if (targetName.isEmpty() || targetName.length() > 25)
-			return;
+		Player activePlayer = getConnection().getActivePlayer();
 		Player target = World.getInstance().getPlayer(ChatUtil.getRealCharName(targetName));
 		if (target == null)
 			sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_ASK_PCINFO_LOGOFF());
-		else if (target.getRace() != getConnection().getActivePlayer().getRace())
+		else if (target.getRace() != activePlayer.getRace() && !activePlayer.isStaff())
 			sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_ASK_PCINFO_OTHER_RACE());
 		else
 			sendPacket(new SM_CHAT_WINDOW(target, false));
