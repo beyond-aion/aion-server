@@ -473,9 +473,9 @@ public class Skill {
 		int toleranceMillis = 1;
 		int loggedDistance = -1, loggedFlightMillis = 0;
 		if (skillTemplate.getAmmoSpeed() != 0) {
+			// the client adds the flight over the distance at the moment it sends the cast, not at the release, so a run during the animation does not
+			// change it; the tolerance covers how far both may have moved since the positions known here
 			float distance = (float) PositionUtil.getDistance(player, firstTarget);
-			if (player.getMoveController().isInMove() || firstTarget.getMoveController().isInMove()) // subtract the run distance until ammo is actually fired
-				distance -= PositionUtil.calculateMaxCoveredDistance(player, Math.round(animationTimeUntilFirstHit));
 			float distanceTolerance = getDistanceTolerance(player, firstTarget);
 			float ammoTime = Math.max(0, distance / skillTemplate.getAmmoSpeed() * 1000);
 			toleranceMillis += Math.max(0, (int) Math.ceil(distanceTolerance / skillTemplate.getAmmoSpeed() * 1000));
@@ -492,13 +492,13 @@ public class Skill {
 		int serverHitTime = motionDelay + Math.round(animationTimeUntilFirstHit);
 		// Stricter than retail: the retail server takes the client's hit time as it is, with no floor and only a 20 s cap. If the audit shows
 		// honest hit times raised here (outside of known uncertainty factors), drop the floor and keep only the cap.
-		if (serverHitTime > clientHitTime) {
-			hitTime = serverHitTime;
+		if (clientHitTime < serverHitTime - toleranceMillis) {
+			hitTime = serverHitTime - toleranceMillis;
 			if (isSuspiciousClientHitTime(clientHitTime, serverHitTime, toleranceMillis) && !DataManager.MOTION_DATA.isUnarmedWithoutAnimation(player, this)) {
 				List<String> uncertainties = collectUncertaintyFactorsForHitTime(hitTimeBoosted, toleranceMillis);
 				String uncertaintyFactors = uncertainties.isEmpty() ? "" : " Uncertainty factors: " + String.join(", ", uncertainties);
 				MotionAudit.log(player, "hit time %d for skill %d is earlier than its animation can hit, raised to %d%s.%s".formatted(clientHitTime,
-					getSkillId(), serverHitTime, context, uncertaintyFactors));
+					getSkillId(), hitTime, context, uncertaintyFactors));
 			}
 		} else if (maxAnimationTime > 0) {
 			// an effect cannot land after the animation is over, so a hit time above it delays damage or crowd control at will
