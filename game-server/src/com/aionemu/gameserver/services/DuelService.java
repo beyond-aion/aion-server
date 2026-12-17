@@ -84,7 +84,7 @@ public class DuelService {
 		}
 
 		if (requester.getResponseRequester().hasRequest()) {
-			PacketSendUtility.sendPacket(requester, SM_SYSTEM_MESSAGE.STR_DUEL_CANT_REQUEST_WHEN_HE_IS_ASKED_QUESTION(targetPlayer.getName()));
+			PacketSendUtility.sendPacket(requester, SM_SYSTEM_MESSAGE.STR_DUEL_NOT_READY_TO_START_DUEL());
 			return;
 		}
 
@@ -157,7 +157,7 @@ public class DuelService {
 		if (!requester.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_DUEL_DO_YOU_WITHDRAW_REQUEST, rrh)) {
 			if (targetPlayer.getResponseRequester().remove(SM_QUESTION_WINDOW.STR_DUEL_DO_YOU_ACCEPT_REQUEST))
 				PacketSendUtility.sendPacket(targetPlayer, SM_CLOSE_QUESTION_WINDOW.CLOSE_QUESTION_WINDOW());
-			PacketSendUtility.sendPacket(requester, SM_SYSTEM_MESSAGE.STR_DUEL_CANT_REQUEST_WHEN_HE_IS_ASKED_QUESTION(targetPlayer.getName()));
+			PacketSendUtility.sendPacket(requester, SM_SYSTEM_MESSAGE.STR_DUEL_NOT_READY_TO_START_DUEL());
 			return;
 		}
 		PacketSendUtility.sendPacket(requester,
