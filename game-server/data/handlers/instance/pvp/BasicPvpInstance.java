@@ -55,8 +55,8 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 		if (instanceScore == null)
 			return;
 
-		instanceScore.addPointsByRace(Race.ELYOS, 1000);
-		instanceScore.addPointsByRace(Race.ASMODIANS, 1000);
+		instanceScore.addPointsByRace(Race.ELYOS, getBaseScore());
+		instanceScore.addPointsByRace(Race.ASMODIANS, getBaseScore());
 		updateProgress(InstanceProgressionType.REINFORCE_MEMBER);
 		spawnFactionRelatedNpcs();
 		tasks.add(ThreadPoolManager.getInstance().schedule(this::startPreparation, getReinforceMemberPhaseDelay()));
@@ -129,10 +129,7 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 		sendPacket(new SM_INSTANCE_SCORE(instance.getMapId(),
 			new PvpInstanceScoreWriter(instanceScore, InstanceScoreType.UPDATE_PLAYER_BUFF_STATUS, victim.getObjectId(), 60), getTime()));
 		if (lastAttacker instanceof Player killer && killer.getRace() != victim.getRace()) {
-			int killPoints = 200;
-			if (instanceScore.isStartProgress() && getTime() <= 600000 && victim.getRace() != instanceScore.getRaceWithHighestPoints())
-				killPoints += 100; // After 10 minutes the outplayed faction gets bonus points
-
+			int killPoints = getPlayerKillPoints(killer, victim);
 			if (victim.getAbyssRank().getRank().getId() - killer.getAbyssRank().getRank().getId() >= 4)
 				killPoints *= 1.6f;
 
@@ -176,12 +173,34 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 		return 60000;
 	}
 
+	protected int getBattleDuration() {
+		return 1200000;
+	}
+
+	protected int getBaseScore() {
+		return 1000;
+	}
+
+	protected int getPlayerKillPoints(Player killer, Player victim) {
+		int killPoints = 200;
+		if (getElapsedBattleTime() >= 600000 && victim.getRace() != instanceScore.getRaceWithHighestPoints())
+			killPoints += 100; // After 10 minutes the outplayed faction gets bonus points
+		return killPoints;
+	}
+
+	/**
+	 * @return Milliseconds since the battle (START_PROGRESS) began, or 0 if it is not running.
+	 */
+	protected long getElapsedBattleTime() {
+		return instanceScore.isStartProgress() ? System.currentTimeMillis() - startTime : 0;
+	}
+
 	protected int getTime() {
 		int current = (int) (System.currentTimeMillis() - startTime);
 		return switch (instanceScore.getInstanceProgressionType()) {
-			case REINFORCE_MEMBER -> 120000 - current;
+			case REINFORCE_MEMBER -> getReinforceMemberPhaseDelay() - current;
 			case PREPARING -> 60000 - current;
-			case START_PROGRESS, END_PROGRESS -> 1200000 - current;
+			case START_PROGRESS, END_PROGRESS -> getBattleDuration() - current;
 		};
 	}
 

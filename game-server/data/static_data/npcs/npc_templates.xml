@@ -164304,7 +164304,7 @@
 		</stats>
 		<bound_radius front="1.825" side="2.75" upper="3.5" />
 	</npc_template>
-	<npc_template npc_id="232852" level="65" name="varga raider captain" name_id="329777" title_id="344498" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamarbosses" srange="10" arange="2" attack_speed="2100" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="232852" level="65" name="varga raider captain" name_id="329777" title_id="344498" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="259293" msup="817">
 			<speeds walk="1.37" group_walk="1.37" run="8" run_fight="8" group_run_fight="10" />
 		</stats>
@@ -164313,7 +164313,7 @@
 		</equipment>
 		<bound_radius front="1.45" side="1.16" upper="4.35" />
 	</npc_template>
-	<npc_template npc_id="232853" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamarbosses" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
+	<npc_template npc_id="232853" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="342755" msup="957">
 			<speeds walk="1.38" group_walk="1.76" run="6" run_fight="7" group_run_fight="7" />
 		</stats>
@@ -164322,7 +164322,7 @@
 		</equipment>
 		<bound_radius front="1.68" side="1.28" upper="4.8" />
 	</npc_template>
-	<npc_template npc_id="232854" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamarbosses" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="232854" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
 		<stats maxHp="205077" msup="717">
 			<speeds walk="1.38" group_walk="1.38" run="4" run_fight="4" group_run_fight="4" />
 		</stats>
@@ -164332,7 +164332,7 @@
 		</equipment>
 		<bound_radius front="1.05" side="0.91" upper="4.34" />
 	</npc_template>
-	<npc_template npc_id="232855" level="65" name="hushblade legion centurion" name_id="329780" title_id="344501" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="232855" level="65" name="hushblade legion centurion" name_id="329780" title_id="344501" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="kamar_centurion" srange="10" arange="2" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="181623" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -164349,7 +164349,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="2" delay="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="232856" level="65" name="fatebound legion centurion" name_id="329781" title_id="344502" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="232856" level="65" name="fatebound legion centurion" name_id="329781" title_id="344502" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="kamar_centurion" srange="10" arange="2" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="181623" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -164366,7 +164366,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="2" delay="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="232857" level="65" name="acting commander crispin" name_id="329782" title_id="344503" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="kamarbosses" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="232857" level="65" name="acting commander crispin" name_id="329782" title_id="344503" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
 		<stats maxHp="235721" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -164380,7 +164380,7 @@
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.16" />
 	</npc_template>
-	<npc_template npc_id="232858" level="65" name="acting commander tepes" name_id="329783" title_id="344504" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="kamarbosses" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="232858" level="65" name="acting commander tepes" name_id="329783" title_id="344504" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
 		<stats maxHp="235721" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -168324,7 +168324,7 @@
 		<stats maxHp="10" />
 		<bound_radius front="5" side="5" upper="1" />
 	</npc_template>
-	<npc_template npc_id="233321" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
+	<npc_template npc_id="233321" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamar_bosses" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="342755" msup="957">
 			<speeds walk="1.38" group_walk="1.76" run="6" run_fight="7" group_run_fight="7" />
 		</stats>
@@ -168333,7 +168333,7 @@
 		</equipment>
 		<bound_radius front="1.68" side="1.28" upper="4.8" />
 	</npc_template>
-	<npc_template npc_id="233322" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
+	<npc_template npc_id="233322" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamar_bosses" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="342755" msup="957">
 			<speeds walk="1.38" group_walk="1.76" run="6" run_fight="7" group_run_fight="7" />
 		</stats>
@@ -168342,7 +168342,7 @@
 		</equipment>
 		<bound_radius front="1.68" side="1.28" upper="4.8" />
 	</npc_template>
-	<npc_template npc_id="233323" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
+	<npc_template npc_id="233323" level="65" name="general varga" name_id="329778" title_id="344499" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamar_bosses" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="342755" msup="957">
 			<speeds walk="1.38" group_walk="1.76" run="6" run_fight="7" group_run_fight="7" />
 		</stats>
@@ -168351,7 +168351,7 @@
 		</equipment>
 		<bound_radius front="1.68" side="1.28" upper="4.8" />
 	</npc_template>
-	<npc_template npc_id="233324" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="233324" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamar_bosses" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
 		<stats maxHp="205077" msup="717">
 			<speeds walk="1.38" group_walk="1.38" run="4" run_fight="4" group_run_fight="4" />
 		</stats>
@@ -168361,7 +168361,7 @@
 		</equipment>
 		<bound_radius front="1.05" side="0.91" upper="4.34" />
 	</npc_template>
-	<npc_template npc_id="233325" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="233325" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamar_bosses" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
 		<stats maxHp="205077" msup="717">
 			<speeds walk="1.38" group_walk="1.38" run="4" run_fight="4" group_run_fight="4" />
 		</stats>
@@ -168371,7 +168371,7 @@
 		</equipment>
 		<bound_radius front="1.05" side="0.91" upper="4.34" />
 	</npc_template>
-	<npc_template npc_id="233326" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="aggressive" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="233326" level="65" name="varga assault commander" name_id="329779" title_id="344500" group_drop="DRAKANSCOUT" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="IDKAMAR_VRITRA" type="MONSTER" ai="kamar_bosses" srange="12" sangle="240" arange="25" attack_speed="2260" hpgauge="14" cancel_level="20">
 		<stats maxHp="210077" msup="717">
 			<speeds walk="1.38" group_walk="1.38" run="4" run_fight="4" group_run_fight="4" />
 		</stats>
@@ -168381,7 +168381,7 @@
 		</equipment>
 		<bound_radius front="1.05" side="0.91" upper="4.34" />
 	</npc_template>
-	<npc_template npc_id="233327" level="65" name="acting commander crispin" name_id="329782" title_id="344503" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="233327" level="65" name="acting commander crispin" name_id="329782" title_id="344503" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="kamar_bosses" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
 		<stats maxHp="235721" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -168395,7 +168395,7 @@
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.16" />
 	</npc_template>
-	<npc_template npc_id="233328" level="65" name="acting commander tepes" name_id="329783" title_id="344504" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="233328" level="65" name="acting commander tepes" name_id="329783" title_id="344504" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="kamar_bosses" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
 		<stats maxHp="235721" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -168409,7 +168409,7 @@
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.16" />
 	</npc_template>
-	<npc_template npc_id="233329" level="65" name="acting commander crispin" name_id="329782" title_id="344503" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="233329" level="65" name="acting commander crispin" name_id="329782" title_id="344503" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="kamar_bosses" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
 		<stats maxHp="235721" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -168423,7 +168423,7 @@
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.16" />
 	</npc_template>
-	<npc_template npc_id="233330" level="65" name="acting commander tepes" name_id="329783" title_id="344504" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="aggressive" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
+	<npc_template npc_id="233330" level="65" name="acting commander tepes" name_id="329783" title_id="344504" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="kamar_bosses" srange="10" arange="2" attack_speed="2040" hpgauge="14" cancel_level="20">
 		<stats maxHp="235721" msup="817">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>
@@ -499666,7 +499666,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="3" delay="5" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="801778" level="65" name="wine glass" name_id="463401" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="801778" level="65" name="wine glass" name_id="463401" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="chest" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="3" delay="5" can_talk_invisible="false" />

@@ -34,7 +34,12 @@ public class IronWallWarfrontInstance extends BasicPvpInstance {
 	private void endPreparingAndStart() {
 		updateProgress(InstanceProgressionType.START_PROGRESS);
 		openFirstDoors();
-		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), 2400000));
+		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), getBattleDuration()));
+	}
+
+	@Override
+	protected int getBattleDuration() {
+		return 2400000;
 	}
 
 	@Override
