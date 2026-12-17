@@ -51,6 +51,8 @@ public class CM_MOVE_IN_AIR extends AionClientPacket {
 			player.getController().stopProtectionActiveTask();
 
 		World.getInstance().updatePosition(player, x, y, z, heading);
+		if (player.isDead() || !player.isSpawned())
+			return;
 		player.getMoveController().onMoveFromClient();
 		player.getController().onMove();
 	}
