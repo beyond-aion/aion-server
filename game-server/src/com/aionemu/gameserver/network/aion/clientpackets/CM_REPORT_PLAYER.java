@@ -9,6 +9,13 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.world.World;
 
 /**
+ * Sent when a player reports another player for auto-hunting or queries their remaining report count:
+ * <ul>
+ * <li>Reporting ({@code requestReportCount == false}): {@code /AutoReportHunting}, {@code /accuse}, or the "Report Bot" action in the Function window
+ * (Shift+K) (all report the currently selected target).</li>
+ * <li>Querying remaining reports ({@code requestReportCount == true}): {@code /NumberofReports}.</li>
+ * </ul>
+ *
  * @author Jego, Neon
  */
 public class CM_REPORT_PLAYER extends AionClientPacket {
@@ -24,8 +31,6 @@ public class CM_REPORT_PLAYER extends AionClientPacket {
 
 	@Override
 	protected void runImpl() {
-		if (targetName.length() > 25)
-			return;
 		Player reporter = getConnection().getActivePlayer();
 		PlayerReportHistory reports = reporter.getAccount().getReportHistory();
 		if (requestReportCount) { // /NumberofReports
@@ -34,11 +39,14 @@ public class CM_REPORT_PLAYER extends AionClientPacket {
 		}
 		if (targetName.isEmpty())
 			return;
-		Player target = World.getInstance().getPlayer(ChatUtil.getRealCharName(targetName));
-		if (target == null)
+		String realName = ChatUtil.getRealCharName(targetName);
+		Player target = World.getInstance().getPlayer(realName);
+		if (target == null) {
+			sendPacket(SM_SYSTEM_MESSAGE.STR_NO_SUCH_USER(realName));
 			return;
+		}
 		if (target.getRace() != reporter.getRace()) {
-			sendPacket(SM_SYSTEM_MESSAGE.STR_MSG_DO_NOT_ACCUSE());
+			AuditLogger.log(reporter, "tried to report a player of a different race, which the client does not allow");
 			return;
 		}
 		if (reporter.equals(target)) {
