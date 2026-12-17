@@ -46,9 +46,11 @@ public class PlayerChatService {
 
 		switch (type) {
 			case WHISPER -> log.info("[{}] - [{}]>[{}]: {}", type, sender.getName(), receiver == null ? "" : receiver.getName(), message);
-			case GROUP, ALLIANCE, GROUP_LEADER, LEAGUE, LEAGUE_ALERT, LEGION -> {
-				Object channel = type == ChatType.LEGION ? sender.getLegion().getName() : sender.getCurrentTeamId();
-				log.info("[{}] <{}> - [{}]: {}", type, channel, sender.getName(), message);
+			case GROUP, ALLIANCE, GROUP_LEADER, LEAGUE, LEAGUE_ALERT ->
+				log.info("[{}] <{}> - [{}]: {}", type, sender.getCurrentTeamId(), sender.getName(), message);
+			case LEGION -> {
+				if (sender.isLegionMember())
+					log.info("[{}] <{}> - [{}]: {}", type, sender.getLegion().getName(), sender.getName(), message);
 			}
 			default -> log.info("[{}] - [{}]({}): {}", type, sender.getName(), sender.getRace(), message);
 		}
