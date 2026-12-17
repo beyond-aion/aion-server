@@ -99,11 +99,16 @@ public class SummonController extends CreatureController<Summon> {
 
 		int attackSpeed = getOwner().getGameStats().getAttackSpeed().getCurrent();
 		// the client announces the auto attack, so the same reach and sight the master needs has to hold here, and dropping is silent because the summon has no attack response
-		float attackRange = 1 + getOwner().getGameStats().getAttackRange().getCurrent() / 1000f;
-		if (!target.getAggroList().isHating(getOwner())) // the first auto attack can be announced while the summon is still closing in
-			attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
-		if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange) || !GeoService.getInstance().canSee(getOwner(), target))
+		if (!GeoService.getInstance().canSee(getOwner(), target))
 			return;
+		// summons without an attack range in their template (siege weapons, cannons) have no reach to check against
+		if (getOwner().getObjectTemplate().getAttackRange() > 0) {
+			float attackRange = 1 + getOwner().getGameStats().getAttackRange().getCurrent() / 1000f;
+			if (!target.getAggroList().isHating(getOwner())) // the first auto attack can be announced while the summon is still closing in
+				attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
+			if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange))
+				return;
+		}
 
 		// Stricter than retail: the retail server keeps a balance of 500 ms (reset every 60 s, capped at 700) that lateness fills and early attacks
 		// drain, while AttackRateBalance starts at none and banks at most half an interval of lateness.
