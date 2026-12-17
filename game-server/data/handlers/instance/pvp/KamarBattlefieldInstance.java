@@ -73,7 +73,6 @@ public class KamarBattlefieldInstance extends BasicPvpInstance {
 	// base class already ran the 1 min PREPARING phase, retail starts the battle at 3 min
 	@Override
 	protected void onStart() {
-		instance.getPlayersInside().forEach(this::portToStartPosition); // split groups
 		updateProgress(InstanceProgressionType.START_PROGRESS);
 		openFirstDoors();
 
@@ -81,6 +80,11 @@ public class KamarBattlefieldInstance extends BasicPvpInstance {
 		spawn(801903, pos.getX(), pos.getY(), pos.getZ(), pos.getHeading());
 		tasks.add(ThreadPoolManager.getInstance().scheduleAtFixedRate(this::onTimeProgressed, 0, 60000));
 		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), getBattleDuration()));
+	}
+
+	@Override
+	protected int getReinforceMemberPhaseDelay() {
+		return 120000;
 	}
 
 	@Override
@@ -94,12 +98,33 @@ public class KamarBattlefieldInstance extends BasicPvpInstance {
 	}
 
 	@Override
-	protected int getPlayerKillPoints(Player killer, Player victim) {
-		Race leadingRace = instanceScore.getRaceWithHighestPoints();
-		if (getElapsedBattleTime() < 600000 || leadingRace == Race.NONE)
-			return 150;
-		// Comeback rule
-		return killer.getRace() == leadingRace ? 100 : 300;
+	protected int getKillScore() {
+		return 150;
+	}
+
+	@Override
+	protected int getDeathScore() {
+		return 100;
+	}
+
+	@Override
+	protected int getScoreModStartTime() {
+		return 600000;
+	}
+
+	@Override
+	protected int getTrailingKillScore() {
+		return 300;
+	}
+
+	@Override
+	protected int getLeadingKillScore() {
+		return 100;
+	}
+
+	@Override
+	protected int getScoreLimitGap() {
+		return 20000;
 	}
 
 	private void onTimeProgressed() {
@@ -201,13 +226,6 @@ public class KamarBattlefieldInstance extends BasicPvpInstance {
 	}
 
 	@Override
-	protected void updatePoints(Player player, Race race, String npcL10n, int points, boolean isVictim, boolean shouldRewardPvpKill) {
-		super.updatePoints(player, race, npcL10n, points, isVictim, shouldRewardPvpKill);
-		if (instanceScore.isStartProgress() && Math.abs(instanceScore.getAsmodiansPoints() - instanceScore.getElyosPoints()) >= 20000)
-			onStop(false);
-	}
-
-	@Override
 	public void onDie(Npc npc) {
 		switch (npc.getNpcId()) {
 			case 233327, 233329 -> updatePoints(null, Race.ELYOS, null, -4500);
@@ -260,11 +278,6 @@ public class KamarBattlefieldInstance extends BasicPvpInstance {
 		instance.setDoorState(8, true);
 		instance.setDoorState(10, true);
 		instance.setDoorState(11, true);
-	}
-
-	@Override
-	protected int getReinforceMemberPhaseDelay() {
-		return 120000;
 	}
 
 	@Override
