@@ -4059,7 +4059,7 @@
 		</spawns>
 	</event>
 	<!-- https://web.archive.org/web/20170703184348/http://na.aiononline.com:80/en/news/events/12142016-frozen-magic-event-2016.php -->
-	<event name="Frozen Magic Event" start="2024-12-16T00:00:00" end="2024-12-31T23:59:59">
+	<event name="Frozen Magic Event" start="2026-12-19T00:00:00" end="2027-01-03T23:59:59">
 		<quests>
 			<maintainable>80575 80576 80577 80578 80579 80580</maintainable>
 		</quests>
@@ -4069,8 +4069,7 @@
 					<gd_item id="188052986" /><!-- +1 Snowball -->
 				</gd_items>
 				<gd_maps>
-					<gd_map map_id="210070000" /><!-- Cygnea -->
-					<gd_map map_id="220080000" /><!-- Enshar -->
+					<gd_map map_id="600100000" /><!-- Levinshor -->
 					<gd_map map_id="600090000" /><!-- Kaldor -->
 				</gd_maps>
 				<gd_ratings>

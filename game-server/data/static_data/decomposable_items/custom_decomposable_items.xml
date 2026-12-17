@@ -1420,6 +1420,7 @@
 			<item id="188052987" chance="90" /><!-- +2 Snowball -->
 			<item id="188052988" chance="5" /><!-- +3 Snowball -->
 			<item id="188052989" chance="1" /><!-- +4 Snowball -->
+			<item id="182007148" chance="1" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="0.43" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="0.43" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="0.43" /><!-- Major Strike Resist Scroll -->
@@ -1432,6 +1433,7 @@
 			<item id="188052987" chance="90" /><!-- +2 Snowball -->
 			<item id="188052988" chance="5" /><!-- +3 Snowball -->
 			<item id="188052989" chance="1" /><!-- +4 Snowball -->
+			<item id="182007148" chance="1" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="0.43" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="0.43" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="0.43" /><!-- Major Strike Resist Scroll -->
@@ -1440,15 +1442,13 @@
 			<item id="162002030" count="10" chance="0.43" /><!-- [Event] Premium Restoration Serum -->
 			<item id="186000130" count="250" chance="0.42" /><!-- Crucible Insignia -->
 		</set>
-		<set>
-			<item id="182007148" /><!-- [Event] Snowflake Crystal -->
-		</set>
 	</decomposable>
 	<decomposable item_id="188052987" override="true"><!-- +2 Snowball -->
 		<set race="ELYOS">
 			<item id="188052988" chance="83" /><!-- +3 Snowball -->
 			<item id="188052989" chance="5" /><!-- +4 Snowball -->
 			<item id="188052990" chance="1" /><!-- +5 Snowball -->
+			<item id="182007148" chance="2.75" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="1.18" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="1.18" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="1.18" /><!-- Major Strike Resist Scroll -->
@@ -1461,6 +1461,7 @@
 			<item id="188052988" chance="83" /><!-- +3 Snowball -->
 			<item id="188052989" chance="5" /><!-- +4 Snowball -->
 			<item id="188052990" chance="1" /><!-- +5 Snowball -->
+			<item id="182007148" chance="2.75" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="1.18" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="1.18" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="1.18" /><!-- Major Strike Resist Scroll -->
@@ -1469,15 +1470,13 @@
 			<item id="162002030" count="10" chance="1.18" /><!-- [Event] Premium Restoration Serum -->
 			<item id="186000130" count="250" chance="1.17" /><!-- Crucible Insignia -->
 		</set>
-		<set>
-			<item id="182007148" /><!-- [Event] Snowflake Crystal -->
-		</set>
 	</decomposable>
 	<decomposable item_id="188052988" override="true"><!-- +3 Snowball -->
 		<set race="ELYOS">
 			<item id="188052989" chance="76" /><!-- +4 Snowball -->
 			<item id="188052990" chance="5" /><!-- +5 Snowball -->
 			<item id="188052991" chance="1" /><!-- +6 Snowball -->
+			<item id="182007148" chance="4.5" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="1.93" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="1.93" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="1.93" /><!-- Major Strike Resist Scroll -->
@@ -1490,6 +1489,7 @@
 			<item id="188052989" chance="76" /><!-- +4 Snowball -->
 			<item id="188052990" chance="5" /><!-- +5 Snowball -->
 			<item id="188052991" chance="1" /><!-- +6 Snowball -->
+			<item id="182007148" chance="4.5" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="1.93" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="1.93" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="1.93" /><!-- Major Strike Resist Scroll -->
@@ -1498,15 +1498,13 @@
 			<item id="162002030" count="10" chance="1.93" /><!-- [Event] Premium Restoration Serum -->
 			<item id="186000130" count="250" chance="1.92" /><!-- Crucible Insignia -->
 		</set>
-		<set>
-			<item id="182007148" /><!-- [Event] Snowflake Crystal -->
-		</set>
 	</decomposable>
 	<decomposable item_id="188052989" override="true"><!-- +4 Snowball -->
 		<set race="ELYOS">
 			<item id="188052990" chance="69" /><!-- +5 Snowball -->
 			<item id="188052991" chance="5" /><!-- +6 Snowball -->
 			<item id="188052992" chance="1" /><!-- +7 Snowball -->
+			<item id="182007148" chance="6.25" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="2.68" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="2.68" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="2.68" /><!-- Major Strike Resist Scroll -->
@@ -1519,6 +1517,7 @@
 			<item id="188052990" chance="69" /><!-- +5 Snowball -->
 			<item id="188052991" chance="5" /><!-- +6 Snowball -->
 			<item id="188052992" chance="1" /><!-- +7 Snowball -->
+			<item id="182007148" chance="6.25" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="2.68" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="2.68" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="2.68" /><!-- Major Strike Resist Scroll -->
@@ -1527,15 +1526,13 @@
 			<item id="162002030" count="10" chance="2.68" /><!-- [Event] Premium Restoration Serum -->
 			<item id="186000130" count="250" chance="2.67" /><!-- Crucible Insignia -->
 		</set>
-		<set>
-			<item id="182007148" /><!-- [Event] Snowflake Crystal -->
-		</set>
 	</decomposable>
 	<decomposable item_id="188052990" override="true"><!-- +5 Snowball -->
 		<set race="ELYOS">
 			<item id="188052991" chance="62" /><!-- +6 Snowball -->
 			<item id="188052992" chance="5" /><!-- +7 Snowball -->
 			<item id="188052993" chance="1" /><!-- +8 Snowball -->
+			<item id="182007148" chance="8" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="3.43" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="3.43" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="3.43" /><!-- Major Strike Resist Scroll -->
@@ -1548,6 +1545,7 @@
 			<item id="188052991" chance="62" /><!-- +6 Snowball -->
 			<item id="188052992" chance="5" /><!-- +7 Snowball -->
 			<item id="188052993" chance="1" /><!-- +8 Snowball -->
+			<item id="182007148" chance="8" /><!-- [Event] Snowflake Crystal -->
 			<item id="186000236" count="5" chance="3.43" /><!-- Blood Mark -->
 			<item id="164000130" count="5" chance="3.43" /><!-- Major Spell Resist Scroll -->
 			<item id="164000126" count="5" chance="3.43" /><!-- Major Strike Resist Scroll -->
@@ -1555,9 +1553,6 @@
 			<item id="186000147" chance="3.43" /><!-- Mithril Medal -->
 			<item id="162002030" count="10" chance="3.43" /><!-- [Event] Premium Restoration Serum -->
 			<item id="186000130" count="250" chance="3.42" /><!-- Crucible Insignia -->
-		</set>
-		<set>
-			<item id="182007148" /><!-- [Event] Snowflake Crystal -->
 		</set>
 	</decomposable>
 	<decomposable item_id="188052991" override="true"><!-- +6 Snowball -->
@@ -1572,8 +1567,7 @@
 	<decomposable item_id="188052992" override="true"><!-- +7 Snowball -->
 		<set>
 			<item id="188052993" chance="48" /><!-- +8 Snowball -->
-			<item id="188052994" chance="5" /><!-- +9 Snowball -->
-			<item id="188052994" chance="1" /><!-- +9 Snowball -->
+			<item id="188052994" chance="6" /><!-- +9 Snowball -->
 			<item id="188052996" chance="34.5" /><!-- [Event] Broken Snow Bundle -->
 			<item id="182007148" chance="11.5" /><!-- [Event] Snowflake Crystal -->
 		</set>
@@ -1595,7 +1589,7 @@
 		<set>
 			<item id="188053636" chance="20" /><!-- Blood Mark Box -->
 			<item id="188053609" count="2" chance="20" /><!-- [Event] Level 60 Composite Manastone Bundle -->
-			<item id="166000194" count="3" chance="20" /><!-- Delta Enchantment Stone -->
+			<item id="166000195" count="3" chance="20" /><!-- Epsilon Enchantment Stone -->
 			<item id="166100020" count="250" chance="20" /><!-- [Stamp] High Grade Enchanting Supplement (Eternal) -->
 			<item id="166100023" count="250" chance="20" /><!-- [Stamp] High Grade Enchanting Supplement (Mythic) -->
 		</set>
@@ -1615,20 +1609,21 @@
 	</decomposable>
 	<decomposable item_id="188052998" override="true"><!-- [Event] Noble Melted Bundle -->
 		<set>
-			<item id="188053702" chance="25" /><!-- Vasharti's Equipment Box -->
-			<item id="188053000" chance="25" /><!-- [Event] Assured Greater Felicitous Socketing Box -->
-			<item id="166200013" count="2" chance="25" /><!-- Enduring Mythic Weapon Tuning Scroll -->
-			<item id="166200014" count="2" chance="25" /><!-- Enduring Mythic Armor Tuning Scroll -->
+			<item id="188053702" chance="16.67" /><!-- Vasharti's Equipment Box -->
+			<item id="188053000" chance="16.67" /><!-- [Event] Assured Greater Felicitous Socketing Box -->
+			<item id="166200013" count="2" chance="16.67" /><!-- Enduring Mythic Weapon Tuning Scroll -->
+			<item id="166200014" count="2" chance="16.67" /><!-- Enduring Mythic Armor Tuning Scroll -->
+			<item id="188052727" chance="16.66" /><!-- [Event] Padmarashka's Weapon Chest -->
+			<item id="188053295" chance="16.66" /><!-- Empyrean Plume Chest -->
 		</set>
 	</decomposable>
 	<decomposable item_id="188052999" override="true"><!-- [Event] Brilliant Ice Prism -->
 		<set>
-			<item id="188053728" chance="16.67" /><!-- Beritra's Equipment Box -->
-			<item id="188053618" chance="16.67" /><!-- Honorable Elim's Idian Bundle -->
-			<item id="188053295" chance="16.67" /><!-- Empyrean Plume Chest -->
-			<item id="188053700" chance="16.67" /><!-- Honorable Accessory Box of Conquest -->
-			<item id="188950015" chance="16.66" /><!-- Special Courier Pass (Eternal/Lv. 61-65) -->
-			<item id="188950019" chance="16.66" /><!-- Special Courier Pass (Mythic/Lv. 61-65) -->
+			<item id="188053188" chance="20" /><!-- [Event] Modor's Mythic Armor Box -->
+			<item id="188053187" chance="20" /><!-- [Event] Modor's Mythic Weapon Box -->
+			<item id="187060162" chance="20" /><!-- Wings of Agony -->
+			<item id="188950015" chance="20" /><!-- Special Courier Pass (Eternal/Lv. 61-65) -->
+			<item id="188950019" chance="20" /><!-- Special Courier Pass (Mythic/Lv. 61-65) -->
 		</set>
 	</decomposable>
 	<decomposable item_id="188053004" selectable="true" override="true"><!-- [Event] Dragon Lord's Weapon Chest -->
