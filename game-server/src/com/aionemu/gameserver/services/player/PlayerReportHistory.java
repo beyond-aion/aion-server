@@ -1,7 +1,9 @@
 package com.aionemu.gameserver.services.player;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.Map;
 
 import com.aionemu.gameserver.model.account.ReportQuota;
 
@@ -14,7 +16,7 @@ public class PlayerReportHistory {
 	private static final long REPORT_INTERVAL_MILLIS = Duration.ofMinutes(30).toMillis();
 
 	// Key quotas by ID because each login creates a new Account.
-	private static final LinkedHashMap<Integer, ReportQuota> quotas = new LinkedHashMap<>();
+	private static final Map<Integer, ReportQuota> quotas = new HashMap<>();
 	private static final LinkedHashMap<ReportKey, Long> lastReports = new LinkedHashMap<>();
 
 	private final int accountId;
@@ -42,7 +44,7 @@ public class PlayerReportHistory {
 			if (lastReports.containsKey(account) || lastReports.containsKey(ip))
 				return Result.DUPLICATE;
 
-			quotas.putLast(accountId, quota.use());
+			quotas.put(accountId, quota.use());
 			lastReports.put(account, now);
 			lastReports.put(ip, now);
 			return Result.ACCEPTED;
@@ -50,11 +52,9 @@ public class PlayerReportHistory {
 	}
 
 	private ReportQuota currentQuota(long now) {
-		// Both maps keep the oldest reports first for cleanup.
 		while (!lastReports.isEmpty() && now - lastReports.firstEntry().getValue() > REPORT_INTERVAL_MILLIS)
 			lastReports.pollFirstEntry();
-		while (!quotas.isEmpty() && quotas.firstEntry().getValue().recover(now).isFull())
-			quotas.pollFirstEntry();
+		quotas.values().removeIf(q -> q.recover(now).isFull());
 
 		ReportQuota quota = quotas.get(accountId);
 		return (quota == null ? ReportQuota.full(loginTime) : quota).recover(now);
