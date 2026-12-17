@@ -33,6 +33,12 @@ public class SecurityConfig {
 	@Property(key = "gameserver.security.check_animations", defaultValue = "true")
 	public static boolean CHECK_ANIMATIONS;
 
+	/**
+	 * Drop skill casts whose checksum of the client's skill data differs from the server's, which only a modified client sends
+	 */
+	@Property(key = "gameserver.security.check_skill_checksum", defaultValue = "true")
+	public static boolean CHECK_SKILL_CHECKSUM;
+
 	@Property(key = "gameserver.security.captcha.enable", defaultValue = "false")
 	public static boolean CAPTCHA_ENABLE;
 

@@ -23,7 +23,6 @@ import com.aionemu.gameserver.skillengine.properties.FirstTargetAttribute;
 import com.aionemu.gameserver.skillengine.properties.Properties;
 import com.aionemu.gameserver.skillengine.properties.TargetRangeAttribute;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -40,13 +39,29 @@ public class SkillAttackManager {
 				return;
 			}
 		}
-		if (npcAI.setSubStateIfNot(AISubState.CAST)) {
+		if (npcAI.getOwner().getGameStats().tryChooseSkill()) {
 			if (delay > 0) {
-				ThreadPoolManager.getInstance().schedule(() -> skillAction(npcAI), delay);
+				AttackManager.scheduleAttackTimer(npcAI, delay);
 			} else {
+				npcAI.getOwner().getGameStats().cancelAttackTask();
 				skillAction(npcAI);
 			}
 		}
+	}
+
+	/**
+	 * Uses the chosen skill if it is due, or wakes the attack cycle again when it will be.
+	 */
+	static void skillActionWhenDue(NpcAI npcAI) {
+		Npc owner = npcAI.getOwner();
+		if (owner.isCasting()) // the end of the cast continues the attack cycle
+			return;
+		NpcSkillEntry skill = owner.getGameStats().getLastSkill();
+		int delay = skill == null ? 0 : owner.getGameStats().getNextSkillInterval(skill);
+		if (delay > 0)
+			AttackManager.scheduleAttackTimer(npcAI, delay);
+		else
+			skillAction(npcAI);
 	}
 
 	protected static void skillAction(NpcAI npcAI) {
