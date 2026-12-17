@@ -2,14 +2,20 @@ package com.aionemu.gameserver.controllers.attack;
 
 /**
  * Holds a client to the attack speed of what it attacks with, on average: every attack that arrives earlier than the attack speed allows adds
- * the difference to a running head start, one that arrives later takes it back down (never below zero), and an attack is to be dropped once the
- * head start passes {@link #MAX_HEAD_START_MILLIS}. Network jitter makes one packet early and the next late, which cancels out, so no single
- * delayed packet costs an honest client an attack, while a client that runs faster than its attack speed keeps adding to the head start.
+ * the difference to a running head start, one that arrives later takes it back down, and an attack is to be dropped once the head start passes
+ * {@link #MAX_HEAD_START_MILLIS}. The network can only delay a packet, so one held up makes its own interval long and the next one, sent on time,
+ * short by as much. Lateness is therefore banked as a negative head start, which the early packet behind it spends, and a single delayed packet
+ * costs an honest client an attack only if it was held up by more than the bank plus the head start allow.
  * <p>
- * Two numbers shape the result: {@link #ALLOWED_OVERSPEED_PERCENT} is the dead band in which rounding and jitter live, since a client that is at
- * most that much faster than its attack speed never raises the head start at all, which makes it the most a modified client can gain without
- * being dropped. And a drop spends one interval of the head start, so a client that never slows down stays at a stable, readable head start
- * instead of one that grows with every packet.
+ * The bank is capped at {@link #LATENESS_BANK_PERCENT} of an interval. A larger one would let a client hold one attack back after a pause and
+ * fire it right behind the next, two hits at once, while lateness spent within one interval is all a delayed packet needs. The bank only fills
+ * while a client is slower than the dead band allows, so it cannot raise the long-run rate: what a client gains after a pause it lost while
+ * pausing.
+ * <p>
+ * {@link #ALLOWED_OVERSPEED_PERCENT} is the dead band in which rounding lives, since a client that is at most that much faster than its attack
+ * speed never raises the head start at all, which makes it the most a modified client can gain without being dropped. And a drop spends one
+ * interval of the head start, so a client that never slows down stays at a stable, readable head start instead of one that grows with every
+ * packet.
  */
 public class AttackRateBalance {
 
@@ -17,6 +23,11 @@ public class AttackRateBalance {
 	private static final int ALLOWED_OVERSPEED_PERCENT = 1;
 	/** How much earlier than its attack speed a client may run in total before its attacks are dropped */
 	static final int MAX_HEAD_START_MILLIS = 150;
+	/**
+	 * How much lateness, in percent of the interval, a client may bank for the attacks behind it. Half an interval lets a packet be held up by
+	 * half the attack speed plus {@link #MAX_HEAD_START_MILLIS}, more than a lost segment usually waits for its retransmission.
+	 */
+	static final int LATENESS_BANK_PERCENT = 50;
 
 	/**
 	 * When the client last announced an attack, accepted or not. Measuring from the accepted one only would hand a client that alternates a fast
@@ -47,18 +58,20 @@ public class AttackRateBalance {
 
 	/**
 	 * @return The head start this attack leaves behind: how much earlier than the allowed interval it came, on top of what earlier attacks left.
-	 *         The first attack has nothing to be early against, and a late one only pays the head start back.
+	 *         A negative value is banked lateness. The first attack has nothing to be early or late against.
 	 */
 	private long headStartAfter(long interval, int expectedInterval) {
 		if (interval < 0)
 			return 0;
 		int shortestAllowedInterval = expectedInterval - expectedInterval * ALLOWED_OVERSPEED_PERCENT / 100;
-		return Math.max(0, headStartMillis + shortestAllowedInterval - interval);
+		long maxBank = (long) expectedInterval * LATENESS_BANK_PERCENT / 100;
+		return Math.max(-maxBank, headStartMillis + shortestAllowedInterval - interval);
 	}
 
 	/**
 	 * Accepts the attack if the head start it leaves stays within {@link #MAX_HEAD_START_MILLIS}. A dropped attack spends one interval of the head
 	 * start: a client that never slows down stays blocked, which is the point, but at a stable value instead of one that grows with every packet.
+	 * A drop never banks lateness, or a client could earn a bank by sending attacks it knows will be dropped.
 	 *
 	 * @param interval
 	 *          From {@link #takeInterval(long)}
@@ -78,7 +91,7 @@ public class AttackRateBalance {
 	}
 
 	/**
-	 * @return The head start the last checked attack would have left, before a drop spent any of it
+	 * @return The head start the last checked attack would have left, before a drop spent any of it, negative if lateness is banked
 	 */
 	public long getCheckedHeadStartMillis() {
 		return checkedHeadStartMillis;

@@ -32,28 +32,64 @@ public class AttackRateBalanceTest {
 		return (lastAccepted - firstAccepted) / (double) (accepted - 1);
 	}
 
-	@Test
-	public void forgivesJitter() {
+	/**
+	 * Intervals of a client that sends every attack on time, each arriving up to the given delay late.
+	 */
+	private static long[] delayedOnTimeIntervals(int maxDelay) {
 		Random random = new Random(1);
 		long[] intervals = new long[2000];
 		long sent = 0, arrived = 0;
-		for (int i = 0; i < intervals.length; i++) { // sent on time, each arriving 0..140 ms late
+		for (int i = 0; i < intervals.length; i++) {
 			sent += ATTACK_SPEED;
-			long arrival = Math.max(arrived, sent + random.nextInt(141));
+			long arrival = Math.max(arrived, sent + random.nextInt(maxDelay + 1));
 			intervals[i] = arrival - arrived - (i == 0 ? sent - ATTACK_SPEED : 0);
 			arrived = arrival;
 		}
-		int[] dropped = { 0 };
-		acceptedEvery(intervals, dropped);
-		assertEquals(0, dropped[0]);
+		return intervals;
 	}
 
 	@Test
-	public void forgivesOneLongDelay() {
-		long[] intervals = { ATTACK_SPEED, ATTACK_SPEED + 140, ATTACK_SPEED - 140, ATTACK_SPEED };
+	public void forgivesJitter() {
+		int maxDelay = ATTACK_SPEED * AttackRateBalance.LATENESS_BANK_PERCENT / 100 + AttackRateBalance.MAX_HEAD_START_MILLIS - ATTACK_SPEED / 100;
+		for (int delay : new int[] { 140, maxDelay }) {
+			int[] dropped = { 0 };
+			acceptedEvery(delayedOnTimeIntervals(delay), dropped);
+			assertEquals(0, dropped[0], "dropped with delays up to " + delay + " ms");
+		}
+	}
+
+	@Test
+	public void forgivesALatePacketFollowedByAnOnTimeOne() {
+		for (int delay : new int[] { 170, 400, ATTACK_SPEED / 2 }) {
+			long[] intervals = { ATTACK_SPEED, ATTACK_SPEED + delay, ATTACK_SPEED - delay, ATTACK_SPEED };
+			int[] dropped = { 0 };
+			acceptedEvery(intervals, dropped);
+			assertEquals(0, dropped[0], "dropped after a packet " + delay + " ms late");
+		}
+	}
+
+	@Test
+	public void banksAtMostTheCapAfterAPause() {
+		int bank = ATTACK_SPEED * AttackRateBalance.LATENESS_BANK_PERCENT / 100;
 		int[] dropped = { 0 };
-		acceptedEvery(intervals, dropped);
+		// the earliest second attack the bank and the head start allow after a pause, and one a millisecond earlier
+		acceptedEvery(new long[] { 60_000, ATTACK_SPEED - ATTACK_SPEED / 100 - bank - AttackRateBalance.MAX_HEAD_START_MILLIS }, dropped);
 		assertEquals(0, dropped[0]);
+		acceptedEvery(new long[] { 60_000, ATTACK_SPEED - ATTACK_SPEED / 100 - bank - AttackRateBalance.MAX_HEAD_START_MILLIS - 1 }, dropped);
+		assertEquals(1, dropped[0]);
+	}
+
+	@Test
+	public void gainsNoRateFromPauses() {
+		int bank = ATTACK_SPEED * AttackRateBalance.LATENESS_BANK_PERCENT / 100;
+		for (int early : new int[] { 0, 500, 960, 1500 }) {
+			long[] intervals = new long[600];
+			for (int i = 0; i < intervals.length; i++) // a pause that fills the bank, then an attack that spends it
+				intervals[i] = i % 2 == 0 ? ATTACK_SPEED + bank : early;
+			int[] dropped = { 0 };
+			double every = acceptedEvery(intervals, dropped);
+			assertTrue(every >= ATTACK_SPEED * 0.99 - 5, early + " ms after a pause got an attack every " + every + " ms");
+		}
 	}
 
 	@Test
