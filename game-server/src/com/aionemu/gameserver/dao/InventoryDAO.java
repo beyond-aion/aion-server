@@ -16,6 +16,7 @@ import com.aionemu.commons.utils.GenericValidator;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.model.gameobjects.BrokerItem;
 import com.aionemu.gameserver.model.gameobjects.Item;
+import com.aionemu.gameserver.model.gameobjects.Letter;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemSlot;
@@ -262,27 +263,40 @@ public class InventoryDAO {
 	}
 
 	public static boolean store(List<Item> items, Integer playerId, Integer accountId, Integer legionId) {
-		return store(items, playerId, item -> getItemOwnerId(item, playerId, accountId, legionId), false, null);
+		return store(items, playerId, item -> getItemOwnerId(item, playerId, accountId, legionId), false, null, null, null);
 	}
 
 	public static boolean storeAtomically(List<Item> items, int playerId) {
-		return store(items, playerId, item -> playerId, true, null);
+		return store(items, playerId, item -> playerId, true, null, null, null);
 	}
 
 	public static boolean storePrivateStoreSale(List<Item> buyerItems, int buyerId, List<Item> sellerItems, int sellerId) {
 		List<Item> items = new ArrayList<>(buyerItems);
 		items.addAll(sellerItems);
-		return store(items, buyerId, item -> sellerItems.contains(item) ? sellerId : buyerId, true, null);
+		return store(items, buyerId, item -> sellerItems.contains(item) ? sellerId : buyerId, true, null, null, null);
 	}
 
 	/**
 	 * Saves the items together with the broker listings in one transaction.
 	 */
 	static boolean storeWithBrokerItems(List<Item> items, int playerId, List<BrokerItem> listings) {
-		return store(items, playerId, item -> getItemOwnerId(item, playerId, null, null), true, listings);
+		return store(items, playerId, item -> getItemOwnerId(item, playerId, null, null), true, listings, null, null);
 	}
 
-	private static boolean store(List<Item> items, Integer playerId, ToIntFunction<Item> ownerId, boolean atomic, List<BrokerItem> listings) {
+	/**
+	 * Saves the items together with the letter in one transaction. The letter's attachment belongs to its recipient, the other items to the
+	 * player.
+	 * 
+	 * @param letterState
+	 *          how to write the letter, given by the caller since the mailbox save may reset the letter's own state at any time
+	 */
+	public static boolean storeWithLetter(List<Item> items, int playerId, Letter letter, PersistentState letterState) {
+		Item attachment = letter.getAttachedItem();
+		return store(items, playerId, item -> item == attachment ? letter.getRecipientId() : playerId, true, null, letter, letterState);
+	}
+
+	private static boolean store(List<Item> items, Integer playerId, ToIntFunction<Item> ownerId, boolean atomic, List<BrokerItem> listings,
+		Letter letter, PersistentState letterState) {
 		int[] changeCounts = new int[items.size()];
 		PersistentState[] savedStates = new PersistentState[items.size()];
 		List<Item> itemsToUpdate = new ArrayList<>();
@@ -328,6 +342,8 @@ public class InventoryDAO {
 					listingWritten[i] = BrokerDAO.write(con, listing, listingSnapshots[i]);
 				}
 			}
+			if (letter != null)
+				MailDAO.write(con, letter, letterState);
 			if (atomic)
 				con.commit();
 		} catch (SQLException e) {
@@ -335,6 +351,9 @@ public class InventoryDAO {
 			if (atomic)
 				return false;
 		}
+
+		if (letter != null && letterState != PersistentState.DELETED)
+			letter.setPersistentState(PersistentState.UPDATED);
 
 		if (listingSnapshots != null) {
 			for (int i = 0; i < listings.size(); i++)
