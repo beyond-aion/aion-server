@@ -1615,18 +1615,19 @@
 	</decomposable>
 	<decomposable item_id="188052998" override="true"><!-- [Event] Noble Melted Bundle -->
 		<set>
-			<item id="188053702" chance="25" /><!-- Vasharti's Equipment Box -->
-			<item id="188053000" chance="25" /><!-- [Event] Assured Greater Felicitous Socketing Box -->
-			<item id="166200013" count="2" chance="25" /><!-- Enduring Mythic Weapon Tuning Scroll -->
-			<item id="166200014" count="2" chance="25" /><!-- Enduring Mythic Armor Tuning Scroll -->
+			<item id="188053702" chance="20" /><!-- Vasharti's Equipment Box -->
+			<item id="188053000" chance="20" /><!-- [Event] Assured Greater Felicitous Socketing Box -->
+			<item id="166200013" count="2" chance="20" /><!-- Enduring Mythic Weapon Tuning Scroll -->
+			<item id="166200014" count="2" chance="20" /><!-- Enduring Mythic Armor Tuning Scroll -->
+			<item id="188052727" chance="20" /><!-- [Event] Padmarashka's Weapon Chest -->
 		</set>
 	</decomposable>
 	<decomposable item_id="188052999" override="true"><!-- [Event] Brilliant Ice Prism -->
 		<set>
-			<item id="188053728" chance="16.67" /><!-- Beritra's Equipment Box -->
-			<item id="188053618" chance="16.67" /><!-- Honorable Elim's Idian Bundle -->
-			<item id="188053295" chance="16.67" /><!-- Empyrean Plume Chest -->
-			<item id="188053700" chance="16.67" /><!-- Honorable Accessory Box of Conquest -->
+			<item id="188053188" chance="16.67" /><!-- [Event] Modor's Mythic Armor Box -->
+			<item id="188053187" chance="16.67" /><!-- [Event] Modor's Mythic Weapon Box -->
+			<item id="187060162" chance="16.66" /><!-- Wings of Agony -->
+			<item id="188053295" chance="16.66" /><!-- Empyrean Plume Chest -->
 			<item id="188950015" chance="16.66" /><!-- Special Courier Pass (Eternal/Lv. 61-65) -->
 			<item id="188950019" chance="16.66" /><!-- Special Courier Pass (Mythic/Lv. 61-65) -->
 		</set>
