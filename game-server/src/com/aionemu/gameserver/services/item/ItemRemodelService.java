@@ -27,6 +27,11 @@ public class ItemRemodelService {
 		if (keepItem == null || extractItem == null) // NPE check.
 			return;
 
+		if (keepItemObjId == extractItemObjId) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANT_USE_ITEM(keepItem.getL10n()));
+			return;
+		}
+
 		// Check Player Level
 		if (player.getLevel() < 10) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CHANGE_ITEM_SKIN_PC_LEVEL_LIMIT());
