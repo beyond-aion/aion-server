@@ -8,11 +8,8 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.instance.InstanceProgressionType;
-import com.aionemu.gameserver.model.instance.InstanceScoreType;
 import com.aionemu.gameserver.model.instance.instancescore.PvpInstanceScore;
 import com.aionemu.gameserver.model.instance.playerreward.PvpInstancePlayerReward;
-import com.aionemu.gameserver.network.aion.instanceinfo.PvpInstanceScoreWriter;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_INSTANCE_SCORE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
@@ -58,7 +55,42 @@ public class EngulfedOphidanBridgeInstance extends BasicPvpInstance {
 		updateProgress(InstanceProgressionType.START_PROGRESS);
 		openFirstDoors();
 		startTimeCheck();
-		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), 1200000));
+		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), getBattleDuration()));
+	}
+
+	@Override
+	protected int getPreparingPhaseDelay() {
+		return 120000;
+	}
+
+	@Override
+	protected int getBattleDuration() {
+		return 1200000;
+	}
+
+	@Override
+	protected int getKillScore() {
+		return 300;
+	}
+
+	@Override
+	protected int getScoreModStartTime() {
+		return 300000;
+	}
+
+	@Override
+	protected int getTrailingKillScore() {
+		return 300;
+	}
+
+	@Override
+	protected int getLeadingKillScore() {
+		return 100;
+	}
+
+	@Override
+	protected int getScoreLimitGap() {
+		return 30000;
 	}
 
 	private void startTimeCheck() {
@@ -194,8 +226,8 @@ public class EngulfedOphidanBridgeInstance extends BasicPvpInstance {
 	}
 
 	private void checkBases() {
-		updatePointsByGenerators(instance.getNpcs(701944), Race.ASMODIANS, true);
-		updatePointsByGenerators(instance.getNpcs(701943), Race.ELYOS, true);
+		updatePointsByGenerators(instance.getNpcs(701944), Race.ASMODIANS);
+		updatePointsByGenerators(instance.getNpcs(701943), Race.ELYOS);
 	}
 
 	@Override
@@ -219,28 +251,12 @@ public class EngulfedOphidanBridgeInstance extends BasicPvpInstance {
 		distributeRewards(player, reward);
 	}
 
-	@Override
-	protected void updatePoints(Player player, Race race, String npcL10n, int points) {
-		super.updatePoints(player, race, npcL10n, points);
-
-		int diff = Math.abs(instanceScore.getAsmodiansPoints() - instanceScore.getElyosPoints());
-		if (diff >= 30000)
-			onStop(false);
-	}
-
-	private void updatePointsByGenerators(List<Npc> generators, Race race, boolean check) {
-		if (check && !instanceScore.isStartProgress())
-			return;
-		if (generators.isEmpty())
+	private void updatePointsByGenerators(List<Npc> generators, Race race) {
+		if (!instanceScore.isStartProgress() || generators.isEmpty())
 			return;
 		int points = generators.size() * 100;
-		sendMsg(SM_SYSTEM_MESSAGE.STR_MSG_GET_SCORE(generators.get(0).getObjectTemplate().getL10n(), points));
-		instanceScore.addPointsByRace(race, points);
-		sendPacket(
-			new SM_INSTANCE_SCORE(instance.getMapId(), new PvpInstanceScoreWriter(instanceScore, InstanceScoreType.UPDATE_FACTION_SCORE, race), getTime()));
-		int diff = Math.abs(instanceScore.getAsmodiansPoints() - instanceScore.getElyosPoints());
-		if (diff >= 30000)
-			onStop(false);
+		sendMsg(SM_SYSTEM_MESSAGE.STR_MSG_GET_SCORE(generators.getFirst().getObjectTemplate().getL10n(), points));
+		updatePoints(null, race, null, points);
 	}
 
 	@Override
@@ -339,7 +355,7 @@ public class EngulfedOphidanBridgeInstance extends BasicPvpInstance {
 
 	@Override
 	public void onInstanceCreate() {
-		instanceScore = new PvpInstanceScore<>(5600, 1120, 3360); // No info found for draws, so let's guess
+		instanceScore = new PvpInstanceScore<>(5600, 1120, 1120); // instant_dungeon_battleground.xml
 		super.onInstanceCreate();
 	}
 

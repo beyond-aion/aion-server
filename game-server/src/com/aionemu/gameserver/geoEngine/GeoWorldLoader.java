@@ -33,8 +33,8 @@ import com.aionemu.gameserver.geoEngine.models.GeoMap;
 import com.aionemu.gameserver.geoEngine.models.Terrain;
 import com.aionemu.gameserver.geoEngine.scene.*;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
+import com.aionemu.gameserver.services.ShieldService;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
-import com.aionemu.gameserver.world.zone.ZoneService;
 
 /**
  * @author Mr. Poke, Neon, Yeats
@@ -48,6 +48,7 @@ public class GeoWorldLoader {
 		if (GeoDataConfig.MODE == Mode.ON)
 			loadTerrains(maps);
 		load(maps, loadMeshes());
+		maps.parallelStream().forEach(GeoMap::indexMeshMaterials);
 		// preload mesh collision data for responsive initial collision checks and predictable memory usage
 		ThreadPoolManager.getInstance()
 			.executeLongRunning(() -> maps.parallelStream().flatMap(m -> m.getGeometries().map(Geometry::getMesh)).distinct().forEach(Mesh::createCollisionData));
@@ -188,43 +189,48 @@ public class GeoWorldLoader {
 		try (FileChannel roChannel = FileChannel.open((geoFile))) {
 			MappedByteBuffer geo = roChannel.map(FileChannel.MapMode.READ_ONLY, 0, roChannel.size());
 			while (geo.hasRemaining()) {
-				int nameLength = geo.getShort();
-				byte[] nameByte = new byte[nameLength];
+				byte[] nameByte = new byte[geo.getShort() & 0xFFFF];
 				geo.get(nameByte);
 				String name = new String(nameByte);
-				Vector3f loc = new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
-				Matrix3f matrix3f = new Matrix3f();
-				for (int i = 0; i < 3; i++)
-					for (int j = 0; j < 3; j++)
-						matrix3f.set(i, j, geo.getFloat());
-				Vector3f scale = new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
-				byte type = geo.get();
-				short id = geo.getShort();
-				byte level = geo.get();
-				Node node = models.get(name);
-				if (node != null) {
-					if (type > 0) {
-						DespawnableNode despawnableNode = isShield(node) ? new ShieldNode() : createDespawnableNode(type, id, level);
-						despawnableNode.copyFrom(node);
-						node = despawnableNode;
-					}
-					Spatial attached = attachToMapAndCreateZones(map, node, matrix3f, loc, scale);
-					if (attached instanceof TownObjectNode townEntity) {
-						// replicate client logic: find .cgfs for higher town levels or reuse current one
-						for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
-							String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
-							Node model = models.get(townEntityName);
-							if (model == null) {
-								townEntity.addLevel(townLevel);
-							} else {
-								TownObjectNode townNode = new TownObjectNode(townEntity.getTownId(), (byte) townLevel);
-								townNode.copyFrom(model);
-								townEntity = (TownObjectNode) attachToMapAndCreateZones(map, townNode, matrix3f, loc, scale);
+				int entryCount = geo.getShort() & 0xFFFF;
+				Node model = models.get(name);
+				for (int n = 0; n < entryCount; n++) {
+					Vector3f loc = new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
+					Matrix3f matrix3f = new Matrix3f();
+					for (int i = 0; i < 3; i++)
+						for (int j = 0; j < 3; j++)
+							matrix3f.set(i, j, geo.getFloat());
+					byte typeAndFlags = geo.get();
+					byte type = (byte) (typeAndFlags & 0x7F);
+					boolean unitScale = (typeAndFlags & 0x80) != 0; // scale (1, 1, 1) is not stored
+					Vector3f scale = unitScale ? Vector3f.UNIT_XYZ : new Vector3f(geo.getFloat(), geo.getFloat(), geo.getFloat());
+					short id = geo.getShort();
+					byte level = geo.get();
+					Node node = model;
+					if (node != null) {
+						if (type > 0) {
+							DespawnableNode despawnableNode = isShield(node) ? new ShieldNode() : createDespawnableNode(type, id, level);
+							despawnableNode.copyFrom(node);
+							node = despawnableNode;
+						}
+						Spatial attached = attachToMapAndRegisterMaterialMeshes(map, node, matrix3f, loc, scale);
+						if (attached instanceof TownObjectNode townEntity) {
+							// replicate client logic: find .cgfs for higher town levels or reuse current one
+							for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
+								String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
+								Node townModel = models.get(townEntityName);
+								if (townModel == null) {
+									townEntity.addLevel(townLevel);
+								} else {
+									TownObjectNode townNode = new TownObjectNode(townEntity.getTownId(), (byte) townLevel);
+									townNode.copyFrom(townModel);
+									townEntity = (TownObjectNode) attachToMapAndRegisterMaterialMeshes(map, townNode, matrix3f, loc, scale);
+								}
 							}
 						}
+					} else if (GeoDataConfig.MODE != Mode.MATERIALS_ONLY) {
+						missingMeshes.add(name);
 					}
-				} else if (GeoDataConfig.MODE != Mode.MATERIALS_ONLY) {
-					missingMeshes.add(name);
 				}
 			}
 		} catch (Exception e) {
@@ -256,10 +262,11 @@ public class GeoWorldLoader {
 		return false;
 	}
 
-	private static Spatial attachToMapAndCreateZones(GeoMap map, Node node, Matrix3f matrix3f, Vector3f loc, Vector3f scale) throws CloneNotSupportedException {
+	private static Spatial attachToMapAndRegisterMaterialMeshes(GeoMap map, Node node, Matrix3f matrix3f, Vector3f loc, Vector3f scale)
+		throws CloneNotSupportedException {
 		Spatial target = !(node instanceof DespawnableNode) && node.getQuantity() == 1 ? node.getChild(0) : node;
 		Spatial attached = attachChild(map, target, matrix3f, loc, scale);
-		createZones(attached, map.getMapId(), 0);
+		registerMaterialMeshes(attached, map.getMapId(), 0);
 		return attached;
 	}
 
@@ -271,17 +278,17 @@ public class GeoWorldLoader {
 		return nodeClone;
 	}
 
-	private static void createZones(Spatial spatial, int worldId, int childNumber) {
+	private static void registerMaterialMeshes(Spatial spatial, int worldId, int childNumber) {
 		switch (spatial) {
 			case Node node -> {
 				for (int i = 0; i < node.getQuantity(); i++)
-					createZones(node.getChild(i), worldId, node.getQuantity() == 1 ? 0 : i + 1);
+					registerMaterialMeshes(node.getChild(i), worldId, node.getQuantity() == 1 ? 0 : i + 1);
 			}
-			case Geometry geometry -> createZone(geometry, worldId, childNumber);
+			case Geometry geometry -> registerMaterialMesh(geometry, worldId, childNumber);
 		}
 	}
 
-	private static void createZone(Geometry geometry, int worldId, int childNumber) {
+	private static void registerMaterialMesh(Geometry geometry, int worldId, int childNumber) {
 		if ((geometry.getCollisionIntentions() & CollisionIntention.MATERIAL.getId()) != 0) {
 			BoundingVolume wb = geometry.getWorldBound();
 			int regionId = getVectorHash(wb.getCenterX(), wb.getCenterY(), wb.getCenterZ());
@@ -291,7 +298,8 @@ public class GeoWorldLoader {
 			if (childNumber > 0)
 				name += "_CHILD" + childNumber;
 			geometry.setName(name + "_" + regionId);
-			ZoneService.getInstance().createMaterialZoneTemplate(geometry, worldId);
+			if (geometry.getParent() instanceof ShieldNode shieldNode)
+				ShieldService.getInstance().registerShield(worldId, shieldNode);
 		}
 	}
 

@@ -44,10 +44,6 @@ public class WorldMapTemplate implements L10n {
 	@XmlAttribute(name = "instance")
 	private boolean instance = false;
 
-	@XmlAttribute(name = "water_level", required = true)
-	// TODO: Move to Zone
-	private int waterlevel = 16;
-
 	@XmlAttribute(name = "world_type")
 	private WorldType worldType = WorldType.NONE;
 
@@ -113,10 +109,6 @@ public class WorldMapTemplate implements L10n {
 
 	public boolean isInstance() {
 		return instance;
-	}
-
-	public int getWaterLevel() {
-		return waterlevel;
 	}
 
 	public WorldType getWorldType() {

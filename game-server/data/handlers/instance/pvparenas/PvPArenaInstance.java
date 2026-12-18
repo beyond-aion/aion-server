@@ -127,8 +127,13 @@ public abstract class PvPArenaInstance extends GeneralInstanceHandler {
 	}
 
 	@Override
-	public boolean showResurrectionOptionsAfterLethalFall() {
+	public boolean showResurrectionOptionsAfterForcedDeath() {
 		return true;
+	}
+
+	@Override
+	public int getResurrectionPointWaitMillis() {
+		return 5000;
 	}
 
 	@Override

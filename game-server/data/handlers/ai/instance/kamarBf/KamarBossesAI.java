@@ -10,10 +10,11 @@ import ai.AggressiveNpcAI;
 /**
  * @author Cheatkiller
  */
-@AIName("kamarbosses")
+@AIName("kamar_bosses")
 public class KamarBossesAI extends AggressiveNpcAI {
 
 	private Npc flag;
+	private long lastHitMessageMillis;
 
 	public KamarBossesAI(Npc owner) {
 		super(owner);
@@ -22,14 +23,18 @@ public class KamarBossesAI extends AggressiveNpcAI {
 	@Override
 	protected void handleAttack(Creature creature) {
 		super.handleAttack(creature);
+		// Approx 30s
+		if (System.currentTimeMillis() - lastHitMessageMillis < 30000)
+			return;
+		lastHitMessageMillis = System.currentTimeMillis();
 		switch (getOwner().getNpcId()) {
-			case 232853:
+			case 233321, 233322, 233323:
 				PacketSendUtility.broadcastToMap(getOwner(), 1401845);
 				break;
-			case 232857:
+			case 233327, 233329:
 				PacketSendUtility.broadcastToMap(getOwner(), 1401848);
 				break;
-			case 232858:
+			case 233328, 233330:
 				PacketSendUtility.broadcastToMap(getOwner(), 1401850);
 				break;
 
@@ -40,15 +45,14 @@ public class KamarBossesAI extends AggressiveNpcAI {
 	protected void handleSpawned() {
 		super.handleSpawned();
 		switch (getOwner().getNpcId()) {
-			case 232854:
-			case 232853:
-			case 232852:
+			case 233321, 233322, 233323:
+			case 233324, 233325, 233326:
 				flag = (Npc) spawn(801956, getOwner().getX(), getOwner().getY(), getOwner().getZ(), (byte) 0);
 				break;
-			case 232857:
+			case 233327, 233329:
 				flag = (Npc) spawn(801957, getOwner().getX(), getOwner().getY(), getOwner().getZ(), (byte) 0);
 				break;
-			case 232858:
+			case 233328, 233330:
 				flag = (Npc) spawn(801958, getOwner().getX(), getOwner().getY(), getOwner().getZ(), (byte) 0);
 				break;
 
@@ -66,13 +70,13 @@ public class KamarBossesAI extends AggressiveNpcAI {
 	protected void handleDied() {
 		super.handleDied();
 		switch (getOwner().getNpcId()) {
-			case 232853:
+			case 233321, 233322, 233323:
 				PacketSendUtility.broadcastToMap(getOwner(), 1401846);
 				break;
-			case 232857:
+			case 233327, 233329:
 				PacketSendUtility.broadcastToMap(getOwner(), 1401849);
 				break;
-			case 232858:
+			case 233328, 233330:
 				PacketSendUtility.broadcastToMap(getOwner(), 1401851);
 				break;
 

@@ -112,80 +112,75 @@ public class MailDAO {
 	}
 
 	public static boolean storeLetter(Letter letter) {
+		PersistentState state = letter.getPersistentState();
 		boolean result = false;
-		switch (letter.getPersistentState()) {
-			case NEW:
-				result = saveLetter(letter);
-				break;
-			case UPDATE_REQUIRED:
-				result = updateLetter(letter);
-				break;
+		if (state == PersistentState.NEW || state == PersistentState.UPDATE_REQUIRED) {
+			try (Connection con = DatabaseFactory.getConnection()) {
+				write(con, letter, state);
+				result = true;
+			} catch (SQLException e) {
+				log.error("Could not store letter {}", letter.getObjectId(), e);
+			}
 		}
 		letter.setPersistentState(PersistentState.UPDATED);
 
 		return result;
 	}
 
-	private static boolean saveLetter(Letter letter) {
-		int attachedItemId = 0;
-		if (letter.getAttachedItem() != null)
-			attachedItemId = letter.getAttachedItem().getObjectId();
-
-		int fAttachedItemId = attachedItemId;
-
-		return DB.insertUpdate(
-			"INSERT INTO `mail` (`mail_unique_id`, `mail_recipient_id`, `sender_name`, `mail_title`, `mail_message`, `unread`, `attached_item_id`, `attached_kinah_count`, `express`, `recieved_time`) VALUES(?,?,?,?,?,?,?,?,?,?)",
-			new IUStH() {
-
-				@Override
-				public void handleInsertUpdate(PreparedStatement stmt) throws SQLException {
-					stmt.setInt(1, letter.getObjectId());
-					stmt.setInt(2, letter.getRecipientId());
-					stmt.setString(3, letter.getSenderName());
-					stmt.setString(4, letter.getTitle());
-					stmt.setString(5, letter.getMessage());
-					stmt.setBoolean(6, letter.isUnread());
-					stmt.setInt(7, fAttachedItemId);
-					stmt.setLong(8, letter.getAttachedKinah());
-					stmt.setInt(9, letter.getLetterType().getId());
-					stmt.setTimestamp(10, letter.getTimeStamp());
-					stmt.execute();
-				}
-			});
-	}
-
-	private static boolean updateLetter(Letter letter) {
-		int attachedItemId = 0;
-		if (letter.getAttachedItem() != null)
-			attachedItemId = letter.getAttachedItem().getObjectId();
-
-		int fAttachedItemId = attachedItemId;
-
-		return DB.insertUpdate(
-			"UPDATE mail SET  unread=?, attached_item_id=?, attached_kinah_count=?, `express`=?, recieved_time=? WHERE mail_unique_id=?", new IUStH() {
-
-				@Override
-				public void handleInsertUpdate(PreparedStatement stmt) throws SQLException {
-					stmt.setBoolean(1, letter.isUnread());
-					stmt.setInt(2, fAttachedItemId);
-					stmt.setLong(3, letter.getAttachedKinah());
-					stmt.setInt(4, letter.getLetterType().getId());
-					stmt.setTimestamp(5, letter.getTimeStamp());
-					stmt.setInt(6, letter.getObjectId());
-					stmt.execute();
-				}
-			});
-	}
-
-	public static boolean deleteLetter(int letterId) {
-		return DB.insertUpdate("DELETE FROM mail WHERE mail_unique_id=?", new IUStH() {
-
-			@Override
-			public void handleInsertUpdate(PreparedStatement stmt) throws SQLException {
-				stmt.setInt(1, letterId);
-				stmt.execute();
+	/**
+	 * Writes the letter in the given state on the caller's connection, so it can be part of a transaction.
+	 */
+	static void write(Connection con, Letter letter, PersistentState state) throws SQLException {
+		switch (state) {
+			case NEW -> insertLetter(con, letter);
+			case UPDATE_REQUIRED -> updateLetter(con, letter);
+			case DELETED -> deleteLetter(con, letter.getObjectId());
+			default -> {
 			}
-		});
+		}
+	}
+
+	private static void insertLetter(Connection con, Letter letter) throws SQLException {
+		try (PreparedStatement stmt = con.prepareStatement(
+			"INSERT INTO `mail` (`mail_unique_id`, `mail_recipient_id`, `sender_name`, `mail_title`, `mail_message`, `unread`, `attached_item_id`, "
+				+ "`attached_kinah_count`, `express`, `recieved_time`) VALUES(?,?,?,?,?,?,?,?,?,?)")) {
+			stmt.setInt(1, letter.getObjectId());
+			stmt.setInt(2, letter.getRecipientId());
+			stmt.setString(3, letter.getSenderName());
+			stmt.setString(4, letter.getTitle());
+			stmt.setString(5, letter.getMessage());
+			stmt.setBoolean(6, letter.isUnread());
+			stmt.setInt(7, getAttachedItemId(letter));
+			stmt.setLong(8, letter.getAttachedKinah());
+			stmt.setInt(9, letter.getLetterType().getId());
+			stmt.setTimestamp(10, letter.getTimeStamp());
+			stmt.execute();
+		}
+	}
+
+	private static void updateLetter(Connection con, Letter letter) throws SQLException {
+		try (PreparedStatement stmt = con.prepareStatement(
+			"UPDATE mail SET  unread=?, attached_item_id=?, attached_kinah_count=?, `express`=?, recieved_time=? WHERE mail_unique_id=?")) {
+			stmt.setBoolean(1, letter.isUnread());
+			stmt.setInt(2, getAttachedItemId(letter));
+			stmt.setLong(3, letter.getAttachedKinah());
+			stmt.setInt(4, letter.getLetterType().getId());
+			stmt.setTimestamp(5, letter.getTimeStamp());
+			stmt.setInt(6, letter.getObjectId());
+			stmt.execute();
+		}
+	}
+
+	private static void deleteLetter(Connection con, int letterId) throws SQLException {
+		try (PreparedStatement stmt = con.prepareStatement("DELETE FROM mail WHERE mail_unique_id=?")) {
+			stmt.setInt(1, letterId);
+			stmt.execute();
+		}
+	}
+
+	private static int getAttachedItemId(Letter letter) {
+		Item attachedItem = letter.getAttachedItem();
+		return attachedItem == null ? 0 : attachedItem.getObjectId();
 	}
 
 	public static void updateOfflineMailCounter(PlayerCommonData recipientCommonData) {

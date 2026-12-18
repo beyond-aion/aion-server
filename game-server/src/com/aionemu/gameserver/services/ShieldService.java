@@ -13,7 +13,6 @@ import com.aionemu.gameserver.geoEngine.scene.Geometry;
 import com.aionemu.gameserver.geoEngine.scene.ShieldNode;
 import com.aionemu.gameserver.model.geometry.RectangleArea;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
-import com.aionemu.gameserver.model.siege.SiegeShield;
 import com.aionemu.gameserver.model.siege.SiegeType;
 
 /**
@@ -35,11 +34,19 @@ public class ShieldService {
 	}
 
 	/**
-	 * Registers geo shield for zone lookup
+	 * Registers a geo shield, so it can be attached to its siege location.
 	 */
-	public SiegeShield registerShield(int worldId, Geometry geometry, ShieldNode shieldNode) {
+	public void registerShield(int worldId, ShieldNode shieldNode) {
 		registeredShields.computeIfAbsent(worldId, _ -> new HashSet<>()).add(shieldNode);
-		return new SiegeShield(geometry, shieldNode);
+	}
+
+	/**
+	 * @return The siege location the geo shield belongs to or null.
+	 */
+	public SiegeLocation findSiegeLocation(Geometry geometry) {
+		if (geometry.getParent() instanceof ShieldNode shieldNode && shieldNode.getSiegeLocationId() != 0)
+			return SiegeService.getInstance().getSiegeLocation(shieldNode.getSiegeLocationId());
+		return null;
 	}
 
 	/**
@@ -62,6 +69,8 @@ public class ShieldService {
 		}
 		if (!attached && location.getType() != SiegeType.OUTPOST && location.getLocationId() != 1241) // Outposts and Miren don't have shields
 			log.warn("Could not find a shield for location ID {}", location.getLocationId());
+		else if (attached && location.getTemplate().getShieldSkillId() == 0)
+			log.warn("Location ID {} has a shield but no shield skill", location.getLocationId());
 	}
 
 	private boolean isShieldInsideLocation(ShieldNode shieldNode, SiegeLocation location) {
@@ -71,7 +80,7 @@ public class ShieldService {
 		if (wb instanceof BoundingBox bb) {
 			var min = bb.getMin(null);
 			var max = bb.getMax(null);
-			if (shieldNode.getChild(0).getName().equals("PR_A_AIRBUNKER_EFFECT_01A_CHILD1_324011"))
+			if (shieldNode.getChild(0).getName().equals("PR_A_AIRBUNKER_EFFECT_01A_324011"))
 				min.z -= 6;
 			RectangleArea rectangleArea = new RectangleArea(min.x, min.y, max.x, max.y, min.z, max.z);
 			if (location.getZone().stream().anyMatch(z -> z.getAreaTemplate().intersectsRectangle(rectangleArea))) {

@@ -37,10 +37,12 @@ public class PlayerGroupService {
 
 	public static void inviteToGroup(Player inviter, Player invited) {
 		if (PlayerRestrictions.canInviteToGroup(inviter, invited)) {
-			PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_PARTY_INVITED_HIM(invited.getName()));
 			PlayerGroupInvite invite = new PlayerGroupInvite(inviter);
 			if (invited.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_PARTY_DO_YOU_ACCEPT_INVITATION, invite)) {
+				PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_PARTY_INVITED_HIM(invited.getName()));
 				PacketSendUtility.sendPacket(invited, new SM_QUESTION_WINDOW(SM_QUESTION_WINDOW.STR_PARTY_DO_YOU_ACCEPT_INVITATION, 0, 0, inviter.getName()));
+			} else {
+				PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_PARTY_CANT_INVITE_WHEN_HE_IS_ASKED_QUESTION(invited.getName()));
 			}
 		}
 	}
