@@ -5,9 +5,7 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
-import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.DamageInfo;
@@ -296,14 +294,10 @@ public class NpcController extends CreatureController<Npc> {
 		else
 			actingCreature = attacker.getMaster();
 
-		Npc npc = getOwner();
-		boolean firstHit = npc.getAttackedCount() == 0; // the super call counts this hit
 		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
-		if (!npc.isSpawned())
-			return;
 
-		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker, firstHit);
-		if (actingCreature instanceof Player)
+		Npc npc = getOwner();
+		if (npc.isSpawned() && actingCreature instanceof Player)
 			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
 	}
 

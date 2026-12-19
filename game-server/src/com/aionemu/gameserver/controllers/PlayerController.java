@@ -9,8 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.GameServer;
-import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.HTMLConfig;
@@ -517,10 +515,8 @@ public class PlayerController extends CreatureController<Player> {
 		// item use is cancelled by lost HP or MP (PlayerLifeStats), not by misses or hits a shield absorbed
 		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
-		if (attacker instanceof Npc) {
-			ShoutEventHandler.onAttack((NpcAI) attacker.getAi(), getOwner());
+		if (attacker instanceof Npc)
 			QuestEngine.getInstance().onAttack(new QuestEnv(attacker, getOwner(), 0));
-		}
 
 		enterCombat(false);
 		getOwner().blockQuitting();
