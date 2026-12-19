@@ -930,6 +930,7 @@ CREATE TABLE `players` (
   `heading` int NOT NULL,
   `world_id` int NOT NULL,
   `world_owner` int NOT NULL DEFAULT '0',
+  `hotspot_cooldown_end` bigint NOT NULL DEFAULT '0',
   `gender` enum('MALE','FEMALE') NOT NULL,
   `race` enum('ASMODIANS','ELYOS') NOT NULL,
   `player_class` enum('WARRIOR','GLADIATOR','TEMPLAR','SCOUT','ASSASSIN','RANGER','MAGE','SORCERER','SPIRIT_MASTER','PRIEST','CLERIC','CHANTER','ENGINEER','GUNNER','ARTIST','BARD','RIDER','ALL') NOT NULL,

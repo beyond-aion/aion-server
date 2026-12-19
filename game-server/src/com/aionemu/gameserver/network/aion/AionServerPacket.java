@@ -311,7 +311,7 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		register(293, SM_AFTER_SIEGE_LOCINFO_475.class); // S_ABYSS_INFO_GAB1_SPEC
 		// register(294, ); // S_REPLY_NP_CONSUME_TOKEN_RESULT
 		// register(295, ); // S_REPLY_NP_AUTH_TOKEN
-		register(296, SM_BIND_POINT_TELEPORT.class); // S_HOTSPOT
+		register(296, SM_HOTSPOT.class); // S_HOTSPOT
 		// register(297, ); // S_CHAT_ACCUSE
 		register(298, SM_UPGRADE_ARCADE.class); // S_GOTCHA_NOTIFY
 		register(299, SM_ATREIAN_PASSPORT.class); // S_LOGIN_EVENT_LIST

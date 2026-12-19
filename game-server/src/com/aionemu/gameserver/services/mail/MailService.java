@@ -69,6 +69,7 @@ public class MailService {
 			return;
 		}
 
+		sender.getHotspot().cancel();
 		Item senderItem = null;
 		int baseCost = letterType == LetterType.EXPRESS ? 500 : 10;
 		int costFactor = letterType == LetterType.EXPRESS ? 5 : 1;

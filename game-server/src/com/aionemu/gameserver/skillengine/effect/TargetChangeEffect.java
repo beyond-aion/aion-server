@@ -27,6 +27,7 @@ public class TargetChangeEffect extends EffectTemplate {
 					target = effect.getEffector();
 					break;
 			}
+			player.getController().cancelActionsOnTargetChange();
 			player.setTarget(target);
 		}
 	}

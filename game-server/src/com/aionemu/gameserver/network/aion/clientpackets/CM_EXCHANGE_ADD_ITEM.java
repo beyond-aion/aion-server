@@ -21,6 +21,7 @@ public class CM_EXCHANGE_ADD_ITEM extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
+		activePlayer.getHotspot().cancel();
 		ExchangeService.getInstance().addItem(activePlayer, itemObjId, itemCount);
 	}
 }
