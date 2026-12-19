@@ -78,6 +78,8 @@ public class Terrain {
 	}
 
 	public boolean collide(Ray ray, float targetX, float targetY, CollisionResults results) {
+		if (!(ray.getLimit() >= 0f))
+			return false;
 		float startX = ray.origin.x;
 		float startY = ray.origin.y;
 		float dx = targetX - startX;
@@ -162,7 +164,7 @@ public class Terrain {
 			return false;
 		if (results != null) {
 			Vector3f resultPoint = new Vector3f(contactPoint);
-			if (results.shouldInvalidateSlopingSurface() && getMaximumZDiff(p1or4, p2, p3) > HEIGHTMAP_UNIT_SIZE) // height diff >2m means >45° elevation
+			if (results.shouldInvalidateSlopingSurface() && isTooSteep(p1or4, p2, p3)) // >45° elevation
 				resultPoint.setZ(Float.NaN);
 			results.addCollision(new CollisionResult(resultPoint, distance,
 				results.shouldCollectSurfaceNormals() ? CollisionResult.upwardNormal(p1or4, p2, p3) : null));
@@ -226,16 +228,18 @@ public class Terrain {
 	 *         (so each point's material covers the cell south-east of it), or 0 if there's none.
 	 */
 	public int getTerrainMaterialAt(float x, float y) {
-		if (materials == null)
+		if (materials == null || !(x >= 0f && y >= 0f))
 			return 0;
 		int xIndex = (int) Math.floor(x / HEIGHTMAP_UNIT_SIZE);
 		int yIndex = (int) Math.floor(y / HEIGHTMAP_UNIT_SIZE);
-		if (xIndex < 0 || yIndex < 0 || xIndex >= materialsXSize || yIndex >= materialsYSize)
+		if (xIndex >= materialsXSize || yIndex >= materialsYSize)
 			return 0;
 		return Byte.toUnsignedInt(materials[yIndex + xIndex * materialsYSize]);
 	}
 
-	private float getMaximumZDiff(Vector3f v1, Vector3f v2, Vector3f v3) {
-		return Math.max(v1.z, Math.max(v2.z, v3.z)) - Math.min(v1.z, Math.min(v2.z, v3.z));
+	private boolean isTooSteep(Vector3f rightAngleVertex, Vector3f p2, Vector3f p3) {
+		float dz1 = p2.z - rightAngleVertex.z;
+		float dz2 = p3.z - rightAngleVertex.z;
+		return dz1 * dz1 + dz2 * dz2 > HEIGHTMAP_UNIT_SIZE * HEIGHTMAP_UNIT_SIZE;
 	}
 }

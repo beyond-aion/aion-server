@@ -50,7 +50,7 @@ public class Mesh {
 	 */
 	private BoundingVolume meshBound = new BoundingBox();
 
-	private BIHTree collisionTree = null;
+	private volatile BIHTree collisionTree = null;
 
 	private float[] vertices;
 	private IndexArray indices;
@@ -66,7 +66,7 @@ public class Mesh {
 	}
 
 	public int getVertexCount() {
-		return vertices.length;
+		return vertices.length / 3;
 	}
 
 	public void getTriangle(int index, Vector3f v1, Vector3f v2, Vector3f v3) {
@@ -89,7 +89,7 @@ public class Mesh {
 		indices.swap(i1, i2);
 	}
 
-	public void createCollisionData() {
+	public synchronized void createCollisionData() {
 		if (collisionTree != null || getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
 			return;
 		BIHTree tree = new BIHTree(this);
@@ -98,12 +98,14 @@ public class Mesh {
 	}
 
 	public int collideWith(Collidable other, Geometry geometry, CollisionResults results) {
-		if (collisionTree == null) {
+		BIHTree tree = collisionTree;
+		if (tree == null) {
 			if (getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
 				return BIHTree.collideLeaf(this, other, geometry, results);
 			createCollisionData();
+			tree = collisionTree;
 		}
-		return collisionTree.collideWith(other, geometry, results);
+		return tree.collideWith(other, geometry, results);
 	}
 
 	public void setVertices(FloatBuffer vertices) {

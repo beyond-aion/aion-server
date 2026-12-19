@@ -175,15 +175,11 @@ public class GeoService implements GameEngine {
 		double rad = Math.toRadians(directionAngle);
 		float x1 = (float) (Math.cos(rad) * maxDistance);
 		float y1 = (float) (Math.sin(rad) * maxDistance);
-		Vector3f startPos;
+		Vector3f startPos = creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
 		GeoMap map = geoMaps.get(creature.getWorldId());
-		if (creature instanceof Player player) {
-			startPos = calculateCurrentGeoPosition(player);
-			if (creature.isFlying())
-				return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), startPos.getX() + x1, startPos.getY() + y1,
-					startPos.getZ(), false, creature.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
-		} else
-			startPos = new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		if (creature.isFlying())
+			return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), startPos.getX() + x1, startPos.getY() + y1,
+				startPos.getZ(), false, creature.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
 		return map.findMovementCollision(startPos, startPos.getX() + x1, startPos.getY() + y1, creature.getInstanceId());
 	}
 
@@ -212,7 +208,7 @@ public class GeoService implements GameEngine {
 			return new Vector3f(approximatePos.getX(), approximatePos.getY(), approximatePos.getZ());
 		// client sends CM_MOVE in intervals when moving straight, so we search for possible collisions between lastPos and the server side position
 		return geoMaps.get(approximatePos.getMapId()).getClosestCollision(lastPos.getX(), lastPos.getY(), lastPos.getZ(), approximatePos.getX(),
-			approximatePos.getY(), approximatePos.getZ(), true, approximatePos.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(),
+			approximatePos.getY(), approximatePos.getZ(), !player.isFlying(), approximatePos.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(),
 			IgnoreProperties.ANY_RACE);
 	}
 

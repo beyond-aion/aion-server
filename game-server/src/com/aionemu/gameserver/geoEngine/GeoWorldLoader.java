@@ -121,7 +121,7 @@ public class GeoWorldLoader {
 		try (FileChannel roChannel = FileChannel.open(GEO_DIR.resolve("models.mesh"))) {
 			MappedByteBuffer geo = roChannel.map(FileChannel.MapMode.READ_ONLY, 0, roChannel.size());
 			while (geo.hasRemaining()) {
-				short nameLength = geo.getShort();
+				int nameLength = geo.getShort() & 0xFFFF;
 				byte[] nameByte = new byte[nameLength];
 				geo.get(nameByte);
 				String name = new String(nameByte);
@@ -148,9 +148,9 @@ public class GeoWorldLoader {
 
 					m.setMaterialId(geo.get());
 					m.setCollisionIntentions(geo.get());
-					intentions |= m.getCollisionIntentions();
 					if (GeoDataConfig.MODE == Mode.MATERIALS_ONLY && m.getMaterialId() == 0)
 						continue;
+					intentions |= m.getCollisionIntentions();
 					if (node.getName() == null && (m.getMaterialId() == 11 || DataManager.MATERIAL_DATA.getTemplate(m.getMaterialId()) != null))
 						node.setName(name);
 					node.attachChild(new Geometry(name, m));
@@ -165,7 +165,8 @@ public class GeoWorldLoader {
 						Node clone = node.clone();
 						if (clone.getName() != null)
 							clone.setName(n);
-						clone.getChild(name).setName(n);
+						for (Spatial child : clone.getChildren())
+							child.setName(n);
 						geoms.put(n, clone);
 					}
 				}

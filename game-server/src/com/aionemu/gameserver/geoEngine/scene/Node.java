@@ -431,14 +431,7 @@ public non-sealed class Node extends Spatial implements Cloneable {
 		}
 		Spatial[] copy = new Spatial[source.children.length];
 		for (int i = 0; i < copy.length; i++) {
-			Spatial spatial = source.children[i];
-			Spatial cloned;
-			if (spatial instanceof Geometry geom)
-				cloned = new Geometry(geom.getName(), geom.getMesh());
-			else if (spatial instanceof Node node)
-				cloned = node.clone();
-			else
-				throw new CloneNotSupportedException();
+			Spatial cloned = source.children[i].clone();
 			cloned.setParent(this);
 			copy[i] = cloned;
 		}

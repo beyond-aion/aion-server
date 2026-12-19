@@ -30,6 +30,9 @@ public class GeoMap extends Node {
 	private static final Logger log = LoggerFactory.getLogger(GeoMap.class);
 	public static final float COLLISION_CHECK_Z_OFFSET = 1;
 	private static final float COLLISION_BOUND_OFFSET = 0.5f;
+	private static final float MAX_GRAZING_BACKOFF_MULTIPLIER = 2f; // keep COLLISION_BOUND_OFFSET * this <= COLLISION_CHECK_Z_OFFSET (1 step)
+	private static final float MIN_MOVEMENT_EPSILON = 0.05f;
+	private static final float STEP_OVERLAP_EPSILON = 0.005f;
 	private static final int NODE_CHUNK_SIZE = 256;
 	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
 	public static final int NO_BREATHING_MATERIAL_ID = 10;
@@ -116,12 +119,13 @@ public class GeoMap extends Node {
 	 * Also returns {@link Float#NaN} if ignoreSlopingSurface is true and the surface angle is >45° (too steep to safely stand on).
 	 */
 	public float getZ(float x, float y, float zMax, float zMin, int instanceId, boolean ignoreSlopingSurface) {
-		if (zMax < zMin)
+		float limit = zMax - zMin;
+		if (!Float.isFinite(limit) || limit < 0f || !Float.isFinite(x) || !Float.isFinite(y))
 			return Float.NaN;
 		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
 		results.setInvalidateSlopingSurface(ignoreSlopingSurface);
 		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
-		r.setLimit(zMax - zMin);
+		r.setLimit(limit);
 		collideWith(r, results);
 		if (terrain != null)
 			terrain.collideAtOrigin(r, results);
@@ -134,12 +138,13 @@ public class GeoMap extends Node {
 	 *         there is none.
 	 */
 	public Vector3f getSurfaceNormal(float x, float y, float zMax, float zMin, int instanceId) {
-		if (zMax < zMin)
+		float limit = zMax - zMin;
+		if (!Float.isFinite(limit) || limit < 0f || !Float.isFinite(x) || !Float.isFinite(y))
 			return null;
 		CollisionResults results = new CollisionResults(CollisionIntention.PHYSICAL.getId(), instanceId);
 		results.setCollectSurfaceNormals(true);
 		Ray r = new Ray(new Vector3f(x, y, zMax), DOWN);
-		r.setLimit(zMax - zMin);
+		r.setLimit(limit);
 		collideWith(r, results);
 		if (terrain != null)
 			terrain.collideAtOrigin(r, results);
@@ -154,7 +159,7 @@ public class GeoMap extends Node {
 		if (closestCollision == null) {
 			Vector3f end = new Vector3f(targetX, targetY, targetZ);
 			if (atNearGroundZ) {
-				float geoZ = getZ(end.x, end.y, end.z + 1, end.z - 2, instanceId);
+				float geoZ = getZ(end.x, end.y, end.z + COLLISION_CHECK_Z_OFFSET, end.z - COLLISION_CHECK_Z_OFFSET * 2, instanceId);
 				if (!Float.isNaN(geoZ))
 					end.z = geoZ;
 			}
@@ -163,56 +168,126 @@ public class GeoMap extends Node {
 			return new Vector3f(x, y, z);
 		}
 		Vector3f contactPoint = closestCollision.getContactPoint();
-		applyCollisionCheckOffsets(contactPoint, origin, instanceId);
+		applyCollisionCheckOffsets(contactPoint, origin, instanceId, atNearGroundZ);
 		return contactPoint;
 	}
 
-	private void applyCollisionCheckOffsets(Vector3f pos, Vector3f direction, int instanceId) {
-		applyCollisionCheckOffsets(pos, direction, instanceId, false);
-	}
-
-	private void applyCollisionCheckOffsets(Vector3f pos, Vector3f direction, int instanceId, boolean allowNaN) {
+	private void applyCollisionCheckOffsets(Vector3f pos, Vector3f direction, int instanceId, boolean atNearGroundZ) {
 		if (direction != null) {
 			Vector3f dir = pos.subtract(direction).normalizeLocal();
 			pos.subtractLocal(dir.multLocal(COLLISION_BOUND_OFFSET)); // set contact point back for proper ground calculation
-			float geoZ = getZ(pos.x, pos.y, pos.z, pos.z - COLLISION_CHECK_Z_OFFSET * 3, instanceId);
-			if (allowNaN || !Float.isNaN(geoZ)) {
-				pos.z = geoZ;
-			} else {
-				pos.z -= COLLISION_CHECK_Z_OFFSET;
+			if (atNearGroundZ) {
+				float geoZ = getZ(pos.x, pos.y, pos.z, pos.z - COLLISION_CHECK_Z_OFFSET * 3, instanceId);
+				if (!Float.isNaN(geoZ)) {
+					pos.z = geoZ;
+					return;
+				}
 			}
-		} else {
-			pos.z -= COLLISION_CHECK_Z_OFFSET;
 		}
+		pos.z -= COLLISION_CHECK_Z_OFFSET;
 	}
 
 	public Vector3f findMovementCollision(Vector3f origin, float targetX, float targetY, int instanceId) {
-		// check if we have an obstacle 1m in target direction
-		origin.setZ(origin.getZ() + COLLISION_CHECK_Z_OFFSET);
 		float dx = targetX - origin.x;
 		float dy = targetY - origin.y;
-		float distSq = dx * dx + dy * dy;
-		float nextX = targetX;
-		float nextY = targetY;
-		if (distSq > COLLISION_CHECK_Z_OFFSET * COLLISION_CHECK_Z_OFFSET) {
-			float scale = COLLISION_CHECK_Z_OFFSET / (float) Math.sqrt(distSq);
-			nextX = origin.x + dx * scale;
-			nextY = origin.y + dy * scale;
-		}
-		if (origin.getX() != nextX || origin.getY() != nextY) {
-			CollisionResult closestCollision = getCollisions(origin, nextX, nextY, origin.getZ(), instanceId, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE).getClosestCollision();
-			if (closestCollision != null) { // obstacle found within 1m in target direction, return 0.5m offset position or origin of there's no ground
-				Vector3f targetPoint = closestCollision.getContactPoint();
-				applyCollisionCheckOffsets(targetPoint, origin, instanceId, true);
-				if (!Float.isNaN(targetPoint.getZ()))
-					return targetPoint;
-			} else { // no obstacle 1m in target direction, now check if there's ground to stand on
-				float geoZ = getZ(nextX, nextY, origin.getZ(), origin.getZ() - COLLISION_CHECK_Z_OFFSET * 2.5f, instanceId, true);
-				if (!Float.isNaN(geoZ)) // there is ground, so we set our origin to the 1m offset position and start over
-					return findMovementCollision(origin.set(nextX, nextY, geoZ), targetX, targetY, instanceId);
+		float totalDist = (float) Math.sqrt((double) dx * dx + (double) dy * dy);
+		if (!(totalDist > 0f) || !Float.isFinite(totalDist))
+			return origin;
+
+		float dirX = dx / totalDist;
+		float dirY = dy / totalDist;
+		Vector3f rayOrigin = new Vector3f();
+		Ray ray = new Ray(rayOrigin, new Vector3f(dirX, dirY, 0f));
+
+		float startX = origin.x;
+		float startY = origin.y;
+		float startZ = origin.z;
+		float prevX = startX;
+		float prevY = startY;
+		float prevZ = startZ;
+		float currX = startX;
+		float currY = startY;
+		float currZ = startZ;
+		float traveled = 0f;
+
+		while (traveled < totalDist) {
+			float remaining = totalDist - traveled;
+			float step = Math.min(COLLISION_CHECK_Z_OFFSET, remaining);
+			float nextTraveled = traveled + step;
+			boolean lastStep = nextTraveled >= totalDist;
+			float nextX = lastStep ? targetX : startX + dirX * nextTraveled;
+			float nextY = lastStep ? targetY : startY + dirY * nextTraveled;
+			float rayZ = currZ + COLLISION_CHECK_Z_OFFSET;
+
+			boolean reachesTarget = lastStep || remaining <= step + STEP_OVERLAP_EPSILON;
+			float rayLimit = reachesTarget ? remaining : step + STEP_OVERLAP_EPSILON;
+			float rayEndX = reachesTarget ? targetX : currX + dirX * rayLimit;
+			float rayEndY = reachesTarget ? targetY : currY + dirY * rayLimit;
+
+			rayOrigin.set(currX, currY, rayZ);
+			ray.setLimit(rayLimit);
+			CollisionResult closestCollision = getHorizontalMovementCollision(ray, rayEndX, rayEndY, instanceId);
+			if (closestCollision != null) {
+				float backoff = computeGrazingBackoff(dirX, dirY, closestCollision);
+				float stopDist = traveled + closestCollision.getDistance() - backoff;
+				if (stopDist <= MIN_MOVEMENT_EPSILON)
+					return origin.set(startX, startY, startZ);
+
+				float backX = startX + dirX * stopDist;
+				float backY = startY + dirY * stopDist;
+				float refZ = currZ;
+				if (stopDist < traveled) {
+					// backoff <= 1.0m guarantees stopDist stays inside [traveled - 1.0m, traveled]
+					float alpha = Math.clamp((stopDist - (traveled - COLLISION_CHECK_Z_OFFSET)) / COLLISION_CHECK_Z_OFFSET, 0f, 1f);
+					refZ = prevZ + (currZ - prevZ) * alpha;
+				}
+				float zMax = refZ + COLLISION_CHECK_Z_OFFSET;
+				float geoZ = getZ(backX, backY, zMax, zMax - COLLISION_CHECK_Z_OFFSET * 2.5f, instanceId, true);
+				if (!Float.isNaN(geoZ))
+					return origin.set(backX, backY, geoZ);
+
+				if (stopDist < traveled)
+					return origin.set(prevX, prevY, prevZ);
+				return origin.set(currX, currY, currZ);
 			}
+
+			float geoZ = getZ(nextX, nextY, rayZ, rayZ - COLLISION_CHECK_Z_OFFSET * 2.5f, instanceId, true);
+			if (Float.isNaN(geoZ))
+				return origin.set(currX, currY, currZ);
+
+			prevX = currX;
+			prevY = currY;
+			prevZ = currZ;
+			currX = nextX;
+			currY = nextY;
+			currZ = geoZ;
+			if (lastStep)
+				break;
+			traveled = nextTraveled;
 		}
-		return origin.setZ(origin.getZ() - COLLISION_CHECK_Z_OFFSET);
+		return origin.set(currX, currY, currZ);
+	}
+
+	private CollisionResult getHorizontalMovementCollision(Ray r, float targetX, float targetY, int instanceId) {
+		CollisionResults results = new CollisionResults(CollisionIntention.DEFAULT_COLLISIONS.getId(), instanceId, IgnoreProperties.ANY_RACE);
+		results.setCollectSurfaceNormals(true);
+		if (terrain != null)
+			terrain.collide(r, targetX, targetY, results);
+		collideWith(r, results);
+		return results.getClosestCollision();
+	}
+
+	private static float computeGrazingBackoff(float dirX, float dirY, CollisionResult collision) {
+		Vector3f normal = collision.getSurfaceNormal();
+		if (normal == null)
+			return COLLISION_BOUND_OFFSET;
+		float horizLenSq = normal.x * normal.x + normal.y * normal.y;
+		if (horizLenSq < 0.0001f)
+			return COLLISION_BOUND_OFFSET;
+		// Project normal onto XY so sloped walls/cliffs scale by horizontal approach angle, not vertical tilt
+		float sinAngle = Math.abs(dirX * normal.x + dirY * normal.y) / (float) Math.sqrt(horizLenSq);
+		float clampedSin = Math.clamp(sinAngle, 1f / MAX_GRAZING_BACKOFF_MULTIPLIER, 1f);
+		return COLLISION_BOUND_OFFSET / clampedSin;
 	}
 
 	public CollisionResults getCollisions(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, byte intentions, IgnoreProperties ignoreProperties) {
@@ -221,12 +296,13 @@ public class GeoMap extends Node {
 
 	public CollisionResults getCollisions(Vector3f origin, float targetX, float targetY, float targetZ, int instanceId, byte intentions, IgnoreProperties ignoreProperties) {
 		CollisionResults results = new CollisionResults(intentions, instanceId, ignoreProperties);
-		Vector3f target = new Vector3f(targetX, targetY, targetZ);
-		float limit = origin.distance(target);
-		target.subtractLocal(origin).normalizeLocal(); // convert to direction vector
-		Ray r = new Ray(origin, target);
+		Vector3f direction = new Vector3f(targetX, targetY, targetZ).subtractLocal(origin);
+		float limit = direction.length();
+		if (!Float.isFinite(limit) || limit <= 0f)
+			return results;
+		Ray r = new Ray(origin, direction.divideLocal(limit));
 		r.setLimit(limit);
-		if (terrain != null) {
+		if (terrain != null && (intentions & CollisionIntention.PHYSICAL.getId()) != 0) {
 			terrain.collide(r, targetX, targetY, results);
 		}
 		collideWith(r, results);
@@ -236,12 +312,13 @@ public class GeoMap extends Node {
 	public boolean hasCollision(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, byte intentions,
 		IgnoreProperties ignoreProperties) {
 		Vector3f origin = new Vector3f(x, y, z);
-		Vector3f target = new Vector3f(targetX, targetY, targetZ);
-		float limit = origin.distance(target);
-		target.subtractLocal(origin).normalizeLocal(); // convert to direction vector
-		Ray r = new Ray(origin, target);
+		Vector3f direction = new Vector3f(targetX, targetY, targetZ).subtractLocal(origin);
+		float limit = direction.length();
+		if (!Float.isFinite(limit) || limit <= 0f)
+			return false;
+		Ray r = new Ray(origin, direction.divideLocal(limit));
 		r.setLimit(limit);
-		if (terrain != null && terrain.collide(r, targetX, targetY, null))
+		if (terrain != null && (intentions & CollisionIntention.PHYSICAL.getId()) != 0 && terrain.collide(r, targetX, targetY, null))
 			return true;
 		CollisionResults results = new CollisionResults(intentions, instanceId, true, ignoreProperties);
 		return collideWith(r, results) != 0;
@@ -417,7 +494,7 @@ public class GeoMap extends Node {
 		Vector3f origin = new Vector3f(x, y, z);
 		Vector3f direction = new Vector3f(targetX, targetY, targetZ).subtractLocal(origin);
 		float distance = direction.length();
-		if (distance < MIN_PASS_BY_DISTANCE)
+		if (!Float.isFinite(distance) || distance < MIN_PASS_BY_DISTANCE)
 			return null;
 		Ray ray = new Ray(origin, direction.divideLocal(distance));
 		ray.setLimit(distance);

@@ -30,7 +30,7 @@ public final class ShieldNode extends DespawnableNode {
 		if (loc != null) {
 			if (!loc.isUnderShield())
 				return 0;
-			if (ignoreProperties != null) {
+			if (ignoreProperties != null && ignoreProperties.getRace() != null) {
 				if (loc.getRace() != SiegeRace.BALAUR && ignoreProperties.getRace().getRaceId() == loc.getRace().getRaceId())
 					return 0;
 				if (loc.getRace() == SiegeRace.BALAUR && ignoreProperties.getRace() == IgnoreProperties.BALAUR.getRace())

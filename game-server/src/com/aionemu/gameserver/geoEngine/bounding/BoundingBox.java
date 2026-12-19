@@ -160,9 +160,9 @@ public class BoundingBox extends BoundingVolume {
 		centerY = (minY + maxY) * 0.5f;
 		centerZ = (minZ + maxZ) * 0.5f;
 
-		xExtent = maxX - centerX;
-		yExtent = maxY - centerY;
-		zExtent = maxZ - centerZ;
+		xExtent = enclosingExtent(centerX, minX, maxX);
+		yExtent = enclosingExtent(centerY, minY, maxY);
+		zExtent = enclosingExtent(centerZ, minZ, maxZ);
 	}
 
 	/**
@@ -211,7 +211,7 @@ public class BoundingBox extends BoundingVolume {
 				high = boxCenterX + boxX;
 			}
 			centerX = (low + high) / 2;
-			xExtent = high - centerX;
+			xExtent = enclosingExtent(centerX, low, high);
 		}
 
 		if (yExtent == Float.POSITIVE_INFINITY || boxY == Float.POSITIVE_INFINITY) {
@@ -227,7 +227,7 @@ public class BoundingBox extends BoundingVolume {
 				high = boxCenterY + boxY;
 			}
 			centerY = (low + high) / 2;
-			yExtent = high - centerY;
+			yExtent = enclosingExtent(centerY, low, high);
 		}
 
 		if (zExtent == Float.POSITIVE_INFINITY || boxZ == Float.POSITIVE_INFINITY) {
@@ -243,7 +243,7 @@ public class BoundingBox extends BoundingVolume {
 				high = boxCenterZ + boxZ;
 			}
 			centerZ = (low + high) / 2;
-			zExtent = high - centerZ;
+			zExtent = enclosingExtent(centerZ, low, high);
 		}
 
 		return this;
@@ -387,32 +387,74 @@ public class BoundingBox extends BoundingVolume {
 	 * @see com.aionemu.gameserver.geoEngine.bounding.BoundingVolume#intersectsWhere(Ray)
 	 */
 	private int collideWithRay(Ray ray, CollisionResults results) {
-		TempVars vars = TempVars.get();
-		Vector3f diff = vars.vect1.set(ray.origin.x - centerX, ray.origin.y - centerY, ray.origin.z - centerZ);
-		Vector3f direction = vars.vect2.set(ray.direction);
+		float limit = ray.getLimit();
+		if (!(limit >= 0f))
+			return 0;
+		float tNear = Float.NEGATIVE_INFINITY;
+		float tFar = Float.POSITIVE_INFINITY;
 
-		float[] t = vars.fWdU; // use one of the TempVars arrays
-		t[0] = 0;
-		t[1] = ray.getLimit();
-		int collisions = 0;
-
-		float saveT0 = t[0], saveT1 = t[1];
-		boolean notEntirelyClipped = clip(+direction.x, -diff.x - xExtent, t) && clip(-direction.x, +diff.x - xExtent, t)
-			&& clip(+direction.y, -diff.y - yExtent, t) && clip(-direction.y, +diff.y - yExtent, t) && clip(+direction.z, -diff.z - zExtent, t)
-			&& clip(-direction.z, +diff.z - zExtent, t);
-
-		if (notEntirelyClipped && (t[0] != saveT0 || t[1] != saveT1)) {
-			Vector3f contactPoint1 = new Vector3f(ray.direction).multLocal(t[0]).addLocal(ray.origin);
-			results.addCollision(new CollisionResult(contactPoint1, t[0]));
-			collisions++;
-			if (t[1] > t[0]) {
-				Vector3f contactPoint2 = new Vector3f(ray.direction).multLocal(t[1]).addLocal(ray.origin);
-				results.addCollision(new CollisionResult(contactPoint2, t[1]));
-				collisions++;
-			}
+		float ox = ray.origin.x, dx = ray.direction.x;
+		float minX = centerX - xExtent, maxX = centerX + xExtent;
+		if (dx == 0f) {
+			if (!(ox >= minX && ox <= maxX))
+				return 0;
+		} else {
+			float t1 = dx > 0f ? (minX - ox) / dx : (maxX - ox) / dx;
+			float t2 = dx > 0f ? (maxX - ox) / dx : (minX - ox) / dx;
+			if (!(t1 <= tFar && t2 >= tNear))
+				return 0;
+			if (t1 > tNear)
+				tNear = t1;
+			if (t2 < tFar)
+				tFar = t2;
 		}
-		vars.release();
-		return collisions;
+
+		float oy = ray.origin.y, dy = ray.direction.y;
+		float minY = centerY - yExtent, maxY = centerY + yExtent;
+		if (dy == 0f) {
+			if (!(oy >= minY && oy <= maxY))
+				return 0;
+		} else {
+			float t1 = dy > 0f ? (minY - oy) / dy : (maxY - oy) / dy;
+			float t2 = dy > 0f ? (maxY - oy) / dy : (minY - oy) / dy;
+			if (!(t1 <= tFar && t2 >= tNear))
+				return 0;
+			if (t1 > tNear)
+				tNear = t1;
+			if (t2 < tFar)
+				tFar = t2;
+		}
+
+		float oz = ray.origin.z, dz = ray.direction.z;
+		float minZ = centerZ - zExtent, maxZ = centerZ + zExtent;
+		if (dz == 0f) {
+			if (!(oz >= minZ && oz <= maxZ))
+				return 0;
+		} else {
+			float t1 = dz > 0f ? (minZ - oz) / dz : (maxZ - oz) / dz;
+			float t2 = dz > 0f ? (maxZ - oz) / dz : (minZ - oz) / dz;
+			if (!(t1 <= tFar && t2 >= tNear))
+				return 0;
+			if (t1 > tNear)
+				tNear = t1;
+			if (t2 < tFar)
+				tFar = t2;
+		}
+
+		int hits = 0;
+		if (tNear >= 0f && tNear <= limit && Float.isFinite(tNear)) {
+			float d = tNear == 0f ? 0f : tNear;
+			results.addCollision(new CollisionResult(new Vector3f(ray.direction).multLocal(d).addLocal(ray.origin), d));
+			hits++;
+			if (results.isOnlyFirst())
+				return 1;
+		}
+		if (tFar > tNear && tFar >= 0f && tFar <= limit && Float.isFinite(tFar)) {
+			float d = tFar == 0f ? 0f : tFar;
+			results.addCollision(new CollisionResult(new Vector3f(ray.direction).multLocal(d).addLocal(ray.origin), d));
+			hits++;
+		}
+		return hits;
 	}
 
 	@Override
@@ -469,38 +511,6 @@ public class BoundingBox extends BoundingVolume {
 
 		vars.release();
 		return (float) Math.sqrt(sqrDistance);
-	}
-
-	/**
-	 * <code>clip</code> determines if a line segment intersects the current test plane.
-	 * 
-	 * @param denom
-	 *          the denominator of the line segment.
-	 * @param numer
-	 *          the numerator of the line segment.
-	 * @param t
-	 *          test values of the plane.
-	 * @return true if the line segment intersects the plane, false otherwise.
-	 */
-	private boolean clip(float denom, float numer, float[] t) {
-		// Return value is 'true' if line segment intersects the current test
-		// plane. Otherwise 'false' is returned in which case the line segment
-		// is entirely clipped.
-		if (denom > 0.0f) {
-			if (numer > denom * t[1])
-				return false;
-			if (numer > denom * t[0])
-				t[0] = numer / denom;
-			return true;
-		} else if (denom < 0.0f) {
-			if (numer > denom * t[0])
-				return false;
-			if (numer > denom * t[1])
-				t[1] = numer / denom;
-			return true;
-		} else {
-			return numer <= 0.0;
-		}
 	}
 
 	/**
@@ -571,9 +581,18 @@ public class BoundingBox extends BoundingVolume {
 		centerX = (max.x + min.x) * 0.5f;
 		centerY = (max.y + min.y) * 0.5f;
 		centerZ = (max.z + min.z) * 0.5f;
-		xExtent = Math.abs(max.x - centerX);
-		yExtent = Math.abs(max.y - centerY);
-		zExtent = Math.abs(max.z - centerZ);
+		xExtent = enclosingExtent(centerX, min.x, max.x);
+		yExtent = enclosingExtent(centerY, min.y, max.y);
+		zExtent = enclosingExtent(centerZ, min.z, max.z);
+	}
+
+	private static float enclosingExtent(float center, float min, float max) {
+		float lo = Math.min(min, max);
+		float hi = Math.max(min, max);
+		float extent = Math.max(hi - center, center - lo);
+		if (center - extent > lo || center + extent < hi)
+			extent = Math.nextUp(extent);
+		return extent;
 	}
 
 	@Override

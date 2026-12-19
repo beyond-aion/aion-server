@@ -99,17 +99,11 @@ public class CollisionResult implements Comparable<CollisionResult> {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (!(obj instanceof CollisionResult)) {
-			return false;
-		}
-		if (this == obj) {
+		if (this == obj)
 			return true;
-		}
-
-		if (distance != ((CollisionResult) obj).distance || !contactPoint.equals(((CollisionResult) obj).contactPoint)) {
+		if (!(obj instanceof CollisionResult other))
 			return false;
-		}
-		return Objects.equals(geometry.getName(), ((CollisionResult) obj).getGeometry().getName());
+		return Float.compare(distance, other.distance) == 0 && Objects.equals(contactPoint, other.contactPoint) && Objects.equals(geometry, other.geometry);
 	}
 
 	@Override
