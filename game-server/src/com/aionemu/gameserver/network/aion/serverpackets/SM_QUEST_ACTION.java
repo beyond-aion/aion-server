@@ -21,6 +21,8 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	private int status;
 	private int progress;
 	private int branch;
+	// ABANDON
+	private AbandonReason abandonReason;
 	// ADD
 	private boolean selectInJournal;
 	// TIMER
@@ -52,7 +54,13 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	}
 
 	public static SM_QUEST_ACTION abandon(int questId) {
-		return new SM_QUEST_ACTION(ActionType.ABANDON, questId);
+		return abandon(questId, AbandonReason.GIVEN_UP);
+	}
+
+	public static SM_QUEST_ACTION abandon(int questId, AbandonReason reason) {
+		SM_QUEST_ACTION packet = new SM_QUEST_ACTION(ActionType.ABANDON, questId);
+		packet.abandonReason = reason;
+		return packet;
 	}
 
 	/**
@@ -140,7 +148,7 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 				writeH(branch);
 				break;
 			case ABANDON:
-				writeD(0); // reason, 0 for giving up
+				writeD(abandonReason.id);
 				break;
 			case TIMER:
 				writeD(timerSeconds); // 0 removes the timer
@@ -153,6 +161,24 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 			case NPC_FACTION_QUEST:
 				writeD(npcFactionAction);
 				break;
+		}
+	}
+
+	/**
+	 * Why a quest left the journal. The client reports a quest its script took away differently from the other cases.
+	 */
+	public enum AbandonReason {
+		/** The player gave up the quest, left the quest's faction or lost the item that gave the quest */
+		GIVEN_UP(0),
+		/** The quest took itself away, for example when the player lost a bet */
+		REMOVED_BY_QUEST(1),
+		/** The player gave up the expert or master status of the quest's craft */
+		CRAFT_STATUS_RELINQUISHED(2);
+
+		private final int id;
+
+		AbandonReason(int id) {
+			this.id = id;
 		}
 	}
 

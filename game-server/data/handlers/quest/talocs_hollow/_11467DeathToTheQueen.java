@@ -3,6 +3,7 @@ package quest.talocs_hollow;
 import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -99,7 +100,7 @@ public class _11467DeathToTheQueen extends AbstractQuestHandler {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			QuestService.abandonQuest(player, questId);
+			QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 			return true;
 		}
 		return false;
@@ -110,7 +111,7 @@ public class _11467DeathToTheQueen extends AbstractQuestHandler {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			QuestService.abandonQuest(player, questId);
+			QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 		}
 		return false;
 	}

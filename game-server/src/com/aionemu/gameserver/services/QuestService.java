@@ -40,6 +40,7 @@ import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS.Status;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
@@ -906,11 +907,15 @@ public final class QuestService {
 	}
 
 	public static boolean abandonQuest(Player player, int questId) {
+		return abandonQuest(player, questId, AbandonReason.GIVEN_UP);
+	}
+
+	/**
+	 * Takes the quest out of the player's journal. Whether the player may give it up is checked by the caller.
+	 */
+	public static boolean abandonQuest(Player player, int questId, AbandonReason reason) {
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 		if (template == null)
-			return false;
-
-		if (template.isCannotGiveup())
 			return false;
 
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
@@ -938,7 +943,7 @@ public final class QuestService {
 		questTimerEnd(new QuestEnv(null, player, questId));
 		player.getController().getQuestTimers().cancelInvisible(questId);
 
-		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.abandon(qs.getQuestId()));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.abandon(qs.getQuestId(), reason));
 		player.getController().updateNearbyQuests();
 		return true;
 	}

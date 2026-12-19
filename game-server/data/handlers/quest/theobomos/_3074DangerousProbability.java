@@ -4,6 +4,7 @@ import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -103,7 +104,7 @@ public class _3074DangerousProbability extends AbstractQuestHandler {
 					}
 					return closeDialogWindow(env);
 				} else {
-					QuestService.abandonQuest(player, questId);
+					QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 				}
 			}
 		}

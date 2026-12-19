@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -72,7 +73,7 @@ public class FountainRewards extends AbstractTemplateQuestHandler {
 					if (QuestService.collectItemCheck(env, true))
 						return sendQuestEndDialog(env);
 				} else {
-					return QuestService.abandonQuest(player, questId);
+					return QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 				}
 			}
 		}

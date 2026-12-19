@@ -28,6 +28,7 @@ class QuestActionPacketTest {
 		quest.chooseReward(1);
 		assertBody(SM_QUEST_ACTION.update(quest), "02 34120000 0300 10325489 0200");
 		assertBody(SM_QUEST_ACTION.abandon(quest.getQuestId()), "03 34120000 00000000");
+		assertBody(SM_QUEST_ACTION.abandon(quest.getQuestId(), SM_QUEST_ACTION.AbandonReason.REMOVED_BY_QUEST), "03 34120000 01000000");
 	}
 
 	@Test
