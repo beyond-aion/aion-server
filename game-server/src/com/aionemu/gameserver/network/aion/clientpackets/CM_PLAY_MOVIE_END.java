@@ -11,7 +11,8 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
 /**
- * Returns data sent in {@link com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE} after the cutscene has finished or is skipped.
+ * Returns data sent in {@link com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE} after the cutscene has finished or is skipped,
+ * or at once if the client did not show it because another one was playing.
  * 
  * @author MrPoke
  */
@@ -22,7 +23,8 @@ public class CM_PLAY_MOVIE_END extends AionClientPacket {
 	private int questId;
 	private int movieId;
 	@SuppressWarnings({ "unused", "FieldCanBeLocal" })
-	private boolean canSkip;
+	private byte shareMode;
+	private boolean notShown;
 
 	@Override
 	protected void readImpl() {
@@ -30,8 +32,8 @@ public class CM_PLAY_MOVIE_END extends AionClientPacket {
 		targetObjectId = readD();
 		questId = readD();
 		movieId = readD();
-		readC(); // unknown
-		canSkip = readC() == 0;
+		shareMode = readC(); // SM_PLAY_MOVIE.ShareMode, as the server sent it
+		notShown = readC() == 1; // the client was still playing another cutscene
 	}
 
 	@Override
@@ -44,7 +46,8 @@ public class CM_PLAY_MOVIE_END extends AionClientPacket {
 				AuditLogger.log(player, "sent " + getPacketName() + " for cutscene " + movieId + " that wasn't sent by the server");
 			return;
 		}
-		player.unsetCustomState(CustomPlayerState.WATCHING_CUTSCENE);
+		if (!notShown) // otherwise it belongs to the cutscene that still plays
+			player.unsetCustomState(CustomPlayerState.WATCHING_CUTSCENE);
 		VisibleObject target = player.isTargeting(targetObjectId) ? player.getTarget() : null;
 		QuestEngine.getInstance().onMovieEnd(new QuestEnv(target, player, questId), movieId);
 		player.getPosition().getWorldMapInstance().getInstanceHandler().onPlayMovieEnd(player, movieId);
