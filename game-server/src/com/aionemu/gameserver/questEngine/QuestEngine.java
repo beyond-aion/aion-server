@@ -21,6 +21,7 @@ import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_COMPLETED_LIST;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_REPEAT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
@@ -958,17 +959,21 @@ public class QuestEngine implements GameEngine {
 		messageTask = CronService.getInstance().schedule(() -> {
 			World.getInstance().forEachPlayer(player -> {
 				boolean daily = false, weekly = false;
+				List<Integer> resetQuestIds = new ArrayList<>();
 				for (QuestState qs : player.getQuestStateList().getCompletedQuests()) {
 					if (qs.isStartable()) {
 						QuestTemplate template = DataManager.QUEST_DATA.getQuestById(qs.getQuestId());
-						if (!daily && template.isDaily())
+						if (template.isDaily())
 							daily = true;
-						else if (!weekly && template.isWeekly())
+						else if (template.isWeekly())
 							weekly = true;
-						if (daily && weekly)
-							break;
+						else
+							continue;
+						resetQuestIds.add(qs.getQuestId());
 					}
 				}
+				if (!resetQuestIds.isEmpty())
+					PacketSendUtility.sendPacket(player, new SM_QUEST_REPEAT(resetQuestIds));
 				if (daily)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_QUEST_LIMIT_RESET_DAILY());
 				if (weekly)

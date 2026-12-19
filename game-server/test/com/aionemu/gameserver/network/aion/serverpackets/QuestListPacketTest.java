@@ -40,6 +40,11 @@ class QuestListPacketTest {
 		assertBody(new SM_NEARBY_QUESTS(2, false, quests), "02 0200 34120000 78560200");
 	}
 
+	@Test
+	void writesQuestsWhoseRepeatLimitWasReset() {
+		assertBody(new SM_QUEST_REPEAT(List.of(0x1234, 0x5678)), "0200 34120000 78560000");
+	}
+
 	private static void assertBody(AionServerPacket packet, String expected) {
 		ByteBuf buffer = Unpooled.buffer();
 		try {

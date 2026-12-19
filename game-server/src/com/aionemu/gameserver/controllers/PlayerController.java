@@ -35,7 +35,6 @@ import com.aionemu.gameserver.model.gameobjects.state.FlyState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.summons.UnsummonType;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 import com.aionemu.gameserver.model.templates.item.actions.RideAction;
@@ -221,19 +220,6 @@ public class PlayerController extends CreatureController<Player> {
 				nearbyQuestList.put(questId, QuestService.getLevelRequirementDiff(questId, getOwner().getCommonData().getLevel()));
 		}
 		PacketSendUtility.sendPacket(getOwner(), new SM_NEARBY_QUESTS(nearbyQuestList));
-	}
-
-	public void updateRepeatableQuests() {
-		List<Integer> reapeatQuestList = new ArrayList<>();
-		for (int questId : getOwner().getPosition().getMapRegion().getParent().getQuestIds()) {
-			QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
-			if (!template.isTimeBased())
-				continue;
-			if (QuestService.checkStartConditions(getOwner(), questId, false))
-				reapeatQuestList.add(questId);
-		}
-		if (reapeatQuestList.size() > 0)
-			PacketSendUtility.sendPacket(getOwner(), new SM_QUEST_REPEAT(reapeatQuestList));
 	}
 
 	@Override
