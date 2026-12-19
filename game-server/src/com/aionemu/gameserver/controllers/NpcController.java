@@ -284,8 +284,8 @@ public class NpcController extends CreatureController<Npc> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (getOwner().isDead())
 			return;
 		final Creature actingCreature;
@@ -296,7 +296,7 @@ public class NpcController extends CreatureController<Npc> {
 		else
 			actingCreature = attacker.getMaster();
 
-		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
 		Npc npc = getOwner();
 		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker);

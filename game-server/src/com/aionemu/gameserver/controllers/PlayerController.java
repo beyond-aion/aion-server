@@ -488,10 +488,6 @@ public class PlayerController extends CreatureController<Player> {
 			}
 		}
 
-		if (target instanceof Npc) {
-			QuestEngine.getInstance().onAttack(new QuestEnv(target, getOwner(), 0));
-		}
-
 		int attackSpeed = gameStats.getAttackSpeed().getCurrent();
 
 		long now = System.currentTimeMillis();
@@ -509,8 +505,8 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (getOwner().isDead())
 			return;
 
@@ -518,8 +514,8 @@ public class PlayerController extends CreatureController<Player> {
 		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !getOwner().isEnemy(attacker))
 			return;
 
-		cancelUseItem();
-		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		// item use is cancelled by lost HP or MP (PlayerLifeStats), not by misses or hits a shield absorbed
+		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
 		if (attacker instanceof Npc) {
 			ShoutEventHandler.onAttack((NpcAI) attacker.getAi(), getOwner());

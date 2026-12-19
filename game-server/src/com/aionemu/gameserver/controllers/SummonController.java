@@ -101,15 +101,15 @@ public class SummonController extends CreatureController<Summon> {
 	}
 
 	@Override
-	public void onAttack(Creature creature, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG log, AttackStatus attackStatus,
-		HopType hopType) {
+	protected void onAttack(Creature creature, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG log, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (getOwner().isDead())
 			return;
 
 		if (getOwner().isReleaseUncancelable())
 			return;
 
-		super.onAttack(creature, effect, type, damage, notifyAttack, log, attackStatus, hopType);
+		super.onAttack(creature, effect, type, damage, notifyAttack, log, attackStatus, hopType, criticalProcEffect, criticalHit);
 		PacketSendUtility.sendPacket(getOwner().getMaster(), new SM_SUMMON_UPDATE(getOwner()));
 	}
 
