@@ -187,6 +187,10 @@ public class TeleportService {
 		}
 	}
 
+	/**
+	 * Moves the player 600 ms after a completed hotspot cast. Unlike retail, which moves even a player who died in the meantime, death cancels the
+	 * move. The fee and the cooldown stay spent, as on retail.
+	 */
 	static void scheduleHotspotTeleport(Player player, HotspotTemplate hotspot) {
 		player.unblockQuitting();
 		scheduleTeleport(new SpawnTask(player, hotspot.getWorldId(), player.getInstanceId(), hotspot.getX(), hotspot.getY(), hotspot.getZ(),
