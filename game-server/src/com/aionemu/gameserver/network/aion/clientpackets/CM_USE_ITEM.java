@@ -75,8 +75,8 @@ public class CM_USE_ITEM extends AionClientPacket {
 		List<AbstractItemAction> itemActions = item.getItemTemplate().getActions() == null ? Collections.emptyList()
 			: item.getItemTemplate().getActions().getItemActions();
 
-		// QuestStartAction opens the quest dialog itself (after the casting delay), quest handlers must not open it a second time
-		HandlerResult result = itemActions.stream().anyMatch(a -> a instanceof QuestStartAction) ? HandlerResult.UNKNOWN
+		// QuestStartAction and QuestUseAction notify the quest themselves (after the casting delay), so it must not fire here as well
+		HandlerResult result = itemActions.stream().anyMatch(a -> a instanceof QuestStartAction || a instanceof QuestUseAction) ? HandlerResult.UNKNOWN
 			: QuestEngine.getInstance().onItemUseEvent(new QuestEnv(null, player, 0), item);
 
 		if (itemActions.isEmpty() && result != HandlerResult.SUCCESS) {

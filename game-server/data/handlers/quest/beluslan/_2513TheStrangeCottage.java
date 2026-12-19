@@ -53,7 +53,7 @@ public class _2513TheStrangeCottage extends AbstractQuestHandler {
 						return false;
 					case SETPRO1:
 						if (var == 0) {
-							qs.setRewardGroup(0);
+							qs.chooseReward(0);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							return closeDialogWindow(env);
@@ -69,7 +69,7 @@ public class _2513TheStrangeCottage extends AbstractQuestHandler {
 						return false;
 					case SETPRO2:
 						if (var == 0) {
-							qs.setRewardGroup(1);
+							qs.chooseReward(1);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							return closeDialogWindow(env);
@@ -85,7 +85,7 @@ public class _2513TheStrangeCottage extends AbstractQuestHandler {
 						return false;
 					case SETPRO3:
 						if (var == 0) {
-							qs.setRewardGroup(2);
+							qs.chooseReward(2);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							return closeDialogWindow(env);

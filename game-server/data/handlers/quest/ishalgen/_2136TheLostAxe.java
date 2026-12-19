@@ -81,7 +81,7 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						removeQuestItem(env, 182203130, 1);
-						qs.setRewardGroup(1);
+						qs.chooseReward(1);
 						return sendQuestDialog(env, 6);
 					}
 					return false;
@@ -90,7 +90,7 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						removeQuestItem(env, 182203130, 1);
-						qs.setRewardGroup(0);
+						qs.chooseReward(0);
 						return sendQuestDialog(env, 5);
 					}
 			}

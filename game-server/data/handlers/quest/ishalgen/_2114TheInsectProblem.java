@@ -88,7 +88,7 @@ public class _2114TheInsectProblem extends AbstractQuestHandler {
 					updateQuestStatus(env);
 					return true;
 				} else if (var == 10) {
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);
@@ -101,7 +101,7 @@ public class _2114TheInsectProblem extends AbstractQuestHandler {
 					updateQuestStatus(env);
 					return true;
 				} else if (var == 20) {
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);

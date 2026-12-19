@@ -84,9 +84,9 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 798096)
-				qs.setRewardGroup(0);
+				qs.chooseReward(0);
 			else if (targetId == 279005)
-				qs.setRewardGroup(1);
+				qs.chooseReward(1);
 			else
 				return false;
 			return sendQuestEndDialog(env);

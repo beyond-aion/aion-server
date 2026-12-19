@@ -19,7 +19,6 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
 import com.aionemu.gameserver.model.templates.rewards.RewardEntryItem;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.item.ItemService;
@@ -116,11 +115,11 @@ public class WebRewardService {
 				if (qs.getStatus() != QuestStatus.REWARD) { // class selection is complete at this point
 					if (qs.getStatus() == QuestStatus.COMPLETE) { // if player switched back to a starting class (GM command or DB change)
 						qs.setStatus(QuestStatus.START);
-						PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.ADD, qs));
+						PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.add(qs));
 					}
 					if (qs.getQuestVars().getQuestVars() != questVar)
 						qs.setQuestVar(questVar);
-					PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+					PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 				}
 				VisibleObject questNpc = player.getKnownList().findObject(o -> o.get() instanceof Npc npc && npc.getNpcId() == questNpcId);
 				if (questNpc == null || PositionUtil.getDistance(player, questNpc) >= 20)

@@ -48,7 +48,7 @@ public class _1122DeliveringPernossRobe extends AbstractQuestHandler {
 						itemCount = player.getInventory().getItemCountByItemId(182200218);
 						if (itemCount > 0) {
 							qs.setQuestVar(1);
-							qs.setRewardGroup(0);
+							qs.chooseReward(0);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							removeQuestItem(env, 182200218, 1);
@@ -61,7 +61,7 @@ public class _1122DeliveringPernossRobe extends AbstractQuestHandler {
 						itemCount = player.getInventory().getItemCountByItemId(182200219);
 						if (itemCount > 0) {
 							qs.setQuestVar(2);
-							qs.setRewardGroup(1);
+							qs.chooseReward(1);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							removeQuestItem(env, 182200219, 1);
@@ -73,7 +73,7 @@ public class _1122DeliveringPernossRobe extends AbstractQuestHandler {
 						itemCount = player.getInventory().getItemCountByItemId(182200220);
 						if (itemCount > 0) {
 							qs.setQuestVar(3);
-							qs.setRewardGroup(2);
+							qs.chooseReward(2);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							removeQuestItem(env, 182200220, 1);

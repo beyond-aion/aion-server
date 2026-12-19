@@ -7,7 +7,7 @@ import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.*;
-import java.util.concurrent.Future;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -40,7 +40,7 @@ import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_LOOT_STATUS.Status;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
@@ -49,6 +49,7 @@ import com.aionemu.gameserver.questEngine.handlers.models.XMLQuest;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.questEngine.model.QuestTimers;
 import com.aionemu.gameserver.services.abyss.AbyssPointsService;
 import com.aionemu.gameserver.services.abyss.GloryPointsService;
 import com.aionemu.gameserver.services.drop.DropRegistrationService;
@@ -58,7 +59,6 @@ import com.aionemu.gameserver.services.reward.BonusService;
 import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
 import com.aionemu.gameserver.utils.time.ServerTime;
@@ -69,7 +69,17 @@ import com.aionemu.gameserver.utils.time.ServerTime;
 public final class QuestService {
 
 	private static final Logger log = LoggerFactory.getLogger(QuestService.class);
+
+	/** Maximum number of quests a player can work on at the same time, no matter their category */
+	private static final int MAX_WORKING_QUESTS = 266;
+
 	private static Map<Integer, List<QuestDrop>> questDrop = new HashMap<>();
+
+	private static boolean deny(Consumer<String> denialReason, String reason) {
+		if (denialReason != null)
+			denialReason.accept(reason);
+		return false;
+	}
 
 	/**
 	 * Finishes the quest and rewards the player.
@@ -109,7 +119,7 @@ public final class QuestService {
 		qs.setQuestVar(0);
 		if (template.isTimeBased())
 			qs.setNextRepeatTime(calculateRepeatDate(player, template));
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		QuestEngine.getInstance().onQuestCompleted(player, id);
 		if (template.getNpcFactionId() != 0)
 			player.getNpcFactions().completeQuest(template);
@@ -301,13 +311,23 @@ public final class QuestService {
 	 */
 	public static boolean checkStartConditions(Player player, int questId, boolean warn, int allowedDiffToMinLevel, boolean skipStartedCheck,
 		boolean skipRepeatCountCheck, boolean skipXmlPreconditionCheck) {
+		return checkStartConditions(player, questId, warn, allowedDiffToMinLevel, skipStartedCheck, skipRepeatCountCheck, skipXmlPreconditionCheck, null);
+	}
+
+	/**
+	 * @param denialReason
+	 *          - Receives the condition which rejected the quest, for diagnostics. May be null.
+	 * @see #checkStartConditions(Player, int, boolean, int, boolean, boolean, boolean)
+	 */
+	public static boolean checkStartConditions(Player player, int questId, boolean warn, int allowedDiffToMinLevel, boolean skipStartedCheck,
+		boolean skipRepeatCountCheck, boolean skipXmlPreconditionCheck, Consumer<String> denialReason) {
 		try {
 			QuestState qs = player.getQuestStateList().getQuestState(questId);
 			if (qs != null) {
 				if (!skipStartedCheck && (qs.getStatus() == QuestStatus.START || qs.getStatus() == QuestStatus.REWARD)) {
 					if (warn)
 						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_WORKING_QUEST());
-					return false;
+					return deny(denialReason, "quest already active (status " + qs.getStatus() + ")");
 				} else if (!skipRepeatCountCheck && qs.getStatus() == QuestStatus.COMPLETE && !qs.canRepeat()) {
 					QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 					if (template.getMaxRepeatCount() > 1 && template.getMaxRepeatCount() != 255 && qs.getCompleteCount() >= template.getMaxRepeatCount()) {
@@ -318,7 +338,8 @@ public final class QuestService {
 						if (warn)
 							PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_NONE_REPEATABLE(ChatUtil.quest(questId)));
 					}
-					return false;
+					return deny(denialReason, "cannot repeat (completeCount " + qs.getCompleteCount() + " of maxRepeatCount " + template.getMaxRepeatCount()
+						+ ", nextRepeatTime " + qs.getNextRepeatTime() + ")");
 				}
 			}
 
@@ -326,68 +347,83 @@ public final class QuestService {
 			if (template.getRacePermitted() != null && template.getRacePermitted() != Race.PC_ALL && template.getRacePermitted() != player.getRace()) {
 				if (warn)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_RACE());
-				return false;
+				return deny(denialReason, "race (quest wants " + template.getRacePermitted() + ")");
 			}
 
-			// min level - 2 so that the gray quest arrow shows when quest is almost available
+			// a lower level is allowed so that the gray quest marker shows when the quest is almost available
 			int levelDiff = template.getMinlevelPermitted() - allowedDiffToMinLevel - player.getLevel();
 			if (levelDiff > 0) {
 				if (warn)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_MIN_LEVEL(template.getMinlevelPermitted()));
-				return false;
+				return deny(denialReason, "minlevel_permitted " + template.getMinlevelPermitted());
 			}
 
 			if (template.getMaxlevelPermitted() != 0 && player.getLevel() > template.getMaxlevelPermitted()) {
 				if (warn)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_MAX_LEVEL(template.getMaxlevelPermitted()));
-				return false;
+				return deny(denialReason, "maxlevel_permitted " + template.getMaxlevelPermitted());
 			}
 
 			if (!template.getClassPermitted().isEmpty() && !template.getClassPermitted().contains(player.getPlayerClass())) {
 				if (warn)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_CLASS());
-				return false;
+				return deny(denialReason, "class_permitted " + template.getClassPermitted());
 			}
 
 			if (template.getGenderPermitted() != null && template.getGenderPermitted() != player.getGender()) {
 				if (warn)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_GENDER());
-				return false;
+				return deny(denialReason, "gender_permitted " + template.getGenderPermitted());
 			}
 
 			if (template.getRequiredRank() != 0 && player.getAbyssRank().getRank().getId() < template.getRequiredRank()) {
 				if (warn)
 					PacketSendUtility.sendPacket(player,
 						SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_MIN_RANK(AbyssRankEnum.getRankL10n(player.getRace(), template.getRequiredRank())));
-				return false;
+				return deny(denialReason, "required_rank " + template.getRequiredRank());
 			}
 
 			if (!skipXmlPreconditionCheck) {
 				int fulfilledStartConditions = 0;
 				for (XMLStartCondition startCondition : template.getXMLStartConditions()) {
-					if (startCondition.check(player, warn))
+					if (startCondition.check(player))
 						fulfilledStartConditions++;
 				}
-				if (fulfilledStartConditions < template.getRequiredConditionCount())
-					return false;
+				if (fulfilledStartConditions < template.getRequiredConditionCount()) {
+					StringBuilder sb = new StringBuilder("start_conditions (" + fulfilledStartConditions + " of " + template.getRequiredConditionCount()
+						+ " fulfilled)");
+					boolean warned = false;
+					for (XMLStartCondition startCondition : template.getXMLStartConditions()) {
+						if (startCondition.check(player))
+							continue;
+						if (warn && !warned) {
+							startCondition.sendFailureMessage(player);
+							warned = true;
+						}
+						if (denialReason != null)
+							sb.append(": ").append(startCondition.getFailureDescription(player));
+					}
+					return deny(denialReason, sb.toString());
+				}
 			}
 
 			QuestEnv env = new QuestEnv(null, player, questId);
 			if (!inventoryItemCheck(env, warn))
-				return false;
+				return deny(denialReason, "inventory_item missing");
 
 			if (!checkCombineSkill(env, warn))
-				return false;
+				return deny(denialReason, "combineskill " + template.getCombineSkill() + " needs level " + template.getCombineSkillPoint()
+					+ (template.getCategory() == QuestCategory.TASK ? "-" + (template.getCombineSkillPoint() + 40) : "+"));
 
 			// check if NpcFaction daily quest
 			if (template.getNpcFactionId() != 0) {
 				// check if the NpcFaction daily time limit has passed
 				if (!template.isTimeBased() && !player.getNpcFactions().canStartQuest(template))
-					return false;
+					return deny(denialReason, "npc_faction " + template.getNpcFactionId() + " daily time limit not passed");
 
 				NpcFaction faction = player.getNpcFactions().getFactionById(template.getNpcFactionId());
 				if (faction == null || !faction.isActive())
-					return false;
+					return deny(denialReason, "npc_faction " + template.getNpcFactionId() + (faction == null ? " not joined" : " not active"));
 			}
 
 			return true;
@@ -417,17 +453,18 @@ public final class QuestService {
 		if (!checkStartConditions(player, id, warn))
 			return false;
 
-		if (!template.isNoCount() && !checkQuestListSize(qsl) && !player.hasPermission(MembershipConfig.QUEST_LIMIT_DISABLED)) {
+		if (!checkQuestListSize(qsl, template) && !player.hasPermission(MembershipConfig.QUEST_LIMIT_DISABLED)) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_MAX_NORMAL());
 			return false;
 		}
 
-		ActionType actionType;
+		boolean addToJournal;
 		if (qs != null) {
-			actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
+			addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 			qs.setStatus(status);
+			qs.setBranch(0);
 		} else {
-			actionType = ActionType.ADD;
+			addToJournal = true;
 			qs = new QuestState(id, status);
 			player.getQuestStateList().addQuest(id, qs);
 		}
@@ -438,30 +475,33 @@ public final class QuestService {
 		if (template.getCategory() == QuestCategory.CHALLENGE_TASK)
 			ChallengeTaskService.getInstance().onAcceptTask(player, id);
 
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(actionType, qs));
+		PacketSendUtility.sendPacket(player, addToJournal ? SM_QUEST_ACTION.add(qs) : SM_QUEST_ACTION.update(qs));
 		player.getController().updateNearbyQuests();
 		return true;
 	}
 
 	/**
-	 * Adds the quest to the players quest list.
+	 * Adds the quest to the players quest list. A mission added this way is selected in the client's journal, since the server hands it out by
+	 * itself.
 	 */
 	public static void addOrUpdateQuest(Player player, int questId, QuestStatus status) {
-		ActionType actionType;
+		boolean addToJournal;
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs == null) {
-			actionType = ActionType.ADD;
+			addToJournal = true;
 			qs = new QuestState(questId, status);
 			player.getQuestStateList().addQuest(questId, qs);
 		} else {
 			if (qs.getStatus() == status)
 				return;
-			actionType = qs.getStatus() == QuestStatus.COMPLETE ? ActionType.ADD : ActionType.UPDATE;
+			addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 			qs.setStatus(status);
 			if (status == QuestStatus.COMPLETE)
 				qs.setQuestVar(0);
 		}
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(actionType, qs));
+		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
+		boolean selectInJournal = template != null && template.isMission();
+		PacketSendUtility.sendPacket(player, addToJournal ? SM_QUEST_ACTION.add(qs, selectInJournal) : SM_QUEST_ACTION.update(qs));
 	}
 
 	/**
@@ -546,12 +586,18 @@ public final class QuestService {
 	}
 
 	/*
-	 * Check the player's quest list size for starting a new one
+	 * Check the player's quest list size for starting a new one. There are two limits, both rejecting with the same message: the total number of
+	 * quests a player can work on, and the number of quests of the categories which count towards the basic limit.
 	 * @param quest state list
+	 * @param template of the quest to start
 	 */
-	private static boolean checkQuestListSize(QuestStateList qsl) {
+	private static boolean checkQuestListSize(QuestStateList qsl, QuestTemplate template) {
 		// The player's quest list size + the new one to start
-		return (qsl.getNormalQuests().size() + 1) <= CustomConfig.BASIC_QUEST_SIZE_LIMIT;
+		if (qsl.getUncompletedQuests().size() + 1 > MAX_WORKING_QUESTS)
+			return false;
+		if (!template.getCategory().countsTowardsQuestLimit())
+			return true;
+		return (qsl.getQuestsCountingTowardsLimit().size() + 1) <= CustomConfig.BASIC_QUEST_SIZE_LIMIT;
 	}
 
 	public static boolean collectItemCheck(QuestEnv env, boolean removeItem) {
@@ -812,50 +858,64 @@ public final class QuestService {
 		return template == null ? 99 : template.getMinlevelPermitted() - playerLevel;
 	}
 
+	/**
+	 * Starts a timer which shows the player how much time is left. There is one such slot per player, so it fails while another quest occupies it,
+	 * and the player is told to finish that quest first. Starting it again for the same quest restarts it.
+	 * <p>
+	 * Unlike retail: there, starting it again only takes the timer off the display, while it keeps running and still ends the step later, so the
+	 * player loses sight of a timer that's still on. We restart it because that's what the quest asks for. Should a quest turn out to rely on the
+	 * retail behavior, keep the old timer running and only send its removal to the player.
+	 */
 	public static boolean questTimerStart(QuestEnv env, int timeInSeconds) {
-		final Player player = env.getPlayer();
-
-		// Schedule Action When Timer Finishes
-		Future<?> task = ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-			@Override
-			public void run() {
-				QuestEngine.getInstance().onQuestTimerEnd(new QuestEnv(null, player, 0));
+		Player player = env.getPlayer();
+		int questId = env.getQuestId();
+		QuestTimers timers = player.getController().getQuestTimers();
+		synchronized (timers) {
+			if (!timers.start(questId, true, timeInSeconds, () -> QuestEngine.getInstance().onQuestTimerEnd(new QuestEnv(null, player, questId)))) {
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ANOTHER_SINGLE_STEP_NOT_COMPLETED());
+				return false;
 			}
-		}, timeInSeconds * 1000);
-		player.getController().addTask(TaskId.QUEST_TIMER, task);
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(env.getQuestId(), timeInSeconds));
-		return true;
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.questTimer(questId, timeInSeconds));
+			return true;
+		}
 	}
 
+	/**
+	 * Starts a timer the player doesn't see. Those belong to their quest instead of to the player, so they neither occupy the visible timer slot
+	 * nor cancel each other.
+	 */
 	public static boolean invisibleTimerStart(QuestEnv env, int timeInSeconds) {
-		final Player player = env.getPlayer();
-
-		// Schedule Action When Timer Finishes
-		ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-			@Override
-			public void run() {
-				QuestEngine.getInstance().onInvisibleTimerEnd(new QuestEnv(null, player, 0));
-			}
-		}, timeInSeconds * 1000);
-		return true;
+		Player player = env.getPlayer();
+		int questId = env.getQuestId();
+		return player.getController().getQuestTimers().start(questId, false, timeInSeconds,
+			() -> QuestEngine.getInstance().onInvisibleTimerEnd(new QuestEnv(null, player, questId)));
 	}
 
+	/**
+	 * Ends the running quest timer, if it belongs to the quest of the given env.
+	 */
 	public static boolean questTimerEnd(QuestEnv env) {
-		final Player player = env.getPlayer();
-
-		player.getController().cancelTask(TaskId.QUEST_TIMER);
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(env.getQuestId(), 0));
-		return true;
+		Player player = env.getPlayer();
+		int questId = env.getQuestId();
+		QuestTimers timers = player.getController().getQuestTimers();
+		synchronized (timers) {
+			if (!timers.cancelVisible(questId))
+				return false;
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.questTimer(questId, 0));
+			return true;
+		}
 	}
 
 	public static boolean abandonQuest(Player player, int questId) {
+		return abandonQuest(player, questId, AbandonReason.GIVEN_UP);
+	}
+
+	/**
+	 * Takes the quest out of the player's journal. Whether the player may give it up is checked by the caller.
+	 */
+	public static boolean abandonQuest(Player player, int questId, AbandonReason reason) {
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 		if (template == null)
-			return false;
-
-		if (template.isCannotGiveup())
 			return false;
 
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
@@ -880,12 +940,87 @@ public final class QuestService {
 				player.getRecipeList().deleteRecipe(player, ((WorkOrdersData) xmlQuest).getRecipeId());
 		}
 
-		if (player.getController().hasTask(TaskId.QUEST_TIMER))
-			questTimerEnd(new QuestEnv(null, player, questId));
+		questTimerEnd(new QuestEnv(null, player, questId));
+		player.getController().getQuestTimers().cancelInvisible(questId);
 
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.ABANDON, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.abandon(qs.getQuestId(), reason));
 		player.getController().updateNearbyQuests();
 		return true;
+	}
+
+	/**
+	 * Offers the quest to the sharer's group or alliance members. Members who cannot take it are named to the sharer, the others get the offer and
+	 * confirm the share once they accept it.
+	 */
+	public static void shareQuest(Player sharer, int questId) {
+		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
+		if (template == null || template.isCannotShare() || template.getCategory() == QuestCategory.MISSION
+			|| template.getXMLStartConditions().stream().anyMatch(XMLStartCondition::dependsOnFinishedQuests)) {
+			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_UNABLE_SHARE_ERROR());
+			return;
+		}
+		// alliance quests are shared within the alliance only, the others within the group only
+		boolean allianceQuest = template.getTarget() == QuestTarget.ALLIANCE;
+		SM_SYSTEM_MESSAGE nobodyMessage = allianceQuest ? SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_NOBODY_FORCE_ERROR()
+			: SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_NOBODY_ERROR();
+		if (!sharer.isInTeam() || sharer.isInAlliance() != allianceQuest) {
+			PacketSendUtility.sendPacket(sharer, nobodyMessage);
+			return;
+		}
+		int offers = 0;
+		for (Player member : sharer.getCurrentTeam().getOnlineMembers()) {
+			if (member.equals(sharer) || !isInShareRange(sharer, member, template))
+				continue;
+			if (checkStartConditions(member, questId, false) && hasRoomForSharedQuest(member) && member.getStore() == null) {
+				PacketSendUtility.sendPacket(member, SM_QUEST_ACTION.shareOffer(questId, sharer.getObjectId(), allianceQuest));
+				offers++;
+			} else {
+				PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(member.getName()));
+			}
+		}
+		if (offers == 0)
+			PacketSendUtility.sendPacket(sharer, nobodyMessage);
+	}
+
+	/**
+	 * Starts the quest the sharer offered, if both are still in the same team and range and the sharer still works on it. Both are told the outcome.
+	 */
+	public static void acceptSharedQuest(Player sharer, Player player, int questId) {
+		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
+		if (template == null || template.isCannotShare())
+			return; // no offer was sent for it
+		QuestState sharerState = sharer.getQuestStateList().getQuestState(questId);
+		if (player.isInSameTeam(sharer) && sharerState != null && sharerState.getStatus() != QuestStatus.COMPLETE
+			&& isInShareRange(sharer, player, template) && checkStartConditions(player, questId, false) && hasRoomForSharedQuest(player)
+			&& startQuest(new QuestEnv(null, player, questId, QUEST_ACCEPT_1), QuestStatus.START, false)) {
+			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_SUCCESS(player.getName()));
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_SUCCESS(sharer.getName()));
+		} else {
+			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(player.getName()));
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(sharer.getName()));
+		}
+	}
+
+	/**
+	 * The member must be alive, on the sharer's map and, unless the quest targets the whole area, near enough for its target.
+	 */
+	private static boolean isInShareRange(Player sharer, Player member, QuestTemplate template) {
+		if (member.isDead() || sharer.getWorldId() != member.getWorldId() || sharer.getInstanceId() != member.getInstanceId())
+			return false;
+		return switch (template.getTarget()) {
+			case AREA -> true;
+			case ALLIANCE -> PositionUtil.isInRange(sharer, member, 100);
+			case LEAGUE -> PositionUtil.isInRange(sharer, member, 200);
+			default -> PositionUtil.isInRange(sharer, member, 50);
+		};
+	}
+
+	/**
+	 * Unlike starting a quest yourself, this counts the limited quests whatever the category of the shared one.
+	 */
+	private static boolean hasRoomForSharedQuest(Player player) {
+		return player.hasPermission(MembershipConfig.QUEST_LIMIT_DISABLED)
+			|| player.getQuestStateList().getQuestsCountingTowardsLimit().size() < CustomConfig.BASIC_QUEST_SIZE_LIMIT;
 	}
 
 	public static Collection<QuestDrop> getQuestDrop(int npcId) {

@@ -36,7 +36,6 @@ import com.aionemu.gameserver.model.gameobjects.state.FlyState;
 import com.aionemu.gameserver.model.house.House;
 import com.aionemu.gameserver.model.stats.container.PlayerGameStats;
 import com.aionemu.gameserver.model.summons.UnsummonType;
-import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.flypath.FlyPathEntry;
 import com.aionemu.gameserver.model.templates.item.actions.RideAction;
@@ -47,6 +46,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
+import com.aionemu.gameserver.questEngine.model.QuestTimers;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.services.*;
 import com.aionemu.gameserver.services.RecallService.CancelReason;
@@ -97,6 +97,17 @@ public class PlayerController extends CreatureController<Player> {
 	private volatile long selfReviveExpiryMillis;
 	private boolean forcedDeath;
 	private final Set<House> registeredHouses = new HashSet<>();
+	private final QuestTimers questTimers = new QuestTimers();
+
+	public QuestTimers getQuestTimers() {
+		return questTimers;
+	}
+
+	@Override
+	public void cancelAllTasks() {
+		questTimers.cancelAll();
+		super.cancelAllTasks();
+	}
 
 	@Override
 	public void see(VisibleObject object) {
@@ -211,23 +222,10 @@ public class PlayerController extends CreatureController<Player> {
 	public void updateNearbyQuests() {
 		Map<Integer, Integer> nearbyQuestList = new HashMap<>();
 		for (int questId : getOwner().getPosition().getMapRegion().getParent().getQuestIds()) {
-			if (QuestService.checkStartConditions(getOwner(), questId, false, 2, false, false, false))
+			if (QuestService.checkStartConditions(getOwner(), questId, false, 1, false, false, false))
 				nearbyQuestList.put(questId, QuestService.getLevelRequirementDiff(questId, getOwner().getCommonData().getLevel()));
 		}
 		PacketSendUtility.sendPacket(getOwner(), new SM_NEARBY_QUESTS(nearbyQuestList));
-	}
-
-	public void updateRepeatableQuests() {
-		List<Integer> reapeatQuestList = new ArrayList<>();
-		for (int questId : getOwner().getPosition().getMapRegion().getParent().getQuestIds()) {
-			QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
-			if (!template.isTimeBased())
-				continue;
-			if (QuestService.checkStartConditions(getOwner(), questId, false))
-				reapeatQuestList.add(questId);
-		}
-		if (reapeatQuestList.size() > 0)
-			PacketSendUtility.sendPacket(getOwner(), new SM_QUEST_REPEAT(reapeatQuestList));
 	}
 
 	@Override
@@ -652,12 +650,9 @@ public class PlayerController extends CreatureController<Player> {
 				if (store != null && getOwner().getRace() == player.getRace())
 					PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(store, player));
 				break;
-			case QUEST_ACCEPT_1:
-			case QUEST_ACCEPT_SIMPLE:
-				if (!getOwner().equals(player) && PositionUtil.isInRange(getOwner(), player, 100)) { // TODO check if owner really shared
-					if (!DataManager.QUEST_DATA.getQuestById(questId).isCannotShare())
-						QuestService.startQuest(new QuestEnv(null, player, questId, dialogActionId));
-				}
+			case QUEST_ACCEPT_1: // accepts the quest the owner shared
+				if (!getOwner().equals(player))
+					QuestService.acceptSharedQuest(getOwner(), player, questId);
 				break;
 		}
 	}

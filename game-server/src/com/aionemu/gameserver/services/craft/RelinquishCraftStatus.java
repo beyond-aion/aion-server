@@ -8,9 +8,13 @@ import com.aionemu.gameserver.model.craft.Profession;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.skill.PlayerSkillEntry;
 import com.aionemu.gameserver.model.templates.recipe.RecipeTemplate;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SKILL_LIST;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
+import com.aionemu.gameserver.questEngine.model.QuestState;
+import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.trade.PricesService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
@@ -77,15 +81,22 @@ public class RelinquishCraftStatus {
 
 	public static void deleteCraftStatusQuests(int skillId, Player player, boolean isExpert) {
 		for (int questId : MasterQuestsList.getQuestIds(skillId, player.getRace())) {
-			player.getQuestStateList().deleteQuest(questId);
+			deleteCraftStatusQuest(player, questId);
 		}
 		if (isExpert) {
 			for (int questId : ExpertQuestsList.getQuestIds(skillId, player.getRace())) {
-				player.getQuestStateList().deleteQuest(questId);
+				deleteCraftStatusQuest(player, questId);
 			}
 		}
 		QuestEngine.getInstance().sendCompletedQuests(player);
 		player.getController().updateNearbyQuests();
+	}
+
+	private static void deleteCraftStatusQuest(Player player, int questId) {
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs != null && (qs.getStatus() == QuestStatus.START || qs.getStatus() == QuestStatus.REWARD))
+			QuestService.abandonQuest(player, questId, AbandonReason.CRAFT_STATUS_RELINQUISHED);
+		player.getQuestStateList().deleteQuest(questId);
 	}
 
 	public static void removeExcessCraftStatus(Player player, boolean isExpert) {

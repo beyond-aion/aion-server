@@ -47,7 +47,7 @@ public class _1111InsomniaMedicine extends AbstractQuestHandler {
 						removeQuestItem(env, 182200222, 1);
 						return sendQuestDialog(env, 2375);
 					} else if (qs.getQuestVarById(0) == 3) {
-						qs.setRewardGroup(1);
+						qs.chooseReward(1);
 						removeQuestItem(env, 182200221, 1);
 						return sendQuestDialog(env, 2716);
 					}
@@ -72,7 +72,7 @@ public class _1111InsomniaMedicine extends AbstractQuestHandler {
 			} else if (env.getDialogActionId() == SETPRO1 && qs.getStatus() != QuestStatus.COMPLETE) {
 				giveQuestItem(env, 182200222, 1);
 				qs.setQuestVarById(0, 2);
-				qs.setRewardGroup(0);
+				qs.chooseReward(0);
 				qs.setStatus(QuestStatus.REWARD);
 				updateQuestStatus(env);
 				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
@@ -80,7 +80,7 @@ public class _1111InsomniaMedicine extends AbstractQuestHandler {
 			} else if (env.getDialogActionId() == SETPRO2 && qs.getStatus() != QuestStatus.COMPLETE) {
 				giveQuestItem(env, 182200221, 1);
 				qs.setQuestVarById(0, 3);
-				qs.setRewardGroup(1);
+				qs.chooseReward(1);
 				qs.setStatus(QuestStatus.REWARD);
 				updateQuestStatus(env);
 				PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

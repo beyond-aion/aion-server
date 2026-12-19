@@ -86,9 +86,6 @@ public class CM_LEVEL_READY extends AionClientPacket {
 		// SM_NEARBY_QUESTS
 		activePlayer.getController().updateNearbyQuests();
 
-		// SM_QUEST_REPEAT
-		activePlayer.getController().updateRepeatableQuests();
-
 		// Loading weather for the player's region
 		WeatherService.getInstance().loadWeather(activePlayer);
 

@@ -65,10 +65,10 @@ public class _2962JafnharWhereabouts extends AbstractQuestHandler {
 				} else if (dialogActionId == SELECT3_2) {
 					return sendQuestDialog(env, 1779);
 				} else if (dialogActionId == SETPRO3) {
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					return defaultCloseDialog(env, 2, 2, true, true);
 				} else if (dialogActionId == SETPRO4) {
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					return defaultCloseDialog(env, 2, 2, true, true);
 				}
 			}

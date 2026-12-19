@@ -73,19 +73,19 @@ public class _3088InCiderTrading extends AbstractQuestHandler {
 				} else if (dialogActionId == SELECT1) {
 					return sendQuestDialog(env, 1011);
 				} else if (dialogActionId == SETPRO1) {
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					player.getInventory().decreaseByItemId(160003020, 1);
 					return sendQuestDialog(env, 1352);
 				} else if (dialogActionId == SETPRO2) {
 					return defaultCloseDialog(env, 0, 2, workItems.get(0).getItemId(), workItems.get(0).getCount());
 				} else if (dialogActionId == SETPRO3) {
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					player.getInventory().decreaseByItemId(160003020, 10);
 					return sendQuestDialog(env, 2034);
 				} else if (dialogActionId == SETPRO4) {
 					return defaultCloseDialog(env, 0, 4);
 				} else if (dialogActionId == SETPRO7) {
-					qs.setRewardGroup(2);
+					qs.chooseReward(2);
 					player.getInventory().decreaseByItemId(160003020, 100);
 					return sendQuestDialog(env, 3398);
 				} else if (dialogActionId == SETPRO8) {

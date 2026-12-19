@@ -46,7 +46,7 @@ public class _2392BeautifulFeather extends AbstractQuestHandler {
 					if (player.getInventory().getItemCountByItemId(182204159) != 0) {
 						removeQuestItem(env, 182204159, 1);
 						changeQuestStep(env, 0, 1);
-						qs.setRewardGroup(0);
+						qs.chooseReward(0);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						return sendQuestDialog(env, 5);
@@ -56,7 +56,7 @@ public class _2392BeautifulFeather extends AbstractQuestHandler {
 					if (player.getInventory().getItemCountByItemId(182204160) != 0) {
 						removeQuestItem(env, 182204160, 1);
 						changeQuestStep(env, 0, 2);
-						qs.setRewardGroup(1);
+						qs.chooseReward(1);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						return sendQuestDialog(env, 6);
@@ -66,7 +66,7 @@ public class _2392BeautifulFeather extends AbstractQuestHandler {
 					if (player.getInventory().getItemCountByItemId(182204161) != 0) {
 						removeQuestItem(env, 182204161, 1);
 						changeQuestStep(env, 0, 3);
-						qs.setRewardGroup(2);
+						qs.chooseReward(2);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						return sendQuestDialog(env, 7);

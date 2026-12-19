@@ -21,6 +21,7 @@ import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_COMPLETED_LIST;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_REPEAT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
@@ -217,10 +218,14 @@ public class QuestEngine implements GameEngine {
 		return true;
 	}
 
+	/**
+	 * Also starts the repeat periods that began while the player was offline, so the list counts the completions since the last reset.
+	 */
 	public void sendCompletedQuests(Player player) {
+		player.getQuestStateList().getCompletedQuests().forEach(QuestState::resetRepeatPeriod);
 		SplitList<QuestState> questStateSplitList = new DynamicServerPacketBodySplitList<>(player.getQuestStateList().getCompletedQuests(), true,
 			SM_QUEST_COMPLETED_LIST.STATIC_BODY_SIZE, SM_QUEST_COMPLETED_LIST.DYNAMIC_BODY_PART_SIZE_CALCULATOR);
-		questStateSplitList.forEach(part -> PacketSendUtility.sendPacket(player, new SM_QUEST_COMPLETED_LIST(part.isFirst() ? 0 : 1, part)));
+		questStateSplitList.forEach(part -> PacketSendUtility.sendPacket(player, new SM_QUEST_COMPLETED_LIST(part)));
 	}
 
 	/**
@@ -513,28 +518,30 @@ public class QuestEngine implements GameEngine {
 		}
 	}
 
+	/**
+	 * Notifies the quest whose timer expired.
+	 */
 	public void onQuestTimerEnd(QuestEnv env) {
 		try {
-			for (int questId : questOnTimerEnd) {
-				AbstractQuestHandler questHandler = getQuestHandlerByQuestId(questId);
-				if (questHandler != null) {
-					env.setQuestId(questId);
+			if (questOnTimerEnd.contains(env.getQuestId())) {
+				AbstractQuestHandler questHandler = getQuestHandlerByQuestId(env.getQuestId());
+				if (questHandler != null)
 					questHandler.onQuestTimerEndEvent(env);
-				}
 			}
 		} catch (Exception ex) {
 			log.error("QE: exception in onQuestTimerEnd", ex);
 		}
 	}
 
+	/**
+	 * Notifies the quest whose timer expired, since invisible timers belong to a quest, not to the player.
+	 */
 	public void onInvisibleTimerEnd(QuestEnv env) {
 		try {
-			for (int questId : onInvisibleTimerEnd) {
-				AbstractQuestHandler questHandler = getQuestHandlerByQuestId(questId);
-				if (questHandler != null) {
-					env.setQuestId(questId);
+			if (onInvisibleTimerEnd.contains(env.getQuestId())) {
+				AbstractQuestHandler questHandler = getQuestHandlerByQuestId(env.getQuestId());
+				if (questHandler != null)
 					questHandler.onInvisibleTimerEndEvent(env);
-				}
 			}
 		} catch (Exception ex) {
 			log.error("QE: exception in onInvisibleTimerEnd", ex);
@@ -905,6 +912,26 @@ public class QuestEngine implements GameEngine {
 		return questHandlers.get(questId);
 	}
 
+	/**
+	 * @return True if any quest of the player currently expects him to interact with this npc, be it to start, continue or hand in a quest.
+	 */
+	public boolean isNpcNeededByAnyQuestOf(Player player, int npcId) {
+		QuestNpc questNpc = getQuestNpc(npcId);
+		for (int questId : questNpc.getOnTalkEvent()) {
+			QuestState qs = player.getQuestStateList().getQuestState(questId);
+			if (qs == null || qs.getStatus() != QuestStatus.START && qs.getStatus() != QuestStatus.REWARD)
+				continue;
+			AbstractQuestHandler questHandler = getQuestHandlerByQuestId(questId);
+			if (questHandler == null || questHandler.isWaitingForInteractionWith(player, npcId))
+				return true;
+		}
+		for (int questId : questNpc.getOnQuestStart()) {
+			if (QuestService.checkStartConditions(player, questId, false))
+				return true;
+		}
+		return false;
+	}
+
 	public int getQuestHandlerCount() {
 		return questHandlers.size();
 	}
@@ -936,17 +963,18 @@ public class QuestEngine implements GameEngine {
 		messageTask = CronService.getInstance().schedule(() -> {
 			World.getInstance().forEachPlayer(player -> {
 				boolean daily = false, weekly = false;
+				List<Integer> resetQuestIds = new ArrayList<>();
 				for (QuestState qs : player.getQuestStateList().getCompletedQuests()) {
-					if (qs.isStartable()) {
-						QuestTemplate template = DataManager.QUEST_DATA.getQuestById(qs.getQuestId());
-						if (!daily && template.isDaily())
+					if (qs.resetRepeatPeriod()) {
+						if (DataManager.QUEST_DATA.getQuestById(qs.getQuestId()).isDaily())
 							daily = true;
-						else if (!weekly && template.isWeekly())
+						else
 							weekly = true;
-						if (daily && weekly)
-							break;
+						resetQuestIds.add(qs.getQuestId());
 					}
 				}
+				if (!resetQuestIds.isEmpty())
+					PacketSendUtility.sendPacket(player, new SM_QUEST_REPEAT(resetQuestIds));
 				if (daily)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_QUEST_LIMIT_RESET_DAILY());
 				if (weekly)

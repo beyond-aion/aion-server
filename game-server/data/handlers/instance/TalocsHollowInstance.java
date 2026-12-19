@@ -17,6 +17,7 @@ import com.aionemu.gameserver.model.summons.UnsummonType;
 import com.aionemu.gameserver.model.templates.flyring.FlyRingTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -111,7 +112,7 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 						if (summon != null) {
 							if (summon.getNpcId() == 799500 || summon.getNpcId() == 799501) {
 								SummonsService.release(summon, UnsummonType.UNSPECIFIED);
-								PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(false, 0, 0, 435, true));
+								PacketSendUtility.sendPacket(player, SM_PLAY_MOVIE.cutscene(435));
 							}
 						}
 					});
@@ -125,7 +126,7 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 			case 215488: // celestius
 				Player player = npc.getAggroList().getMostPlayerDamage();
 				if (player != null)
-					PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(false, 0, 10021, 437, true));
+					PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(MovieType.CUTSCENE, 0, 10021, 437, true));
 				Npc contaminatedFragment = getNpc(700740);
 				if (contaminatedFragment != null) {
 					SpawnTemplate fragmentTemplate = contaminatedFragment.getSpawn();
@@ -154,7 +155,7 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 	private void sendMovie(Player player, int movie) {
 		if (!movies.contains(movie)) {
 			movies.add(movie);
-			PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(false, 0, 0, movie, true));
+			PacketSendUtility.sendPacket(player, SM_PLAY_MOVIE.cutscene(movie));
 		}
 	}
 

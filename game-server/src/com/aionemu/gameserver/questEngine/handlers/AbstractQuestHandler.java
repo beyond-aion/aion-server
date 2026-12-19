@@ -20,11 +20,12 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.QuestStateList;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
+import com.aionemu.gameserver.model.templates.item.actions.QuestUseAction;
 import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestActionType;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -111,6 +112,14 @@ public abstract class AbstractQuestHandler {
 				return true;
 		}
 		return false;
+	}
+
+	/**
+	 * @return True if this quest expects the player to interact with the given npc in its current state. Handlers which can't tell answer true, so
+	 *         they keep behaving as before.
+	 */
+	public boolean isWaitingForInteractionWith(Player player, int npcId) {
+		return true;
 	}
 
 	/**
@@ -297,7 +306,7 @@ public abstract class AbstractQuestHandler {
 	public void updateQuestStatus(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		if (qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.REWARD)
 			player.getController().updateNearbyQuests();
 	}
@@ -441,10 +450,8 @@ public abstract class AbstractQuestHandler {
 							npcHasActiveQuest = true; // TODO correct way to make sure that active quest can be continued at this npc
 					}
 				}
-				boolean npcHasNewQuest = false;
 				for (Integer questId : questNpc.getOnQuestStart()) { // all quest IDs that are registered to be started at this npc
 					if (QuestService.checkStartConditions(player, questId, false)) {
-						npcHasNewQuest = true;
 						QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 						for (XMLStartCondition startCondition : template.getXMLStartConditions()) {
 							List<FinishedQuestCond> finishedQuests = startCondition.getFinishedPreconditions();
@@ -461,7 +468,8 @@ public abstract class AbstractQuestHandler {
 						}
 					}
 				}
-				return npcHasActiveQuest || npcHasNewQuest ? sendQuestSelectionDialog(env) : closeDialogWindow(env);
+				// only an ongoing quest keeps the window open, quests the npc merely offers don't
+				return npcHasActiveQuest ? sendQuestSelectionDialog(env) : closeDialogWindow(env);
 			}
 		} else {
 			switch (dialogActionId) {
@@ -643,12 +651,19 @@ public abstract class AbstractQuestHandler {
 	}
 
 	public boolean playQuestMovie(QuestEnv env, int movieId) {
-		return playQuestMovie(env, movieId, false);
+		return playQuestMovie(env, movieId, MovieType.CUTSCENE);
 	}
 
-	public boolean playQuestMovie(QuestEnv env, int cutsceneId, boolean isCutsceneMovie) {
+	/**
+	 * Plays the cutscene for the player alone.
+	 * <p>
+	 * TODO: Some quests play their cutscene for the group, alliance or league members on the same quest step within 50 m, or for the members the
+	 * quest can be shared with ({@link SM_PLAY_MOVIE.ShareMode}). Which quests do so is not known yet. A second cutscene should also not be sent
+	 * while the player still watches one.
+	 */
+	public boolean playQuestMovie(QuestEnv env, int cutsceneId, MovieType movieType) {
 		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
-		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(isCutsceneMovie, targetObjectId, env.getQuestId(), cutsceneId, true));
+		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movieType, targetObjectId, env.getQuestId(), cutsceneId, true));
 		return false;
 	}
 
@@ -933,22 +948,23 @@ public abstract class AbstractQuestHandler {
 		final int objectId = item.getObjectId();
 
 		if (qs.getQuestVarById(varNum) == step) {
+			Runnable advance = () -> {
+				removeQuestItem(env, itemId, 1);
+				if (addItemId != 0 && addItemCount != 0)
+					giveQuestItem(env, addItemId, addItemCount);
+				if (movieId != 0)
+					playQuestMovie(env, movieId);
+				changeQuestStep(env, step, nextStep, reward, varNum);
+			};
+			if (QuestUseAction.playedCastOf(item)) {
+				advance.run();
+				return true;
+			}
 			int useDelay = player.getItemUseDelay(3000);
 			PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, useDelay, USE_START), true);
-			ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-				@Override
-				public void run() {
-					PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, 0, USE_SUCCESS), true);
-					removeQuestItem(env, itemId, 1);
-
-					if (addItemId != 0 && addItemCount != 0)
-						giveQuestItem(env, addItemId, addItemCount);
-					if (movieId != 0) {
-						playQuestMovie(env, movieId);
-					}
-					changeQuestStep(env, step, nextStep, reward, varNum);
-				}
+			ThreadPoolManager.getInstance().schedule(() -> {
+				PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, 0, USE_SUCCESS), true);
+				advance.run();
 			}, useDelay);
 			return true;
 		}
@@ -995,7 +1011,7 @@ public abstract class AbstractQuestHandler {
 
 		// Check the quests, that have to be done before starting this one and other start conditions, listed in quest_data
 		for (XMLStartCondition cond : template.getXMLStartConditions()) {
-			if (!cond.check(player, false)) {
+			if (!cond.check(player)) {
 				if (qs == null && template.isMission())
 					QuestService.addOrUpdateQuest(player, questId, QuestStatus.LOCKED);
 				return false;
@@ -1061,7 +1077,7 @@ public abstract class AbstractQuestHandler {
 		// Check the quests, that have to be done before starting this one and other start conditions, listed in quest_data
 		missingRequirement = false;
 		for (XMLStartCondition cond : template.getXMLStartConditions()) {
-			if (!cond.check(player, false)) {
+			if (!cond.check(player)) {
 				if (qs != null || !template.isMission()) // fast return if its already locked or no campaign quest
 					return false;
 				else if (hasAnyPreQuestFinished(qsl, cond)) { // recursive check

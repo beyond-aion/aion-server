@@ -104,27 +104,27 @@ public class _2009ACeremonyinPandaemonium extends AbstractQuestHandler {
 							switch (player.getPlayerClass().getStartingClass()) {
 								case WARRIOR:
 									qs.setQuestVar(10);
-									qs.setRewardGroup(0);
+									qs.chooseReward(0);
 									break;
 								case SCOUT:
 									qs.setQuestVar(20);
-									qs.setRewardGroup(1);
+									qs.chooseReward(1);
 									break;
 								case MAGE:
 									qs.setQuestVar(30);
-									qs.setRewardGroup(2);
+									qs.chooseReward(2);
 									break;
 								case PRIEST:
 									qs.setQuestVar(40);
-									qs.setRewardGroup(3);
+									qs.chooseReward(3);
 									break;
 								case ENGINEER:
 									qs.setQuestVar(50);
-									qs.setRewardGroup(4);
+									qs.chooseReward(4);
 									break;
 								case ARTIST:
 									qs.setQuestVar(60);
-									qs.setRewardGroup(5);
+									qs.chooseReward(5);
 									break;
 							}
 							qs.setStatus(QuestStatus.REWARD);

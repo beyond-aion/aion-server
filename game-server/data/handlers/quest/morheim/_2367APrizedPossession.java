@@ -52,13 +52,13 @@ public class _2367APrizedPossession extends AbstractQuestHandler {
 					return sendQuestDialog(env, 1097);
 				} else if (dialogActionId == SETPRO10) {
 					changeQuestStep(env, 0, 10);
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);
 				} else if (dialogActionId == SETPRO20) {
 					changeQuestStep(env, 0, 20);
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);

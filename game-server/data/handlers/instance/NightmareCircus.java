@@ -296,7 +296,7 @@ public class NightmareCircus extends GeneralInstanceHandler {
 				npc.getController().delete();
 				break;
 			case 233467:
-				PacketSendUtility.broadcastToMap(instance, new SM_PLAY_MOVIE(false, 0, 0, 984, true));
+				PacketSendUtility.broadcastToMap(instance, SM_PLAY_MOVIE.cutscene(984));
 				deleteAliveNpcs(831740, 831627, 831741, 831718, 831551, 831552, 831553);
 				// Open Cage
 				spawn(831598, 522.3982f, 564.6901f, 199.0337f, (byte) 60, 14);
