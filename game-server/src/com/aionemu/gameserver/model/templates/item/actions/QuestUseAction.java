@@ -25,6 +25,14 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 @XmlType(name = "QuestUseAction")
 public class QuestUseAction extends AbstractItemAction {
 
+	/**
+	 * @return True if the item carries this action, so its cast already played when the quest learns about the use.
+	 */
+	public static boolean playedCastOf(Item item) {
+		ItemActions actions = item.getItemTemplate().getActions();
+		return actions != null && actions.getItemActions().stream().anyMatch(QuestUseAction.class::isInstance);
+	}
+
 	@Override
 	public boolean canAct(Player player, Item parentItem, Item targetItem, Object... params) {
 		return true; // like QuestStartAction, the cast plays first and the quest decides afterwards

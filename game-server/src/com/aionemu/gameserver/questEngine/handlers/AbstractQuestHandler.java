@@ -20,6 +20,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.QuestStateList;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
+import com.aionemu.gameserver.model.templates.item.actions.QuestUseAction;
 import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
@@ -939,22 +940,23 @@ public abstract class AbstractQuestHandler {
 		final int objectId = item.getObjectId();
 
 		if (qs.getQuestVarById(varNum) == step) {
+			Runnable advance = () -> {
+				removeQuestItem(env, itemId, 1);
+				if (addItemId != 0 && addItemCount != 0)
+					giveQuestItem(env, addItemId, addItemCount);
+				if (movieId != 0)
+					playQuestMovie(env, movieId);
+				changeQuestStep(env, step, nextStep, reward, varNum);
+			};
+			if (QuestUseAction.playedCastOf(item)) {
+				advance.run();
+				return true;
+			}
 			int useDelay = player.getItemUseDelay(3000);
 			PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, useDelay, USE_START), true);
-			ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-				@Override
-				public void run() {
-					PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, 0, USE_SUCCESS), true);
-					removeQuestItem(env, itemId, 1);
-
-					if (addItemId != 0 && addItemCount != 0)
-						giveQuestItem(env, addItemId, addItemCount);
-					if (movieId != 0) {
-						playQuestMovie(env, movieId);
-					}
-					changeQuestStep(env, step, nextStep, reward, varNum);
-				}
+			ThreadPoolManager.getInstance().schedule(() -> {
+				PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, 0, USE_SUCCESS), true);
+				advance.run();
 			}, useDelay);
 			return true;
 		}
