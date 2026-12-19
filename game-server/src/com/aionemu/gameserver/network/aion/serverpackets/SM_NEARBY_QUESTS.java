@@ -12,16 +12,33 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 public class SM_NEARBY_QUESTS extends AionServerPacket {
 
 	private static final int notYetAvailableBit = 1 << 17;
+	private final int partIndex;
+	private final boolean lastPart;
 	private final Map<Integer, Integer> nearbyQuestList;
 
+	/**
+	 * The client keeps up to 555 quests, so they always fit into one part.
+	 */
 	public SM_NEARBY_QUESTS(Map<Integer, Integer> nearbyQuestList) {
+		this(0, true, nearbyQuestList);
+	}
+
+	/**
+	 * @param partIndex
+	 *          0 replaces the client's list, later parts add to it
+	 * @param lastPart
+	 *          the client refreshes its quest markers after the last part
+	 */
+	public SM_NEARBY_QUESTS(int partIndex, boolean lastPart, Map<Integer, Integer> nearbyQuestList) {
+		this.partIndex = partIndex;
+		this.lastPart = lastPart;
 		this.nearbyQuestList = nearbyQuestList;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		writeC(0); // 0 replaces the client's list, 1 would add to it
-		writeH(-nearbyQuestList.size() & 0xFFFF); // negative: the last part of the list, the client refreshes its markers
+		writeC(partIndex);
+		writeH(lastPart ? -nearbyQuestList.size() : nearbyQuestList.size());
 		for (Entry<Integer, Integer> nearbyQuest : nearbyQuestList.entrySet()) {
 			int questId = nearbyQuest.getKey();
 			if (nearbyQuest.getValue() > 0)

@@ -1,6 +1,6 @@
 package admincommands;
 
-import java.util.Arrays;
+import java.util.List;
 
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -11,6 +11,7 @@ import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_COMPLETED_LIST;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_LIST.ListOwner;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -240,7 +241,7 @@ public class Quest extends AdminCommand {
 				qs.setQuestVarById(varNum, var);
 		}
 		if (addToJournal && status == QuestStatus.COMPLETE)
-			PacketSendUtility.sendPacket(target, new SM_QUEST_COMPLETED_LIST(1, Arrays.asList(qs)));
+			PacketSendUtility.sendPacket(target, new SM_QUEST_COMPLETED_LIST(ListOwner.SELF, 1, true, List.of(qs)));
 		else
 			PacketSendUtility.sendPacket(target, addToJournal ? SM_QUEST_ACTION.add(qs) : SM_QUEST_ACTION.update(qs));
 		target.getController().updateNearbyQuests();
