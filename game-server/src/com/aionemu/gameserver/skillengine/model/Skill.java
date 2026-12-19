@@ -713,6 +713,12 @@ public class Skill {
 			playerEffector.getController().enterCombat(true);
 			playerEffector.blockQuitting();
 		}
+		if (isHostile()) { // blocks the targets once the effects are calculated, even if they're resisted or land later
+			for (Effect effect : effects) {
+				if (effect.getEffected() instanceof Player effectedPlayer && effectedPlayer != effector)
+					effectedPlayer.getHotspot().blockUse();
+			}
+		}
 
 		boolean isItemSkill = skillMethod == SkillMethod.ITEM;
 		boolean sentCastSpellResultPacket = false;
@@ -789,11 +795,8 @@ public class Skill {
 
 		if (isHostile()) {
 			for (Effect effect : effects) {
-				if (effect.getEffected() instanceof Player effectedPlayer) {
+				if (effect.getEffected() instanceof Player effectedPlayer)
 					effectedPlayer.getController().enterCombat(false);
-					if (effector != effectedPlayer)
-						effectedPlayer.getHotspot().blockUse();
-				}
 			}
 		}
 

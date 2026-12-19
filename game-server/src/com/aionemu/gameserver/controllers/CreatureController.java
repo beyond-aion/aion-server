@@ -354,6 +354,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			AIEventType.CREATURE_NEEDS_HELP);
 
 		getOwner().getGameStats().increaseAttackCounter();
+		if (target instanceof Player player) // whatever the outcome
+			player.getHotspot().blockUse();
 		if (addAttackObservers) {
 			getOwner().getObserveController().notifyAttackObservers(target, 0);
 		}

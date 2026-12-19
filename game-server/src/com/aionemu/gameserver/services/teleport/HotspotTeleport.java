@@ -127,7 +127,7 @@ public final class HotspotTeleport {
 	}
 
 	/**
-	 * Lifts the block after the player was moved somewhere else.
+	 * Lifts the block after the player was moved somewhere else or revived.
 	 */
 	public synchronized void clearBlock() {
 		busyUntil = 0;
