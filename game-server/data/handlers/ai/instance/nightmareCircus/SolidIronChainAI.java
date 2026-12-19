@@ -25,7 +25,7 @@ public class SolidIronChainAI extends AggressiveNpcAI {
 	@Override
 	protected void handleDespawned() {
 		super.handleDespawned();
-		PacketSendUtility.broadcastToMap(getOwner(), new SM_PLAY_MOVIE(false, 0, 0, 983, true));
+		PacketSendUtility.broadcastToMap(getOwner(), SM_PLAY_MOVIE.cutscene(983));
 	}
 
 }

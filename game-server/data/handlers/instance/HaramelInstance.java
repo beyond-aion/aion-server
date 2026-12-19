@@ -28,7 +28,7 @@ public class HaramelInstance extends GeneralInstanceHandler {
 				if (player == null)
 					return;
 				sendMsg(SM_SYSTEM_MESSAGE.STR_MSG_IDNOVICE_HAMEROON_TREASUREBOX_SPAWN());
-				PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(false, 0, 0, 457, true));
+				PacketSendUtility.sendPacket(player, SM_PLAY_MOVIE.cutscene(457));
 				switch (player.getPlayerClass()) {
 					case GLADIATOR:
 					case TEMPLAR:

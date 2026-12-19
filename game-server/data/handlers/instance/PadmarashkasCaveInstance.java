@@ -67,7 +67,7 @@ public class PadmarashkasCaveInstance extends GeneralInstanceHandler {
 	@Override
 	public void onEnterZone(Player player, ZoneInstance zone) {
 		if (zone.matches("PADMARASHKAS_NEST_320150000") && moviePlayed.compareAndSet(false, true))
-			PacketSendUtility.broadcastToMap(instance, new SM_PLAY_MOVIE(false, 0, 0, 488, true));
+			PacketSendUtility.broadcastToMap(instance, SM_PLAY_MOVIE.cutscene(488));
 	}
 
 	@Override

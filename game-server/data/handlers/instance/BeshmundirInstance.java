@@ -66,7 +66,7 @@ public class BeshmundirInstance extends GeneralInstanceHandler {
 				instance.setDoorState(467, true);
 				break;
 			case 799342:
-				sendPacket(new SM_PLAY_MOVIE(false, 0, 0, 447, true));
+				sendPacket(SM_PLAY_MOVIE.cutscene(447));
 				break;
 			case 216157:
 			case 216238:

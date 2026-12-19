@@ -25,6 +25,7 @@ import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestActionType;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -650,12 +651,12 @@ public abstract class AbstractQuestHandler {
 	}
 
 	public boolean playQuestMovie(QuestEnv env, int movieId) {
-		return playQuestMovie(env, movieId, false);
+		return playQuestMovie(env, movieId, MovieType.CUTSCENE);
 	}
 
-	public boolean playQuestMovie(QuestEnv env, int cutsceneId, boolean isCutsceneMovie) {
+	public boolean playQuestMovie(QuestEnv env, int cutsceneId, MovieType movieType) {
 		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
-		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(isCutsceneMovie, targetObjectId, env.getQuestId(), cutsceneId, true));
+		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movieType, targetObjectId, env.getQuestId(), cutsceneId, true));
 		return false;
 	}
 

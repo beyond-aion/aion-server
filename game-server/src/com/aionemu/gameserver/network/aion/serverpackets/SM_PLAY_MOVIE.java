@@ -13,6 +13,24 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 public class SM_PLAY_MOVIE extends AionServerPacket {
 
 	/**
+	 * Where the client takes the cutscene from: its scripted cutscenes or its prerendered movies.
+	 */
+	public enum MovieType {
+		CUTSCENE(0),
+		MOVIE(1);
+
+		private final byte id;
+
+		MovieType(int id) {
+			this.id = (byte) id;
+		}
+
+		public static MovieType fromId(int id) {
+			return id == MOVIE.id ? MOVIE : CUTSCENE;
+		}
+	}
+
+	/**
 	 * Who the cutscene is played for. The client only returns it in {@link com.aionemu.gameserver.network.aion.clientpackets.CM_PLAY_MOVIE_END}.
 	 */
 	public enum ShareMode {
@@ -34,21 +52,28 @@ public class SM_PLAY_MOVIE extends AionServerPacket {
 		public byte getId() {
 			return id;
 		}
+
+		public static ShareMode fromId(int id) {
+			for (ShareMode mode : values())
+				if (mode.id == id)
+					return mode;
+			return null;
+		}
 	}
 
-	private final boolean isMovie;
+	private final MovieType movieType;
 	private final int objectId;
 	private final int questId;
 	private final int cutsceneId;
 	private final ShareMode shareMode;
 	private final boolean canSkip;
 
-	public SM_PLAY_MOVIE(boolean isCutsceneMovie, int objectId, int questId, int cutsceneId, boolean canSkip) {
-		this(isCutsceneMovie, objectId, questId, cutsceneId, ShareMode.SELF, canSkip);
+	public SM_PLAY_MOVIE(MovieType movieType, int objectId, int questId, int cutsceneId, boolean canSkip) {
+		this(movieType, objectId, questId, cutsceneId, ShareMode.SELF, canSkip);
 	}
 
-	public SM_PLAY_MOVIE(boolean isCutsceneMovie, int objectId, int questId, int cutsceneId, ShareMode shareMode, boolean canSkip) {
-		this.isMovie = isCutsceneMovie;
+	public SM_PLAY_MOVIE(MovieType movieType, int objectId, int questId, int cutsceneId, ShareMode shareMode, boolean canSkip) {
+		this.movieType = movieType;
 		this.objectId = objectId;
 		this.questId = questId;
 		this.cutsceneId = cutsceneId;
@@ -56,10 +81,24 @@ public class SM_PLAY_MOVIE extends AionServerPacket {
 		this.canSkip = canSkip;
 	}
 
+	/**
+	 * A cutscene of no quest that the player can skip.
+	 */
+	public static SM_PLAY_MOVIE cutscene(int cutsceneId) {
+		return new SM_PLAY_MOVIE(MovieType.CUTSCENE, 0, 0, cutsceneId, true);
+	}
+
+	/**
+	 * A cutscene of no quest that the player has to watch to the end.
+	 */
+	public static SM_PLAY_MOVIE unskippableCutscene(int cutsceneId) {
+		return new SM_PLAY_MOVIE(MovieType.CUTSCENE, 0, 0, cutsceneId, false);
+	}
+
 	@Override
 	protected void writeImpl(AionConnection con) {
 		con.getActivePlayer().setCustomState(CustomPlayerState.WATCHING_CUTSCENE);
-		writeC(isMovie ? 1 : 0); // if 1: CutSceneMovies else CutScenes
+		writeC(movieType.id);
 		writeD(objectId);
 		writeD(questId);
 		writeD(cutsceneId);

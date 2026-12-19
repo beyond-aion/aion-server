@@ -5,6 +5,7 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlType;
 
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -24,6 +25,7 @@ public class PlayCutsceneOperation extends QuestOperation {
 	@Override
 	public void doOperate(QuestEnv env) {
 		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
-		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movie, targetObjectId, env.getQuestId(), id, true));
+		MovieType movieType = movie ? MovieType.MOVIE : MovieType.CUTSCENE;
+		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movieType, targetObjectId, env.getQuestId(), id, true));
 	}
 }

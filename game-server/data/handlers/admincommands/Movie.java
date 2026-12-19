@@ -1,6 +1,7 @@
 package admincommands;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.chathandlers.AdminCommand;
@@ -25,6 +26,6 @@ public class Movie extends AdminCommand {
 		}
 		boolean isCutsceneMovie = "m".equalsIgnoreCase(params[0]);
 		int cutsceneId = Integer.parseInt(params[isCutsceneMovie ? 1 : 0]);
-		PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(isCutsceneMovie, 0, 0, cutsceneId, true));
+		PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(isCutsceneMovie ? MovieType.MOVIE : MovieType.CUTSCENE, 0, 0, cutsceneId, true));
 	}
 }
