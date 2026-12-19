@@ -654,6 +654,13 @@ public abstract class AbstractQuestHandler {
 		return playQuestMovie(env, movieId, MovieType.CUTSCENE);
 	}
 
+	/**
+	 * Plays the cutscene for the player alone.
+	 * <p>
+	 * TODO: Some quests play their cutscene for the group, alliance or league members on the same quest step within 50 m, or for the members the
+	 * quest can be shared with ({@link SM_PLAY_MOVIE.ShareMode}). Which quests do so is not known yet. A second cutscene should also not be sent
+	 * while the player still watches one.
+	 */
 	public boolean playQuestMovie(QuestEnv env, int cutsceneId, MovieType movieType) {
 		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
 		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movieType, targetObjectId, env.getQuestId(), cutsceneId, true));

@@ -22,6 +22,7 @@ public class PlayCutsceneOperation extends QuestOperation {
 	@XmlAttribute
 	protected boolean movie;
 
+	// TODO: only plays for the player, see AbstractQuestHandler.playQuestMovie
 	@Override
 	public void doOperate(QuestEnv env) {
 		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();

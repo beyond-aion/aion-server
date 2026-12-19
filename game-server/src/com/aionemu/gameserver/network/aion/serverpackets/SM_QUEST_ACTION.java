@@ -206,7 +206,20 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 		ABANDON(3),
 		TIMER(4),
 		SHARE(5),
-		NPC_FACTION_QUEST(6);
+		NPC_FACTION_QUEST(6),
+		/**
+		 * Puts a quest back into the client's list of quests that can be taken on the map. Only used for quests that the whole server can take a
+		 * limited number of times ({@code max_count_limitedquest} and {@code count_recover_limitedquest} in the client's quest data).
+		 */
+		LIMITED_QUEST_AVAILABLE(11),
+		/**
+		 * Sent to all players of the world once the last of a limited quest was taken. The client removes it from the quests that can be taken on
+		 * the map.
+		 * <p>
+		 * Not sent: in 4.8 only the test quests 9645, 9661 and 9663 and the level 99 quests 13816 and 23816 have a limit, so the server doesn't
+		 * keep one.
+		 */
+		LIMITED_QUEST_TAKEN_UP(12);
 
 		private final int id;
 

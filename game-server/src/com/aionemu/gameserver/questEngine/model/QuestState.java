@@ -120,6 +120,9 @@ public class QuestState implements Persistable {
 	/**
 	 * @return The choice some quests remember, such as the reward or class the player took. The client keeps it with the quest, other quests can
 	 *         check it after this one is finished. 0 if not set.
+	 *         <p>
+	 *         TODO: Quests 1099, 2099 and 2677 (XML scripts) and 1989, 2989, 3940 and 4944 don't set it yet, and neither do the events 50010,
+	 *         51010 and 80298 to 80305 whose follow-up quests check it.
 	 */
 	public int getBranch() {
 		return branch;
