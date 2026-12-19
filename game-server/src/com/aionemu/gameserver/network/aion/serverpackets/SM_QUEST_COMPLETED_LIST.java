@@ -50,7 +50,7 @@ public class SM_QUEST_COMPLETED_LIST extends AionServerPacket {
 		writeH(lastPart ? -questStates.size() : questStates.size());
 		for (QuestState qs : questStates) {
 			writeD(qs.getQuestId());
-			writeC(Math.min(qs.getCompleteCount(), 255));
+			writeC(cappedCompleteCount(qs));
 			writeC(completionsSinceRepeatReset(qs)); // the client only reads it for the list of an inspected player
 		}
 	}
@@ -61,7 +61,11 @@ public class SM_QUEST_COMPLETED_LIST extends AionServerPacket {
 	 */
 	private static int completionsSinceRepeatReset(QuestState qs) {
 		if (!DataManager.QUEST_DATA.getQuestById(qs.getQuestId()).isTimeBased())
-			return qs.getCompleteCount();
+			return cappedCompleteCount(qs);
 		return qs.getNextRepeatTime() != null && System.currentTimeMillis() < qs.getNextRepeatTime().getTime() ? 1 : 0;
+	}
+
+	private static int cappedCompleteCount(QuestState qs) {
+		return Math.min(qs.getCompleteCount(), 255);
 	}
 }
