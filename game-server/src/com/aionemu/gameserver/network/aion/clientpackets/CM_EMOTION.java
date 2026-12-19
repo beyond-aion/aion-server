@@ -126,9 +126,6 @@ public class CM_EMOTION extends AionClientPacket {
 		if (emotionType == EmotionType.SELECT_TARGET) // the target change itself comes with CM_TARGET_SELECT
 			return;
 
-		if (cancelsActions(emotionType))
-			player.getController().cancelAllActions();
-
 		// check for stance
 		if (player.getController().isUnderStance()) {
 			switch (emotionType) {
@@ -140,6 +137,9 @@ public class CM_EMOTION extends AionClientPacket {
 					return;
 			}
 		}
+
+		if (cancelsActions(emotionType))
+			player.getController().cancelAllActions();
 
 		switch (emotionType) {
 			case SIT:

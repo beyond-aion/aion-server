@@ -620,6 +620,18 @@ public class PlayerController extends CreatureController<Player> {
 		cancelActionsExceptSkill();
 	}
 
+	/**
+	 * Ends the spawn protection and whatever the player was busy with, except a skill cast, after he took damage or lost control over himself.
+	 */
+	public void interruptActionsExceptSkill() {
+		Player player = getOwner();
+		if (player.isProtectionActive())
+			stopProtectionActiveTask();
+		cancelActionsExceptSkill();
+		if (player.isLooting())
+			DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
+	}
+
 	private void cancelActionsExceptSkill() {
 		Player player = getOwner();
 		cancelUseItem();

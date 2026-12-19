@@ -32,7 +32,7 @@ public class Remove_skill_delay_all extends ConsoleCommand {
 			// ideally, the itemcooltime command should handle it but the 'On' GM panel button only sends this command
 			player.unsetCustomState(CustomPlayerState.NO_ITEM_COOLDOWN_MODE);
 			sendInfo(player, "Cooldown times of all items have been recovered.");
-		} else {
+		} else if (params[0].equals("0")) {
 			player.setCustomState(CustomPlayerState.NO_SKILL_COOLDOWN_MODE);
 			if (player.getHotspot().hasCooldown() || player.getSkillCoolDowns() != null && !player.getSkillCoolDowns().isEmpty()) {
 				// The GM panel hides cooldowns before sending this command, so temporarily show them for the reset packets.

@@ -11,7 +11,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_FLY_TIME;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATUPDATE_HP;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATUPDATE_MP;
 import com.aionemu.gameserver.services.LifeStatsRestoreService;
-import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.taskmanager.tasks.TeamStatUpdater;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
@@ -69,15 +68,7 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	private void interruptOnDamage(TYPE type) {
 		if (type == TYPE.HP || type == TYPE.HEAL_MP || type == TYPE.USED_HP || type == TYPE.USED_MP)
 			return;
-		if (owner.isProtectionActive())
-			owner.getController().stopProtectionActiveTask();
-		owner.getHotspot().cancel();
-		owner.getController().cancelUseItem();
-		var interactionTask = owner.getInteractionTask();
-		if (interactionTask != null)
-			interactionTask.abort();
-		if (owner.isLooting())
-			DropService.getInstance().closeDropList(owner, owner.getLootingNpcOid());
+		owner.getController().interruptActionsExceptSkill();
 	}
 
 	private void sendGroupPacketUpdate() {

@@ -65,12 +65,13 @@ public final class HotspotTeleport {
 		if (!canUse(hotspot, kinah))
 			return;
 
+		long castStart = System.currentTimeMillis();
 		startCast(locId, new ActionObserver(ObserverType.MOVE) {
 			@Override
 			public void moved() {
 				cancelCast(this);
 			}
-		}, () -> finish(hotspot, kinah));
+		}, () -> finish(hotspot, kinah, castStart));
 	}
 
 	// Custom maps share the cast animation and cancel button, but use item interruption rules.
@@ -126,8 +127,12 @@ public final class HotspotTeleport {
 		PacketSendUtility.broadcastPacket(player, SM_BIND_POINT_TELEPORT.cancel(player.getObjectId()), true);
 	}
 
-	private void finish(HotspotTemplate hotspot, long kinah) {
-		if (!canUse(hotspot, kinah)) {
+	/**
+	 * Damage and the player's own attacks end the cast, but hits without damage (misses, shields, resisted debuffs) don't. Retail doesn't check combat
+	 * at all, but then a player could leave a fight behind a shield, so any combat since the cast started cancels it here.
+	 */
+	private void finish(HotspotTemplate hotspot, long kinah, long castStart) {
+		if (!canUse(hotspot, kinah) || player.getController().getLastCombatTime() >= castStart) {
 			broadcastCancel();
 			return;
 		}

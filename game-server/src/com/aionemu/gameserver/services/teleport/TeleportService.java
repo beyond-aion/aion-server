@@ -190,7 +190,7 @@ public class TeleportService {
 	static void scheduleHotspotTeleport(Player player, HotspotTemplate hotspot) {
 		player.unblockQuitting();
 		scheduleTeleport(new SpawnTask(player, hotspot.getWorldId(), player.getInstanceId(), hotspot.getX(), hotspot.getY(), hotspot.getZ(),
-			player.getHeading(), TeleportAnimation.NONE, null), 600);
+			hotspot.getHeading(), TeleportAnimation.NONE, null), 600);
 	}
 
 	private static void scheduleTeleport(SpawnTask spawnTask, long delayMillis) {
@@ -480,14 +480,16 @@ public class TeleportService {
 	}
 
 	private static boolean canChangeChannelNow(Player player, WorldMap map) {
-		return map.getInstanceCount() > 1 && canRelocateOnMap(player);
+		if (map.getInstanceCount() <= 1)
+			return false;
+		// retail does not check combat, but then a forged packet would let players escape a fight
+		if (player.getController().isInCombat())
+			return false;
+		return canRelocateOnMap(player);
 	}
 
 	static boolean canRelocateOnMap(Player player) {
 		if (player.isDead() || !player.isSpawned() || player.hasStore() || player.isTrading() || player.isLooting())
-			return false;
-		// retail does not check combat, but then a forged packet would let players escape a fight
-		if (player.getController().isInCombat())
 			return false;
 		if (player.isFlying() || player.isUsingFlightTransporterOrWindstream() || player.isInPlayerMode(PlayerMode.RIDE))
 			return false;
