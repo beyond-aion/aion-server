@@ -8,7 +8,7 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 /**
  * @author ginho1
  */
-public class CM_BIND_POINT_TELEPORT extends AionClientPacket {
+public class CM_HOTSPOT extends AionClientPacket {
 
 	private HotspotAction action;
 	private int actionId;

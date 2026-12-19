@@ -7,34 +7,34 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 /**
  * @author ginho1
  */
-public class SM_BIND_POINT_TELEPORT extends AionServerPacket {
+public class SM_HOTSPOT extends AionServerPacket {
 
 	private final HotspotAction action;
 	private final int playerId;
 	private final int locId;
 	private final int cooldown;
 
-	private SM_BIND_POINT_TELEPORT(HotspotAction action, int playerId, int locId, int cooldown) {
+	private SM_HOTSPOT(HotspotAction action, int playerId, int locId, int cooldown) {
 		this.action = action;
 		this.playerId = playerId;
 		this.locId = locId;
 		this.cooldown = cooldown;
 	}
 
-	public static SM_BIND_POINT_TELEPORT cooldown(int seconds) {
-		return new SM_BIND_POINT_TELEPORT(HotspotAction.COOLDOWN, 0, 0, seconds);
+	public static SM_HOTSPOT cooldown(int seconds) {
+		return new SM_HOTSPOT(HotspotAction.COOLDOWN, 0, 0, seconds);
 	}
 
-	public static SM_BIND_POINT_TELEPORT start(int playerId, int locId) {
-		return new SM_BIND_POINT_TELEPORT(HotspotAction.START, playerId, locId, 0);
+	public static SM_HOTSPOT start(int playerId, int locId) {
+		return new SM_HOTSPOT(HotspotAction.START, playerId, locId, 0);
 	}
 
-	public static SM_BIND_POINT_TELEPORT cancel(int playerId) {
-		return new SM_BIND_POINT_TELEPORT(HotspotAction.CANCEL, playerId, 0, 0);
+	public static SM_HOTSPOT cancel(int playerId) {
+		return new SM_HOTSPOT(HotspotAction.CANCEL, playerId, 0, 0);
 	}
 
-	public static SM_BIND_POINT_TELEPORT complete(int playerId, int locId, int seconds) {
-		return new SM_BIND_POINT_TELEPORT(HotspotAction.COMPLETE, playerId, locId, seconds);
+	public static SM_HOTSPOT complete(int playerId, int locId, int seconds) {
+		return new SM_HOTSPOT(HotspotAction.COMPLETE, playerId, locId, seconds);
 	}
 
 	@Override

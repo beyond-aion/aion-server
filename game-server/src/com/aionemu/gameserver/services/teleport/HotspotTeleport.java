@@ -11,7 +11,7 @@ import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.hotspot.HotspotTemplate;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_BIND_POINT_TELEPORT;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_HOTSPOT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -38,7 +38,7 @@ public final class HotspotTeleport {
 	}
 
 	public void sendCooldown() {
-		PacketSendUtility.sendPacket(player, SM_BIND_POINT_TELEPORT.cooldown(remainingSeconds()));
+		PacketSendUtility.sendPacket(player, SM_HOTSPOT.cooldown(remainingSeconds()));
 	}
 
 	public synchronized void resetCooldown() {
@@ -90,7 +90,7 @@ public final class HotspotTeleport {
 		cast = observer;
 		player.getObserveController().addObserver(observer);
 		timer = ThreadPoolManager.getInstance().schedule(() -> completeCast(observer, onComplete), CAST_MILLIS);
-		PacketSendUtility.broadcastPacket(player, SM_BIND_POINT_TELEPORT.start(player.getObjectId(), locId), true);
+		PacketSendUtility.broadcastPacket(player, SM_HOTSPOT.start(player.getObjectId(), locId), true);
 	}
 
 	public synchronized void cancel() {
@@ -124,7 +124,7 @@ public final class HotspotTeleport {
 	}
 
 	private void broadcastCancel() {
-		PacketSendUtility.broadcastPacket(player, SM_BIND_POINT_TELEPORT.cancel(player.getObjectId()), true);
+		PacketSendUtility.broadcastPacket(player, SM_HOTSPOT.cancel(player.getObjectId()), true);
 	}
 
 	/**
@@ -146,7 +146,7 @@ public final class HotspotTeleport {
 		int cooldown = player.isInCustomState(CustomPlayerState.NO_SKILL_COOLDOWN_MODE) ? 0 : COOLDOWN_SECONDS;
 		if (cooldown > 0)
 			player.getCommonData().setHotspotCooldownEnd(System.currentTimeMillis() / 1000 + cooldown);
-		PacketSendUtility.broadcastPacket(player, SM_BIND_POINT_TELEPORT.complete(player.getObjectId(), hotspot.getId(), cooldown), true);
+		PacketSendUtility.broadcastPacket(player, SM_HOTSPOT.complete(player.getObjectId(), hotspot.getId(), cooldown), true);
 		TeleportService.scheduleHotspotTeleport(player, hotspot);
 	}
 

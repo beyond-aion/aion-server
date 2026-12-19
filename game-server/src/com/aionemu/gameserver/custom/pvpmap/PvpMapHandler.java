@@ -24,7 +24,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_BIND_POINT_TELEPORT;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_HOTSPOT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.PvpService;
@@ -202,7 +202,7 @@ public class PvpMapHandler extends GeneralInstanceHandler {
 
 	private void startTeleportation(Player p, boolean isLeaving) {
 		p.getHotspot().startCustomCast(1, () -> {
-			PacketSendUtility.broadcastPacket(p, SM_BIND_POINT_TELEPORT.complete(p.getObjectId(), 1, 0), true);
+			PacketSendUtility.broadcastPacket(p, SM_HOTSPOT.complete(p.getObjectId(), 1, 0), true);
 			ThreadPoolManager.getInstance().schedule(() -> {
 				if (!p.getController().isInCombat() && !p.isDeadOrDoomed()) {
 					if (isLeaving) {

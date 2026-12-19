@@ -22,18 +22,18 @@ class HotspotPacketTest {
 
 	@Test
 	void loginContainsOnlyRemainingSeconds() {
-		assertBody(SM_BIND_POINT_TELEPORT.cooldown(0), 0, 0);
-		assertBody(SM_BIND_POINT_TELEPORT.cooldown(523), 0, 523);
+		assertBody(SM_HOTSPOT.cooldown(0), 0, 0);
+		assertBody(SM_HOTSPOT.cooldown(523), 0, 523);
 	}
 
 	@Test
 	void castPacketsIncludeOnlyFieldsForTheirAction() {
-		assertBody(SM_BIND_POINT_TELEPORT.start(131685, 24), 1, 131685, 24);
-		assertBody(SM_BIND_POINT_TELEPORT.cancel(131685), 2, 131685);
-		assertBody(SM_BIND_POINT_TELEPORT.complete(131685, 24, 600), 3, 131685, 24, 600);
+		assertBody(SM_HOTSPOT.start(131685, 24), 1, 131685, 24);
+		assertBody(SM_HOTSPOT.cancel(131685), 2, 131685);
+		assertBody(SM_HOTSPOT.complete(131685, 24, 600), 3, 131685, 24, 600);
 	}
 
-	private static void assertBody(SM_BIND_POINT_TELEPORT packet, int action, int... fields) {
+	private static void assertBody(SM_HOTSPOT packet, int action, int... fields) {
 		ByteBuf buffer = Unpooled.buffer();
 		try {
 			packet.write(null, buffer);
