@@ -52,7 +52,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	private GeneralTeam<?, ?> registeredTeam;
 	private Future<?> emptyInstanceTask, updateNearbyQuestsTask;
 	private long timeLimitEndMillis; // 0 while no time limit was started
-	private int timeLimitStyle;
+	private SM_QUEST_ACTION.TimerStyle timeLimitStyle;
 
 	public WorldMapInstance(WorldMap parent, int instanceId, int maxPlayers, Function<WorldMapInstance, InstanceHandler> instanceHandlerSupplier) {
 		this.parent = parent;
@@ -256,14 +256,14 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	 * Shows a time limit to everyone inside. Players who enter later see the time that is left, players who leave lose the timer.
 	 */
 	public void startTimeLimit(int seconds) {
-		startTimeLimit(seconds, SM_QUEST_ACTION.INSTANCE_TIMER_STYLE);
+		startTimeLimit(seconds, SM_QUEST_ACTION.TimerStyle.INSTANCE);
 	}
 
 	/**
 	 * @param style
-	 *          how the client draws the timer, see {@link SM_QUEST_ACTION#instanceTimer(int, int, int)}
+	 *          how the client draws the timer, see {@link SM_QUEST_ACTION.TimerStyle}
 	 */
-	public synchronized void startTimeLimit(int seconds, int style) {
+	public synchronized void startTimeLimit(int seconds, SM_QUEST_ACTION.TimerStyle style) {
 		timeLimitStyle = style;
 		timeLimitEndMillis = System.currentTimeMillis() + seconds * 1000L;
 		forEachPlayer(player -> PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, seconds, style)));

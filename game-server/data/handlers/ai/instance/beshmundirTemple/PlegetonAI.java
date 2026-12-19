@@ -8,6 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
@@ -68,7 +69,7 @@ public class PlegetonAI extends NpcAI {
 	}
 
 	private void sendTimer() {
-		getPosition().getWorldMapInstance().startTimeLimit(420, 3);
+		getPosition().getWorldMapInstance().startTimeLimit(420, SM_QUEST_ACTION.TimerStyle.INSTANCE_BOSS);
 	}
 
 	@Override

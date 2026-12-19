@@ -31,9 +31,9 @@ class QuestActionPacketTest {
 	@Test
 	void writesInstanceTimerWithItsOwnIdAndStyle() {
 		assertBody(SM_QUEST_ACTION.questTimer(QUEST_ID, 900), "04 34120000 84030000 01");
-		assertBody(SM_QUEST_ACTION.questTimer(QUEST_ID, 0), "04 34120000 00000000 00");
+		assertBody(SM_QUEST_ACTION.questTimer(QUEST_ID, 0), "04 34120000 00000000 01");
 		assertBody(SM_QUEST_ACTION.instanceTimer(7, 900), "04 07000080 84030000 05");
-		assertBody(SM_QUEST_ACTION.instanceTimer(7, 0, 3), "04 07000080 00000000 03");
+		assertBody(SM_QUEST_ACTION.instanceTimer(7, 0, SM_QUEST_ACTION.TimerStyle.INSTANCE_BOSS), "04 07000080 00000000 03");
 	}
 
 	@Test

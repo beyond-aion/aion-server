@@ -14,28 +14,26 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	private static final int NPC_FACTION_QUEST_OFFERED = 1;
 	private static final int NPC_FACTION_QUEST_REMOVED = 2;
 	private static final int INSTANCE_TIMER_ID_BIT = 1 << 31; // keeps instance timer ids apart from quest ids
-	public static final int INSTANCE_TIMER_STYLE = 5;
 
 	private final ActionType actionType;
 	private final int questId;
-	private final int status;
-	private final int progress;
-	private final int value; // seconds for TIMER, sharer's object id for SHARE, offered or removed for NPC_FACTION_QUEST
-	private final boolean flag; // select in the journal for ADD, shared within an alliance for SHARE
-	private final int timerStyle;
+	// ADD and UPDATE
+	private int status;
+	private int progress;
+	// ADD
+	private boolean selectInJournal;
+	// TIMER
+	private int timerSeconds;
+	private TimerStyle timerStyle;
+	// SHARE
+	private int sharerObjectId;
+	private boolean shareInAlliance;
+	// NPC_FACTION_QUEST
+	private int npcFactionAction;
 
-	private SM_QUEST_ACTION(ActionType actionType, int questId, int status, int progress, int value, boolean flag) {
-		this(actionType, questId, status, progress, value, flag, 0);
-	}
-
-	private SM_QUEST_ACTION(ActionType actionType, int questId, int status, int progress, int value, boolean flag, int timerStyle) {
+	private SM_QUEST_ACTION(ActionType actionType, int questId) {
 		this.actionType = actionType;
 		this.questId = questId;
-		this.status = status;
-		this.progress = progress;
-		this.value = value;
-		this.flag = flag;
-		this.timerStyle = timerStyle;
 	}
 
 	public static SM_QUEST_ACTION add(QuestState quest) {
@@ -43,23 +41,24 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	}
 
 	public static SM_QUEST_ACTION add(QuestState quest, boolean selectInJournal) {
-		int progress = quest.getQuestVars().getQuestVars();
-		return new SM_QUEST_ACTION(ActionType.ADD, quest.getQuestId(), quest.getStatus().value(), progress, 0, selectInJournal);
+		SM_QUEST_ACTION packet = withState(ActionType.ADD, quest);
+		packet.selectInJournal = selectInJournal;
+		return packet;
 	}
 
 	public static SM_QUEST_ACTION update(QuestState quest) {
-		return new SM_QUEST_ACTION(ActionType.UPDATE, quest.getQuestId(), quest.getStatus().value(), quest.getQuestVars().getQuestVars(), 0, false);
+		return withState(ActionType.UPDATE, quest);
 	}
 
 	public static SM_QUEST_ACTION abandon(int questId) {
-		return new SM_QUEST_ACTION(ActionType.ABANDON, questId, 0, 0, 0, false);
+		return new SM_QUEST_ACTION(ActionType.ABANDON, questId);
 	}
 
 	/**
 	 * Shows the quest timer, or removes it if the time is 0.
 	 */
 	public static SM_QUEST_ACTION questTimer(int questId, int timeInSeconds) {
-		return new SM_QUEST_ACTION(ActionType.TIMER, questId, 0, 0, timeInSeconds, false, timeInSeconds > 0 ? 1 : 0);
+		return timer(questId, timeInSeconds, TimerStyle.QUEST);
 	}
 
 	/**
@@ -67,36 +66,59 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	 * one it shows, so removing it needs the same instance id.
 	 */
 	public static SM_QUEST_ACTION instanceTimer(int instanceId, int timeInSeconds) {
-		return instanceTimer(instanceId, timeInSeconds, INSTANCE_TIMER_STYLE);
+		return instanceTimer(instanceId, timeInSeconds, TimerStyle.INSTANCE);
 	}
 
 	/**
 	 * @param style
-	 *          how the client draws the timer, {@link #INSTANCE_TIMER_STYLE} for most instances
+	 *          how the client draws the timer, removing it needs the style it was shown with
 	 */
-	public static SM_QUEST_ACTION instanceTimer(int instanceId, int timeInSeconds, int style) {
-		return new SM_QUEST_ACTION(ActionType.TIMER, INSTANCE_TIMER_ID_BIT | instanceId, 0, 0, timeInSeconds, false, style);
+	public static SM_QUEST_ACTION instanceTimer(int instanceId, int timeInSeconds, TimerStyle style) {
+		return timer(INSTANCE_TIMER_ID_BIT | instanceId, timeInSeconds, style);
 	}
 
 	/**
 	 * Shows a question window that asks to share the quest with the packet receiver.
 	 */
-	public static SM_QUEST_ACTION shareOffer(int questId, int sharerId, boolean shareInAlliance) {
-		return new SM_QUEST_ACTION(ActionType.SHARE, questId, 0, 0, sharerId, shareInAlliance);
+	public static SM_QUEST_ACTION shareOffer(int questId, int sharerObjectId, boolean shareInAlliance) {
+		SM_QUEST_ACTION packet = new SM_QUEST_ACTION(ActionType.SHARE, questId);
+		packet.sharerObjectId = sharerObjectId;
+		packet.shareInAlliance = shareInAlliance;
+		return packet;
 	}
 
 	/**
 	 * Adds the quest to the npc faction quests the client lists.
 	 */
 	public static SM_QUEST_ACTION npcFactionQuestOffered(int questId) {
-		return new SM_QUEST_ACTION(ActionType.NPC_FACTION_QUEST, questId, 0, 0, NPC_FACTION_QUEST_OFFERED, false);
+		return npcFactionQuest(questId, NPC_FACTION_QUEST_OFFERED);
 	}
 
 	/**
 	 * Removes the quest from the npc faction quests the client lists, when the player leaves the faction.
 	 */
 	public static SM_QUEST_ACTION npcFactionQuestRemoved(int questId) {
-		return new SM_QUEST_ACTION(ActionType.NPC_FACTION_QUEST, questId, 0, 0, NPC_FACTION_QUEST_REMOVED, false);
+		return npcFactionQuest(questId, NPC_FACTION_QUEST_REMOVED);
+	}
+
+	private static SM_QUEST_ACTION withState(ActionType actionType, QuestState quest) {
+		SM_QUEST_ACTION packet = new SM_QUEST_ACTION(actionType, quest.getQuestId());
+		packet.status = quest.getStatus().value();
+		packet.progress = quest.getQuestVars().getQuestVars();
+		return packet;
+	}
+
+	private static SM_QUEST_ACTION timer(int timerId, int timeInSeconds, TimerStyle style) {
+		SM_QUEST_ACTION packet = new SM_QUEST_ACTION(ActionType.TIMER, timerId);
+		packet.timerSeconds = timeInSeconds;
+		packet.timerStyle = style;
+		return packet;
+	}
+
+	private static SM_QUEST_ACTION npcFactionQuest(int questId, int action) {
+		SM_QUEST_ACTION packet = new SM_QUEST_ACTION(ActionType.NPC_FACTION_QUEST, questId);
+		packet.npcFactionAction = action;
+		return packet;
 	}
 
 	@Override
@@ -108,7 +130,7 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 				writeH(status);
 				writeD(progress); // all six quest vars
 				writeH(0); // quest branch, which we don't have
-				writeC(flag ? 1 : 0); // select the quest in the journal
+				writeC(selectInJournal ? 1 : 0);
 				break;
 			case UPDATE:
 				writeH(status);
@@ -119,16 +141,34 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 				writeD(0); // reason, 0 for giving up
 				break;
 			case TIMER:
-				writeD(value);
-				writeC(timerStyle);
+				writeD(timerSeconds); // 0 removes the timer
+				writeC(timerStyle.id);
 				break;
 			case SHARE:
-				writeD(value);
-				writeD(flag ? 1 : 0); // 0: group, 1: alliance
+				writeD(sharerObjectId);
+				writeD(shareInAlliance ? 1 : 0);
 				break;
 			case NPC_FACTION_QUEST:
-				writeD(value);
+				writeD(npcFactionAction);
 				break;
+		}
+	}
+
+	/**
+	 * How the client draws a timer. The values are the ones the quest and instance scripts pass, what each looks like isn't known.
+	 */
+	public enum TimerStyle {
+		/** Quest timers */
+		QUEST(1),
+		/** Only used for the boss time limit in Beshmundir Temple */
+		INSTANCE_BOSS(3),
+		/** Instance time limits */
+		INSTANCE(5);
+
+		private final byte id;
+
+		TimerStyle(int id) {
+			this.id = (byte) id;
 		}
 	}
 
