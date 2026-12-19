@@ -20,6 +20,7 @@ public class QuestState implements Persistable {
 	private int questFlags;
 	private QuestStatus status;
 	private int completeCount;
+	private int completeCountAtReset;
 	private Timestamp completeTime;
 	private Timestamp nextRepeatTime;
 	private Integer reward;
@@ -93,7 +94,45 @@ public class QuestState implements Persistable {
 
 	public void setCompleteCount(int completeCount) {
 		this.completeCount = completeCount;
+		completeCountAtReset = Math.min(completeCountAtReset, completeCount);
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
+	}
+
+	/**
+	 * @return How often the quest was completed since its last daily or weekly reset. For quests without a repeat time, all completions.
+	 */
+	public int getCompletionsSinceReset() {
+		return completeCount - completeCountAtReset;
+	}
+
+	/**
+	 * @return The complete count at the last daily or weekly reset of this quest, 0 for quests without a repeat time.
+	 */
+	public int getCompleteCountAtReset() {
+		return completeCountAtReset;
+	}
+
+	public void setCompleteCountAtReset(int completeCountAtReset) {
+		this.completeCountAtReset = completeCountAtReset;
+		setPersistentState(PersistentState.UPDATE_REQUIRED);
+	}
+
+	/**
+	 * Starts a new repeat period once the repeat time of a completed daily or weekly quest has come: the completions since the reset count from
+	 * zero again. Doesn't check the max repeat count, the reset happens anyway.
+	 *
+	 * @return True if the quest has a repeat time and it has come.
+	 */
+	public boolean resetRepeatPeriod() {
+		if (status != QuestStatus.COMPLETE || !DataManager.QUEST_DATA.getQuestById(questId).isTimeBased() || !isRepeatTimeReached())
+			return false;
+		if (completeCountAtReset != completeCount)
+			setCompleteCountAtReset(completeCount);
+		return true;
+	}
+
+	private boolean isRepeatTimeReached() {
+		return nextRepeatTime == null || System.currentTimeMillis() >= nextRepeatTime.getTime();
 	}
 
 	public void setNextRepeatTime(Timestamp nextRepeatTime) {
@@ -151,12 +190,7 @@ public class QuestState implements Persistable {
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 		if (completeCount >= template.getMaxRepeatCount() && template.getMaxRepeatCount() != 255)
 			return false;
-		if (template.isTimeBased() && nextRepeatTime != null) {
-			Timestamp currentTime = new Timestamp(System.currentTimeMillis());
-			if (currentTime.before(nextRepeatTime))
-				return false;
-		}
-		return true;
+		return !template.isTimeBased() || isRepeatTimeReached();
 	}
 
 	@Override

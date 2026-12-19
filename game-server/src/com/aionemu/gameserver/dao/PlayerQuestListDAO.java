@@ -26,12 +26,12 @@ public class PlayerQuestListDAO {
 	private static final Logger log = LoggerFactory.getLogger(PlayerQuestListDAO.class);
 
 	public static final String SELECT_QUERY = "SELECT `quest_id`, `status`, `quest_vars`, `flags`, `complete_count`,"
-		+ " `next_repeat_time`, `reward`, `branch`, `complete_time` FROM `player_quests` WHERE `player_id`=?";
-	public static final String UPDATE_QUERY = "UPDATE `player_quests` SET `status`=?, `quest_vars`=?, `flags`=?,"
-		+ " `complete_count`=?, `next_repeat_time`=?, `reward`=?, `branch`=?, `complete_time`=? WHERE `player_id`=? AND `quest_id`=?";
+		+ " `complete_count_at_reset`, `next_repeat_time`, `reward`, `branch`, `complete_time` FROM `player_quests` WHERE `player_id`=?";
+	public static final String UPDATE_QUERY = "UPDATE `player_quests` SET `status`=?, `quest_vars`=?, `flags`=?, `complete_count`=?,"
+		+ " `complete_count_at_reset`=?, `next_repeat_time`=?, `reward`=?, `branch`=?, `complete_time`=? WHERE `player_id`=? AND `quest_id`=?";
 	public static final String DELETE_QUERY = "DELETE FROM `player_quests` WHERE `player_id`=? AND `quest_id`=?";
 	public static final String INSERT_QUERY = "INSERT INTO `player_quests` (`player_id`, `quest_id`, `status`, `quest_vars`, `flags`,"
-		+ " `complete_count`, `next_repeat_time`, `reward`, `branch`, `complete_time`) VALUES (?,?,?,?,?,?,?,?,?,?)";
+		+ " `complete_count`, `complete_count_at_reset`, `next_repeat_time`, `reward`, `branch`, `complete_time`) VALUES (?,?,?,?,?,?,?,?,?,?,?)";
 
 	public static QuestStateList load(int playerObjId) {
 		QuestStateList questStateList = new QuestStateList();
@@ -50,6 +50,7 @@ public class PlayerQuestListDAO {
 					Timestamp completeTime = rset.getTimestamp("complete_time");
 					QuestStatus status = QuestStatus.valueOf(rset.getString("status"));
 					QuestState questState = new QuestState(questId, status, questVars, flags, completeCount, nextRepeatTime, reward, completeTime);
+					questState.setCompleteCountAtReset(rset.getInt("complete_count_at_reset"));
 					questState.setBranch(rset.getInt("branch"));
 					questState.setPersistentState(PersistentState.UPDATED);
 					questStateList.addQuest(questId, questState);
@@ -96,10 +97,11 @@ public class PlayerQuestListDAO {
 				ps.setInt(4, qs.getQuestVars().getQuestVars());
 				ps.setInt(5, qs.getFlags());
 				ps.setInt(6, qs.getCompleteCount());
-				ps.setObject(7, qs.getNextRepeatTime(), Types.TIMESTAMP); // supports inserting null value
-				ps.setObject(8, qs.getRewardGroup(), Types.SMALLINT); // supports inserting null value
-				ps.setInt(9, qs.getBranch());
-				ps.setObject(10, qs.getLastCompleteTime(), Types.TIMESTAMP); // supports inserting null value
+				ps.setInt(7, qs.getCompleteCountAtReset());
+				ps.setObject(8, qs.getNextRepeatTime(), Types.TIMESTAMP); // supports inserting null value
+				ps.setObject(9, qs.getRewardGroup(), Types.SMALLINT); // supports inserting null value
+				ps.setInt(10, qs.getBranch());
+				ps.setObject(11, qs.getLastCompleteTime(), Types.TIMESTAMP); // supports inserting null value
 				ps.addBatch();
 			}
 
@@ -122,12 +124,13 @@ public class PlayerQuestListDAO {
 				ps.setInt(2, qs.getQuestVars().getQuestVars());
 				ps.setInt(3, qs.getFlags());
 				ps.setInt(4, qs.getCompleteCount());
-				ps.setObject(5, qs.getNextRepeatTime(), Types.TIMESTAMP); // supports inserting null value
-				ps.setObject(6, qs.getRewardGroup(), Types.SMALLINT); // supports inserting null value
-				ps.setInt(7, qs.getBranch());
-				ps.setObject(8, qs.getLastCompleteTime(), Types.TIMESTAMP); // supports inserting null value
-				ps.setInt(9, playerId);
-				ps.setInt(10, qs.getQuestId());
+				ps.setInt(5, qs.getCompleteCountAtReset());
+				ps.setObject(6, qs.getNextRepeatTime(), Types.TIMESTAMP); // supports inserting null value
+				ps.setObject(7, qs.getRewardGroup(), Types.SMALLINT); // supports inserting null value
+				ps.setInt(8, qs.getBranch());
+				ps.setObject(9, qs.getLastCompleteTime(), Types.TIMESTAMP); // supports inserting null value
+				ps.setInt(10, playerId);
+				ps.setInt(11, qs.getQuestId());
 				ps.addBatch();
 			}
 

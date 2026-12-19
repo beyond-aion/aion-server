@@ -3,7 +3,6 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import java.util.List;
 import java.util.function.Function;
 
-import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_LIST.ListOwner;
@@ -13,6 +12,9 @@ import com.aionemu.gameserver.utils.collections.ListPart;
 /**
  * The quests the player has completed, with how often. Long lists are split over several packets, the first one replaces the client's list and
  * the others add to it.
+ * <p>
+ * Each entry holds the complete count and the completions since the last daily or weekly reset, both capped at 255. Retail caps only the
+ * first one and sends the low byte of the second, which wraps after 255 completions of a quest without a repeat time.
  *
  * @author MrPoke, Neon
  */
@@ -50,22 +52,9 @@ public class SM_QUEST_COMPLETED_LIST extends AionServerPacket {
 		writeH(lastPart ? -questStates.size() : questStates.size());
 		for (QuestState qs : questStates) {
 			writeD(qs.getQuestId());
-			writeC(cappedCompleteCount(qs));
-			writeC(completionsSinceRepeatReset(qs)); // the client only reads it for the list of an inspected player
+			writeC(Math.min(qs.getCompleteCount(), 255));
+			writeC(Math.min(qs.getCompletionsSinceReset(), 255)); // the client only reads it for the list of an inspected player
 		}
 	}
 
-	/**
-	 * The client expects the completions since the last daily or weekly reset. We only know if the next reset is still to come, which allows one
-	 * completion per reset.
-	 */
-	private static int completionsSinceRepeatReset(QuestState qs) {
-		if (!DataManager.QUEST_DATA.getQuestById(qs.getQuestId()).isTimeBased())
-			return cappedCompleteCount(qs);
-		return qs.getNextRepeatTime() != null && System.currentTimeMillis() < qs.getNextRepeatTime().getTime() ? 1 : 0;
-	}
-
-	private static int cappedCompleteCount(QuestState qs) {
-		return Math.min(qs.getCompleteCount(), 255);
-	}
 }
