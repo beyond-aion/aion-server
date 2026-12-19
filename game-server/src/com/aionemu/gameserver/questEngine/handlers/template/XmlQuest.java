@@ -106,7 +106,7 @@ public class XmlQuest extends AbstractTemplateQuestHandler {
 		}
 		for (OnEnterZoneEvent onEnterZoneEvent : onEnterZoneEvents) {
 			for (String zone : onEnterZoneEvent.getZones()) {
-					qe.registerOnEnterZone(zone, questId);
+				qe.registerOnEnterZone(zone, questId);
 			}
 		}
 		for (OnItemUseEvent onItemUseEvent : onItemUseEvents) {

@@ -43,7 +43,8 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	}
 
 	public static SM_QUEST_ACTION add(QuestState quest, boolean selectInJournal) {
-		return new SM_QUEST_ACTION(ActionType.ADD, quest.getQuestId(), quest.getStatus().value(), quest.getQuestVars().getQuestVars(), 0, selectInJournal);
+		int progress = quest.getQuestVars().getQuestVars();
+		return new SM_QUEST_ACTION(ActionType.ADD, quest.getQuestId(), quest.getStatus().value(), progress, 0, selectInJournal);
 	}
 
 	public static SM_QUEST_ACTION update(QuestState quest) {

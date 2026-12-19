@@ -152,7 +152,8 @@ public class XMLStartCondition {
 			for (FinishedQuestCond fqc : finished) {
 				QuestState qs = qsl.getQuestState(fqc.getQuestId());
 				sb.append(" q").append(fqc.getQuestId()).append('=')
-					.append(qs == null ? "never acquired" : qs.getStatus() + ", completeCount " + qs.getCompleteCount() + ", rewardGroup " + qs.getRewardGroup());
+					.append(qs == null ? "never acquired"
+						: qs.getStatus() + ", completeCount " + qs.getCompleteCount() + ", rewardGroup " + qs.getRewardGroup());
 				if (fqc.getReward() >= 0)
 					sb.append(" (required rewardGroup ").append(fqc.getReward()).append(')');
 				QuestTemplate template = DataManager.QUEST_DATA.getQuestById(fqc.getQuestId());
