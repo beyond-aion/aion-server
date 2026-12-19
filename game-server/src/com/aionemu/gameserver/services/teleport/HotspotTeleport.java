@@ -25,13 +25,13 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public final class HotspotTeleport {
 
 	private static final int CAST_MILLIS = 10_000;
-	private static final int CRAFT_BLOCK_MILLIS = 10_000;
+	private static final int BUSY_MILLIS = 10_000;
 	private static final int COOLDOWN_SECONDS = 600;
 
 	private final Player player;
 	private ActionObserver cast;
 	private ScheduledFuture<?> timer;
-	private long craftingBlockEnd;
+	private long busyUntil;
 
 	public HotspotTeleport(Player player) {
 		this.player = player;
@@ -65,13 +65,12 @@ public final class HotspotTeleport {
 		if (!canUse(hotspot, kinah))
 			return;
 
-		long castStart = System.currentTimeMillis();
 		startCast(locId, new ActionObserver(ObserverType.MOVE) {
 			@Override
 			public void moved() {
 				cancelCast(this);
 			}
-		}, () -> finish(hotspot, kinah, castStart));
+		}, () -> finish(hotspot, kinah));
 	}
 
 	// Custom maps share the cast animation and cancel button, but use item interruption rules.
@@ -118,9 +117,12 @@ public final class HotspotTeleport {
 		onComplete.run();
 	}
 
-	// Even a short craft blocks completion, but the cast bar stays up until the timer expires.
-	public synchronized void onCraftStart() {
-		craftingBlockEnd = System.currentTimeMillis() + CRAFT_BLOCK_MILLIS;
+	/**
+	 * Starting a craft or losing HP or MP to a hit blocks map teleports for 10 seconds. Even a short craft blocks completion, but the cast bar stays up
+	 * until the timer expires.
+	 */
+	public synchronized void blockUse() {
+		busyUntil = System.currentTimeMillis() + BUSY_MILLIS;
 	}
 
 	private void broadcastCancel() {
@@ -128,11 +130,10 @@ public final class HotspotTeleport {
 	}
 
 	/**
-	 * Damage and the player's own attacks end the cast, but hits without damage (misses, shields, resisted debuffs) don't. Retail doesn't check combat
-	 * at all, but then a player could leave a fight behind a shield, so any combat since the cast started cancels it here.
+	 * Damage and the player's own attacks end the cast, but hits without damage (misses, absorbed by a shield, resisted debuffs) don't.
 	 */
-	private void finish(HotspotTemplate hotspot, long kinah, long castStart) {
-		if (!canUse(hotspot, kinah) || player.getController().getLastCombatTime() >= castStart) {
+	private void finish(HotspotTemplate hotspot, long kinah) {
+		if (!canUse(hotspot, kinah)) {
 			broadcastCancel();
 			return;
 		}
@@ -159,7 +160,7 @@ public final class HotspotTeleport {
 		if (connection == null || connection.isClosing() || player.isDeadOrDoomed() || player.isCasting()
 			|| player.getMoveController().isInMove() || player.getController().hasScheduledTask(TaskId.ITEM_USE)
 			|| player.getController().hasScheduledTask(TaskId.SKILL_USE)
-			|| System.currentTimeMillis() <= craftingBlockEnd || hasCooldown() || !TeleportService.canRelocateOnMap(player))
+			|| System.currentTimeMillis() <= busyUntil || hasCooldown() || !TeleportService.canRelocateOnMap(player))
 			return false;
 
 		double distance = PositionUtil.getDistance(player, hotspot.getX(), hotspot.getY(), hotspot.getZ());
