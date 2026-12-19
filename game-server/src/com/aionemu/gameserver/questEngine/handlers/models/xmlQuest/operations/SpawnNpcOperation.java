@@ -11,13 +11,14 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
  * Spawns npcs for the player, like the ambushes and props a quest step sets up. Without x/y/z they appear around the player, otherwise at
- * the given position.
+ * the given position. Without h they face the player.
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SpawnNpcOperation")
@@ -60,7 +61,7 @@ public class SpawnNpcOperation extends QuestOperation {
 	}
 
 	private void spawnAll(Player player, int mapId, int instanceId) {
-		if (player.getWorldId() != mapId || player.getInstanceId() != instanceId)
+		if (!player.isOnline() || player.getWorldId() != mapId || player.getInstanceId() != instanceId)
 			return; // the player left before the spawns were due
 		WorldPosition position = player.getPosition();
 		for (int i = 0; i < count; i++) {
@@ -77,8 +78,8 @@ public class SpawnNpcOperation extends QuestOperation {
 				spawnY = collision.getY();
 				spawnZ = collision.getZ();
 			}
-			Npc npc = (Npc) SpawnEngine
-				.spawnObject(SpawnEngine.newSingleTimeSpawn(mapId, npcId, spawnX, spawnY, spawnZ, h == null ? 0 : h), instanceId);
+			byte heading = h != null ? h : PositionUtil.getHeadingTowards(spawnX, spawnY, position.getX(), position.getY());
+			Npc npc = (Npc) SpawnEngine.spawnObject(SpawnEngine.newSingleTimeSpawn(mapId, npcId, spawnX, spawnY, spawnZ, heading), instanceId);
 			if (npc == null)
 				return; // npc id doesn't exist, the spawn engine logged it
 			if (aggro)
