@@ -478,6 +478,8 @@ public class PlayerController extends CreatureController<Player> {
 			return;
 
 		cancelUseItem();
+		if (attacker instanceof Player && attacker != getOwner())
+			getOwner().getHotspot().blockUse();
 		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
 
 		if (attacker instanceof Npc) {
@@ -850,16 +852,19 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates.
+	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates. An attack also blocks
+	 * map teleports for a while.
 	 *
 	 * @param attacking
 	 *          True, if the player attacked someone, false if he was attacked
 	 */
 	public void enterCombat(boolean attacking) {
-		if (attacking)
+		if (attacking) {
 			lastAttackMillis = System.currentTimeMillis();
-		else
+			getOwner().getHotspot().blockUse();
+		} else {
 			lastAttackedMillis = System.currentTimeMillis();
+		}
 		RecallService.getInstance().cancel(getOwner(), CancelReason.CANCELLED);
 	}
 }

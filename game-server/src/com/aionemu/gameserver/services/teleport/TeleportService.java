@@ -202,6 +202,7 @@ public class TeleportService {
 
 	private static void abortPlayerActions(Player player) {
 		player.getHotspot().cancel();
+		player.getHotspot().clearBlock();
 		if (DuelService.getInstance().isDueling(player))
 			DuelService.getInstance().loseDuel(player);
 		if (player.hasStore())

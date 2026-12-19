@@ -118,11 +118,19 @@ public final class HotspotTeleport {
 	}
 
 	/**
-	 * Starting a craft or losing HP or MP to a hit blocks map teleports for 10 seconds. Even a short craft blocks completion, but the cast bar stays up
-	 * until the timer expires.
+	 * Blocks map teleports for 10 seconds: after an attack or hostile skill of the player, a player's attack or hostile skill on him, a hit that
+	 * cost HP or MP, and the start of a craft. A block that starts during the cast fails it on completion, but the cast bar stays up until the timer
+	 * expires.
 	 */
 	public synchronized void blockUse() {
 		busyUntil = System.currentTimeMillis() + BUSY_MILLIS;
+	}
+
+	/**
+	 * Lifts the block after the player was moved somewhere else.
+	 */
+	public synchronized void clearBlock() {
+		busyUntil = 0;
 	}
 
 	private void broadcastCancel() {
@@ -130,7 +138,8 @@ public final class HotspotTeleport {
 	}
 
 	/**
-	 * Damage and the player's own attacks end the cast, but hits without damage (misses, absorbed by a shield, resisted debuffs) don't.
+	 * Damage and the player's own attacks end the cast right away. A player's attack or hostile skill that did no damage (a miss, a hit absorbed by a
+	 * shield, a resisted debuff) still blocks the teleport, so the cast fails here. Such hits from NPCs don't matter.
 	 */
 	private void finish(HotspotTemplate hotspot, long kinah) {
 		if (!canUse(hotspot, kinah)) {
@@ -158,6 +167,7 @@ public final class HotspotTeleport {
 		}
 		var connection = player.getClientConnection();
 		if (connection == null || connection.isClosing() || player.isDeadOrDoomed() || player.isCasting()
+			|| player.isInCustomState(CustomPlayerState.WATCHING_CUTSCENE)
 			|| player.getMoveController().isInMove() || player.getController().hasScheduledTask(TaskId.ITEM_USE)
 			|| player.getController().hasScheduledTask(TaskId.SKILL_USE)
 			|| System.currentTimeMillis() <= busyUntil || hasCooldown() || !TeleportService.canRelocateOnMap(player))
