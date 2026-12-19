@@ -201,7 +201,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		onAttack(effect.getEffector(), effect, type, damage, notifyAttack, logId, effect.getAttackStatus(), hopType, null, criticalHit);
 	}
 
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType) {
+	public final void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status,
+		HopType hopType) {
 		onAttack(attacker, effect, type, damage, notifyAttack, logId, status, hopType, null, false);
 	}
 
@@ -219,7 +220,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * @param criticalHit
 	 *          whether the attack status packet must mark this damage as a critical hit
 	 */
-	private void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (!getOwner().isSpawned())
 			return;
 		if (damage != 0 && notifyAttack) {
