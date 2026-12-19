@@ -84,12 +84,14 @@ public class _1582ThePriestsNightmare extends AbstractQuestHandler {
 						case SETPRO3:
 							if (qs.getQuestVarById(0) == 2) {
 								qs.setRewardGroup(0); // reward green resurrection stone
+								qs.setBranch(0);
 								return defaultCloseDialog(env, 2, 2, true, false);
 							}
 							return false;
 						case SETPRO4:
 							if (qs.getQuestVarById(0) == 2) {
 								qs.setRewardGroup(1); // reward white resurrection stone
+								qs.setBranch(1);
 								return defaultCloseDialog(env, 2, 2, true, false);
 							}
 							return false;

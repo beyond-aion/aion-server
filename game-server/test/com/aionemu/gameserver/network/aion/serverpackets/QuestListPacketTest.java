@@ -27,6 +27,8 @@ class QuestListPacketTest {
 		quest.setQuestVar(0x89543210);
 		assertBody(new SM_QUEST_LIST(List.of(quest)), "01 00 FFFF 34120000 03 10325489 00");
 		assertBody(new SM_QUEST_LIST(ListOwner.INSPECTED_PLAYER, 1, false, List.of(quest)), "00 01 0100 34120000 03 10325489 00");
+		quest.setBranch(2);
+		assertBody(new SM_QUEST_LIST(List.of(quest)), "01 00 FFFF 34120000 03 10325489 02");
 	}
 
 	@Test

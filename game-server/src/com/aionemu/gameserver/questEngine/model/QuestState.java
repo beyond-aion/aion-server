@@ -23,6 +23,7 @@ public class QuestState implements Persistable {
 	private Timestamp completeTime;
 	private Timestamp nextRepeatTime;
 	private Integer reward;
+	private int branch;
 	private PersistentState persistentState;
 
 	public QuestState(int questId, QuestStatus status, int questVars, int flags, int completeCount, Timestamp nextRepeatTime, Integer reward,
@@ -105,6 +106,27 @@ public class QuestState implements Persistable {
 
 	public void setRewardGroup(Integer reward) {
 		this.reward = reward;
+		setPersistentState(PersistentState.UPDATE_REQUIRED);
+	}
+
+	/**
+	 * Sets the reward group the player chose and keeps the choice as the quest branch (the group + 1).
+	 */
+	public void chooseReward(int rewardGroup) {
+		setRewardGroup(rewardGroup);
+		setBranch(rewardGroup + 1);
+	}
+
+	/**
+	 * @return The choice some quests remember, such as the reward or class the player took. The client keeps it with the quest, other quests can
+	 *         check it after this one is finished. 0 if not set.
+	 */
+	public int getBranch() {
+		return branch;
+	}
+
+	public void setBranch(int branch) {
+		this.branch = branch;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
 

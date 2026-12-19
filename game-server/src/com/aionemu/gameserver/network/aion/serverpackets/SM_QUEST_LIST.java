@@ -32,12 +32,6 @@ public class SM_QUEST_LIST extends AionServerPacket {
 		}
 	}
 
-	/**
-	 * Quest scripts can store a byte with a quest, such as the reward group or the number of tries. The client only keeps it, our handlers
-	 * use quest vars for this.
-	 */
-	private static final int BRANCH = 0;
-
 	private final ListOwner listOwner;
 	private final int partIndex;
 	private final boolean lastPart;
@@ -69,7 +63,7 @@ public class SM_QUEST_LIST extends AionServerPacket {
 			writeD(qs.getQuestId());
 			writeC(qs.getStatus().value());
 			writeD(qs.getQuestVars().getQuestVars()); // all six quest vars
-			writeC(BRANCH);
+			writeC(qs.getBranch());
 		}
 	}
 }

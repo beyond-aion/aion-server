@@ -97,7 +97,7 @@ public class _2252ChasingtheLegend extends AbstractQuestHandler {
 			switch (dialogActionId) {
 				case SELECT_QUEST_REWARD:
 				case SELECTED_QUEST_NOREWARD:
-					qs.setRewardGroup(var - 1);
+					qs.chooseReward(var - 1);
 					return sendQuestEndDialog(env);
 				default:
 					return sendQuestDialog(env, 1352);

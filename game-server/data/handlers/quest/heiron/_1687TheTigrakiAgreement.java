@@ -61,13 +61,13 @@ public class _1687TheTigrakiAgreement extends AbstractQuestHandler {
 					case FINISH_DIALOG:
 						return defaultCloseDialog(env, var, var);
 					case SETPRO10:
-						qs.setRewardGroup(0);
+						qs.chooseReward(0);
 						return defaultCloseDialog(env, var, var, true, true); // reward 1
 					case SETPRO20:
-						qs.setRewardGroup(1);
+						qs.chooseReward(1);
 						return defaultCloseDialog(env, var, var, true, true); // reward 2
 					case SETPRO30:
-						qs.setRewardGroup(2);
+						qs.chooseReward(2);
 						return defaultCloseDialog(env, var, var, true, true); // reward 3
 				}
 			}

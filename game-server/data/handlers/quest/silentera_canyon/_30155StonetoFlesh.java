@@ -65,7 +65,7 @@ public class _30155StonetoFlesh extends AbstractQuestHandler {
 					case SELECT_QUEST_REWARD:
 						if (var == 2) {
 							removeQuestItem(env, 182209252, 1);
-							qs.setRewardGroup(0);
+							qs.chooseReward(0);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							return sendQuestDialog(env, 6);
@@ -94,7 +94,7 @@ public class _30155StonetoFlesh extends AbstractQuestHandler {
 					case SELECT_QUEST_REWARD:
 						if (var == 3) {
 							removeQuestItem(env, 182209252, 1);
-							qs.setRewardGroup(1);
+							qs.chooseReward(1);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 						}

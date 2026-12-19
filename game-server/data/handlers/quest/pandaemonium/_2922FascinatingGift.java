@@ -51,11 +51,11 @@ public class _2922FascinatingGift extends AbstractQuestHandler {
 					return sendQuestDialog(env, 1097);
 				} else if (dialogActionId == SETPRO10) {
 					qs.setQuestVar(10);
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					return defaultCloseDialog(env, 10, 10, true, false);
 				} else if (dialogActionId == SETPRO20) {
 					qs.setQuestVar(20);
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					return defaultCloseDialog(env, 20, 20, true, false);
 				}
 			}

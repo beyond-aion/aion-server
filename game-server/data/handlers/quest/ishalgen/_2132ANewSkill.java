@@ -42,27 +42,27 @@ public class _2132ANewSkill extends AbstractQuestHandler {
 			switch (player.getPlayerClass().getStartingClass()) {
 				case WARRIOR:
 					qs.setQuestVar(1);
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					break;
 				case SCOUT:
 					qs.setQuestVar(2);
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					break;
 				case MAGE:
 					qs.setQuestVar(3);
-					qs.setRewardGroup(2);
+					qs.chooseReward(2);
 					break;
 				case PRIEST:
 					qs.setQuestVar(4);
-					qs.setRewardGroup(3);
+					qs.chooseReward(3);
 					break;
 				case ENGINEER:
 					qs.setQuestVar(5);
-					qs.setRewardGroup(4);
+					qs.chooseReward(4);
 					break;
 				case ARTIST:
 					qs.setQuestVar(6);
-					qs.setRewardGroup(5);
+					qs.chooseReward(5);
 					break;
 			}
 			updateQuestStatus(env);

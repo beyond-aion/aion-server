@@ -25,6 +25,8 @@ class QuestActionPacketTest {
 		assertBody(SM_QUEST_ACTION.add(quest), "01 34120000 0300 10325489 0000 00");
 		assertBody(SM_QUEST_ACTION.add(quest, true), "01 34120000 0300 10325489 0000 01");
 		assertBody(SM_QUEST_ACTION.update(quest), "02 34120000 0300 10325489 0000");
+		quest.chooseReward(1);
+		assertBody(SM_QUEST_ACTION.update(quest), "02 34120000 0300 10325489 0200");
 		assertBody(SM_QUEST_ACTION.abandon(quest.getQuestId()), "03 34120000 00000000");
 	}
 

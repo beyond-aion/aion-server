@@ -50,10 +50,12 @@ public class _2920ElementaryMyDearDaeva extends AbstractQuestHandler {
 					case SETPRO11:
 						changeQuestStep(env, 0, 0, true); // reward
 						qs.setRewardGroup(0);
+						qs.setBranch(0);
 						return sendQuestDialog(env, 5);
 					case SETPRO12:
 						changeQuestStep(env, 0, 0, true); // reward
 						qs.setRewardGroup(1);
+						qs.setBranch(1);
 						return sendQuestDialog(env, 6);
 				}
 			}

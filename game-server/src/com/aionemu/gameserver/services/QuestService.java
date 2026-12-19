@@ -461,6 +461,7 @@ public final class QuestService {
 		if (qs != null) {
 			addToJournal = qs.getStatus() == QuestStatus.COMPLETE;
 			qs.setStatus(status);
+			qs.setBranch(0);
 		} else {
 			addToJournal = true;
 			qs = new QuestState(id, status);

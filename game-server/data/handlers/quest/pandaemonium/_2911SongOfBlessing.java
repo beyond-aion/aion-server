@@ -45,13 +45,13 @@ public class _2911SongOfBlessing extends AbstractQuestHandler {
 					return sendQuestDialog(env, 1352);
 				else if (env.getDialogActionId() == SETPRO1) {
 					qs.setQuestVar(2);
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return sendQuestDialog(env, 5);
 				} else if (env.getDialogActionId() == SETPRO2) {
 					qs.setQuestVar(3);
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return sendQuestDialog(env, 6);

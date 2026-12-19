@@ -20,6 +20,7 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	// ADD and UPDATE
 	private int status;
 	private int progress;
+	private int branch;
 	// ADD
 	private boolean selectInJournal;
 	// TIMER
@@ -105,6 +106,7 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 		SM_QUEST_ACTION packet = new SM_QUEST_ACTION(actionType, quest.getQuestId());
 		packet.status = quest.getStatus().value();
 		packet.progress = quest.getQuestVars().getQuestVars();
+		packet.branch = quest.getBranch();
 		return packet;
 	}
 
@@ -129,13 +131,13 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 			case ADD:
 				writeH(status);
 				writeD(progress); // all six quest vars
-				writeH(0); // quest branch, which we don't have
+				writeH(branch);
 				writeC(selectInJournal ? 1 : 0);
 				break;
 			case UPDATE:
 				writeH(status);
 				writeD(progress); // all six quest vars
-				writeH(0); // quest branch, which we don't have
+				writeH(branch);
 				break;
 			case ABANDON:
 				writeD(0); // reason, 0 for giving up

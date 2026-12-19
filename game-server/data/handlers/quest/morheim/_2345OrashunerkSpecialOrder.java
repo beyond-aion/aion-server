@@ -53,14 +53,14 @@ public class _2345OrashunerkSpecialOrder extends AbstractQuestHandler {
 				} else if (dialogActionId == SETPRO10) {
 					giveQuestItem(env, 182204137, 1);
 					changeQuestStep(env, 1, 10);
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);
 				} else if (dialogActionId == SETPRO20) {
 					giveQuestItem(env, 182204138, 1);
 					changeQuestStep(env, 1, 20);
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);

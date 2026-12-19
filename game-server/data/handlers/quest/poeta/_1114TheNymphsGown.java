@@ -85,7 +85,7 @@ public class _1114TheNymphsGown extends AbstractQuestHandler {
 					if (var == 2 || var == 3) {
 						qs.setQuestVarById(0, 4);
 						qs.setStatus(QuestStatus.REWARD);
-						qs.setRewardGroup(1);
+						qs.chooseReward(1);
 						updateQuestStatus(env);
 						removeQuestItem(env, 182200217, 1);
 						return sendQuestDialog(env, 6);
@@ -133,7 +133,7 @@ public class _1114TheNymphsGown extends AbstractQuestHandler {
 				case SETPRO3:
 					if (var == 3) {
 						qs.setStatus(QuestStatus.REWARD);
-						qs.setRewardGroup(0);
+						qs.chooseReward(0);
 						updateQuestStatus(env);
 						removeQuestItem(env, 182200217, 1);
 						return sendQuestDialog(env, 5);

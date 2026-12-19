@@ -57,7 +57,7 @@ public class _21075FatedHeartbreak extends AbstractQuestHandler {
 					if (qs.getQuestVarById(0) == 1)
 						return sendQuestDialog(env, 1352);
 				} else if (dialogActionId == SET_SUCCEED) {
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					removeQuestItem(env, 182207917, 1);
 					return defaultCloseDialog(env, 1, 1, true, false);
 				}
@@ -66,7 +66,7 @@ public class _21075FatedHeartbreak extends AbstractQuestHandler {
 					if (qs.getQuestVarById(0) == 2)
 						return sendQuestDialog(env, 1693);
 				} else if (dialogActionId == SET_SUCCEED) {
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					removeQuestItem(env, 182207917, 1);
 					return defaultCloseDialog(env, 2, 2, true, false);
 				}
