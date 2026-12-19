@@ -103,7 +103,7 @@ public class SummonController extends CreatureController<Summon> {
 	@Override
 	protected void onAttack(Creature creature, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG log, AttackStatus attackStatus,
 		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
-		if (getOwner().isDead())
+		if (getOwner().isDead() || !getOwner().isSpawned())
 			return;
 
 		if (getOwner().isReleaseUncancelable())

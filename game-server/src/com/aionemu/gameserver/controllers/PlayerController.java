@@ -507,11 +507,11 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
 		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
-		if (getOwner().isDead())
+		if (getOwner().isDead() || !getOwner().isSpawned())
 			return;
 
-		// avoid killing players after duel
-		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !getOwner().isEnemy(attacker))
+		// avoid killing players after duel. Asked from the attacker's side, like the attack itself, so summons use their master's position
+		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !attacker.isEnemy(getOwner()))
 			return;
 
 		// item use is cancelled by lost HP or MP (PlayerLifeStats), not by misses or hits a shield absorbed

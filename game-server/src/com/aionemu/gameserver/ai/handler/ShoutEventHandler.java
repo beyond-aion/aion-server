@@ -95,13 +95,17 @@ public final class ShoutEventHandler {
 	/**
 	 * Handle NPC attacked event (when damage was received or not)
 	 */
-	public static void onEnemyAttack(NpcAI npcAI, Creature attacker) {
+	/**
+	 * @param firstHit
+	 *          whether this is the first hit on the NPC since it last changed its target
+	 */
+	public static void onEnemyAttack(NpcAI npcAI, Creature attacker, boolean firstHit) {
 		// TODO: [RR] change AI or randomize behavior for "cowards" and "fanatics" ???
 		// TODO: Figure out what the difference between ATTACK_BEGIN and HELP; HELPCALL should make NPC run
 		if (npcAI.ask(AIQuestion.CAN_SHOUT)) {
 			Npc npc = npcAI.getOwner();
 			if (attacker.getMaster() instanceof Player attackerMaster) {
-				if (npc.getAttackedCount() == 0) {
+				if (firstHit) {
 					List<NpcShout> shouts = DataManager.NPC_SHOUT_DATA.getNpcShouts(npc.getPosition().getMapId(), npc.getNpcId(), ShoutEventType.ATTACKED);
 					if (shouts != null && !shouts.isEmpty()) {
 						NpcShoutsService.getInstance().shoutRandom(npc, attackerMaster, shouts, 0);

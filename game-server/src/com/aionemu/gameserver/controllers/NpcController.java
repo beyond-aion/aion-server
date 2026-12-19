@@ -286,7 +286,7 @@ public class NpcController extends CreatureController<Npc> {
 	@Override
 	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
 		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
-		if (getOwner().isDead())
+		if (getOwner().isDead() || !getOwner().isSpawned()) // a delayed hit can land after the NPC was removed
 			return;
 		final Creature actingCreature;
 
@@ -296,10 +296,13 @@ public class NpcController extends CreatureController<Npc> {
 		else
 			actingCreature = attacker.getMaster();
 
-		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
-
 		Npc npc = getOwner();
-		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker);
+		boolean firstHit = npc.getAttackedCount() == 0; // the super call counts this hit
+		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
+		if (!npc.isSpawned())
+			return;
+
+		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker, firstHit);
 		if (actingCreature instanceof Player)
 			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
 	}
