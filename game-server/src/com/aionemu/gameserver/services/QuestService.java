@@ -942,6 +942,81 @@ public final class QuestService {
 		return true;
 	}
 
+	/**
+	 * Offers the quest to the sharer's group or alliance members. Members who cannot take it are named to the sharer, the others get the offer and
+	 * confirm the share once they accept it.
+	 */
+	public static void shareQuest(Player sharer, int questId) {
+		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
+		if (template == null || template.isCannotShare() || template.getCategory() == QuestCategory.MISSION
+			|| template.getXMLStartConditions().stream().anyMatch(XMLStartCondition::dependsOnFinishedQuests)) {
+			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_UNABLE_SHARE_ERROR());
+			return;
+		}
+		// alliance quests are shared within the alliance only, the others within the group only
+		boolean allianceQuest = template.getTarget() == QuestTarget.ALLIANCE;
+		SM_SYSTEM_MESSAGE nobodyMessage = allianceQuest ? SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_NOBODY_FORCE_ERROR()
+			: SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_NOBODY_ERROR();
+		if (!sharer.isInTeam() || sharer.isInAlliance() != allianceQuest) {
+			PacketSendUtility.sendPacket(sharer, nobodyMessage);
+			return;
+		}
+		int offers = 0;
+		for (Player member : sharer.getCurrentTeam().getOnlineMembers()) {
+			if (member.equals(sharer) || !isInShareRange(sharer, member, template))
+				continue;
+			if (checkStartConditions(member, questId, false) && hasRoomForSharedQuest(member) && member.getStore() == null) {
+				PacketSendUtility.sendPacket(member, SM_QUEST_ACTION.shareOffer(questId, sharer.getObjectId(), allianceQuest));
+				offers++;
+			} else {
+				PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(member.getName()));
+			}
+		}
+		if (offers == 0)
+			PacketSendUtility.sendPacket(sharer, nobodyMessage);
+	}
+
+	/**
+	 * Starts the quest the sharer offered, if both are still in the same team and range and the sharer still works on it. Both are told the outcome.
+	 */
+	public static void acceptSharedQuest(Player sharer, Player player, int questId) {
+		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
+		if (template == null || template.isCannotShare())
+			return; // no offer was sent for it
+		QuestState sharerState = sharer.getQuestStateList().getQuestState(questId);
+		if (player.isInSameTeam(sharer) && sharerState != null && sharerState.getStatus() != QuestStatus.COMPLETE
+			&& isInShareRange(sharer, player, template) && checkStartConditions(player, questId, false) && hasRoomForSharedQuest(player)
+			&& startQuest(new QuestEnv(null, player, questId, QUEST_ACCEPT_1), QuestStatus.START, false)) {
+			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_SUCCESS(player.getName()));
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_SUCCESS(sharer.getName()));
+		} else {
+			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(player.getName()));
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(sharer.getName()));
+		}
+	}
+
+	/**
+	 * The member must be alive, on the sharer's map and, unless the quest targets the whole area, near enough for its target.
+	 */
+	private static boolean isInShareRange(Player sharer, Player member, QuestTemplate template) {
+		if (member.isDead() || sharer.getWorldId() != member.getWorldId() || sharer.getInstanceId() != member.getInstanceId())
+			return false;
+		return switch (template.getTarget()) {
+			case AREA -> true;
+			case ALLIANCE -> PositionUtil.isInRange(sharer, member, 100);
+			case LEAGUE -> PositionUtil.isInRange(sharer, member, 200);
+			default -> PositionUtil.isInRange(sharer, member, 50);
+		};
+	}
+
+	/**
+	 * Unlike starting a quest yourself, this counts the limited quests whatever the category of the shared one.
+	 */
+	private static boolean hasRoomForSharedQuest(Player player) {
+		return player.hasPermission(MembershipConfig.QUEST_LIMIT_DISABLED)
+			|| player.getQuestStateList().getQuestsCountingTowardsLimit().size() < CustomConfig.BASIC_QUEST_SIZE_LIMIT;
+	}
+
 	public static Collection<QuestDrop> getQuestDrop(int npcId) {
 		return questDrop.getOrDefault(npcId, Collections.emptyList());
 	}

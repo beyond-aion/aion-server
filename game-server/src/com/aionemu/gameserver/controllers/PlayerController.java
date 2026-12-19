@@ -616,12 +616,9 @@ public class PlayerController extends CreatureController<Player> {
 				if (store != null && getOwner().getRace() == player.getRace())
 					PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(store, player));
 				break;
-			case QUEST_ACCEPT_1:
-			case QUEST_ACCEPT_SIMPLE:
-				if (!getOwner().equals(player) && PositionUtil.isInRange(getOwner(), player, 100)) { // TODO check if owner really shared
-					if (!DataManager.QUEST_DATA.getQuestById(questId).isCannotShare())
-						QuestService.startQuest(new QuestEnv(null, player, questId, dialogActionId));
-				}
+			case QUEST_ACCEPT_1: // accepts the quest the owner shared
+				if (!getOwner().equals(player))
+					QuestService.acceptSharedQuest(getOwner(), player, questId);
 				break;
 		}
 	}

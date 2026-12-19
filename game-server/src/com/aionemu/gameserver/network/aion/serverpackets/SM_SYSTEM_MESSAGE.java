@@ -28937,6 +28937,41 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 		return new SM_SYSTEM_MESSAGE(901354);
 	}
 
+	/**
+	 * There are no group members to share the quest with.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_QUEST_SHARE_NOBODY_ERROR() {
+		return new SM_SYSTEM_MESSAGE(1100000);
+	}
+
+	/**
+	 * This quest cannot be shared.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_QUEST_UNABLE_SHARE_ERROR() {
+		return new SM_SYSTEM_MESSAGE(1100001);
+	}
+
+	/**
+	 * You shared the quest with %0.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_QUEST_SHARE_SUCCESS(String value0) {
+		return new SM_SYSTEM_MESSAGE(1100002, value0);
+	}
+
+	/**
+	 * You failed to share the quest with %0.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_QUEST_SHARE_FAIL(String value0) {
+		return new SM_SYSTEM_MESSAGE(1100003, value0);
+	}
+
+	/**
+	 * There are no Alliance members to share the quest with.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_QUEST_SHARE_NOBODY_FORCE_ERROR() {
+		return new SM_SYSTEM_MESSAGE(1100005);
+	}
+
 	private int msgId;
 	private byte chatType;
 	private int senderObjId;

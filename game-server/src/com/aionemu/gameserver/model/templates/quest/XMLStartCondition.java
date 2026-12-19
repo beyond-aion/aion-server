@@ -43,6 +43,13 @@ public class XMLStartCondition {
 	@XmlElement(name = "required_title")
 	protected int requiredTitle;
 
+	/**
+	 * @return True if the condition asks for quests the player has or has not finished. Such quests cannot be shared.
+	 */
+	public boolean dependsOnFinishedQuests() {
+		return finished != null && !finished.isEmpty() || unfinished != null && !unfinished.isEmpty();
+	}
+
 	public boolean isOptional() {
 		return finished != null && finished.size() > 0;
 	}
