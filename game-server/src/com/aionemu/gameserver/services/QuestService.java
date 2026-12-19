@@ -350,7 +350,7 @@ public final class QuestService {
 				return deny(denialReason, "race (quest wants " + template.getRacePermitted() + ")");
 			}
 
-			// min level - 2 so that the gray quest arrow shows when quest is almost available
+			// a lower level is allowed so that the gray quest marker shows when the quest is almost available
 			int levelDiff = template.getMinlevelPermitted() - allowedDiffToMinLevel - player.getLevel();
 			if (levelDiff > 0) {
 				if (warn)

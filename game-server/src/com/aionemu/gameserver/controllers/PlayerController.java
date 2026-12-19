@@ -216,7 +216,7 @@ public class PlayerController extends CreatureController<Player> {
 	public void updateNearbyQuests() {
 		Map<Integer, Integer> nearbyQuestList = new HashMap<>();
 		for (int questId : getOwner().getPosition().getMapRegion().getParent().getQuestIds()) {
-			if (QuestService.checkStartConditions(getOwner(), questId, false, 2, false, false, false))
+			if (QuestService.checkStartConditions(getOwner(), questId, false, 1, false, false, false))
 				nearbyQuestList.put(questId, QuestService.getLevelRequirementDiff(questId, getOwner().getCommonData().getLevel()));
 		}
 		PacketSendUtility.sendPacket(getOwner(), new SM_NEARBY_QUESTS(nearbyQuestList));
