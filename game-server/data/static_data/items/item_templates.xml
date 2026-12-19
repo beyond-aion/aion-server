@@ -876864,9 +876864,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182200007" name="Pernos's Potion Bottle" level="1" cName="quest_1006a" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" desc="1106013" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="15000" usedelayid="61" usearea="LF1_ITEMUSEAREA_Q1006"/>
 		<inventory id="2"/>
 	</item_template>
@@ -877493,9 +877490,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182201320" name="Tarnished Ring" level="1" cName="quest_1345a" casting_delay="2000" mask="20545" item_group="RING" quality="COMMON" price="1" desc="1106738" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LC1_ITEMUSEAREA_Q1345"/>
 		<inventory id="2"/>
 	</item_template>
@@ -877519,9 +877513,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182201326" name="Empty Bucket" level="1" cName="quest_1361a" casting_delay="3000" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1106750" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF2_ITEMUSEAREA_Q1361"/>
 		<inventory id="2"/>
 	</item_template>
@@ -877665,9 +877656,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182201372" name="Empty Flask" level="1" cName="quest_1373a" casting_delay="3000" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1106840" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF2_ITEMUSEAREA_Q1373"/>
 		<inventory id="2"/>
 	</item_template>
@@ -877712,9 +877700,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182201385" name="Aether Firecracker" level="1" cName="quest_1466a" casting_delay="3000" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1106866" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41" usearea="DF2_ITEMUSEAREA_Q2032"/>
 		<inventory id="2"/>
 	</item_template>
@@ -878267,9 +878252,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182201784" name="Contaminated Tree Mushroom" level="1" cName="quest_1573c" casting_delay="3000" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1107167" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="15000" usedelayid="61" usearea="LF3_ITEMUSEAREA_Q1573"/>
 		<inventory id="2"/>
 	</item_template>
@@ -879051,9 +879033,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182203205" name="Mau Secret Remedy" level="10" cName="quest_2208a" casting_delay="2000" mask="28737" max_stack_count="20" item_group="QUEST" quality="COMMON" price="1" desc="1109109" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="15000" usedelayid="61"/>
 		<inventory id="2"/>
 	</item_template>
@@ -879486,9 +879465,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182204130" name="Big Bucket" level="1" cName="quest_2333a" casting_delay="2000" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1109459" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF2_ITEMUSEAREA_Q2333"/>
 		<inventory id="2"/>
 	</item_template>
@@ -879590,9 +879566,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182204162" name="Empty Flask" level="1" cName="quest_2393a" casting_delay="2000" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1109523" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF2_ITEMUSEAREA_Q2393"/>
 		<inventory id="2"/>
 	</item_template>
@@ -880186,9 +880159,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182204425" name="Empty Durable Potion Bottle" level="1" cName="quest_2533a" casting_delay="2000" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1109849" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF3_ITEMUSEAREA_Q2533"/>
 		<inventory id="2"/>
 	</item_template>
@@ -881688,16 +881658,10 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182206704" name="Empty Glass Bottle" level="1" cName="quest_11006a" casting_delay="2000" mask="20545" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1130562" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF4_ITEMUSEAREA_Q11006A"/>
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182206705" name="Empty Glass Bottle" level="1" cName="quest_11006b" casting_delay="2000" mask="20545" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1130564" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF4_ITEMUSEAREA_Q11006B"/>
 		<inventory id="2"/>
 	</item_template>
@@ -881780,9 +881744,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182206728" name="Fin Porridge" level="1" cName="quest_11033b" casting_delay="2000" mask="20545" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1130610" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61"/>
 		<inventory id="2"/>
 	</item_template>
@@ -882009,9 +881970,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182206795" name="Glittering Glass Bottle" level="1" cName="quest_11118b" casting_delay="2000" mask="20545" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1130692" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF4_ITEMUSEAREA_Q11118A"/>
 		<inventory id="2"/>
 	</item_template>
@@ -884416,9 +884374,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182209082" name="Teleport Scroll" level="1" cName="QUEST_3200A" mask="20544" item_group="QUEST" quality="COMMON" price="1" desc="1110500" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41" usearea="IDSHULACK_ITEMUSEAREA_Q3200"/>
 		<inventory id="2"/>
 	</item_template>
@@ -884473,9 +884428,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182209097" name="Teleport Scroll" level="1" cName="QUEST_4200A" mask="20544" item_group="QUEST" quality="COMMON" price="1" desc="1110530" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41" usearea="IDSHULACK_ITEMUSEAREA_Q3200"/>
 		<inventory id="2"/>
 	</item_template>
@@ -884726,9 +884678,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182209524" name="Hard Seed" level="1" cName="quest_11466a" mask="20545" item_group="QUEST" quality="COMMON" price="1" desc="1131048" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41"/>
 		<inventory id="2"/>
 	</item_template>
@@ -889499,9 +889448,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215314" name="The Plumis Transformation" level="1" cName="quest_14014a" casting_delay="5000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1130958" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="15000" usedelayid="61" usearea="LF1A_USEITEMAREA_Q80"/>
 		<inventory id="2"/>
 	</item_template>
@@ -889666,9 +889612,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215359" name="Hunter's Poison" level="1" cName="quest_24013A" casting_delay="3000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131082" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF1A_ITEMUSEAREA_Q2016"/>
 		<inventory id="2"/>
 	</item_template>
@@ -889682,9 +889625,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215363" name="Herb of Repose" level="1" cName="quest_24021c" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131090" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="600000" usedelayid="61" usearea="DF2_ITEMUSEAREA_Q2032"/>
 		<inventory id="2"/>
 	</item_template>
@@ -889739,23 +889679,14 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215378" name="Anoramas's Essence" level="1" cName="quest_24052a" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131120" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF3_ITEMUSEAREA_Q2056"/>
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215379" name="Triminos's Essence" level="1" cName="quest_24052b" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131122" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF3_ITEMUSEAREA_Q2056"/>
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215380" name="Etun's Essence" level="1" cName="quest_24052c" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131124" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF3_ITEMUSEAREA_Q2056"/>
 		<inventory id="2"/>
 	</item_template>
@@ -889789,23 +889720,14 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215388" name="Poeta Ide Detection Device" level="1" cName="quest_14031a" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1131132" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF1_ITEMUSEAREA_Q14031"/>
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215389" name="Verteron Ide Detection Device" level="1" cName="quest_14031b" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1131134" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF1A_ITEMUSEAREA_Q14031"/>
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215390" name="Eltnen Ide Detection Device" level="1" cName="quest_14031c" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1131136" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF2_ITEMUSEAREA_Q14031"/>
 		<inventory id="2"/>
 	</item_template>
@@ -889819,23 +889741,14 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215394" name="Munin's Dimension Investigation Device" level="1" cName="quest_24031a" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131144" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF1_ITEMUSEAREA_Q24031"/>
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215395" name="Aurtri's Dimension Investigation Device" level="1" cName="quest_24031b" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131146" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF1A_ITEMUSEAREA_Q24031"/>
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215396" name="Tyr's Dimension Investigation Device" level="1" cName="quest_24031c" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1131148" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="DF2_ITEMUSEAREA_Q24031"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890343,9 +890256,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215527" name="Intrusion Mine" level="1" cName="quest_13704a" casting_delay="2000" mask="20544" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1800072" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LDF4_ADVANCE_ITEMUSEAREA_Q13704"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890353,9 +890263,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215529" name="Proximity Alarm" level="1" cName="quest_13708a" casting_delay="2000" mask="20544" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1800082" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LDF4_ADVANCE_ITEMUSEAREA_Q13708"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890369,9 +890276,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215533" name="Infiltration Mine" level="1" cName="quest_23704a" casting_delay="2000" mask="20544" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1800084" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LDF4_ADVANCE_ITEMUSEAREA_Q23704"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890379,9 +890283,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215535" name="Boundary Alarm" level="1" cName="quest_23708a" casting_delay="2000" mask="20544" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1800094" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LDF4_ADVANCE_ITEMUSEAREA_Q23708"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890586,9 +890487,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215590" name="Watching Eye" level="1" cName="quest_20031a" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1141824" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41" usearea="DF4_ITEMUSEAREA_Q20031"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890610,9 +890508,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215594" name="Artificial Aether Generation Device Summoning Stone" level="1" cName="quest_20033a" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ASMODIANS" desc="1141832" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41" usearea="DF4_ITEMUSEAREA_Q20033"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890626,9 +890521,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215598" name="Ruins Location Map" level="1" cName="quest_10501a" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1800445" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890639,9 +890531,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215601" name="Rubbing Tool Bag" level="1" cName="quest_10502b" casting_delay="3000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1800451" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="61" usearea="LF5_ITEMUSEAREA_Q10502"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890653,9 +890542,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215604" name="Deciphered Balaur Document" level="1" cName="doc_quest_10503b" mask="20481" quality="COMMON" price="1" race="ELYOS" desc="1800457" activate_target="STANDALONE" activate_count="1000">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41"/>
 		<inventory id="2"/>
 	</item_template>
@@ -890689,9 +890575,6 @@
 		<inventory id="2"/>
 	</item_template>
 	<item_template id="182215612" name="Restored Beritra's Plans" level="1" cName="quest_10505e" casting_delay="2000" mask="20481" item_group="QUEST" quality="COMMON" price="1" race="ELYOS" desc="1800473" activate_target="STANDALONE" activate_count="1">
-		<actions>
-			<questuse/>
-		</actions>
 		<uselimits usedelay="2000" usedelayid="41"/>
 		<inventory id="2"/>
 	</item_template>
