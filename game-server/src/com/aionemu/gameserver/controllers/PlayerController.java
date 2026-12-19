@@ -478,7 +478,7 @@ public class PlayerController extends CreatureController<Player> {
 			return;
 
 		cancelUseItem();
-		if (attacker instanceof Player && attacker != getOwner())
+		if (attacker != getOwner())
 			getOwner().getHotspot().blockUse();
 		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
 

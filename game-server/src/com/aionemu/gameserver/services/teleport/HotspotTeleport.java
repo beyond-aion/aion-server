@@ -118,8 +118,8 @@ public final class HotspotTeleport {
 	}
 
 	/**
-	 * Blocks map teleports for 10 seconds: after an attack or hostile skill of the player, a player's attack or hostile skill on him, a hit that
-	 * cost HP or MP, and the start of a craft. A block that starts during the cast fails it on completion, but the cast bar stays up until the timer
+	 * Blocks map teleports for 10 seconds: after an attack or hostile skill of the player, any attack or hostile skill on him, a hit that cost HP
+	 * or MP, and the start of a craft. A block that starts during the cast fails it on completion, but the cast bar stays up until the timer
 	 * expires.
 	 */
 	public synchronized void blockUse() {
@@ -138,8 +138,8 @@ public final class HotspotTeleport {
 	}
 
 	/**
-	 * Damage and the player's own attacks end the cast right away. A player's attack or hostile skill that did no damage (a miss, a hit absorbed by a
-	 * shield, a resisted debuff) still blocks the teleport, so the cast fails here. Such hits from NPCs don't matter.
+	 * Damage and the player's own attacks end the cast right away. An attack or hostile skill that did no damage (a miss, a hit absorbed by a shield,
+	 * a resisted debuff) still blocks the teleport, so the cast fails here.
 	 */
 	private void finish(HotspotTemplate hotspot, long kinah) {
 		if (!canUse(hotspot, kinah)) {

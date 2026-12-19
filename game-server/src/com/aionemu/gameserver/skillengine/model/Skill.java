@@ -791,7 +791,7 @@ public class Skill {
 			for (Effect effect : effects) {
 				if (effect.getEffected() instanceof Player effectedPlayer) {
 					effectedPlayer.getController().enterCombat(false);
-					if (effector instanceof Player && effector != effectedPlayer)
+					if (effector != effectedPlayer)
 						effectedPlayer.getHotspot().blockUse();
 				}
 			}
