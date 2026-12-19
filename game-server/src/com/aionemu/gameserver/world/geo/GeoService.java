@@ -205,7 +205,7 @@ public class GeoService implements GameEngine {
 			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
 	}
 
-	private Vector3f calculateCurrentGeoPosition(Player player) {
+	public Vector3f calculateCurrentGeoPosition(Player player) {
 		WorldPosition approximatePos = player.getPosition();
 		WorldPosition lastPos = player.getMoveController().getLastPositionFromClient();
 		if (lastPos == null)
