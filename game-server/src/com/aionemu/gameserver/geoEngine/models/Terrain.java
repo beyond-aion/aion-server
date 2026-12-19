@@ -1,63 +1,46 @@
 package com.aionemu.gameserver.geoEngine.models;
 
-import java.util.BitSet;
 import java.util.stream.IntStream;
 
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
-import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
 public class Terrain {
 
-	private static final int HEIGHTMAP_UNIT_SIZE = 2; // distance between points (always 2 m)
-	private static final int HEIGHTMAP_MAX_Z_EXCLUSIVE = 2048; // valid z values range from 0 (inclusive) to 2048 (exclusive)
+	static final int HEIGHTMAP_UNIT_SIZE = 2; // distance between points (always 2 m)
+	/** Conservative Z padding for broad-phase culling to avoid missed hits from DDA/float drift */
+	private static final double Z_CULL_PADDING = 0.001;
 
-	private int heightmapXSize, heightmapYSize;
-	private short[] heightmap;
-	private int materialsXSize, materialsYSize;
-	private byte[] materials;
-	private final BitSet materialIds = new BitSet(256);
+	private TerrainHeightmap heightmap;
+	private TerrainMaterials materials;
 
 	public void setHeightmap(short[] heightmap, int heightmapXSize, int heightmapYSize) {
-		if (materials != null && (heightmapXSize < materialsXSize || heightmapYSize < materialsYSize))
+		setHeightmap(TerrainHeightmap.from(heightmap, heightmapXSize, heightmapYSize));
+	}
+
+	public synchronized void setHeightmap(TerrainHeightmap heightmap) {
+		if (materials != null && (heightmap.xSize < materials.xSize || heightmap.ySize < materials.ySize))
 			throw new IllegalArgumentException("Terrain heightmap must not be smaller than terrain materials");
-		int lengthDiff = heightmap.length - heightmapXSize * heightmapYSize;
-		if (lengthDiff != 0)
-			throw new IllegalArgumentException("Expected terrain heightmap length differs by " + lengthDiff +  " bytes");
-		boolean allSameZValues = heightmap.length > 0;
-		for (short z : heightmap) {
-			if (z != heightmap[0]) {
-				allSameZValues = false;
-				break;
-			}
-		}
-		this.heightmap = allSameZValues ? new short[] { heightmap[0] } : heightmap;
-		this.heightmapXSize = heightmapXSize;
-		this.heightmapYSize = heightmapYSize;
+		this.heightmap = heightmap;
 	}
 
 	public void setMaterials(byte[] materials, int materialsXSize, int materialsYSize) {
-		if (heightmap != null && (materialsXSize > heightmapXSize || materialsYSize > heightmapYSize))
+		setMaterials(TerrainMaterials.from(materials, materialsXSize, materialsYSize));
+	}
+
+	public synchronized void setMaterials(TerrainMaterials materials) {
+		if (heightmap != null && (materials.xSize > heightmap.xSize || materials.ySize > heightmap.ySize))
 			throw new IllegalArgumentException("Terrain materials need a terrain heightmap of at least the same size");
-		int lengthDiff = materials.length - materialsXSize * materialsYSize;
-		if (lengthDiff != 0)
-			throw new IllegalArgumentException("Expected terrain materials length differs by " + lengthDiff +  " bytes");
 		this.materials = materials;
-		this.materialsXSize = materialsXSize;
-		this.materialsYSize = materialsYSize;
-		materialIds.clear();
-		for (byte materialId : materials)
-			materialIds.set(Byte.toUnsignedInt(materialId));
-		materialIds.clear(0);
 	}
 
 	/**
 	 * @return All material IDs (except 0) of this terrain's points.
 	 */
 	public IntStream materialIds() {
-		return materialIds.stream();
+		return materials == null ? IntStream.empty() : materials.materialIds();
 	}
 
 	public boolean hasHeightmap() {
@@ -69,12 +52,73 @@ public class Terrain {
 	}
 
 	public boolean collideAtOrigin(Ray r, CollisionResults results) {
-		TempVars vars = TempVars.get();
-		int cellX = (int) Math.floor(r.origin.x / HEIGHTMAP_UNIT_SIZE);
-		int cellY = (int) Math.floor(r.origin.y / HEIGHTMAP_UNIT_SIZE);
-		boolean collided = collideCell(cellX, cellY, r, vars, results);
-		vars.release();
-		return collided;
+		if (!(r.getLimit() >= 0f))
+			return false;
+		if (r.direction.x != 0f || r.direction.y != 0f || r.direction.z != -1f) {
+			int cellX = (int) Math.floor(r.origin.x / HEIGHTMAP_UNIT_SIZE);
+			int cellY = (int) Math.floor(r.origin.y / HEIGHTMAP_UNIT_SIZE);
+			return collideCell(cellX, cellY, r, results);
+		}
+		float x = r.origin.x;
+		float y = r.origin.y;
+		float gridX = x / HEIGHTMAP_UNIT_SIZE, gridY = y / HEIGHTMAP_UNIT_SIZE;
+		int cellX = (int) Math.floor(gridX);
+		int cellY = (int) Math.floor(gridY);
+		float fx = gridX - cellX;
+		float fy = gridY - cellY;
+		if (fx + fy == 1f && results != null && !results.isOnlyFirst() && !results.isClosestOnly())
+			return collideCell(cellX, cellY, r, results);
+		float flatZ = heightmap.getFlatCellZ(cellX, cellY);
+		float z, zCorner = 0f, z2 = 0f, z3 = 0f;
+		boolean flat = flatZ != Float.NEGATIVE_INFINITY;
+		boolean lower = false;
+		if (flat) {
+			if (Float.isNaN(flatZ))
+				return false;
+			z = flatZ;
+		} else {
+			z2 = heightmap.getZ(cellX, cellY + 1);
+			if (Float.isNaN(z2))
+				return false;
+			z3 = heightmap.getZ(cellX + 1, cellY);
+			if (Float.isNaN(z3))
+				return false;
+			float sum = fx + fy;
+			zCorner = Float.NaN;
+			if (sum <= 1f) {
+				zCorner = heightmap.getZ(cellX, cellY);
+				lower = !Float.isNaN(zCorner);
+			}
+			if (!lower && sum >= 1f)
+				zCorner = heightmap.getZ(cellX + 1, cellY + 1);
+			if (Float.isNaN(zCorner))
+				return false;
+			z = lower
+				? Math.fma(fy, z2 - zCorner, Math.fma(fx, z3 - zCorner, zCorner))
+				: Math.fma(1f - fy, z3 - zCorner, Math.fma(1f - fx, z2 - zCorner, zCorner));
+		}
+		float distance = r.origin.z - z;
+		if (!(distance >= 0f && distance <= r.getLimit()))
+			return false;
+		if (results != null) {
+			if (results.isClosestOnly()) {
+				if (results.size() > 0 && distance >= r.getLimit())
+					return false;
+				if (distance < r.getLimit())
+					r.setLimit(distance);
+			}
+			float resultZ = !flat && results.shouldInvalidateSlopingSurface() && isTooSteep(zCorner, z2, z3) ? Float.NaN : z;
+			Vector3f surfaceNormal = null;
+			if (results.shouldCollectSurfaceNormals()) {
+				surfaceNormal = flat
+					? new Vector3f(0f, 0f, 1f)
+					: lower
+						? new Vector3f(zCorner - z3, zCorner - z2, HEIGHTMAP_UNIT_SIZE).normalizeLocal()
+						: new Vector3f(z2 - zCorner, z3 - zCorner, HEIGHTMAP_UNIT_SIZE).normalizeLocal();
+			}
+			results.addCollision(new CollisionResult(new Vector3f(x, y, resultZ), distance, surfaceNormal));
+		}
+		return true;
 	}
 
 	public boolean collide(Ray ray, float targetX, float targetY, CollisionResults results) {
@@ -91,33 +135,165 @@ public class Terrain {
 		int endCellX = (int) Math.floor(targetX / HEIGHTMAP_UNIT_SIZE);
 		int endCellY = (int) Math.floor(targetY / HEIGHTMAP_UNIT_SIZE);
 
+		if (cellX == endCellX && cellY == endCellY)
+			return collideAtOrigin(ray, results);
+
 		int stepX = dx > 0 ? 1 : (dx < 0 ? -1 : 0);
 		int stepY = dy > 0 ? 1 : (dy < 0 ? -1 : 0);
-		float tDeltaX = stepX != 0 ? Math.abs(HEIGHTMAP_UNIT_SIZE / dx) : Float.POSITIVE_INFINITY;
-		float tDeltaY = stepY != 0 ? Math.abs(HEIGHTMAP_UNIT_SIZE / dy) : Float.POSITIVE_INFINITY;
-		float tMaxX = stepX != 0 ? ((cellX + (stepX > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startX) / dx : Float.POSITIVE_INFINITY;
-		float tMaxY = stepY != 0 ? ((cellY + (stepY > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startY) / dy : Float.POSITIVE_INFINITY;
+		double dirX = ray.direction.x;
+		double dirY = ray.direction.y;
+		double dirZ = ray.direction.z;
+		double dirLenSq = dirX * dirX + dirY * dirY + dirZ * dirZ;
+		double limit = ray.getLimit();
 
-		boolean onlyFirst = results == null || results.isOnlyFirst();
+		boolean useZBounds = Double.isFinite(limit) && Double.isFinite(dirZ) && dirLenSq > 0d
+			&& (stepX == 0 || (stepX > 0 ? dirX > 0d : dirX < 0d))
+			&& (stepY == 0 || (stepY > 0 ? dirY > 0d : dirY < 0d));
+
+		double rateX = useZBounds ? dirX : dx;
+		double rateY = useZBounds ? dirY : dy;
+		double invRateX = stepX != 0 ? 1d / rateX : 0d;
+		double invRateY = stepY != 0 ? 1d / rateY : 0d;
+		double dirLenD = Math.sqrt(dirLenSq);
+		double tEnd = useZBounds ? limit / dirLenD : 1d;
+
+		double tDeltaX = stepX != 0 ? Math.abs(HEIGHTMAP_UNIT_SIZE * invRateX) : Double.POSITIVE_INFINITY;
+		double tDeltaY = stepY != 0 ? Math.abs(HEIGHTMAP_UNIT_SIZE * invRateY) : Double.POSITIVE_INFINITY;
+		double tMaxX = stepX != 0 ? ((cellX + (stepX > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startX) * invRateX : Double.POSITIVE_INFINITY;
+		double tMaxY = stepY != 0 ? ((cellY + (stepY > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startY) * invRateY : Double.POSITIVE_INFINITY;
+
+		double startZ = ray.origin.z;
+		boolean horizontal = dirZ == 0d;
+		float constMinZ = (float) (startZ - Z_CULL_PADDING);
+		float constMaxZ = (float) (startZ + Z_CULL_PADDING);
+		double t = 0d;
+		int lastCx = Integer.MIN_VALUE;
+		int lastCy = Integer.MIN_VALUE;
+		int endCx = endCellX >> TerrainHeightmap.COARSE_SHIFT;
+		int endCy = endCellY >> TerrainHeightmap.COARSE_SHIFT;
+
+		boolean stopAfterHitCell = results == null || results.isOnlyFirst() || results.isClosestOnly();
 		boolean collided = false;
-		TempVars vars = TempVars.get();
+		float dirLen = (float) dirLenD;
 		while (true) {
-			if (collideCell(cellX, cellY, ray, vars, results)) {
-				collided = true;
-				if (onlyFirst)
-					break;
+			if (useZBounds && cellX >= 0 && cellY >= 0 && cellX < heightmap.xSize && cellY < heightmap.ySize) {
+				int cx = cellX >> TerrainHeightmap.COARSE_SHIFT;
+				int cy = cellY >> TerrainHeightmap.COARSE_SHIFT;
+				if (cx != lastCx || cy != lastCy) {
+					lastCx = cx;
+					lastCy = cy;
+					if (!horizontal || !heightmap.coarseOverlapsZ(cx, cy, constMinZ, constMaxZ)) {
+						double coarseTMaxX = (stepX != 0 && cx != endCx) ? ((cx + (stepX > 0 ? 1 : 0)) * TerrainHeightmap.COARSE_WORLD_SIZE - startX) * invRateX : Double.POSITIVE_INFINITY;
+						double coarseTMaxY = (stepY != 0 && cy != endCy) ? ((cy + (stepY > 0 ? 1 : 0)) * TerrainHeightmap.COARSE_WORLD_SIZE - startY) * invRateY : Double.POSITIVE_INFINITY;
+						double tCoarseExit = Math.max(t, Math.min(tEnd, Math.min(coarseTMaxX, coarseTMaxY)));
+						boolean overlapsZ = !horizontal && heightmap.coarseOverlapsZ(cx, cy,
+							(float) (Math.min(startZ + t * dirZ, startZ + tCoarseExit * dirZ) - Z_CULL_PADDING),
+							(float) (Math.max(startZ + t * dirZ, startZ + tCoarseExit * dirZ) + Z_CULL_PADDING));
+						if (!overlapsZ) {
+							if (tCoarseExit >= tEnd || (cx == endCx && cy == endCy))
+								break;
+							if (coarseTMaxX < coarseTMaxY) {
+								int nextX = stepX > 0 ? (cx + 1) * TerrainHeightmap.COARSE_SIZE : cx * TerrainHeightmap.COARSE_SIZE - 1;
+								if (stepX > 0 ? nextX > endCellX : nextX < endCellX)
+									break;
+								cellX = nextX;
+								if (stepY != 0) {
+									int nextY = (int) Math.floor((startY + coarseTMaxX * rateY) / HEIGHTMAP_UNIT_SIZE);
+									if (stepY > 0)
+										cellY = Math.clamp(nextY, cellY, Math.min(endCellY, (cy + 1) * TerrainHeightmap.COARSE_SIZE - 1));
+									else
+										cellY = Math.clamp(nextY, Math.max(endCellY, cy * TerrainHeightmap.COARSE_SIZE), cellY);
+								}
+								t = coarseTMaxX;
+							} else {
+								int nextY = stepY > 0 ? (cy + 1) * TerrainHeightmap.COARSE_SIZE : cy * TerrainHeightmap.COARSE_SIZE - 1;
+								if (stepY > 0 ? nextY > endCellY : nextY < endCellY)
+									break;
+								cellY = nextY;
+								if (stepX != 0) {
+									int nextX = (int) Math.floor((startX + coarseTMaxY * rateX) / HEIGHTMAP_UNIT_SIZE);
+									if (stepX > 0)
+										cellX = Math.clamp(nextX, cellX, Math.min(endCellX, (cx + 1) * TerrainHeightmap.COARSE_SIZE - 1));
+									else
+										cellX = Math.clamp(nextX, Math.max(endCellX, cx * TerrainHeightmap.COARSE_SIZE), cellX);
+								}
+								t = coarseTMaxY;
+							}
+							tMaxX = stepX != 0 ? ((cellX + (stepX > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startX) * invRateX : Double.POSITIVE_INFINITY;
+							tMaxY = stepY != 0 ? ((cellY + (stepY > 0 ? 1 : 0)) * HEIGHTMAP_UNIT_SIZE - startY) * invRateY : Double.POSITIVE_INFINITY;
+							continue;
+						}
+					}
+				}
+			}
+
+			float rayMinZ = constMinZ;
+			float rayMaxZ = constMaxZ;
+			if (useZBounds && !horizontal) {
+				double nextTX = cellX != endCellX ? tMaxX : Double.POSITIVE_INFINITY;
+				double nextTY = cellY != endCellY ? tMaxY : Double.POSITIVE_INFINITY;
+				double tExit = Math.max(t, Math.min(tEnd, Math.min(nextTX, nextTY)));
+				double z0 = startZ + t * dirZ;
+				double z1 = startZ + tExit * dirZ;
+				rayMinZ = (float) (Math.min(z0, z1) - Z_CULL_PADDING);
+				rayMaxZ = (float) (Math.max(z0, z1) + Z_CULL_PADDING);
+			}
+			float flatZ = heightmap.getFlatCellZ(cellX, cellY);
+			if (flatZ != Float.NEGATIVE_INFINITY) {
+				if (!Float.isNaN(flatZ) && (!useZBounds || (rayMaxZ >= flatZ && rayMinZ <= flatZ))) {
+					if (collideCellTriangles(cellX, cellY, flatZ, flatZ, flatZ, flatZ, ray, dirLen, results)) {
+						collided = true;
+						if (stopAfterHitCell)
+							break;
+					}
+				}
+			} else {
+				float z2 = heightmap.getZ(cellX, cellY + 1);
+				float z3 = Float.isNaN(z2) ? Float.NaN : heightmap.getZ(cellX + 1, cellY);
+				if (!Float.isNaN(z3)) {
+					float z1 = heightmap.getZ(cellX, cellY);
+					float z4 = heightmap.getZ(cellX + 1, cellY + 1);
+					if (!Float.isNaN(z1) || !Float.isNaN(z4)) {
+						boolean overlapsZ = true;
+						if (useZBounds) {
+							float minZ = Math.min(z2, z3);
+							float maxZ = Math.max(z2, z3);
+							if (!Float.isNaN(z1)) {
+								if (z1 < minZ)
+									minZ = z1;
+								if (z1 > maxZ)
+									maxZ = z1;
+							}
+							if (!Float.isNaN(z4)) {
+								if (z4 < minZ)
+									minZ = z4;
+								if (z4 > maxZ)
+									maxZ = z4;
+							}
+							overlapsZ = rayMaxZ >= minZ && rayMinZ <= maxZ;
+						}
+						if (overlapsZ && collideCellTriangles(cellX, cellY, z1, z2, z3, z4, ray, dirLen, results)) {
+							collided = true;
+							if (stopAfterHitCell)
+								break;
+						}
+					}
+				}
 			}
 			if (cellX == endCellX && cellY == endCellY)
 				break;
 			if (cellY == endCellY || (cellX != endCellX && tMaxX < tMaxY)) {
+				t = tMaxX;
 				cellX += stepX;
 				tMaxX += tDeltaX;
 			} else {
+				t = tMaxY;
 				cellY += stepY;
 				tMaxY += tDeltaY;
 			}
+			if (useZBounds && t > tEnd)
+				break;
 		}
-		vars.release();
 		return collided;
 	}
 
@@ -130,96 +306,82 @@ public class Terrain {
 	 *    p3  p4    within the ray limit will be added to results.
 	 * </pre>
 	 */
-	private boolean collideCell(int xIndexNorth, int yIndexWest, Ray ray, TempVars vars, CollisionResults results) {
-		int yIndexEast = yIndexWest + 1;
-		float z2 = getZ(xIndexNorth, yIndexEast);
+	private boolean collideCell(int xIndexNorth, int yIndexWest, Ray ray, CollisionResults results) {
+		float flatZ = heightmap.getFlatCellZ(xIndexNorth, yIndexWest);
+		if (flatZ != Float.NEGATIVE_INFINITY)
+			return !Float.isNaN(flatZ) && collideCellTriangles(xIndexNorth, yIndexWest, flatZ, flatZ, flatZ, flatZ, ray, ray.direction.length(), results);
+		float z2 = heightmap.getZ(xIndexNorth, yIndexWest + 1);
 		if (Float.isNaN(z2))
 			return false;
-		int xIndexSouth = xIndexNorth + 1;
-		float z3 = getZ(xIndexSouth, yIndexWest);
+		float z3 = heightmap.getZ(xIndexNorth + 1, yIndexWest);
 		if (Float.isNaN(z3))
 			return false;
-		float z1 = getZ(xIndexNorth, yIndexWest);
-		float z4 = getZ(xIndexSouth, yIndexEast);
-		int xNorth = xIndexNorth * HEIGHTMAP_UNIT_SIZE;
-		int yWest = yIndexWest * HEIGHTMAP_UNIT_SIZE;
-		int yEast = yWest + HEIGHTMAP_UNIT_SIZE;
-		int xSouth = xNorth + HEIGHTMAP_UNIT_SIZE;
-		Vector3f p1or4 = vars.vect1;
-		Vector3f p2 = vars.vect2.set(xNorth, yEast, z2);
-		Vector3f p3 = vars.vect3.set(xSouth, yWest, z3);
+		float z1 = heightmap.getZ(xIndexNorth, yIndexWest);
+		float z4 = heightmap.getZ(xIndexNorth + 1, yIndexWest + 1);
+		if (Float.isNaN(z1) && Float.isNaN(z4))
+			return false;
+		return collideCellTriangles(xIndexNorth, yIndexWest, z1, z2, z3, z4, ray, ray.direction.length(), results);
+	}
+
+	private boolean collideCellTriangles(int xIndexNorth, int yIndexWest, float z1, float z2, float z3, float z4, Ray ray, float dirLen, CollisionResults results) {
+		float xNorth = xIndexNorth * HEIGHTMAP_UNIT_SIZE;
+		float yWest = yIndexWest * HEIGHTMAP_UNIT_SIZE;
+		float yEast = yWest + HEIGHTMAP_UNIT_SIZE;
+		float xSouth = xNorth + HEIGHTMAP_UNIT_SIZE;
 		boolean collided = false;
 		if (!Float.isNaN(z1))
-			collided |= collideTriangle(p1or4.set(xNorth, yWest, z1), p2, p3, vars.vect4, ray, results);
+			collided |= collideTriangle(xNorth, yWest, z1, xNorth, yEast, z2, xSouth, yWest, z3, ray, dirLen, results);
 		if (!Float.isNaN(z4) && (!collided || results != null && !results.isOnlyFirst()))
-			collided |= collideTriangle(p1or4.set(xSouth, yEast, z4), p2, p3, vars.vect4, ray, results);
+			collided |= collideTriangle(xSouth, yEast, z4, xNorth, yEast, z2, xSouth, yWest, z3, ray, dirLen, results);
 		return collided;
 	}
 
-	private boolean collideTriangle(Vector3f p1or4, Vector3f p2, Vector3f p3, Vector3f contactPoint, Ray ray, CollisionResults results) {
-		if (!ray.intersectWhere(p1or4, p2, p3, contactPoint))
+	private boolean collideTriangle(float p1x, float p1y, float p1z, float p2x, float p2y, float p2z, float p3x, float p3y, float p3z, Ray ray, float dirLen,
+		CollisionResults results) {
+		float t = ray.intersects(p1x, p1y, p1z, p2x, p2y, p2z, p3x, p3y, p3z);
+		if (!Float.isFinite(t))
 			return false;
-		float distance = contactPoint.distance(ray.origin);
-		if (distance > ray.getLimit())
+		float distance = t * dirLen;
+		if (!(distance <= ray.getLimit()))
 			return false;
 		if (results != null) {
-			Vector3f resultPoint = new Vector3f(contactPoint);
-			if (results.shouldInvalidateSlopingSurface() && isTooSteep(p1or4, p2, p3)) // >45° elevation
-				resultPoint.setZ(Float.NaN);
+			if (results.isClosestOnly()) {
+				if (results.size() > 0 && distance >= ray.getLimit())
+					return false;
+				if (distance < ray.getLimit())
+					ray.setLimit(distance);
+			}
+			float z = results.shouldInvalidateSlopingSurface() && isTooSteep(p1z, p2z, p3z) ? Float.NaN : ray.origin.z + ray.direction.z * t;
+			Vector3f resultPoint = new Vector3f(ray.origin.x + ray.direction.x * t, ray.origin.y + ray.direction.y * t, z);
 			results.addCollision(new CollisionResult(resultPoint, distance,
-				results.shouldCollectSurfaceNormals() ? CollisionResult.upwardNormal(p1or4, p2, p3) : null));
+				results.shouldCollectSurfaceNormals() ? CollisionResult.upwardNormal(p1x, p1y, p1z, p2x, p2y, p2z, p3x, p3y, p3z) : null));
 		}
 		return true;
 	}
 
 	/**
-	 * @param xIndex
-	 *          int value of x / {@link #HEIGHTMAP_UNIT_SIZE}
-	 * @param yIndex
-	 *          int value of y / {@link #HEIGHTMAP_UNIT_SIZE}
-	 * @return z value at the given position according to the game logic.<br>
-	 *         The game renders n+1 terrain points on the x and y axis to make the max x and y coordinates inclusive instead of exclusive. These
-	 *         additional points at (x=terrainXSize,y=*) and (x=*,y=terrainYSize) all have z=0.<br>
-	 *         Additionally, any heightmap points at (x=0,y=*) and (x=*,y=0) are ignored and instead overwritten with z=0, so all points on the
-	 *         perimeter of the rendered terrain always have z=0.
-	 */
-	private float getZ(int xIndex, int yIndex) {
-		if (xIndex < 0 || yIndex < 0 || xIndex > heightmapXSize || yIndex > heightmapYSize)
-			return Float.NaN;
-		if (xIndex == 0 || yIndex == 0 || xIndex == heightmapXSize || yIndex == heightmapYSize)
-			return 0;
-		if (heightmap.length == 1) // simple flat terrain (memory optimized)
-			return getZ(0);
-		return getZ(yIndex + (xIndex * heightmapYSize));
-	}
-
-	/**
-	 * @return z value at the given heightmap index
-	 */
-	private float getZ(int index) {
-		return heightmap[index] == -1 ? Float.NaN : Short.toUnsignedInt(heightmap[index]) * HEIGHTMAP_MAX_Z_EXCLUSIVE / (0xFFFF + 1f);
-	}
-
-	/**
 	 * @return The terrain surface z at the given position, interpolated on the rendered terrain face, or {@link Float#NaN} if there's no terrain
 	 *         (outside of the map or terrain cutout).
-	 * @see #collideCell(int, int, Ray, TempVars, CollisionResults)
+	 * @see #collideCell(int, int, Ray, CollisionResults)
 	 */
 	public float getZ(float x, float y) {
 		float gridX = x / HEIGHTMAP_UNIT_SIZE, gridY = y / HEIGHTMAP_UNIT_SIZE;
 		int xIndexNorth = (int) Math.floor(gridX);
 		int yIndexWest = (int) Math.floor(gridY);
+		float flatZ = heightmap.getFlatCellZ(xIndexNorth, yIndexWest);
+		if (flatZ != Float.NEGATIVE_INFINITY)
+			return flatZ;
 		float fx = gridX - xIndexNorth;
 		float fy = gridY - yIndexWest;
-		float z2 = getZ(xIndexNorth, yIndexWest + 1);
-		float z3 = getZ(xIndexNorth + 1, yIndexWest);
+		float z2 = heightmap.getZ(xIndexNorth, yIndexWest + 1);
+		float z3 = heightmap.getZ(xIndexNorth + 1, yIndexWest);
 		float sum = fx + fy;
 		if (sum <= 1f) {
-			float z1 = getZ(xIndexNorth, yIndexWest);
+			float z1 = heightmap.getZ(xIndexNorth, yIndexWest);
 			if (!Float.isNaN(z1) || sum < 1f)
 				return Math.fma(fy, z2 - z1, Math.fma(fx, z3 - z1, z1));
 		}
-		float z4 = getZ(xIndexNorth + 1, yIndexWest + 1);
+		float z4 = heightmap.getZ(xIndexNorth + 1, yIndexWest + 1);
 		return Math.fma(1f - fy, z3 - z4, Math.fma(1f - fx, z2 - z4, z4));
 	}
 
@@ -228,18 +390,12 @@ public class Terrain {
 	 *         (so each point's material covers the cell south-east of it), or 0 if there's none.
 	 */
 	public int getTerrainMaterialAt(float x, float y) {
-		if (materials == null || !(x >= 0f && y >= 0f))
-			return 0;
-		int xIndex = (int) Math.floor(x / HEIGHTMAP_UNIT_SIZE);
-		int yIndex = (int) Math.floor(y / HEIGHTMAP_UNIT_SIZE);
-		if (xIndex >= materialsXSize || yIndex >= materialsYSize)
-			return 0;
-		return Byte.toUnsignedInt(materials[yIndex + xIndex * materialsYSize]);
+		return materials == null ? 0 : materials.getMaterialAt(x, y);
 	}
 
-	private boolean isTooSteep(Vector3f rightAngleVertex, Vector3f p2, Vector3f p3) {
-		float dz1 = p2.z - rightAngleVertex.z;
-		float dz2 = p3.z - rightAngleVertex.z;
+	private static boolean isTooSteep(float zCorner, float z2, float z3) {
+		float dz1 = z2 - zCorner;
+		float dz2 = z3 - zCorner;
 		return dz1 * dz1 + dz2 * dz2 > HEIGHTMAP_UNIT_SIZE * HEIGHTMAP_UNIT_SIZE;
 	}
 }

@@ -36,6 +36,7 @@ import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
+import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
 import com.aionemu.gameserver.geoEngine.math.Matrix3f;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
@@ -104,8 +105,11 @@ public non-sealed class Geometry extends Spatial {
 	 */
 	@Override
 	public void updateModelBound() {
+	}
+
+	public BoundingBox computeWorldBound(BoundingBox store) {
 		BoundingBox modelBound = (BoundingBox) getModelBound();
-		BoundingBox box = worldBound instanceof BoundingBox b ? b : new BoundingBox();
+		BoundingBox box = store != null ? store : new BoundingBox();
 		double cx = modelBound.getCenterX(), cy = modelBound.getCenterY(), cz = modelBound.getCenterZ();
 		double wcx = m00 * cx + m01 * cy + m02 * cz + m03;
 		double wcy = m10 * cx + m11 * cy + m12 * cz + m13;
@@ -119,7 +123,17 @@ public non-sealed class Geometry extends Spatial {
 		box.setXExtent(ex + Math.ulp(Math.abs(fcx) + ex));
 		box.setYExtent(ey + Math.ulp(Math.abs(fcy) + ey));
 		box.setZExtent(ez + Math.ulp(Math.abs(fcz) + ez));
-		worldBound = box;
+		return box;
+	}
+
+	public float getWorldCenterX() {
+		BoundingBox modelBound = (BoundingBox) getModelBound();
+		return m00 * modelBound.getCenterX() + m01 * modelBound.getCenterY() + m02 * modelBound.getCenterZ() + m03;
+	}
+
+	public float getWorldCenterY() {
+		BoundingBox modelBound = (BoundingBox) getModelBound();
+		return m10 * modelBound.getCenterX() + m11 * modelBound.getCenterY() + m12 * modelBound.getCenterZ() + m13;
 	}
 
 	public Vector3f transformPoint(Vector3f vec, Vector3f store) {
@@ -168,20 +182,20 @@ public non-sealed class Geometry extends Spatial {
 		mesh.setBound(modelBound);
 	}
 
+	public int collideWithClipped(Ray ray, float sceneMin, float sceneMax, CollisionResults results) {
+		return mesh.collideWith(ray, this, sceneMin, sceneMax, results);
+	}
+
 	@Override
 	public int collideWith(Collidable other, CollisionResults results) {
-		if (other instanceof Ray) {
-			if (!worldBound.intersects(((Ray) other)))
+		if (other instanceof Ray ray) {
+			BoundingBox box = computeWorldBound(new BoundingBox());
+			long clip = box.clipRay(ray);
+			if (clip < 0L)
 				return 0;
+			return mesh.collideWith(ray, this, Float.intBitsToFloat((int) (clip >>> 32)), Float.intBitsToFloat((int) clip), results);
 		}
-		// NOTE: BIHTree in mesh already checks collision with the
-		// mesh's bound
-		int prevSize = results.size();
-		int added = mesh.collideWith(other, this, results);
-		int newSize = results.size();
-		for (int i = prevSize; i < newSize; i++)
-			results.getCollisionDirect(i).setGeometry(this);
-		return added;
+		throw new UnsupportedCollisionException();
 	}
 
 	@Override
@@ -222,7 +236,6 @@ public non-sealed class Geometry extends Spatial {
 	public Geometry clone() throws CloneNotSupportedException {
 		Geometry geometry = (Geometry) super.clone();
 		geometry.parent = null;
-		geometry.worldBound = null;
 		return geometry;
 	}
 }

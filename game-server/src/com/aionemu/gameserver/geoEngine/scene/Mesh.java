@@ -37,9 +37,9 @@ import java.nio.FloatBuffer;
 
 import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
-import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.bih.BIHTree;
+import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.mesh.IndexArray;
 
@@ -97,15 +97,15 @@ public class Mesh {
 		collisionTree = tree;
 	}
 
-	public int collideWith(Collidable other, Geometry geometry, CollisionResults results) {
+	public int collideWith(Ray ray, Geometry geometry, float sceneMin, float sceneMax, CollisionResults results) {
 		BIHTree tree = collisionTree;
 		if (tree == null) {
 			if (getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
-				return BIHTree.collideLeaf(this, other, geometry, results);
+				return BIHTree.collideLeaf(this, ray, geometry, results);
 			createCollisionData();
 			tree = collisionTree;
 		}
-		return tree.collideWith(other, geometry, results);
+		return tree.collideWith(ray, geometry, sceneMin, sceneMax, results);
 	}
 
 	public void setVertices(FloatBuffer vertices) {

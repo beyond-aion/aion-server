@@ -130,7 +130,7 @@ public class GeoService implements GameEngine {
 			targetY += (float) (Math.sin(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
 		}
 		Race race = null;
-		int staticId = -1;
+		int staticId = 0;
 		if (target.getSpawn() != null) {
 			staticId = target.getSpawn().getStaticId();
 		}
