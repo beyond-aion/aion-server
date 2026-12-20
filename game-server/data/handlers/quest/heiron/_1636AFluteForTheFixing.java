@@ -57,17 +57,17 @@ public class _1636AFluteForTheFixing extends AbstractQuestHandler {
 							}
 							return false;
 						case SETPRO1:
-							return defaultCloseDialog(env, 0, 1); // 1
+							return defaultCloseDialog(env, 0, 1, 0, 0, 182201789, 1); // 1
 						case CHECK_USER_HAS_QUEST_ITEM:
 							return checkQuestItems(env, 1, 2, false, 10000, 10001); // 2
 						case SETPRO4:
-							return defaultCloseDialog(env, 2, 3, 182201785, 1, 182201789, 1); // 3
+							return defaultCloseDialog(env, 2, 3, 182201785, 1, 0, 0); // 3
 						case FINISH_DIALOG:
 							return sendQuestSelectionDialog(env);
 					}
 					break;
 				case 700239: // Drake Stone Statue
-					return playQuestMovie(env, 210);
+					return var == 3 && player.getInventory().getItemCountByItemId(182201785) > 0 && playQuestMovie(env, 210);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 204535) { // Maximus
@@ -90,11 +90,11 @@ public class _1636AFluteForTheFixing extends AbstractQuestHandler {
 	@Override
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
 		if (movieId == 210 && onCanAct(env, QuestActionType.ACTION_ITEM_USE)) {
+			removeQuestItem(env, 182201785, 1);
 			changeQuestStep(env, 3, 3, true);
 			VisibleObject drakeStoneStatue = env.getVisibleObject();
 			drakeStoneStatue.getController().deleteAndScheduleRespawn();
-			spawnTemporarily(212008, drakeStoneStatue.getWorldMapInstance(), drakeStoneStatue.getX(), drakeStoneStatue.getY(),
-				drakeStoneStatue.getZ(), (byte) 30, 60);
+			spawnNearby(212008, drakeStoneStatue, 10);
 		}
 	}
 }
