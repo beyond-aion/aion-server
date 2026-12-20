@@ -89,7 +89,11 @@ public class _14042ARescueOperation extends AbstractQuestHandler {
 							QuestMovie.playWithGroup(env, 269);
 							return sendQuestDialog(env, 2035);
 						case SETPRO4:
-							return defaultStartFollowEvent(env, (Npc) env.getVisibleObject(), 1295.1139f, 1498.6543f, 1571.1763f, 3, 4); // 4
+							if (var != 3 || !defaultStartFollowEvent(env, (Npc) env.getVisibleObject(), 1295.1139f, 1498.6543f, 1571.1763f, 0, 0))
+								return false;
+							qs.setTemporaryQuestVar(4);
+							updateQuestStatus(env);
+							return closeDialogWindow(env);
 					}
 					break;
 			}
