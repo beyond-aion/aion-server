@@ -110,9 +110,6 @@ public class GeoService implements GameEngine {
 	 * @return True if object has unobstructed view on its target.
 	 */
 	public boolean canSee(VisibleObject object, VisibleObject target) {
-		if (!GeoDataConfig.CANSEE_ENABLE)
-			return true;
-
 		float objectSeeCheckZ = object.getZ() + getSeeCheckOffset(object);
 		float targetSeeCheckZ = target.getZ() + getSeeCheckOffset(target);
 		float x = object.getX();
