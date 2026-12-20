@@ -7,6 +7,7 @@
 	<xs:complexType name="QuestScripts">
 		<xs:sequence minOccurs="0" maxOccurs="unbounded">
 			<xs:element ref="import" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reward_choice" type="RewardChoiceData" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="item_collecting" type="ItemCollectingData" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="report_to" type="ReportToData" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="monster_hunt" type="MonsterHuntData" minOccurs="0" maxOccurs="unbounded"/>
@@ -251,6 +252,17 @@
 			<xs:extension base="QuestOperation">
 				<xs:attribute name="id" type="xs:int" use="required"/>
 				<xs:attribute name="movie" type="xs:boolean"/>
+				<xs:attribute name="share_mode" default="SELF">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value="SELF"/>
+							<xs:enumeration value="GROUP"/>
+							<xs:enumeration value="ALLIANCE"/>
+							<xs:enumeration value="LEAGUE"/>
+							<xs:enumeration value="QUEST_SHARE"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -351,6 +363,15 @@
 			<xs:enumeration value="LOCKED"/>
 		</xs:restriction>
 	</xs:simpleType>
+	<xs:complexType name="RewardChoiceData">
+		<xs:complexContent>
+			<xs:extension base="QuestScriptData">
+				<xs:attribute name="start_npc_id" type="xs:int" use="required"/>
+				<xs:attribute name="first_npc_id" type="xs:int" use="required"/>
+				<xs:attribute name="second_npc_id" type="xs:int" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
 	<xs:complexType name="ItemCollectingData">
 		<xs:complexContent>
 			<xs:extension base="QuestScriptData">

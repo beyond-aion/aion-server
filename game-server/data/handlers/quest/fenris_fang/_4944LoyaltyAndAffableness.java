@@ -3,10 +3,11 @@ package quest.fenris_fang;
 import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+
+import quest.LoyaltyQuest;
 
 /**
  * Quest starter: Kvasir (204053). Collect the amulets (600) from Brohum Warriors and Brohum Hunters and take them to Kvasir. Defeat Great Protectors
@@ -17,7 +18,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  * 
  * @author vlog
  */
-public class _4944LoyaltyAndAffableness extends AbstractQuestHandler {
+public class _4944LoyaltyAndAffableness extends LoyaltyQuest {
 
 	private static final int[] npcs = { 204053, 204075 };
 	private static final int[] mobs = { 251002, 251021, 251018, 251039, 251033, 251036, 214823, 216850 };
@@ -77,26 +78,8 @@ public class _4944LoyaltyAndAffableness extends AbstractQuestHandler {
 							return defaultCloseDialog(env, 4, 5); // 5
 					}
 					break;
-				case 204075: // Balder
-					switch (dialogActionId) {
-						case QUEST_SELECT:
-							if (var == 5) {
-								return sendQuestDialog(env, 2716);
-							}
-							return false;
-						case SELECT6_1_1:
-							if (player.getCommonData().getDp() >= 4000) {
-								return checkItemExistence(env, 5, 5, false, 186000087, 1, true, 2718, 2887, 0, 0);
-							} else {
-								return sendQuestDialog(env, 2802);
-							}
-						case SET_SUCCEED:
-							player.getCommonData().setDp(0);
-							return defaultCloseDialog(env, 5, 5, true, false); // reward
-						case FINISH_DIALOG:
-							return defaultCloseDialog(env, 5, 5);
-					}
-					break;
+				case 204075:
+					return var == 5 && onRitualDialog(env, qs, 186000087);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 204053) { // Kvasir

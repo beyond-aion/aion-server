@@ -74153,7 +74153,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219315" item_id="182215172" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="50010" reward="0"/>
+			<finished quest_id="50010" branch="1"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215174"/>
@@ -74175,7 +74175,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219316" item_id="182215173" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="50010" reward="1"/>
+			<finished quest_id="50010" branch="2"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215175"/>
@@ -74198,7 +74198,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701470" item_id="182215176" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="50010" reward="0"/>
+			<finished quest_id="50010" branch="1"/>
 		</start_conditions>
 	</quest>
 	<quest id="50022" name="[Event/Daily] Shove-l It" nameId="1150065" quest_zone="Oriel" minlevel_permitted="9" max_repeat_count="255" reward_repeat_count="5" cannot_share="true" race_permitted="ELYOS" category="EVENT" repeat_cycle="ALL">
@@ -74218,7 +74218,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701470" item_id="182215177" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="50010" reward="1"/>
+			<finished quest_id="50010" branch="2"/>
 		</start_conditions>
 	</quest>
 	<quest id="50023" name="[Event] Elyos Perseverance" nameId="1150060" quest_zone="Oriel" minlevel_permitted="9" max_repeat_count="255" cannot_share="true" race_permitted="ELYOS" category="EVENT">
@@ -74550,7 +74550,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219315" item_id="182215178" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="51010" reward="0"/>
+			<finished quest_id="51010" branch="1"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215180"/>
@@ -74572,7 +74572,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219316" item_id="182215179" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="51010" reward="1"/>
+			<finished quest_id="51010" branch="2"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215181"/>
@@ -74595,7 +74595,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701470" item_id="182215182" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="51010" reward="0"/>
+			<finished quest_id="51010" branch="1"/>
 		</start_conditions>
 	</quest>
 	<quest id="51022" name="[Event/Daily] Just Shove-l It" nameId="1150069" quest_zone="Pernon" minlevel_permitted="9" max_repeat_count="255" reward_repeat_count="5" cannot_share="true" race_permitted="ASMODIANS" category="EVENT" repeat_cycle="ALL">
@@ -74615,7 +74615,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701470" item_id="182215183" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="51010" reward="1"/>
+			<finished quest_id="51010" branch="2"/>
 		</start_conditions>
 	</quest>
 	<quest id="51023" name="[Event] Asmodian Perseverance" nameId="1150061" quest_zone="Pernon" minlevel_permitted="9" max_repeat_count="255" cannot_share="true" race_permitted="ASMODIANS" category="EVENT">
@@ -78481,7 +78481,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219639" item_id="182215288" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="80298" reward="0"/>
+			<finished quest_id="80298" branch="1"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215290"/>
@@ -78503,7 +78503,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219640" item_id="182215289" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="80298" reward="1"/>
+			<finished quest_id="80298" branch="2"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215291"/>
@@ -78525,7 +78525,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701774" item_id="182215292" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="80299" reward="0"/>
+			<finished quest_id="80299" branch="1"/>
 		</start_conditions>
 	</quest>
 	<quest id="80303" name="[Event/Daily] Shove-l It" nameId="1199856" quest_zone="Oriel" minlevel_permitted="9" max_repeat_count="255" reward_repeat_count="5" cannot_share="true" race_permitted="ELYOS" category="EVENT" repeat_cycle="ALL">
@@ -78544,7 +78544,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701774" item_id="182215293" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="80299" reward="1"/>
+			<finished quest_id="80299" branch="2"/>
 		</start_conditions>
 	</quest>
 	<quest id="80304" name="[Event] Bitter or Sweet?" nameId="1199857" quest_zone="Pernon" minlevel_permitted="9" max_repeat_count="1" cannot_share="true" race_permitted="ASMODIANS" category="EVENT">
@@ -78571,7 +78571,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219639" item_id="182215294" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="80304" reward="0"/>
+			<finished quest_id="80304" branch="1"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215296"/>
@@ -78593,7 +78593,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="219640" item_id="182215295" drop_each_member="1"/>
 		<start_conditions>
-			<finished quest_id="80304" reward="1"/>
+			<finished quest_id="80304" branch="2"/>
 		</start_conditions>
 		<quest_work_items>
 			<quest_work_item item_id="182215297"/>
@@ -78615,7 +78615,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701774" item_id="182215298" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="80305" reward="0"/>
+			<finished quest_id="80305" branch="1"/>
 		</start_conditions>
 	</quest>
 	<quest id="80309" name="[Event/Daily] Just Shove-l It" nameId="1199862" quest_zone="Pernon" minlevel_permitted="9" max_repeat_count="255" reward_repeat_count="5" cannot_share="true" race_permitted="ASMODIANS" category="EVENT" repeat_cycle="ALL">
@@ -78634,7 +78634,7 @@
 		</extended_rewards>
 		<quest_drop npc_id="701774" item_id="182215299" drop_each_member="1" collecting_step="4"/>
 		<start_conditions>
-			<finished quest_id="80305" reward="1"/>
+			<finished quest_id="80305" branch="2"/>
 		</start_conditions>
 	</quest>
 	<quest id="80310" name="The Protection of the Sage II" nameId="1199887" quest_zone="Daevanion Quest" minlevel_permitted="55" max_repeat_count="1" cannot_share="true" use_class_reward="1" race_permitted="ELYOS" category="EVENT" restricted="true">

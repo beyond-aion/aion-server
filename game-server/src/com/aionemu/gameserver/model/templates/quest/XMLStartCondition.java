@@ -59,11 +59,9 @@ public class XMLStartCondition {
 		if (finished != null && finished.size() > 0) {
 			for (FinishedQuestCond fqc : finished) {
 				int questId = fqc.getQuestId();
-				int reward = fqc.getReward();
 				QuestState qs = qsl.getQuestState(questId);
-				if (qs == null || qs.getStatus() != QuestStatus.COMPLETE || (reward >= 0 && (qs.getRewardGroup() == null || reward != qs.getRewardGroup()))) {
+				if (!fqc.matches(qs))
 					return false;
-				}
 				QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 				if (template != null && template.isRepeatable()) {
 					if (template.getMaxRepeatCount() != 255 && qs.getCompleteCount() != template.getMaxRepeatCount()) {
@@ -161,6 +159,8 @@ public class XMLStartCondition {
 				sb.append(" q").append(fqc.getQuestId()).append('=')
 					.append(qs == null ? "never acquired"
 						: qs.getStatus() + ", completeCount " + qs.getCompleteCount() + ", rewardGroup " + qs.getRewardGroup());
+				if (fqc.getBranch() != 0)
+					sb.append(" (required branch ").append(fqc.getBranch()).append(')');
 				if (fqc.getReward() >= 0)
 					sb.append(" (required rewardGroup ").append(fqc.getReward()).append(')');
 				QuestTemplate template = DataManager.QUEST_DATA.getQuestById(fqc.getQuestId());
