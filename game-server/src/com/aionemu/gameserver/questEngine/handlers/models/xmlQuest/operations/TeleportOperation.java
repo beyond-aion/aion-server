@@ -28,8 +28,9 @@ public class TeleportOperation extends QuestOperation {
 	protected byte h;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		Player player = env.getPlayer();
 		TeleportService.teleportTo(player, worldId == 0 ? player.getWorldId() : worldId, x, y, z, h);
+		return true;
 	}
 }

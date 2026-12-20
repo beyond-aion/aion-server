@@ -24,13 +24,14 @@ public class SetQuestVarOperation extends QuestOperation {
 	protected int value;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		Player player = env.getPlayer();
 		int questId = env.getQuestId();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null) {
-			qs.getQuestVars().setVarById(varId, value);
+			qs.setQuestVarById(varId, value);
 			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		}
+		return true;
 	}
 }

@@ -21,7 +21,8 @@ public class GiveItemOperation extends QuestOperation {
 	protected int count;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		ItemService.addItem(env.getPlayer(), itemId, count, true);
+		return true;
 	}
 }

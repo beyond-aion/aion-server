@@ -24,9 +24,10 @@ public class PlayCutsceneOperation extends QuestOperation {
 
 	// TODO: only plays for the player, see AbstractQuestHandler.playQuestMovie
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
 		MovieType movieType = movie ? MovieType.MOVIE : MovieType.CUTSCENE;
 		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movieType, targetObjectId, env.getQuestId(), id, true));
+		return true;
 	}
 }

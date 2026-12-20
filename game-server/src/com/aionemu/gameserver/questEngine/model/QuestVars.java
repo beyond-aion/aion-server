@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
  *
  * For example, var 0 = 5 and var 4 = 10 give the progress 0x0A000005 (167772165). The client reads conditions and markers from the same bits,
  * so the layout must not change. A quest which needs other field widths (e.g. three counters up to 100) can still work on the whole integer via
- * {@link #getQuestVars()} and {@link #setVar(int)}.
+ * {@link #getQuestVars()} and {@link QuestState#setQuestVar(int)}. Handlers must write through QuestState so changes are saved.
  *
  * @author MrPoke
  */
@@ -48,7 +48,7 @@ public class QuestVars {
 	/**
 	 * A value which doesn't fit into the var is kept, but spills into the vars above it when packed.
 	 */
-	public void setVarById(int id, int value) {
+	void setVarById(int id, int value) {
 		if (value > maxValue(id))
 			LoggerFactory.getLogger(QuestVars.class).warn("Out of range value was passed for quest var on index {}", id, new IllegalArgumentException());
 		vars[id] = value;
@@ -67,7 +67,7 @@ public class QuestVars {
 	/**
 	 * Unpacks the progress integer into the vars.
 	 */
-	public void setVar(int progress) {
+	void setVar(int progress) {
 		for (int id = 0; id < VAR_COUNT; id++)
 			vars[id] = (progress >>> shift(id)) & maxValue(id); // unsigned shift, since the last var occupies the sign bit
 	}

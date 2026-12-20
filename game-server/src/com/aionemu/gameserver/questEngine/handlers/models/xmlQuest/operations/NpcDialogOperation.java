@@ -24,7 +24,7 @@ public class NpcDialogOperation extends QuestOperation {
 	protected Integer questId;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		Player player = env.getPlayer();
 		VisibleObject obj = env.getVisibleObject();
 		int qId = env.getQuestId();
@@ -34,6 +34,7 @@ public class NpcDialogOperation extends QuestOperation {
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(obj.getObjectId(), id));
 		else
 			PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(obj.getObjectId(), id, qId));
+		return true;
 	}
 
 }

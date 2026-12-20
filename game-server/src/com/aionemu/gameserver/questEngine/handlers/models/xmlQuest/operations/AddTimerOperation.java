@@ -22,10 +22,7 @@ public class AddTimerOperation extends QuestOperation {
 	protected boolean visible;
 
 	@Override
-	public void doOperate(QuestEnv env) {
-		if (visible)
-			QuestService.questTimerStart(env, seconds);
-		else
-			QuestService.invisibleTimerStart(env, seconds);
+	public boolean doOperate(QuestEnv env) {
+		return visible ? QuestService.questTimerStart(env, seconds) : QuestService.invisibleTimerStart(env, seconds);
 	}
 }

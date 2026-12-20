@@ -17,5 +17,6 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 	PlayCutsceneOperation.class })
 public abstract class QuestOperation {
 
-	public abstract void doOperate(QuestEnv env);
+	/** @return False to stop the remaining operations of this event. */
+	public abstract boolean doOperate(QuestEnv env);
 }

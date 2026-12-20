@@ -23,7 +23,7 @@ public class SetQuestStatusOperation extends QuestOperation {
 	protected QuestStatus status;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		Player player = env.getPlayer();
 		int questId = env.getQuestId();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
@@ -33,5 +33,6 @@ public class SetQuestStatusOperation extends QuestOperation {
 			if (qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.REWARD)
 				player.getController().updateNearbyQuests();
 		}
+		return true;
 	}
 }

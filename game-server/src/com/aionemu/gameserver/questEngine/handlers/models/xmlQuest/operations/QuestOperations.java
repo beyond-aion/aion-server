@@ -36,11 +36,17 @@ public class QuestOperations {
 	}
 
 	public boolean operate(QuestEnv env) {
+		// A refused operation already handled the event. Don't fall through to another dialog or handler.
+		return !runOperations(env) || isOverride();
+	}
+
+	boolean runOperations(QuestEnv env) {
 		if (operations != null) {
-			for (QuestOperation oper : operations) {
-				oper.doOperate(env);
+			for (QuestOperation operation : operations) {
+				if (!operation.doOperate(env))
+					return false;
 			}
 		}
-		return isOverride();
+		return true;
 	}
 }

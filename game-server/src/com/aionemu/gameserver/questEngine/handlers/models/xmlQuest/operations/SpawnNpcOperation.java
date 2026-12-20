@@ -50,7 +50,7 @@ public class SpawnNpcOperation extends QuestOperation {
 	protected int delay;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		Player player = env.getPlayer();
 		int mapId = player.getWorldId();
 		int instanceId = player.getInstanceId();
@@ -58,6 +58,7 @@ public class SpawnNpcOperation extends QuestOperation {
 			ThreadPoolManager.getInstance().schedule(() -> spawnAll(player, mapId, instanceId), delay * 1000L);
 		else
 			spawnAll(player, mapId, instanceId);
+		return true;
 	}
 
 	private void spawnAll(Player player, int mapId, int instanceId) {
