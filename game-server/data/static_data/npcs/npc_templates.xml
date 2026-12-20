@@ -464162,7 +464162,7 @@
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="798346" level="50" name="brigade general hellion" name_id="355013" group_drop="LIGHT" rank="SEASONED" rating="NORMAL" race="ELYOS" tribe="AGGRESSIVESUPPORTMONSTER" type="GUARD" ai="aggressive" srange="5" sangle="355" arange="2" attack_speed="2100" hpgauge="4" cancel_level="90">
+	<npc_template npc_id="798346" level="50" name="brigade general hellion" name_id="355013" group_drop="LIGHT" rank="SEASONED" rating="NORMAL" race="ELYOS" tribe="AGGRESSIVESUPPORTMONSTER" type="GUARD" ai="brigade_general_hellion" srange="5" sangle="355" arange="2" attack_speed="2100" hpgauge="4" cancel_level="90">
 		<stats maxHp="18154">
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="7" group_run_fight="6" />
 		</stats>

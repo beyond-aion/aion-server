@@ -22,7 +22,6 @@ import com.aionemu.gameserver.model.stats.calc.StatOwner;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SKILL_ACTIVATION;
-import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.services.event.Event;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.effect.*;
@@ -715,8 +714,6 @@ public class Effect implements StatOwner {
 				subEffect.applyEffect();
 			if (effected != null)
 				effected.getAi().onEffectApplied(this);
-			if (effected instanceof Npc npc && effector instanceof Player player && !npc.isDead())
-				QuestEngine.getInstance().onSpellApplied(npc, player);
 		} catch (Exception e) {
 			throw new RuntimeException("Error applying effect of skill " + getSkillId() + " from " + effector + " to " + effected, e);
 		}
