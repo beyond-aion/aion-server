@@ -77,13 +77,13 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 
 	@Override
 	public void onAggro(Npc npc) {
-		if (npc.getNpcId() == 215480 && isQueenMosquaHome.compareAndSet(true, false))
+		if (npc.getNpcId() == 215480 && npc.getCreatorId() == 0 && isQueenMosquaHome.compareAndSet(true, false))
 			instance.setDoorState(7, false);
 	}
 
 	@Override
 	public void onBackHome(Npc npc) {
-		if (npc.getNpcId() == 215480) { // queen mosqua
+		if (npc.getNpcId() == 215480 && npc.getCreatorId() == 0) { // queen mosqua
 			isQueenMosquaHome.set(true);
 			instance.setDoorState(7, true);
 		}
@@ -100,6 +100,8 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 				deleteAliveNpcs(700633);
 				break;
 			case 215480: // queen mosqua
+				if (npc.getCreatorId() != 0) // Kinquid summons a temporary queen outside the egg chamber.
+					break;
 				instance.setDoorState(7, true);
 				Npc insectEgg = getNpc(700738);
 				if (insectEgg != null) {

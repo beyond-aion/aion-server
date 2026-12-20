@@ -33,6 +33,28 @@ class QuestTimersTest {
 	}
 
 	@Test
+	void expiryReleasesTheVisibleSlotBeforeStartingTheNextStage() {
+		List<Runnable> tasks = new ArrayList<>();
+		QuestTimers timers = new QuestTimers((expiry, delay) -> {
+			tasks.add(expiry);
+			return new FutureTask<>(expiry, null);
+		});
+		AtomicInteger stages = new AtomicInteger();
+		assertTrue(timers.start(11467, true, 480, () -> {
+			assertEquals(0, timers.getVisibleQuestId());
+			stages.incrementAndGet();
+			assertTrue(timers.start(11467, true, 240, stages::incrementAndGet));
+		}));
+
+		tasks.getFirst().run();
+		assertEquals(11467, timers.getVisibleQuestId());
+		assertTrue(timers.cancelVisible(11467));
+		tasks.getLast().run();
+		assertEquals(1, stages.get());
+		assertEquals(0, timers.getVisibleQuestId());
+	}
+
+	@Test
 	void alreadyRunningVisibleTaskCannotExpireReplacement() throws InterruptedException {
 		assertRunningTaskCannotExpireReplacement(2230, true);
 	}
