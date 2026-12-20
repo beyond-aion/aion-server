@@ -112,10 +112,6 @@
 		<spawn npc_id="205119">
 			<spot x="85.0" y="192.0" z="231.65344" h="95"/>
 		</spawn>
-		<!-- Lephar -->
-		<spawn npc_id="205118">
-			<spot x="200" y="251" z="203"/>
-		</spawn>
 		<!-- Raider -->
 		<spawn npc_id="215396">
 			<spot x="223.521" y="288.263" z="207.507"/>

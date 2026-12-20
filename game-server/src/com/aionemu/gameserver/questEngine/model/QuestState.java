@@ -17,6 +17,7 @@ public class QuestState implements Persistable {
 
 	private int questId;
 	private QuestVars questVars;
+	private Integer savedProgress;
 	private int questFlags;
 	private QuestStatus status;
 	private int completeCount;
@@ -50,6 +51,7 @@ public class QuestState implements Persistable {
 	}
 
 	public void setQuestVarById(int id, int var) {
+		savedProgress = null;
 		questVars.setVarById(id, var);
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
@@ -58,7 +60,19 @@ public class QuestState implements Persistable {
 		return questVars.getVarById(id);
 	}
 
+	/** Instance steps are visible to the client but must survive neither a disconnect nor a server restart. */
+	public void setTemporaryQuestVar(int var) {
+		if (savedProgress == null)
+			savedProgress = questVars.getQuestVars();
+		questVars.setVar(var);
+	}
+
+	public int getPersistentQuestVar() {
+		return savedProgress == null ? questVars.getQuestVars() : savedProgress;
+	}
+
 	public void setQuestVar(int var) {
+		savedProgress = null;
 		questVars.setVar(var);
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
@@ -76,6 +90,8 @@ public class QuestState implements Persistable {
 	}
 
 	public void setStatus(QuestStatus status, boolean updateCompleteCountAndTime) {
+		if (this.status != status)
+			savedProgress = null;
 		if (status == QuestStatus.COMPLETE && this.status != QuestStatus.COMPLETE && updateCompleteCountAndTime) {
 			completeTime = new Timestamp(System.currentTimeMillis());
 			completeCount++;
@@ -164,9 +180,6 @@ public class QuestState implements Persistable {
 	/**
 	 * @return The choice some quests remember, such as the reward or class the player took. The client keeps it with the quest, other quests can
 	 *         check it after this one is finished. 0 if not set.
-	 *         <p>
-	 *         TODO: Quests 1099, 2099 and 2677 (XML scripts) and 1989, 2989, 3940 and 4944 don't set it yet, and neither do the events 50010,
-	 *         51010 and 80298 to 80305 whose follow-up quests check it.
 	 */
 	public int getBranch() {
 		return branch;

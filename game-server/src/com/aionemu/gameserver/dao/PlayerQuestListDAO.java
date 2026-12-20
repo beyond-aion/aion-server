@@ -94,7 +94,7 @@ public class PlayerQuestListDAO {
 				ps.setInt(1, playerId);
 				ps.setInt(2, qs.getQuestId());
 				ps.setString(3, qs.getStatus().toString());
-				ps.setInt(4, qs.getQuestVars().getQuestVars());
+				ps.setInt(4, qs.getPersistentQuestVar());
 				ps.setInt(5, qs.getFlags());
 				ps.setInt(6, qs.getCompleteCount());
 				ps.setInt(7, qs.getCompleteCountAtReset());
@@ -121,7 +121,7 @@ public class PlayerQuestListDAO {
 		try (PreparedStatement ps = con.prepareStatement(UPDATE_QUERY)) {
 			for (QuestState qs : states) {
 				ps.setString(1, qs.getStatus().toString());
-				ps.setInt(2, qs.getQuestVars().getQuestVars());
+				ps.setInt(2, qs.getPersistentQuestVar());
 				ps.setInt(3, qs.getFlags());
 				ps.setInt(4, qs.getCompleteCount());
 				ps.setInt(5, qs.getCompleteCountAtReset());

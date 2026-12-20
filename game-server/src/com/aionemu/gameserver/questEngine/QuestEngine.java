@@ -203,6 +203,21 @@ public class QuestEngine implements GameEngine {
 		return true;
 	}
 
+	public void onSpellApplied(Npc npc, Player caster) {
+		QuestNpc target = questNpcs.get(npc.getNpcId());
+		if (target == null)
+			return;
+		for (int questId : target.getOnSpellAppliedEvent()) {
+			try {
+				AbstractQuestHandler handler = getQuestHandlerByQuestId(questId);
+				if (handler != null)
+					handler.onSpellAppliedEvent(new QuestEnv(npc, caster, questId));
+			} catch (Exception ex) {
+				log.error("Exception in onSpellApplied for quest {}", questId, ex);
+			}
+		}
+	}
+
 	public boolean onAttack(QuestEnv env) {
 		try {
 			Npc npc = (Npc) env.getVisibleObject();

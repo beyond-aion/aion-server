@@ -374,6 +374,10 @@ public class EffectController {
 		});
 	}
 
+	public void removeNpcBuffs() {
+		removeEffects(abnormalEffectMap, effect -> effect.getDispelCategory() == DispelCategoryType.NPC_BUFF);
+	}
+
 	public void removeInstanceEffects() {
 		removeEffects(abnormalEffectMap, effect -> {
 			if (effect.getDispelCategory() == DispelCategoryType.NPC_BUFF)
