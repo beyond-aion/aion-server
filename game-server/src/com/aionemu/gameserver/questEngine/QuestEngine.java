@@ -58,6 +58,7 @@ public class QuestEngine implements GameEngine {
 	private final List<Integer> questOnCompleted = new ArrayList<>();
 	private final Map<Race, List<Integer>> questOnLevelUp = new EnumMap<>(Race.class);
 	private final List<Integer> questOnDie = new ArrayList<>();
+	private final Set<Integer> questOnLogin = new HashSet<>();
 	private final List<Integer> questOnLogOut = new ArrayList<>();
 	private final List<Integer> questOnEnterWorld = new ArrayList<>();
 	private final Map<String, List<Integer>> questOnEnterZone = new HashMap<>();
@@ -128,6 +129,7 @@ public class QuestEngine implements GameEngine {
 		questOnCompleted.clear();
 		questOnEnterWorld.clear();
 		questOnDie.clear();
+		questOnLogin.clear();
 		questOnLogOut.clear();
 		questOnEnterZone.clear();
 		questOnLeaveZone.clear();
@@ -284,6 +286,18 @@ public class QuestEngine implements GameEngine {
 			}
 		} catch (Exception ex) {
 			log.error("QE: exception in onDie", ex);
+		}
+	}
+
+	public void onLogin(Player player) {
+		for (int questId : questOnLogin) {
+			try {
+				AbstractQuestHandler handler = getQuestHandlerByQuestId(questId);
+				if (handler != null)
+					handler.onLoginEvent(new QuestEnv(null, player, questId));
+			} catch (Exception ex) {
+				log.error("Exception in onLogin for quest {}", questId, ex);
+			}
 		}
 	}
 
@@ -795,6 +809,10 @@ public class QuestEngine implements GameEngine {
 	public void registerOnDie(int questId) {
 		if (!questOnDie.contains(questId))
 			questOnDie.add(questId);
+	}
+
+	public void registerOnLogin(int questId) {
+		questOnLogin.add(questId);
 	}
 
 	public void registerOnLogOut(int questId) {

@@ -230,6 +230,7 @@ public final class PlayerEnterWorldService {
 		if (!player.getItemCoolDowns().isEmpty())
 			client.sendPacket(new SM_ITEM_COOLDOWN(player.getItemCoolDowns()));
 
+		QuestEngine.getInstance().onLogin(player);
 		QuestEngine.getInstance().sendCompletedQuests(player);
 		client.sendPacket(new SM_QUEST_LIST(player.getQuestStateList().getUncompletedQuests()));
 		client.sendPacket(new SM_TITLE_INFO(pcd.getTitleId()));

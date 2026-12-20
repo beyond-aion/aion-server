@@ -959,7 +959,8 @@ public final class QuestService {
 		player.getController().getQuestTimers().cancelInvisible(questId);
 
 		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.abandon(qs.getQuestId(), reason));
-		player.getController().updateNearbyQuests();
+		if (player.isSpawned())
+			player.getController().updateNearbyQuests();
 		return true;
 	}
 

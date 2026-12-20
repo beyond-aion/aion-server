@@ -183,6 +183,12 @@ public abstract class AbstractQuestHandler {
 		return false;
 	}
 
+	/**
+	 * Runs once per login before the journal is sent. Map changes only trigger onEnterWorldEvent.
+	 */
+	public void onLoginEvent(QuestEnv env) {
+	}
+
 	public boolean onLogOutEvent(QuestEnv env) {
 		return false;
 	}
