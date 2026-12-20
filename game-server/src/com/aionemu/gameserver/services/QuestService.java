@@ -437,6 +437,21 @@ public final class QuestService {
 		return startQuest(env, QuestStatus.START, env.getDialogActionId() != NULL);
 	}
 
+	/**
+	 * A timed quest must not enter the journal unless its countdown can start. Keep the slot free until the quest has been accepted.
+	 */
+	public static boolean startTimedQuest(QuestEnv env, int seconds) {
+		Player player = env.getPlayer();
+		QuestTimers timers = player.getController().getQuestTimers();
+		synchronized (timers) {
+			if (timers.getVisibleQuestId() != 0) {
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ANOTHER_SINGLE_STEP_NOT_COMPLETED());
+				return false;
+			}
+			return startQuest(env) && questTimerStart(env, seconds);
+		}
+	}
+
 	public static boolean startQuest(QuestEnv env, QuestStatus status, boolean warn) {
 		Player player = env.getPlayer();
 		int id = env.getQuestId();

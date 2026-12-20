@@ -114,14 +114,17 @@ public class _14026ALoneDefense extends AbstractQuestHandler {
 							return false;
 						}
 						case SETPRO3: {
+							if (qs.getQuestVarById(0) != 2 || !QuestService.questTimerStart(env, 180))
+								return closeDialogWindow(env);
 							qs.setQuestVar(3);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-							QuestService.questTimerStart(env, 180);
 							spawn(player);
 							return true;
 						}
 						case SETPRO4: {
+							if (qs.getQuestVarById(0) != 4)
+								return false;
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							TeleportService.teleportTo(player, WorldMapType.ELTNEN.getId(), 271.69f, 2787.04f, 272.47f, (byte) 50, TeleportAnimation.FADE_OUT_BEAM);

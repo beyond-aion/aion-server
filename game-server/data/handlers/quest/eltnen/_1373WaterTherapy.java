@@ -34,15 +34,11 @@ public class _1373WaterTherapy extends AbstractQuestHandler {
 	public HandlerResult onItemUseEvent(final QuestEnv env, Item item) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			if (player.isInsideItemUseZone("LF2_ITEMUSEAREA_Q1373")) {
-				removeQuestItem(env, 182201372, 1);
-				useQuestItem(env, item, 0, 2, false, 182201373, 1, 0);
-				QuestService.questTimerStart(env, 180);
-				return HandlerResult.SUCCESS;
-			}
-		}
-		return HandlerResult.FAILED;
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 0 || !player.isInsideItemUseZone("LF2_ITEMUSEAREA_Q1373"))
+			return HandlerResult.FAILED;
+		if (!QuestService.questTimerStart(env, 180))
+			return HandlerResult.FAILED;
+		return HandlerResult.fromBoolean(useQuestItem(env, item, 0, 2, false, 182201373, 1, 0));
 	}
 
 	@Override

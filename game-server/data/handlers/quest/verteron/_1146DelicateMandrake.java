@@ -42,9 +42,8 @@ public class _1146DelicateMandrake extends AbstractQuestHandler {
 					case ASK_QUEST_ACCEPT:
 						return sendQuestDialog(env, 4);
 					case QUEST_ACCEPT_1:
-						giveQuestItem(env, 182200519, 1);
-						if (QuestService.startQuest(env)) {
-							QuestService.questTimerStart(env, 900);
+						if (QuestService.startTimedQuest(env, 900)) {
+							giveQuestItem(env, 182200519, 1);
 							return sendQuestDialog(env, 1003);
 						}
 						return false;

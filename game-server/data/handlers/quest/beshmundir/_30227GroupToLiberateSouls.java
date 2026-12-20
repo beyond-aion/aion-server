@@ -8,7 +8,6 @@ import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.QuestService;
 
 /**
  * @author Gigi
@@ -25,10 +24,8 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 		qe.registerQuestNpc(798946).addOnQuestStart(questId);
 		qe.registerQuestNpc(798946).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799521).addOnTalkEvent(questId);
-		qe.registerQuestNpc(799517).addOnTalkEvent(questId);
 		for (int mob : mobs)
 			qe.registerQuestNpc(mob).addOnKillEvent(questId);
-		qe.registerOnQuestTimerEnd(questId);
 	}
 
 	@Override
@@ -66,13 +63,6 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 							return defaultCloseDialog(env, 0, 1);
 					}
 					return false;
-				case 799517:
-					switch (dialogActionId) {
-						case SETPRO1: {
-							QuestService.questTimerStart(env, 300);
-							return true;
-						}
-					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 798946) {
@@ -84,26 +74,6 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 					default:
 						return sendQuestEndDialog(env);
 				}
-			}
-		}
-		return false;
-	}
-
-	@Override
-	public boolean onQuestTimerEndEvent(QuestEnv env) {
-		final Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-
-		if (qs == null)
-			return false;
-
-		int var = qs.getQuestVarById(0);
-
-		if (qs.getStatus() == QuestStatus.START) {
-			if (var == 1) {
-				qs.setQuestVarById(0, 0);
-				updateQuestStatus(env);
-				return true;
 			}
 		}
 		return false;
@@ -126,7 +96,6 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 			case 216586:
 			case 216590:
 				if (qs.getQuestVarById(0) == 1) {
-					QuestService.questTimerEnd(env);
 					qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 					updateQuestStatus(env);
 					playQuestMovie(env, 445);

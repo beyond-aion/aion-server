@@ -38,14 +38,9 @@ public class _11467DeathToTheQueen extends AbstractQuestHandler {
 
 		if (qs == null || qs.isStartable()) {
 			if (targetId == 799527) {
-				if (dialogActionId == QUEST_SELECT) {
+				if (dialogActionId == QUEST_SELECT)
 					return sendQuestDialog(env, 4762);
-				} else if (dialogActionId == QUEST_ACCEPT_1) {
-					QuestService.questTimerStart(env, 480);
-					return sendQuestStartDialog(env);
-				} else {
-					return sendQuestStartDialog(env);
-				}
+				return sendTimedQuestStartDialog(env, 480);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 799503) {
@@ -81,16 +76,9 @@ public class _11467DeathToTheQueen extends AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVarById(0);
-			if (var == 0) {
-				QuestService.questTimerStart(env, 240);
-				changeQuestStep(env, var, 1);
-			} else if (var == 1) {
-				QuestService.questTimerStart(env, 240);
-				changeQuestStep(env, var, 2);
-			} else if (var == 2) {
-				changeQuestStep(env, var, 3);
-			}
-			return true;
+			if (var == 0 || var == 1)
+				return QuestService.questTimerStart(env, 240) && changeQuestStep(env, var, var + 1);
+			return var == 2 && changeQuestStep(env, var, 3);
 		}
 		return false;
 	}

@@ -37,7 +37,8 @@ public class _2533BeritrasCurse extends AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			if (player.isInsideZone("BERITRAS_WEAPON_220040000")) {
-				QuestService.questTimerStart(env, 300);
+				if (qs.getQuestVarById(0) != 0 || !QuestService.questTimerStart(env, 300))
+					return HandlerResult.FAILED;
 				return HandlerResult.fromBoolean(useQuestItem(env, item, 0, 1, false, 182204426, 1, 0));
 			}
 		}

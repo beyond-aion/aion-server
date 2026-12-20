@@ -56,6 +56,8 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 			} else if (qs.getStatus() == QuestStatus.START) {
 				switch (dialogActionId) {
 					case SELECT_QUEST_REWARD:
+						if (qs.getQuestVarById(0) != 4)
+							return false;
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						QuestService.questTimerEnd(env);
@@ -68,7 +70,8 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 						}
 						return false;
 					case SETPRO1:
-						QuestService.questTimerStart(env, 600);
+						if (qs.getQuestVarById(0) != 0 || !QuestService.questTimerStart(env, 600))
+							return closeDialogWindow(env);
 						qs.setQuestVarById(0, 1);
 						updateQuestStatus(env);
 						return sendQuestSelectionDialog(env);

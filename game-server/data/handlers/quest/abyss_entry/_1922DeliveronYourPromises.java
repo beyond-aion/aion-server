@@ -183,8 +183,12 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
 		if (movieId == 166) {
 			TeleportService.teleportTo(env.getPlayer(), 110010000, 1466.036f, 1337.2749f, 566.41583f, (byte) 86);
-		} else if (movieId == 165) {
-			QuestService.questTimerStart(env, 240);
+		} else if (movieId == 165 && env.getPlayer().getWorldId() == 310080000) {
+			QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+			if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 5 || qs.getQuestVarById(4) == 10)
+				return;
+			if (!QuestService.questTimerStart(env, 240))
+				onQuestTimerEndEvent(env);
 		}
 	}
 

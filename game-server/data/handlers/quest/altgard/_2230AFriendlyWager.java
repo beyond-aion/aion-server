@@ -41,19 +41,9 @@ public class _2230AFriendlyWager extends AbstractQuestHandler {
 
 		if (targetId == questStartNpcId) {
 			if (qs == null || qs.isStartable()) {
-
-				switch (dialogActionId) {
-					case QUEST_ACCEPT_1:
-						if (QuestService.startQuest(env)) {
-							QuestService.questTimerStart(env, questDurationTime);
-							return sendQuestDialog(env, 1003);
-						}
-						break;
-					case QUEST_SELECT:
-						return sendQuestDialog(env, 1011);
-					default:
-						return sendQuestStartDialog(env);
-				}
+				if (dialogActionId == QUEST_SELECT)
+					return sendQuestDialog(env, 1011);
+				return sendTimedQuestStartDialog(env, questDurationTime);
 			} else if (qs.getStatus() == QuestStatus.START) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:

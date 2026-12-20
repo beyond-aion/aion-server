@@ -237,8 +237,12 @@ public class _2947FollowingThrough extends AbstractQuestHandler {
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
 		if (movieId == 168) {
 			TeleportService.teleportTo(env.getPlayer(), 120010000, 1006.1f, 1526, 222.2f, (byte) 90);
-		} else if (movieId == 167) {
-			QuestService.questTimerStart(env, 240);
+		} else if (movieId == 167 && env.getPlayer().getWorldId() == 320090000) {
+			QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+			if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 5 || qs.getQuestVarById(4) == 10)
+				return;
+			if (!QuestService.questTimerStart(env, 240))
+				onQuestTimerEndEvent(env);
 		}
 	}
 

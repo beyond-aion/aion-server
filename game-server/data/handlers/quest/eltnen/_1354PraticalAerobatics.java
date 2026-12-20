@@ -31,6 +31,7 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 		qe.registerQuestNpc(203983).addOnQuestStart(questId);
 		qe.registerQuestNpc(203983).addOnTalkEvent(questId);
 		qe.registerOnQuestTimerEnd(questId);
+		qe.registerOnEnterWorld(questId);
 		for (String ring : rings) {
 			qe.registerOnPassFlyingRings(ring, questId);
 		}
@@ -57,13 +58,27 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 	}
 
 	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || player.getController().getQuestTimers().isRunning(questId))
+			return false;
+		int step = qs.getQuestVarById(0);
+		if (step < 1 || step > rings.length)
+			return false;
+		qs.setQuestVarById(0, 0);
+		updateQuestStatus(env);
+		return true;
+	}
+
+	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START)
 			return false;
 
-		qs.setQuestVarById(0, 0);
+		qs.setQuestVarById(0, 10);
 		updateQuestStatus(env);
 		return true;
 	}
@@ -95,13 +110,21 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 							return sendQuestDialog(env, 2717);
 						else if (var0 == 8)
 							return sendQuestDialog(env, 2375);
+						else if (var0 == 10)
+							return sendQuestDialog(env, 2716);
 						return false;
 					case SETPRO1:
-						if (qs.getQuestVarById(0) == 0) {
-							QuestService.questTimerStart(env, 120);
-							return defaultCloseDialog(env, 0, 1);
-						}
-						return false;
+						if (var0 != 0)
+							return false;
+						if (!QuestService.questTimerStart(env, 120))
+							return closeDialogWindow(env);
+						return defaultCloseDialog(env, 0, 1);
+					case SETPRO2:
+						if (var0 != 10)
+							return false;
+						qs.setQuestVarById(0, 0);
+						updateQuestStatus(env);
+						return closeDialogWindow(env);
 					case SELECT_QUEST_REWARD:
 						return sendQuestEndDialog(env);
 				}

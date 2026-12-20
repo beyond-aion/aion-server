@@ -106,10 +106,11 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 								return sendQuestDialog(env, 2034);
 							return false;
 						case SETPRO3:
+							if (var != 2 || !QuestService.questTimerStart(env, 240))
+								return closeDialogWindow(env);
 							balaurKilled = 0;
 							spawn(213575, player, 248.78f, 259.28f, 227.74f, (byte) 94); // Crusader
 							spawn(213575, player, 259.10f, 261.79f, 227.77f, (byte) 94); // 280818 Draconute Scout
-							QuestService.questTimerStart(env, 240);
 							return defaultCloseDialog(env, 2, 3); // 3
 						case SETPRO4:
 							if (var == 4) {

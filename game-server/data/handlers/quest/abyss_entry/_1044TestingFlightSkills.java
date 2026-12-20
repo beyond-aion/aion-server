@@ -76,20 +76,22 @@ public class _1044TestingFlightSkills extends AbstractQuestHandler {
 							}
 							return false;
 						case SELECT2_1_1:
-							if (var == 1 || var == 10) {
+							if (var == 1) {
 								playQuestMovie(env, 40);
 								return sendQuestDialog(env, 1354);
 							}
 							return false;
 						case SETPRO2:
-							if (var == 1) {
-								QuestService.questTimerStart(env, 110);
-								return defaultCloseDialog(env, 1, 2); // 2
-							} else if (var == 10) {
-								QuestService.questTimerStart(env, 110);
-								return defaultCloseDialog(env, 10, 2); // 2
+							if (var == 10) {
+								qs.setQuestVarById(0, 1);
+								updateQuestStatus(env);
+								return sendQuestDialog(env, 1353);
 							}
-							return false;
+							if (var != 1)
+								return false;
+							if (!QuestService.questTimerStart(env, 110))
+								return closeDialogWindow(env);
+							return defaultCloseDialog(env, 1, 2);
 						case SET_SUCCEED:
 							if (var == 9) {
 								qs.setStatus(QuestStatus.REWARD);

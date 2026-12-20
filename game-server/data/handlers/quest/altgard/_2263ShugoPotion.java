@@ -43,18 +43,9 @@ public class _2263ShugoPotion extends AbstractQuestHandler {
 
 		if (qs == null || qs.isStartable()) {
 			if (targetId == questStartNpcId) { // Mabrunerk
-				switch (dialogActionId) {
-					case QUEST_ACCEPT_1:
-						if (QuestService.startQuest(env)) {
-							QuestService.questTimerStart(env, 300);
-							return sendQuestDialog(env, 1003);
-						}
-						break;
-					case QUEST_SELECT:
-						return sendQuestDialog(env, 1011);
-					default:
-						return sendQuestStartDialog(env);
-				}
+				if (dialogActionId == QUEST_SELECT)
+					return sendQuestDialog(env, 1011);
+				return sendTimedQuestStartDialog(env, 300);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 

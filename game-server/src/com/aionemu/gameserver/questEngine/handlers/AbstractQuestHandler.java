@@ -387,13 +387,21 @@ public abstract class AbstractQuestHandler {
 
 	/** Send default start quest dialog and start it (give the item on start) */
 	public boolean sendQuestStartDialog(QuestEnv env, int itemId, long itemCount) {
+		return sendQuestStartDialog(env, itemId, itemCount, 0);
+	}
+
+	protected boolean sendTimedQuestStartDialog(QuestEnv env, int seconds) {
+		return sendQuestStartDialog(env, 0, 0, seconds);
+	}
+
+	private boolean sendQuestStartDialog(QuestEnv env, int itemId, long itemCount, int timerSeconds) {
 		switch (env.getDialogActionId()) {
 			case ASK_QUEST_ACCEPT:
 				return sendQuestDialog(env, 4);
 			case QUEST_ACCEPT:
 			case QUEST_ACCEPT_1:
 			case QUEST_ACCEPT_SIMPLE:
-				if (QuestService.startQuest(env)) {
+				if (timerSeconds > 0 ? QuestService.startTimedQuest(env, timerSeconds) : QuestService.startQuest(env)) {
 					if (itemId != 0 && itemCount != 0)
 						giveQuestItem(env, itemId, itemCount);
 					if (env.getDialogActionId() != QUEST_ACCEPT_SIMPLE && env.getVisibleObject() instanceof Npc)
