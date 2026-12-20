@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
@@ -318,6 +320,35 @@ public abstract class AbstractQuestHandler {
 		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		if (qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.REWARD)
 			player.getController().updateNearbyQuests();
+	}
+
+	protected void forParty(QuestEnv env, int step, Consumer<QuestEnv> action) {
+		forParty(env, qs -> qs.getQuestVars().getQuestVars() == step, action);
+	}
+
+	protected void forParty(QuestEnv env, Predicate<QuestState> eligible, Consumer<QuestEnv> action) {
+		Player player = env.getPlayer();
+		var group = player.getPlayerGroup();
+		if (group == null)
+			return;
+		for (Player member : group.getOnlineMembers()) {
+			if (member == player || !QuestService.isInShareRange(player, member, 50))
+				continue;
+			QuestState qs = member.getQuestStateList().getQuestState(questId);
+			if (qs == null || qs.getStatus() != QuestStatus.START)
+				continue;
+			if (eligible.test(qs))
+				action.accept(new QuestEnv(env.getVisibleObject(), member, questId));
+		}
+	}
+
+	protected boolean shareKillProgress(QuestEnv env, int step, int nextStep, boolean reward) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVars().getQuestVars() == step)
+			changeQuestStep(env, step, nextStep, reward);
+		// The killer can trigger party credit even without an active quest.
+		forParty(env, step, peer -> changeQuestStep(peer, step, nextStep, reward));
+		return true;
 	}
 
 	public boolean changeQuestStep(QuestEnv env, int oldStep, int newStep) {

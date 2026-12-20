@@ -2,7 +2,6 @@ package quest;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import com.aionemu.gameserver.model.EmotionType;
@@ -14,8 +13,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
-import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
@@ -58,26 +55,6 @@ public abstract class AbyssCampaign extends AbstractQuestHandler {
 		for (int id = firstSkill; id <= lastSkill; id++)
 			SkillEngine.getInstance().applyEffectDirectly(id, player, player);
 		return closeDialogWindow(env);
-	}
-
-	protected void forParty(QuestEnv env, int step, Consumer<QuestEnv> action) {
-		forParty(env, qs -> qs.getQuestVars().getQuestVars() == step, action);
-	}
-
-	private void forParty(QuestEnv env, Predicate<QuestState> eligible, Consumer<QuestEnv> action) {
-		Player player = env.getPlayer();
-		var group = player.getPlayerGroup();
-		if (group == null)
-			return;
-		for (Player member : group.getOnlineMembers()) {
-			if (member == player || !QuestService.isInShareRange(player, member, 50))
-				continue;
-			QuestState qs = member.getQuestStateList().getQuestState(questId);
-			if (qs == null || qs.getStatus() != QuestStatus.START)
-				continue;
-			if (eligible.test(qs))
-				action.accept(new QuestEnv(env.getVisibleObject(), member, questId));
-		}
 	}
 
 	protected List<QuestEnv> participants(QuestEnv env, Predicate<QuestState> eligible) {

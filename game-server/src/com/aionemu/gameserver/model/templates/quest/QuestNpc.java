@@ -14,6 +14,7 @@ public class QuestNpc {
 
 	private final Set<Integer> onQuestStart;
 	private final List<Integer> onKillEvent;
+	private final List<Integer> onCreditedKillEvent = new ArrayList<>();
 	private final List<Integer> onTalkEvent;
 	private final List<Integer> onAttackEvent;
 	private final List<Integer> onSpellAppliedEvent = new ArrayList<>();
@@ -64,6 +65,18 @@ public class QuestNpc {
 
 	public List<Integer> getOnAttackEvent() {
 		return onAttackEvent;
+	}
+
+	/** For scripts that handle party progress themselves, once per kill. */
+	public void addOnCreditedKillEvent(int questId) {
+		if (!onCreditedKillEvent.contains(questId)) {
+			onCreditedKillEvent.add(questId);
+			QuestEngine.getInstance().registerCanAct(questId, npcId);
+		}
+	}
+
+	public List<Integer> getOnCreditedKillEvent() {
+		return onCreditedKillEvent;
 	}
 
 	public void addOnKillEvent(int questId) {
@@ -122,7 +135,8 @@ public class QuestNpc {
 	 * @return A set of all quest ids which have been registered from quest handlers for this quest npc
 	 */
 	public Set<Integer> findAllRegisteredQuestIds(Predicate<Integer> questIdFilter) {
-		return Stream.of(onQuestStart, onTalkEvent, onAtDistanceEvent, onAddAggroListEvent, onAttackEvent, onSpellAppliedEvent, onKillEvent)
+		return Stream.of(onQuestStart, onTalkEvent, onAtDistanceEvent, onAddAggroListEvent, onAttackEvent, onSpellAppliedEvent,
+			onKillEvent, onCreditedKillEvent)
 			.flatMap(Collection::stream)
 			.filter(questIdFilter)
 			.collect(Collectors.toSet());

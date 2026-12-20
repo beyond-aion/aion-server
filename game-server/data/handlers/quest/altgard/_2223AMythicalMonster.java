@@ -2,10 +2,6 @@ package quest.altgard;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.WeakHashMap;
-
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
@@ -20,8 +16,6 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  */
 public class _2223AMythicalMonster extends AbstractQuestHandler {
 
-	private final Map<Npc, Npc> summons = Collections.synchronizedMap(new WeakHashMap<>());
-
 	public _2223AMythicalMonster() {
 		super(2223);
 	}
@@ -32,7 +26,7 @@ public class _2223AMythicalMonster extends AbstractQuestHandler {
 		qe.registerQuestNpc(203616).addOnTalkEvent(questId);
 		qe.registerQuestNpc(203620).addOnTalkEvent(questId);
 		qe.registerQuestNpc(700134).addOnTalkEvent(questId);
-		qe.registerQuestNpc(211621).addOnKillEvent(questId);
+		qe.registerQuestNpc(211621).addOnCreditedKillEvent(questId);
 	}
 
 	@Override
@@ -109,21 +103,20 @@ public class _2223AMythicalMonster extends AbstractQuestHandler {
 	private boolean useBurner(QuestEnv env) {
 		Npc burner = (Npc) env.getVisibleObject();
 		synchronized (burner) {
-			Npc summon = summons.get(burner);
-			if (summon != null && summon.isSpawned() && !summon.isDead())
+			if (burner.getController().hasActiveQuestSummon())
 				return false;
 			if (!removeQuestItem(env, 182203217, 1)) {
 				PacketSendUtility.sendMonologue(env.getPlayer(), 1100645);
 				return true;
 			}
 			QuestMovie.playGroupFirst(env, 67);
-			summons.put(burner, spawnNearby(211621, burner.getWorldMapInstance(), 1549, 888, 248, (byte) 60, 3));
+			burner.getController().setQuestSummon(spawnNearby(211621, burner.getWorldMapInstance(), 1549, 888, 248, (byte) 60, 3));
 			return true;
 		}
 	}
 
 	@Override
 	public boolean onKillEvent(QuestEnv env) {
-		return defaultOnKillEvent(env, 211621, 1, true); // reward
+		return shareKillProgress(env, 1, 1, true);
 	}
 }

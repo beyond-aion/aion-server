@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.controllers;
 
+import java.lang.ref.WeakReference;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -59,6 +60,16 @@ public class NpcController extends CreatureController<Npc> {
 	private static final Logger log = LoggerFactory.getLogger(NpcController.class);
 
 	private Set<Integer> handledQuests;
+	private WeakReference<Npc> questSummon;
+
+	public boolean hasActiveQuestSummon() {
+		Npc summon = questSummon == null ? null : questSummon.get();
+		return summon != null && summon.isSpawned() && !summon.isDead();
+	}
+
+	public void setQuestSummon(Npc summon) {
+		questSummon = new WeakReference<>(summon);
+	}
 
 	/** Team members and the killing hit can report the same encounter more than once per spawn. */
 	public synchronized boolean claimQuestEvent(int questId) {
@@ -105,6 +116,7 @@ public class NpcController extends CreatureController<Npc> {
 	@Override
 	public void onBeforeSpawn() {
 		handledQuests = null;
+		questSummon = null;
 		super.onBeforeSpawn();
 		Npc owner = getOwner();
 
@@ -217,6 +229,11 @@ public class NpcController extends CreatureController<Npc> {
 			return;
 
 		InstanceHandler instanceHandler = getOwner().getPosition().getWorldMapInstance().getInstanceHandler();
+		if (!(instanceHandler instanceof PvpMapHandler)) {
+			AionObject killer = winner instanceof TemporaryPlayerTeam<?> team ? finalList.getMostDamageByTeam(team).getAttacker() : winner;
+			if (killer instanceof Player player)
+				QuestEngine.getInstance().onCreditedKill(getOwner(), player);
+		}
 		float apMultiplier = instanceHandler.getApMultiplier();
 		for (DamageInfo<AionObject> info : finalList.getCreatureOrTeamDamages()) {
 			AionObject attacker = info.getAttacker();

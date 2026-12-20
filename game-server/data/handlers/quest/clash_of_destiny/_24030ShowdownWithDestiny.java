@@ -21,7 +21,7 @@ import quest.AbyssCampaign;
  */
 public class _24030ShowdownWithDestiny extends AbyssCampaign {
 
-	private final static int[] mobs = { 798346, 798344, 798342, 798345, 798343 };
+	private final static int[] defenders = { 798342, 798343, 798344, 798345 };
 
 	public _24030ShowdownWithDestiny() {
 		super(24030);
@@ -36,8 +36,9 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 		qe.registerQuestNpc(798346).addOnAttackEvent(questId);
 		qe.registerQuestNpc(798346).addOnSpellAppliedEvent(questId);
 		qe.registerQuestNpc(214591).addOnKillEvent(questId);
-		for (int npc : mobs)
-			qe.registerQuestNpc(npc).addOnKillEvent(questId);
+		qe.registerQuestNpc(798346).addOnKillEvent(questId);
+		for (int npc : defenders)
+			qe.registerQuestNpc(npc).addOnCreditedKillEvent(questId);
 		for (int npc_id : npc_ids)
 			qe.registerQuestNpc(npc_id).addOnTalkEvent(questId);
 	}
@@ -165,19 +166,14 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 		Npc npc = (Npc) env.getVisibleObject();
 		if (player.isDead() || qs.getQuestVarById(0) != 6 || qs.getQuestVarById(1) > 49 || !claim(npc))
 			return false;
-		var party = participants(env, member -> member.getQuestVarById(0) == 6 && member.getQuestVarById(1) <= 49);
-		boolean last = party.stream().anyMatch(peer -> state(peer).getQuestVarById(1) == 49);
-		if (last && !spawnBoss(npc, 798346))
-			return false;
-		for (QuestEnv peer : party) {
-			QuestState member = state(peer);
-			int kills = member.getQuestVarById(1);
-			if (kills == 49)
-				member.setQuestVar(7);
-			else
-				member.setQuestVarById(1, kills + 1);
-			updateQuestStatus(peer);
-		}
+		int kills = qs.getQuestVarById(1);
+		if (kills == 49) {
+			if (!spawnBoss(npc, 798346))
+				return false;
+			qs.setQuestVar(7);
+		} else
+			qs.setQuestVarById(1, kills + 1);
+		updateQuestStatus(env);
 		return true;
 	}
 

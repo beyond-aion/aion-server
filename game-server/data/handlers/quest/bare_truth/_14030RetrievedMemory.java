@@ -22,7 +22,7 @@ import quest.AbyssCampaign;
 public class _14030RetrievedMemory extends AbyssCampaign {
 
 	private final static int[] npcs = { 790001, 700551, 205119, 700552, 203700 };
-	private final static int[] mobs = { 214578, 215396, 215397, 215398, 215399, 215400 };
+	private final static int[] mobs = { 215396, 215397, 215398, 215399, 215400 };
 
 	public _14030RetrievedMemory() {
 		super(14030);
@@ -36,6 +36,7 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 		for (int npc : npcs) {
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
 		}
+		qe.registerQuestNpc(214578).addOnCreditedKillEvent(questId);
 		for (int mob : mobs) {
 			qe.registerQuestNpc(mob).addOnKillEvent(questId);
 		}
@@ -135,21 +136,21 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (movieId == 429 && qs != null && qs.getStatus() == QuestStatus.REWARD
+		if (movieId == 429 && env.getTargetId() == 700552 && qs != null && qs.getStatus() == QuestStatus.REWARD
 			&& player.getWorldId() == WorldMapType.IDAB_PRO_L3.getId())
 			TeleportService.teleportTo(player, 110010000, 1875, 1511, 813, (byte) 40, TeleportAnimation.FADE_OUT_BEAM);
 	}
 
 	@Override
 	public boolean onKillEvent(QuestEnv env) {
+		if (env.getTargetId() == 214578)
+			return shareKillProgress(env, 2, 3, false);
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 
 		if (qs == null || qs.getStatus() != QuestStatus.START)
 			return false;
 		int step = qs.getQuestVars().getQuestVars();
-		if (env.getTargetId() == 214578)
-			return step == 2 && changeQuestStep(env, 2, 3);
 		if (player.getWorldId() != WorldMapType.IDAB_PRO_L3.getId())
 			return false;
 		if (env.getTargetId() == 215400)

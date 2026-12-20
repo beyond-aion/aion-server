@@ -186,10 +186,19 @@ public class QuestEngine implements GameEngine {
 		return false;
 	}
 
+	public void onCreditedKill(Npc npc, Player player) {
+		QuestNpc target = questNpcs.get(npc.getNpcId());
+		if (target != null && !target.getOnCreditedKillEvent().isEmpty())
+			dispatchKill(new QuestEnv(npc, player, 0), target.getOnCreditedKillEvent());
+	}
+
 	public boolean onKill(QuestEnv env) {
+		return dispatchKill(env, getQuestNpc(env.getTargetId()).getOnKillEvent());
+	}
+
+	private boolean dispatchKill(QuestEnv env, Iterable<Integer> quests) {
 		try {
-			Npc npc = (Npc) env.getVisibleObject();
-			for (int questId : getQuestNpc(npc.getNpcId()).getOnKillEvent()) {
+			for (int questId : quests) {
 				AbstractQuestHandler questHandler = getQuestHandlerByQuestId(questId);
 				if (questHandler != null) {
 					env.setQuestId(questId);
