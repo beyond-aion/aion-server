@@ -2,10 +2,10 @@ package com.aionemu.gameserver.world.geo;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ThreadLocalRandom;
 
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -71,12 +71,19 @@ public class GeoService implements GameEngine {
 		return geoMaps.get(worldId).getZ(x, y, zMax, zMin, instanceId);
 	}
 
+	/**
+	 * @return The surface Z coordinate at the objects position, nearest to the given zMax value, or {@link Float#NaN} if not found / less than zMin /
+	 *         too steep to stand on.
+	 */
+	public float getWalkableZ(VisibleObject object, float zMax, float zMin) {
+		return geoMaps.get(object.getWorldId()).getZ(object.getX(), object.getY(), zMax, zMin, object.getInstanceId(), true);
+	}
+
 	public Vector3f findSpawnLocation(WorldMapInstance instance, float x, float y, float z, int scatter) {
 		GeoMap map = geoMaps.get(instance.getMapId());
-		var random = ThreadLocalRandom.current();
 		for (int i = 0; scatter > 0 && i < 32; i++) {
-			float px = x + random.nextFloat(-scatter, scatter);
-			float py = y + random.nextFloat(-scatter, scatter);
+			float px = x + Rnd.nextFloat(-scatter, scatter);
+			float py = y + Rnd.nextFloat(-scatter, scatter);
 			float pz = map.getZ(px, py, z + 4, z - 4, instance.getInstanceId(), true);
 			if (Float.isNaN(pz) || Math.abs(pz - z) >= 4)
 				continue;
@@ -84,14 +91,6 @@ public class GeoService implements GameEngine {
 				return new Vector3f(px, py, pz);
 		}
 		return new Vector3f(x, y, z);
-	}
-
-	/**
-	 * @return The surface Z coordinate at the objects position, nearest to the given zMax value, or {@link Float#NaN} if not found / less than zMin /
-	 *         too steep to stand on.
-	 */
-	public float getWalkableZ(VisibleObject object, float zMax, float zMin) {
-		return geoMaps.get(object.getWorldId()).getZ(object.getX(), object.getY(), zMax, zMin, object.getInstanceId(), true);
 	}
 
 	public CollisionResults getCollisions(VisibleObject object, float x, float y, float z) {
