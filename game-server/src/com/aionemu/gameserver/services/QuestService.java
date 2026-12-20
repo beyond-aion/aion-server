@@ -324,7 +324,7 @@ public final class QuestService {
 		try {
 			QuestState qs = player.getQuestStateList().getQuestState(questId);
 			if (qs != null) {
-				if (!skipStartedCheck && (qs.getStatus() == QuestStatus.START || qs.getStatus() == QuestStatus.REWARD)) {
+				if (!skipStartedCheck && qs.isActive()) {
 					if (warn)
 						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_WORKING_QUEST());
 					return deny(denialReason, "quest already active (status " + qs.getStatus() + ")");
@@ -919,7 +919,7 @@ public final class QuestService {
 			return false;
 
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null || qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.LOCKED)
+		if (qs == null || !qs.isActive())
 			return false;
 
 		if (qs.getCompleteCount() > 0) { // set back to complete if it was completed at least once
@@ -954,8 +954,8 @@ public final class QuestService {
 	 */
 	public static void shareQuest(Player sharer, int questId) {
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
-		if (template == null || template.isCannotShare() || template.getCategory() == QuestCategory.MISSION
-			|| template.getXMLStartConditions().stream().anyMatch(XMLStartCondition::dependsOnFinishedQuests)) {
+		// Retail checks the sharer's progress only on acceptance, which allows offers that can never be accepted.
+		if (template == null || !template.canShare() || !hasActiveQuest(sharer, questId)) {
 			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_UNABLE_SHARE_ERROR());
 			return;
 		}
@@ -963,15 +963,16 @@ public final class QuestService {
 		boolean allianceQuest = template.getTarget() == QuestTarget.ALLIANCE;
 		SM_SYSTEM_MESSAGE nobodyMessage = allianceQuest ? SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_NOBODY_FORCE_ERROR()
 			: SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_NOBODY_ERROR();
-		if (!sharer.isInTeam() || sharer.isInAlliance() != allianceQuest) {
+		var team = sharer.getCurrentTeam();
+		if (team == null || sharer.isInAlliance() != allianceQuest) {
 			PacketSendUtility.sendPacket(sharer, nobodyMessage);
 			return;
 		}
 		int offers = 0;
-		for (Player member : sharer.getCurrentTeam().getOnlineMembers()) {
+		for (Player member : team.getOnlineMembers()) {
 			if (member.equals(sharer) || !isInShareRange(sharer, member, template))
 				continue;
-			if (checkStartConditions(member, questId, false) && hasRoomForSharedQuest(member) && member.getStore() == null) {
+			if (canReceiveSharedQuest(member, questId)) {
 				PacketSendUtility.sendPacket(member, SM_QUEST_ACTION.shareOffer(questId, sharer.getObjectId(), allianceQuest));
 				offers++;
 			} else {
@@ -987,11 +988,10 @@ public final class QuestService {
 	 */
 	public static void acceptSharedQuest(Player sharer, Player player, int questId) {
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
-		if (template == null || template.isCannotShare())
-			return; // no offer was sent for it
-		QuestState sharerState = sharer.getQuestStateList().getQuestState(questId);
-		if (player.isInSameTeam(sharer) && sharerState != null && sharerState.getStatus() != QuestStatus.COMPLETE
-			&& isInShareRange(sharer, player, template) && checkStartConditions(player, questId, false) && hasRoomForSharedQuest(player)
+		if (template == null || !template.canShare() || sharer == player)
+			return;
+		if (player.isInSameTeam(sharer) && sharer.isInAlliance() == (template.getTarget() == QuestTarget.ALLIANCE)
+			&& hasActiveQuest(sharer, questId) && isInShareRange(sharer, player, template) && canReceiveSharedQuest(player, questId)
 			&& startQuest(new QuestEnv(null, player, questId, QUEST_ACCEPT_1), QuestStatus.START, false)) {
 			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_SUCCESS(player.getName()));
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_SUCCESS(sharer.getName()));
@@ -999,6 +999,11 @@ public final class QuestService {
 			PacketSendUtility.sendPacket(sharer, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(player.getName()));
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_SHARE_FAIL(sharer.getName()));
 		}
+	}
+
+	private static boolean hasActiveQuest(Player player, int questId) {
+		QuestState state = player.getQuestStateList().getQuestState(questId);
+		return state != null && state.isActive();
 	}
 
 	/**
@@ -1018,7 +1023,9 @@ public final class QuestService {
 	/**
 	 * Unlike starting a quest yourself, this counts the limited quests whatever the category of the shared one.
 	 */
-	private static boolean hasRoomForSharedQuest(Player player) {
+	private static boolean canReceiveSharedQuest(Player player, int questId) {
+		if (player.getStore() != null || !checkStartConditions(player, questId, false))
+			return false;
 		return player.hasPermission(MembershipConfig.QUEST_LIMIT_DISABLED)
 			|| player.getQuestStateList().getQuestsCountingTowardsLimit().size() < CustomConfig.BASIC_QUEST_SIZE_LIMIT;
 	}

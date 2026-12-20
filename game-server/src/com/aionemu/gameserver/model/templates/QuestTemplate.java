@@ -255,8 +255,8 @@ public class QuestTemplate implements L10n {
 		return rewardRepeatCount;
 	}
 
-	public boolean isCannotShare() {
-		return cannotShare;
+	public boolean canShare() {
+		return !cannotShare && !isMission() && getXMLStartConditions().stream().noneMatch(XMLStartCondition::dependsOnFinishedQuests);
 	}
 
 	public boolean isCannotGiveup() {

@@ -9,6 +9,7 @@ import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
@@ -100,7 +101,15 @@ public class CM_DIALOG_SELECT extends AionClientPacket {
 			return;
 		}
 
-		if (player.getKnownList().getObject(targetObjectId) instanceof Creature target) {
+		VisibleObject object = player.getKnownList().getObject(targetObjectId);
+		if (object == null && dialogActionId == QUEST_ACCEPT_1) {
+			// A quest offer can reach teammates beyond the visibility range.
+			var team = player.getCurrentTeam();
+			var member = team == null ? null : team.getMember(targetObjectId);
+			if (member != null && member.getObject().isOnline())
+				object = member.getObject();
+		}
+		if (object instanceof Creature target) {
 			if (target instanceof Npc npc) {
 				boolean isFunctionDialog = DataManager.NPC_DATA.isFunctionDialog(dialogActionId);
 				if (isFunctionDialog && !npc.getObjectTemplate().supportsAction(dialogActionId)) {
