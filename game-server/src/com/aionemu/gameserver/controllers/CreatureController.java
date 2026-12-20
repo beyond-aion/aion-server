@@ -17,8 +17,6 @@ import com.aionemu.gameserver.controllers.attack.AttackResult;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.AttackUtil;
 import com.aionemu.gameserver.controllers.attack.ShieldDamage;
-import com.aionemu.gameserver.controllers.observer.MaterialSkillUsage;
-import com.aionemu.gameserver.controllers.observer.SurfaceMaterialSkillActor;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.TaskId;
@@ -52,7 +50,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.stats.CalculationType;
-import com.aionemu.gameserver.world.geo.GeoService;
+import com.aionemu.gameserver.world.geo.MaterialSkillUsage;
+import com.aionemu.gameserver.world.geo.SurfaceMaterialService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 
@@ -64,7 +63,6 @@ import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 public abstract class CreatureController<T extends Creature> extends VisibleObjectController<T> {
 
 	private static final Logger log = LoggerFactory.getLogger(CreatureController.class);
-	private volatile SurfaceMaterialSkillActor actor;
 	private MaterialSkillUsage materialSkillUsage;
 	private final ConcurrentHashMap<TaskId, Future<?>> tasks = new ConcurrentHashMap<>();
 
@@ -101,6 +99,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 */
 	public void onStartMove() {
 		getOwner().getMoveController().setInMove(true);
+		SurfaceMaterialService.check(getOwner());
 		getOwner().getObserveController().notifyMoveObservers();
 		notifyAIOnMove();
 	}
@@ -109,6 +108,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * Perform tasks on Creature move in progress
 	 */
 	public void onMove() {
+		SurfaceMaterialService.check(getOwner());
 		getOwner().getObserveController().notifyMoveObservers();
 		notifyAIOnMove();
 		updateZone();
@@ -119,6 +119,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 */
 	public void onStopMove() {
 		getOwner().getMoveController().setInMove(false);
+		SurfaceMaterialService.check(getOwner());
 		getOwner().getObserveController().notifyMoveObservers();
 		notifyAIOnMove();
 	}
@@ -568,20 +569,11 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	public void onAfterSpawn() {
 		super.onAfterSpawn();
 		getOwner().revalidateZones();
-		if (actor == null && getOwner().getMoveController() != null && GeoService.getInstance().worldHasSkillMaterials(getOwner().getWorldId())) {
-			actor = new SurfaceMaterialSkillActor(getOwner());
-			getOwner().getObserveController().addObserver(actor);
-		}
 	}
 
 	@Override
 	public void onDespawn() {
 		super.onDespawn();
-		if (actor != null) {
-			actor.abort();
-			getOwner().getObserveController().removeObserver(actor);
-			actor = null;
-		}
 		cancelTask(TaskId.DECAY);
 		getOwner().getMoveController().abortMove();
 		getOwner().getAggroList().clear();
