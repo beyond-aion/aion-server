@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.instance.handlers;
 
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -20,6 +21,7 @@ import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
+import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
@@ -29,6 +31,10 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
 public class GeneralInstanceHandler implements InstanceHandler {
 
 	protected static final Logger log = LoggerFactory.getLogger("INSTANCE_LOG");
+	/** Worlds whose npc buffs end with the stay, even if the player logs out inside them. */
+	private static final Set<Integer> NPC_BUFF_LEAVE_WORLDS = Set.of(WorldMapType.TALOCS_HOLLOW.getId(), WorldMapType.KROMEDES_TRIAL.getId(),
+		WorldMapType.ATURAM_SKY_FORTRESS.getId(), WorldMapType.SHUGO_IMPERIAL_TOMB.getId(), WorldMapType.NIGHTMARE_CIRCUS.getId(),
+		WorldMapType.THE_NIGHTMARE_CIRCUS.getId(), WorldMapType.IDAB_PRO_L3.getId(), WorldMapType.IDAB_PRO_D3.getId());
 	protected final WorldMapInstance instance;
 	protected final int mapId;
 
@@ -51,6 +57,9 @@ public class GeneralInstanceHandler implements InstanceHandler {
 
 	@Override
 	public void onPlayerLogout(Player player) {
+		// Runs before the effects are saved, so these buffs are not restored after a relog.
+		if (NPC_BUFF_LEAVE_WORLDS.contains(mapId))
+			player.getEffectController().removeNpcBuffs();
 	}
 
 	@Override

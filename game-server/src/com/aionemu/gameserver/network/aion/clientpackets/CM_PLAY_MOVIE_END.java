@@ -2,6 +2,7 @@ package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.util.Set;
 
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -49,10 +50,10 @@ public class CM_PLAY_MOVIE_END extends AionClientPacket {
 		}
 		if (!notShown) // otherwise it belongs to the cutscene that still plays
 			player.unsetCustomState(CustomPlayerState.WATCHING_CUTSCENE);
-		VisibleObject target = player.isTargeting(targetObjectId) ? player.getTarget() : null;
+		VisibleObject target = shareMode == ShareMode.SELF ? player.getKnownList().getObject(targetObjectId) : null;
 		// All viewers finish their own cutscene, but only a personal showing can notify the NPC.
 		if (shareMode != null)
-			QuestEngine.getInstance().onMovieEnd(new QuestEnv(shareMode == ShareMode.SELF ? target : null, player, questId), movieId);
+			QuestEngine.getInstance().onMovieEnd(new QuestEnv(target instanceof Npc ? target : null, player, questId), movieId);
 		player.getPosition().getWorldMapInstance().getInstanceHandler().onPlayMovieEnd(player, movieId);
 	}
 }

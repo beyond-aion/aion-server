@@ -35,6 +35,7 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 		qe.registerOnLevelChanged(questId);
 		qe.registerQuestNpc(798346).addOnAttackEvent(questId);
 		qe.registerQuestNpc(798346).addOnSpellAppliedEvent(questId);
+		qe.registerQuestNpc(214591).addOnKillEvent(questId);
 		for (int npc : mobs)
 			qe.registerQuestNpc(npc).addOnKillEvent(questId);
 		for (int npc_id : npc_ids)
@@ -87,20 +88,26 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 							return false;
 						case SETPRO3:
 							return defaultCloseDialog(env, 2, 3);
-						case CHECK_USER_HAS_QUEST_ITEM:
-							if (var == 3 && player.getInventory().getItemCountByItemId(182215391) == 1) {
-								removeQuestItem(env, 182215391, 1);
+						case CHECK_USER_HAS_QUEST_ITEM: {
+							long count = player.getInventory().getItemCountByItemId(182215391);
+							if (var == 3 && count > 0) {
+								removeQuestItem(env, 182215391, count);
 								changeQuestStep(env, var, 4);
 								return sendQuestDialog(env, 10000);
 							}
 							return sendQuestDialog(env, 10001);
-						case SETPRO5:
+						}
+						case SETPRO5: {
 							if (var != 4)
 								return false;
 							giveQuestItem(env, workItems.get(0).getItemId(), workItems.get(0).getCount());
 							giveQuestItem(env, workItems.get(1).getItemId(), workItems.get(1).getCount());
+							long oldItems = player.getInventory().getItemCountByItemId(182215391);
+							if (oldItems > 0)
+								removeQuestItem(env, 182215391, oldItems);
 							TeleportService.teleportTo(player, WorldMapType.RESHANTA.getId(), 2246, 2186, 2191, (byte) 10, TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 4, 5);
+						}
 						case SET_SUCCEED:
 							if (var == 8) {
 								changeQuestStep(env, 8, 8, true);
@@ -143,6 +150,14 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 	public boolean onKillEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (env.getTargetId() == 214591) {
+			if (!claim((Npc) env.getVisibleObject()))
+				return false;
+			if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVars().getQuestVars() == 7)
+				changeQuestStep(env, 7, 8);
+			forParty(env, 7, peer -> changeQuestStep(peer, 7, 8));
+			return true;
+		}
 		if (player.getWorldId() != WorldMapType.IDAB_PRO_D3.getId() || qs == null || qs.getStatus() != QuestStatus.START)
 			return false;
 		if (env.getTargetId() == 798346)
@@ -169,7 +184,10 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 	@Override
 	public boolean onAttackEvent(QuestEnv env) {
 		Npc npc = (Npc) env.getVisibleObject();
-		return !npc.isDead() && npc.getLifeStats().getHpPercentage() <= 30 && finishGuardian(env, 7);
+		if (npc.isDead() || npc.getLifeStats().getHpPercentage() > 30)
+			return false;
+		Player player = npc.getTarget() instanceof Player target ? target : env.getPlayer();
+		return finishGuardian(new QuestEnv(npc, player, questId), 7);
 	}
 
 	@Override

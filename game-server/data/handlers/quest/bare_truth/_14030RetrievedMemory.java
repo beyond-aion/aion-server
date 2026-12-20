@@ -135,7 +135,7 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (movieId == 429 && env.getTargetId() == 700552 && qs != null && qs.getStatus() == QuestStatus.REWARD
+		if (movieId == 429 && qs != null && qs.getStatus() == QuestStatus.REWARD
 			&& player.getWorldId() == WorldMapType.IDAB_PRO_L3.getId())
 			TeleportService.teleportTo(player, 110010000, 1875, 1511, 813, (byte) 40, TeleportAnimation.FADE_OUT_BEAM);
 	}
