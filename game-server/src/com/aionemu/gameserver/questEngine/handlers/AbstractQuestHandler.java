@@ -157,6 +157,9 @@ public abstract class AbstractQuestHandler {
 		return false;
 	}
 
+	public void onSpellAppliedEvent(QuestEnv env) {
+	}
+
 	public boolean onAttackEvent(QuestEnv env) {
 		return false;
 	}
@@ -668,16 +671,8 @@ public abstract class AbstractQuestHandler {
 		return playQuestMovie(env, movieId, MovieType.CUTSCENE);
 	}
 
-	/**
-	 * Plays the cutscene for the player alone.
-	 * <p>
-	 * TODO: Some quests play their cutscene for the group, alliance or league members on the same quest step within 50 m, or for the members the
-	 * quest can be shared with ({@link SM_PLAY_MOVIE.ShareMode}). Which quests do so is not known yet. A second cutscene should also not be sent
-	 * while the player still watches one.
-	 */
 	public boolean playQuestMovie(QuestEnv env, int cutsceneId, MovieType movieType) {
-		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
-		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movieType, targetObjectId, env.getQuestId(), cutsceneId, true));
+		QuestMovie.play(env, cutsceneId, movieType, SM_PLAY_MOVIE.ShareMode.SELF);
 		return false;
 	}
 
@@ -1262,9 +1257,18 @@ public abstract class AbstractQuestHandler {
 		return spawnTemporarily(templateId, worldMapInstance, x, y, z, heading, 5);
 	}
 
+	protected static Npc spawnNearby(int id, VisibleObject center, int minutes) {
+		return spawnNearby(id, center.getWorldMapInstance(), center.getX(), center.getY(), center.getZ(), (byte) 0, minutes);
+	}
+
+	protected static Npc spawnNearby(int id, WorldMapInstance instance, float x, float y, float z, byte heading, int minutes) {
+		var point = GeoService.getInstance().findSpawnLocation(instance, x, y, z, 5);
+		return (Npc) spawnTemporarily(id, instance, point.getX(), point.getY(), point.getZ(), heading, minutes);
+	}
+
 	public static VisibleObject spawnTemporarily(int templateId, WorldMapInstance worldMapInstance, float x, float y, float z, byte heading, int timeInMin) {
 		VisibleObject object = spawn(templateId, worldMapInstance, x, y, z, heading);
-		if (timeInMin > 0)
+		if (object != null && timeInMin > 0)
 			ThreadPoolManager.getInstance().schedule(() -> object.getController().deleteIfAliveOrCancelRespawn(), 60000 * timeInMin);
 		return object;
 	}

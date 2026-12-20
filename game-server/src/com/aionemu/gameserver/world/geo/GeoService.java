@@ -2,6 +2,7 @@ package com.aionemu.gameserver.world.geo;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.slf4j.LoggerFactory;
 
@@ -24,6 +25,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldPosition;
 
@@ -67,6 +69,21 @@ public class GeoService implements GameEngine {
 	 */
 	public float getZ(int worldId, float x, float y, float zMax, float zMin, int instanceId) {
 		return geoMaps.get(worldId).getZ(x, y, zMax, zMin, instanceId);
+	}
+
+	public Vector3f findSpawnLocation(WorldMapInstance instance, float x, float y, float z, int scatter) {
+		GeoMap map = geoMaps.get(instance.getMapId());
+		var random = ThreadLocalRandom.current();
+		for (int i = 0; scatter > 0 && i < 32; i++) {
+			float px = x + random.nextFloat(-scatter, scatter);
+			float py = y + random.nextFloat(-scatter, scatter);
+			float pz = map.getZ(px, py, z + 4, z - 4, instance.getInstanceId(), true);
+			if (Float.isNaN(pz) || Math.abs(pz - z) >= 4)
+				continue;
+			if (map.canSee(x, y, z + 1, px, py, pz + 1, instance.getInstanceId(), IgnoreProperties.ANY_RACE))
+				return new Vector3f(px, py, pz);
+		}
+		return new Vector3f(x, y, z);
 	}
 
 	/**

@@ -89,11 +89,12 @@ public class _1636AFluteForTheFixing extends AbstractQuestHandler {
 
 	@Override
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
-		if (movieId == 210) {
+		if (movieId == 210 && onCanAct(env, QuestActionType.ACTION_ITEM_USE)) {
 			changeQuestStep(env, 3, 3, true);
 			VisibleObject drakeStoneStatue = env.getVisibleObject();
 			drakeStoneStatue.getController().deleteAndScheduleRespawn();
-			spawnTemporarily(212008, drakeStoneStatue.getWorldMapInstance(), drakeStoneStatue.getX(), drakeStoneStatue.getY(), drakeStoneStatue.getZ(), (byte) 30, 60);
+			spawnTemporarily(212008, drakeStoneStatue.getWorldMapInstance(), drakeStoneStatue.getX(), drakeStoneStatue.getY(),
+				drakeStoneStatue.getZ(), (byte) 30, 60);
 		}
 	}
 }

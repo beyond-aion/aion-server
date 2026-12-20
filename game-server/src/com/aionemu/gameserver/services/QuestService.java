@@ -1026,14 +1026,21 @@ public final class QuestService {
 	 * The member must be alive, on the sharer's map and, unless the quest targets the whole area, near enough for its target.
 	 */
 	private static boolean isInShareRange(Player sharer, Player member, QuestTemplate template) {
+		return isInShareRange(sharer, member, switch (template.getTarget()) {
+			case AREA -> Float.POSITIVE_INFINITY;
+			case ALLIANCE -> 100;
+			case LEAGUE -> 200;
+			default -> 50;
+		});
+	}
+
+	public static boolean isInShareRange(Player sharer, Player member, float range) {
 		if (member.isDead() || sharer.getWorldId() != member.getWorldId() || sharer.getInstanceId() != member.getInstanceId())
 			return false;
-		return switch (template.getTarget()) {
-			case AREA -> true;
-			case ALLIANCE -> PositionUtil.isInRange(sharer, member, 100);
-			case LEAGUE -> PositionUtil.isInRange(sharer, member, 200);
-			default -> PositionUtil.isInRange(sharer, member, 50);
-		};
+		float dx = sharer.getX() - member.getX();
+		float dy = sharer.getY() - member.getY();
+		float dz = sharer.getZ() - member.getZ();
+		return dx * dx + dy * dy + dz * dz <= range * range;
 	}
 
 	/**

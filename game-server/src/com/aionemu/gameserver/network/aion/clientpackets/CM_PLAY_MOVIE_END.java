@@ -24,7 +24,6 @@ public class CM_PLAY_MOVIE_END extends AionClientPacket {
 	private int targetObjectId;
 	private int questId;
 	private int movieId;
-	@SuppressWarnings({ "unused", "FieldCanBeLocal" })
 	private ShareMode shareMode;
 	private boolean notShown;
 
@@ -51,7 +50,9 @@ public class CM_PLAY_MOVIE_END extends AionClientPacket {
 		if (!notShown) // otherwise it belongs to the cutscene that still plays
 			player.unsetCustomState(CustomPlayerState.WATCHING_CUTSCENE);
 		VisibleObject target = player.isTargeting(targetObjectId) ? player.getTarget() : null;
-		QuestEngine.getInstance().onMovieEnd(new QuestEnv(target, player, questId), movieId);
+		// All viewers finish their own cutscene, but only a personal showing can notify the NPC.
+		if (shareMode != null)
+			QuestEngine.getInstance().onMovieEnd(new QuestEnv(shareMode == ShareMode.SELF ? target : null, player, questId), movieId);
 		player.getPosition().getWorldMapInstance().getInstanceHandler().onPlayMovieEnd(player, movieId);
 	}
 }

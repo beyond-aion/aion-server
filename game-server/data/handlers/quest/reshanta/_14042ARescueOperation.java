@@ -5,6 +5,7 @@ import static com.aionemu.gameserver.model.DialogAction.*;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
+import com.aionemu.gameserver.questEngine.handlers.QuestMovie;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
@@ -83,7 +84,9 @@ public class _14042ARescueOperation extends AbstractQuestHandler {
 							}
 							return false;
 						case SELECT4_1:
-							playQuestMovie(env, 269);
+							if (var != 3)
+								return false;
+							QuestMovie.playWithGroup(env, 269);
 							return sendQuestDialog(env, 2035);
 						case SETPRO4:
 							return defaultStartFollowEvent(env, (Npc) env.getVisibleObject(), 1295.1139f, 1498.6543f, 1571.1763f, 3, 4); // 4

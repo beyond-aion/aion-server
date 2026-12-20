@@ -6,9 +6,9 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.ShareMode;
+import com.aionemu.gameserver.questEngine.handlers.QuestMovie;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * Plays a cutscene or, with {@code movie="true"}, a movie. The quest is notified by {@code on_movie_end_event} when it finished playing.
@@ -21,13 +21,12 @@ public class PlayCutsceneOperation extends QuestOperation {
 	protected int id;
 	@XmlAttribute
 	protected boolean movie;
+	@XmlAttribute(name = "share_mode")
+	protected ShareMode shareMode = ShareMode.SELF;
 
-	// TODO: only plays for the player, see AbstractQuestHandler.playQuestMovie
 	@Override
 	public boolean doOperate(QuestEnv env) {
-		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
-		MovieType movieType = movie ? MovieType.MOVIE : MovieType.CUTSCENE;
-		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(movieType, targetObjectId, env.getQuestId(), id, true));
+		QuestMovie.play(env, id, movie ? MovieType.MOVIE : MovieType.CUTSCENE, shareMode);
 		return true;
 	}
 }

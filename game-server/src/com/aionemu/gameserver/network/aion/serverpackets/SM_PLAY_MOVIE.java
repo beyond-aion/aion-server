@@ -96,6 +96,12 @@ public class SM_PLAY_MOVIE extends AionServerPacket {
 	}
 
 	@Override
+	public boolean canSend(AionConnection con) {
+		var player = con.getActivePlayer();
+		return player != null && !player.isInCustomState(CustomPlayerState.WATCHING_CUTSCENE);
+	}
+
+	@Override
 	protected void writeImpl(AionConnection con) {
 		con.getActivePlayer().setCustomState(CustomPlayerState.WATCHING_CUTSCENE);
 		writeC(movieType.id);
