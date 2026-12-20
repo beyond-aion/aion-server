@@ -147,15 +147,22 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 			return false;
 		if (env.getTargetId() == 798346)
 			return finishGuardian(env, 7);
-		if (qs.getQuestVarById(0) != 6 || qs.getQuestVarById(1) > 49)
-			return false;
-		if (qs.getQuestVarById(1) < 49)
-			return changeQuestStep(env, qs.getQuestVarById(1), qs.getQuestVarById(1) + 1, false, 1);
 		Npc npc = (Npc) env.getVisibleObject();
-		if (claim(npc) && spawnNearby(798346, npc, 10) == null)
+		if (player.isDead() || qs.getQuestVarById(0) != 6 || qs.getQuestVarById(1) > 49 || !claim(npc))
 			return false;
-		qs.setQuestVar(7);
-		updateQuestStatus(env);
+		var party = participants(env, member -> member.getQuestVarById(0) == 6 && member.getQuestVarById(1) <= 49);
+		boolean last = party.stream().anyMatch(peer -> state(peer).getQuestVarById(1) == 49);
+		if (last && !spawnBoss(npc, 798346))
+			return false;
+		for (QuestEnv peer : party) {
+			QuestState member = state(peer);
+			int kills = member.getQuestVarById(1);
+			if (kills == 49)
+				member.setQuestVar(7);
+			else
+				member.setQuestVarById(1, kills + 1);
+			updateQuestStatus(peer);
+		}
 		return true;
 	}
 
@@ -174,7 +181,7 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		Npc npc = (Npc) env.getVisibleObject();
-		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVars().getQuestVars() != step || !claim(npc))
+		if (player.isDead() || qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVars().getQuestVars() != step || !claim(npc))
 			return false;
 		if (!npc.isDead()) {
 			npc.setTarget(null);
@@ -182,7 +189,7 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 		}
 		changeQuestStep(env, step, step + 1);
 		if (step == 7)
-			forParty(env, 7, 7, peer -> changeQuestStep(peer, 7, 8));
+			forParty(env, 7, peer -> changeQuestStep(peer, 7, 8));
 		QuestMovie.playGroupFirst(env, 893);
 		spawnNearby(203550, npc, 10);
 		return true;

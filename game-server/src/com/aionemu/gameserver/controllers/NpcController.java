@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.controllers;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import org.slf4j.Logger;
@@ -57,6 +58,15 @@ public class NpcController extends CreatureController<Npc> {
 
 	private static final Logger log = LoggerFactory.getLogger(NpcController.class);
 
+	private Set<Integer> handledQuests;
+
+	/** Team members and the killing hit can report the same encounter more than once per spawn. */
+	public synchronized boolean claimQuestEvent(int questId) {
+		if (handledQuests == null)
+			handledQuests = new HashSet<>();
+		return handledQuests.add(questId);
+	}
+
 	@Override
 	public void see(VisibleObject object) {
 		super.see(object);
@@ -94,6 +104,7 @@ public class NpcController extends CreatureController<Npc> {
 
 	@Override
 	public void onBeforeSpawn() {
+		handledQuests = null;
 		super.onBeforeSpawn();
 		Npc owner = getOwner();
 

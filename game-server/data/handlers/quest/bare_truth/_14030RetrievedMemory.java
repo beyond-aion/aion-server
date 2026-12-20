@@ -109,7 +109,7 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 							return false;
 						if (!changeQuestStep(env, 56, 56, true))
 							return false;
-						forParty(env, 56, 56, peer -> changeQuestStep(peer, 56, 56, true));
+						forParty(env, 56, peer -> changeQuestStep(peer, 56, 56, true));
 						QuestMovie.playWithGroup(env, 429);
 						return true;
 					}

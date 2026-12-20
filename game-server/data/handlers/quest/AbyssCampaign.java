@@ -1,11 +1,10 @@
 package quest;
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
-import com.aionemu.gameserver.controllers.NpcController;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -23,17 +22,19 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 /** Shared instance stages in Karamatis and Ataxiar. */
 public abstract class AbyssCampaign extends AbstractQuestHandler {
 
-	private final Set<NpcController> handled = Collections.newSetFromMap(new WeakHashMap<>());
-
 	protected AbyssCampaign(int questId) {
 		super(questId);
 	}
 
-	// Team kills arrive once per member. A dying guardian can also trigger a second callback from the same hit.
 	protected boolean claim(Npc npc) {
-		synchronized (handled) {
-			return handled.add(npc.getController());
-		}
+		return npc.getController().claimQuestEvent(questId);
+	}
+
+	protected boolean spawnBoss(Npc npc, int boss) {
+		for (Npc enemy : npc.getWorldMapInstance().getNpcs(boss))
+			if (!enemy.isDead())
+				return true;
+		return spawnNearby(boss, npc, 10) != null;
 	}
 
 	protected void setTemporaryStep(QuestEnv env, int step) {
@@ -59,7 +60,11 @@ public abstract class AbyssCampaign extends AbstractQuestHandler {
 		return closeDialogWindow(env);
 	}
 
-	protected void forParty(QuestEnv env, int from, int to, Consumer<QuestEnv> action) {
+	protected void forParty(QuestEnv env, int step, Consumer<QuestEnv> action) {
+		forParty(env, qs -> qs.getQuestVars().getQuestVars() == step, action);
+	}
+
+	private void forParty(QuestEnv env, Predicate<QuestState> eligible, Consumer<QuestEnv> action) {
 		Player player = env.getPlayer();
 		var group = player.getPlayerGroup();
 		if (group == null)
@@ -70,34 +75,45 @@ public abstract class AbyssCampaign extends AbstractQuestHandler {
 			QuestState qs = member.getQuestStateList().getQuestState(questId);
 			if (qs == null || qs.getStatus() != QuestStatus.START)
 				continue;
-			int step = qs.getQuestVars().getQuestVars();
-			if (step >= from && step <= to)
+			if (eligible.test(qs))
 				action.accept(new QuestEnv(env.getVisibleObject(), member, questId));
 		}
+	}
+
+	protected List<QuestEnv> participants(QuestEnv env, Predicate<QuestState> eligible) {
+		List<QuestEnv> participants = new ArrayList<>();
+		participants.add(env);
+		forParty(env, eligible, participants::add);
+		return participants;
+	}
+
+	protected QuestState state(QuestEnv env) {
+		return env.getPlayer().getQuestStateList().getQuestState(questId);
 	}
 
 	protected boolean countDefender(QuestEnv env, int step, int start, int boss) {
 		int end = start + 50;
 		Npc npc = (Npc) env.getVisibleObject();
-		if (step < start || step >= end || !claim(npc))
+		if (step < start || step >= end || env.getPlayer().isDead() || !claim(npc))
 			return false;
-		boolean last = step + 1 == end;
-		if (last && spawnNearby(boss, npc, 10) == null)
-			return false;
-		setTemporaryStep(env, step + 1);
-		// The last kill synchronizes lagging members before the boss fight.
-		forParty(env, start, end - 1, peer -> {
-			int current = peer.getPlayer().getQuestStateList().getQuestState(questId).getQuestVars().getQuestVars();
-			setTemporaryStep(peer, last ? end : current + 1);
+		List<QuestEnv> party = participants(env, qs -> {
+			int current = qs.getQuestVars().getQuestVars();
+			return current >= start && current < end;
 		});
+		// Any member reaching the last kill synchronizes the party, regardless of team iteration order.
+		boolean last = party.stream().anyMatch(peer -> state(peer).getQuestVars().getQuestVars() == end - 1);
+		if (last && !spawnBoss(npc, boss))
+			return false;
+		for (QuestEnv peer : party)
+			setTemporaryStep(peer, last ? end : state(peer).getQuestVars().getQuestVars() + 1);
 		return true;
 	}
 
 	protected boolean defeatOrissan(QuestEnv env, int step, boolean saveSharedStep) {
-		if (!claim((Npc) env.getVisibleObject()))
+		if (env.getPlayer().isDead() || !claim((Npc) env.getVisibleObject()))
 			return false;
 		setTemporaryStep(env, step + 1);
-		forParty(env, step, step, peer -> {
+		forParty(env, step, peer -> {
 			if (saveSharedStep)
 				changeQuestStep(peer, step, step + 1);
 			else

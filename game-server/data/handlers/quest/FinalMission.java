@@ -112,7 +112,14 @@ public abstract class FinalMission extends AbyssCampaign {
 		if (elyos && npc == ARTIFACT && step == 53 && action == USE_OBJECT) {
 			return revealLephar(env);
 		}
-		if (npc != LEPHAR || step != choiceStep)
+		if (npc != LEPHAR || player.isInCustomState(CustomPlayerState.WATCHING_CUTSCENE))
+			return false;
+		// A viewer already watching another movie receives no end event. Lephar only appears after this encounter.
+		if (step == choiceStep - 1 && (action == QUEST_SELECT || action == USE_OBJECT)) {
+			setTemporaryStep(env, choiceStep);
+			step = choiceStep;
+		}
+		if (step != choiceStep)
 			return false;
 		if (action == QUEST_SELECT || action == USE_OBJECT)
 			return sendQuestDialog(env, elyos ? 2716 : 2375);
@@ -178,7 +185,7 @@ public abstract class FinalMission extends AbyssCampaign {
 	private boolean revealLephar(QuestEnv env) {
 		Player player = env.getPlayer();
 		Npc npc = (Npc) env.getVisibleObject();
-		if (player.isInCustomState(CustomPlayerState.WATCHING_CUTSCENE) || !claim(npc))
+		if (player.isDead() || !claim(npc))
 			return false;
 		QuestMovie.playWithGroup(env, movie);
 		if (!npc.isDead()) {
