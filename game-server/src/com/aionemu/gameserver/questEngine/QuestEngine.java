@@ -222,8 +222,10 @@ public class QuestEngine implements GameEngine {
 	 * Also starts the repeat periods that began while the player was offline, so the list counts the completions since the last reset.
 	 */
 	public void sendCompletedQuests(Player player) {
-		player.getQuestStateList().getCompletedQuests().forEach(QuestState::resetRepeatPeriod);
-		SplitList<QuestState> questStateSplitList = new DynamicServerPacketBodySplitList<>(player.getQuestStateList().getCompletedQuests(), true,
+		List<QuestState> completedQuests = player.getQuestStateList().getCompletedQuests();
+		for (QuestState qs : completedQuests)
+			qs.resetRepeatPeriod(DataManager.QUEST_DATA.getQuestById(qs.getQuestId()));
+		SplitList<QuestState> questStateSplitList = new DynamicServerPacketBodySplitList<>(completedQuests, true,
 			SM_QUEST_COMPLETED_LIST.STATIC_BODY_SIZE, SM_QUEST_COMPLETED_LIST.DYNAMIC_BODY_PART_SIZE_CALCULATOR);
 		questStateSplitList.forEach(part -> PacketSendUtility.sendPacket(player, new SM_QUEST_COMPLETED_LIST(part)));
 	}
@@ -965,8 +967,9 @@ public class QuestEngine implements GameEngine {
 				boolean daily = false, weekly = false;
 				List<Integer> resetQuestIds = new ArrayList<>();
 				for (QuestState qs : player.getQuestStateList().getCompletedQuests()) {
-					if (qs.resetRepeatPeriod()) {
-						if (DataManager.QUEST_DATA.getQuestById(qs.getQuestId()).isDaily())
+					QuestTemplate template = DataManager.QUEST_DATA.getQuestById(qs.getQuestId());
+					if (qs.resetRepeatPeriod(template)) {
+						if (template.isDaily())
 							daily = true;
 						else
 							weekly = true;

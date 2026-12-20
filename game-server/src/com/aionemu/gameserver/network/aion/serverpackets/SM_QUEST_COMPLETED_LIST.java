@@ -14,7 +14,8 @@ import com.aionemu.gameserver.utils.collections.ListPart;
  * the others add to it.
  * <p>
  * Each entry holds the complete count and the completions since the last daily or weekly reset, both capped at 255. Retail caps only the
- * first one and sends the low byte of the second, which wraps after 255 completions of a quest without a repeat time.
+ * first one. We also cap the second so that a GM inspecting a player never sees 256 completions as zero. To match retail exactly, send
+ * the low byte of the second count instead.
  *
  * @author MrPoke, Neon
  */

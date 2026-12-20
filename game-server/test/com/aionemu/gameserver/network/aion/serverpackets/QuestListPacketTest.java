@@ -32,6 +32,15 @@ class QuestListPacketTest {
 	}
 
 	@Test
+	void writesBothCompletionCountsWithoutWrapping() {
+		QuestState quest = new QuestState(0x1234, QuestStatus.COMPLETE);
+		quest.setCompleteCount(256);
+		assertBody(new SM_QUEST_COMPLETED_LIST(ListOwner.INSPECTED_PLAYER, 0, true, List.of(quest)), "00 00 FFFF 34120000 FF FF");
+		quest.setCompleteCountAtReset(255);
+		assertBody(new SM_QUEST_COMPLETED_LIST(ListOwner.SELF, 0, true, List.of(quest)), "01 00 FFFF 34120000 FF 01");
+	}
+
+	@Test
 	void writesNearbyQuestsWithTheNotYetAvailableBit() {
 		Map<Integer, Integer> quests = new LinkedHashMap<>();
 		quests.put(0x1234, 0);

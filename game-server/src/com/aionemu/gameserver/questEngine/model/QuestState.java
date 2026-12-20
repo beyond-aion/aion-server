@@ -67,6 +67,10 @@ public class QuestState implements Persistable {
 		return status;
 	}
 
+	public boolean isActive() {
+		return status == QuestStatus.START || status == QuestStatus.REWARD;
+	}
+
 	public void setStatus(QuestStatus status) {
 		setStatus(status, true);
 	}
@@ -121,13 +125,14 @@ public class QuestState implements Persistable {
 	 * Starts a new repeat period once the repeat time of a completed daily or weekly quest has come: the completions since the reset count from
 	 * zero again. Doesn't check the max repeat count, the reset happens anyway.
 	 *
-	 * @return True if the quest has a repeat time and it has come.
+	 * @return True only when this call resets the count. The previous deadline stays in the database until the next completion.
 	 */
-	public boolean resetRepeatPeriod() {
-		if (status != QuestStatus.COMPLETE || !DataManager.QUEST_DATA.getQuestById(questId).isTimeBased() || !isRepeatTimeReached())
+	public boolean resetRepeatPeriod(QuestTemplate template) {
+		if (status != QuestStatus.COMPLETE || completeCountAtReset == completeCount)
 			return false;
-		if (completeCountAtReset != completeCount)
-			setCompleteCountAtReset(completeCount);
+		if (template == null || !template.isTimeBased() || !isRepeatTimeReached())
+			return false;
+		setCompleteCountAtReset(completeCount);
 		return true;
 	}
 
