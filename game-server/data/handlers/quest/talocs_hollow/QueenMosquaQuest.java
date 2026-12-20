@@ -87,7 +87,7 @@ abstract class QueenMosquaQuest extends AbstractQuestHandler {
 
 		Npc kinquid = (Npc) env.getVisibleObject();
 		SpawnTemplate spawn = SpawnEngine.newSingleTimeSpawn(kinquid.getWorldId(), QUEEN_MOSQUA, kinquid.getX(), kinquid.getY(), kinquid.getZ(),
-			(byte) 0, kinquid, "quest_mosqua");
+			(byte) 0, kinquid, null);
 		Npc queen = (Npc) SpawnEngine.spawnObject(spawn, kinquid.getInstanceId());
 		if (queen == null)
 			return false;

@@ -100,7 +100,9 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 				deleteAliveNpcs(700633);
 				break;
 			case 215480: // queen mosqua
-				if (npc.getCreatorId() != 0) // Kinquid summons a temporary queen outside the egg chamber.
+				// Retail uses the same death script for both queens. Keep the egg intact until the chamber fight ends.
+				// Remove this check to let Kinquid's queen trigger the chamber events too.
+				if (npc.getCreatorId() != 0)
 					break;
 				instance.setDoorState(7, true);
 				Npc insectEgg = getNpc(700738);
