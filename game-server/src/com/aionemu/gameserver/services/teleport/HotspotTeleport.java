@@ -50,6 +50,10 @@ public final class HotspotTeleport {
 		return remainingSeconds() > 0;
 	}
 
+	public synchronized boolean isCasting() {
+		return cast != null;
+	}
+
 	private int remainingSeconds() {
 		return (int) Math.max(0, player.getCommonData().getHotspotCooldownEnd() - System.currentTimeMillis() / 1000);
 	}
