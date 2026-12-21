@@ -82,14 +82,15 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 							if (var != 3)
 								return false;
 							giveQuestItem(env, 182215387, 1);
-							TeleportService.teleportTo(player, WorldMapType.RESHANTA.getId(), 2246, 2186, 2191, (byte) 10, TeleportAnimation.FADE_OUT_BEAM);
+							TeleportService.teleportTo(player, WorldMapType.RESHANTA.getId(), 2246, 2186, 2191.424f, (byte) 30,
+								TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 3, 4); // 4
 					}
 					break;
 				case 700551: // Fissure of Destiny
 					if (dialogActionId == USE_OBJECT && var == 4) {
 						WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.IDAB_PRO_L3.getId(), player);
-						TeleportService.teleportTo(player, newInstance, 52, 174, 229);
+						TeleportService.teleportTo(player, newInstance, 53.68f, 177f, 229.046f, (byte) 5, TeleportAnimation.FADE_OUT_BEAM);
 						return true;
 					}
 					break;
@@ -138,7 +139,7 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (movieId == 429 && env.getTargetId() == 700552 && qs != null && qs.getStatus() == QuestStatus.REWARD
 			&& player.getWorldId() == WorldMapType.IDAB_PRO_L3.getId())
-			TeleportService.teleportTo(player, 110010000, 1875, 1511, 813, (byte) 40, TeleportAnimation.FADE_OUT_BEAM);
+			TeleportService.teleportTo(player, 110010000, 1875, 1511, 812.675f, (byte) 120, TeleportAnimation.FADE_OUT_BEAM);
 	}
 
 	@Override
