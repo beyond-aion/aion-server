@@ -213,7 +213,7 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		register(195, SM_FORCED_MOVE.class); // S_MOVEBACK
 		register(196, SM_TELEPORT_MAP.class); // S_ROUTEMAP_INFO
 		register(197, SM_USE_OBJECT.class); // S_GAUGE
-		// register(198, ); // S_SHOW_NPC_MOTION format: d - oid, cdd - smth related to SM_NPC_INFO
+		register(198, SM_SHOW_NPC_MOTION.class); // S_SHOW_NPC_MOTION
 		register(199, SM_L2AUTH_LOGIN_CHECK.class); // S_L2AUTH_LOGIN_CHECK
 		register(200, SM_CHARACTER_LIST.class); // S_CHARACTER_LIST
 		register(201, SM_CREATE_CHARACTER.class); // S_CREATE_CHARACTER

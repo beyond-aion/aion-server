@@ -1500,7 +1500,7 @@
 		</spawn>
 		<!-- Lightningfoot Tuka -->
 		<spawn npc_id="210317" respawn_time="295">
-			<spot x="1017.81" y="2260.56" z="168.30875" h="15" walker_id="B2490968DBFCD48A28E1FFB68E174A2C538BC92D" state="32" ai="generalrunner"/>
+			<spot x="1017.81" y="2260.56" z="168.30875" h="15" walker_id="B2490968DBFCD48A28E1FFB68E174A2C538BC92D" state="33"/>
 		</spawn>
 		<!-- Linorasa -->
 		<spawn npc_id="203168" respawn_time="295">
@@ -1858,7 +1858,7 @@
 		</spawn>
 		<!-- Polor -->
 		<spawn npc_id="203142" respawn_time="295">
-			<spot x="1336.35" y="2236.33" z="146.45749" h="90" walker_id="462C9AF7BFB0346326B22998711C6ACE888044AC" state="32"/>
+			<spot x="1336.35" y="2236.33" z="146.45749" h="90" walker_id="462C9AF7BFB0346326B22998711C6ACE888044AC" state="1"/>
 		</spawn>
 		<!-- Poppy -->
 		<spawn npc_id="203191" respawn_time="295">
@@ -2045,7 +2045,7 @@
 		</spawn>
 		<!-- Serin -->
 		<spawn npc_id="203143" respawn_time="295">
-			<spot x="1336.35" y="2236.33" z="146.45749" h="110" walker_id="462C9AF7BFB0346326B22998711C6ACE888044AC" state="32"/>
+			<spot x="1336.35" y="2236.33" z="146.45749" h="110" walker_id="462C9AF7BFB0346326B22998711C6ACE888044AC" state="1"/>
 		</spawn>
 		<!-- Shaman -->
 		<spawn npc_id="210699" respawn_time="295">
