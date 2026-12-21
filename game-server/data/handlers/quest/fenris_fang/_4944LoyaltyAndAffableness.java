@@ -13,7 +13,8 @@ import quest.LoyaltyQuest;
  * Quest starter: Kvasir (204053). Collect the amulets (600) from Brohum Warriors and Brohum Hunters and take them to Kvasir. Defeat Great Protectors
  * in the Eye of Reshanta (300): Aether's Defender (251002), Fire's Defender (251021), Ancient Defender (251018), Nature's Defender (251039), Light's
  * Defender (251033), Shadow's Defender (251036). Talk with Kvasir. Go to the Dredgion and kill a Dredgion Captains (1): Captain Adhati (214823),
- * Captain Mituna (216850). Talk with Kvasir. Fill yourself with Divine Power and take Mysterious Holy Water (186000086) to High Priest Balder
+ * Captain Mituna (216850),
+ * Captain Zanata (216886). Talk with Kvasir. Fill yourself with Divine Power and take Mysterious Holy Water (186000086) to High Priest Balder
  * (204075) for the final blessing ritual. Talk with Kvasir.
  * 
  * @author vlog
@@ -21,7 +22,7 @@ import quest.LoyaltyQuest;
 public class _4944LoyaltyAndAffableness extends LoyaltyQuest {
 
 	private static final int[] npcs = { 204053, 204075 };
-	private static final int[] mobs = { 251002, 251021, 251018, 251039, 251033, 251036, 214823, 216850 };
+	private static final int[] mobs = { 251002, 251021, 251018, 251039, 251033, 251036, 214823, 216850, 216886 };
 
 	public _4944LoyaltyAndAffableness() {
 		super(4944);
@@ -110,7 +111,7 @@ public class _4944LoyaltyAndAffableness extends LoyaltyQuest {
 					}
 				}
 			} else if (var == 3) {
-				int[] npcids = { 214823, 216850 };
+				int[] npcids = { 214823, 216850, 216886 };
 				return defaultOnKillEvent(env, npcids, 3, 4); // 4
 			}
 		}

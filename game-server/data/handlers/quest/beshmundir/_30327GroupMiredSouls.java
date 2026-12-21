@@ -20,7 +20,7 @@ public class _30327GroupMiredSouls extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		int[] mobs = { 216586, 216735, 216734, 216737, 216245 };
+		int[] mobs = { 216586, 216590, 216164, 216245, 216733, 216734, 216735, 216736, 216737, 216738 };
 		qe.registerQuestNpc(799244).addOnQuestStart(questId);
 		qe.registerQuestNpc(799244).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799521).addOnTalkEvent(questId);
@@ -92,18 +92,15 @@ public class _30327GroupMiredSouls extends AbstractQuestHandler {
 			targetId = ((Npc) env.getVisibleObject()).getNpcId();
 
 		switch (targetId) {
-			case 216586:
+			case 216586, 216590:
 				if (qs.getQuestVarById(0) == 1) {
-					qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
+					qs.setTemporaryQuestVar(2);
 					updateQuestStatus(env);
-					playQuestMovie(env, 445);
+					playQuestMovie(env, 446);
 					return true;
 				}
 				break;
-			case 216735:
-			case 216734:
-			case 216737:
-			case 216245:
+			case 216164, 216245, 216733, 216734, 216735, 216736, 216737, 216738:
 				if (qs.getQuestVarById(0) == 2) {
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);

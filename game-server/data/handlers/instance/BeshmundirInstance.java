@@ -11,7 +11,10 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.questEngine.model.QuestState;
+import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
@@ -37,6 +40,17 @@ public class BeshmundirInstance extends GeneralInstanceHandler {
 	public void onEnterInstance(final Player player) {
 		if (instanceRace == null)
 			instanceRace = player.getRace();
+	}
+
+	@Override
+	public void onLeaveInstance(Player player) {
+		super.onLeaveInstance(player);
+		int questId = player.getRace() == Race.ELYOS ? 30227 : 30327;
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVars().getQuestVars() == 2) {
+			qs.setQuestVar(1);
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
+		}
 	}
 
 	@Override
