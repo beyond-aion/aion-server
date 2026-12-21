@@ -39,7 +39,7 @@ import io.netty.channel.uring.IoUring;
 public class RoundTripTest {
 
 	private static final int EXPECTED_MILLIS = Integer.getInteger("roundtrip.expected.millis", -1);
-	/** Long enough for the connection to take more than one sample, which it does once per second at most */
+	/** Long enough for the connection to take more than one sample, which it does twice per second at most */
 	private static final long PING_DURATION_MILLIS = 2500;
 
 	@TestFactory

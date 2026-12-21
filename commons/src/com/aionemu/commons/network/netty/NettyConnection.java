@@ -37,7 +37,7 @@ public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends E
 	/**
 	 * How often the round trip time is read from the kernel at most, per connection.
 	 */
-	private static final long ROUND_TRIP_SAMPLE_INTERVAL_NANOS = TimeUnit.SECONDS.toNanos(1);
+	private static final long ROUND_TRIP_SAMPLE_INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(500);
 
 	private final Channel channel;
 	private final Executor packetExecutor;

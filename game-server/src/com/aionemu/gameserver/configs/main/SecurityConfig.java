@@ -39,6 +39,12 @@ public class SecurityConfig {
 	@Property(key = "gameserver.security.check_skill_checksum", defaultValue = "true")
 	public static boolean CHECK_SKILL_CHECKSUM;
 
+	/**
+	 * The most network delay in milliseconds that the animation checks forgive a player, also used if the delay cannot be measured
+	 */
+	@Property(key = "gameserver.security.max_round_trip_tolerance_millis", defaultValue = "300")
+	public static int MAX_ROUND_TRIP_TOLERANCE_MILLIS;
+
 	@Property(key = "gameserver.security.captcha.enable", defaultValue = "false")
 	public static boolean CAPTCHA_ENABLE;
 
