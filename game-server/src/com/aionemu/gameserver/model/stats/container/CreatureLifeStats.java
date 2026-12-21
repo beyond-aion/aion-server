@@ -33,9 +33,9 @@ public abstract class CreatureLifeStats<T extends Creature> {
 	 * Number of hits in flight that were lethal when they were calculated. Every hit that raised it lowers it again when it lands or is dropped,
 	 * whatever the outcome.
 	 */
-	private int pendingLethalHits;
+	private volatile int pendingLethalHits;
 	/** Time until which {@link #pendingLethalHits} is valid, {@link #LETHAL_HIT_TIMEOUT_MILLIS} after the latest latch */
-	private long pendingLethalHitsExpiry;
+	private volatile long pendingLethalHitsExpiry;
 	protected final T owner;
 	protected final Object restoreLock = new Object();
 	protected Future<?> lifeRestoreTask;
@@ -103,8 +103,8 @@ public abstract class CreatureLifeStats<T extends Creature> {
 			long now = System.currentTimeMillis();
 			if (now >= pendingLethalHitsExpiry) // latches which were never released have expired
 				pendingLethalHits = 0;
+			pendingLethalHitsExpiry = now + LETHAL_HIT_TIMEOUT_MILLIS; // before the count, since isDoomed() reads both without the lock
 			pendingLethalHits++;
-			pendingLethalHitsExpiry = now + LETHAL_HIT_TIMEOUT_MILLIS;
 			return true;
 		}
 	}
