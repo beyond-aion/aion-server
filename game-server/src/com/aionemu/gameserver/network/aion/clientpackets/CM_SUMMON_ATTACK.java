@@ -13,6 +13,9 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
  */
 public class CM_SUMMON_ATTACK extends AionClientPacket {
 
+	/** Hard ceiling of the hit time, the only one for mercenaries. SummonController bounds the one of summons further */
+	private static final int MAX_HIT_TIME_MILLIS = 10000;
+
 	private int summonObjId;
 	private int targetObjId;
 	private byte attackIndex;
@@ -24,7 +27,7 @@ public class CM_SUMMON_ATTACK extends AionClientPacket {
 		summonObjId = readD();
 		targetObjId = readD();
 		attackIndex = readC();
-		time = readUH();
+		time = Math.min(readUH(), MAX_HIT_TIME_MILLIS);
 		animation = readC();
 	}
 
