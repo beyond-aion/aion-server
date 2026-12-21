@@ -14,7 +14,7 @@ public class SM_CHANNEL_INFO extends AionServerPacket {
 
 	public SM_CHANNEL_INFO(VisibleObject object) {
 		instanceCount = object.getWorldMapInstance().getParent().getInstanceCount();
-		currentChannel = object.getInstanceId() - 1;
+		currentChannel = object.getWorldMapInstance().getParent().isInstanceType() ? 0 : object.getInstanceId() - 1;
 	}
 
 	@Override

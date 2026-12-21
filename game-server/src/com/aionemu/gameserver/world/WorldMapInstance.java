@@ -3,6 +3,7 @@ package com.aionemu.gameserver.world;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -36,6 +37,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 
 	private static final Logger log = LoggerFactory.getLogger(WorldMapInstance.class);
 	public static final int regionSize = WorldConfig.WORLD_REGION_SIZE;
+	private static final AtomicInteger nextDynamicWorldId = new AtomicInteger(0x80000000);
 
 	private final WorldMap parent;
 	protected final Map<Integer, MapRegion> regions = new HashMap<>();
@@ -46,6 +48,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	private final Set<Integer> questIds = ConcurrentHashMap.newKeySet();
 	private final InstanceHandler instanceHandler;
 	private final int instanceId; // Id of this instance (channel)
+	private final int dynamicWorldId;
 	private final int maxPlayers;
 	private WorldPosition startPos;
 	private long lastPlayerLeaveTime;
@@ -59,7 +62,24 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 		this.instanceHandler = instanceHandlerSupplier.apply(this);
 		this.instanceId = instanceId;
 		this.maxPlayers = maxPlayers;
+		this.dynamicWorldId = parent.isInstanceType() && !isPersonalWorld(parent.getMapId()) ? nextDynamicWorldId.getAndIncrement() : 0;
 		initMapRegions();
+	}
+
+	private static boolean isPersonalWorld(int mapId) {
+		WorldMapType worldType = WorldMapType.getWorld(mapId);
+		return worldType != null && worldType.isPersonal();
+	}
+
+	/**
+	 * @return The world id the client knows this map instance by: a separate dynamic id for instanced maps, the map id plus the
+	 *         channel for open worlds and the negated map id plus channel on personal maps.
+	 */
+	public int getClientWorldId() {
+		if (dynamicWorldId != 0)
+			return dynamicWorldId;
+		int worldId = getMapId() + instanceId - 1;
+		return isPersonalWorld(getMapId()) ? -worldId : worldId;
 	}
 
 	public int getMapId() {

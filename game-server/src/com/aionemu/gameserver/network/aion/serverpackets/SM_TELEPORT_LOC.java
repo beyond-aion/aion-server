@@ -4,6 +4,9 @@ import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldMap;
+import com.aionemu.gameserver.world.WorldMapInstance;
 
 /**
  * This packet is used to teleport player and port animation
@@ -34,7 +37,14 @@ public class SM_TELEPORT_LOC extends AionServerPacket {
 	protected void writeImpl(AionConnection con) {
 		writeC(portAnimation);
 		writeD(mapId);
-		writeD(isInstance ? instanceId : mapId);
+		int clientWorldId = mapId;
+		if (isInstance) {
+			WorldMap map = World.getInstance().getWorldMap(mapId);
+			WorldMapInstance instance = map == null ? null : map.getWorldMapInstance(instanceId);
+			if (instance != null)
+				clientWorldId = instance.getClientWorldId();
+		}
+		writeD(clientWorldId);
 		writeF(x);
 		writeF(y);
 		writeF(z);
