@@ -132,9 +132,9 @@ public abstract class FinalMission extends AbyssCampaign {
 		qs.chooseReward(action - firstChoice);
 		changeQuestStep(env, step, step, true);
 		if (elyos)
-			TeleportService.teleportTo(player, 110010000, 1875, 1511, 812.675f, (byte) 120, TeleportAnimation.FADE_OUT_BEAM);
+			TeleportService.teleportTo(player, 110010000, 1312, 1512, 568.107f, (byte) 120, TeleportAnimation.FADE_OUT_BEAM);
 		else
-			TeleportService.teleportTo(player, 120010000, 1275, 1192, 241, (byte) 30, TeleportAnimation.FADE_OUT_BEAM);
+			TeleportService.teleportTo(player, 120010000, 1658, 1400, 194.66542f, (byte) 30, TeleportAnimation.FADE_OUT_BEAM);
 		return closeDialogWindow(env);
 	}
 

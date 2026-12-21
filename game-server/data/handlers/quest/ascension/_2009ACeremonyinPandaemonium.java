@@ -6,13 +6,11 @@ import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.teleport.TeleportService;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * @author MrPoke
@@ -67,9 +65,8 @@ public class _2009ACeremonyinPandaemonium extends AbstractQuestHandler {
 						if (var <= 1) {
 							qs.setQuestVar(1);
 							updateQuestStatus(env);
-							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 0));
-							TeleportService.teleportTo(player, 120010000, 1685f, 1400f, 195f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
-							return true;
+							TeleportService.teleportTo(player, 120010000, 1658, 1400, 194.66542f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
+							return closeDialogWindow(env);
 						}
 				}
 			} else if (targetId == 204182) {

@@ -80,9 +80,10 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 								return sendQuestDialog(env, 1011);
 							return false;
 						case SETPRO1:
-							defaultCloseDialog(env, 0, 1); // 1
-							TeleportService.teleportTo(player, 220020000, 2794.55f, 477.6f, 265.65f, (byte) 40, TeleportAnimation.FADE_OUT_BEAM);
-							return true;
+							if (var != 0)
+								return false;
+							TeleportService.teleportTo(player, 220020000, 2792, 480, 266.25f, (byte) 40, TeleportAnimation.FADE_OUT_BEAM);
+							return defaultCloseDialog(env, 0, 1);
 					}
 					break;
 				case 204403: // Taisan
@@ -92,9 +93,10 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 								return sendQuestDialog(env, 1352);
 							return false;
 						case SETPRO2:
-							defaultCloseDialog(env, 1, 2); // 2
-							TeleportService.teleportTo(player, 220020000, 3030.5f, 875.5f, 363.0f, (byte) 12, TeleportAnimation.FADE_OUT_BEAM);
-							return true;
+							if (var != 1)
+								return false;
+							TeleportService.teleportTo(player, 220020000, 3024, 867, 363.125f, (byte) 12, TeleportAnimation.FADE_OUT_BEAM);
+							return defaultCloseDialog(env, 1, 2);
 					}
 					break;
 				case 204432: // Kargate
@@ -116,7 +118,7 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 							if (var == 4) {
 								qs.setRewardGroup(0); // set default reward group to suppress warnings (both possible reward groups are identical)
 								defaultCloseDialog(env, 4, 4, true, false); // reward
-								TeleportService.teleportTo(player, 220020000, 3030.8676f, 875.6538f, 363.2065f, (byte) 73, TeleportAnimation.FADE_OUT_BEAM);
+								TeleportService.teleportTo(player, 220020000, 246, 2401, 452.71896f, (byte) 73, TeleportAnimation.FADE_OUT_BEAM);
 								return true;
 							}
 					}

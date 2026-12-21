@@ -87,7 +87,7 @@ public class _20031GotoGelkmaros extends AbstractQuestHandler {
 					case SETPRO3:
 						qs.setQuestVar(var + 1); // 3
 						updateQuestStatus(env);
-						TeleportService.teleportTo(player, 220070000, player.getInstanceId(), 1868, 2746, 531, (byte) 20, TeleportAnimation.FADE_OUT_BEAM);
+						TeleportService.teleportTo(player, 220070000, player.getInstanceId(), 1867, 2748, 531.9756f, (byte) 20, TeleportAnimation.FADE_OUT_BEAM);
 						return closeDialogWindow(env); // 1
 				}
 			} else if (targetId == 799225) { // Richelle

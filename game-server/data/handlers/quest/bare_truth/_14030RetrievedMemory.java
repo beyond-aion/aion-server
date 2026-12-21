@@ -81,9 +81,10 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 							if (var != 3)
 								return false;
 							giveQuestItem(env, 182215387, 1);
+							changeQuestStep(env, 3, 4);
 							TeleportService.teleportTo(player, WorldMapType.RESHANTA.getId(), 2246, 2186, 2191.424f, (byte) 30,
 								TeleportAnimation.FADE_OUT_BEAM);
-							return defaultCloseDialog(env, 3, 4); // 4
+							return closeDialogWindow(env);
 					}
 					break;
 				case 700551: // Fissure of Destiny

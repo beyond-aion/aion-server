@@ -71,8 +71,10 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 								return sendQuestDialog(env, 1352);
 							return false;
 						case SETPRO2:
+							if (!changeQuestStep(env, 1, 2))
+								return false;
 							TeleportService.teleportTo(player, WorldMapType.ISHALGEN.getId(), 389, 1896, 327.5f, (byte) 61, TeleportAnimation.FADE_OUT_BEAM);
-							return defaultCloseDialog(env, 1, 2);
+							return closeDialogWindow(env);
 					}
 					break;
 				case 203550:// Munin
@@ -112,8 +114,8 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 						}
 						case SET_SUCCEED:
 							if (var == 8) {
-								changeQuestStep(env, 8, 8, true);
 								TeleportService.teleportTo(player, 120010000, 1275, 1192, 241, (byte) 30, TeleportAnimation.FADE_OUT_BEAM);
+								changeQuestStep(env, 8, 8, true);
 								return closeDialogWindow(env);
 							}
 					}
