@@ -84,9 +84,9 @@ public class ItemRemodelService {
 		// Check that types match.
 		ItemGroup keep = keepItem.getItemTemplate().getItemGroup();
 		ItemGroup extract = extractItem.getItemSkinTemplate().getItemGroup();
-		if ((keep != extract && !(extract.getItemSubType().equals(ItemSubType.CLOTHES)
-			|| extract.getItemSubType() == ItemSubType.ALL_ARMOR && keep.getValidEquipmentSlots() == extract.getValidEquipmentSlots()))
-			|| keep.getItemSubType().equals(ItemSubType.CLOTHES)) {
+		boolean fitsAnyArmor = extract.getItemSubType() == ItemSubType.CLOTHES || extract.getItemSubType() == ItemSubType.ALL_ARMOR;
+		if (keep != extract && !(fitsAnyArmor && keep.getValidEquipmentSlots() == extract.getValidEquipmentSlots())
+			|| keep.getItemSubType() == ItemSubType.CLOTHES) {
 			PacketSendUtility.sendPacket(player,
 				SM_SYSTEM_MESSAGE.STR_CHANGE_ITEM_SKIN_NOT_COMPATIBLE(keepItem.getItemTemplate().getL10n(), extractItem.getItemSkinTemplate().getL10n()));
 			return;
