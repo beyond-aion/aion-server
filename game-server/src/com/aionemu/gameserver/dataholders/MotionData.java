@@ -100,18 +100,26 @@ public class MotionData {
 		if (hitTimes == null)
 			return getMotionDelay(skill);
 		return getMotionDelay(skill)
-			+ Math.round(hitTimes[0] * skill.getSkillTemplate().getMotion().getSpeed() / 100f * npc.getGameStats().getAttackSpeedRate());
+			+ Math.round(hitTimes[0] * calculateClientControlledNpcAnimationRate(npc, skill));
 	}
 
 	/**
 	 * @return The latest hit time, before the flight of a projectile, that a client may report for a skill of an NPC it controls (summons,
 	 *         mercenaries)
 	 */
-	public int calculateClientControlledNpcMaxHitTime(NpcTemplate npc, Skill skill) {
+	public int calculateClientControlledNpcMaxHitTime(Creature npc, NpcTemplate template, Skill skill) {
 		MotionTime motionTime = getMotionTime(skill);
-		int[] hitTimes = getNpcHitTimes(motionTime, npc);
-		int animationMillis = Math.max(hitTimes == null ? 0 : hitTimes[0], getNpcAnimationLength(motionTime, npc));
-		return getMotionDelay(skill) + animationMillis;
+		int[] hitTimes = getNpcHitTimes(motionTime, template);
+		int animationMillis = Math.max(hitTimes == null ? 0 : hitTimes[0], getNpcAnimationLength(motionTime, template));
+		return getMotionDelay(skill) + Math.round(animationMillis * calculateClientControlledNpcAnimationRate(npc, skill));
+	}
+
+	/**
+	 * @return The factor by which the client stretches the skill animation of an NPC it controls. The motion delay is not part of the animation.
+	 */
+	private static float calculateClientControlledNpcAnimationRate(Creature npc, Skill skill) {
+		Motion motion = skill.getSkillTemplate().getMotion();
+		return (motion == null ? 100 : motion.getSpeed()) / 100f * npc.getGameStats().getAttackSpeedRate();
 	}
 
 	/**

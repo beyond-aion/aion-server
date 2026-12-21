@@ -535,8 +535,8 @@ public class Skill {
 		}
 		// Stricter than retail: the retail server only caps summon and mercenary skill hit times at 20 s. If the audit shows honest summons capped
 		// here, fall back to that cap.
-		int maxHitTime = DataManager.MOTION_DATA.calculateClientControlledNpcMaxHitTime(template, this) + CLIENT_CONTROLLED_NPC_HIT_TIME_TOLERANCE_MILLIS
-			+ flightMillis;
+		int maxHitTime = DataManager.MOTION_DATA.calculateClientControlledNpcMaxHitTime(effector, template, this)
+			+ CLIENT_CONTROLLED_NPC_HIT_TIME_TOLERANCE_MILLIS + flightMillis;
 		if (hitTime <= maxHitTime)
 			return;
 		if (effector instanceof Summon summon)
