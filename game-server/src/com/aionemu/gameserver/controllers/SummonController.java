@@ -110,15 +110,9 @@ public class SummonController extends CreatureController<Summon> {
 				return;
 		}
 
-		// Stricter than retail: the retail server keeps a balance of 500 ms (reset every 60 s, capped at 700) that lateness fills and early attacks
-		// drain, while AttackRateBalance starts at none and banks at most half an interval of lateness.
 		long interval = rateBalance.takeInterval(System.currentTimeMillis());
-		if (!rateBalance.tryAccept(interval, attackSpeed)) {
-			MotionAudit.recordSummonAttack(getMaster(), interval, time, 0, false);
-			MotionAudit.log(getMaster(), "attacked with " + getOwner().getName() + " after " + interval + " ms at " + attackSpeed + " ms attack speed, "
-				+ rateBalance.getCheckedHeadStartMillis() + " ms ahead in total");
+		if (!checkClientAttackRate(rateBalance, interval, getMaster(), time))
 			return;
-		}
 		int hitTime = validateHitTime(time, attackSpeed);
 		MotionAudit.recordSummonAttack(getMaster(), interval, time, hitTime, true);
 		super.attackTarget(target, hitTime, clientTypeAnimation, clientAnimation, false);

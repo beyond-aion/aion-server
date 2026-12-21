@@ -13,6 +13,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.controllers.attack.AttackRateBalance;
 import com.aionemu.gameserver.controllers.attack.AttackResult;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.AttackUtil;
@@ -305,6 +306,24 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	}
 
 	public void onDialogRequest(Player player) {
+	}
+
+	/**
+	 * Checks the rate of the auto attacks a client announces for a summon or mercenary it controls. One that comes too fast is to be dropped without
+	 * a response, since the client keeps the attack going on its own.
+	 *
+	 * @return True if the auto attack may go through
+	 */
+	protected boolean checkClientAttackRate(AttackRateBalance rateBalance, long interval, Player master, int clientHitTime) {
+		// Stricter than retail: the retail server keeps a balance of 500 ms (reset every 60 s, capped at 700) that lateness fills and early attacks
+		// drain, while AttackRateBalance starts at none and banks at most half an interval of lateness.
+		int attackSpeed = getOwner().getGameStats().getAttackSpeed().getCurrent();
+		if (rateBalance.tryAccept(interval, attackSpeed))
+			return true;
+		MotionAudit.recordSummonAttack(master, interval, clientHitTime, 0, false);
+		MotionAudit.log(master, "attacked with " + getOwner().getName() + " after " + interval + " ms at " + attackSpeed + " ms attack speed, "
+			+ rateBalance.getCheckedHeadStartMillis() + " ms ahead in total");
+		return false;
 	}
 
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
