@@ -70,6 +70,8 @@ public class NpcController extends CreatureController<Npc> {
 	@Override
 	public void attackTarget(Creature target, int time, AttackTypeAnimation typeAnimation, AttackAnimation animation, boolean skipChecks) {
 		if (!skipChecks && getOwner().getCreator() instanceof Player master) {
+			if (target.isDeadOrDoomed() || !master.isEnemy(target)) // the mercenary may attack what its master may
+				return;
 			if (clientRateBalance == null)
 				clientRateBalance = new AttackRateBalance();
 			long interval = clientRateBalance.takeInterval(System.currentTimeMillis());
