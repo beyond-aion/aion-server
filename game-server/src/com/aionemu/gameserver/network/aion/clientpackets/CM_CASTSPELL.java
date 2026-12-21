@@ -96,6 +96,7 @@ public class CM_CASTSPELL extends AionClientPacket {
 			return;
 		}
 
+		// a cast in progress is interrupted too, even if the new one gets refused. This must come first, as Creature#canAttack is false while casting
 		player.getController().cancelActions();
 		player.getController().useSkill(template, targetType, targetObjectId, x, y, z, hitTime, level);
 	}

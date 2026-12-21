@@ -580,11 +580,6 @@ public class PlayerController extends CreatureController<Player> {
 		}
 
 		if (skill != null) {
-			// item casts get interrupted by skill usage (skill casts don't, see PlayerRestrictions#canUseSkill). this must
-			// happen before checking the restrictions, since Creature#canAttack returns false as long as we are casting
-			if (player.isCasting() && player.getCastingSkill().getItemTemplate() != null)
-				cancelCurrentSkill(null);
-
 			if (!PlayerRestrictions.canUseSkill(player, skill))
 				return;
 
