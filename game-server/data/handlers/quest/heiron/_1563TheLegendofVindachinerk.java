@@ -61,6 +61,7 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 								player.getInventory().decreaseByItemId(182201729, 1);
 								qs.setQuestVar(2);
 								qs.setStatus(QuestStatus.REWARD);
+								qs.chooseReward(0);
 								updateQuestStatus(env);
 								return sendQuestDialog(env, 5);
 							}
@@ -75,20 +76,22 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 								return sendQuestDialog(env, 1439);
 							} else {
 								player.getInventory().decreaseByItemId(182201729, 1);
-								qs.setQuestVar(2);
+								qs.setQuestVar(3);
 								qs.setStatus(QuestStatus.REWARD);
+								qs.chooseReward(1);
 								updateQuestStatus(env);
 								return sendQuestDialog(env, 6);
 							}
 					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 798096)
-				qs.chooseReward(0);
-			else if (targetId == 279005)
-				qs.chooseReward(1);
-			else
+			if (targetId != 798096 && targetId != 279005)
 				return false;
+			int group = targetId == 798096 ? 0 : 1;
+			if (qs.getBranch() == 0)
+				qs.chooseReward(group); // Older saves did not record the choice until the reward window reopened.
+			else
+				qs.setRewardGroup(group);
 			return sendQuestEndDialog(env);
 		}
 		return false;

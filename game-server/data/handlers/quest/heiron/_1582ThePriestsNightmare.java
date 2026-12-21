@@ -100,9 +100,8 @@ public class _1582ThePriestsNightmare extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 700196) {
 				if (env.getDialogActionId() == SELECT_QUEST_REWARD)
-					return sendQuestDialog(env, 5);
-				else
-					return sendQuestEndDialog(env);
+					qs.setRewardGroup(qs.getBranch() == 0 ? 0 : 1);
+				return sendQuestEndDialog(env);
 			}
 		}
 		return false;
