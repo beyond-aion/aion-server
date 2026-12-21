@@ -4,11 +4,9 @@ import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.world.WorldMapInstance;
@@ -17,7 +15,7 @@ import com.aionemu.gameserver.world.WorldMapType;
 /**
  * @author Hellboy, aion4Free, Gigi, Rolandas, vlog
  */
-public class _1922DeliveronYourPromises extends AbstractQuestHandler {
+public class _1922DeliveronYourPromises extends ArenaTrial {
 
 	public _1922DeliveronYourPromises() {
 		super(1922);
@@ -31,9 +29,9 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 		qe.registerQuestNpc(203830).addOnTalkEvent(questId);
 		qe.registerQuestNpc(203901).addOnTalkEvent(questId);
 		qe.registerQuestNpc(203764).addOnTalkEvent(questId);
-		qe.registerQuestNpc(213582).addOnKillEvent(questId);
-		qe.registerQuestNpc(213580).addOnKillEvent(questId);
-		qe.registerQuestNpc(213581).addOnKillEvent(questId);
+		int[] mobs = { 210794, 210802, 210791, 210798, 210781, 213580, 213581, 213582 };
+		for (int mob : mobs)
+			qe.registerQuestNpc(mob).addOnKillEvent(questId);
 	}
 
 	@Override
@@ -77,34 +75,7 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 					}
 					break;
 				case 203764: // Epeios
-					switch (env.getDialogActionId()) {
-						case USE_OBJECT:
-							if (var == 6) {
-								return sendQuestDialog(env, 1779);
-							}
-							return false;
-						case QUEST_SELECT:
-							if (var == 4) {
-								return sendQuestDialog(env, 1693);
-							} else if (qs.getQuestVarById(4) == 10) {
-								return sendQuestDialog(env, 2034);
-							}
-							return false;
-						case SETPRO3:
-							if (var != 4 && var != 6)
-								return false;
-							WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.SANCTUM_UNDERGROUND_ARENA.getId(), player);
-							TeleportService.teleportTo(player, newInstance, 276, 293, 163, (byte) 90, TeleportAnimation.FADE_OUT_BEAM);
-							qs.setTemporaryQuestVar(5);
-							updateQuestStatus(env);
-							return closeDialogWindow(env);
-						case SETPRO4:
-							qs.setQuestVarById(0, 7);
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-							return defaultCloseDialog(env, 7, 7); // 7
-					}
-					break;
+					return arenaDialog(env, qs);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 203901) { // Telemachus
@@ -122,74 +93,42 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 	}
 
 	@Override
+	protected void enterArena(QuestEnv env) {
+		Player player = env.getPlayer();
+		WorldMapInstance arena = InstanceService.getNextAvailableInstance(WorldMapType.SANCTUM_UNDERGROUND_ARENA.getId(), player);
+		TeleportService.teleportTo(player, arena, 276, 293, 163, (byte) 90, TeleportAnimation.FADE_OUT_BEAM);
+	}
+
+	@Override
 	public boolean onKillEvent(QuestEnv env) {
 		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
-		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 5)
-			return false;
-		int kills = qs.getQuestVarById(4);
-		if (kills >= 10)
-			return false;
-		if (kills < 9)
-			qs.setTemporaryQuestVarById(4, kills + 1);
-		else
-			qs.setQuestVarById(4, 10);
-		updateQuestStatus(env);
-		if (kills == 9) {
-			QuestService.questTimerEnd(env);
-			playQuestMovie(env, 166);
-		}
-		return true;
+		return switch (env.getTargetId()) {
+			case 210794, 210802 -> recordHuntKill(env, qs, 1);
+			case 210791, 210798 -> recordHuntKill(env, qs, 2);
+			case 210781 -> recordHuntKill(env, qs, 3);
+			case 213580, 213581, 213582 -> recordArenaKill(env, qs, 166);
+			default -> false;
+		};
 	}
 
 	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
+		if (!failArena(env))
+			return false;
 		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var4 = qs.getQuestVarById(4);
-			if (var4 < 10) {
-				qs.setQuestVar(6);
-				updateQuestStatus(env);
-				TeleportService.teleportTo(player, 110010000, 1466.036f, 1337.2749f, 566.41583f, (byte) 86, TeleportAnimation.FADE_OUT_BEAM);
-				return true;
-			}
-		}
-		return false;
+		TeleportService.teleportTo(player, 110010000, 1466.036f, 1337.2749f, 566.41583f, (byte) 86, TeleportAnimation.FADE_OUT_BEAM);
+		return true;
 	}
 
 	@Override
 	public boolean onEnterWorldEvent(QuestEnv env) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var = qs.getQuestVarById(0);
-			int var4 = qs.getQuestVars().getVarById(4);
-			if (var == 5 && var4 != 10) {
-				if (player.getWorldId() != 310080000) {
-					QuestService.questTimerEnd(env);
-					qs.setQuestVar(6);
-					updateQuestStatus(env);
-					return true;
-				} else {
-					playQuestMovie(env, 165); // the timer starts when the movie ends
-					return true;
-				}
-			}
-		}
-		return false;
+		return startArena(env, 310080000, 165);
 	}
 
 	@Override
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
-		if (movieId == 166) {
+		if (handleArenaMovie(env, 310080000, movieId, 165, 166))
 			TeleportService.teleportTo(env.getPlayer(), 110010000, 1466.036f, 1337.2749f, 566.41583f, (byte) 86);
-		} else if (movieId == 165 && env.getPlayer().getWorldId() == 310080000) {
-			QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
-			if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 5 || qs.getQuestVarById(4) == 10)
-				return;
-			if (!QuestService.questTimerStart(env, 240))
-				onQuestTimerEndEvent(env);
-		}
 	}
 
 	@Override
