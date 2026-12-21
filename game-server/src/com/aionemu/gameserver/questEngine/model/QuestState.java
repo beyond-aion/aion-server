@@ -67,6 +67,12 @@ public class QuestState implements Persistable {
 		questVars.setVar(var);
 	}
 
+	public void setTemporaryQuestVarById(int id, int var) {
+		if (savedProgress == null)
+			savedProgress = questVars.getQuestVars();
+		questVars.setVarById(id, var);
+	}
+
 	public int getPersistentQuestVar() {
 		return savedProgress == null ? questVars.getQuestVars() : savedProgress;
 	}

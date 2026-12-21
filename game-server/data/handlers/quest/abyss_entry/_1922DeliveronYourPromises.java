@@ -91,10 +91,12 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 							}
 							return false;
 						case SETPRO3:
+							if (var != 4 && var != 6)
+								return false;
 							WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.SANCTUM_UNDERGROUND_ARENA.getId(), player);
 							TeleportService.teleportTo(player, newInstance, 276, 293, 163, (byte) 90, TeleportAnimation.FADE_OUT_BEAM);
-							if (var == 4 || var == 6)
-								changeQuestStep(env, var, 5, false); // 5
+							qs.setTemporaryQuestVar(5);
+							updateQuestStatus(env);
 							return closeDialogWindow(env);
 						case SETPRO4:
 							qs.setQuestVarById(0, 7);
@@ -121,24 +123,22 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 
 	@Override
 	public boolean onKillEvent(QuestEnv env) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var = qs.getQuestVarById(0);
-			if (var == 5) {
-				int var4 = qs.getQuestVarById(4);
-				int[] mobs = { 213580, 213581, 213582 };
-				if (var4 < 9) {
-					return defaultOnKillEvent(env, mobs, 0, 9, 4); // 4: 1 - 9
-				} else if (var4 == 9) {
-					defaultOnKillEvent(env, mobs, 9, 10, 4); // 4: 10
-					QuestService.questTimerEnd(env);
-					playQuestMovie(env, 166);
-					return true;
-				}
-			}
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 5)
+			return false;
+		int kills = qs.getQuestVarById(4);
+		if (kills >= 10)
+			return false;
+		if (kills < 9)
+			qs.setTemporaryQuestVarById(4, kills + 1);
+		else
+			qs.setQuestVarById(4, 10);
+		updateQuestStatus(env);
+		if (kills == 9) {
+			QuestService.questTimerEnd(env);
+			playQuestMovie(env, 166);
 		}
-		return false;
+		return true;
 	}
 
 	@Override
