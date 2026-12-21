@@ -2,11 +2,28 @@ package com.aionemu.gameserver.controllers;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.concurrent.FutureTask;
 import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
+import com.aionemu.gameserver.model.TaskId;
+
 class NpcQuestEventTest {
+
+	@Test
+	void expiredEscortCannotCancelAReplacementFollowTask() {
+		var player = new PlayerController();
+		var first = new FutureTask<>(() -> true);
+		var second = new FutureTask<>(() -> true);
+		player.addTask(TaskId.QUEST_FOLLOW, first);
+		player.addTask(TaskId.QUEST_FOLLOW, second);
+		assertFalse(player.cancelTaskIfPresent(TaskId.QUEST_FOLLOW, first));
+		assertSame(second, player.getTask(TaskId.QUEST_FOLLOW));
+		assertFalse(second.isCancelled());
+		assertTrue(player.cancelTaskIfPresent(TaskId.QUEST_FOLLOW, second));
+		assertTrue(second.isCancelled());
+	}
 
 	@Test
 	void concurrentHitsAndTeamCreditClaimEachEncounterOnlyOnce() {

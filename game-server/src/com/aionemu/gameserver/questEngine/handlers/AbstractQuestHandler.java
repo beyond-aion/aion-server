@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Future;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
@@ -352,13 +353,13 @@ public abstract class AbstractQuestHandler {
 		return true;
 	}
 
-	protected void startEscortTimer(QuestEnv env, Npc npc, int intervalMillis, float maxRange, int progressStep, int rollbackStep,
-		int[] warningElapsedMillis, int[] warningMessageIds) {
+	protected void startEscortTimer(QuestEnv env, Npc npc, Future<?> followTask, int intervalMillis, float maxRange, int progressStep,
+		int rollbackStep, int[] warningElapsedMillis, int[] warningMessageIds) {
 		Player player = env.getPlayer();
 		if (player == null || npc == null)
 			return;
-		EscortNpcTimerTask task = new EscortNpcTimerTask(questId, player.getObjectId(), npc, intervalMillis, maxRange, progressStep, rollbackStep,
-			warningElapsedMillis, warningMessageIds);
+		EscortNpcTimerTask task = new EscortNpcTimerTask(questId, player.getObjectId(), npc, followTask, intervalMillis, maxRange, progressStep,
+			rollbackStep, warningElapsedMillis, warningMessageIds);
 		npc.getController().addTask(TaskId.QUEST_ESCORT, ThreadPoolManager.getInstance().scheduleAtFixedRate(task, intervalMillis, intervalMillis));
 	}
 
@@ -900,18 +901,19 @@ public abstract class AbstractQuestHandler {
 
 	/** NPC starts following the player to the target location. Use onLostTarget and onReachTarget for further actions. */
 	public boolean defaultStartFollowEvent(QuestEnv env, Npc follower, float x, float y, float z, int step, int nextStep) {
-		final Player player = env.getPlayer();
-		if (!(env.getVisibleObject() instanceof Npc)) {
+		if (!(env.getVisibleObject() instanceof Npc))
 			return false;
-		}
+		startCoordinateFollow(env, follower, x, y, z);
+		return step == 0 && nextStep == 0 || defaultCloseDialog(env, step, nextStep);
+	}
+
+	protected Future<?> startCoordinateFollow(QuestEnv env, Npc follower, float x, float y, float z) {
+		Player player = env.getPlayer();
 		PacketSendUtility.sendPacket(player, new SM_NPC_INFO(follower, player));
 		follower.getAi().onCreatureEvent(AIEventType.FOLLOW_ME, player);
-		player.getController().addTask(TaskId.QUEST_FOLLOW, QuestTasks.newFollowingToTargetCheckTask(env, follower, x, y, z));
-		if (step == 0 && nextStep == 0) {
-			return true;
-		} else {
-			return defaultCloseDialog(env, step, nextStep);
-		}
+		Future<?> task = QuestTasks.newFollowingToTargetCheckTask(env, follower, x, y, z);
+		player.getController().addTask(TaskId.QUEST_FOLLOW, task);
+		return task;
 	}
 
 	/** NPC stops following the player. Used in both onLostTargetEvent and onReachTargetEvent. */

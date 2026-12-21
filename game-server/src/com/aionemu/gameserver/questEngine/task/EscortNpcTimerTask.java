@@ -1,5 +1,7 @@
 package com.aionemu.gameserver.questEngine.task;
 
+import java.util.concurrent.Future;
+
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -18,6 +20,7 @@ public class EscortNpcTimerTask implements Runnable {
 	private final int questId;
 	private final int playerObjectId;
 	private final Npc npc;
+	private final Future<?> followTask;
 	private final int intervalMillis;
 	private final float maxRange;
 	private final int progressStep;
@@ -26,11 +29,12 @@ public class EscortNpcTimerTask implements Runnable {
 	private final int[] warningMessageIds;
 	private long elapsedMillis;
 
-	public EscortNpcTimerTask(int questId, int playerObjectId, Npc npc, int intervalMillis, float maxRange, int progressStep, int rollbackStep,
-		int[] warningElapsedMillis, int[] warningMessageIds) {
+	public EscortNpcTimerTask(int questId, int playerObjectId, Npc npc, Future<?> followTask, int intervalMillis, float maxRange, int progressStep,
+		int rollbackStep, int[] warningElapsedMillis, int[] warningMessageIds) {
 		this.questId = questId;
 		this.playerObjectId = playerObjectId;
 		this.npc = npc;
+		this.followTask = followTask;
 		this.intervalMillis = intervalMillis;
 		this.maxRange = maxRange;
 		this.progressStep = progressStep;
@@ -64,7 +68,7 @@ public class EscortNpcTimerTask implements Runnable {
 		}
 
 		if (player != null)
-			player.getController().cancelTask(TaskId.QUEST_FOLLOW);
+			player.getController().cancelTaskIfPresent(TaskId.QUEST_FOLLOW, followTask);
 		npc.getController().cancelTask(TaskId.QUEST_ESCORT);
 		if (npc.isSpawned() && !npc.isDead())
 			npc.getController().die();

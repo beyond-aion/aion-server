@@ -102,15 +102,11 @@ public class _14042ARescueOperation extends AbstractQuestHandler {
 							if (!prisoner.getController().claimQuestOwner(player.getObjectId()))
 								return true;
 							prisoner.getController().disableTalk();
-							if (!defaultStartFollowEvent(env, prisoner, 1295.1139f, 1498.6543f, 1571.1763f, 0, 0)) {
-								prisoner.getController().enableTalk();
-								prisoner.getController().releaseQuestOwner(player.getObjectId());
-								return false;
-							}
+							var followTask = startCoordinateFollow(env, prisoner, 1295.1139f, 1498.6543f, 1571.1763f);
 							qs.setTemporaryQuestVar(ESCORT_STEP);
 							updateQuestStatus(env);
 							PacketSendUtility.sendMessage(player, prisoner, 1100680);
-							startEscortTimer(env, prisoner, 15000, 30f, ESCORT_STEP, ROLLBACK_STEP, new int[] { 30000, 105000 },
+							startEscortTimer(env, prisoner, followTask, 15000, 30f, ESCORT_STEP, ROLLBACK_STEP, new int[] { 30000, 105000 },
 								new int[] { 1100686, 1100692 });
 							return true;
 					}
