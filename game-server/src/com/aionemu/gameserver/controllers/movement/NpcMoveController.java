@@ -127,6 +127,14 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			}
 			destination = Destination.POINT;
 			updateLastMove();
+			if (owner.canPerformMove() && (pointX != 0 || pointY != 0)) {
+				heading = PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), pointX, pointY);
+				targetDestX = pointX;
+				targetDestY = pointY;
+				targetDestZ = pointZ;
+				movementMask = getMoveMask(false);
+				PacketSendUtility.broadcastPacket(owner, new SM_MOVE(owner));
+			}
 			owner.getController().onStartMove();
 		}
 	}
@@ -322,11 +330,15 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			return MovementMask.NPC_WALK_SLOW;
 
 		byte mask = MovementMask.IMMEDIATE;
-		final Stat2 stat = owner.getGameStats().getMovementSpeed();
-		if (owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
-			mask = stat.getBonus() < 0 ? MovementMask.NPC_RUN_FAST : MovementMask.NPC_RUN_SLOW;
-		} else if (owner.isInState(CreatureState.WALK_MODE) || owner.isInState(CreatureState.ACTIVE)) {
-			mask = stat.getBonus() < 0 ? MovementMask.NPC_WALK_FAST : MovementMask.NPC_WALK_SLOW;
+		if (owner.getAi().getSubState() == AISubState.WALK_PATH && currentStep != null && currentStep.getRestTime() == 0 && !isStop) {
+			mask = MovementMask.NPC_WALK_FAST;
+		} else {
+			Stat2 stat = owner.getGameStats().getMovementSpeed();
+			if (owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
+				mask = stat.getBonus() < 0 ? MovementMask.NPC_RUN_FAST : MovementMask.NPC_RUN_SLOW;
+			} else if (owner.isInState(CreatureState.WALK_MODE) || owner.isInState(CreatureState.ACTIVE)) {
+				mask = stat.getBonus() < 0 ? MovementMask.NPC_WALK_FAST : MovementMask.NPC_WALK_SLOW;
+			}
 		}
 		if (owner.isFlying())
 			mask |= MovementMask.GLIDE;
@@ -395,7 +407,10 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	}
 
 	public boolean isReachedPoint() {
-		return PositionUtil.isInRange(owner, pointX, pointY, pointZ, MOVE_OFFSET);
+		float offset = MOVE_OFFSET;
+		if (owner.getAi().getSubState() == AISubState.WALK_PATH && currentStep != null && currentStep.getRestTime() == 0 && !isStop)
+			offset = Math.max(MOVE_OFFSET, owner.getGameStats().getMovementSpeedFloat() * 0.1f);
+		return PositionUtil.isInRange(owner, pointX, pointY, pointZ, offset);
 	}
 
 	public boolean isNextRouteStepChosen() {
