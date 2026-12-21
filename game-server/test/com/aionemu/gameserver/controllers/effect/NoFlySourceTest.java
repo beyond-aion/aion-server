@@ -15,7 +15,7 @@ class NoFlySourceTest {
 
 	@Test
 	void noFlyLastsUntilTheLastSourceEnds() {
-		Creature owner = new Creature(0, null, null, new NpcTemplate(), null, false) {
+		Creature owner = new Creature(0, null, null, new NpcTemplate(), null) {
 
 			@Override
 			public byte getLevel() {

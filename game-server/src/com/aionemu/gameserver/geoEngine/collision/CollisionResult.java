@@ -44,20 +44,52 @@ public class CollisionResult implements Comparable<CollisionResult> {
 
 	private final Vector3f contactPoint;
 	private final float distance;
-	private Geometry geometry;
+	private final Vector3f surfaceNormal;
+	private final Geometry geometry;
 
 	public CollisionResult(Vector3f contactPoint, float distance) {
+		this(contactPoint, distance, null, null);
+	}
+
+	/**
+	 * @param surfaceNormal
+	 *          unit normal of the triangle that was hit, pointing up (z >= 0), or null if unknown
+	 */
+	public CollisionResult(Vector3f contactPoint, float distance, Vector3f surfaceNormal) {
+		this(contactPoint, distance, surfaceNormal, null);
+	}
+
+	public CollisionResult(Vector3f contactPoint, float distance, Vector3f surfaceNormal, Geometry geometry) {
 		this.contactPoint = contactPoint;
 		this.distance = distance;
+		this.surfaceNormal = surfaceNormal;
+		this.geometry = geometry;
+	}
+
+	/**
+	 * Unit normal of the triangle that was hit, pointing up, or null if unknown.
+	 */
+	public Vector3f getSurfaceNormal() {
+		return surfaceNormal;
+	}
+
+	/**
+	 * @return The upward unit normal of the triangle a, b, c.
+	 */
+	public static Vector3f upwardNormal(Vector3f a, Vector3f b, Vector3f c) {
+		return upwardNormal(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
+	}
+
+	public static Vector3f upwardNormal(float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz) {
+		float e1x = bx - ax, e1y = by - ay, e1z = bz - az;
+		float e2x = cx - ax, e2y = cy - ay, e2z = cz - az;
+		Vector3f normal = new Vector3f(e1y * e2z - e1z * e2y, e1z * e2x - e1x * e2z, e1x * e2y - e1y * e2x).normalizeLocal();
+		return normal.z < 0 ? normal.negateLocal() : normal;
 	}
 
 	@Override
 	public int compareTo(CollisionResult other) {
 		return Float.compare(distance, other.distance);
-	}
-
-	public void setGeometry(Geometry geom) {
-		this.geometry = geom;
 	}
 
 	public Vector3f getContactPoint() {
@@ -74,17 +106,11 @@ public class CollisionResult implements Comparable<CollisionResult> {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (!(obj instanceof CollisionResult)) {
-			return false;
-		}
-		if (this == obj) {
+		if (this == obj)
 			return true;
-		}
-
-		if (distance != ((CollisionResult) obj).distance || !contactPoint.equals(((CollisionResult) obj).contactPoint)) {
+		if (!(obj instanceof CollisionResult other))
 			return false;
-		}
-		return Objects.equals(geometry.getName(), ((CollisionResult) obj).getGeometry().getName());
+		return Float.compare(distance, other.distance) == 0 && Objects.equals(contactPoint, other.contactPoint) && Objects.equals(geometry, other.geometry);
 	}
 
 	@Override

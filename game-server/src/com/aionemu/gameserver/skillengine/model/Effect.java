@@ -777,6 +777,9 @@ public class Effect implements StatOwner {
 				for (EffectTemplate template : successEffects.values())
 					template.startEffect(this);
 				addCancelOnDmgObserver();
+				// a slow can come with another effect of the skill than the abnormal state, so the speed is only looked at once all of them started
+				if (abnormals != 0 && effected instanceof Player player)
+					player.getFlyController().stopGlidingIfTooSlow();
 			}
 
 			broadcastHate();
@@ -1237,6 +1240,10 @@ public class Effect implements StatOwner {
 
 	public final void setEffectResult(EffectResult effectResult) {
 		this.effectResult = effectResult;
+	}
+
+	public boolean hasEnded() {
+		return hasEnded.get();
 	}
 
 	public boolean isEndedByTime() {

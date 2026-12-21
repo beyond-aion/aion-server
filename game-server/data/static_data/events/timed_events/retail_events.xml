@@ -1381,6 +1381,17 @@
 					<gd_item id="170175063" /><!-- Desktop Solorius Tree -->
 				</gd_items>
 			</gd_rule>
+			<gd_rule rule_name="Celebrate Solorius Event Drop" chance="100">
+				<gd_npcs>
+					<gd_npc npc_id="701457" /><!-- Stolen Solorius Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="169230001" /><!-- [Event] Dye: True Red -->
+					<gd_item id="169230002" /><!-- [Event] Dye: True White -->
+					<gd_item id="169230003" /><!-- [Event] Dye: Green Tea -->
+					<gd_item id="169230008" /><!-- [Event] Dye: True Black -->
+				</gd_items>
+			</gd_rule>
 		</event_drops>
 		<spawns>
 			<!-- Sanctum -->
@@ -3581,6 +3592,143 @@
 					<gd_item id="188052642" /><!-- [Event] Alchemist's Pouch -->
 				</gd_items>
 			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Common)" chance="100" max_drop_rule="2">
+				<gd_npcs>
+					<gd_npc npc_id="831785" /><!-- Alchemy Event: Premium Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="152000914" min_count="10" /><!-- Brilliant Magical Aether -->
+					<gd_item id="169405252" min_count="3" /><!-- Fury Powder -->
+					<gd_item id="169405254" min_count="3" /><!-- Earth Trace -->
+					<gd_item id="152012580" min_count="3" /><!-- Fire Mote -->
+					<gd_item id="152012581" min_count="3" /><!-- Fire Breath -->
+					<gd_item id="152012582" min_count="3" /><!-- Fire Fragment -->
+					<gd_item id="152012583" min_count="3" /><!-- Fire Source -->
+					<gd_item id="152012584" min_count="3" /><!-- Water Source -->
+					<gd_item id="152012585" min_count="3" /><!-- Wind Mote -->
+					<gd_item id="152012586" min_count="3" /><!-- Wind Breath -->
+					<gd_item id="152012587" min_count="3" /><!-- Wind Eternity -->
+					<gd_item id="152012588" min_count="3" /><!-- Wind Fragment -->
+					<gd_item id="152012589" min_count="3" /><!-- Wind Source -->
+					<gd_item id="152012590" min_count="3" /><!-- Wind Origin -->
+					<gd_item id="152012591" min_count="3" /><!-- Water Fragment -->
+					<gd_item id="152012593" min_count="3" /><!-- Valor's Heart -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Balic)" chance="100" max_drop_rule="2">
+				<gd_npcs>
+					<gd_npc npc_id="831785" /><!-- Alchemy Event: Premium Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="152013026" min_count="3" /><!-- Fatal Execration of Pleasure -->
+					<gd_item id="152013027" min_count="3" /><!-- Inescapable Execration of Pleasure -->
+					<gd_item id="152013035" min_count="3" /><!-- Fatal Urge of Pleasure -->
+					<gd_item id="152013036" min_count="3" /><!-- Inescapable Urge of Pleasure -->
+					<gd_item id="152013038" min_count="3" /><!-- Deadly Wrath -->
+					<gd_item id="152013039" min_count="3" /><!-- Malicious Wrath -->
+					<gd_item id="152013041" min_count="3" /><!-- Deadly Envy -->
+					<gd_item id="152013042" min_count="3" /><!-- Malicious Envy -->
+					<gd_item id="152013044" min_count="3" /><!-- Deadly Pride -->
+					<gd_item id="152013045" min_count="3" /><!-- Malicious Pride -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Rare)" chance="24">
+				<gd_npcs>
+					<gd_npc npc_id="831785" /><!-- Alchemy Event: Premium Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="188054035" chance="20" /><!-- [Club] Full Furniture Bundle -->
+					<gd_item id="110900374" chance="2" /><!-- [Event] Alchemist's Dress -->
+					<gd_item id="125040244" chance="2" /><!-- [Event] Alchemist's Hat -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Animas)" chance="100">
+				<gd_npcs>
+					<gd_npc npc_id="831785" /><!-- Alchemy Event: Premium Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="152012559" min_count="5" /><!-- Grassy Anima -->
+					<gd_item id="152012561" min_count="5" /><!-- Frozen Anima -->
+					<gd_item id="152012564" min_count="5" /><!-- Mysterious Anima -->
+					<gd_item id="152012566" min_count="5" /><!-- Devastated Anima -->
+					<gd_item id="152012567" min_count="5" /><!-- Mossy Anima -->
+					<gd_item id="152012570" min_count="5" /><!-- Hopeless Anima -->
+					<gd_item id="152012574" min_count="5" /><!-- Avaricious Anima -->
+					<gd_item id="152012575" min_count="5" /><!-- Desperate Anima -->
+					<gd_item id="152012576" min_count="5" /><!-- Deluded Anima -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Common)" chance="100">
+				<gd_npcs>
+					<gd_npc npc_id="831786" /><!-- Alchemy Event: Common Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="152010316" min_count="30" max_count="40" /><!-- Greater Elemental Stone -->
+					<gd_item id="152010319" min_count="30" max_count="40" /><!-- Fine Elemental Stone -->
+					<gd_item id="152000326" min_count="5" /><!-- Dazzling Corundum Ore -->
+					<gd_item id="152000327" min_count="5" /><!-- Dazzling Turquiose Ore -->
+					<gd_item id="152000328" min_count="5" /><!-- Dazzling Elatrite Ore -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Balic)" chance="100">
+				<gd_npcs>
+					<gd_npc npc_id="831786" /><!-- Alchemy Event: Common Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="152013025" min_count="3" /><!-- Execration of Pleasure -->
+					<gd_item id="152013034" min_count="3" /><!-- Urge of Pleasure -->
+					<gd_item id="152013037" min_count="3" /><!-- Mortal Wrath -->
+					<gd_item id="152013040" min_count="3" /><!-- Mortal Envy -->
+					<gd_item id="152013043" min_count="3" /><!-- Mortal Pride -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Consumables)" chance="100" restriction_race="ELYOS">
+				<gd_npcs>
+					<gd_npc npc_id="831786" /><!-- Alchemy Event: Common Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="186000102" min_count="5" max_count="15" /><!-- Fortuneers Token -->
+					<gd_item id="186000100" min_count="5" max_count="15" /><!-- Progress Token -->
+					<gd_item id="186000399" min_count="10" chance="200" /><!-- Honorable Conqueror's Mark -->
+					<gd_item id="166000194" min_count="5" chance="200" /><!-- Delta Enchantment Stone -->
+					<gd_item id="166000195" min_count="5" chance="200" /><!-- Epsilon Enchantment Stone -->
+					<gd_item id="186000237" min_count="80" chance="200" /><!-- Ancient Coin -->
+					<gd_item id="188052719" /><!-- Event Dye Bundle -->
+					<gd_item id="186000130" min_count="250" /><!-- Crucible Insignia -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Consumables)" chance="100" restriction_race="ASMODIANS">
+				<gd_npcs>
+					<gd_npc npc_id="831786" /><!-- Alchemy Event: Common Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="186000105" min_count="5" max_count="15" /><!-- Daemon Token -->
+					<gd_item id="186000103" min_count="5" max_count="15" /><!-- Ward Token -->
+					<gd_item id="186000399" min_count="10" chance="200" /><!-- Honorable Conqueror's Mark -->
+					<gd_item id="166000194" min_count="5" chance="200" /><!-- Delta Enchantment Stone -->
+					<gd_item id="166000195" min_count="5" chance="200" /><!-- Epsilon Enchantment Stone -->
+					<gd_item id="186000237" min_count="80" chance="200" /><!-- Ancient Coin -->
+					<gd_item id="188052719" /><!-- Event Dye Bundle -->
+					<gd_item id="186000130" min_count="250" /><!-- Crucible Insignia -->
+				</gd_items>
+			</gd_rule>
+			<gd_rule rule_name="Alchemy Chest Event Drop (Animas)" chance="100">
+				<gd_npcs>
+					<gd_npc npc_id="831786" /><!-- Alchemy Event: Common Treasure Box -->
+				</gd_npcs>
+				<gd_items>
+					<gd_item id="152012560" min_count="3" /><!-- Tainted Anima -->
+					<gd_item id="152012562" min_count="3" /><!-- Windy Anima -->
+					<gd_item id="152012563" min_count="3" /><!-- Sylvan Anima -->
+					<gd_item id="152012565" min_count="3" /><!-- Snowy Anima -->
+					<gd_item id="152012568" min_count="3" /><!-- Waterlogged Anima -->
+					<gd_item id="152012569" min_count="3" /><!-- Vengeful Anima -->
+					<gd_item id="152012571" min_count="3" /><!-- Zealous Anima -->
+					<gd_item id="152012572" min_count="3" /><!-- Ambitious Anima -->
+					<gd_item id="152012573" min_count="3" /><!-- Remorseful Anima -->
+					<gd_item id="152012577" min_count="3" /><!-- Wrathful Anima -->
+				</gd_items>
+			</gd_rule>
 		</event_drops>
 		<spawns>
 			<!-- Pandaemonium -->
@@ -3911,7 +4059,7 @@
 		</spawns>
 	</event>
 	<!-- https://web.archive.org/web/20170703184348/http://na.aiononline.com:80/en/news/events/12142016-frozen-magic-event-2016.php -->
-	<event name="Frozen Magic Event" start="2024-12-16T00:00:00" end="2024-12-31T23:59:59">
+	<event name="Frozen Magic Event" start="2026-12-19T00:00:00" end="2027-01-03T23:59:59">
 		<quests>
 			<maintainable>80575 80576 80577 80578 80579 80580</maintainable>
 		</quests>
@@ -3921,8 +4069,7 @@
 					<gd_item id="188052986" /><!-- +1 Snowball -->
 				</gd_items>
 				<gd_maps>
-					<gd_map map_id="210070000" /><!-- Cygnea -->
-					<gd_map map_id="220080000" /><!-- Enshar -->
+					<gd_map map_id="600100000" /><!-- Levinshor -->
 					<gd_map map_id="600090000" /><!-- Kaldor -->
 				</gd_maps>
 				<gd_ratings>

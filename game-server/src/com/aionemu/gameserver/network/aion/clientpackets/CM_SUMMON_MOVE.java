@@ -88,6 +88,8 @@ public class CM_SUMMON_MOVE extends AionClientPacket {
 			smc.vehicleZ = vehicleZ;
 		}
 		World.getInstance().updatePosition(summonOrMercenary, x, y, z, heading);
+		if (summonOrMercenary.isDead() || !summonOrMercenary.isSpawned())
+			return;
 		m.updateLastMove();
 
 		if ((type & MovementMask.POSITION) == MovementMask.POSITION || type == MovementMask.IMMEDIATE)

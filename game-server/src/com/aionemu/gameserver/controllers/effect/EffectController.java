@@ -13,6 +13,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ABNORMAL_EFFECT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.skillengine.effect.*;
 import com.aionemu.gameserver.skillengine.model.*;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -725,11 +726,26 @@ public class EffectController {
 		}
 
 		// TODO move to observer?
-		// if player is sitting when setting certain abnormal states, he is forcefully made to stand up
-		if (owner instanceof Player && owner.isInState(CreatureState.RESTING)) {
-			if (isInAnyAbnormalState(AbnormalState.AUTOMATICALLY_STANDUP)) {
-				owner.unsetState(CreatureState.RESTING);
-				PacketSendUtility.broadcastPacket((Player) owner, new SM_EMOTION(owner, EmotionType.STAND), true);
+		if (owner instanceof Player player) {
+			// if player is sitting when setting certain abnormal states, he is forcefully made to stand up. The looting, chair and dead states share the
+			// resting bit without being a rest, and unsetting it there would leave him in a state neither he nor his client can make sense of
+			boolean isResting = player.isInState(CreatureState.RESTING) && !player.isInState(CreatureState.FLYING)
+				&& !player.isInState(CreatureState.FLOATING_CORPSE);
+			if (isResting && isInAnyAbnormalState(AbnormalState.AUTOMATICALLY_STANDUP)) {
+				player.unsetState(CreatureState.RESTING);
+				PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.STAND), true);
+			}
+			if ((state.getId() & AbnormalState.CANT_GLIDE.getId()) != 0)
+				player.getFlyController().stopGlidingByServer();
+			// the states which interrupt an item use leave him no control over himself, so the rest of what he was busy with ends as well
+			if ((state.getId() & AbnormalState.CANCEL_ITEM_USE.getId()) != 0) {
+				if (player.isProtectionActive())
+					player.getController().stopProtectionActiveTask();
+				var interactionTask = player.getInteractionTask();
+				if (interactionTask != null)
+					interactionTask.abort();
+				if (player.isLooting())
+					DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
 			}
 		}
 	}

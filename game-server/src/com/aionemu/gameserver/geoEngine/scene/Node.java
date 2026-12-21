@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
@@ -53,9 +54,14 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
  * @author Gregg Patton
  * @author Joshua Slack
  */
-public class Node extends Spatial implements Cloneable {
+public non-sealed class Node extends Spatial implements Cloneable {
 
 	private static final Spatial[] EMPTY = new Spatial[0];
+
+	/**
+	 * This node's bounding volume relative to the world.
+	 */
+	protected BoundingVolume worldBound;
 
 	/**
 	 * This node's children.
@@ -63,7 +69,6 @@ public class Node extends Spatial implements Cloneable {
 	protected Spatial[] children = EMPTY;
 
 	protected byte collisionIntentions;
-	protected byte materialId;
 
 	/**
 	 * Do not use this constructor. Serialization purposes only.
@@ -153,6 +158,19 @@ public class Node extends Spatial implements Cloneable {
 		}
 
 		return children.length;
+	}
+
+	public void attachChildren(List<Spatial> newChildren) {
+		if (newChildren.isEmpty())
+			return;
+		int offset = children.length;
+		Spatial[] updated = Arrays.copyOf(children, offset + newChildren.size());
+		for (int i = 0; i < newChildren.size(); i++) {
+			Spatial child = newChildren.get(i);
+			child.setParent(this);
+			updated[offset + i] = child;
+		}
+		children = updated;
 	}
 
 	/**
@@ -297,31 +315,43 @@ public class Node extends Spatial implements Cloneable {
 		}
 	}
 
-	@Override
-	public int collideWith(Collidable other, CollisionResults results) {
-		if ((getCollisionIntentions() & results.getIntentions()) == 0) {
+	protected boolean canCollide(CollisionResults results) {
+		return true;
+	}
+
+	public int collideWithNoBoundCheck(Ray ray, float tMin, float tMax, CollisionResults results) {
+		if (!canCollide(results))
 			return 0;
-		}
+		if (children.length == 1 && children[0] instanceof Geometry g)
+			return (g.getCollisionIntentions() & results.getIntentions()) == 0 ? 0 : g.collideWithClipped(ray, tMin, tMax, results);
+		return collideChildren(ray, results);
+	}
 
-		if (other instanceof Ray) {
-			if (worldBound == null || !worldBound.intersects(((Ray) other))) {
-				return 0;
-			}
-		}
+	public int collideWithNoBoundCheck(Collidable other, CollisionResults results) {
+		if (!canCollide(results))
+			return 0;
+		return collideChildren(other, results);
+	}
 
+	private int collideChildren(Collidable other, CollisionResults results) {
 		int total = 0;
 		for (Spatial child : children) {
-			if (child instanceof Geometry) {
-				// not used materialIds do not have collision intention for materials set
-				if ((child.getCollisionIntentions() & results.getIntentions()) == 0) {
-					continue;
-				}
-			}
+			if (child instanceof Geometry && (child.getCollisionIntentions() & results.getIntentions()) == 0)
+				continue;
 			total += child.collideWith(other, results);
 			if (total > 0 && results.isOnlyFirst())
 				break;
 		}
 		return total;
+	}
+
+	@Override
+	public int collideWith(Collidable other, CollisionResults results) {
+		if ((getCollisionIntentions() & results.getIntentions()) == 0)
+			return 0;
+		if (other instanceof Ray ray && (worldBound == null || !worldBound.intersects(ray)))
+			return 0;
+		return collideWithNoBoundCheck(other, results);
 	}
 
 	/**
@@ -392,18 +422,45 @@ public class Node extends Spatial implements Cloneable {
 
 	@Override
 	public void updateModelBound() {
+		if (children != null) {
+			for (Spatial child : children)
+				child.updateModelBound();
+		}
+		mergeChildBounds();
+	}
+
+	public BoundingVolume getWorldBound() {
+		return worldBound;
+	}
+
+	public void clearWorldBound() {
+		worldBound = null;
+	}
+
+	public void mergeChildBounds() {
 		BoundingVolume resultBound = null;
+		BoundingBox scratch = null;
 		if (children != null) {
 			for (Spatial child : children) {
-				child.updateModelBound();
-				if (resultBound != null) {
-					// merge current world bound with child world bound
-					resultBound.mergeLocal(child.getWorldBound());
-				} else {
-					// set world bound to first non-null child world bound
-					if (child.getWorldBound() != null) {
-						resultBound = child.getWorldBound().clone(this.worldBound);
+				BoundingVolume childBound;
+				if (child instanceof Geometry geometry) {
+					if (scratch == null)
+						scratch = new BoundingBox();
+					childBound = geometry.computeWorldBound(scratch);
+				} else if (child instanceof Node node) {
+					childBound = node.getWorldBound();
+					if (childBound == null) {
+						node.updateModelBound();
+						childBound = node.getWorldBound();
 					}
+				} else {
+					childBound = null;
+				}
+				if (childBound != null) {
+					if (resultBound != null)
+						resultBound.mergeLocal(childBound);
+					else
+						resultBound = childBound.clone(this.worldBound);
 				}
 			}
 		}
@@ -419,6 +476,12 @@ public class Node extends Spatial implements Cloneable {
 		}
 	}
 
+	public void copyFrom(Node source) throws CloneNotSupportedException {
+		this.name = source.name;
+		this.collisionIntentions = source.collisionIntentions;
+		copyChildrenFrom(source);
+	}
+
 	protected void copyChildrenFrom(Node source) throws CloneNotSupportedException {
 		if (source.children.length == 0) {
 			children = EMPTY;
@@ -426,14 +489,7 @@ public class Node extends Spatial implements Cloneable {
 		}
 		Spatial[] copy = new Spatial[source.children.length];
 		for (int i = 0; i < copy.length; i++) {
-			Spatial spatial = source.children[i];
-			Spatial cloned;
-			if (spatial instanceof Geometry geom)
-				cloned = new Geometry(geom.getName(), geom.getMesh());
-			else if (spatial instanceof Node node)
-				cloned = node.clone();
-			else
-				throw new CloneNotSupportedException();
+			Spatial cloned = source.children[i].clone();
 			cloned.setParent(this);
 			copy[i] = cloned;
 		}
@@ -444,7 +500,6 @@ public class Node extends Spatial implements Cloneable {
 	public Node clone() throws CloneNotSupportedException {
 		Node node = new Node(name);
 		node.collisionIntentions = collisionIntentions;
-		node.materialId = materialId;
 		node.copyChildrenFrom(this);
 		return node;
 	}
@@ -457,15 +512,5 @@ public class Node extends Spatial implements Cloneable {
 	@Override
 	public void setCollisionIntentions(byte collisionIntentions) {
 		this.collisionIntentions = collisionIntentions;
-	}
-
-	@Override
-	public int getMaterialId() {
-		return (this.materialId & 0xFF);
-	}
-
-	@Override
-	public void setMaterialId(byte materialId) {
-		this.materialId = materialId;
 	}
 }

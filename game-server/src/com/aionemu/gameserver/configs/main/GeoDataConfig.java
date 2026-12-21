@@ -11,24 +11,6 @@ public class GeoDataConfig {
 	public static Mode MODE;
 
 	/**
-	 * Enable canSee checks using geodata.
-	 */
-	@Property(key = "gameserver.geodata.cansee.enable", defaultValue = "true")
-	public static boolean CANSEE_ENABLE;
-
-	/**
-	 * Enable Fear skill using geodata.
-	 */
-	@Property(key = "gameserver.geodata.fear.enable", defaultValue = "true")
-	public static boolean FEAR_ENABLE;
-
-	/**
-	 * Enable Geo checks during npc movement (prevent flying mobs)
-	 */
-	@Property(key = "gameserver.geodata.npc.move", defaultValue = "true")
-	public static boolean GEO_NPC_MOVE;
-
-	/**
 	 * Show collision zone name and skill id
 	 */
 	@Property(key = "gameserver.geodata.materials.showdetails", defaultValue = "false")

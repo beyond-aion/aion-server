@@ -83,7 +83,12 @@ public class SpawnNpc extends AdminCommand {
 	private static class DummyHouseObject extends HouseObject<PlaceableHouseObject> {
 
 		public DummyHouseObject(int templateId) {
-			super(null, IDFactory.getInstance().nextId(), templateId, true);
+			super(null, IDFactory.getInstance().nextId(), templateId);
+		}
+
+		@Override
+		public boolean isAutoReleaseObjectId() {
+			return true;
 		}
 
 		@Override

@@ -19,6 +19,7 @@ import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.observer.StanceObserver;
 import com.aionemu.gameserver.custom.pvpmap.PvpMapService;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.instance.handlers.InstanceHandler;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TaskId;
@@ -52,6 +53,7 @@ import com.aionemu.gameserver.services.RecallService.CancelReason;
 import com.aionemu.gameserver.services.conquerorAndProtectorSystem.ConquerorAndProtectorService;
 import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.services.instance.InstanceService;
+import com.aionemu.gameserver.services.player.PlayerReviveService;
 import com.aionemu.gameserver.services.reward.StarterKitService;
 import com.aionemu.gameserver.services.summons.SummonsService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
@@ -73,6 +75,7 @@ import com.aionemu.gameserver.world.MapRegion;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.geo.GeoService;
+import com.aionemu.gameserver.world.zone.DrowningService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
@@ -90,6 +93,9 @@ public class PlayerController extends CreatureController<Player> {
 	private long lastAttackedMillis = 0;
 	private long lastAutoAttackMillis = 0;
 	private StanceObserver stanceObserver;
+	private volatile long deathWindowMillis;
+	private volatile long selfReviveExpiryMillis;
+	private boolean forcedDeath;
 	private final Set<House> registeredHouses = new HashSet<>();
 	private final QuestTimers questTimers = new QuestTimers();
 
@@ -306,6 +312,8 @@ public class PlayerController extends CreatureController<Player> {
 			}
 		}
 
+		deathWindowMillis = System.currentTimeMillis() + PlayerReviveService.getDeathWindowDelayMillis(player);
+		selfReviveExpiryMillis = 0; // set by the death window
 		// a delayed teleport is executed on client confirmation; death during the animation cancels it
 		cancelTask(TaskId.TELEPORT);
 
@@ -337,9 +345,34 @@ public class PlayerController extends CreatureController<Player> {
 		if (pet != null && !CustomConfig.KEEP_PET_ON_DEATH)
 			pet.getController().delete();
 
-		scheduleShowResurrectionOptions();
+		InstanceHandler instanceHandler = player.getWorldMapInstance().getInstanceHandler();
+		onDieInWorld(lastAttacker, master, instanceHandler);
 
-		if (player.getPosition().getWorldMapInstance().getInstanceHandler().onDie(player, lastAttacker))
+		// after the death handlers, which can revive the player or schedule a revive
+		if (forcedDeath && !instanceHandler.showResurrectionOptionsAfterForcedDeath()) {
+			PlayerReviveService.scheduleForcedDeathRevive(player);
+		} else if (player.isDead() && !hasTask(TaskId.TELEPORT)) {
+			showResurrectionOptions();
+			PlayerReviveService.scheduleResurrectionTimeout(player);
+		}
+	}
+
+	/**
+	 * A lethal fall shows no resurrection options, except in instances that ask for them: the player is revived within a second in the instance, at an
+	 * active kisk or at the bind point. A revive already scheduled on death, like the one of PvP zones, is kept.
+	 */
+	public void dieFromFall() {
+		forcedDeath = true;
+		try {
+			die(TYPE.FALL_DAMAGE, LOG.REGULAR, getOwner());
+		} finally {
+			forcedDeath = false;
+		}
+	}
+
+	private void onDieInWorld(Creature lastAttacker, Creature master, InstanceHandler instanceHandler) {
+		Player player = getOwner();
+		if (instanceHandler.onDie(player, lastAttacker))
 			return;
 
 		MapRegion mapRegion = player.getPosition().getMapRegion();
@@ -381,16 +414,25 @@ public class PlayerController extends CreatureController<Player> {
 		super.onDespawn();
 	}
 
-	public void scheduleShowResurrectionOptions() {
-		ThreadPoolManager.getInstance().schedule(() -> {
-			// teleportation task can be assigned shortly after death (see PlayerReviveService#scheduleReviveAtBase)
-			if (getOwner().isDead() && !hasTask(TaskId.TELEPORT))
-				showResurrectionOptions();
-		}, 500);
+	/**
+	 * @return Milliseconds until the client shows the death window, negative once it does.
+	 */
+	public long getMillisUntilDeathWindow() {
+		return deathWindowMillis - System.currentTimeMillis();
+	}
+
+	/**
+	 * @return True if the client no longer offers the self-resurrection by a skill or an item, which it does for 5 minutes after showing them.
+	 */
+	public boolean isSelfReviveExpired() {
+		return System.currentTimeMillis() > selfReviveExpiryMillis;
 	}
 
 	public void showResurrectionOptions() {
+		if (PlayerReviveService.isLimitedToBindRevive(getOwner()))
+			PacketSendUtility.sendPacket(getOwner(), SM_SYSTEM_MESSAGE.STR_ABYSS_RESURRECT());
 		PacketSendUtility.sendPacket(getOwner(), new SM_DIE(getOwner()));
+		selfReviveExpiryMillis = Math.max(deathWindowMillis, System.currentTimeMillis()) + 5 * 60 * 1000;
 	}
 
 	private boolean isInvader(Player player) {
@@ -423,23 +465,25 @@ public class PlayerController extends CreatureController<Player> {
 
 	@Override
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
-		if (!PlayerRestrictions.canAttack(getOwner(), target))
-			return;
-
 		PlayerGameStats gameStats = getOwner().getGameStats();
-		// client allows attacking from +0.̅9 meters further away
-		float attackRange = 1 + gameStats.getAttackRange().getCurrent() / 1000f;
-		// client can send CM_ATTACK before in range (even before sending CM_MOVE). we only allow it on first hit to minimize exploit potential
-		if (!target.getAggroList().isHating(getOwner()))
-			attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
-		if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange)) {
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.TARGET_TOO_FAR_AWAY(gameStats.getAttackCounter()));
-			return;
-		}
+		if (!skipChecks) { // all of these police what the client asked for, an attack the server itself orders (like a confused player does) skips them
+			if (!PlayerRestrictions.canAttack(getOwner(), target))
+				return;
 
-		if (!GeoService.getInstance().canSee(getOwner(), target)) {
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_OBSTACLE_IN_THE_WAY(gameStats.getAttackCounter()));
-			return;
+			// client allows attacking from +0.̅9 meters further away
+			float attackRange = 1 + gameStats.getAttackRange().getCurrent() / 1000f;
+			// client can send CM_ATTACK before in range (even before sending CM_MOVE). we only allow it on first hit to minimize exploit potential
+			if (!target.getAggroList().isHating(getOwner()))
+				attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
+			if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange)) {
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.TARGET_TOO_FAR_AWAY(gameStats.getAttackCounter()));
+				return;
+			}
+
+			if (!GeoService.getInstance().canSee(getOwner(), target)) {
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_OBSTACLE_IN_THE_WAY(gameStats.getAttackCounter()));
+				return;
+			}
 		}
 
 		if (target instanceof Npc) {
@@ -452,7 +496,8 @@ public class PlayerController extends CreatureController<Player> {
 		// network ping..
 		if (now - lastAutoAttackMillis + 300 < attackSpeed) {
 			// hack
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_WITHOUT_MESSAGE(gameStats.getAttackCounter()));
+			if (!skipChecks)
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_WITHOUT_MESSAGE(gameStats.getAttackCounter()));
 			return;
 		}
 		lastAutoAttackMillis = now;
@@ -513,6 +558,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStartMove();
 		PlayerMoveTaskManager.getInstance().addPlayer(getOwner());
 		cancelUseItem();
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	/**
@@ -532,6 +578,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onMove();
 		if (getOwner().isInTeam())
 			TeamMoveUpdater.getInstance().add(getOwner());
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	/**
@@ -547,6 +594,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStopMove();
 		PlayerMoveTaskManager.getInstance().removePlayer(getOwner());
 		updateZone();
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	@Override
@@ -811,5 +859,19 @@ public class PlayerController extends CreatureController<Player> {
 		else
 			lastAttackedMillis = System.currentTimeMillis();
 		RecallService.getInstance().cancel(getOwner(), CancelReason.CANCELLED);
+	}
+
+	/**
+	 * Applies the skill of a fortress shield or the field of a start area in the Abyss. Death by it is handled like a lethal fall.
+	 *
+	 * @see com.aionemu.gameserver.world.geo.PassByMaterialService
+	 */
+	public void applyAbyssDefenseSkill(Runnable applySkill) {
+		forcedDeath = true;
+		try {
+			applySkill.run();
+		} finally {
+			forcedDeath = false;
+		}
 	}
 }

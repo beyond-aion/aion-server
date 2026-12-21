@@ -156,4 +156,18 @@
 			<gd_item id="123001265" /><!-- Duaguru's Leather Belt -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Armor (Common)" chance="15">
+		<gd_maps>
+			<gd_map map_id="210010000" /><!-- Poeta -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="211822" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="111500472" /><!-- Lost Mine Handguards -->
+			<gd_item id="111100433" /><!-- Lost Mine Gloves -->
+			<gd_item id="111300435" /><!-- Lost Mine Vambrace -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

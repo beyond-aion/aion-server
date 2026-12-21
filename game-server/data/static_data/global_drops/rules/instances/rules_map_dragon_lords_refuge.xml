@@ -42,4 +42,71 @@
 			<gd_item id="166100011" min_count="10" max_count="20" /><!-- Greater Supplements (Mythic) -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Box" chance="100" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300520000" /><!-- Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701542" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052084" /><!-- Dragon Lord Tiamat Treasure Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300520000" /><!-- Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701542" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300520000" /><!-- Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701542" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300520000" /><!-- Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701542" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Empyrean Plume Chest (Shared)" chance="5" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300520000" /><!-- Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701542" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Courier Pass" chance="5">
+		<gd_maps>
+			<gd_map map_id="300520000" /><!-- Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701542" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188950018" /><!-- Special Courier Pass (Mythic/Lv.56-60) -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

@@ -141,7 +141,7 @@ public class FirstTargetProperty {
 
 		if (skill.getFirstTarget() != null) {
 			// update heading for npcs (players may look in a different direction)
-			if (effector instanceof Npc && !effector.equals(skill.getFirstTarget()))
+			if (effector instanceof Npc npc && !effector.equals(skill.getFirstTarget()) && npc.canRotate())
 				effector.getPosition().setH(PositionUtil.getHeadingTowards(effector, skill.getFirstTarget()));
 			skill.getEffectedList().add(skill.getFirstTarget());
 		}

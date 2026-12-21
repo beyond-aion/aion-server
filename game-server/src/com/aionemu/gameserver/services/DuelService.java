@@ -83,6 +83,11 @@ public class DuelService {
 			return;
 		}
 
+		if (requester.getResponseRequester().hasRequest()) {
+			PacketSendUtility.sendPacket(requester, SM_SYSTEM_MESSAGE.STR_DUEL_NOT_READY_TO_START_DUEL());
+			return;
+		}
+
 		RequestResponseHandler<Player> rrh = new RequestResponseHandler<>(requester) {
 
 			@Override
@@ -149,7 +154,12 @@ public class DuelService {
 				cancelDuelRequest(responder, targetPlayer);
 			}
 		};
-		requester.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_DUEL_DO_YOU_WITHDRAW_REQUEST, rrh);
+		if (!requester.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_DUEL_DO_YOU_WITHDRAW_REQUEST, rrh)) {
+			if (targetPlayer.getResponseRequester().remove(SM_QUESTION_WINDOW.STR_DUEL_DO_YOU_ACCEPT_REQUEST))
+				PacketSendUtility.sendPacket(targetPlayer, SM_CLOSE_QUESTION_WINDOW.CLOSE_QUESTION_WINDOW());
+			PacketSendUtility.sendPacket(requester, SM_SYSTEM_MESSAGE.STR_DUEL_NOT_READY_TO_START_DUEL());
+			return;
+		}
 		PacketSendUtility.sendPacket(requester,
 			new SM_QUESTION_WINDOW(SM_QUESTION_WINDOW.STR_DUEL_DO_YOU_WITHDRAW_REQUEST, 0, 0, targetPlayer.getName()));
 		PacketSendUtility.sendPacket(requester, SM_SYSTEM_MESSAGE.STR_DUEL_REQUEST_TO_PARTNER(targetPlayer.getName()));

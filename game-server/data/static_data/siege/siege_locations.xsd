@@ -32,6 +32,7 @@
 		<xs:attribute name="legion_gp" type="xs:int" />
 		<xs:attribute name="occupy_count" type="xs:int" />
 		<xs:attribute name="kinah_rewards" type="IntListType" />
+		<xs:attribute name="shield_skill" type="xs:int" />
 	</xs:complexType>
 
 	<xs:simpleType name="SiegeType">

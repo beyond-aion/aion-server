@@ -109,8 +109,8 @@ public class Letter extends AionObject implements Persistable {
 		return persistentState;
 	}
 
-	public void removeAttachedKinah() {
-		this.attachedKinahCount = 0;
+	public void setAttachedKinah(long attachedKinahCount) {
+		this.attachedKinahCount = attachedKinahCount;
 		this.persistentState = PersistentState.UPDATE_REQUIRED;
 	}
 

@@ -1,7 +1,7 @@
 package com.aionemu.gameserver.services.mail;
 
 import java.sql.Timestamp;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -13,7 +13,6 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.dao.BlockListDAO;
 import com.aionemu.gameserver.dao.InventoryDAO;
-import com.aionemu.gameserver.dao.ItemStoneListDAO;
 import com.aionemu.gameserver.dao.MailDAO;
 import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
@@ -25,15 +24,11 @@ import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.items.storage.StorageType;
 import com.aionemu.gameserver.model.templates.item.Disposition;
 import com.aionemu.gameserver.model.templates.mail.MailMessage;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DELETE_ITEM;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MAIL_SERVICE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.AdminService;
-import com.aionemu.gameserver.services.item.ItemFactory;
-import com.aionemu.gameserver.services.item.ItemPacketService;
 import com.aionemu.gameserver.services.player.PlayerService;
 import com.aionemu.gameserver.services.trade.PricesService;
-import com.aionemu.gameserver.taskmanager.tasks.ExpireTimerTask;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -115,57 +110,28 @@ public class MailService {
 			return;
 		}
 
-		Item attachedItem = null;
-		if (senderItem != null) {
-			// Check Mailing untradables with Cash items (Special courier passes)
-			if (senderItem.getPackCount() <= 0 && !senderItem.isTradeable()) {
-				Disposition dispo = senderItem.getItemTemplate().getDisposition();
-				if (dispo == null || dispo.getId() == 0 || dispo.getCount() == 0) {
-					PacketSendUtility.sendPacket(sender, SM_SYSTEM_MESSAGE.STR_MAIL_SEND_ITEM_CAN_NOT_BE_EXCHANGED());
-					return;
-				}
-
-				if (senderInventory.getItemCountByItemId(dispo.getId()) >= dispo.getCount()) {
-					senderInventory.decreaseByItemId(dispo.getId(), dispo.getCount());
-				} else
-					return;
-			}
-
-			// reuse item in case of full decrease of count
-			if (senderItem.getItemCount() == attachedItemCount) {
-				senderInventory.remove(senderItem);
-				PacketSendUtility.sendPacket(sender, new SM_DELETE_ITEM(attachedItemObjId));
-				attachedItem = senderItem;
-			} else if (senderItem.getItemCount() > attachedItemCount) {
-				attachedItem = ItemFactory.newItem(senderItem.getItemTemplate().getTemplateId(), attachedItemCount);
-				attachedItem.setExpireTime(senderItem.getExpireTime());
-				senderInventory.decreaseItemCount(senderItem, attachedItemCount);
-			}
-
-			if (attachedItem == null)
+		int passItemId = 0;
+		long passCount = 0;
+		// Check Mailing untradables with Cash items (Special courier passes)
+		if (senderItem != null && senderItem.getPackCount() <= 0 && !senderItem.isTradeable()) {
+			Disposition dispo = senderItem.getItemTemplate().getDisposition();
+			if (dispo == null || dispo.getId() == 0 || dispo.getCount() == 0) {
+				PacketSendUtility.sendPacket(sender, SM_SYSTEM_MESSAGE.STR_MAIL_SEND_ITEM_CAN_NOT_BE_EXCHANGED());
 				return;
-
-			// unpack
-			if (attachedItem.getPackCount() > 0)
-				attachedItem.setPackCount(attachedItem.getPackCount() * -1);
-
-			attachedItem.setItemLocation(StorageType.MAILBOX.getId());
+			}
+			if (senderInventory.getItemCountByItemId(dispo.getId()) < dispo.getCount())
+				return;
+			passItemId = dispo.getId();
+			passCount = dispo.getCount();
 		}
 
-		senderInventory.decreaseKinah(finalMailKinah);
-		Letter newLetter = new Letter(IDFactory.getInstance().nextId(), recipientCommonData.getPlayerObjId(), attachedItem, attachedKinah, title, message,
+		Letter newLetter = new Letter(IDFactory.getInstance().nextId(), recipientCommonData.getPlayerObjId(), null, attachedKinah, title, message,
 			sender.getName(), new Timestamp(System.currentTimeMillis()), true, letterType);
-
-		// first save attached item for FK consistency
-		if (attachedItem != null) {
-			if (!InventoryDAO.store(attachedItem, recipientCommonData.getPlayerObjId()))
-				return;
-			// save item stones too
-			ItemStoneListDAO.save(Collections.singletonList(attachedItem));
-		}
-		// save letter
-		if (!MailDAO.storeLetter(newLetter))
+		if (!senderInventory.sendMail(sender, senderItem, attachedItemCount, passItemId, passCount, finalMailKinah, newLetter)) {
+			IDFactory.getInstance().releaseId(newLetter.getObjectId());
 			return;
+		}
+		Item attachedItem = newLetter.getAttachedItem();
 
 		if (attachedItem != null && LoggingConfig.LOG_MAIL)
 			log.info("Player: {} sent item {} [{}] (count: {}) to player {}", sender.getName(), attachedItem.getItemId(), attachedItem.getItemName(),
@@ -229,52 +195,63 @@ public class MailService {
 			return;
 
 		switch (attachmentType) {
-			case 0:
+			case 0 -> {
 				Item attachedItem = letter.getAttachedItem();
 				if (attachedItem == null)
 					return;
-				if (player.getInventory().isFull()) {
+				if (player.getInventory().isFull(attachedItem.getItemTemplate().getExtraInventoryId())) {
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MAIL_TAKE_ALL_CANCEL());
 					return;
 				}
-				if (attachedItem.getExpireTime() != 0 && attachedItem.getExpireTime() <= System.currentTimeMillis() / 1000) {
-					attachedItem.setPersistentState(PersistentState.DELETED);
-					InventoryDAO.store(attachedItem, player);
-				} else {
-					if (player.getInventory().add(attachedItem, ItemPacketService.ItemAddType.MAIL) == null)
-						return;
-					ExpireTimerTask.getInstance().registerExpirable(attachedItem, player);
-				}
-				PacketSendUtility.sendPacket(player, new SM_MAIL_SERVICE(letterId, attachmentType));
-				letter.setAttachedItem(null);
-				break;
-			case 1:
-				// TODO normal fix
-				// fix for kinah dupe
-				long attachedKinahCount = letter.getAttachedKinah();
-				letter.removeAttachedKinah();
-				if (!MailDAO.storeLetter(letter)) {
-					AuditLogger.log(player, "tried to use kinah mail exploit. Location: " + player.getPosition() + ", kinah count: " + attachedKinahCount);
+				if (!player.getInventory().takeMailAttachment(player, letter, false))
 					return;
-				}
-				player.getInventory().increaseKinah(attachedKinahCount);
-				PacketSendUtility.sendPacket(player, new SM_MAIL_SERVICE(letterId, attachmentType));
-				break;
+			}
+			case 1 -> {
+				if (!player.getInventory().takeMailAttachment(player, letter, true))
+					return;
+			}
+			default -> {
+				return;
+			}
 		}
+		PacketSendUtility.sendPacket(player, new SM_MAIL_SERVICE(letterId, attachmentType));
 	}
 
 	public static void deleteMail(Player player, int[] mailObjId) {
 		if (!isAtMailbox(player))
 			return;
 		Mailbox mailbox = player.getMailbox();
+		int deleted = 0;
 		for (int letterId : mailObjId) {
-			if (!mailbox.removeLetter(letterId)) {
+			Letter letter = mailbox.getLetterFromMailbox(letterId);
+			if (letter == null) {
 				AuditLogger.log(player, "tried to delete letter " + letterId + " which is not in their mailbox");
-				return;
+				break;
 			}
-			MailDAO.deleteLetter(letterId);
+			if (!deleteLetter(player, letter))
+				break;
+			mailbox.removeLetter(letterId);
+			deleted++;
 		}
-		PacketSendUtility.sendPacket(player, new SM_MAIL_SERVICE(mailObjId));
+		if (deleted > 0)
+			PacketSendUtility.sendPacket(player, new SM_MAIL_SERVICE(Arrays.copyOf(mailObjId, deleted)));
+	}
+
+	/**
+	 * Deletes the letter together with its attachments, so the item doesn't stay behind in the mailbox storage.
+	 */
+	private static boolean deleteLetter(Player player, Letter letter) {
+		Item attachedItem = letter.getAttachedItem();
+		if (attachedItem == null)
+			return InventoryDAO.storeWithLetter(List.of(), player.getObjectId(), letter, PersistentState.DELETED);
+		synchronized (player.getItemSaveLock()) {
+			PersistentState itemState = attachedItem.getPersistentState();
+			attachedItem.setPersistentState(PersistentState.DELETED);
+			if (InventoryDAO.storeWithLetter(List.of(attachedItem), player.getObjectId(), letter, PersistentState.DELETED))
+				return true;
+			attachedItem.setPersistentState(itemState);
+			return false;
+		}
 	}
 
 	/**

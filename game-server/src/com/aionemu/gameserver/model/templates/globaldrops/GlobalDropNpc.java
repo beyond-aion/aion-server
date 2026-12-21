@@ -19,9 +19,4 @@ public class GlobalDropNpc {
 	public int getNpcId() {
 		return npcId;
 	}
-
-	public void setNpcId(int value) {
-		this.npcId = value;
-	}
-
 }
