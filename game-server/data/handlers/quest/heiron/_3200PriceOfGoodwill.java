@@ -3,6 +3,7 @@ package quest.heiron;
 import static com.aionemu.gameserver.model.DialogAction.*;
 import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
+import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -84,7 +85,7 @@ public class _3200PriceOfGoodwill extends AbstractQuestHandler {
 						Npc haorunerksCorpse = steelRake.getNpc(798333);
 						spawn(798332, steelRake, haorunerksCorpse.getX(), haorunerksCorpse.getY(), haorunerksCorpse.getZ(), (byte) 30);
 						haorunerksCorpse.getController().delete();
-						TeleportService.teleportTo(player, steelRake, 403.55f, 508.11f, 885.77f);
+						TeleportService.teleportTo(player, steelRake, 403.55f, 508.11f, 885.77f, player.getHeading(), TeleportAnimation.FADE_OUT_BEAM);
 						return defaultCloseDialog(env, 0, 1);
 				}
 			} else if (targetId == 798332 && var == 1) { // Haorunerk
@@ -130,7 +131,7 @@ public class _3200PriceOfGoodwill extends AbstractQuestHandler {
 
 		removeQuestItem(env, 182209082, 1);
 		// teleport location(BlackCloudIsland): 400010000 3419.16 2445.43 2766.54 57
-		TeleportService.teleportTo(player, 400010000, 3419.16f, 2445.43f, 2766.54f, (byte) 57);
+		TeleportService.teleportTo(player, 400010000, 3419.16f, 2445.43f, 2766.54f, (byte) 57, TeleportAnimation.FADE_OUT_BEAM);
 		qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 		updateQuestStatus(env);
 		return HandlerResult.SUCCESS;

@@ -71,7 +71,7 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 								return sendQuestDialog(env, 1352);
 							return false;
 						case SETPRO2:
-							TeleportService.teleportTo(player, WorldMapType.ISHALGEN.getId(), 389, 1896, 327, (byte) 61, TeleportAnimation.FADE_OUT_BEAM);
+							TeleportService.teleportTo(player, WorldMapType.ISHALGEN.getId(), 389, 1896, 327.5f, (byte) 61, TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 1, 2);
 					}
 					break;
@@ -106,7 +106,8 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 							long oldItems = player.getInventory().getItemCountByItemId(182215391);
 							if (oldItems > 0)
 								removeQuestItem(env, 182215391, oldItems);
-							TeleportService.teleportTo(player, WorldMapType.RESHANTA.getId(), 2246, 2186, 2191, (byte) 10, TeleportAnimation.FADE_OUT_BEAM);
+							TeleportService.teleportTo(player, WorldMapType.RESHANTA.getId(), 2246, 2186, 2191.424f, (byte) 30,
+								TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 4, 5);
 						}
 						case SET_SUCCEED:
@@ -120,7 +121,7 @@ public class _24030ShowdownWithDestiny extends AbyssCampaign {
 				case 700551: // Fissure of Destiny
 					if (dialogActionId == USE_OBJECT && var == 5) {
 						WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.IDAB_PRO_D3.getId(), player);
-						TeleportService.teleportTo(player, newInstance, 52, 174, 229);
+						TeleportService.teleportTo(player, newInstance, 52, 174, 229, (byte) 5, TeleportAnimation.FADE_OUT_BEAM);
 						return true;
 					}
 					break;

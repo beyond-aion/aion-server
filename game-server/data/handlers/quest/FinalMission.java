@@ -92,12 +92,15 @@ public abstract class FinalMission extends AbyssCampaign {
 				giveQuestItem(env, item.getItemId(), item.getCount());
 			changeQuestStep(env, 0, 1);
 			if (elyos)
-				TeleportService.teleportTo(player, 400010000, 2246, 2186, 2191, (byte) 10, TeleportAnimation.FADE_OUT_BEAM);
+				TeleportService.teleportTo(player, 400010000, 2246, 2186, 2191.424f, (byte) 30, TeleportAnimation.FADE_OUT_BEAM);
 			return closeDialogWindow(env);
 		}
 		if (npc == PORTAL && step == 1 && action == USE_OBJECT) {
 			var world = InstanceService.getNextAvailableInstance(instance, player);
-			TeleportService.teleportTo(player, world, 52, 174, 229);
+			if (elyos)
+				TeleportService.teleportTo(player, world, 53.68f, 177f, 229.046f, (byte) 5, TeleportAnimation.FADE_OUT_BEAM);
+			else
+				TeleportService.teleportTo(player, world, 52, 174, 229, (byte) 5, TeleportAnimation.FADE_OUT_BEAM);
 			return true;
 		}
 		if (player.getWorldId() != instance)
@@ -129,9 +132,9 @@ public abstract class FinalMission extends AbyssCampaign {
 		qs.chooseReward(action - firstChoice);
 		changeQuestStep(env, step, step, true);
 		if (elyos)
-			TeleportService.teleportTo(player, 110010000, 1312, 1512, 569, (byte) 119, TeleportAnimation.FADE_OUT_BEAM);
+			TeleportService.teleportTo(player, 110010000, 1875, 1511, 812.675f, (byte) 120, TeleportAnimation.FADE_OUT_BEAM);
 		else
-			TeleportService.teleportTo(player, 120010000, 1658, 1400, 196, (byte) 15, TeleportAnimation.FADE_OUT_BEAM);
+			TeleportService.teleportTo(player, 120010000, 1275, 1192, 241, (byte) 30, TeleportAnimation.FADE_OUT_BEAM);
 		return closeDialogWindow(env);
 	}
 

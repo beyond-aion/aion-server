@@ -92,7 +92,7 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 							return false;
 						case SETPRO3:
 							WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.SANCTUM_UNDERGROUND_ARENA.getId(), player);
-							TeleportService.teleportTo(player, newInstance, 276, 293, 163, (byte) 90, TeleportAnimation.NONE);
+							TeleportService.teleportTo(player, newInstance, 276, 293, 163, (byte) 90, TeleportAnimation.FADE_OUT_BEAM);
 							if (var == 4 || var == 6)
 								changeQuestStep(env, var, 5, false); // 5
 							return closeDialogWindow(env);
@@ -150,7 +150,7 @@ public class _1922DeliveronYourPromises extends AbstractQuestHandler {
 			if (var4 < 10) {
 				qs.setQuestVar(6);
 				updateQuestStatus(env);
-				TeleportService.teleportTo(player, 110010000, 1466.036f, 1337.2749f, 566.41583f, (byte) 86);
+				TeleportService.teleportTo(player, 110010000, 1466.036f, 1337.2749f, 566.41583f, (byte) 86, TeleportAnimation.FADE_OUT_BEAM);
 				return true;
 			}
 		}

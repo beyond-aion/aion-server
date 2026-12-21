@@ -2,6 +2,7 @@ package quest.abyss_entry;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -204,7 +205,7 @@ public class _2947FollowingThrough extends AbstractQuestHandler {
 			if (var4 != 10) {
 				qs.setQuestVar(6);
 				updateQuestStatus(env);
-				TeleportService.teleportTo(player, 120010000, 1006.1f, 1526, 222.2f, (byte) 90);
+				TeleportService.teleportTo(player, 120010000, 1006.1f, 1526, 222.2f, (byte) 90, TeleportAnimation.FADE_OUT_BEAM);
 				return true;
 			}
 		}

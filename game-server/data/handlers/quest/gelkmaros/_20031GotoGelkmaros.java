@@ -2,6 +2,7 @@ package quest.gelkmaros;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
@@ -86,7 +87,7 @@ public class _20031GotoGelkmaros extends AbstractQuestHandler {
 					case SETPRO3:
 						qs.setQuestVar(var + 1); // 3
 						updateQuestStatus(env);
-						TeleportService.teleportTo(player, 220070000, player.getInstanceId(), 1868, 2746, 531, (byte) 20);
+						TeleportService.teleportTo(player, 220070000, player.getInstanceId(), 1868, 2746, 531, (byte) 20, TeleportAnimation.FADE_OUT_BEAM);
 						return closeDialogWindow(env); // 1
 				}
 			} else if (targetId == 799225) { // Richelle
