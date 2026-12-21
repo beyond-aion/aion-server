@@ -7,19 +7,34 @@ import org.junit.jupiter.api.Test;
 class TemporaryQuestProgressTest {
 
 	@Test
+	void steelRakeOnlyPersistsTheScrollExit() {
+		for (int questId : new int[] { 3200, 4200 }) {
+			var qs = new QuestState(questId, QuestStatus.START);
+			qs.setTemporaryQuestVar(1);
+			qs.setTemporaryQuestVar(2);
+			assertEquals(2, qs.getQuestVars().getQuestVars());
+			assertEquals(0, qs.getPersistentQuestVar());
+			qs.setQuestVar(3);
+			assertEquals(3, qs.getPersistentQuestVar());
+		}
+	}
+
+	@Test
 	void arenaRetriesKeepThePreviousCheckpointUntilTheTenthKill() {
-		for (int checkpoint : new int[] { 4, 6, 0x0A000006 }) {
-			var qs = new QuestState(1922, QuestStatus.START);
-			qs.setQuestVar(checkpoint);
-			qs.setTemporaryQuestVar(5);
-			assertEquals(0, qs.getQuestVarById(4));
-			for (int kills = 1; kills < 10; kills++) {
-				qs.setTemporaryQuestVarById(4, kills);
-				assertEquals(kills, qs.getQuestVarById(4));
-				assertEquals(checkpoint, qs.getPersistentQuestVar());
+		for (int questId : new int[] { 1922, 2947 }) {
+			for (int checkpoint : new int[] { 4, 6, 0x0A000006 }) {
+				var qs = new QuestState(questId, QuestStatus.START);
+				qs.setQuestVar(checkpoint);
+				qs.setTemporaryQuestVar(5);
+				assertEquals(0, qs.getQuestVarById(4));
+				for (int kills = 1; kills < 10; kills++) {
+					qs.setTemporaryQuestVarById(4, kills);
+					assertEquals(kills, qs.getQuestVarById(4));
+					assertEquals(checkpoint, qs.getPersistentQuestVar());
+				}
+				qs.setQuestVarById(4, 10);
+				assertEquals(0x0A000005, qs.getPersistentQuestVar());
 			}
-			qs.setQuestVarById(4, 10);
-			assertEquals(0x0A000005, qs.getPersistentQuestVar());
 		}
 	}
 

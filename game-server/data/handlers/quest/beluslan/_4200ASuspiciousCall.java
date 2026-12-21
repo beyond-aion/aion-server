@@ -84,7 +84,9 @@ public class _4200ASuspiciousCall extends AbstractQuestHandler {
 						spawn(798332, steelRake, haorunerksCorpse.getX(), haorunerksCorpse.getY(), haorunerksCorpse.getZ(), (byte) 30);
 						haorunerksCorpse.getController().delete();
 						TeleportService.teleportTo(player, steelRake, 403.55f, 508.11f, 885.77f, player.getHeading(), TeleportAnimation.FADE_OUT_BEAM);
-						return defaultCloseDialog(env, 0, 1);
+						qs.setTemporaryQuestVar(1);
+						updateQuestStatus(env);
+						return defaultCloseDialog(env, 1, 1);
 				}
 			} else if (targetId == 798332 && var == 1) { // Haorunerk
 				switch (env.getDialogActionId()) {
@@ -94,7 +96,9 @@ public class _4200ASuspiciousCall extends AbstractQuestHandler {
 						playQuestMovie(env, 431);
 						break;
 					case SETPRO2:
-						return defaultCloseDialog(env, 1, 2);
+						qs.setTemporaryQuestVar(2);
+						updateQuestStatus(env);
+						return defaultCloseDialog(env, 2, 2);
 				}
 			} else if (targetId == 700522 && var == 2) { // Haorunerks Bag, loc: 401.24 503.19 885.76 119
 				ThreadPoolManager.getInstance().schedule(new Runnable() {
@@ -126,14 +130,13 @@ public class _4200ASuspiciousCall extends AbstractQuestHandler {
 		if (id != 182209097 || qs == null)
 			return HandlerResult.UNKNOWN;
 
-		if (qs.getQuestVarById(0) != 2)
+		if (qs.getStatus() != QuestStatus.START || qs.getQuestVars().getQuestVars() != 2)
 			return HandlerResult.FAILED;
 
 		removeQuestItem(env, 182209097, 1);
-		// teleport location(BlackCloudIsland): 400010000 3419.16 2445.43 2766.54 57
-		TeleportService.teleportTo(player, 400010000, 3419.16f, 2445.43f, 2766.54f, (byte) 57, TeleportAnimation.FADE_OUT_BEAM);
-		qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
+		qs.setQuestVar(3);
 		updateQuestStatus(env);
+		TeleportService.teleportTo(player, 400010000, 3409, 2415, 2763.6907f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
 		return HandlerResult.SUCCESS;
 	}
 }
