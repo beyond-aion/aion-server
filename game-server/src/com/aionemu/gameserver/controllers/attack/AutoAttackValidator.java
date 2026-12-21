@@ -58,9 +58,11 @@ public class AutoAttackValidator {
 	 */
 	public boolean isAllowed(Player player, Creature target) {
 		long now = System.currentTimeMillis();
-		long interval = takeInterval(now);
+		totalAutoAttacks++;
+		// a blocked attack stays out of the rate: if it was held up, the next one follows it early, and would be dropped as well for its lateness
 		if (isBlockedByLastSkill(player, target, now))
 			return false;
+		long interval = takeInterval(now);
 		int attackSpeed = player.getGameStats().getAttackSpeed().getCurrent();
 		boolean speedChanged = attackSpeed != rateBalance.getLastAttackSpeed();
 		if (!rateBalance.tryAccept(interval, attackSpeed)) {
@@ -74,12 +76,10 @@ public class AutoAttackValidator {
 	}
 
 	/**
-	 * @return Milliseconds since the previous auto attack, accepted or not, or -1 for the first one of the session. The counters live here, so every
-	 *         packet a client sends is accounted for, including the ones this validator drops.
+	 * @return Milliseconds since the previous auto attack whose rate was checked, accepted or not, or -1 for the first one of the session
 	 */
 	private long takeInterval(long now) {
 		long interval = rateBalance.takeInterval(now);
-		totalAutoAttacks++;
 		if (interval > 0 && (shortestIntervalMillis == 0 || interval < shortestIntervalMillis))
 			shortestIntervalMillis = interval;
 		return interval;

@@ -30,8 +30,8 @@ public class AttackRateBalance {
 	static final int LATENESS_BANK_PERCENT = 50;
 
 	/**
-	 * When the client last announced an attack, accepted or not. Measuring from the accepted one only would hand a client that alternates a fast
-	 * packet with a dropped one a full interval of credit every time, which is exactly the pattern a raised attack rate produces.
+	 * When the last attack whose rate was checked arrived, accepted or not. Measuring from the accepted one only would hand a client that alternates
+	 * a fast packet with a dropped one a full interval of credit every time, which is exactly the pattern a raised attack rate produces.
 	 */
 	private long lastSeenMillis;
 	private int lastAttackSpeed;
@@ -39,8 +39,8 @@ public class AttackRateBalance {
 	private long checkedHeadStartMillis;
 
 	/**
-	 * @return Milliseconds since the previous attack, accepted or not, or -1 for the first one. Every announced attack has to pass through here,
-	 *         including the ones that are dropped for another reason.
+	 * @return Milliseconds since the previous attack that passed through here, or -1 for the first one. Every attack that reaches
+	 *         {@link #tryAccept(long, int)} has to pass through here, also if it is dropped there.
 	 */
 	public long takeInterval(long nowMillis) {
 		long interval = lastSeenMillis == 0 ? -1 : nowMillis - lastSeenMillis;
