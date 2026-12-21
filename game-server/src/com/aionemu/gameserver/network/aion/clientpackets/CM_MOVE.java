@@ -173,6 +173,8 @@ public class CM_MOVE extends AionClientPacket {
 		} else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
 			m.onJumpEnded();
 		World.getInstance().updatePosition(player, x, y, z, heading);
+		if (player.isDead() || !player.isSpawned())
+			return;
 		player.getFlyController().onMove();
 		m.onMoveFromClient();
 		if (speedChangeStop)

@@ -2,8 +2,6 @@ package com.aionemu.gameserver.geoEngine.scene.mesh;
 
 import java.nio.ShortBuffer;
 
-import com.aionemu.gameserver.geoEngine.utils.TempVars;
-
 public record IndexShortArray(short[] buf) implements IndexArray {
 
 	public IndexShortArray(ShortBuffer buf) {
@@ -25,15 +23,14 @@ public record IndexShortArray(short[] buf) implements IndexArray {
 	public void swap(int i1, int i2) {
 		int p1 = i1 * 3;
 		int p2 = i2 * 3;
-		TempVars vars = TempVars.get();
-		// store p1 in tmp
-		System.arraycopy(buf, p1, vars.bihSwapTmpShort, 0, 3);
-
-		// copy p2 to p1
-		System.arraycopy(buf, p2, buf, p1, 3);
-
-		// copy tmp to p2
-		System.arraycopy(vars.bihSwapTmpShort, 0, buf, p2, 3);
-		vars.release();
+		short t0 = buf[p1];
+		short t1 = buf[p1 + 1];
+		short t2 = buf[p1 + 2];
+		buf[p1] = buf[p2];
+		buf[p1 + 1] = buf[p2 + 1];
+		buf[p1 + 2] = buf[p2 + 2];
+		buf[p2] = t0;
+		buf[p2 + 1] = t1;
+		buf[p2 + 2] = t2;
 	}
 }

@@ -74,7 +74,8 @@ public class SimpleAttackManager {
 				return;
 			}
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {
-				npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
+				if (npc.canRotate())
+					npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
 				AttackAnimation animation = AttackAnimation.getById(DataManager.MOTION_DATA.chooseNpcAutoAttackAnimation(npc));
 				if (animation == null)
 					animation = npc.getAttackType() == ItemAttackType.PHYSICAL ? AttackAnimation.ANIMATION_0 : AttackAnimation.ANIMATION_1;

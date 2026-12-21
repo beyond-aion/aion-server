@@ -33,6 +33,7 @@ public class ChatUtil {
 	private static final char ASMO_NAME_PREFIX = '\uE053';
 	private static final char ELYOS_NAME_PREFIX = '\uE052';
 	private static final char CONTINUATION_MARK = '\u200B'; // zero-width space, which our client mod detects to skip the chat time prefix
+	private static final Pattern PLAIN_ASCII_NAME_PATTERN = Pattern.compile("^[A-Za-z]+$");
 
 	/**
 	 * @see #color(String, int, int, int)
@@ -292,7 +293,7 @@ public class ChatUtil {
 
 	public static String getRealCharName(String name, boolean nameIsFromGMCommand) {
 		// don't perform expensive checks if name is already qualified
-		if (name.matches("^[A-Za-z]+$"))
+		if (name.isBlank() || PLAIN_ASCII_NAME_PATTERN.matcher(name).matches())
 			return Util.convertName(name);
 
 		boolean replaceUnsupportedCommandChars = nameIsFromGMCommand && name.contains(AbstractGmCommandPacket.UNSUPPORTED_COMMAND_CHAR_PLACEHOLDER);
@@ -305,15 +306,15 @@ public class ChatUtil {
 			int nameStartIndex = nameFormat.indexOf(nameFlag);
 			if (nameStartIndex == -1)
 				continue;
-			String namePrefix = nameFormat.substring(0, nameStartIndex > 0 ? nameStartIndex : 0);
+			String namePrefix = nameFormat.substring(0, nameStartIndex);
 			String nameSuffix = nameFormat.substring(nameStartIndex + nameFlag.length());
 			if (replaceUnsupportedCommandChars) {
 				namePrefix = AbstractGmCommandPacket.replaceUnsupportedCommandChars(namePrefix);
 				nameSuffix = AbstractGmCommandPacket.replaceUnsupportedCommandChars(nameSuffix);
 			}
-			if ((namePrefix + nameSuffix).length() > 0 && name.startsWith(namePrefix) && name.endsWith(nameSuffix)) {
-				int endIndex = name.indexOf(nameSuffix) - 1;
-				name = name.substring(namePrefix.length(), endIndex > 0 ? endIndex : name.length());
+			if ((!namePrefix.isEmpty() || !nameSuffix.isEmpty()) && name.length() >= namePrefix.length() + nameSuffix.length()
+				&& name.startsWith(namePrefix) && name.endsWith(nameSuffix)) {
+				name = name.substring(namePrefix.length(), name.length() - nameSuffix.length());
 				break;
 			}
 		}

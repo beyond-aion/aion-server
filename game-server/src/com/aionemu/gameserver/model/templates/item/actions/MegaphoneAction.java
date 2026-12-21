@@ -12,6 +12,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MEGAPHONE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MEGAPHONE.FactionLabel;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.player.PlayerChatService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.collections.Predicates;
 
@@ -44,6 +45,7 @@ public class MegaphoneAction extends AbstractItemAction {
 		PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), item.getObjectId(), itemTemplate.getTemplateId()),
 			true);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_USE_ITEM(item.getL10n()));
+		PlayerChatService.logMegaphone(player, message);
 		if (isCrossFaction(item.getItemId()))
 			PacketSendUtility.broadcastToWorld(new SM_MEGAPHONE(player, message, item.getItemId()));
 		else

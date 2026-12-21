@@ -15,6 +15,7 @@ import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.dao.InventoryDAO;
 import com.aionemu.gameserver.dao.ItemStoneListDAO;
 import com.aionemu.gameserver.model.gameobjects.Item;
+import com.aionemu.gameserver.model.gameobjects.Letter;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
@@ -461,6 +462,177 @@ public abstract class Storage implements IStorage {
 			onAdded(item, ItemAddType.ITEM_COLLECT, buyer);
 		if (price > 0)
 			ItemPacketService.sendItemPacket(buyer, storageType, getKinahItem(), ItemUpdateType.DEC_KINAH_BUY);
+		return true;
+	}
+
+	private record TakenStack(Item item, long oldCount, PersistentState oldState, boolean removed) {}
+
+	/**
+	 * Takes the attachment, the passes a non-tradeable attachment costs and the kinah from the sender, and saves them with the letter in one
+	 * transaction.
+	 * 
+	 * @param item
+	 *          the item to attach or null
+	 * @param kinah
+	 *          the attached kinah plus the postage
+	 * @param letter
+	 *          the new letter, which gets the attachment
+	 * @return False if the sender no longer had what was checked or the database write failed.
+	 */
+	public boolean sendMail(Player sender, Item item, long count, int passItemId, long passCount, long kinah, Letter letter) {
+		List<TakenStack> passes = new ArrayList<>();
+		Item attachment = null;
+		boolean wholeStack = false;
+		synchronized (sender.getItemSaveLock()) {
+			synchronized (this) {
+				long balance = getKinah();
+				if (kinah < 0 || balance < kinah || passCount > 0 && getItemCountByItemId(passItemId) < passCount)
+					return false;
+				if (item != null && (count <= 0 || getItemByObjId(item.getObjectId()) != item || item.isEquipped() || count > item.getItemCount()
+					|| passCount > 0 && item.getItemId() == passItemId))
+					return false;
+				List<Item> changedItems = new ArrayList<>();
+				long passesLeft = passCount;
+				for (Item pass : passCount > 0 ? itemStorage.getItemsById(passItemId) : List.<Item> of()) {
+					if (passesLeft == 0)
+						break;
+					long oldCount = pass.getItemCount();
+					long taken = Math.min(oldCount, passesLeft);
+					passesLeft -= taken;
+					TakenStack stack = new TakenStack(pass, oldCount, pass.getPersistentState(), taken == oldCount);
+					if (stack.removed()) {
+						remove(pass);
+						pass.setPersistentState(PersistentState.DELETED);
+					} else
+						pass.setItemCount(oldCount - taken);
+					passes.add(stack);
+					changedItems.add(pass);
+				}
+				Item payment = kinahItem;
+				if (kinah > 0) {
+					payment.setItemCount(balance - kinah);
+					changedItems.add(payment);
+				}
+				long oldCount = item == null ? 0 : item.getItemCount();
+				int oldPackCount = item == null ? 0 : item.getPackCount();
+				if (item != null) {
+					wholeStack = count == oldCount;
+					if (wholeStack) {
+						remove(item);
+						attachment = item;
+					} else {
+						item.setItemCount(oldCount - count);
+						changedItems.add(item);
+						attachment = ItemFactory.newItem(item.getItemId(), count);
+						attachment.setExpireTime(item.getExpireTime());
+					}
+					if (attachment.getPackCount() > 0)
+						attachment.setPackCount(-attachment.getPackCount());
+					attachment.setItemLocation(StorageType.MAILBOX.getId());
+					changedItems.add(attachment);
+				}
+				letter.setAttachedItem(attachment);
+				if (!InventoryDAO.storeWithLetter(changedItems, sender.getObjectId(), letter, PersistentState.NEW)) {
+					restoreKinahLocked(payment, balance);
+					for (TakenStack pass : passes) {
+						if (pass.removed()) {
+							pass.item().setPersistentState(pass.oldState());
+							itemStorage.putItem(pass.item());
+						} else
+							pass.item().setItemCount(pass.oldCount());
+					}
+					if (wholeStack) {
+						item.setPackCount(oldPackCount);
+						putLocked(item);
+					} else if (item != null) {
+						item.setItemCount(oldCount);
+						IDFactory.getInstance().releaseId(attachment.getObjectId());
+					}
+					return false;
+				}
+				for (TakenStack pass : passes) {
+					if (pass.removed()) {
+						ExpireTimerTask.getInstance().unregisterExpirable(pass.item(), sender);
+						if (pass.oldState() == PersistentState.NEW)
+							IDFactory.getInstance().releaseId(pass.item().getObjectId());
+					}
+				}
+				if (wholeStack)
+					ExpireTimerTask.getInstance().unregisterExpirable(item, sender);
+			}
+			if (attachment != null)
+				ItemStoneListDAO.save(List.of(attachment));
+		}
+		if (kinah > 0)
+			ItemPacketService.sendItemPacket(sender, storageType, getKinahItem(), ItemUpdateType.DEC_KINAH_BUY);
+		for (TakenStack pass : passes) {
+			if (pass.removed())
+				onDeleted(pass.item(), ItemDeleteType.USE, sender);
+			else
+				ItemPacketService.sendItemPacket(sender, storageType, pass.item(), ItemUpdateType.DEC_ITEM_USE);
+		}
+		if (wholeStack)
+			onMovedOut(item, sender, ItemDeleteType.DEFAULT);
+		else if (item != null)
+			ItemPacketService.sendItemPacket(sender, storageType, item, ItemUpdateType.DEC_ITEM_USE);
+		return true;
+	}
+
+	/**
+	 * Moves the letter's item or kinah into this storage and saves both with the letter in one transaction. An expired item is deleted instead.
+	 * 
+	 * @return False if the letter has no such attachment, there is no room or the database write failed.
+	 */
+	public boolean takeMailAttachment(Player recipient, Letter letter, boolean kinah) {
+		Item item;
+		boolean expired = false;
+		KinahCredit kinahCredit = null;
+		synchronized (recipient.getItemSaveLock()) {
+			synchronized (this) {
+				if (kinah) {
+					item = null;
+					long amount = letter.getAttachedKinah();
+					if (amount <= 0)
+						return false;
+					kinahCredit = creditKinahLocked(amount);
+					if (getKinah() - kinahCredit.previousBalance() != amount) { // the rest would be lost above the maximum balance
+						restoreKinahLocked(kinahCredit);
+						return false;
+					}
+					letter.setAttachedKinah(0);
+					if (!InventoryDAO.storeWithLetter(List.of(kinahItem), recipient.getObjectId(), letter, PersistentState.UPDATE_REQUIRED)) {
+						restoreKinahLocked(kinahCredit);
+						letter.setAttachedKinah(amount);
+						return false;
+					}
+				} else {
+					item = letter.getAttachedItem();
+					if (item == null)
+						return false;
+					expired = item.getExpireTime() != 0 && item.getExpireTime() <= System.currentTimeMillis() / 1000;
+					PersistentState oldState = item.getPersistentState();
+					if (expired)
+						item.setPersistentState(PersistentState.DELETED);
+					else if (getFreeSlots(item.getItemTemplate().getExtraInventoryId()) <= 0 || !putLocked(item))
+						return false;
+					letter.setAttachedItem(null);
+					if (!InventoryDAO.storeWithLetter(List.of(item), recipient.getObjectId(), letter, PersistentState.UPDATE_REQUIRED)) {
+						if (!expired)
+							remove(item);
+						item.setItemLocation(StorageType.MAILBOX.getId());
+						item.setPersistentState(oldState);
+						letter.setAttachedItem(item);
+						return false;
+					}
+					if (!expired)
+						ExpireTimerTask.getInstance().registerExpirable(item, recipient);
+				}
+			}
+		}
+		if (kinahCredit != null)
+			notifyKinahChange(recipient, kinahCredit, ItemUpdateType.INC_KINAH_COLLECT);
+		else if (!expired)
+			onAdded(item, ItemAddType.MAIL, recipient);
 		return true;
 	}
 

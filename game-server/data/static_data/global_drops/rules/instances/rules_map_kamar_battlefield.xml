@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<global_rules xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../global_rules.xsd">
+	<gd_rule rule_name="Beritran Explosive Shell" chance="5">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="232841" />
+			<gd_npc npc_id="232842" />
+			<gd_npc npc_id="232843" />
+			<gd_npc npc_id="232844" />
+			<gd_npc npc_id="232845" />
+			<gd_npc npc_id="232846" />
+			<gd_npc npc_id="232847" />
+			<gd_npc npc_id="232848" />
+			<gd_npc npc_id="232849" />
+			<gd_npc npc_id="232850" />
+			<gd_npc npc_id="232851" />
+			<gd_npc npc_id="233260" />
+			<gd_npc npc_id="233261" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000276" /><!-- Beritran Explosive Shell -->
+		</gd_items>
+	</gd_rule>
+	<!-- Reian Supply Items -->
+	<gd_rule rule_name="Supply Elixir" chance="100">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801772" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000132" min_count="3" /><!-- Steelskin Elixir -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Supply Power" chance="80">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801772" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000262" /><!-- Siege's Power -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Supply Cannonball" chance="100">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801772" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000258" min_count="10" /><!-- Kamar Siege Cannonball -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Supply Remedy" chance="100">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801772" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000133" min_count="3" /><!-- Kamar Herbal Remedy -->
+		</gd_items>
+	</gd_rule>
+	<!-- Fuel Barrel -->
+	<gd_rule rule_name="Barrel Power" chance="30">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801773" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000262" /><!-- Siege's Power -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Barrel Cannonball" chance="80">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801773" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000258" min_count="3" /><!-- Kamar Siege Cannonball -->
+		</gd_items>
+	</gd_rule>
+	<!-- Rack -->
+	<gd_rule rule_name="Rack" chance="100">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801777" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000134" min_count="3" /><!-- The Kamar Special -->
+		</gd_items>
+	</gd_rule>
+	<!-- Wine Glass -->
+	<gd_rule rule_name="Wine Glass" chance="100">
+		<gd_maps>
+			<gd_map map_id="301120000" /><!-- Kamar Battlefield -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="801778" />
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000135" min_count="3" /><!-- Kamar Concoction -->
+		</gd_items>
+	</gd_rule>
+</global_rules>

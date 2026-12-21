@@ -35,12 +35,8 @@ public class SimpleRootEffect extends EffectTemplate {
 			return;
 		if (super.calculate(effect, StatEnum.STAGGER_RESISTANCE, null) && effect.isSubEffect()) {
 			effect.setSubEffectType(SubEffectType.SIMPLE_MOVE_BACK);
-			final Creature effected = effect.getEffected();
-			byte heading = PositionUtil.getHeadingTowards(effect.getEffector(), effect.getEffected());
-			double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(heading));
-			float x1 = (float) (Math.cos(radian) * 0.7f);
-			float y1 = (float) (Math.sin(radian) * 0.7f);
-			Vector3f closestCollision = GeoService.getInstance().getClosestCollision(effected, effected.getX() + x1, effected.getY() + y1, effected.getZ());
+			float directionAngle = PositionUtil.convertHeadingToAngle(PositionUtil.getHeadingTowards(effect.getEffector(), effect.getEffected()));
+			Vector3f closestCollision = GeoService.getInstance().findMovementCollision(effect.getEffected(), directionAngle, 0.7f);
 			effect.setTargetLoc(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ());
 		}
 	}

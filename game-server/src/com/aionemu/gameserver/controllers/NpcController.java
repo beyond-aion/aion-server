@@ -84,11 +84,11 @@ public class NpcController extends CreatureController<Npc> {
 					if (getOwner().getTarget() == null)
 						getOwner().getAi().think(); // resume walking or reset heading
 				}, 750);
-			} else if (newTarget != null && !getOwner().equals(newTarget)) {
+			} else if (newTarget != null && !getOwner().equals(newTarget) && getOwner().canRotate()) {
 				getOwner().getPosition().setH(PositionUtil.getHeadingTowards(getOwner(), newTarget));
 			}
-			// broadcast NPC's current target and heading
-			PacketSendUtility.broadcastPacket(getOwner(), new SM_LOOKATOBJECT(getOwner()));
+			if (getOwner().canBroadcastTargetChange())
+				PacketSendUtility.broadcastPacket(getOwner(), new SM_LOOKATOBJECT(getOwner()));
 		}
 	}
 

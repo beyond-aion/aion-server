@@ -40,7 +40,6 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
 import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
-import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
 /**
  * <code>BoundingBox</code> defines an axis-aligned cube that defines a container for a group of vertices of a
@@ -133,36 +132,33 @@ public class BoundingBox extends BoundingVolume {
 		float minX = Float.POSITIVE_INFINITY, minY = Float.POSITIVE_INFINITY, minZ = Float.POSITIVE_INFINITY;
 		float maxX = Float.NEGATIVE_INFINITY, maxY = Float.NEGATIVE_INFINITY, maxZ = Float.NEGATIVE_INFINITY;
 
-		TempVars vars = TempVars.get();
-		Vector3f vect1 = vars.vect1;
 		for (int i = 0; i < points.limit();) {
-			vect1.x = points.get(i++);
-			vect1.y = points.get(i++);
-			vect1.z = points.get(i++);
-			if (vect1.x < minX)
-				minX = vect1.x;
-			if (vect1.x > maxX)
-				maxX = vect1.x;
+			float x = points.get(i++);
+			float y = points.get(i++);
+			float z = points.get(i++);
+			if (x < minX)
+				minX = x;
+			if (x > maxX)
+				maxX = x;
 
-			if (vect1.y < minY)
-				minY = vect1.y;
-			if (vect1.y > maxY)
-				maxY = vect1.y;
+			if (y < minY)
+				minY = y;
+			if (y > maxY)
+				maxY = y;
 
-			if (vect1.z < minZ)
-				minZ = vect1.z;
-			if (vect1.z > maxZ)
-				maxZ = vect1.z;
+			if (z < minZ)
+				minZ = z;
+			if (z > maxZ)
+				maxZ = z;
 		}
-		vars.release();
 
 		centerX = (minX + maxX) * 0.5f;
 		centerY = (minY + maxY) * 0.5f;
 		centerZ = (minZ + maxZ) * 0.5f;
 
-		xExtent = maxX - centerX;
-		yExtent = maxY - centerY;
-		zExtent = maxZ - centerZ;
+		xExtent = enclosingExtent(centerX, minX, maxX);
+		yExtent = enclosingExtent(centerY, minY, maxY);
+		zExtent = enclosingExtent(centerZ, minZ, maxZ);
 	}
 
 	/**
@@ -211,7 +207,7 @@ public class BoundingBox extends BoundingVolume {
 				high = boxCenterX + boxX;
 			}
 			centerX = (low + high) / 2;
-			xExtent = high - centerX;
+			xExtent = enclosingExtent(centerX, low, high);
 		}
 
 		if (yExtent == Float.POSITIVE_INFINITY || boxY == Float.POSITIVE_INFINITY) {
@@ -227,7 +223,7 @@ public class BoundingBox extends BoundingVolume {
 				high = boxCenterY + boxY;
 			}
 			centerY = (low + high) / 2;
-			yExtent = high - centerY;
+			yExtent = enclosingExtent(centerY, low, high);
 		}
 
 		if (zExtent == Float.POSITIVE_INFINITY || boxZ == Float.POSITIVE_INFINITY) {
@@ -243,7 +239,7 @@ public class BoundingBox extends BoundingVolume {
 				high = boxCenterZ + boxZ;
 			}
 			centerZ = (low + high) / 2;
-			zExtent = high - centerZ;
+			zExtent = enclosingExtent(centerZ, low, high);
 		}
 
 		return this;
@@ -313,6 +309,69 @@ public class BoundingBox extends BoundingVolume {
 	}
 
 	/**
+	 * Clips {@code ray} against this bounding box over {@code [0, ray.getLimit()]}.
+	 *
+	 * @return {@code tMin} in the high 32 bits and {@code tMax} in the low 32 bits (always {@code >= 0}), or {@code -1L} on miss.
+	 */
+	public long clipRay(Ray ray) {
+		float limit = ray.getLimit();
+		if (!(limit >= 0f))
+			return -1L;
+		float tMin = 0f;
+		float tMax = limit;
+
+		float ox = ray.origin.x, dx = ray.direction.x;
+		float minX = centerX - xExtent, maxX = centerX + xExtent;
+		if (dx == 0f) {
+			if (!(ox >= minX && ox <= maxX))
+				return -1L;
+		} else {
+			float t1 = dx > 0f ? (minX - ox) / dx : (maxX - ox) / dx;
+			float t2 = dx > 0f ? (maxX - ox) / dx : (minX - ox) / dx;
+			if (!(t1 <= tMax && t2 >= tMin))
+				return -1L;
+			if (t1 > tMin)
+				tMin = t1;
+			if (t2 < tMax)
+				tMax = t2;
+		}
+
+		float oy = ray.origin.y, dy = ray.direction.y;
+		float minY = centerY - yExtent, maxY = centerY + yExtent;
+		if (dy == 0f) {
+			if (!(oy >= minY && oy <= maxY))
+				return -1L;
+		} else {
+			float t1 = dy > 0f ? (minY - oy) / dy : (maxY - oy) / dy;
+			float t2 = dy > 0f ? (maxY - oy) / dy : (minY - oy) / dy;
+			if (!(t1 <= tMax && t2 >= tMin))
+				return -1L;
+			if (t1 > tMin)
+				tMin = t1;
+			if (t2 < tMax)
+				tMax = t2;
+		}
+
+		float oz = ray.origin.z, dz = ray.direction.z;
+		float minZ = centerZ - zExtent, maxZ = centerZ + zExtent;
+		if (dz == 0f) {
+			if (!(oz >= minZ && oz <= maxZ))
+				return -1L;
+		} else {
+			float t1 = dz > 0f ? (minZ - oz) / dz : (maxZ - oz) / dz;
+			float t2 = dz > 0f ? (maxZ - oz) / dz : (minZ - oz) / dz;
+			if (!(t1 <= tMax && t2 >= tMin))
+				return -1L;
+			if (t1 > tMin)
+				tMin = t1;
+			if (t2 < tMax)
+				tMax = t2;
+		}
+
+		return ((long) Float.floatToRawIntBits(tMin) << 32) | (Float.floatToRawIntBits(tMax) & 0xFFFFFFFFL);
+	}
+
+	/**
 	 * determines if this bounding box intersects with a given ray object. If an intersection has occurred, true is
 	 * returned, otherwise false is returned.
 	 * 
@@ -320,99 +379,86 @@ public class BoundingBox extends BoundingVolume {
 	 */
 	@Override
 	public boolean intersects(Ray ray) {
-		TempVars vars = TempVars.get();
-		Vector3f diff = vars.vect1.set(ray.origin.x - centerX, ray.origin.y - centerY, ray.origin.z - centerZ);
-
-		float[] fWdU = vars.fWdU;
-		float[] fAWdU = vars.fAWdU;
-		float[] fDdU = vars.fDdU;
-		float[] fADdU = vars.fADdU;
-		float[] fAWxDdU = vars.fAWxDdU;
-
-		fWdU[0] = ray.getDirection().dot(Vector3f.UNIT_X);
-		fAWdU[0] = Math.abs(fWdU[0]);
-		fDdU[0] = diff.dot(Vector3f.UNIT_X);
-		fADdU[0] = Math.abs(fDdU[0]);
-		if (fADdU[0] > xExtent && fDdU[0] * fWdU[0] >= 0.0) {
-			vars.release();
-			return false;
-		}
-
-		fWdU[1] = ray.getDirection().dot(Vector3f.UNIT_Y);
-		fAWdU[1] = Math.abs(fWdU[1]);
-		fDdU[1] = diff.dot(Vector3f.UNIT_Y);
-		fADdU[1] = Math.abs(fDdU[1]);
-		if (fADdU[1] > yExtent && fDdU[1] * fWdU[1] >= 0.0) {
-			vars.release();
-			return false;
-		}
-
-		fWdU[2] = ray.getDirection().dot(Vector3f.UNIT_Z);
-		fAWdU[2] = Math.abs(fWdU[2]);
-		fDdU[2] = diff.dot(Vector3f.UNIT_Z);
-		fADdU[2] = Math.abs(fDdU[2]);
-		if (fADdU[2] > zExtent && fDdU[2] * fWdU[2] >= 0.0) {
-			vars.release();
-			return false;
-		}
-
-		Vector3f wCrossD = ray.getDirection().cross(diff, vars.vect2);
-
-		fAWxDdU[0] = Math.abs(wCrossD.dot(Vector3f.UNIT_X));
-		float rhs = yExtent * fAWdU[2] + zExtent * fAWdU[1];
-		if (fAWxDdU[0] > rhs) {
-			vars.release();
-			return false;
-		}
-
-		fAWxDdU[1] = Math.abs(wCrossD.dot(Vector3f.UNIT_Y));
-		rhs = xExtent * fAWdU[2] + zExtent * fAWdU[0];
-		if (fAWxDdU[1] > rhs) {
-			vars.release();
-			return false;
-		}
-
-		fAWxDdU[2] = Math.abs(wCrossD.dot(Vector3f.UNIT_Z));
-		rhs = xExtent * fAWdU[1] + yExtent * fAWdU[0];
-		if (fAWxDdU[2] > rhs) {
-			vars.release();
-			return false;
-		}
-
-		vars.release();
-		return true;
+		return clipRay(ray) >= 0L;
 	}
 
-	/**
-	 * @see com.aionemu.gameserver.geoEngine.bounding.BoundingVolume#intersectsWhere(Ray)
-	 */
 	private int collideWithRay(Ray ray, CollisionResults results) {
-		TempVars vars = TempVars.get();
-		Vector3f diff = vars.vect1.set(ray.origin.x - centerX, ray.origin.y - centerY, ray.origin.z - centerZ);
-		Vector3f direction = vars.vect2.set(ray.direction);
+		float limit = ray.getLimit();
+		if (!(limit >= 0f))
+			return 0;
+		float tNear = Float.NEGATIVE_INFINITY;
+		float tFar = Float.POSITIVE_INFINITY;
 
-		float[] t = vars.fWdU; // use one of the TempVars arrays
-		t[0] = 0;
-		t[1] = ray.getLimit();
-		int collisions = 0;
+		float ox = ray.origin.x, dx = ray.direction.x;
+		float minX = centerX - xExtent, maxX = centerX + xExtent;
+		if (dx == 0f) {
+			if (!(ox >= minX && ox <= maxX))
+				return 0;
+		} else {
+			float t1 = dx > 0f ? (minX - ox) / dx : (maxX - ox) / dx;
+			float t2 = dx > 0f ? (maxX - ox) / dx : (minX - ox) / dx;
+			if (!(t1 <= tFar && t2 >= tNear))
+				return 0;
+			if (t1 > tNear)
+				tNear = t1;
+			if (t2 < tFar)
+				tFar = t2;
+		}
 
-		float saveT0 = t[0], saveT1 = t[1];
-		boolean notEntirelyClipped = clip(+direction.x, -diff.x - xExtent, t) && clip(-direction.x, +diff.x - xExtent, t)
-			&& clip(+direction.y, -diff.y - yExtent, t) && clip(-direction.y, +diff.y - yExtent, t) && clip(+direction.z, -diff.z - zExtent, t)
-			&& clip(-direction.z, +diff.z - zExtent, t);
+		float oy = ray.origin.y, dy = ray.direction.y;
+		float minY = centerY - yExtent, maxY = centerY + yExtent;
+		if (dy == 0f) {
+			if (!(oy >= minY && oy <= maxY))
+				return 0;
+		} else {
+			float t1 = dy > 0f ? (minY - oy) / dy : (maxY - oy) / dy;
+			float t2 = dy > 0f ? (maxY - oy) / dy : (minY - oy) / dy;
+			if (!(t1 <= tFar && t2 >= tNear))
+				return 0;
+			if (t1 > tNear)
+				tNear = t1;
+			if (t2 < tFar)
+				tFar = t2;
+		}
 
-		if (notEntirelyClipped && (t[0] != saveT0 || t[1] != saveT1)) {
-			Vector3f contactPoint1 = new Vector3f(ray.direction).multLocal(t[0]).addLocal(ray.origin);
-			results.addCollision(new CollisionResult(contactPoint1, t[0]));
-			collisions++;
-			if (t[1] > t[0]) {
-				Vector3f contactPoint2 = new Vector3f(ray.direction).multLocal(t[1]).addLocal(ray.origin);
-				results.addCollision(new CollisionResult(contactPoint2, t[1]));
-				collisions++;
+		float oz = ray.origin.z, dz = ray.direction.z;
+		float minZ = centerZ - zExtent, maxZ = centerZ + zExtent;
+		if (dz == 0f) {
+			if (!(oz >= minZ && oz <= maxZ))
+				return 0;
+		} else {
+			float t1 = dz > 0f ? (minZ - oz) / dz : (maxZ - oz) / dz;
+			float t2 = dz > 0f ? (maxZ - oz) / dz : (minZ - oz) / dz;
+			if (!(t1 <= tFar && t2 >= tNear))
+				return 0;
+			if (t1 > tNear)
+				tNear = t1;
+			if (t2 < tFar)
+				tFar = t2;
+		}
+
+		int hits = 0;
+		if (tNear >= 0f && tNear <= limit && Float.isFinite(tNear)) {
+			float d = tNear == 0f ? 0f : tNear;
+			if (!results.isClosestOnly() || results.size() == 0 || d < limit) {
+				results.addCollision(new CollisionResult(new Vector3f(ray.direction).multLocal(d).addLocal(ray.origin), d));
+				if (results.isClosestOnly() && d < limit)
+					ray.setLimit(d);
+				hits++;
+				if (results.isOnlyFirst() || results.isClosestOnly())
+					return 1;
 			}
 		}
-		vars.release();
-		return collisions;
+		if (tFar > tNear && tFar >= 0f && tFar <= limit && Float.isFinite(tFar)) {
+			float d = tFar == 0f ? 0f : tFar;
+			if (!results.isClosestOnly() || results.size() == 0 || d < limit) {
+				results.addCollision(new CollisionResult(new Vector3f(ray.direction).multLocal(d).addLocal(ray.origin), d));
+				if (results.isClosestOnly() && d < limit)
+					ray.setLimit(d);
+				hits++;
+			}
+		}
+		return hits;
 	}
 
 	@Override
@@ -435,72 +481,38 @@ public class BoundingBox extends BoundingVolume {
 
 	@Override
 	public float distanceToEdge(Vector3f point) {
-		// compute coordinates of point in box coordinate system
-		TempVars vars = TempVars.get();
-		Vector3f closest = vars.vect1.set(point.x - centerX, point.y - centerY, point.z - centerZ);
+		float cx = point.x - centerX;
+		float cy = point.y - centerY;
+		float cz = point.z - centerZ;
 
-		// project test point onto box
 		float sqrDistance = 0.0f;
 		float delta;
 
-		if (closest.x < -xExtent) {
-			delta = closest.x + xExtent;
+		if (cx < -xExtent) {
+			delta = cx + xExtent;
 			sqrDistance += delta * delta;
-		} else if (closest.x > xExtent) {
-			delta = closest.x - xExtent;
-			sqrDistance += delta * delta;
-		}
-
-		if (closest.y < -yExtent) {
-			delta = closest.y + yExtent;
-			sqrDistance += delta * delta;
-		} else if (closest.y > yExtent) {
-			delta = closest.y - yExtent;
+		} else if (cx > xExtent) {
+			delta = cx - xExtent;
 			sqrDistance += delta * delta;
 		}
 
-		if (closest.z < -zExtent) {
-			delta = closest.z + zExtent;
+		if (cy < -yExtent) {
+			delta = cy + yExtent;
 			sqrDistance += delta * delta;
-		} else if (closest.z > zExtent) {
-			delta = closest.z - zExtent;
+		} else if (cy > yExtent) {
+			delta = cy - yExtent;
 			sqrDistance += delta * delta;
 		}
 
-		vars.release();
+		if (cz < -zExtent) {
+			delta = cz + zExtent;
+			sqrDistance += delta * delta;
+		} else if (cz > zExtent) {
+			delta = cz - zExtent;
+			sqrDistance += delta * delta;
+		}
+
 		return (float) Math.sqrt(sqrDistance);
-	}
-
-	/**
-	 * <code>clip</code> determines if a line segment intersects the current test plane.
-	 * 
-	 * @param denom
-	 *          the denominator of the line segment.
-	 * @param numer
-	 *          the numerator of the line segment.
-	 * @param t
-	 *          test values of the plane.
-	 * @return true if the line segment intersects the plane, false otherwise.
-	 */
-	private boolean clip(float denom, float numer, float[] t) {
-		// Return value is 'true' if line segment intersects the current test
-		// plane. Otherwise 'false' is returned in which case the line segment
-		// is entirely clipped.
-		if (denom > 0.0f) {
-			if (numer > denom * t[1])
-				return false;
-			if (numer > denom * t[0])
-				t[0] = numer / denom;
-			return true;
-		} else if (denom < 0.0f) {
-			if (numer > denom * t[0])
-				return false;
-			if (numer > denom * t[1])
-				t[1] = numer / denom;
-			return true;
-		} else {
-			return numer <= 0.0;
-		}
 	}
 
 	/**
@@ -571,9 +583,18 @@ public class BoundingBox extends BoundingVolume {
 		centerX = (max.x + min.x) * 0.5f;
 		centerY = (max.y + min.y) * 0.5f;
 		centerZ = (max.z + min.z) * 0.5f;
-		xExtent = Math.abs(max.x - centerX);
-		yExtent = Math.abs(max.y - centerY);
-		zExtent = Math.abs(max.z - centerZ);
+		xExtent = enclosingExtent(centerX, min.x, max.x);
+		yExtent = enclosingExtent(centerY, min.y, max.y);
+		zExtent = enclosingExtent(centerZ, min.z, max.z);
+	}
+
+	private static float enclosingExtent(float center, float min, float max) {
+		float lo = Math.min(min, max);
+		float hi = Math.max(min, max);
+		float extent = Math.max(hi - center, center - lo);
+		if (center - extent > lo || center + extent < hi)
+			extent = Math.nextUp(extent);
+		return extent;
 	}
 
 	@Override
