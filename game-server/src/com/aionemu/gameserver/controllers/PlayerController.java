@@ -513,12 +513,15 @@ public class PlayerController extends CreatureController<Player> {
 			QuestEngine.getInstance().onAttack(new QuestEnv(target, getOwner(), 0));
 		}
 
-		if (!autoAttackValidator.isAllowed(getOwner(), target))
+		if (!skipChecks && !autoAttackValidator.isAllowed(getOwner(), target))
 			return;
 		enterCombat(true);
 
-		autoAttackValidator.checkAttackDelayFlag(getOwner(), attackDelayModified);
-		int hitTime = autoAttackValidator.validateHitTime(getOwner(), target, time, reportedAnimation);
+		int hitTime = time;
+		if (!skipChecks) {
+			autoAttackValidator.checkAttackDelayFlag(getOwner(), attackDelayModified);
+			hitTime = autoAttackValidator.validateHitTime(getOwner(), target, time, reportedAnimation);
+		}
 		// clients animate the attack from SM_ATTACK, so it must name the animation whose hit point the reported time belongs to
 		super.attackTarget(target, hitTime, null, AttackAnimation.getById(reportedAnimation), true);
 	}
