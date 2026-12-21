@@ -5,6 +5,7 @@ import com.aionemu.gameserver.dataholders.MotionData.AttackHitTimes;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.templates.item.WeaponStats;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -153,7 +154,8 @@ public class AutoAttackValidator {
 		double distance = PositionUtil.getDistance(player, target);
 		Item weapon = player.getEquipment().getMainHandWeapon();
 		// the client takes the projectile speed from the weapon it shows, so a weapon skin decides it
-		int ammoSpeed = weapon == null ? 0 : weapon.getItemSkinTemplate().getWeaponStats().getAmmoSpeed();
+		WeaponStats skinStats = weapon == null ? null : weapon.getItemSkinTemplate().getWeaponStats(); // null if the skin is not a weapon
+		int ammoSpeed = skinStats == null ? 0 : skinStats.getAmmoSpeed();
 		boolean hasFlightTerm = ammoSpeed != 0;
 		int flightMillis = hasFlightTerm ? PositionUtil.calculateFlightMillis(player, target, ammoSpeed) : 0;
 		int tolerance = attackSpeedChanged ? ATTACK_SPEED_CHANGE_TOLERANCE_MILLIS : ROUNDING_TOLERANCE_MILLIS;
