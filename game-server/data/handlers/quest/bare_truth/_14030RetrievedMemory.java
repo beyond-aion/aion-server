@@ -76,7 +76,6 @@ public class _14030RetrievedMemory extends AbyssCampaign {
 							}
 							break;
 						case SETPRO2:
-							TeleportService.teleportTo(player, 210060000, 2012.37f, 438.231f, 126.020f, (byte) 7, TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 1, 2); // 2
 						case SETPRO4:
 							if (var != 3)
