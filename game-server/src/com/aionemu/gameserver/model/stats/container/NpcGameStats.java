@@ -26,12 +26,12 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	/** Attack delay of an NPC whose attack speed is zero */
 	private static final int DEFAULT_ATTACK_DELAY_MILLIS = 2000;
 
-	private long lastAttackTime = 0;
+	private volatile long lastAttackTime = 0;
 	private long lastAttackedTime = 0;
-	private long firstAttackTime = 0;
+	private volatile long firstAttackTime = 0;
 	private Future<?> attackTask;
-	private long animationEndTime = 0;
-	private long nextSkillTime = 0;
+	private volatile long animationEndTime = 0;
+	private volatile long nextSkillTime = 0;
 	private long lastSkillTime = 0;
 	private int nextSkillDelay = 0;
 	private NpcSkillEntry lastSkill = null;
@@ -197,14 +197,14 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 	/**
 	 * Holds the next auto attack and the next skill with a cast time until the animation of the current action ends.
 	 */
-	public void setAnimationEndTime(long animationEndTime) {
+	public synchronized void setAnimationEndTime(long animationEndTime) {
 		this.animationEndTime = Math.max(this.animationEndTime, animationEndTime);
 	}
 
 	/**
 	 * Holds the next action until the animation of the skill that just ended is over, and the next skill at least for the attack delay.
 	 */
-	public void onSkillEnd(int recoveryMillis) {
+	public synchronized void onSkillEnd(int recoveryMillis) {
 		long now = System.currentTimeMillis();
 		setAnimationEndTime(now + recoveryMillis);
 		nextSkillTime = Math.max(nextSkillTime, now + Math.max(recoveryMillis, getAttackDelay()));
@@ -267,7 +267,7 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 		this.nextGeoZUpdate = nextGeoZUpdate;
 	}
 
-	public void resetFightStats() {
+	public synchronized void resetFightStats() {
 		lastAttackTime = 0;
 		lastAttackedTime = 0;
 		lastChangeTarget = 0;
