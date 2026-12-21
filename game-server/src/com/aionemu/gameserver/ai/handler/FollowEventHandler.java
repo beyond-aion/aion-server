@@ -8,6 +8,7 @@ import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
+import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
@@ -47,7 +48,8 @@ public class FollowEventHandler {
 		if (npcAI.setStateIfNot(AIState.IDLE)) {
 			npcAI.getOwner().setTarget(null);
 			npcAI.getOwner().getMoveController().abortMove();
-			AIActions.scheduleRespawn(npcAI);
+			if (!RespawnService.hasRespawnTask(npcAI.getOwner()))
+				AIActions.scheduleRespawn(npcAI);
 			AIActions.deleteOwner(npcAI);
 		}
 	}

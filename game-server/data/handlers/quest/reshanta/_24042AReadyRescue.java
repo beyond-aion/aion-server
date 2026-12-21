@@ -2,6 +2,7 @@ package quest.reshanta;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
@@ -9,6 +10,7 @@ import com.aionemu.gameserver.questEngine.handlers.QuestMovie;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * @author Artur, Majka
@@ -16,6 +18,9 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 public class _24042AReadyRescue extends AbstractQuestHandler {
 
 	private final static int[] npcs = { 278002, 278019, 278088, 253626 };
+	private final static int ESCORT_STEP = 4;
+	private final static int ROLLBACK_STEP = 3;
+	private final static int SUCCESS_MOVIE = 290;
 
 	public _24042AReadyRescue() {
 		super(24042);
@@ -29,6 +34,8 @@ public class _24042AReadyRescue extends AbstractQuestHandler {
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
 		}
 		qe.registerOnLogOut(questId);
+		qe.registerOnDie(questId);
+		qe.registerOnLogin(questId);
 		qe.registerAddOnReachTargetEvent(questId);
 		qe.registerAddOnLostTargetEvent(questId);
 	}
@@ -79,9 +86,8 @@ public class _24042AReadyRescue extends AbstractQuestHandler {
 				case 253626: // Captured Asmodian Prisoner
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
-							if (var == 3) {
+							if (var == 3)
 								return sendQuestDialog(env, 2034);
-							}
 							return false;
 						case SELECT4_1:
 							if (var != 3)
@@ -89,7 +95,24 @@ public class _24042AReadyRescue extends AbstractQuestHandler {
 							QuestMovie.playWithGroup(env, 294);
 							return sendQuestDialog(env, 2035);
 						case SETPRO4:
-							return defaultStartFollowEvent(env, (Npc) env.getVisibleObject(), 1295.0565f, 1499.0419f, 1571.1864f, 3, 4); // 4
+							if (var != 3)
+								return false;
+							Npc prisoner = (Npc) env.getVisibleObject();
+							closeDialogWindow(env);
+							if (!prisoner.getController().claimQuestOwner(player.getObjectId()))
+								return true;
+							prisoner.getController().disableTalk();
+							if (!defaultStartFollowEvent(env, prisoner, 1295.0565f, 1499.0419f, 1571.1864f, 0, 0)) {
+								prisoner.getController().enableTalk();
+								prisoner.getController().releaseQuestOwner(player.getObjectId());
+								return false;
+							}
+							qs.setQuestVarById(0, ESCORT_STEP);
+							updateQuestStatus(env);
+							PacketSendUtility.sendMessage(player, prisoner, 1100680);
+							startEscortTimer(env, prisoner, 15000, 30f, ESCORT_STEP, ROLLBACK_STEP, new int[] { 30000, 105000 },
+								new int[] { 1100686, 1100692 });
+							return true;
 					}
 					break;
 			}
@@ -97,8 +120,7 @@ public class _24042AReadyRescue extends AbstractQuestHandler {
 			if (targetId == 278019) { // Lakadi
 				if (env.getDialogActionId() == USE_OBJECT)
 					return sendQuestDialog(env, 10002);
-				else
-					return sendQuestEndDialog(env);
+				return sendQuestEndDialog(env);
 			}
 		}
 		return false;
@@ -106,25 +128,45 @@ public class _24042AReadyRescue extends AbstractQuestHandler {
 
 	@Override
 	public boolean onLogOutEvent(QuestEnv env) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var = qs.getQuestVarById(0);
-			if (var == 4) {
-				changeQuestStep(env, 4, 3);
-			}
-		}
-		return false;
+		return rollbackFollowProgress(env, ESCORT_STEP, ROLLBACK_STEP);
+	}
+
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
+		return rollbackFollowProgress(env, ESCORT_STEP, ROLLBACK_STEP);
+	}
+
+	@Override
+	public void onLoginEvent(QuestEnv env) {
+		rollbackFollowProgress(env, ESCORT_STEP, ROLLBACK_STEP);
 	}
 
 	@Override
 	public boolean onNpcReachTargetEvent(QuestEnv env) {
-		return defaultFollowEndEvent(env, 4, 4, true, 290); // reward
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != ESCORT_STEP)
+			return false;
+		if (env.getVisibleObject() instanceof Npc prisoner) {
+			if (prisoner.getController().getQuestOwnerId() != player.getObjectId())
+				return false;
+			prisoner.getController().cancelTask(TaskId.QUEST_ESCORT);
+		}
+		return shareFollowSuccess(env, ROLLBACK_STEP, ESCORT_STEP, SUCCESS_MOVIE);
 	}
 
 	@Override
 	public boolean onNpcLostTargetEvent(QuestEnv env) {
-		return defaultFollowEndEvent(env, 4, 3, false); // 3
+		Player player = env.getPlayer();
+		boolean prisonerDead = false;
+		if (env.getVisibleObject() instanceof Npc prisoner) {
+			prisoner.getController().cancelTask(TaskId.QUEST_ESCORT);
+			prisonerDead = prisoner.isDead();
+		}
+		boolean rolledBack = rollbackFollowProgress(env, ESCORT_STEP, ROLLBACK_STEP);
+		if (rolledBack && prisonerDead)
+			PacketSendUtility.sendMessage(player, (Npc) env.getVisibleObject(), 1100699);
+		return rolledBack;
 	}
 
 	@Override

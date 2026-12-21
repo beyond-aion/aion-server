@@ -3,6 +3,7 @@ package com.aionemu.gameserver.controllers;
 import java.lang.ref.WeakReference;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,6 +62,8 @@ public class NpcController extends CreatureController<Npc> {
 
 	private Set<Integer> handledQuests;
 	private WeakReference<Npc> questSummon;
+	private final AtomicInteger questOwner = new AtomicInteger();
+	private volatile boolean talkDisabled;
 
 	public boolean hasActiveQuestSummon() {
 		Npc summon = questSummon == null ? null : questSummon.get();
@@ -69,6 +72,31 @@ public class NpcController extends CreatureController<Npc> {
 
 	public void setQuestSummon(Npc summon) {
 		questSummon = new WeakReference<>(summon);
+	}
+
+	/** Escort NPCs belong to one player until the NPC respawns (wake-up clears the latch). */
+	public boolean claimQuestOwner(int playerObjectId) {
+		return questOwner.compareAndSet(0, playerObjectId);
+	}
+
+	public int getQuestOwnerId() {
+		return questOwner.get();
+	}
+
+	public boolean releaseQuestOwner(int playerObjectId) {
+		return questOwner.compareAndSet(playerObjectId, 0);
+	}
+
+	public boolean isTalkDisabled() {
+		return talkDisabled;
+	}
+
+	public void disableTalk() {
+		talkDisabled = true;
+	}
+
+	public void enableTalk() {
+		talkDisabled = false;
 	}
 
 	/** Team members and the killing hit can report the same encounter more than once per spawn. */
@@ -117,6 +145,8 @@ public class NpcController extends CreatureController<Npc> {
 	public void onBeforeSpawn() {
 		handledQuests = null;
 		questSummon = null;
+		questOwner.set(0);
+		talkDisabled = false;
 		super.onBeforeSpawn();
 		Npc owner = getOwner();
 
@@ -275,6 +305,8 @@ public class NpcController extends CreatureController<Npc> {
 
 	@Override
 	public void onDialogRequest(Player player) {
+		if (talkDisabled)
+			return;
 		// notify npc dialog request observer
 		if (!getOwner().getObjectTemplate().canInteract())
 			return;
@@ -291,7 +323,7 @@ public class NpcController extends CreatureController<Npc> {
 
 	@Override
 	public void onDialogSelect(int dialogActionId, int prevDialogId, Player player, int questId, int extendedRewardIndex) {
-		if (!PositionUtil.isInTalkRange(player, getOwner()))
+		if (talkDisabled || !PositionUtil.isInTalkRange(player, getOwner()))
 			return;
 		if (!getOwner().getAi().onDialogSelect(player, dialogActionId, questId, extendedRewardIndex)) {
 			DialogService.onDialogSelect(dialogActionId, player, getOwner(), questId, extendedRewardIndex);

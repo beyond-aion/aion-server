@@ -33,6 +33,7 @@ import com.aionemu.gameserver.questEngine.model.QuestActionType;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.questEngine.task.EscortNpcTimerTask;
 import com.aionemu.gameserver.questEngine.task.QuestTasks;
 import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
@@ -349,6 +350,49 @@ public abstract class AbstractQuestHandler {
 		// The killer can trigger party credit even without an active quest.
 		forParty(env, step, peer -> changeQuestStep(peer, step, nextStep, reward));
 		return true;
+	}
+
+	protected void startEscortTimer(QuestEnv env, Npc npc, int intervalMillis, float maxRange, int progressStep, int rollbackStep,
+		int[] warningElapsedMillis, int[] warningMessageIds) {
+		Player player = env.getPlayer();
+		if (player == null || npc == null)
+			return;
+		EscortNpcTimerTask task = new EscortNpcTimerTask(questId, player.getObjectId(), npc, intervalMillis, maxRange, progressStep, rollbackStep,
+			warningElapsedMillis, warningMessageIds);
+		npc.getController().addTask(TaskId.QUEST_ESCORT, ThreadPoolManager.getInstance().scheduleAtFixedRate(task, intervalMillis, intervalMillis));
+	}
+
+	/** Finishes the follow step and shares the success with party members within 50 m, including those still on the step before. */
+	protected boolean shareFollowSuccess(QuestEnv env, int fromStep, int nextStep, int movieId) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != nextStep)
+			return false;
+		forParty(env, state -> state.getQuestVarById(0) == fromStep || state.getQuestVarById(0) == nextStep, peer -> {
+			QuestState peerState = peer.getPlayer().getQuestStateList().getQuestState(questId);
+			if (peerState.getQuestVarById(0) == fromStep)
+				changeQuestStep(peer, fromStep, nextStep, true);
+			else
+				changeQuestStep(peer, nextStep, nextStep, true);
+			if (movieId != 0)
+				playQuestMovie(peer, movieId);
+		});
+		changeQuestStep(env, nextStep, nextStep, true);
+		if (movieId != 0)
+			playQuestMovie(env, movieId);
+		return true;
+	}
+
+	/** Rolls the follow step back without the generic give-up message, as the retail script just writes the previous step. */
+	protected boolean rollbackFollowProgress(QuestEnv env, int step, int rollbackStep) {
+		Player player = env.getPlayer();
+		QuestState qs = player == null ? null : player.getQuestStateList().getQuestState(questId);
+		if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == step) {
+			qs.setQuestVarById(0, rollbackStep);
+			updateQuestStatus(env);
+			return true;
+		}
+		return false;
 	}
 
 	public boolean changeQuestStep(QuestEnv env, int oldStep, int newStep) {

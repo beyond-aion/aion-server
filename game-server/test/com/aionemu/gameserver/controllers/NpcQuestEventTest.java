@@ -17,4 +17,27 @@ class NpcQuestEventTest {
 		assertTrue(boss.claimQuestEvent(2099));
 		assertTrue(new NpcController().claimQuestEvent(24030));
 	}
+
+	@Test
+	void escortOwnerLatchAndTalkFlagArePerNpc() {
+		var controller = new NpcController();
+		assertTrue(controller.claimQuestOwner(42));
+		assertFalse(controller.claimQuestOwner(43));
+		assertEquals(42, controller.getQuestOwnerId());
+		assertFalse(controller.releaseQuestOwner(43));
+		assertTrue(controller.releaseQuestOwner(42));
+		assertTrue(controller.claimQuestOwner(43));
+		controller.disableTalk();
+		assertTrue(controller.isTalkDisabled());
+		controller.enableTalk();
+		assertFalse(controller.isTalkDisabled());
+	}
+
+	@Test
+	void concurrentEscortOwnerClaimsHaveOneWinner() {
+		var controller = new NpcController();
+		long winners = IntStream.range(1, 33).parallel().filter(controller::claimQuestOwner).count();
+		assertEquals(1, winners);
+		assertFalse(controller.claimQuestOwner(99));
+	}
 }
