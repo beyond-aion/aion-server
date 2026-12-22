@@ -55,10 +55,10 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1352);
 						case SETPRO2:
-							if (player.getInventory().getItemCountByItemId(182201729) < 1) {
+							if (player.getInventory().getItemCountByItemId(182201730) < 1) {
 								return sendQuestDialog(env, 1353);
 							} else {
-								player.getInventory().decreaseByItemId(182201729, 1);
+								player.getInventory().decreaseByItemId(182201730, 1);
 								qs.setQuestVar(2);
 								qs.setStatus(QuestStatus.REWARD);
 								qs.chooseReward(0);
@@ -72,10 +72,10 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1438);
 						case SETPRO2:
-							if (player.getInventory().getItemCountByItemId(182201729) < 1) {
+							if (player.getInventory().getItemCountByItemId(182201730) < 1) {
 								return sendQuestDialog(env, 1439);
 							} else {
-								player.getInventory().decreaseByItemId(182201729, 1);
+								player.getInventory().decreaseByItemId(182201730, 1);
 								qs.setQuestVar(3);
 								qs.setStatus(QuestStatus.REWARD);
 								qs.chooseReward(1);
@@ -105,8 +105,11 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 		if (id != 182201729)
 			return HandlerResult.UNKNOWN;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 0)
 			return HandlerResult.UNKNOWN;
+		// the diary counts as read once it was opened, both NPCs only take the read one
+		removeQuestItem(env, 182201729, 1);
+		giveQuestItem(env, 182201730, 1);
 		changeQuestStep(env, 0, 1);
 
 		return HandlerResult.SUCCESS;

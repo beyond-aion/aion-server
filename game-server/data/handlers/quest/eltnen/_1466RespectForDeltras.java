@@ -39,11 +39,12 @@ public class _1466RespectForDeltras extends AbstractQuestHandler {
 		if (!player.isInsideZone("EXECUTION_GROUND_OF_DELTRAS_220020000"))
 			return HandlerResult.UNKNOWN;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START)
 			return HandlerResult.UNKNOWN;
 		player.getInventory().decreaseByObjectId(itemObjId, 1);
 		qs.setStatus(QuestStatus.REWARD);
 		updateQuestStatus(env);
+		playQuestMovie(env, 88);
 		return HandlerResult.SUCCESS;
 	}
 
@@ -61,16 +62,10 @@ public class _1466RespectForDeltras extends AbstractQuestHandler {
 				return sendQuestStartDialog(env, 182201385, 1);
 			}
 		} else if (targetId == 203903) {
-			if (qs != null) {
-				if (env.getDialogActionId() == QUEST_SELECT && qs.getStatus() == QuestStatus.START)
-					return sendQuestDialog(env, 2375);
-				else if (env.getDialogActionId() == SELECT_QUEST_REWARD && qs.getStatus() != QuestStatus.COMPLETE) {
-					qs.setQuestVar(2);
-					qs.setStatus(QuestStatus.REWARD);
-					updateQuestStatus(env);
-					return sendQuestEndDialog(env);
-				} else
-					return sendQuestEndDialog(env);
+			if (qs != null && qs.getStatus() == QuestStatus.REWARD) {
+				if (env.getDialogActionId() == USE_OBJECT)
+					return sendQuestDialog(env, 10002);
+				return sendQuestEndDialog(env);
 			}
 		}
 		return false;

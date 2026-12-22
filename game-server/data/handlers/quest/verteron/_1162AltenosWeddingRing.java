@@ -89,17 +89,13 @@ public class _1162AltenosWeddingRing extends AbstractQuestHandler {
 					return false;
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 203093) {
-				if (env.getDialogActionId() == SELECT_QUEST_REWARD)
-					return sendQuestDialog(env, 6);
-				else
-					return sendQuestEndDialog(env);
-			} else if (targetId == 203095) {
-				if (env.getDialogActionId() == SELECT_QUEST_REWARD)
-					return sendQuestDialog(env, 5);
-				else
-					return sendQuestEndDialog(env);
-			}
+			if (targetId != 203093 && targetId != 203095)
+				return false;
+			int group = targetId == 203093 ? 1 : 0;
+			if (qs.getRewardGroup() == null)
+				qs.chooseReward(group); // older saves did not record who got the ring
+			if (qs.getRewardGroup() == group)
+				return sendQuestEndDialog(env);
 		}
 		return false;
 	}

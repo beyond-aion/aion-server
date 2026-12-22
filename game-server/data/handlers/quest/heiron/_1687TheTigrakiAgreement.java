@@ -48,27 +48,29 @@ public class _1687TheTigrakiAgreement extends AbstractQuestHandler {
 			if (targetId == 204601) { // Brosia
 				switch (env.getDialogActionId()) {
 					case QUEST_SELECT:
-						return sendQuestDialog(env, 1011);
+						return sendQuestDialog(env, var == 0 ? 1011 : 1352);
 					case CHECK_USER_HAS_QUEST_ITEM:
-						long collect1 = player.getInventory().getItemCountByItemId(186000035);
-						long collect2 = player.getInventory().getItemCountByItemId(186000036);
-						if (collect1 >= 2 && collect2 >= 5) {
-							removeQuestItem(env, 186000035, 2);
-							removeQuestItem(env, 186000036, 5);
-							return sendQuestDialog(env, 1352); // choose your reward
-						} else
-							return sendQuestDialog(env, 1097);
+						return checkQuestItems(env, 0, 1, false, 1352, 1097);
 					case FINISH_DIALOG:
 						return defaultCloseDialog(env, var, var);
 					case SETPRO10:
+						if (var != 1)
+							return false;
 						qs.chooseReward(0);
-						return defaultCloseDialog(env, var, var, true, true); // reward 1
+						changeQuestStep(env, 1, 1, true);
+						return sendQuestDialog(env, 5); // reward 1
 					case SETPRO20:
+						if (var != 1)
+							return false;
 						qs.chooseReward(1);
-						return defaultCloseDialog(env, var, var, true, true); // reward 2
+						changeQuestStep(env, 1, 1, true);
+						return sendQuestDialog(env, 6); // reward 2
 					case SETPRO30:
+						if (var != 1)
+							return false;
 						qs.chooseReward(2);
-						return defaultCloseDialog(env, var, var, true, true); // reward 3
+						changeQuestStep(env, 1, 1, true);
+						return sendQuestDialog(env, 7); // reward 3
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
