@@ -3,6 +3,7 @@ package com.aionemu.gameserver.questEngine.handlers;
 import static com.aionemu.gameserver.model.DialogAction.*;
 import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
+import java.time.Duration;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -194,6 +195,10 @@ public abstract class AbstractQuestHandler {
 	 * Runs once per login before the journal is sent. Map changes only trigger onEnterWorldEvent.
 	 */
 	public void onLoginEvent(QuestEnv env) {
+	}
+
+	/** Called after the quest was taken out of the player's journal without being completed. */
+	public void onAbandonEvent(QuestEnv env) {
 	}
 
 	public boolean onLogOutEvent(QuestEnv env) {
@@ -409,7 +414,7 @@ public abstract class AbstractQuestHandler {
 		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
 		if (qs != null && (varNum == -1 ? qs.getQuestVars().getQuestVars() == step : qs.getQuestVarById(varNum) == step)) {
 			if (nextStep != step) { // quest can be rolled back if nextStep < step
-				if (step > nextStep && qs.getStatus() == QuestStatus.START)
+				if (step > nextStep && !reward && qs.getStatus() == QuestStatus.START)
 					PacketSendUtility.sendPacket(env.getPlayer(),
 						SM_SYSTEM_MESSAGE.STR_QUEST_SYSTEMMSG_GIVEUP(DataManager.QUEST_DATA.getQuestById(questId).getL10n()));
 				if (varNum == -1)
@@ -1344,9 +1349,14 @@ public abstract class AbstractQuestHandler {
 	}
 
 	public static VisibleObject spawnTemporarily(int templateId, WorldMapInstance worldMapInstance, float x, float y, float z, byte heading, int timeInMin) {
+		return spawnTemporarily(templateId, worldMapInstance, x, y, z, heading, Duration.ofMinutes(timeInMin));
+	}
+
+	public static VisibleObject spawnTemporarily(int templateId, WorldMapInstance worldMapInstance, float x, float y, float z, byte heading,
+		Duration lifetime) {
 		VisibleObject object = spawn(templateId, worldMapInstance, x, y, z, heading);
-		if (object != null && timeInMin > 0)
-			ThreadPoolManager.getInstance().schedule(() -> object.getController().deleteIfAliveOrCancelRespawn(), 60000 * timeInMin);
+		if (object != null && lifetime.isPositive())
+			ThreadPoolManager.getInstance().schedule(() -> object.getController().deleteIfAliveOrCancelRespawn(), lifetime.toMillis());
 		return object;
 	}
 }

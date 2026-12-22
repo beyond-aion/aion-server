@@ -325,6 +325,16 @@ public class QuestEngine implements GameEngine {
 		}
 	}
 
+	public void onAbandon(Player player, int questId) {
+		try {
+			AbstractQuestHandler handler = getQuestHandlerByQuestId(questId);
+			if (handler != null)
+				handler.onAbandonEvent(new QuestEnv(null, player, questId));
+		} catch (Exception ex) {
+			log.error("Exception in onAbandon for quest {}", questId, ex);
+		}
+	}
+
 	public void onLogOut(QuestEnv env) {
 		try {
 			for (int questId : questOnLogOut) {

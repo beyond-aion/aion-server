@@ -957,6 +957,7 @@ public final class QuestService {
 
 		questTimerEnd(new QuestEnv(null, player, questId));
 		player.getController().getQuestTimers().cancelInvisible(questId);
+		QuestEngine.getInstance().onAbandon(player, questId);
 
 		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.abandon(qs.getQuestId(), reason));
 		if (player.isSpawned())

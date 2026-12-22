@@ -146,6 +146,12 @@ public class _3200PriceOfGoodwill extends AbstractQuestHandler {
 	}
 
 	@Override
+	public void onAbandonEvent(QuestEnv env) {
+		if (env.getPlayer().getWorldId() == WorldMapType.STEEL_RAKE.getId())
+			InstanceService.moveToExitPoint(env.getPlayer());
+	}
+
+	@Override
 	public boolean onEnterWorldEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
