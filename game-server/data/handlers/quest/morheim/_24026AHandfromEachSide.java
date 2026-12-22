@@ -82,7 +82,7 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 						case SETPRO1:
 							if (var != 0)
 								return false;
-							TeleportService.teleportTo(player, 220020000, 2792, 480, 266.25f, (byte) 40, TeleportAnimation.FADE_OUT_BEAM);
+							TeleportService.teleportTo(player, 220020000, 2792, 480, 266.25f, (byte) 25, TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 0, 1);
 					}
 					break;
@@ -95,7 +95,7 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 						case SETPRO2:
 							if (var != 1)
 								return false;
-							TeleportService.teleportTo(player, 220020000, 3024, 867, 363.125f, (byte) 12, TeleportAnimation.FADE_OUT_BEAM);
+							TeleportService.teleportTo(player, 220020000, 3024, 867, 363.125f, (byte) 5, TeleportAnimation.FADE_OUT_BEAM);
 							return defaultCloseDialog(env, 1, 2);
 					}
 					break;
@@ -118,7 +118,7 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 							if (var == 4) {
 								qs.setRewardGroup(0); // set default reward group to suppress warnings (both possible reward groups are identical)
 								defaultCloseDialog(env, 4, 4, true, false); // reward
-								TeleportService.teleportTo(player, 220020000, 246, 2401, 452.71896f, (byte) 73, TeleportAnimation.FADE_OUT_BEAM);
+								TeleportService.teleportTo(player, 220020000, 246, 2401, 452.71896f, (byte) 46, TeleportAnimation.FADE_OUT_BEAM);
 								return true;
 							}
 					}

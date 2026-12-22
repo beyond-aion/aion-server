@@ -65,7 +65,7 @@ public class _2009ACeremonyinPandaemonium extends AbstractQuestHandler {
 						if (var <= 1) {
 							qs.setQuestVar(1);
 							updateQuestStatus(env);
-							TeleportService.teleportTo(player, 120010000, 1658, 1400, 194.66542f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
+							TeleportService.teleportTo(player, 120010000, 1658, 1400, 194.66542f, (byte) 15, TeleportAnimation.FADE_OUT_BEAM);
 							return closeDialogWindow(env);
 						}
 				}

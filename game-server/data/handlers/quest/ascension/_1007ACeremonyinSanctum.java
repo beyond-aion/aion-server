@@ -59,7 +59,7 @@ public class _1007ACeremonyinSanctum extends AbstractQuestHandler {
 							if (var <= 1) {
 								qs.setQuestVar(1);
 								updateQuestStatus(env);
-								TeleportService.teleportTo(player, 110010000, 1312, 1512, 568.107f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
+								TeleportService.teleportTo(player, 110010000, 1312, 1512, 568.107f, (byte) 119, TeleportAnimation.FADE_OUT_BEAM);
 								return closeDialogWindow(env);
 							}
 					}
