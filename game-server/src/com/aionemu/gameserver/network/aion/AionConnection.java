@@ -174,12 +174,13 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 	protected final void writePacket(AionServerPacket packet, ByteBuf buffer) {
 		if (packet.getClass() != SM_MESSAGE.class && canReceivePacketInfoInChat()) // sent after this packet, it's being written right now
 			getChannel().eventLoop().execute(() -> sendPacketInfo(packet));
+		if (!CommonsConfig.RUNNABLESTATS_ENABLE) {
+			packet.write(this, buffer);
+			return;
+		}
 		long begin = System.nanoTime();
 		packet.write(this, buffer);
-		if (CommonsConfig.RUNNABLESTATS_ENABLE) {
-			long duration = System.nanoTime() - begin;
-			RunnableStatsManager.handleStats(packet.getClass(), "runImpl()", duration);
-		}
+		RunnableStatsManager.handleStats(packet.getClass(), "runImpl()", System.nanoTime() - begin);
 	}
 
 	private boolean canReceivePacketInfoInChat() {
