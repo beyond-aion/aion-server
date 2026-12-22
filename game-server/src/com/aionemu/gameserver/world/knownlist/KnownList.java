@@ -59,14 +59,14 @@ public class KnownList {
 	 * Checks if owner knows the object.
 	 */
 	public boolean knows(VisibleObject object) {
-		return knownObjects.containsKey(object.getObjectId());
+		return knownObjects.containsKey(object.getObjectIdKey());
 	}
 
 	/**
 	 * Checks if owner sees the object.
 	 */
 	public boolean sees(VisibleObject object) {
-		KnownObject knownObject = knownObjects.get(object.getObjectId());
+		KnownObject knownObject = knownObjects.get(object.getObjectIdKey());
 		return knownObject != null && knownObject.isVisible();
 	}
 
@@ -74,7 +74,7 @@ public class KnownList {
 		if (!isAwareOf(object))
 			return false;
 		KnownObject knownObject = new KnownObject(object);
-		if (knownObjects.putIfAbsent(object.getObjectId(), knownObject) != null)
+		if (knownObjects.putIfAbsent(object.getObjectIdKey(), knownObject) != null)
 			return false;
 		updateVisibility(knownObject);
 		return true;
@@ -84,7 +84,7 @@ public class KnownList {
 	 * Updates the object's cached visibility state in this list, depending on the current see state of the owner.
 	 */
 	public void updateVisibleObject(VisibleObject object) {
-		KnownObject knownObject = knownObjects.get(object.getObjectId());
+		KnownObject knownObject = knownObjects.get(object.getObjectIdKey());
 		if (knownObject != null)
 			updateVisibility(knownObject);
 	}
@@ -103,7 +103,7 @@ public class KnownList {
 
 	private void updatePetVisibility(KnownObject knownObject) {
 		if (knownObject.get() instanceof Player player && player.getPet() instanceof Pet pet) {
-			KnownObject petKnownObject = knownObjects.get(pet.getObjectId());
+			KnownObject petKnownObject = knownObjects.get(pet.getObjectIdKey());
 			if (petKnownObject != null)
 				updateVisibility(petKnownObject);
 		}
@@ -116,7 +116,7 @@ public class KnownList {
 	 *          - the disappear animation others will see
 	 */
 	private void del(VisibleObject object, ObjectDeleteAnimation animation) {
-		KnownObject knownObject = knownObjects.remove(object.getObjectId());
+		KnownObject knownObject = knownObjects.remove(object.getObjectIdKey());
 		if (knownObject != null) {
 			if (knownObject.updateVisible(false))
 				notifyNotSee(object, animation);
