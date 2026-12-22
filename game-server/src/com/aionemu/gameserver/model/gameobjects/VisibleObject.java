@@ -21,11 +21,6 @@ public abstract class VisibleObject extends AionObject {
 	private final VisibleObjectTemplate objectTemplate;
 
 	/**
-	 * The object ID as a map key. KnownLists look up every object in range whenever somebody moves, so they shouldn't create it each time.
-	 */
-	private final Integer objectIdKey;
-
-	/**
 	 * Position of object in the world.
 	 */
 	protected WorldPosition position;
@@ -58,15 +53,10 @@ public abstract class VisibleObject extends AionObject {
 	public VisibleObject(int objId, VisibleObjectController<? extends VisibleObject> controller, SpawnTemplate spawnTemplate,
 		VisibleObjectTemplate objectTemplate, WorldPosition position) {
 		super(objId);
-		this.objectIdKey = objId;
 		this.controller = controller;
 		this.position = position;
 		this.spawnTemplate = spawnTemplate;
 		this.objectTemplate = objectTemplate;
-	}
-
-	public final Integer getObjectIdKey() {
-		return objectIdKey;
 	}
 
 	public boolean isAutoReleaseObjectId() {
