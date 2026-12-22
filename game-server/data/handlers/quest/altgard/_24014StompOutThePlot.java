@@ -3,13 +3,11 @@ package quest.altgard;
 import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * @author Artur, Ritsu, Majka
@@ -27,6 +25,7 @@ public class _24014StompOutThePlot extends AbstractQuestHandler {
 		qe.registerQuestNpc(203665).addOnTalkEvent(questId);
 		qe.registerQuestNpc(203668).addOnTalkEvent(questId);
 		qe.registerQuestNpc(210562).addOnKillEvent(questId);
+		qe.registerQuestNpc(210563).addOnKillEvent(questId);
 		qe.registerQuestNpc(216914).addOnKillEvent(questId);
 	}
 
@@ -62,14 +61,7 @@ public class _24014StompOutThePlot extends AbstractQuestHandler {
 								return sendQuestDialog(env, 2716);
 							break;
 						case SETPRO2:
-						case SETPRO3:
-							if (var == 1 || var == 5) {
-								qs.setQuestVarById(0, var + 1);
-								updateQuestStatus(env);
-								PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-								return true;
-							}
-							return false;
+							return defaultCloseDialog(env, 1, 2);
 						case CHECK_USER_HAS_QUEST_ITEM:
 							if (var == 5) {
 								if (QuestService.collectItemCheck(env, true)) {
@@ -98,7 +90,7 @@ public class _24014StompOutThePlot extends AbstractQuestHandler {
 		int var = qs.getQuestVarById(0);
 		int targetId = env.getTargetId();
 
-		if ((targetId == 210562 || targetId == 216914) && var >= 2 && var < 5) {
+		if ((targetId == 210562 || targetId == 210563 || targetId == 216914) && var >= 2 && var < 5) {
 			qs.setQuestVarById(0, var + 1);
 			updateQuestStatus(env);
 			return true;
