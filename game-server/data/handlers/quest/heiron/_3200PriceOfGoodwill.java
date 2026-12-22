@@ -7,13 +7,16 @@ import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
+import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -37,6 +40,7 @@ public class _3200PriceOfGoodwill extends AbstractQuestHandler {
 	public void register() {
 		qe.registerQuestNpc(204658).addOnQuestStart(questId); // Roikinerk
 		qe.registerQuestItem(182209082, questId);// Teleport Scroll
+		qe.registerOnEnterWorld(questId);
 		for (int npc_id : npc_ids)
 			qe.registerQuestNpc(npc_id).addOnTalkEvent(questId);
 	}
@@ -136,7 +140,19 @@ public class _3200PriceOfGoodwill extends AbstractQuestHandler {
 		removeQuestItem(env, 182209082, 1);
 		qs.setQuestVar(3);
 		updateQuestStatus(env);
+		SkillEngine.getInstance().applyEffectDirectly(18600, player, player); // Haorunerk's Protection
 		TeleportService.teleportTo(player, 400010000, 3338, 2441, 2763.7334f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
 		return HandlerResult.SUCCESS;
+	}
+
+	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || player.getWorldId() == WorldMapType.STEEL_RAKE.getId())
+			return false;
+		// only the teleport scroll leads out of the ship with the quest going on
+		int var = qs.getQuestVarById(0);
+		return (var == 1 || var == 2) && QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 	}
 }

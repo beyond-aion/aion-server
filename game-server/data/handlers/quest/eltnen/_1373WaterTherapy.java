@@ -28,6 +28,7 @@ public class _1373WaterTherapy extends AbstractQuestHandler {
 		qe.registerQuestNpc(203949).addOnTalkEvent(questId);
 		qe.registerQuestItem(182201372, questId);
 		qe.registerOnQuestTimerEnd(questId);
+		qe.registerOnEnterWorld(questId);
 	}
 
 	@Override
@@ -63,10 +64,11 @@ public class _1373WaterTherapy extends AbstractQuestHandler {
 						if (dialogActionId == QUEST_SELECT)
 							return sendQuestDialog(env, 2375);
 						else if (dialogActionId == CHECK_USER_HAS_QUEST_ITEM) {
-							if (player.getInventory().getItemCountByItemId(182201373) == 1) {
-								QuestService.questTimerEnd(env);
-								return checkQuestItems(env, 2, 3, true, 5, 2716);
-							}
+							QuestService.questTimerEnd(env);
+							checkQuestItems(env, 2, 2, true, 5, 2716);
+							if (qs.getStatus() == QuestStatus.START)
+								QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
+							return true;
 						} else
 							return sendQuestEndDialog(env);
 					}
@@ -88,5 +90,16 @@ public class _1373WaterTherapy extends AbstractQuestHandler {
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		// the timer doesn't survive a logout, without this the time limit could be avoided by logging in again
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 2
+			|| player.getController().getQuestTimers().isRunning(questId))
+			return false;
+		return QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 	}
 }

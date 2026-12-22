@@ -25,6 +25,7 @@ public class _1146DelicateMandrake extends AbstractQuestHandler {
 		qe.registerQuestNpc(203123).addOnTalkEvent(questId);
 		qe.registerQuestNpc(203139).addOnTalkEvent(questId);
 		qe.registerOnQuestTimerEnd(questId);
+		qe.registerOnEnterWorld(questId);
 	}
 
 	@Override
@@ -86,5 +87,15 @@ public class _1146DelicateMandrake extends AbstractQuestHandler {
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		// the timer doesn't survive a logout, without this the time limit could be avoided by logging in again
+		if (qs == null || qs.getStatus() != QuestStatus.START || player.getController().getQuestTimers().isRunning(questId))
+			return false;
+		return QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 	}
 }
