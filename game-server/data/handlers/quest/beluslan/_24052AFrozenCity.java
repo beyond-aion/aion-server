@@ -1,7 +1,6 @@
 package quest.beluslan;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -10,6 +9,7 @@ import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.services.QuestService;
 
 /**
  * @author Ritsu, Majka
@@ -28,6 +28,9 @@ public class _24052AFrozenCity extends AbstractQuestHandler {
 		qe.registerQuestItem(182215380, questId);
 		qe.registerOnQuestCompleted(questId);
 		qe.registerOnLevelChanged(questId);
+		qe.registerOnLogin(questId);
+		qe.registerOnQuestTimerEnd(questId);
+		qe.registerQuestNpc(233864).addOnKillEvent(questId);
 		for (int npc_id : npc_ids)
 			qe.registerQuestNpc(npc_id).addOnTalkEvent(questId);
 	}
@@ -74,13 +77,16 @@ public class _24052AFrozenCity extends AbstractQuestHandler {
 					playQuestMovie(env, 242);
 					break;
 				case SELECT1_2:
-					if (var == 0) {
-						giveQuestItem(env, 182215378, 1);
-						return sendQuestDialog(env, 1097);
-					}
-					return false;
+					return var == 0 && sendQuestDialog(env, 1097);
 				case SETPRO1:
-					return defaultCloseDialog(env, 0, 1); // 1
+					if (var != 0)
+						return false;
+					giveQuestItem(env, 182215378, 1);
+					giveQuestItem(env, 182215379, 1);
+					giveQuestItem(env, 182215380, 1);
+					qs.setTemporaryQuestVar(1);
+					updateQuestStatus(env);
+					return closeDialogWindow(env);
 			}
 		}
 		return false;
@@ -88,33 +94,63 @@ public class _24052AFrozenCity extends AbstractQuestHandler {
 
 	@Override
 	public HandlerResult onItemUseEvent(final QuestEnv env, Item item) {
-		final Player player = env.getPlayer();
-		final int id = item.getItemTemplate().getTemplateId();
-
-		final QuestState qs = player.getQuestStateList().getQuestState(questId);
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return HandlerResult.UNKNOWN;
 		if (!player.isInsideItemUseZone("DF3_ITEMUSEAREA_Q2056"))
 			return HandlerResult.FAILED;
 
-		if (id != 182215378 && qs.getQuestVarById(0) == 1 || id != 182215379 && qs.getQuestVarById(0) == 2
-			|| id != 182215380 && qs.getQuestVarById(0) == 3)
-			return HandlerResult.UNKNOWN;
+		int var = qs.getQuestVarById(0);
+		int movieId;
+		if (item.getItemId() == 182215378 && var == 1)
+			movieId = 243;
+		else if (item.getItemId() == 182215379 && var == 2)
+			movieId = 244;
+		else if (item.getItemId() == 182215380 && var == 3 && QuestService.questTimerStart(env, 300))
+			movieId = 245;
+		else
+			return HandlerResult.FAILED;
 
-		if (qs.getQuestVarById(0) == 1) {
-			playQuestMovie(env, 243);
-			removeQuestItem(env, id, 1);
-			changeQuestStep(env, 1, 2); // 2
-			giveQuestItem(env, 182215379, 1);
-		} else if (qs.getQuestVarById(0) == 2) {
-			playQuestMovie(env, 244);
-			removeQuestItem(env, id, 1);
-			changeQuestStep(env, 2, 3); // 3
-			giveQuestItem(env, 182215380, 1);
-		} else if (qs.getQuestVarById(0) == 3 && qs.getStatus() != QuestStatus.COMPLETE) {
-			removeQuestItem(env, id, 1);
-			playQuestMovie(env, 245);
-			qs.setQuestVar(4);
-			changeQuestStep(env, 4, 4, true); // reward
-		}
+		removeQuestItem(env, item.getItemId(), 1);
+		playQuestMovie(env, movieId);
+		qs.setTemporaryQuestVar(var + 1);
+		updateQuestStatus(env);
+		if (var == 3)
+			spawnNearby(233864, player, 5);
 		return HandlerResult.SUCCESS;
+	}
+
+	@Override
+	public boolean onKillEvent(QuestEnv env) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 4)
+			finishFight(env);
+		forParty(env, 4, this::finishFight);
+		return true;
+	}
+
+	private void finishFight(QuestEnv env) {
+		QuestService.questTimerEnd(env);
+		changeQuestStep(env, 4, 4, true);
+	}
+
+	@Override
+	public boolean onQuestTimerEndEvent(QuestEnv env) {
+		return resetProgress(env);
+	}
+
+	@Override
+	public void onLoginEvent(QuestEnv env) {
+		resetProgress(env); // older saves can hold a step in between, but the essences for it are no longer handed out one by one
+	}
+
+	private boolean resetProgress(QuestEnv env) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) == 0)
+			return false;
+		qs.setQuestVar(0);
+		updateQuestStatus(env);
+		return true;
 	}
 }
