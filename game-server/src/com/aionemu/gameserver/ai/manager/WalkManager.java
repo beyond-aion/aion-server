@@ -189,7 +189,7 @@ public class WalkManager {
 				float nextX = Rnd.nextFloat(diameter) - randomWalkRange + owner.getSpawn().getX();
 				float nextY = Rnd.nextFloat(diameter) - randomWalkRange + owner.getSpawn().getY();
 				if (GeoDataConfig.MODE == Mode.ON) {
-					Vector3f loc = GeoService.getInstance().getClosestCollision(owner, nextX, nextY, owner.getZ(), true, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
+					Vector3f loc = GeoService.getInstance().findMovementCollision(owner, nextX, nextY, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
 					owner.getMoveController().moveToPoint(loc.x, loc.y, loc.z);
 				} else {
 					owner.getMoveController().moveToPoint(nextX, nextY, owner.getZ());

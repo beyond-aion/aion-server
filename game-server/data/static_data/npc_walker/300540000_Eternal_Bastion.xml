@@ -527,7 +527,7 @@
 		<routestep x="605.51385" y="320.92645" z="226.34747" />
 		<routestep x="596.4922" y="296.61307" z="226.375" />
 		<routestep x="594.0528" y="272.63345" z="226.75" />
-		<routestep x="596.95264" y="257.48724" z="227.07596" />
+		<routestep x="596.95264" y="257.48724" z="227.3155" />
 		<routestep x="587.31305" y="241.69995" z="229.47961" />
 	</walker_template>
 	<walker_template route_id="NPCPathIDLDF5b_TD_Mob_S38">
@@ -905,7 +905,7 @@
 	<walker_template route_id="NPCPathIDLDF5b_TD_Mob_Z1_S2_D1">
 		<routestep x="604.846" y="171.022" z="216.068" />
 		<routestep x="608.231" y="181.381" z="216.423" />
-		<routestep x="610.009" y="188.730" z="216.742" />
+		<routestep x="610.009" y="188.730" z="216.4719" />
 		<routestep x="615.405" y="191.865" z="217.127" />
 		<routestep x="632.318" y="197.606" z="220.329" />
 		<routestep x="641.737" y="201.638" z="222.461" />

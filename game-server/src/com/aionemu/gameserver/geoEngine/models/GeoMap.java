@@ -215,7 +215,7 @@ public class GeoMap extends Node {
 		return contactPoint;
 	}
 
-	public Vector3f findMovementCollision(Vector3f origin, float targetX, float targetY, int instanceId) {
+	public Vector3f findMovementCollision(Vector3f origin, float targetX, float targetY, int instanceId, byte intentions, IgnoreProperties ignoreProperties) {
 		float dx = targetX - origin.x;
 		float dy = targetY - origin.y;
 		float totalDist = (float) Math.sqrt((double) dx * dx + (double) dy * dy);
@@ -256,7 +256,7 @@ public class GeoMap extends Node {
 
 			rayOrigin.set(currX, currY, rayZ);
 			ray.setLimit(rayLimit);
-			CollisionResult closestCollision = getHorizontalMovementCollision(ray, rayEndX, rayEndY, instanceId);
+			CollisionResult closestCollision = getHorizontalMovementCollision(ray, rayEndX, rayEndY, instanceId, intentions, ignoreProperties);
 			if (closestCollision != null) {
 				float backoff = computeGrazingBackoff(dirX, dirY, closestCollision);
 				float stopDist = traveled + closestCollision.getDistance() - backoff;
@@ -298,8 +298,8 @@ public class GeoMap extends Node {
 		return origin.set(currX, currY, currZ);
 	}
 
-	private CollisionResult getHorizontalMovementCollision(Ray r, float targetX, float targetY, int instanceId) {
-		CollisionResults results = CollisionResults.closest(CollisionIntention.DEFAULT_COLLISIONS.getId(), instanceId, IgnoreProperties.ANY_RACE);
+	private CollisionResult getHorizontalMovementCollision(Ray r, float targetX, float targetY, int instanceId, byte intentions, IgnoreProperties ignoreProperties) {
+		CollisionResults results = CollisionResults.closest(intentions, instanceId, ignoreProperties);
 		results.setCollectSurfaceNormals(true);
 		if (terrain != null)
 			terrain.collide(r, targetX, targetY, results);
