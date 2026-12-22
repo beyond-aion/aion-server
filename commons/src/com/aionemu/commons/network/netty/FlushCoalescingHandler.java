@@ -3,6 +3,9 @@ package com.aionemu.commons.network.netty;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelOutboundHandlerAdapter;
 import io.netty.channel.ChannelPromise;
@@ -16,6 +19,7 @@ import io.netty.util.concurrent.EventExecutor;
  */
 public class FlushCoalescingHandler extends ChannelOutboundHandlerAdapter {
 
+	private static final Logger log = LoggerFactory.getLogger(FlushCoalescingHandler.class);
 	static final long INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(1);
 
 	private static final Map<EventExecutor, DelayedFlushes> delayedFlushesByEventLoop = Collections.synchronizedMap(new WeakHashMap<>());
@@ -30,6 +34,11 @@ public class FlushCoalescingHandler extends ChannelOutboundHandlerAdapter {
 		this.ctx = ctx;
 		delayedFlushes = delayedFlushesByEventLoop.computeIfAbsent(ctx.executor(), _ -> new DelayedFlushes());
 		lastFlushNanos = nanoTime() - INTERVAL_NANOS;
+	}
+
+	@Override
+	public void handlerRemoved(ChannelHandlerContext ctx) {
+		isFlushPending = false;
 	}
 
 	@Override
@@ -80,10 +89,18 @@ public class FlushCoalescingHandler extends ChannelOutboundHandlerAdapter {
 		public void run() {
 			List<FlushCoalescingHandler> handlersToFlush = handlers;
 			handlers = flushedHandlers; // flushing can cause new packets to be written
-			for (FlushCoalescingHandler handler : handlersToFlush)
-				handler.flushPending();
-			handlersToFlush.clear();
-			flushedHandlers = handlersToFlush;
+			try {
+				for (FlushCoalescingHandler handler : handlersToFlush) {
+					try {
+						handler.flushPending();
+					} catch (Throwable t) {
+						log.error("Failed to flush coalesced writes for {}", handler.ctx.channel(), t);
+					}
+				}
+			} finally {
+				handlersToFlush.clear();
+				flushedHandlers = handlersToFlush;
+			}
 		}
 	}
 }
