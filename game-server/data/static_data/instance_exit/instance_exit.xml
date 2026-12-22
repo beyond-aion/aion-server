@@ -96,6 +96,9 @@
 	<!-- Dimension Exit : Bregirum to Altgard & Aerdina to Verteron -->
 	<instance_exit instance_id="310030000" exit_world="210030000" race="ELYOS" x="2682.9846" y="1068.646" z="199.375" />
 	<instance_exit instance_id="320030000" exit_world="220030000" race="ASMODIANS" x="275.73795" y="162.70334" z="205.33205" />
+	<!-- Geranaia to Eltnen & Nidalber to Morheim (in front of the abyss gates) -->
+	<instance_exit instance_id="310040000" exit_world="210020000" race="ELYOS" x="2500.15" y="780.9" z="409" h="75" />
+	<instance_exit instance_id="320040000" exit_world="220020000" race="ASMODIANS" x="3024" y="867" z="363.125" h="65" />
 	<!-- Aetherogenetics Lab -->
 	<instance_exit instance_id="310050000" exit_world="210040000" race="ELYOS" x="242.72375" y="534.90344" z="158.59857" />
 	<!-- Empyrean Crucible -->

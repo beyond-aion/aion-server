@@ -844,6 +844,14 @@
 	<portal_use npc_id="700186">
 		<portal_path loc_id="2100302" />
 	</portal_use>
+	<!-- Dimension Exit : Nidalber to Morheim -->
+	<portal_use npc_id="700185">
+		<portal_path loc_id="2200210" />
+	</portal_use>
+	<!-- Dimension Exit : Geranaia to Eltnen -->
+	<portal_use npc_id="700187">
+		<portal_path loc_id="2100202" />
+	</portal_use>
 	<!-- Abyss Gate : Morheim To Nidalber [[Group] Hold The Front Line Quest] Asmodians -->
 	<portal_use npc_id="700183">
 		<portal_path loc_id="3200400" race="ASMODIANS" />

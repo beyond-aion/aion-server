@@ -3869,4 +3869,38 @@
 		<routestep x="217.67" y="245.07" z="96.2"/>
 		<routestep x="223.18" y="242.23" z="96.08"/>
 	</walker_template>
+	<!-- Geranaia & Nidalber (quests 14026 & 24026) -->
+	<walker_template route_id="ABYSS_GATE_DEFENSE_A" loop_type="NONE">
+		<routestep x="249.07" y="256.04" z="226.58"/>
+		<routestep x="250.76" y="251.32" z="224.98"/>
+		<routestep x="252.02" y="247.58" z="223.46"/>
+		<routestep x="253.74" y="242.85" z="220.64"/>
+		<routestep x="256.01" y="236.71" z="217.30"/>
+		<routestep x="259.26" y="228.82" z="213.93"/>
+		<routestep x="262.45" y="219.37" z="211.03"/>
+		<routestep x="264.30" y="212.60" z="209.59"/>
+		<routestep x="266.50" y="205.60" z="208.30"/>
+		<routestep x="271.80" y="176.90" z="204.35"/>
+	</walker_template>
+	<walker_template route_id="ABYSS_GATE_DEFENSE_B" loop_type="NONE">
+		<routestep x="252.00" y="257.00" z="226.68"/>
+		<routestep x="252.90" y="253.10" z="225.39"/>
+		<routestep x="254.20" y="246.80" z="222.73"/>
+		<routestep x="256.80" y="239.60" z="218.45"/>
+		<routestep x="259.00" y="229.80" z="214.30"/>
+		<routestep x="261.50" y="221.10" z="211.43"/>
+		<routestep x="264.20" y="210.40" z="209.20"/>
+		<routestep x="265.70" y="202.80" z="207.91"/>
+		<routestep x="271.00" y="176.70" z="204.35"/>
+	</walker_template>
+	<walker_template route_id="ABYSS_GATE_DEFENSE_C" loop_type="NONE">
+		<routestep x="252.40" y="261.10" z="227.83"/>
+		<routestep x="253.50" y="255.40" z="226.08"/>
+		<routestep x="254.80" y="248.50" z="223.45"/>
+		<routestep x="257.20" y="237.90" z="217.64"/>
+		<routestep x="260.90" y="227.50" z="213.37"/>
+		<routestep x="263.30" y="216.90" z="210.51"/>
+		<routestep x="265.40" y="208.50" z="208.82"/>
+		<routestep x="272.50" y="176.70" z="204.35"/>
+	</walker_template>
 </npc_walker>

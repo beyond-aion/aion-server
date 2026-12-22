@@ -1,84 +1,61 @@
 package ai.quests;
 
 import com.aionemu.gameserver.ai.AIName;
-import com.aionemu.gameserver.ai.AIState;
+import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
+import com.aionemu.gameserver.model.templates.walker.RouteStep;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
+import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.PositionUtil;
 
 import ai.AggressiveNpcAI;
 
 /**
- * @author Yeats, Pad
+ * Runs along its route to the ally who destroys the abyss gate and attacks them.
+ * 
+ * @author Yeats, Pad, Birthright
  */
 @AIName("nidalber_balaur")
 public class NidalberBalaurAI extends AggressiveNpcAI {
 
-	private Npc questNpc = null;
+	private static final int KIMEIA = 204044, KARGATE = 204432;
 
 	public NidalberBalaurAI(Npc owner) {
 		super(owner);
 	}
 
 	@Override
-	protected void handleSpawned() {
-		super.handleSpawned();
-		findQuestNpc();
-	}
-
-	private void setNewSpawnPosition() {
-		getSpawnTemplate().setX(271.153f);
-		getSpawnTemplate().setY(178.903f);
-		getSpawnTemplate().setZ(204.52f);
-	}
-
-	private void findQuestNpc() {
-		int mapId = getOwner().getPosition().getMapId();
-		if (mapId != 310040000 && mapId != 320040000)
-			return;
-		questNpc = getOwner().getPosition().getWorldMapInstance().getNpc(mapId == 310040000 ? 204044 : 204432);
-		if (questNpc != null && !questNpc.isDead()) {
-			setNewSpawnPosition();
-			moveToQuestNpc();
-		} else {
-			getOwner().getController().delete();
-		}
-	}
-
-	private void moveToQuestNpc() {
-		setStateIfNot(AIState.WALKING);
-		getOwner().setState(CreatureState.ACTIVE, true);
-		getOwner().getMoveController().moveToPoint(getSpawnTemplate().getX(), getSpawnTemplate().getY(), getSpawnTemplate().getZ());
-	}
-
-	@Override
-	public void handleNotAtHome() {
-		if (getOwner().getPosition().getMapId() != 310040000 && getOwner().getPosition().getMapId() != 320040000)
-			super.handleNotAtHome();
-		else
-			moveToQuestNpc();
-	}
-
-	@Override
-	protected void handleBackHome() {
-		super.handleBackHome();
-		addHate();
-	}
-
-	@Override
-	public void handleMoveArrived() {
+	protected void handleMoveArrived() {
 		super.handleMoveArrived();
-		if (getOwner().isAtSpawnLocation())
-			addHate();
+		if (isAtRouteEnd())
+			attackAlly();
 	}
 
-	private void addHate() {
-		if (getOwner().getPosition().getMapId() != 310040000 && getOwner().getPosition().getMapId() != 320040000)
-			return;
-		if (questNpc == null || questNpc.isDead()) {
-			getOwner().getController().delete();
+	@Override
+	protected void handleNotAtHome() {
+		if (isAtRouteEnd()) {
+			attackAlly();
 			return;
 		}
-		if (!getAggroList().isHating(questNpc))
-			getAggroList().addHate(questNpc, 100);
+		super.handleNotAtHome();
+		if (getOwner().isPathWalker()) { // run instead of walking
+			getOwner().setState(CreatureState.ACTIVE, true);
+			PacketSendUtility.broadcastPacket(getOwner(), new SM_EMOTION(getOwner(), EmotionType.CHANGE_SPEED, 0, getObjectId()));
+		}
+	}
+
+	private boolean isAtRouteEnd() {
+		if (!getOwner().isPathWalker())
+			return false;
+		RouteStep step = getOwner().getMoveController().getCurrentStep();
+		return step != null && step.isLastStep() && PositionUtil.isInRange(getOwner(), step.getX(), step.getY(), step.getZ(), 5);
+	}
+
+	private void attackAlly() {
+		for (Npc ally : getPosition().getWorldMapInstance().getNpcs(KIMEIA, KARGATE)) {
+			if (!ally.isDead() && !getAggroList().isHating(ally))
+				getAggroList().addHate(ally, 100);
+		}
 	}
 }
