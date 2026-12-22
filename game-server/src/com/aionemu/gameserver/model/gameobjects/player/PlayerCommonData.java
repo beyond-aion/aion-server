@@ -493,14 +493,24 @@ public class PlayerCommonData extends CreatureTemplate {
 		if (playerClass.isStartingClass())
 			return;
 
-		int maxDp = (getPlayer() == null) ? -1 : getPlayer().getGameStats().getMaxDp().getCurrent();
-		this.dp = (maxDp >= 0 && dp > maxDp) ? maxDp : dp;
-
-		if (getPlayer() != null) {
-			PacketSendUtility.broadcastPacket(getPlayer(), new SM_DP_INFO(playerObjId, this.dp), true);
-			getPlayer().getGameStats().updateStatsAndSpeedVisually();
-			PacketSendUtility.sendPacket(getPlayer(), new SM_STATUPDATE_DP(this.dp));
+		Player player = getPlayer();
+		if (player == null) {
+			this.dp = dp;
+			return;
 		}
+		int oldDp = this.dp;
+		this.dp = Math.min(dp, player.getGameStats().getMaxDp().getCurrent());
+		if (this.dp == oldDp)
+			return;
+		PacketSendUtility.sendPacket(player, new SM_STATUPDATE_DP(this.dp));
+		if (getDpLevel(this.dp) != getDpLevel(oldDp)) { // others only see the level
+			PacketSendUtility.broadcastPacket(player, new SM_DP_INFO(playerObjId, this.dp), true);
+			player.getGameStats().updateStatsAndSpeedVisually();
+		}
+	}
+
+	private static int getDpLevel(int dp) {
+		return dp < 2000 ? 0 : Math.min(dp / 1000, 4) - 1;
 	}
 
 	public int getDp() {
