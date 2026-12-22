@@ -99,10 +99,12 @@ public class PanesterraService {
 		if (player.isStaff() && SiegeConfig.IGNORE_STAFF_ON_LOCATION_CLEAR)
 			return true;
 		PanesterraTeam team = getActiveTeam(player);
-		WorldPosition newPosition = team == null ? getHomePosition(player) : null;
-		if (team != null && isLoggedOutInFortressBeforeSiege(player, siegeId))
+		WorldPosition newPosition;
+		if (team == null)
+			newPosition = getHomePosition(player);
+		else if (isLoggedOutInFortressBeforeSiege(player, siegeId))
 			newPosition = team.getStartPosition();
-		if (newPosition == null)
+		else
 			return true;
 		World.getInstance().setPosition(player, newPosition.getMapId(), newPosition.getX(), newPosition.getY(), newPosition.getZ(),
 			newPosition.getHeading());
@@ -361,13 +363,11 @@ public class PanesterraService {
 	public boolean teleportToStartPosition(Player player) {
 		if (!WorldMapType.isPanesterraMap(player.getWorldId()))
 			return false;
-
-		PanesterraTeam team = getTeam(player);
-		if (team != null && !team.isEliminated()) {
-			team.movePlayerToStartPosition(player);
-			return true;
-		}
-		return false;
+		PanesterraTeam team = getActiveTeam(player);
+		if (team == null)
+			return false;
+		team.movePlayerToStartPosition(player);
+		return true;
 	}
 
 	// TODO: Event START
