@@ -46,6 +46,7 @@ public class SM_BROKER_SERVICE extends AionServerPacket {
 
 	private final BrokerPacketType type;
 	private List<BrokerItem> brokerItems;
+	private List<String> sellerNames;
 	private int itemsCount;
 	private int startPage;
 	private int message;
@@ -84,6 +85,8 @@ public class SM_BROKER_SERVICE extends AionServerPacket {
 		this.brokerItems = brokerItems;
 		this.itemsCount = itemsCount;
 		this.startPage = startPage;
+		// names of offline players are loaded from the database, which the network threads must not wait for
+		this.sellerNames = brokerItems.stream().map(item -> PlayerService.getPlayerName(item.getSellerId())).toList();
 	}
 
 	public SM_BROKER_SERVICE(boolean showSettledIcon, long settledKinah) {
@@ -148,9 +151,8 @@ public class SM_BROKER_SERVICE extends AionServerPacket {
 		writeC(0);
 		writeH(startPage);
 		writeH(brokerItems.size());
-		for (BrokerItem item : brokerItems) {
-			writeItemInfo(item);
-		}
+		for (int i = 0; i < brokerItems.size(); i++)
+			writeItemInfo(brokerItems.get(i), sellerNames.get(i));
 	}
 
 	private void writeRegisteredItems() {
@@ -243,7 +245,7 @@ public class SM_BROKER_SERVICE extends AionServerPacket {
 		writeC(brokerItem.isSplittingAvailable() ? 1 : 0);
 	}
 
-	private void writeItemInfo(BrokerItem brokerItem) {
+	private void writeItemInfo(BrokerItem brokerItem, String sellerName) {
 		Item item = brokerItem.getItem();
 
 		writeD(item.getObjectId());
@@ -255,7 +257,7 @@ public class SM_BROKER_SERVICE extends AionServerPacket {
 		EnchantInfoBlobEntry.writeInfo(getBuf(), item);
 		// ItemInfoBlob.newBlobEntry(ItemBlobType.PREMIUM_OPTION, item).writeThisBlob(getBuf());
 
-		writeS(PlayerService.getPlayerName(brokerItem.getSellerId()));
+		writeS(sellerName);
 		writeS(brokerItem.getItemCreator()); // creator
 		writeH(0);
 		writeC(0);

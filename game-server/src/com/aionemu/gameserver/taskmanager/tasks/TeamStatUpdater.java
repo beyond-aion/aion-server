@@ -38,9 +38,4 @@ public final class TeamStatUpdater extends AbstractFIFOPeriodicTaskManager<Playe
 		}
 	}
 
-	@Override
-	protected String getCalledMethodName() {
-		return "teamStatUpdate()";
-	}
-
 }

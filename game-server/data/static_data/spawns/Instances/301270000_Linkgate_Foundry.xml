@@ -91,7 +91,7 @@
 		</spawn>
 		<!-- Ice Sheet -->
 		<spawn npc_id="749201">
-			<spot x="305.6868" y="244.4003" z="311.9881" h="88" />
+			<spot x="305.6868" y="244.4003" z="311.4885" h="88" />
 		</spawn>
 		<!-- Iridescent Leowasp -->
 		<spawn npc_id="233893">

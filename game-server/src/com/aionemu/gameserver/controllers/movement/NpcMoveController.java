@@ -287,21 +287,23 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		float newX = (targetDestX - ownerX) * distFraction + ownerX;
 		float newY = (targetDestY - ownerY) * distFraction + ownerY;
 		float newZ = (targetDestZ - ownerZ) * distFraction + ownerZ;
-		if (GeoDataConfig.MODE == Mode.ON && owner.getAi().getSubState() != AISubState.WALK_PATH && owner.getAi().getState() != AIState.RETURNING
-			&& owner.getGameStats().getNextGeoZUpdate() < System.currentTimeMillis()) {
+		boolean broadcastMove = destinationChanged;
+		if (GeoDataConfig.MODE == Mode.ON && !owner.isFlying() && !owner.getSpawn().isAerialSpawn() && owner.getAi().getState() != AIState.RETURNING) {
 			// fix Z if npc doesn't move to spawn point
 			if (owner.getSpawn().getX() != targetDestX || owner.getSpawn().getY() != targetDestY || owner.getSpawn().getZ() != targetDestZ) {
-				float geoZ = GeoService.getInstance().getZ(owner.getWorldId(), newX, newY, newZ + 2, Math.min(newZ, ownerZ) - 2, owner.getInstanceId());
+				float maxStepZ = (float) PositionUtil.getDistance(ownerX, ownerY, newX, newY) + 0.5f;
+				float geoZ = GeoService.getInstance().getZ(owner.getWorldId(), newX, newY, Math.max(ownerZ, newZ) + maxStepZ,
+					Math.min(ownerZ, newZ) - Math.max(2f, maxStepZ), owner.getInstanceId());
 				if (!Float.isNaN(geoZ)) {
 					if (Math.abs(newZ - geoZ) > 1)
-						destinationChanged = true;
+						broadcastMove = true;
 					newZ = geoZ;
-					boolean isXYDestinationReached = PositionUtil.getDistance(newX, newY, pointX, pointY) < MOVE_OFFSET;
-					if (isXYDestinationReached && !PositionUtil.isInRange(newX, newY, newZ, pointX, pointY, pointZ, MOVE_OFFSET))
+					float offset = getReachedPointOffset();
+					boolean isXYDestinationReached = PositionUtil.isInRange(newX, newY, pointX, pointY, offset);
+					if (isXYDestinationReached && !PositionUtil.isInRange(newX, newY, newZ, pointX, pointY, pointZ, offset))
 						pointZ = newZ; // original pointZ is unreachable, override it so isReachedPoint() can return true
 				}
 			}
-			owner.getGameStats().setNextGeoZUpdate(System.currentTimeMillis() + 1000);
 		}
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "newX=" + newX + " newY=" + newY + " newZ=" + newZ + " mask=" + movementMask);
@@ -310,7 +312,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		World.getInstance().updatePosition(owner, newX, newY, newZ, heading, false);
 
 		byte newMask = getMoveMask(destinationChanged);
-		if (movementMask != newMask || destinationChanged) {
+		if (movementMask != newMask || broadcastMove) {
 			if (movementMask != newMask) {
 				if (owner.getAi().isLogging()) {
 					AILogger.moveinfo(owner, "oldMask=" + movementMask + " newMask=" + newMask);
@@ -406,11 +408,14 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		return currentStep;
 	}
 
-	public boolean isReachedPoint() {
-		float offset = MOVE_OFFSET;
+	private float getReachedPointOffset() {
 		if (owner.getAi().getSubState() == AISubState.WALK_PATH && currentStep != null && currentStep.getRestTime() == 0 && !isStop)
-			offset = Math.max(MOVE_OFFSET, owner.getGameStats().getMovementSpeedFloat() * 0.1f);
-		return PositionUtil.isInRange(owner, pointX, pointY, pointZ, offset);
+			return Math.max(MOVE_OFFSET, owner.getGameStats().getMovementSpeedFloat() * 0.1f);
+		return MOVE_OFFSET;
+	}
+
+	public boolean isReachedPoint() {
+		return PositionUtil.isInRange(owner, pointX, pointY, pointZ, getReachedPointOffset());
 	}
 
 	public boolean isNextRouteStepChosen() {

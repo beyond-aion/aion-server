@@ -82,7 +82,9 @@ public class AionPipelineTest {
 	 * @return The opcode and body of the next server packet, decrypted.
 	 */
 	private ServerPacket readServerPacket() {
+		channel.advanceTimeBy(1, TimeUnit.MILLISECONDS); // packets sent in quick succession are sent together
 		channel.runPendingTasks();
+		channel.runScheduledPendingTasks();
 		ByteBuf out;
 		while ((out = channel.readOutbound()) != null && !out.isReadable()) // a dropped packet leaves an empty write
 			out.release();
