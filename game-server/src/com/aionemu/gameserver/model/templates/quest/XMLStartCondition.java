@@ -15,6 +15,7 @@ import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
@@ -177,7 +178,7 @@ public class XMLStartCondition {
 			return "noacquired " + noacquired;
 		int missingEquippedItem = getMissingEquippedItem(player);
 		if (missingEquippedItem != 0)
-			return "equipped " + equipped + " (missing " + missingEquippedItem + ")";
+			return "required item not equipped: " + ChatUtil.item(missingEquippedItem);
 		if (!isRequiredTitleDisplayed(player))
 			return "required_title " + requiredTitle + " (player has " + player.getCommonData().getTitleId() + ")";
 		return "none";

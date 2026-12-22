@@ -409,7 +409,8 @@ public final class QuestService {
 
 			QuestEnv env = new QuestEnv(null, player, questId);
 			if (!inventoryItemCheck(env, warn))
-				return deny(denialReason, "inventory_item missing");
+				return deny(denialReason, "required items missing: "
+					+ getMissingInventoryItems(player, template).stream().map(ChatUtil::item).collect(Collectors.joining(", ")));
 
 			if (!checkCombineSkill(env, warn))
 				return deny(denialReason, "combineskill " + template.getCombineSkill() + " needs level " + template.getCombineSkillPoint()
@@ -667,21 +668,26 @@ public final class QuestService {
 	public static boolean inventoryItemCheck(QuestEnv env, boolean showWarning) {
 		Player player = env.getPlayer();
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(env.getQuestId());
-		InventoryItems inventoryItems = template.getInventoryItems();
-		if (inventoryItems != null) {
-			// Usually counts are 1, and if more, then collect item checks exist
-			// Other quests having no collect item checks and counts greater than 1 are unused (old coin exchange quests)
-			for (InventoryItem inventoryItem : inventoryItems.getInventoryItems()) {
-				if (player.getInventory().getFirstItemByItemId(inventoryItem.getItemId()) == null) {
-					if (showWarning) {
-						String requiredItemL10n = DataManager.ITEM_DATA.getItemTemplate(inventoryItem.getItemId()).getL10n();
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_INVENTORY_ITEM(requiredItemL10n));
-					}
-					return false;
-				}
-			}
+		List<Integer> missingItems = getMissingInventoryItems(player, template);
+		if (missingItems.isEmpty())
+			return true;
+		if (showWarning) {
+			String requiredItemL10n = DataManager.ITEM_DATA.getItemTemplate(missingItems.get(0)).getL10n();
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_QUEST_ACQUIRE_ERROR_INVENTORY_ITEM(requiredItemL10n));
 		}
-		return true;
+		return false;
+	}
+
+	/**
+	 * @return IDs of the items which the player must carry to start the quest, but doesn't have.
+	 */
+	private static List<Integer> getMissingInventoryItems(Player player, QuestTemplate template) {
+		if (template.getInventoryItems() == null)
+			return List.of();
+		// Usually counts are 1, and if more, then collect item checks exist
+		// Other quests having no collect item checks and counts greater than 1 are unused (old coin exchange quests)
+		return template.getInventoryItems().getInventoryItems().stream().map(InventoryItem::getItemId)
+			.filter(itemId -> player.getInventory().getFirstItemByItemId(itemId) == null).toList();
 	}
 
 	/**
