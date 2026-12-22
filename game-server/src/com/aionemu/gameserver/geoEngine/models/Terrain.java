@@ -77,22 +77,16 @@ public class Terrain {
 				return false;
 			z = flatZ;
 		} else {
+			if (heightmap.isCutoutOrOutOfBounds(cellX, cellY))
+				return false;
 			z2 = heightmap.getZ(cellX, cellY + 1);
-			if (Float.isNaN(z2))
-				return false;
 			z3 = heightmap.getZ(cellX + 1, cellY);
-			if (Float.isNaN(z3))
-				return false;
-			float sum = fx + fy;
-			zCorner = Float.NaN;
-			if (sum <= 1f) {
+			if (fx + fy <= 1f) {
 				zCorner = heightmap.getZ(cellX, cellY);
-				lower = !Float.isNaN(zCorner);
-			}
-			if (!lower && sum >= 1f)
+				lower = true;
+			} else {
 				zCorner = heightmap.getZ(cellX + 1, cellY + 1);
-			if (Float.isNaN(zCorner))
-				return false;
+			}
 			z = lower
 				? Math.fma(fy, z2 - zCorner, Math.fma(fx, z3 - zCorner, zCorner))
 				: Math.fma(1f - fy, z3 - zCorner, Math.fma(1f - fx, z2 - zCorner, zCorner));
@@ -247,37 +241,21 @@ public class Terrain {
 							break;
 					}
 				}
-			} else {
+			} else if (!heightmap.isCutoutOrOutOfBounds(cellX, cellY)) {
+				float z1 = heightmap.getZ(cellX, cellY);
 				float z2 = heightmap.getZ(cellX, cellY + 1);
-				float z3 = Float.isNaN(z2) ? Float.NaN : heightmap.getZ(cellX + 1, cellY);
-				if (!Float.isNaN(z3)) {
-					float z1 = heightmap.getZ(cellX, cellY);
-					float z4 = heightmap.getZ(cellX + 1, cellY + 1);
-					if (!Float.isNaN(z1) || !Float.isNaN(z4)) {
-						boolean overlapsZ = true;
-						if (useZBounds) {
-							float minZ = Math.min(z2, z3);
-							float maxZ = Math.max(z2, z3);
-							if (!Float.isNaN(z1)) {
-								if (z1 < minZ)
-									minZ = z1;
-								if (z1 > maxZ)
-									maxZ = z1;
-							}
-							if (!Float.isNaN(z4)) {
-								if (z4 < minZ)
-									minZ = z4;
-								if (z4 > maxZ)
-									maxZ = z4;
-							}
-							overlapsZ = rayMaxZ >= minZ && rayMinZ <= maxZ;
-						}
-						if (overlapsZ && collideCellTriangles(cellX, cellY, z1, z2, z3, z4, ray, dirLen, results)) {
-							collided = true;
-							if (stopAfterHitCell)
-								break;
-						}
-					}
+				float z3 = heightmap.getZ(cellX + 1, cellY);
+				float z4 = heightmap.getZ(cellX + 1, cellY + 1);
+				boolean overlapsZ = true;
+				if (useZBounds) {
+					float minZ = Math.min(Math.min(z1, z2), Math.min(z3, z4));
+					float maxZ = Math.max(Math.max(z1, z2), Math.max(z3, z4));
+					overlapsZ = rayMaxZ >= minZ && rayMinZ <= maxZ;
+				}
+				if (overlapsZ && collideCellTriangles(cellX, cellY, z1, z2, z3, z4, ray, dirLen, results)) {
+					collided = true;
+					if (stopAfterHitCell)
+						break;
 				}
 			}
 			if (cellX == endCellX && cellY == endCellY)
@@ -310,16 +288,12 @@ public class Terrain {
 		float flatZ = heightmap.getFlatCellZ(xIndexNorth, yIndexWest);
 		if (flatZ != Float.NEGATIVE_INFINITY)
 			return !Float.isNaN(flatZ) && collideCellTriangles(xIndexNorth, yIndexWest, flatZ, flatZ, flatZ, flatZ, ray, ray.direction.length(), results);
-		float z2 = heightmap.getZ(xIndexNorth, yIndexWest + 1);
-		if (Float.isNaN(z2))
-			return false;
-		float z3 = heightmap.getZ(xIndexNorth + 1, yIndexWest);
-		if (Float.isNaN(z3))
+		if (heightmap.isCutoutOrOutOfBounds(xIndexNorth, yIndexWest))
 			return false;
 		float z1 = heightmap.getZ(xIndexNorth, yIndexWest);
+		float z2 = heightmap.getZ(xIndexNorth, yIndexWest + 1);
+		float z3 = heightmap.getZ(xIndexNorth + 1, yIndexWest);
 		float z4 = heightmap.getZ(xIndexNorth + 1, yIndexWest + 1);
-		if (Float.isNaN(z1) && Float.isNaN(z4))
-			return false;
 		return collideCellTriangles(xIndexNorth, yIndexWest, z1, z2, z3, z4, ray, ray.direction.length(), results);
 	}
 
@@ -328,10 +302,8 @@ public class Terrain {
 		float yWest = yIndexWest * HEIGHTMAP_UNIT_SIZE;
 		float yEast = yWest + HEIGHTMAP_UNIT_SIZE;
 		float xSouth = xNorth + HEIGHTMAP_UNIT_SIZE;
-		boolean collided = false;
-		if (!Float.isNaN(z1))
-			collided |= collideTriangle(xNorth, yWest, z1, xNorth, yEast, z2, xSouth, yWest, z3, ray, dirLen, results);
-		if (!Float.isNaN(z4) && (!collided || results != null && !results.isOnlyFirst()))
+		boolean collided = collideTriangle(xNorth, yWest, z1, xNorth, yEast, z2, xSouth, yWest, z3, ray, dirLen, results);
+		if (!collided || results != null && !results.isOnlyFirst())
 			collided |= collideTriangle(xSouth, yEast, z4, xNorth, yEast, z2, xSouth, yWest, z3, ray, dirLen, results);
 		return collided;
 	}
@@ -371,15 +343,15 @@ public class Terrain {
 		float flatZ = heightmap.getFlatCellZ(xIndexNorth, yIndexWest);
 		if (flatZ != Float.NEGATIVE_INFINITY)
 			return flatZ;
+		if (heightmap.isCutoutOrOutOfBounds(xIndexNorth, yIndexWest))
+			return Float.NaN;
 		float fx = gridX - xIndexNorth;
 		float fy = gridY - yIndexWest;
 		float z2 = heightmap.getZ(xIndexNorth, yIndexWest + 1);
 		float z3 = heightmap.getZ(xIndexNorth + 1, yIndexWest);
-		float sum = fx + fy;
-		if (sum <= 1f) {
+		if (fx + fy <= 1f) {
 			float z1 = heightmap.getZ(xIndexNorth, yIndexWest);
-			if (!Float.isNaN(z1) || sum < 1f)
-				return Math.fma(fy, z2 - z1, Math.fma(fx, z3 - z1, z1));
+			return Math.fma(fy, z2 - z1, Math.fma(fx, z3 - z1, z1));
 		}
 		float z4 = heightmap.getZ(xIndexNorth + 1, yIndexWest + 1);
 		return Math.fma(1f - fy, z3 - z4, Math.fma(1f - fx, z2 - z4, z4));
