@@ -17,22 +17,22 @@
 				</spawn>
 				<!-- Eltnen Defender -->
 				<spawn npc_id="232062" handler="SENTINEL" respawn_time="295">
-					<spot x="1800.5" y="1107.5" z="436.125" h="15"/>
-					<spot x="1831.75" y="1090.875" z="435.75" h="105"/>
-					<spot x="1798.75" y="1120.0" z="434.25012" h="45"/>
-					<spot x="1823.5" y="1085.125" z="433.14847" h="90"/>
+					<spot x="1800.5" y="1107.5" z="434.7188" h="15"/>
+					<spot x="1831.75" y="1090.875" z="433.9609" h="105"/>
+					<spot x="1798.75" y="1120.0" z="432.6875" h="45"/>
+					<spot x="1823.5" y="1085.125" z="431.7656" h="90"/>
 				</spawn>
 				<!-- Alcman Administration Officer -->
 				<spawn npc_id="801164" handler="MERCHANT" respawn_time="295">
-					<spot x="1821.25" y="1102.75" z="436.375" h="67"/>
+					<spot x="1821.25" y="1102.75" z="435.25" h="67"/>
 				</spawn>
 				<!-- Apion Warehouse Manager -->
 				<spawn npc_id="801163" handler="MERCHANT" respawn_time="295">
-					<spot x="1801.875" y="1098.125" z="436.375" h="15"/>
+					<spot x="1801.875" y="1098.125" z="435.2578" h="15"/>
 				</spawn>
 				<!-- Aelius General Goods Merchant -->
 				<spawn npc_id="801162" handler="MERCHANT" respawn_time="295">
-					<spot x="1801.5" y="1104.25" z="436.375"/>
+					<spot x="1801.5" y="1104.25" z="435.1875"/>
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="ASMODIANS">
@@ -50,22 +50,22 @@
 				</spawn>
 				<!-- Eltnen Infiltrator -->
 				<spawn npc_id="232065" handler="SENTINEL" respawn_time="295">
-					<spot x="1798.75" y="1120" z="436.5" h="45"/>
-					<spot x="1800.5" y="1107.5" z="436.125" h="15"/>
-					<spot x="1823.5" y="1085.125" z="435.75" h="90"/>
-					<spot x="1831.75" y="1090.875" z="435.75" h="105"/>
+					<spot x="1798.75" y="1120" z="432.6875" h="45"/>
+					<spot x="1800.5" y="1107.5" z="434.7188" h="15"/>
+					<spot x="1823.5" y="1085.125" z="431.7656" h="90"/>
+					<spot x="1831.75" y="1090.875" z="433.9609" h="105"/>
 				</spawn>
 				<!-- Dalla Administration Officer -->
 				<spawn npc_id="801167" handler="MERCHANT" respawn_time="295">
-					<spot x="1821.25" y="1102.75" z="436.375" h="67"/>
+					<spot x="1821.25" y="1102.75" z="435.25" h="67"/>
 				</spawn>
 				<!-- Thorgil Warehouse Manager -->
 				<spawn npc_id="801166" handler="MERCHANT" respawn_time="295">
-					<spot x="1801.875" y="1098.125" z="436.375" h="15"/>
+					<spot x="1801.875" y="1098.125" z="435.2578" h="15"/>
 				</spawn>
 				<!-- Hrothgar General Goods Merchant -->
 				<spawn npc_id="801165" handler="MERCHANT" respawn_time="295">
-					<spot x="1801.5" y="1104.25" z="436.375"/>
+					<spot x="1801.5" y="1104.25" z="435.1875"/>
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="BALAUR">
@@ -110,22 +110,22 @@
 				</spawn>
 				<!-- Eltnen Sentinel -->
 				<spawn npc_id="231581" handler="SENTINEL" respawn_time="295">
-					<spot x="1000.375" y="663.625" z="307.3246" h="60"/>
-					<spot x="1000.875" y="668.125" z="307.3246" h="60"/>
-					<spot x="1012.8298" y="676.36615" z="306.99368" h="30"/>
-					<spot x="1017.625" y="674.875" z="306.99368" h="30"/>
+					<spot x="1000.375" y="663.625" z="308.1484" h="60"/>
+					<spot x="1000.875" y="668.125" z="308.0156" h="60"/>
+					<spot x="1012.8298" y="676.36615" z="307.509" h="30"/>
+					<spot x="1017.625" y="674.875" z="307.1719" h="30"/>
 				</spawn>
 				<!-- Akron General Goods -->
 				<spawn npc_id="801156" handler="MERCHANT" respawn_time="295">
-					<spot x="1019" y="665.5" z="310.75" h="30"/>
+					<spot x="1019" y="665.5" z="309.5625" h="30"/>
 				</spawn>
 				<!-- Karsinus Warehouse Manager -->
 				<spawn npc_id="801157" handler="MERCHANT" respawn_time="295">
-					<spot x="1005.5" y="661" z="310.75" h="15"/>
+					<spot x="1005.5" y="661" z="308.7813" h="15"/>
 				</spawn>
 				<!-- Callias Administration Officer -->
 				<spawn npc_id="801158" handler="MERCHANT" respawn_time="295">
-					<spot x="1010.125" y="660.5" z="310.75" h="30"/>
+					<spot x="1010.125" y="660.5" z="309.4531" h="30"/>
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="ASMODIANS">
@@ -139,26 +139,26 @@
 				</spawn>
 				<!-- Asmodian Eltnen Inspector (possible for Quest?) -->
 				<spawn npc_id="231615" handler="ATTACKER">
-					<spot x="982.75" y="701" z="304.83594" h="105"/>
+					<spot x="982.75" y="701" z="302.3125" h="105"/>
 				</spawn>
 				<!-- Eltnen Infiltrator -->
 				<spawn npc_id="231586" handler="SENTINEL" respawn_time="295">
-					<spot x="1012.8298" y="676.36615" z="307.3939" h="30"/>
-					<spot x="1017.625" y="674.875" z="307.03766" h="30"/>
-					<spot x="1000.875" y="668.125" z="307.4504" h="60"/>
+					<spot x="1012.8298" y="676.36615" z="307.509" h="30"/>
+					<spot x="1017.625" y="674.875" z="307.1719" h="30"/>
+					<spot x="1000.875" y="668.125" z="308.0156" h="60"/>
 					<spot x="1000.375" y="663.625" z="308.1136" h="60"/>
 				</spawn>
 				<!-- Hastein General Goods -->
 				<spawn npc_id="801159" handler="MERCHANT" respawn_time="295">
-					<spot x="1019" y="665.5" z="310.75" h="30"/>
+					<spot x="1019" y="665.5" z="309.5625" h="30"/>
 				</spawn>
 				<!-- Tulus Warehouse Manager -->
 				<spawn npc_id="801160" handler="MERCHANT" respawn_time="295">
-					<spot x="1005.5" y="661" z="310.75" h="15"/>
+					<spot x="1005.5" y="661" z="308.7813" h="15"/>
 				</spawn>
 				<!-- Donar Administration Officer -->
 				<spawn npc_id="801161" handler="MERCHANT" respawn_time="295">
-					<spot x="1010.125" y="660.5" z="310.75" h="30"/>
+					<spot x="1010.125" y="660.5" z="309.4531" h="30"/>
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="BALAUR">
@@ -180,10 +180,10 @@
 				</spawn>
 				<!-- Lepharist Protector -->
 				<spawn npc_id="231573" handler="SENTINEL" respawn_time="295">
-					<spot x="1000.375" y="663.625" z="307.3246" h="60"/>
-					<spot x="1000.875" y="668.125" z="307.3246" h="60"/>
-					<spot x="1012.8298" y="676.36615" z="306.99368" h="30"/>
-					<spot x="1017.625" y="674.875" z="306.99368" h="30"/>
+					<spot x="1000.375" y="663.625" z="308.1484" h="60"/>
+					<spot x="1000.875" y="668.125" z="308.0156" h="60"/>
+					<spot x="1012.8298" y="676.36615" z="307.509" h="30"/>
+					<spot x="1017.625" y="674.875" z="307.1719" h="30"/>
 				</spawn>
 			</occupier_template>
 		</base_spawn>

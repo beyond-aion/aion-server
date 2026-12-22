@@ -18,9 +18,9 @@
 				<!-- Beluslan Infiltrator -->
 				<spawn npc_id="231582" handler="SENTINEL" respawn_time="295">
 					<spot x="1200.8473" y="1191.2474" z="221.62296" h="7"/>
-					<spot x="1205.0042" y="1179.4363" z="222.04346" h="15"/>
-					<spot x="1165.8435" y="1181.0968" z="220.13297" h="60"/>
-					<spot x="1180.7029" y="1167.583" z="218.72638" h="90"/>
+					<spot x="1205.0042" y="1179.4363" z="222.1801" h="15"/>
+					<spot x="1165.8435" y="1181.0968" z="220.0023" h="60"/>
+					<spot x="1180.7029" y="1167.583" z="218.1897" h="90"/>
 				</spawn>
 				<!-- Andron General Goods Merchant -->
 				<spawn npc_id="801194" handler="MERCHANT" respawn_time="295">
@@ -51,9 +51,9 @@
 				<!-- Beluslan Protector -->
 				<spawn npc_id="231587" handler="SENTINEL" respawn_time="295">
 					<spot x="1200.8473" y="1191.2474" z="221.62296" h="7"/>
-					<spot x="1205.0042" y="1179.4363" z="222.04346" h="15"/>
-					<spot x="1165.8435" y="1181.0968" z="220.13297" h="60"/>
-					<spot x="1180.7029" y="1167.583" z="218.72638" h="90"/>
+					<spot x="1205.0042" y="1179.4363" z="222.1801" h="15"/>
+					<spot x="1165.8435" y="1181.0968" z="220.0023" h="60"/>
+					<spot x="1180.7029" y="1167.583" z="218.1897" h="90"/>
 				</spawn>
 				<!-- Herd General Goods Merchant -->
 				<spawn npc_id="801197" handler="MERCHANT" respawn_time="295">
@@ -88,9 +88,9 @@
 				<!-- Lepharist Protector -->
 				<spawn npc_id="231576" handler="SENTINEL" respawn_time="295">
 					<spot x="1200.8473" y="1191.2474" z="221.62296" h="7"/>
-					<spot x="1205.0042" y="1179.4363" z="222.04346" h="15"/>
-					<spot x="1165.8435" y="1181.0968" z="220.13297" h="60"/>
-					<spot x="1180.7029" y="1167.583" z="218.72638" h="90"/>
+					<spot x="1205.0042" y="1179.4363" z="222.1801" h="15"/>
+					<spot x="1165.8435" y="1181.0968" z="220.0023" h="60"/>
+					<spot x="1180.7029" y="1167.583" z="218.1897" h="90"/>
 				</spawn>
 			</occupier_template>
 		</base_spawn>
@@ -110,9 +110,9 @@
 				</spawn>
 				<!-- Beluslan Infiltrator -->
 				<spawn npc_id="231585" handler="SENTINEL" respawn_time="295">
-					<spot x="2336.7224" y="2467.5344" z="603.50836" h="15"/>
-					<spot x="2333.3171" y="2471.5857" z="604.06323" h="7"/>
-					<spot x="2323.32" y="2475.676" z="606.99255" h="15"/>
+					<spot x="2336.7224" y="2467.5344" z="603.2556" h="15"/>
+					<spot x="2333.3171" y="2471.5857" z="604.1707" h="7"/>
+					<spot x="2323.32" y="2475.676" z="606.5672" h="15"/>
 					<spot x="2331.6184" y="2460.4734" z="604.57153" h="103"/>
 				</spawn>
 				<!-- Iophon General Goods Merchant -->
@@ -125,7 +125,7 @@
 				</spawn>
 				<!-- Caelinus Administration Officer -->
 				<spawn npc_id="801202" handler="MERCHANT" respawn_time="295">
-					<spot x="2319.447" y="2460.1604" z="606.98303" h="15"/>
+					<spot x="2319.447" y="2460.1604" z="607.1628" h="15"/>
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="ASMODIANS">
@@ -143,9 +143,9 @@
 				</spawn>
 				<!-- Beluslan Protector -->
 				<spawn npc_id="231590" handler="SENTINEL" respawn_time="295">
-					<spot x="2336.7224" y="2467.5344" z="603.50836" h="15"/>
-					<spot x="2333.3171" y="2471.5857" z="604.06323" h="7"/>
-					<spot x="2323.32" y="2475.676" z="606.99255" h="15"/>
+					<spot x="2336.7224" y="2467.5344" z="603.2556" h="15"/>
+					<spot x="2333.3171" y="2471.5857" z="604.1707" h="7"/>
+					<spot x="2323.32" y="2475.676" z="606.5672" h="15"/>
 					<spot x="2331.6184" y="2460.4734" z="604.57153" h="103"/>
 				</spawn>
 				<!-- Sigrid General Goods Merchant -->
@@ -154,7 +154,7 @@
 				</spawn>
 				<!-- Manlius Warehouse Manager -->
 				<spawn npc_id="801205" handler="MERCHANT" respawn_time="295">
-					<spot x="2319.447" y="2460.1604" z="606.98303" h="15"/>
+					<spot x="2319.447" y="2460.1604" z="607.1628" h="15"/>
 				</spawn>
 				<!-- Mofrig Administration Officer -->
 				<spawn npc_id="801206" handler="MERCHANT" respawn_time="295">
@@ -180,9 +180,9 @@
 				</spawn>
 				<!-- Hoarfrost Protector -->
 				<spawn npc_id="231578" handler="SENTINEL" respawn_time="295">
-					<spot x="2336.7224" y="2467.5344" z="603.50836" h="15"/>
-					<spot x="2333.3171" y="2471.5857" z="604.06323" h="7"/>
-					<spot x="2323.32" y="2475.676" z="606.99255" h="15"/>
+					<spot x="2336.7224" y="2467.5344" z="603.2556" h="15"/>
+					<spot x="2333.3171" y="2471.5857" z="604.1707" h="7"/>
+					<spot x="2323.32" y="2475.676" z="606.5672" h="15"/>
 					<spot x="2331.6184" y="2460.4734" z="604.57153" h="103"/>
 				</spawn>
 			</occupier_template>

@@ -3,7 +3,7 @@
 	<spawn_map map_id="310070000">
 		<!-- Icaronix -->
 		<spawn npc_id="205110">
-			<spot x="338" y="103" z="1191"/>
+			<spot x="338" y="103" z="1190.0989"/>
 		</spawn>
 		<!-- Icaronix's Box -->
 		<spawn npc_id="700240">
