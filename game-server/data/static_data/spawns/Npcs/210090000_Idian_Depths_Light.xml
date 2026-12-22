@@ -307,7 +307,7 @@
 			<spot x="1207.52" y="1012.06" z="530.89877" walker_id="86FD214E1FD5FDA745415ECB146F91DB75D3E794" aerial_spawn="true"/>
 			<spot x="1147.92" y="1134.85" z="530.89877" walker_id="A77A23DFBD5B218C426F76B2B4F6823C61F705B1" aerial_spawn="true"/>
 			<spot x="1152.2" y="1124.26" z="530.89877" walker_id="9FF404452F550E8675811FFF0FFC150BD2FEB782" aerial_spawn="true"/>
-			<spot x="1112.88" y="1314.07" z="531.5171" h="99" walker_id="6B2FC1F1A73F42F0B39ED54325473C4E612868F2"/>
+			<spot x="1112.88" y="1314.07" z="530.65878" walker_id="6B2FC1F1A73F42F0B39ED54325473C4E612868F2" aerial_spawn="true"/>
 			<spot x="1061.9" y="1236.64" z="530.89877" walker_id="350EDBF01A0585E2680EC6E8B675EF7AD812682D" aerial_spawn="true"/>
 			<spot x="1079.58" y="1269.86" z="530.65878" walker_id="DA56890092046491847201B5449764CEA868A018" aerial_spawn="true"/>
 			<spot x="1090.26" y="1178.11" z="530.89877" walker_id="C24F3257591E5914B87B4C8273F2D3C985416FCC" aerial_spawn="true"/>
