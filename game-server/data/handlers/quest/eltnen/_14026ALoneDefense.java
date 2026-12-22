@@ -180,6 +180,7 @@ public class _14026ALoneDefense extends AbstractQuestHandler {
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVarById(0);
 			if (var == 3) {
+				QuestService.questTimerEnd(env);
 				changeQuestStep(env, var, 2);
 				return true;
 			}

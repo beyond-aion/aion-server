@@ -2,6 +2,9 @@ package quest.morheim;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -22,7 +25,7 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
 public class _24026AHandfromEachSide extends AbstractQuestHandler {
 
 	private final static int[] mobIds = { 213575, 280818 };
-	private int balaurKilled = 0;
+	private final Map<Integer, Integer> balaurKilled = new ConcurrentHashMap<>(); // by the object ID of the player defending Kargate
 
 	public _24026AHandfromEachSide() {
 		super(24026);
@@ -110,7 +113,7 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 						case SETPRO3:
 							if (var != 2 || !QuestService.questTimerStart(env, 240))
 								return closeDialogWindow(env);
-							balaurKilled = 0;
+							balaurKilled.remove(player.getObjectId());
 							spawn(213575, player, 248.78f, 259.28f, 227.74f, (byte) 94); // Crusader
 							spawn(213575, player, 259.10f, 261.79f, 227.77f, (byte) 94); // 280818 Draconute Scout
 							return defaultCloseDialog(env, 2, 3); // 3
@@ -138,11 +141,12 @@ public class _24026AHandfromEachSide extends AbstractQuestHandler {
 		if (qs.getQuestVarById(0) == 3) {
 			int targetId = env.getTargetId();
 			if (targetId == 213575 || targetId == 280818) {
-				balaurKilled++;
-				if (balaurKilled == 2) {
+				int killed = balaurKilled.merge(player.getObjectId(), 1, Integer::sum);
+				if (killed == 2) {
 					spawn(213575, player, 248.78f, 259.28f, 227.74f, (byte) 94); // Crusader
 					spawn(213575, player, 259.10f, 261.79f, 227.77f, (byte) 94); // 280818 Draconute Scout
-				} else if (balaurKilled == 4) {
+				} else if (killed == 4) {
+					balaurKilled.remove(player.getObjectId());
 					QuestService.questTimerEnd(env);
 					if (kargateIsAlive(env)) {
 						changeQuestStep(env, 3, 4);
