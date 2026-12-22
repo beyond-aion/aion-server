@@ -182,18 +182,13 @@ public class ChatUtil {
 		int layer = posStr.length > 4 ? Integer.parseInt(posStr[4]) : 0;
 		Integer zSearchOffset = null;
 		if (layer > 0 && z == 0 && mapAndInstanceId == 400010000) { // abyss
-			switch (layer) {
-				case 1: // lower
-					z = 1700f;
-					break;
-				case 2: // core
-					z = 2350f;
-					break;
-				case 3: // upper
-					z = 2950f;
-					break;
-			}
-			zSearchOffset = -250;
+			z = switch (layer) {
+				case 1 -> 1700f; // lower
+				case 2 -> 2400f; // core
+				case 3 -> 3100f; // upper
+				default -> z;
+			};
+			zSearchOffset = -400;
 		}
 
 		return parsedCoordsToWorldPosition(mapAndInstanceId, x, y, z == 0 ? null : z, zSearchOffset);
@@ -210,16 +205,15 @@ public class ChatUtil {
 		instanceId += 1; // client counts instanceIds starting at 0, but on server side it starts at 1 (TODO change server side)
 		if (instanceId > 1 && !map.getAvailableInstanceIds().contains(instanceId))
 			instanceId = 1;
-		float geoZ;
-		if (z == null)
-			geoZ = GeoService.getInstance().getZ(mapId, x, y, 4000, 0, instanceId);
-		else if (zSearchOffset == null)
-			geoZ = GeoService.getInstance().getZ(mapId, x, y, z, instanceId); // search relative to input z (max diff = z ±2)
-		else
-			geoZ = GeoService.getInstance().getZ(mapId, x, y, z, z + zSearchOffset, instanceId);
-
-		if (!Float.isNaN(geoZ))
-			z = geoZ;
+		if (z == null) {
+			float geoZ = GeoService.getInstance().getZ(mapId, x, y, 4000, 0, instanceId);
+			if (!Float.isNaN(geoZ))
+				z = geoZ;
+		} else if (zSearchOffset != null) {
+			float geoZ = GeoService.getInstance().getZ(mapId, x, y, z, z + zSearchOffset, instanceId);
+			if (!Float.isNaN(geoZ))
+				z = geoZ;
+		}
 
 		return z == null ? null : World.getInstance().createPosition(mapId, x, y, z, (byte) 0, instanceId);
 	}
