@@ -633,6 +633,17 @@ public class SiegeService {
 		return null;
 	}
 
+	public SiegeLocation findFortressOrOutpost(int worldId, float x, float y, float z) {
+		FortressLocation fortress = findFortress(worldId, x, y, z);
+		if (fortress != null)
+			return fortress;
+		for (OutpostLocation outpost : getOutposts().values()) {
+			if (outpost.getWorldId() == worldId && outpost.isInsideLocation(x, y, z))
+				return outpost;
+		}
+		return null;
+	}
+
 	public void onPlayerLogin(final Player player) {
 		// not on login
 		// PacketSendUtility.sendPacket(player, new SM_ABYSS_ARTIFACT_INFO(getSiegeLocations().values()));

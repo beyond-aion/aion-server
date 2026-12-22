@@ -247,8 +247,8 @@ public class SiegeLocation implements ZoneHandler {
 	 * Moves the player to the given position, even if he is still loading the map.
 	 */
 	public static void moveOut(Player player, WorldPosition exit) {
-		if (player.isSpawned()) {
-			if (!player.isDead())
+		if (player.isSpawned() || player.getWorldId() != exit.getMapId()) {
+			if (player.isSpawned() && !player.isDead())
 				player.getFlyController().forceEndFlight(); // the client lands on teleport
 			TeleportService.teleportTo(player, exit); // the dead stay dead
 		} else { // the client receives its new position when it finished loading
