@@ -13,6 +13,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.world.WorldMapType;
 
 /**
  * @author Cheatkiller
@@ -34,6 +35,7 @@ abstract class QueenMosquaQuest extends AbstractQuestHandler {
 		qe.registerOnDie(questId);
 		qe.registerOnLogin(questId);
 		qe.registerOnLogOut(questId);
+		qe.registerOnEnterWorld(questId);
 		qe.registerOnQuestTimerEnd(questId);
 		qe.registerQuestNpc(HYAS).addOnQuestStart(questId);
 		qe.registerQuestNpc(TALOCS_MIRAGE).addOnTalkEvent(questId);
@@ -111,6 +113,11 @@ abstract class QueenMosquaQuest extends AbstractQuestHandler {
 	@Override
 	public boolean onDieEvent(QuestEnv env) {
 		return abandonIfWorking(env.getPlayer());
+	}
+
+	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		return env.getPlayer().getWorldId() != WorldMapType.TALOCS_HOLLOW.getId() && abandonIfWorking(env.getPlayer());
 	}
 
 	@Override

@@ -1,11 +1,11 @@
 package quest.inggison;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
+import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -69,19 +69,13 @@ public class _11033YouMakeMeSick extends AbstractQuestHandler {
 								if (QuestService.collectItemCheck(env, true)) {
 									qs.setQuestVarById(0, var + 1);
 									updateQuestStatus(env);
-									PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-									return true;
+									return sendQuestDialog(env, 10000);
 								} else
 									return sendQuestDialog(env, 10001);
 							}
 							return false;
 						case SETPRO2:
-							if (var == 1) {
-								giveQuestItem(env, 182206728, 1);
-								qs.setQuestVarById(0, var + 1);
-								updateQuestStatus(env);
-							}
-							return true;
+							return defaultCloseDialog(env, 1, 2, 182206728, 1);
 					}
 			}
 		}
@@ -96,9 +90,11 @@ public class _11033YouMakeMeSick extends AbstractQuestHandler {
 
 		if (id != 182206728)
 			return HandlerResult.UNKNOWN;
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 2)
+			return HandlerResult.FAILED;
 		removeQuestItem(env, 182206728, 1);
-		qs.setStatus(QuestStatus.REWARD);
-		updateQuestStatus(env);
+		changeQuestStep(env, 2, 2, true);
+		PacketSendUtility.broadcastPacket(player, new SM_SYSTEM_MESSAGE(ChatType.NORMAL, player, 1122008), true);
 		return HandlerResult.SUCCESS;
 	}
 }

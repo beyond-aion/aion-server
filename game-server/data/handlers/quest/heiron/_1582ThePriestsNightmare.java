@@ -53,9 +53,8 @@ public class _1582ThePriestsNightmare extends AbstractQuestHandler {
 					switch (env.getDialogActionId()) {
 						case USE_OBJECT: {
 							if (qs.getQuestVarById(0) == 0) {
-								qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
-								updateQuestStatus(env);
-								return true;
+								playQuestMovie(env, 206);
+								return changeQuestStep(env, 0, 1);
 							}
 						}
 					}
@@ -99,6 +98,8 @@ public class _1582ThePriestsNightmare extends AbstractQuestHandler {
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 700196) {
+				if (env.getDialogActionId() == USE_OBJECT || env.getDialogActionId() == QUEST_SELECT)
+					return sendQuestDialog(env, 10002);
 				if (env.getDialogActionId() == SELECT_QUEST_REWARD)
 					qs.setRewardGroup(qs.getBranch() == 0 ? 0 : 1);
 				return sendQuestEndDialog(env);

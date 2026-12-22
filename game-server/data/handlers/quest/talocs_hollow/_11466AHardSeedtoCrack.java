@@ -1,7 +1,6 @@
 package quest.talocs_hollow;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -75,6 +74,9 @@ public class _11466AHardSeedtoCrack extends AbstractQuestHandler {
 
 		if (id != 182209524)
 			return HandlerResult.UNKNOWN;
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs != null && !qs.isStartable())
+			return HandlerResult.FAILED;
 		sendQuestDialog(env, 4);
 		return HandlerResult.SUCCESS;
 	}

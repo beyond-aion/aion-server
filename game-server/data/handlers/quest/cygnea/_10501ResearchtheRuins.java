@@ -1,7 +1,6 @@
 package quest.cygnea;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -98,8 +97,7 @@ public class _10501ResearchtheRuins extends AbstractQuestHandler {
 					if (dialogActionId == QUEST_SELECT)
 						return sendQuestDialog(env, 2375);
 					if (dialogActionId == SETPRO5) {
-						// Spawn Beritra Raider for 10 minutes
-						spawnTemporarily(236250, player.getWorldMapInstance(), 2067.6863f, 386.52222f, 565.7099f, (byte) 70, 10);
+						spawnNearby(236250, player, 1); // Beritra Raider
 						return defaultCloseDialog(env, var, var + 1);
 					}
 				}

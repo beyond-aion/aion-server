@@ -1,7 +1,6 @@
 package quest.cygnea;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -25,6 +24,7 @@ import com.aionemu.gameserver.services.QuestService;
  */
 public class _10505SneezeAttack extends AbstractQuestHandler {
 
+	private final static int firstPageItemId = 182215608; // Page 1 of Beritra's Plans
 	private final static int workItemId = 182215612; // Restored Beritra's Plans
 
 	public _10505SneezeAttack() {
@@ -88,7 +88,7 @@ public class _10505SneezeAttack extends AbstractQuestHandler {
 						}
 
 						if (dialogActionId == SETPRO2) {
-							return defaultCloseDialog(env, var, var + 1);
+							return defaultCloseDialog(env, var, var + 1, firstPageItemId, 1);
 						}
 					}
 
@@ -113,7 +113,7 @@ public class _10505SneezeAttack extends AbstractQuestHandler {
 						}
 
 						if (dialogActionId == SETPRO4) {
-							return defaultCloseDialog(env, var, var + 1, workItemId, 1);
+							return defaultCloseDialog(env, var, var + 1, workItemId, 1, firstPageItemId, 1);
 						}
 					}
 				}

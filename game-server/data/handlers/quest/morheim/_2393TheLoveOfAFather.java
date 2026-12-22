@@ -31,16 +31,15 @@ public class _2393TheLoveOfAFather extends AbstractQuestHandler {
 	public HandlerResult onItemUseEvent(final QuestEnv env, Item item) {
 		final Player player = env.getPlayer();
 		final int id = item.getItemTemplate().getTemplateId();
-		final int itemObjId = item.getObjectId();
 
 		if (id != 182204162)
 			return HandlerResult.UNKNOWN;
 		if (!player.isInsideItemUseZone("DF2_ITEMUSEAREA_Q2393"))
 			return HandlerResult.UNKNOWN;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 0)
 			return HandlerResult.UNKNOWN;
-		player.getInventory().decreaseByObjectId(itemObjId, 1);
+		removeQuestItem(env, 182204162, player.getInventory().getItemCountByItemId(182204162));
 		giveQuestItem(env, 182204163, 1);
 		qs.setStatus(QuestStatus.REWARD);
 		updateQuestStatus(env);
@@ -60,15 +59,9 @@ public class _2393TheLoveOfAFather extends AbstractQuestHandler {
 					return sendQuestDialog(env, 4762);
 				return sendQuestStartDialog(env, 182204162, 1);
 			} else if (qs.getStatus() == QuestStatus.REWARD) {
-				if (env.getDialogActionId() == QUEST_SELECT && qs.getStatus() == QuestStatus.REWARD)
-					return sendQuestDialog(env, 2375);
-				else if (env.getDialogActionId() == SELECT_QUEST_REWARD) {
-					qs.setQuestVar(2);
-					qs.setStatus(QuestStatus.REWARD);
-					updateQuestStatus(env);
-					return sendQuestEndDialog(env);
-				} else
-					return sendQuestEndDialog(env);
+				if (env.getDialogActionId() == USE_OBJECT || env.getDialogActionId() == QUEST_SELECT)
+					return sendQuestDialog(env, 10002);
+				return sendQuestEndDialog(env);
 			}
 		}
 		return false;

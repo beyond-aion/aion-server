@@ -120,7 +120,7 @@ public class _1989ASagesTeachings extends DaevanionCeremony {
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
 							if (playerClass == PlayerClass.GUNNER || playerClass == PlayerClass.RIDER)
-								return sendQuestDialog(env, 2548);
+								return sendQuestDialog(env, 2546);
 							else
 								return sendQuestDialog(env, 2568);
 						case SETPRO1:
@@ -134,7 +134,7 @@ public class _1989ASagesTeachings extends DaevanionCeremony {
 					switch (env.getDialogActionId()) {
 						case QUEST_SELECT:
 							if (playerClass == PlayerClass.BARD)
-								return sendQuestDialog(env, 2633);
+								return sendQuestDialog(env, 2631);
 							else
 								return sendQuestDialog(env, 2653);
 						case SETPRO1:

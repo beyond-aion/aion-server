@@ -25,7 +25,7 @@ public class _1146DelicateMandrake extends AbstractQuestHandler {
 		qe.registerQuestNpc(203123).addOnTalkEvent(questId);
 		qe.registerQuestNpc(203139).addOnTalkEvent(questId);
 		qe.registerOnQuestTimerEnd(questId);
-		qe.registerOnEnterWorld(questId);
+		qe.registerOnLogin(questId);
 	}
 
 	@Override
@@ -45,6 +45,7 @@ public class _1146DelicateMandrake extends AbstractQuestHandler {
 					case QUEST_ACCEPT_1:
 						if (QuestService.startTimedQuest(env, 900)) {
 							giveQuestItem(env, 182200519, 1);
+							changeQuestStep(env, 0, 0, true);
 							return sendQuestDialog(env, 1003);
 						}
 						return false;
@@ -54,24 +55,14 @@ public class _1146DelicateMandrake extends AbstractQuestHandler {
 						return sendQuestSelectionDialog(env);
 				}
 			}
-		} else if (qs.getStatus() == QuestStatus.START) {
-			if (targetId == 203139) { // Krodis
-				switch (dialogActionId) {
-					case USE_OBJECT:
-						if (player.getInventory().getItemCountByItemId(182200519) > 0) {
-							return sendQuestDialog(env, 2375);
-						}
-						return false;
-					case SELECT_QUEST_REWARD:
-						removeQuestItem(env, 182200519, 1);
-						changeQuestStep(env, 0, 0, true);
-						QuestService.questTimerEnd(env);
-						return sendQuestDialog(env, 5);
-				}
-			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 203139) { // Krodis
-				return sendQuestEndDialog(env);
+				if (dialogActionId == USE_OBJECT || dialogActionId == QUEST_SELECT)
+					return sendQuestDialog(env, 2375);
+				boolean handled = sendQuestEndDialog(env);
+				if (qs.getStatus() == QuestStatus.COMPLETE)
+					QuestService.questTimerEnd(env);
+				return handled;
 			}
 		}
 		return false;
@@ -79,23 +70,12 @@ public class _1146DelicateMandrake extends AbstractQuestHandler {
 
 	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			removeQuestItem(env, 182200519, 1);
-			QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
-			return true;
-		}
-		return false;
+		return QuestService.abandonQuest(env.getPlayer(), questId, AbandonReason.REMOVED_BY_QUEST);
 	}
 
 	@Override
-	public boolean onEnterWorldEvent(QuestEnv env) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
+	public void onLoginEvent(QuestEnv env) {
 		// the timer doesn't survive a logout, without this the time limit could be avoided by logging in again
-		if (qs == null || qs.getStatus() != QuestStatus.START || player.getController().getQuestTimers().isRunning(questId))
-			return false;
-		return QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
+		QuestService.abandonQuest(env.getPlayer(), questId, AbandonReason.REMOVED_BY_QUEST);
 	}
 }

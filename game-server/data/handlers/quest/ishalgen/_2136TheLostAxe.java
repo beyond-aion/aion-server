@@ -90,7 +90,7 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 						qs.chooseReward(1);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
-						removeQuestItem(env, 182203130, 1);
+						removeQuestItem(env, 182203130, player.getInventory().getItemCountByItemId(182203130));
 						playQuestMovie(env, 216);
 						return sendQuestDialog(env, 6);
 					}
@@ -100,7 +100,7 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 						qs.chooseReward(0);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
-						removeQuestItem(env, 182203130, 1);
+						removeQuestItem(env, 182203130, player.getInventory().getItemCountByItemId(182203130));
 						return sendQuestDialog(env, 5);
 					}
 			}
@@ -144,7 +144,7 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 		ThreadPoolManager.getInstance().schedule(() -> {
 			if (onNpcLost(playerId, npc))
 				npc.getController().delete();
-		}, 5 * 60000);
+		}, 2 * 60000);
 	}
 
 	@Override

@@ -50,14 +50,17 @@ public class _2208MauInTenMinutesADay extends AbstractQuestHandler {
 					else if (var == 1)
 						return sendQuestDialog(env, 1352);
 				} else if (env.getDialogActionId() == SETPRO1) {
-					qs.setStatus(QuestStatus.REWARD);
-					updateQuestStatus(env);
-					return sendQuestSelectionDialog(env);
+					return defaultCloseDialog(env, 1, 1, true, false);
+				} else if (env.getDialogActionId() == FINISH_DIALOG) {
+					return closeDialogWindow(env);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 203591)
+			if (targetId == 203591) {
+				if (env.getDialogActionId() == USE_OBJECT || env.getDialogActionId() == QUEST_SELECT)
+					return sendQuestDialog(env, 2375);
 				return sendQuestEndDialog(env);
+			}
 		}
 		return false;
 	}
@@ -71,7 +74,7 @@ public class _2208MauInTenMinutesADay extends AbstractQuestHandler {
 		if (id != 182203205)
 			return HandlerResult.UNKNOWN;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 0)
 			return HandlerResult.FAILED;
 		player.getInventory().decreaseByObjectId(itemObjId, 1);
 		qs.setQuestVarById(0, 1);
