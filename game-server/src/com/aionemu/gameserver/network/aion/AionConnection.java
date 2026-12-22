@@ -11,13 +11,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.commons.configs.CommonsConfig;
 import com.aionemu.commons.network.netty.NettyConnection;
 import com.aionemu.commons.network.netty.NettyPipeline;
 import com.aionemu.commons.network.packet.BaseClientPacket;
 import com.aionemu.commons.network.packet.BasePacket;
 import com.aionemu.commons.utils.concurrent.ExecuteWrapper;
-import com.aionemu.commons.utils.concurrent.RunnableStatsManager;
 import com.aionemu.commons.utils.concurrent.SequentialExecutor;
 import com.aionemu.gameserver.configs.main.ThreadConfig;
 import com.aionemu.gameserver.configs.network.NetworkConfig;
@@ -174,13 +172,7 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 	protected final void writePacket(AionServerPacket packet, ByteBuf buffer) {
 		if (packet.getClass() != SM_MESSAGE.class && canReceivePacketInfoInChat()) // sent after this packet, it's being written right now
 			getChannel().eventLoop().execute(() -> sendPacketInfo(packet));
-		if (!CommonsConfig.RUNNABLESTATS_ENABLE) {
-			packet.write(this, buffer);
-			return;
-		}
-		long begin = System.nanoTime();
 		packet.write(this, buffer);
-		RunnableStatsManager.handleStats(packet.getClass(), "runImpl()", System.nanoTime() - begin);
 	}
 
 	private boolean canReceivePacketInfoInChat() {

@@ -5,9 +5,6 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import com.aionemu.commons.configs.CommonsConfig;
-import com.aionemu.commons.utils.concurrent.RunnableStatsManager;
-
 /**
  * @author lord_rex and MrPoke (based on l2j-free engines), Neon
  */
@@ -40,12 +37,7 @@ public abstract class AbstractFIFOPeriodicTaskManager<T> extends AbstractPeriodi
 		}
 		for (T task : processedTasks) {
 			try {
-				long begin = System.nanoTime();
 				callTask(task);
-				if (CommonsConfig.RUNNABLESTATS_ENABLE) {
-					long duration = System.nanoTime() - begin;
-					RunnableStatsManager.handleStats(task.getClass(), getCalledMethodName(), duration);
-				}
 			} catch (Exception e) {
 				log.error("Exception in {} processing {}", getClass().getSimpleName(), task, e);
 			}
@@ -57,6 +49,4 @@ public abstract class AbstractFIFOPeriodicTaskManager<T> extends AbstractPeriodi
 	}
 
 	protected abstract void callTask(T task);
-
-	protected abstract String getCalledMethodName();
 }
