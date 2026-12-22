@@ -3,7 +3,7 @@
 	<spawn_map map_id="400010000">
 		<!-- Abend -->
 		<spawn npc_id="278129" respawn_time="295">
-			<spot x="687.21" y="2841.99" z="1595.24" h="108"/>
+			<spot x="687.21" y="2841.99" z="1594.2244" h="108"/>
 		</spawn>
 		<!-- Achelos -->
 		<spawn npc_id="278638" respawn_time="295">
@@ -15,7 +15,7 @@
 		</spawn>
 		<!-- Adrastea -->
 		<spawn npc_id="278629" respawn_time="295">
-			<spot x="3112.2" y="958.904" z="1515" h="24"/>
+			<spot x="3112.2" y="958.904" z="1513.9072" h="24"/>
 		</spawn>
 		<!-- Aether's Defender -->
 		<spawn npc_id="251002" respawn_time="295">
@@ -51,7 +51,7 @@
 		</spawn>
 		<!-- Aleromia -->
 		<spawn npc_id="278573" respawn_time="295">
-			<spot x="2051" y="671.5" z="2842.66"/>
+			<spot x="2051" y="671.5" z="2841.9746"/>
 		</spawn>
 		<!-- Altak -->
 		<spawn npc_id="278041" respawn_time="295">
@@ -71,7 +71,7 @@
 		</spawn>
 		<!-- Ammu -->
 		<spawn npc_id="278068" respawn_time="295">
-			<spot x="1110.9" y="3125.74" z="1613.56" h="76"/>
+			<spot x="1110.9" y="3125.74" z="1613.0876" h="76"/>
 		</spawn>
 		<!-- Amos -->
 		<spawn npc_id="278545" respawn_time="295">
@@ -189,7 +189,7 @@
 		</spawn>
 		<!-- Andraste -->
 		<spawn npc_id="278018" respawn_time="295">
-			<spot x="1109.97" y="2959.12" z="1639.93" h="58"/>
+			<spot x="1109.97" y="2959.12" z="1638.5488" h="58"/>
 		</spawn>
 		<!-- Andros -->
 		<spawn npc_id="278063" respawn_time="295">
@@ -214,7 +214,7 @@
 		</spawn>
 		<!-- Aread -->
 		<spawn npc_id="278579" respawn_time="295">
-			<spot x="2103.25" y="747.375" z="1568.58"/>
+			<spot x="2103.25" y="747.375" z="1568.7056"/>
 		</spawn>
 		<!-- Aries -->
 		<spawn npc_id="278538" respawn_time="295">
@@ -446,7 +446,7 @@
 			<spot x="431.007" y="3158.32" z="2843.61" h="44"/>
 			<spot x="444.061" y="3069.98" z="2846.85" h="36"/>
 			<spot x="449.472" y="3130.06" z="2842.82" h="107"/>
-			<spot x="458.536" y="3245.5" z="2828.47" h="18"/>
+			<spot x="458.536" y="3245.5" z="2832.71" h="18"/>
 			<spot x="462.514" y="3267.25" z="2831.24" h="35"/>
 			<spot x="464.921" y="3103.4" z="2841.87" h="27"/>
 			<spot x="466.73" y="3043.58" z="2845.53" h="59"/>
@@ -505,7 +505,7 @@
 		</spawn>
 		<!-- Berg -->
 		<spawn npc_id="278067" respawn_time="295">
-			<spot x="1106.28" y="3131.75" z="1613.35" h="76"/>
+			<spot x="1106.28" y="3131.75" z="1612.8374" h="76"/>
 		</spawn>
 		<!-- Bergila -->
 		<spawn npc_id="278647" respawn_time="295">
@@ -758,11 +758,11 @@
 		</spawn>
 		<!-- Brinn -->
 		<spawn npc_id="278059" respawn_time="295">
-			<spot x="1105.4" y="2958.83" z="1639.93"/>
+			<spot x="1105.4" y="2958.83" z="1638.5488"/>
 		</spawn>
 		<!-- Brysa -->
 		<spawn npc_id="278130" respawn_time="295">
-			<spot x="690.674" y="2799.22" z="1595.22" h="18"/>
+			<spot x="690.674" y="2799.22" z="1594.2246" h="18"/>
 		</spawn>
 		<!-- Bronze Garcikhan -->
 		<spawn npc_id="254535" respawn_time="295">
@@ -789,7 +789,7 @@
 		</spawn>
 		<!-- Captain Mituna -->
 		<spawn npc_id="216850" respawn_time="295">
-			<spot x="1565.19" y="1944.87" z="2909.5" h="116" walker_id="10B5BA5023313B3D2952644289E8C080F62189C0" walker_index="1"/>
+			<spot x="1565.19" y="1944.87" z="2894.1" h="116" walker_id="10B5BA5023313B3D2952644289E8C080F62189C0" walker_index="1"/>
 		</spawn>
 		<!-- Captain Semund -->
 		<spawn npc_id="253016" respawn_time="1800">
@@ -805,7 +805,7 @@
 		</spawn>
 		<!-- Cesilie -->
 		<spawn npc_id="278520" respawn_time="295">
-			<spot x="2971.08" y="1054.77" z="1534.98" h="86"/>
+			<spot x="2971.08" y="1054.77" z="1533.6785" h="86"/>
 		</spawn>
 		<!-- Chieninenerk -->
 		<spawn npc_id="279020" respawn_time="295">
@@ -813,7 +813,7 @@
 		</spawn>
 		<!-- Chrioz -->
 		<spawn npc_id="278559" respawn_time="295">
-			<spot x="2972.22" y="1051.09" z="1534.98" h="28"/>
+			<spot x="2972.22" y="1051.09" z="1533.6782" h="28"/>
 		</spawn>
 		<!-- Cymaon -->
 		<spawn npc_id="278556" respawn_time="295">
@@ -911,7 +911,7 @@
 			<spot x="2833.99" y="1461.28" z="2664.58" h="18"/>
 			<spot x="2836.99" y="1509.25" z="2660.66" h="111"/>
 			<spot x="2970.43" y="1391.15" z="2720.5115" h="10" walker_id="4B47B518999217F476A58122D410DB4C1220424B"/>
-			<spot x="2837.91" y="1475.8" z="2664.83" h="36" random_walk="3"/>
+			<spot x="2837.91" y="1475.8" z="2665.0645" h="36" random_walk="3"/>
 			<spot x="2934.38" y="1443.83" z="2645.896" h="88" walker_id="1F709ADEC9F7041DF5557B2BA4624C92A23F929F"/>
 			<spot x="2961.44" y="1426.16" z="2648.4531" walker_id="D3A181E2FB01243E513B961CDA42F418C9BE0FA7"/>
 			<spot x="2971.99" y="1391.41" z="2720.51" h="66" random_walk="1"/>
@@ -928,7 +928,7 @@
 		</spawn>
 		<!-- Dagr -->
 		<spawn npc_id="278079" respawn_time="295">
-			<spot x="1594.04" y="2955.21" z="2943.25"/>
+			<spot x="1594.04" y="2955.21" z="2942.1089"/>
 		</spawn>
 		<!-- Dainn -->
 		<spawn npc_id="278080" respawn_time="295">
@@ -1068,7 +1068,7 @@
 		</spawn>
 		<!-- Deidamia -->
 		<spawn npc_id="278591" respawn_time="295">
-			<spot x="3215.75" y="1839.06" z="1470.26"/>
+			<spot x="3215.75" y="1839.06" z="1469.937"/>
 		</spawn>
 		<!-- Delilah -->
 		<spawn npc_id="278581" respawn_time="295">
@@ -1080,7 +1080,7 @@
 		</spawn>
 		<!-- Delling -->
 		<spawn npc_id="278081" respawn_time="295">
-			<spot x="1600.82" y="2946.8" z="2943.25"/>
+			<spot x="1600.82" y="2946.8" z="2942.9067"/>
 		</spawn>
 		<!-- Denegos -->
 		<spawn npc_id="278507" respawn_time="295">
@@ -1107,7 +1107,7 @@
 			<spot x="3068.78" y="1262.6" z="2647.02" h="97"/>
 			<spot x="3092.25" y="1364.83" z="2663.12" h="73"/>
 			<spot x="3106.24" y="1343.84" z="2664.36" h="99"/>
-			<spot x="3112.33" y="1370.36" z="2662.1" h="100"/>
+			<spot x="3112.33" y="1370.36" z="2661.8103" h="100"/>
 			<spot x="3114.63" y="1082.67" z="3010.9202" h="37" walker_id="D17C272A9B5265EC88FF9096C456A1EAC196F56A"/>
 			<spot x="3117.18" y="1060.3" z="3010.6956" h="92" walker_id="B37C418AC4BE86C6847E9CA84337734C419E8AFD"/>
 			<spot x="3135.47" y="1086.69" z="2743.0847" h="25" walker_id="C52A2DFF8AE184AEF7509AD3CC9E0969C4DFACCE"/>
@@ -1300,7 +1300,7 @@
 		</spawn>
 		<!-- Echo -->
 		<spawn npc_id="278513" respawn_time="295">
-			<spot x="2098.48" y="754.398" z="1568.97"/>
+			<spot x="2098.48" y="754.398" z="1568.1194"/>
 		</spawn>
 		<!-- Edvar -->
 		<spawn npc_id="278028" respawn_time="295">
@@ -1308,23 +1308,23 @@
 		</spawn>
 		<!-- Elaione -->
 		<spawn npc_id="278572" respawn_time="295">
-			<spot x="2045.25" y="661.125" z="2842.66"/>
+			<spot x="2045.25" y="661.125" z="2842.1155"/>
 		</spawn>
 		<!-- Eldorey -->
 		<spawn npc_id="278131" respawn_time="295">
-			<spot x="712.694" y="2792.68" z="1595.22" h="33"/>
+			<spot x="712.694" y="2792.68" z="1594.2246" h="33"/>
 		</spawn>
 		<!-- Elian -->
 		<spawn npc_id="278582" respawn_time="295">
-			<spot x="1688.08" y="2949.39" z="2942.69"/>
+			<spot x="1688.08" y="2949.39" z="2942.3213"/>
 		</spawn>
 		<!-- Elintos -->
 		<spawn npc_id="278561" respawn_time="295">
-			<spot x="2974.68" y="1047.91" z="1534.98" h="28"/>
+			<spot x="2974.68" y="1047.91" z="1533.6782" h="28"/>
 		</spawn>
 		<!-- Elsana -->
 		<spawn npc_id="278562" respawn_time="295">
-			<spot x="2970.16" y="1046.19" z="1534.98" h="28"/>
+			<spot x="2970.16" y="1046.19" z="1533.6782" h="28"/>
 		</spawn>
 		<!-- Eltnen Teleport Tower -->
 		<spawn npc_id="730074" respawn_time="295">
@@ -1362,7 +1362,7 @@
 		</spawn>
 		<!-- Erdias -->
 		<spawn npc_id="278631" respawn_time="295">
-			<spot x="3148.25" y="990.803" z="1515" h="63"/>
+			<spot x="3148.25" y="990.803" z="1513.9072" h="63"/>
 		</spawn>
 		<!-- Ereshkigal Legend -->
 		<spawn npc_id="730184" respawn_time="295">
@@ -1881,16 +1881,16 @@
 			<spot x="855.46" y="2139.43" z="2875.96" h="91"/>
 			<spot x="867.4" y="2168.68" z="2906.44" h="116"/>
 			<spot x="868.84" y="1971.73" z="2914.24" h="45"/>
-			<spot x="881.16" y="2067.27" z="2952.9" h="42"/>
-			<spot x="909.3" y="1928.2" z="2903.09" h="77"/>
+			<spot x="881.16" y="2067.27" z="2952" h="42"/>
+			<spot x="909.3" y="1928.2" z="2901.792" h="77"/>
 			<spot x="909.96" y="1983.9" z="2925.38" h="117"/>
-			<spot x="933.04" y="1949.02" z="2899.94" h="29"/>
-			<spot x="933.9" y="1935.55" z="2899.13" h="50"/>
+			<spot x="933.04" y="1949.02" z="2900.0464" h="29"/>
+			<spot x="933.9" y="1935.55" z="2898.8752" h="50"/>
 			<spot x="1042.35" y="1907.18" z="2921.58" h="105"/>
 			<spot x="1052.95" y="1946.96" z="2913.85" h="89"/>
 			<spot x="1071.81" y="1934.63" z="2918.87" h="58"/>
 			<spot x="1073.33" y="1872.59" z="2918.5" h="63"/>
-			<spot x="1080.17" y="1898.36" z="2918.16" h="119"/>
+			<spot x="1080.17" y="1898.36" z="2917.9351" h="119"/>
 		</spawn>
 		<!-- Gadorunerk -->
 		<spawn npc_id="278150" respawn_time="295">
@@ -1902,7 +1902,7 @@
 		</spawn>
 		<!-- Ganglot -->
 		<spawn npc_id="278089" respawn_time="295">
-			<spot x="2014.26" y="3223.02" z="1651.65"/>
+			<spot x="2014.26" y="3223.02" z="1651.147"/>
 		</spawn>
 		<!-- Ganud -->
 		<spawn npc_id="278026" respawn_time="295">
@@ -1926,7 +1926,7 @@
 		</spawn>
 		<!-- Garpedo -->
 		<spawn npc_id="278606" respawn_time="295">
-			<spot x="556.509" y="3337.88" z="2818.63" h="105"/>
+			<spot x="556.509" y="3337.88" z="2818.3687" h="105"/>
 		</spawn>
 		<!-- General Luhut -->
 		<spawn npc_id="253020" respawn_time="1800">
@@ -1943,7 +1943,7 @@
 			<spot x="2621.52" y="506.85" z="2886.7" h="102" random_walk="8"/>
 			<spot x="2625.63" y="532.76" z="2888.4226" h="24" walker_id="2A320A23C09255BB9451375730C60418B84B9F68"/>
 			<spot x="2634.76" y="547.487" z="2888.44" h="118" random_walk="8"/>
-			<spot x="2658.27" y="498.061" z="287.186" h="49"/>
+			<spot x="2658.27" y="498.061" z="2887.3875" h="49"/>
 			<spot x="2663.55" y="683.84" z="2894.4302" h="48" walker_id="1107F0421147D1891119FA9120AB6924B754B206"/>
 			<spot x="2993.96" y="767.917" z="2743.89" h="48"/>
 			<spot x="3007.85" y="819.511" z="2757.35" h="66"/>
@@ -1971,7 +1971,7 @@
 		</spawn>
 		<!-- Gilling -->
 		<spawn npc_id="278073" respawn_time="295">
-			<spot x="2144.25" y="648.625" z="2842.93"/>
+			<spot x="2144.25" y="648.625" z="2842.188"/>
 		</spawn>
 		<!-- Gymir -->
 		<spawn npc_id="278072" respawn_time="295">
@@ -1979,7 +1979,7 @@
 		</spawn>
 		<!-- Gjalf -->
 		<spawn npc_id="278090" respawn_time="295">
-			<spot x="2013.31" y="3227.39" z="1651.55"/>
+			<spot x="2013.31" y="3227.39" z="1651.147"/>
 		</spawn>
 		<!-- Glati -->
 		<spawn npc_id="278088" respawn_time="295">
@@ -1995,7 +1995,7 @@
 		</spawn>
 		<!-- Goimonerk -->
 		<spawn npc_id="278653" respawn_time="295">
-			<spot x="2912.1885" y="924.90338" z="1539.7612" h="30"/>
+			<spot x="2912.1885" y="924.90338" z="1539.6611" h="30"/>
 		</spawn>
 		<!-- Grabakr -->
 		<spawn npc_id="278105" respawn_time="295">
@@ -2003,7 +2003,7 @@
 		</spawn>
 		<!-- Grania -->
 		<spawn npc_id="278565" respawn_time="295">
-			<spot x="2971.55" y="1044.05" z="1534.98" h="28"/>
+			<spot x="2971.55" y="1044.05" z="1533.6782" h="28"/>
 		</spawn>
 		<!-- Greedy Pretor -->
 		<spawn npc_id="255694" respawn_time="295">
@@ -2129,7 +2129,7 @@
 		</spawn>
 		<!-- Himlem -->
 		<spawn npc_id="278062" respawn_time="295">
-			<spot x="1101.91" y="2961.48" z="1639.93"/>
+			<spot x="1101.91" y="2961.48" z="1638.5488"/>
 		</spawn>
 		<!-- Hippotades -->
 		<spawn npc_id="279057" respawn_time="295">
@@ -2180,7 +2180,7 @@
 		</spawn>
 		<!-- Hwiath -->
 		<spawn npc_id="278015" respawn_time="295">
-			<spot x="1596.63" y="2951.15" z="2943.25"/>
+			<spot x="1596.63" y="2951.15" z="2942.5203"/>
 		</spawn>
 		<!-- Iacchus -->
 		<spawn npc_id="278644" respawn_time="295">
@@ -2452,15 +2452,15 @@
 		</spawn>
 		<!-- Ineias -->
 		<spawn npc_id="278578" respawn_time="295">
-			<spot x="2103.12" y="762" z="1568.38"/>
+			<spot x="2103.12" y="762" z="1567.7007"/>
 		</spawn>
 		<!-- Ingen -->
 		<spawn npc_id="278064" respawn_time="295">
-			<spot x="1097.48" y="2958.45" z="1639.93"/>
+			<spot x="1097.48" y="2958.45" z="1638.5488"/>
 		</spawn>
 		<!-- Iva -->
 		<spawn npc_id="278066" respawn_time="295">
-			<spot x="1098.77" y="2965.57" z="1639.93"/>
+			<spot x="1098.77" y="2965.57" z="1638.5488"/>
 		</spawn>
 		<!-- Ivaldi -->
 		<spawn npc_id="278138" respawn_time="295">
@@ -2468,7 +2468,7 @@
 		</spawn>
 		<!-- Jafnhar -->
 		<spawn npc_id="278137" respawn_time="295">
-			<spot x="3376.05" y="2477.88" z="2861.69"/>
+			<spot x="3376.05" y="2477.88" z="2860.6445"/>
 		</spawn>
 		<!-- Jakurerk -->
 		<spawn npc_id="279007" respawn_time="295">
@@ -2480,7 +2480,7 @@
 		</spawn>
 		<!-- Javirunerk -->
 		<spawn npc_id="279009" respawn_time="295">
-			<spot x="3393.44" y="2435.54" z="2767.62" h="56"/>
+			<spot x="3393.44" y="2435.54" z="2766.6714" h="56"/>
 		</spawn>
 		<!-- Jebal -->
 		<spawn npc_id="278002" respawn_time="295">
@@ -2488,7 +2488,7 @@
 		</spawn>
 		<!-- Jenirius -->
 		<spawn npc_id="278632" respawn_time="295">
-			<spot x="3138.72" y="1007.51" z="1515" h="76"/>
+			<spot x="3138.72" y="1007.51" z="1513.9067" h="76"/>
 		</spawn>
 		<!-- Jielinlinerk -->
 		<spawn npc_id="279010" respawn_time="295">
@@ -2512,7 +2512,7 @@
 		</spawn>
 		<!-- Kanomene -->
 		<spawn npc_id="278577" respawn_time="295">
-			<spot x="2093.38" y="762.125" z="1568.38"/>
+			<spot x="2093.38" y="762.125" z="1567.9102"/>
 		</spawn>
 		<!-- Kanzat -->
 		<spawn npc_id="206315" respawn_time="295">
@@ -2583,12 +2583,12 @@
 			<spot x="2685.07" y="2073.28" z="3009.76" h="40"/>
 			<spot x="2691.33" y="2022.98" z="3012.9" h="42"/>
 			<spot x="2714.38" y="2089.5" z="3007.77" h="64"/>
-			<spot x="2721.54" y="2054.39" z="3011.76" h="112"/>
+			<spot x="2721.54" y="2054.39" z="3011.998" h="112"/>
 			<spot x="2735.38" y="2038.5" z="3015.42" h="93"/>
 		</spawn>
 		<!-- Klasa -->
 		<spawn npc_id="278065" respawn_time="295">
-			<spot x="1098.12" y="2961.89" z="1639.93"/>
+			<spot x="1098.12" y="2961.89" z="1638.5488"/>
 		</spawn>
 		<!-- Klaw Combat Prime -->
 		<spawn npc_id="255154" respawn_time="295">
@@ -2612,7 +2612,7 @@
 		</spawn>
 		<!-- Koska -->
 		<spawn npc_id="278069" respawn_time="295">
-			<spot x="1110.5" y="3131.36" z="1614.57" h="76"/>
+			<spot x="1110.5" y="3131.36" z="1613.1177" h="76"/>
 		</spawn>
 		<!-- Krog -->
 		<spawn npc_id="278030" respawn_time="295">
@@ -2711,7 +2711,7 @@
 			<spot x="1807.45" y="1552.61" z="2933.75" h="47"/>
 			<spot x="1833.75" y="1562.12" z="2936.34" h="101"/>
 			<spot x="1849.43" y="1540.24" z="2937.2" h="120"/>
-			<spot x="2068.13" y="1636.88" z="2966.9941" h="64" walker_id="CA21C19260241ADC60764F522C4E4187A80B5F37"/>
+			<spot x="2068.13" y="1636.88" z="2967.2295" h="64" walker_id="CA21C19260241ADC60764F522C4E4187A80B5F37"/>
 			<spot x="2324.11" y="1735.8" z="2879.75" h="110"/>
 			<spot x="2384.12" y="1499.22" z="2902.23" h="90"/>
 			<spot x="2401.83" y="1740.56" z="2878.33" h="52"/>
@@ -2760,7 +2760,7 @@
 			<spot x="1816.81" y="1525.8" z="2934.44" h="3"/>
 			<spot x="1833.12" y="1516.5" z="2935.25" h="29"/>
 			<spot x="1848.81" y="1494.62" z="2937.14" h="89"/>
-			<spot x="2068.13" y="1636.88" z="2966.9941" h="64" walker_id="CA21C19260241ADC60764F522C4E4187A80B5F37"/>
+			<spot x="2068.13" y="1636.88" z="2967.2295" h="64" walker_id="CA21C19260241ADC60764F522C4E4187A80B5F37"/>
 			<spot x="2327.96" y="1773.42" z="2874.11" h="91"/>
 			<spot x="2369.19" y="1513.8" z="2899.85" h="109"/>
 			<spot x="2375.29" y="1734.63" z="2879.36" h="93"/>
@@ -2794,11 +2794,11 @@
 		</spawn>
 		<!-- Lakadi -->
 		<spawn npc_id="278019" respawn_time="295">
-			<spot x="1110.1" y="2961.53" z="1639.93" h="58"/>
+			<spot x="1110.1" y="2961.53" z="1638.5488" h="58"/>
 		</spawn>
 		<!-- Lamia -->
 		<spawn npc_id="278592" respawn_time="295">
-			<spot x="3214" y="1837" z="1471.12"/>
+			<spot x="3214" y="1837" z="1470.302"/>
 		</spawn>
 		<!-- Larbig -->
 		<spawn npc_id="278031" respawn_time="295">
@@ -2806,7 +2806,7 @@
 		</spawn>
 		<!-- Larentia -->
 		<spawn npc_id="278633" respawn_time="295">
-			<spot x="3119.92" y="1014.07" z="1515" h="90"/>
+			<spot x="3119.92" y="1014.07" z="1513.9063" h="90"/>
 		</spawn>
 		<!-- Larva -->
 		<spawn npc_id="290119" respawn_time="295">
@@ -2950,32 +2950,32 @@
 		<!-- Leibo -->
 		<spawn npc_id="279030" respawn_time="295">
 			<spot x="2108.98" y="1952.66" z="1592.7961" h="87" walker_id="DCA94AEE97112B777B4E056E09996BB6E4325EBC"/>
-			<spot x="2130.44" y="1960.46" z="1595.66" h="61"/>
+			<spot x="2130.44" y="1960.46" z="1593.5125" h="61"/>
 			<spot x="2139.06" y="1919.77" z="1594.97" h="61"/>
-			<spot x="2154.99" y="1970.45" z="1593.8" h="20"/>
+			<spot x="2154.99" y="1970.45" z="1592.4346" h="20"/>
 			<spot x="2158.64" y="1946.22" z="1594.46" h="115"/>
 			<spot x="2170.45" y="1974.29" z="1591.5775" h="90" walker_id="7D4302C7F2353DB3FECCDA1F7DFE89C45124A8E4"/>
-			<spot x="2171.81" y="1959.14" z="1593.71" h="8"/>
+			<spot x="2171.81" y="1959.14" z="1593.5925" h="8"/>
 		</spawn>
 		<!-- Life Reaper -->
 		<spawn npc_id="253039" respawn_time="295">
-			<spot x="3012.659" y="3430.946" z="1527.365" h="6" random_walk="8"/>
+			<spot x="3012.659" y="3430.946" z="1527.365" h="6" random_walk="8" aerial_spawn="true"/>
 			<spot x="3023.408" y="3426.881" z="1519.988" h="36"/>
 			<spot x="3023.982" y="3402.968" z="1523.073" h="21"/>
-			<spot x="3029.48" y="3389.508" z="1531.366" h="83" random_walk="8"/>
+			<spot x="3029.48" y="3389.508" z="1531.366" h="83" random_walk="8" aerial_spawn="true"/>
 			<spot x="3045.656" y="3426.035" z="1522.018" h="44"/>
-			<spot x="3059.18" y="3429.426" z="1535.368" h="35" random_walk="8"/>
-			<spot x="3075.731" y="3400.341" z="1531.366" h="93" random_walk="8"/>
-			<spot x="3089.396" y="3404.112" z="1525.891" h="79" random_walk="8"/>
-			<spot x="3195.335" y="3298.237" z="1546.604" h="75" random_walk="8"/>
-			<spot x="3201.718" y="3337.629" z="1546.603" h="40" random_walk="8"/>
+			<spot x="3059.18" y="3429.426" z="1535.368" h="35" random_walk="8" aerial_spawn="true"/>
+			<spot x="3075.731" y="3400.341" z="1531.366" h="93" random_walk="8" aerial_spawn="true"/>
+			<spot x="3089.396" y="3404.112" z="1525.891" h="79" random_walk="8" aerial_spawn="true"/>
+			<spot x="3195.335" y="3298.237" z="1546.604" h="75" random_walk="8" aerial_spawn="true"/>
+			<spot x="3201.718" y="3337.629" z="1546.603" h="40" random_walk="8" aerial_spawn="true"/>
 			<spot x="3205.986" y="3288.469" z="1536.026" h="91"/>
-			<spot x="3213.69" y="3419.062" z="1556.685" h="27" random_walk="8"/>
-			<spot x="3213.84" y="3443.759" z="1560.687" h="33" random_walk="8"/>
-			<spot x="3219.972" y="3469.607" z="1556.684" h="48" random_walk="8"/>
+			<spot x="3213.69" y="3419.062" z="1556.685" h="27" random_walk="8" aerial_spawn="true"/>
+			<spot x="3213.84" y="3443.759" z="1560.687" h="33" random_walk="8" aerial_spawn="true"/>
+			<spot x="3219.972" y="3469.607" z="1556.684" h="48" random_walk="8" aerial_spawn="true"/>
 			<spot x="3221.035" y="3329.267" z="1532.721" h="8"/>
-			<spot x="3228.251" y="3497.723" z="1556.685" h="107" random_walk="8"/>
-			<spot x="3230.441" y="3299.776" z="1542.602" h="107" random_walk="8"/>
+			<spot x="3228.251" y="3497.723" z="1556.685" h="107" random_walk="8" aerial_spawn="true"/>
+			<spot x="3230.441" y="3299.776" z="1537.7478" h="107" random_walk="8"/>
 			<spot x="3240.548" y="3314.383" z="1535.121" h="39"/>
 			<spot x="3242.239" y="3284.37" z="1540.889" h="41"/>
 		</spawn>
@@ -3006,7 +3006,7 @@
 		</spawn>
 		<!-- Luciris -->
 		<spawn npc_id="278585" respawn_time="295">
-			<spot x="1636.5" y="3049.25" z="1668.38"/>
+			<spot x="1636.5" y="3049.25" z="1667.9617"/>
 		</spawn>
 		<!-- Lucius -->
 		<spawn npc_id="278510" respawn_time="295">
@@ -3111,8 +3111,8 @@
 		</spawn>
 		<!-- Makarah Adjutant -->
 		<spawn npc_id="216851" respawn_time="295">
-			<spot x="1565.19" y="1944.87" z="2909.5" h="116" walker_id="10B5BA5023313B3D2952644289E8C080F62189C0"/>
-			<spot x="1565.19" y="1944.87" z="2909.5" h="116" walker_id="10B5BA5023313B3D2952644289E8C080F62189C0"/>
+			<spot x="1565.19" y="1944.87" z="2894.0981" h="116" walker_id="10B5BA5023313B3D2952644289E8C080F62189C0"/>
+			<spot x="1565.19" y="1944.87" z="2894.0981" h="116" walker_id="10B5BA5023313B3D2952644289E8C080F62189C0"/>
 		</spawn>
 		<!-- Makidna -->
 		<spawn npc_id="278523" respawn_time="295">
@@ -3136,7 +3136,7 @@
 		</spawn>
 		<!-- Meladi -->
 		<spawn npc_id="278583" respawn_time="295">
-			<spot x="1688.46" y="2937.14" z="2942.93"/>
+			<spot x="1688.46" y="2937.14" z="2942.1997"/>
 		</spawn>
 		<!-- Melpomene -->
 		<spawn npc_id="278639" respawn_time="295">
@@ -3144,26 +3144,26 @@
 		</spawn>
 		<!-- Memory Reaper -->
 		<spawn npc_id="252539" respawn_time="295">
-			<spot x="3386.996" y="3082.756" z="1551.88" h="84" random_walk="8"/>
-			<spot x="3410.814" y="2999.832" z="1551.882" h="24" random_walk="8"/>
-			<spot x="3411.693" y="3039.75" z="1551.882" h="22" random_walk="8"/>
-			<spot x="3424.146" y="3071.909" z="1551.881" h="1" random_walk="8"/>
-			<spot x="3475.478" y="2932.286" z="1541.36" h="70" random_walk="8"/>
+			<spot x="3386.996" y="3082.756" z="1547.071" h="84" random_walk="8"/>
+			<spot x="3410.814" y="2999.832" z="1551.882" h="24" random_walk="8" aerial_spawn="true"/>
+			<spot x="3411.693" y="3039.75" z="1551.882" h="22" random_walk="8" aerial_spawn="true"/>
+			<spot x="3424.146" y="3071.909" z="1551.881" h="1" random_walk="8" aerial_spawn="true"/>
+			<spot x="3475.478" y="2932.286" z="1541.36" h="70" random_walk="8" aerial_spawn="true"/>
 			<spot x="3482.992" y="2916.405" z="1533.414" h="7"/>
 			<spot x="3489.448" y="2900.138" z="1530.769" h="53"/>
-			<spot x="3497.699" y="2907.161" z="1541.359" h="74" random_walk="8"/>
-			<spot x="3502.993" y="3064.632" z="1540.947" h="102" random_walk="8"/>
-			<spot x="3509.476" y="3099.251" z="1544.948" h="3" random_walk="8"/>
+			<spot x="3497.699" y="2907.161" z="1541.359" h="74" random_walk="8" aerial_spawn="true"/>
+			<spot x="3502.993" y="3064.632" z="1540.947" h="102" random_walk="8" aerial_spawn="true"/>
+			<spot x="3509.476" y="3099.251" z="1544.948" h="3" random_walk="8" aerial_spawn="true"/>
 			<spot x="3514.578" y="2919.264" z="1532.605" h="58"/>
-			<spot x="3523.884" y="3091.342" z="1544.949" h="42" random_walk="8"/>
-			<spot x="3531.159" y="2936.367" z="1541.359" h="94" random_walk="8"/>
-			<spot x="3532.897" y="3067.127" z="1540.947" h="6" random_walk="8"/>
-			<spot x="3538.144" y="2909.679" z="1541.359" h="85" random_walk="8"/>
+			<spot x="3523.884" y="3091.342" z="1544.949" h="42" random_walk="8" aerial_spawn="true"/>
+			<spot x="3531.159" y="2936.367" z="1541.359" h="94" random_walk="8" aerial_spawn="true"/>
+			<spot x="3532.897" y="3067.127" z="1540.947" h="6" random_walk="8" aerial_spawn="true"/>
+			<spot x="3538.144" y="2909.679" z="1541.359" h="85" random_walk="8" aerial_spawn="true"/>
 			<spot x="3556.938" y="2909.935" z="1531.645" h="96"/>
-			<spot x="3581.53" y="2966.092" z="1544.144" h="67" random_walk="8"/>
-			<spot x="3585.028" y="3001.097" z="1548.147" h="80" random_walk="8"/>
+			<spot x="3581.53" y="2966.092" z="1544.144" h="67" random_walk="8" aerial_spawn="true"/>
+			<spot x="3585.028" y="3001.097" z="1548.147" h="80" random_walk="8" aerial_spawn="true"/>
 			<spot x="3586.125" y="3008.933" z="1531.966" h="62"/>
-			<spot x="3607.668" y="2971.524" z="1548.147" h="98" random_walk="8"/>
+			<spot x="3607.668" y="2971.524" z="1548.147" h="98" random_walk="8" aerial_spawn="true"/>
 			<spot x="3614.557" y="2991.375" z="1541.546" h="62"/>
 		</spawn>
 		<!-- Menoetios -->
@@ -3176,7 +3176,7 @@
 		</spawn>
 		<!-- Merciless Ryugrad -->
 		<spawn npc_id="254528" respawn_time="3600">
-			<spot x="3015" y="1099" z="2755" h="26"/>
+			<spot x="3015" y="1099" z="2755" h="26" aerial_spawn="true"/>
 		</spawn>
 		<!-- Mercus -->
 		<spawn npc_id="278605" respawn_time="295">
@@ -3184,7 +3184,7 @@
 		</spawn>
 		<!-- Metna -->
 		<spawn npc_id="278586" respawn_time="295">
-			<spot x="1648.5" y="3049.12" z="1668.38"/>
+			<spot x="1648.5" y="3049.12" z="1667.6892"/>
 		</spawn>
 		<!-- Michalis -->
 		<spawn npc_id="278501" respawn_time="295">
@@ -3269,7 +3269,7 @@
 		<spawn npc_id="256637" respawn_time="295">
 			<spot x="720.83" y="2456.6" z="2902.74" h="65"/>
 			<spot x="732.86" y="2488.43" z="2913.56" h="110"/>
-			<spot x="736.16" y="2405.22" z="2884.09" h="2"/>
+			<spot x="736.16" y="2405.22" z="2882.9546" h="2"/>
 			<spot x="772.67" y="2392.93" z="2913.92" h="101"/>
 			<spot x="817.57" y="2006.45" z="2792.4" h="75"/>
 			<spot x="840.64" y="2217.79" z="2866.61" h="84"/>
@@ -3277,34 +3277,34 @@
 			<spot x="856.89" y="2136.57" z="2876.44" h="76"/>
 			<spot x="859.45" y="2244.4" z="2865.65" h="110"/>
 			<spot x="863.26" y="2167.51" z="2906.59" h="82"/>
-			<spot x="891.6" y="2050.06" z="2949.63" h="56"/>
-			<spot x="898.03" y="2089.85" z="2954.57" h="60"/>
-			<spot x="906.39" y="1926.89" z="2903.36" h="51"/>
+			<spot x="891.6" y="2050.06" z="2949.2671" h="56"/>
+			<spot x="898.03" y="2089.85" z="2952.4756" h="60"/>
+			<spot x="906.39" y="1926.89" z="2902.0959" h="51"/>
 			<spot x="906.81" y="1985.52" z="2924.89" h="11"/>
-			<spot x="910.25" y="2047.51" z="2944.81" h="62"/>
-			<spot x="931.88" y="1935.72" z="2899.24" h="48"/>
-			<spot x="932.51" y="1952.99" z="2899.93" h="42"/>
+			<spot x="910.25" y="2047.51" z="2944.9517" h="62"/>
+			<spot x="931.88" y="1935.72" z="2899.0425" h="48"/>
+			<spot x="932.51" y="1952.99" z="2900.1304" h="42"/>
 			<spot x="994.123" y="3064.88" z="2925.5" h="35"/>
 			<spot x="1024.31" y="3071.62" z="2926.55" h="111"/>
 			<spot x="1040.86" y="1909.74" z="2921.52" h="6"/>
 			<spot x="1053.43" y="1948.66" z="2913.96" h="32"/>
 			<spot x="1075.15" y="1934.15" z="2919.13" h="67"/>
-			<spot x="1182.02" y="3061.35" z="2912.67" h="109"/>
+			<spot x="1182.02" y="3061.35" z="2915.4392" h="109"/>
 			<spot x="1184.51" y="2997.41" z="2919.58" h="9"/>
-			<spot x="1191.54" y="3025.47" z="2915.85" h="55"/>
-			<spot x="1205.68" y="3048.74" z="2917.49" h="22"/>
+			<spot x="1191.54" y="3025.47" z="2915.6152" h="55"/>
+			<spot x="1205.68" y="3048.74" z="2916.5088" h="22"/>
 			<spot x="1220.96" y="2991.49" z="2940.21" h="39"/>
-			<spot x="1230.54" y="3047.88" z="2916" h="25"/>
-			<spot x="1235.05" y="3015.74" z="2916.96" h="76"/>
+			<spot x="1230.54" y="3047.88" z="2916.2886" h="25"/>
+			<spot x="1235.05" y="3015.74" z="2916.634" h="76"/>
 			<spot x="1238.2" y="2993.87" z="2940.4" h="49"/>
 			<spot x="1262.17" y="3024.44" z="2944.13" h="49"/>
 			<spot x="1272.61" y="2928.01" z="2930.73" h="86"/>
 			<spot x="1278.49" y="2969.38" z="2962.07" h="19"/>
 			<spot x="1284.11" y="3090.96" z="2916.68" h="70"/>
-			<spot x="1293.39" y="2942.21" z="2904.35" h="95"/>
+			<spot x="1293.39" y="2942.21" z="2904.4905" h="95"/>
 			<spot x="1294.18" y="3049.1" z="2947.58" h="78"/>
-			<spot x="1309.39" y="2950.53" z="2904.86" h="45"/>
-			<spot x="1327.39" y="2960.59" z="2904.4" h="19"/>
+			<spot x="1309.39" y="2950.53" z="2904.2466" h="45"/>
+			<spot x="1327.39" y="2960.59" z="2904.2744" h="19"/>
 			<spot x="1336.96" y="2928.19" z="2930.25" h="48"/>
 			<spot x="1341.11" y="2966.41" z="2966.81" h="33"/>
 			<spot x="1346.12" y="3060.13" z="2907.63" h="31"/>
@@ -3312,7 +3312,7 @@
 		</spawn>
 		<!-- Mist -->
 		<spawn npc_id="278124" respawn_time="295">
-			<spot x="2921.93" y="961.451" z="2813.19"/>
+			<spot x="2921.93" y="961.451" z="2811.4871"/>
 		</spawn>
 		<!-- Moia -->
 		<spawn npc_id="278504" respawn_time="295">
@@ -3332,7 +3332,7 @@
 		</spawn>
 		<!-- Mont -->
 		<spawn npc_id="278128" respawn_time="295">
-			<spot x="707.46" y="2851.94" z="1595.22" h="90"/>
+			<spot x="707.46" y="2851.94" z="1594.2244" h="90"/>
 		</spawn>
 		<!-- Morheim Teleport Device -->
 		<spawn npc_id="730077" respawn_time="295">
@@ -3406,7 +3406,7 @@
 		</spawn>
 		<!-- Nidhoggr -->
 		<spawn npc_id="278078" respawn_time="295">
-			<spot x="1593.15" y="2947.64" z="2943.25"/>
+			<spot x="1593.15" y="2947.64" z="2942.3457"/>
 		</spawn>
 		<!-- Nightmare Reaper -->
 		<spawn npc_id="252543" respawn_time="295">
@@ -3414,7 +3414,7 @@
 		</spawn>
 		<!-- Nineve -->
 		<spawn npc_id="278077" respawn_time="295">
-			<spot x="2143.88" y="660.875" z="2842.95"/>
+			<spot x="2143.88" y="660.875" z="2842.2681"/>
 		</spawn>
 		<!-- Nobus -->
 		<spawn npc_id="279043" respawn_time="295">
@@ -3422,7 +3422,7 @@
 		</spawn>
 		<!-- Noiman -->
 		<spawn npc_id="278136" respawn_time="295">
-			<spot x="732.517" y="2802.66" z="1595.22" h="46"/>
+			<spot x="732.517" y="2802.66" z="1594.2246" h="46"/>
 		</spawn>
 		<!-- Nonorerk -->
 		<spawn npc_id="278649" respawn_time="295">
@@ -3430,7 +3430,7 @@
 		</spawn>
 		<!-- Nordri -->
 		<spawn npc_id="278075" respawn_time="295">
-			<spot x="1600.43" y="2954.74" z="2943.25"/>
+			<spot x="1600.43" y="2954.74" z="2942.8994"/>
 		</spawn>
 		<!-- Norn -->
 		<spawn npc_id="278076" respawn_time="295">
@@ -3438,12 +3438,12 @@
 		</spawn>
 		<!-- Nug -->
 		<spawn npc_id="278061" respawn_time="295">
-			<spot x="1101.28" y="2958.03" z="1639.93"/>
+			<spot x="1101.28" y="2958.03" z="1638.5488"/>
 		</spawn>
 		<!-- Nukurinerk -->
 		<spawn npc_id="279028" respawn_time="295">
 			<spot x="1433.04" y="1850.23" z="2900.94"/>
-			<spot x="2069.55" y="2711.71" z="2914"/>
+			<spot x="2069.55" y="2711.71" z="2913.1577"/>
 			<spot x="2725.02" y="1567.97" z="2890.08"/>
 		</spawn>
 		<!-- Obel -->
@@ -3546,17 +3546,13 @@
 		<spawn npc_id="278038" respawn_time="295">
 			<spot x="923.279" y="3009.71" z="1655.35" h="104"/>
 		</spawn>
-		<!-- Peja -->
-		<spawn npc_id="832827" respawn_time="295">
-			<spot x="1403.275" y="1439.12" z="208.1002" h="90"/>
-		</spawn>
 		<!-- Pelasgus -->
 		<spawn npc_id="279056" respawn_time="295">
 			<spot x="2844.891" y="948.478" z="1533.648" h="106"/>
 		</spawn>
 		<!-- Pellatino -->
 		<spawn npc_id="278563" respawn_time="295">
-			<spot x="2973.46" y="1045.84" z="1534.98" h="28"/>
+			<spot x="2973.46" y="1045.84" z="1533.6782" h="28"/>
 		</spawn>
 		<!-- Peroniad -->
 		<spawn npc_id="278000" respawn_time="295">
@@ -3651,7 +3647,7 @@
 		</spawn>
 		<!-- Radone -->
 		<spawn npc_id="278560" respawn_time="295">
-			<spot x="2969.21" y="1048.42" z="1534.98" h="28"/>
+			<spot x="2969.21" y="1048.42" z="1533.6782" h="28"/>
 		</spawn>
 		<!-- Ragerock -->
 		<spawn npc_id="254540" respawn_time="3600">
@@ -3663,7 +3659,7 @@
 		</spawn>
 		<!-- Raithor -->
 		<spawn npc_id="278643" respawn_time="295">
-			<spot x="2340" y="1790" z="2260"/>
+			<spot x="2340" y="1790" z="2258.8799"/>
 		</spawn>
 		<!-- Ranx Assault -->
 		<spawn npc_id="255177" respawn_time="295">
@@ -3904,7 +3900,7 @@
 		</spawn>
 		<!-- Riudona -->
 		<spawn npc_id="278013" respawn_time="295">
-			<spot x="2138.41" y="654.632" z="2843.53"/>
+			<spot x="2138.41" y="654.632" z="2842.0688"/>
 		</spawn>
 		<!-- RM-114c -->
 		<spawn npc_id="256675" respawn_time="300">
@@ -4094,7 +4090,7 @@
 		</spawn>
 		<!-- Septimus -->
 		<spawn npc_id="278515" respawn_time="295">
-			<spot x="1642.45" y="3042.4" z="1668.97"/>
+			<spot x="1642.45" y="3042.4" z="1668.1179"/>
 		</spawn>
 		<!-- Shadow's Defender -->
 		<spawn npc_id="251036" respawn_time="295">
@@ -4243,7 +4239,7 @@
 			<spot x="1289.61" y="793.176" z="1485.11" h="37"/>
 			<spot x="1313.45" y="820.009" z="1479.38" h="108"/>
 			<spot x="1315.91" y="848.497" z="1476.41" h="9"/>
-			<spot x="1411.73" y="880.08" z="147.077" h="37"/>
+			<spot x="1411.73" y="880.08" z="1471.08" h="37"/>
 			<spot x="1434.27" y="920.656" z="1470.77" h="56"/>
 			<spot x="1456.08" y="937.586" z="1471.36" h="104"/>
 			<spot x="1586.48" y="1037.62" z="1491.56" h="108" random_walk="8"/>
@@ -4298,7 +4294,7 @@
 		</spawn>
 		<!-- Soniksius -->
 		<spawn npc_id="278519" respawn_time="295">
-			<spot x="2973.78" y="1054.5" z="1534.85" h="86"/>
+			<spot x="2973.78" y="1054.5" z="1533.6785" h="86"/>
 		</spawn>
 		<!-- Soul Reaper -->
 		<spawn npc_id="253037" respawn_time="295">
@@ -4358,7 +4354,7 @@
 			<spot x="1855.24" y="2189.4" z="2943.1" h="49"/>
 			<spot x="1869.18" y="1480.29" z="2937.05" h="94"/>
 			<spot x="1869.31" y="2279.92" z="2944.78" h="6"/>
-			<spot x="1869.85" y="2267.61" z="2885.56" h="69"/>
+			<spot x="1869.85" y="2267.61" z="2885.7993" h="69"/>
 			<spot x="1870.56" y="2295.85" z="2945.31" h="101"/>
 			<spot x="1888.51" y="2261.07" z="2945.55" h="63"/>
 			<spot x="1908.2" y="1574.14" z="2944.6" h="100"/>
@@ -4414,10 +4410,10 @@
 		</spawn>
 		<!-- Strange Lake Spirit -->
 		<spawn npc_id="256617" respawn_time="295">
-			<spot x="1220.18" y="3078.63" z="2917.97" h="17"/>
-			<spot x="1293.7" y="2966.71" z="2906.19" h="45"/>
-			<spot x="1308" y="2952.52" z="2904.95" h="14"/>
-			<spot x="1313.51" y="2952.08" z="2904.58" h="66"/>
+			<spot x="1220.18" y="3078.63" z="2917.469" h="17"/>
+			<spot x="1293.7" y="2966.71" z="2905.1934" h="45"/>
+			<spot x="1308" y="2952.52" z="2904.3357" h="14"/>
+			<spot x="1313.51" y="2952.08" z="2904.0632" h="66"/>
 			<spot x="1540.05" y="2895.48" z="2932.82" h="51"/>
 			<spot x="1546.22" y="2892.25" z="2933.15" h="56"/>
 			<spot x="1564.31" y="3050.95" z="2940.51" h="5"/>
@@ -4434,7 +4430,7 @@
 			<spot x="1702.42" y="3021.19" z="2939.66" h="112"/>
 			<spot x="1738.72" y="2994.48" z="2940.3" h="67"/>
 			<spot x="1923" y="2762" z="2810.9" h="42"/>
-			<spot x="2014.93" y="2798.13" z="2833.08" h="88"/>
+			<spot x="2014.93" y="2798.13" z="2832.0962" h="88"/>
 		</spawn>
 		<!-- Suirunerk -->
 		<spawn npc_id="279060" respawn_time="295">
@@ -4530,7 +4526,7 @@
 		</spawn>
 		<!-- Svekk -->
 		<spawn npc_id="278060" respawn_time="295">
-			<spot x="1105.93" y="2962.92" z="1639.93"/>
+			<spot x="1105.93" y="2962.92" z="1638.5488"/>
 		</spawn>
 		<!-- Tainted Guard Stone -->
 		<spawn npc_id="254556" respawn_time="295">
@@ -4565,7 +4561,7 @@
 		</spawn>
 		<!-- Tellus -->
 		<spawn npc_id="278506" respawn_time="295">
-			<spot x="2861.77" y="1041.29" z="1528.97"/>
+			<spot x="2861.77" y="1041.29" z="1528.2527"/>
 		</spawn>
 		<!-- Teminon Coin Fountain -->
 		<spawn npc_id="730142" respawn_time="295">
@@ -4577,7 +4573,7 @@
 		</spawn>
 		<!-- Teres -->
 		<spawn npc_id="278566" respawn_time="295">
-			<spot x="2976.08" y="1043.69" z="1534.98" h="28"/>
+			<spot x="2976.08" y="1043.69" z="1533.6782" h="28"/>
 		</spawn>
 		<!-- Terita -->
 		<spawn npc_id="278534" respawn_time="295">
@@ -4609,11 +4605,11 @@
 		</spawn>
 		<!-- Theon -->
 		<spawn npc_id="278516" respawn_time="295">
-			<spot x="1681.58" y="2942.89" z="2943.53"/>
+			<spot x="1681.58" y="2942.89" z="2942.1943"/>
 		</spawn>
 		<!-- Tiberius -->
 		<spawn npc_id="278514" respawn_time="295">
-			<spot x="2053.41" y="663.092" z="2843.25"/>
+			<spot x="2053.41" y="663.092" z="2842.5203"/>
 		</spawn>
 		<!-- Tiele -->
 		<spawn npc_id="278146" respawn_time="295">
@@ -4621,7 +4617,7 @@
 		</spawn>
 		<!-- Tienshunerk -->
 		<spawn npc_id="279015" respawn_time="295">
-			<spot x="3219.44" y="1838.31" z="1470.34"/>
+			<spot x="3219.44" y="1838.31" z="1469.8005"/>
 		</spawn>
 		<!-- Tierunerk -->
 		<spawn npc_id="279004" respawn_time="295">
@@ -4772,7 +4768,7 @@
 		</spawn>
 		<!-- Vicht -->
 		<spawn npc_id="278127" respawn_time="295">
-			<spot x="729.416" y="2845.22" z="1595.22" h="76"/>
+			<spot x="729.416" y="2845.22" z="1594.2246" h="76"/>
 		</spawn>
 		<!-- Vile Acheron Drake -->
 		<spawn npc_id="254526" respawn_time="295">

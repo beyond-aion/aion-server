@@ -144,11 +144,11 @@
 		</spawn>
 		<!-- IDCromede_Invisible_NPC -->
 		<spawn npc_id="282083">
-			<spot x="710" y="629" z="198"/>
+			<spot x="710" y="629" z="196.8284"/>
 		</spawn>
 		<!-- IDCromede_Invisible_NPC15 -->
 		<spawn npc_id="282115">
-			<spot x="568.19" y="833.13" z="226.33"/>
+			<spot x="568.19" y="833.13" z="225.8264"/>
 		</spawn>
 		<!-- IDCromede_Invisible_NPC17 -->
 		<spawn npc_id="282117">
@@ -157,7 +157,7 @@
 		<!-- IDCromede_Invisible_NPC2 -->
 		<spawn npc_id="282084">
 			<spot x="662.258" y="782.549" z="216.234"/>
-			<spot x="662.28" y="774.43" z="216.85"/>
+			<spot x="662.28" y="774.43" z="216.2625"/>
 		</spawn>
 		<!-- IDCromede_Invisible_NPC5 -->
 		<spawn npc_id="282087">
@@ -352,7 +352,7 @@
 			<spot x="557.71" y="754.998" z="225.773" h="90"/>
 			<spot x="562.42" y="783.82" z="215.88855" h="60" walker_id="43D45463DD3FEA3AF249837D1BEA21579F34D342"/>
 			<spot x="571.524" y="769.923" z="215.566" h="90"/>
-			<spot x="577.69" y="824.1" z="225.54214" h="60" walker_id="6414EB8DB7103D93868700B9F97F8204DDBEBF0D"/>
+			<spot x="577.69" y="824.1" z="225.7822" h="60" walker_id="6414EB8DB7103D93868700B9F97F8204DDBEBF0D"/>
 		</spawn>
 		<!-- Manor Servant -->
 		<spawn npc_id="216983">
@@ -423,7 +423,7 @@
 		</spawn>
 		<!-- Robstin -->
 		<spawn npc_id="282116">
-			<spot x="677.825" y="584.14" z="210.464"/>
+			<spot x="677.825" y="584.14" z="212.6858"/>
 		</spawn>
 		<!-- Robstin's Corpse -->
 		<spawn npc_id="700939">

@@ -6,7 +6,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Belani Base -->
 				<spawn npc_id="802693" handler="FLAG">
-					<spot x="187.29445" y="200.62192" z="1511.9462" h="5" />
+					<spot x="187.29445" y="200.62192" z="1490.0647" h="5" />
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="BELUS">
@@ -135,7 +135,7 @@
 				</spawn>
 				<!-- Belani Scout Patrol -->
 				<spawn npc_id="277720" respawn_time="1500" handler="OUTRIDER">
-					<spot x="130.03802" y="295.2478" z="1539.8369" h="15" />
+					<spot x="130.03802" y="295.2478" z="1540.0764" h="15" />
 					<spot x="201.10844" y="121.06506" z="1540.5361" h="45" />
 					<spot x="101.16" y="257.45197" z="1546.527" h="15" />
 					<spot x="224.38606" y="113.17119" z="1540.2938" h="15" />
@@ -214,7 +214,7 @@
 				</spawn>
 				<!-- Belani Scout Patrol -->
 				<spawn npc_id="277720" respawn_time="1500" handler="OUTRIDER">
-					<spot x="130.03802" y="295.2478" z="1539.8369" h="15" />
+					<spot x="130.03802" y="295.2478" z="1540.0764" h="15" />
 					<spot x="201.10844" y="121.06506" z="1540.5361" h="45" />
 					<spot x="101.16" y="257.45197" z="1546.527" h="15" />
 					<spot x="224.38606" y="113.17119" z="1540.2938" h="15" />
@@ -293,7 +293,7 @@
 				</spawn>
 				<!-- Belani Scout Patrol -->
 				<spawn npc_id="277720" respawn_time="1500" handler="OUTRIDER">
-					<spot x="130.03802" y="295.2478" z="1539.8369" h="15" />
+					<spot x="130.03802" y="295.2478" z="1540.0764" h="15" />
 					<spot x="201.10844" y="121.06506" z="1540.5361" h="45" />
 					<spot x="101.16" y="257.45197" z="1546.527" h="15" />
 					<spot x="224.38606" y="113.17119" z="1540.2938" h="15" />
@@ -349,7 +349,7 @@
 				<!-- Belani Grunt -->
 				<spawn npc_id="277640" respawn_time="180" handler="SENTINEL">
 					<spot x="198.83856" y="212.93652" z="1489.274" />
-					<spot x="211.37541" y="172.4435" z="1492.2649" h="50" />
+					<spot x="211.37541" y="172.4435" z="1489.6643" h="50" />
 					<spot x="199.51418" y="184.28403" z="1489.6643" />
 					<spot x="190.31686" y="229.65575" z="1489.5294" h="5" />
 				</spawn>
@@ -377,7 +377,7 @@
 				</spawn>
 				<!-- Belani Scout Patrol -->
 				<spawn npc_id="277720" respawn_time="1500" handler="OUTRIDER">
-					<spot x="130.03802" y="295.2478" z="1539.8369" h="15" />
+					<spot x="130.03802" y="295.2478" z="1540.0764" h="15" />
 					<spot x="101.16" y="257.45197" z="1546.527" h="15" />
 				</spawn>
 				<!-- Belani Recon Searcher -->
@@ -401,7 +401,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Belfarth Base -->
 				<spawn npc_id="802715" handler="FLAG">
-					<spot x="202.76358" y="1861.6301" z="1511.9462" h="5" />
+					<spot x="202.76358" y="1861.6301" z="1490.0859" h="5" />
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="BELUS">
@@ -772,7 +772,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Beling Base -->
 				<spawn npc_id="802737" handler="FLAG">
-					<spot x="1865.5791" y="1842.6656" z="1511.9462" h="5" />
+					<spot x="1865.5791" y="1842.6656" z="1490.0586" h="5" />
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="BELUS">
@@ -1163,7 +1163,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Belsal Base -->
 				<spawn npc_id="802759" handler="FLAG">
-					<spot x="1847.9998" y="181.83011" z="1511.9462" h="5" />
+					<spot x="1847.9998" y="181.83011" z="1490.252" h="5" />
 				</spawn>
 			</occupier_template>
 			<occupier_template occupier="BELUS">
@@ -1553,7 +1553,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Ivy Temple -->
 				<spawn npc_id="802957" handler="FLAG">
-					<spot x="571.7128" y="572.41235" z="1550.3589" />
+					<spot x="571.7128" y="572.41235" z="1545.3779" />
 				</spawn>
 				<!-- Ivy Temple Gate -->
 				<spawn npc_id="882301" respawn_time="295" handler="SENTINEL">
@@ -1636,7 +1636,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Highland Temple -->
 				<spawn npc_id="802979" handler="FLAG">
-					<spot x="571.8113" y="1476.5089" z="1549.9562" />
+					<spot x="571.8113" y="1476.5089" z="1545.3779" />
 				</spawn>
 				<!-- Highland Temple Gate -->
 				<spawn npc_id="882303" respawn_time="295" handler="SENTINEL">
@@ -1719,7 +1719,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Alpine Temple -->
 				<spawn npc_id="803001" handler="FLAG">
-					<spot x="1475.8936" y="1475.8771" z="1548.5024" />
+					<spot x="1475.8936" y="1475.8771" z="1545.3779" />
 				</spawn>
 				<!-- Alpine Temple Gate -->
 				<spawn npc_id="882305" respawn_time="295" handler="SENTINEL">
@@ -1802,7 +1802,7 @@
 			<occupier_template occupier="PEACE">
 				<!-- Granweir Temple -->
 				<spawn npc_id="803023" handler="FLAG">
-					<spot x="1475.5448" y="571.87085" z="1548.6063" />
+					<spot x="1475.5448" y="571.87085" z="1545.3777" />
 				</spawn>
 				<!-- Granweir Temple Gate -->
 				<spawn npc_id="882307" respawn_time="295" handler="SENTINEL">

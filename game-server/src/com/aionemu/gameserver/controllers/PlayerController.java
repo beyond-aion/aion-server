@@ -104,6 +104,8 @@ public class PlayerController extends CreatureController<Player> {
 		if (object instanceof Creature creature) {
 			if (creature instanceof Npc npc) {
 				PacketSendUtility.sendPacket(getOwner(), new SM_NPC_INFO(npc, getOwner()));
+				if (npc.getWaypointMotion() != 0)
+					PacketSendUtility.sendPacket(getOwner(), new SM_SHOW_NPC_MOTION(npc.getObjectId(), SM_SHOW_NPC_MOTION.MotionType.MOVE, npc.getWaypointMotion()));
 				if (npc instanceof SummonedHouseNpc houseNpc)
 					sendHouseScriptsIfButler(houseNpc);
 				if (npc instanceof Kisk) {
