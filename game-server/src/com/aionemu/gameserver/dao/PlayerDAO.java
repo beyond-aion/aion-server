@@ -154,14 +154,17 @@ public class PlayerDAO {
 	}
 
 	public static PlayerCommonData loadPlayerCommonData(int playerObjId) {
+		PlayerCommonData cd = null;
+		long exp = 0;
+		boolean online = false;
 		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement("SELECT * FROM players WHERE id = ?")) {
 			stmt.setInt(1, playerObjId);
 			try (ResultSet resultSet = stmt.executeQuery()) {
 				if (resultSet.next()) {
-					PlayerCommonData cd = new PlayerCommonData(playerObjId);
+					cd = new PlayerCommonData(playerObjId);
 					cd.setName(resultSet.getString("name"));
 					cd.setPlayerClass(PlayerClass.valueOf(resultSet.getString("player_class")));
-					cd.setExp(resultSet.getLong("exp")); // set class before exp for daeva determination
+					exp = resultSet.getLong("exp");
 					cd.setRecoverableExp(resultSet.getLong("recoverexp"));
 					cd.setRace(Race.valueOf(resultSet.getString("race")));
 					cd.setGender(Gender.valueOf(resultSet.getString("gender")));
@@ -174,7 +177,7 @@ public class PlayerDAO {
 					cd.setBonusTitleId(resultSet.getInt("bonus_title_id"));
 					cd.setWhNpcExpands(resultSet.getInt("wh_npc_expands"));
 					cd.setWhBonusExpands(resultSet.getInt("wh_bonus_expands"));
-					cd.setOnline(resultSet.getBoolean("online"));
+					online = resultSet.getBoolean("online");
 					cd.setMailboxLetters(resultSet.getInt("mailbox_letters"));
 					cd.setDp(resultSet.getInt("dp"));
 					cd.setDeathCount(resultSet.getInt("soul_sickness"));
@@ -188,13 +191,19 @@ public class PlayerDAO {
 					cd.setWorldOwnerId(resultSet.getInt("world_owner"));
 					cd.setMentorFlagTime(resultSet.getInt("mentor_flag_time"));
 					cd.setLastTransferTime(resultSet.getLong("last_transfer_time"));
-					return cd;
 				}
 			}
 		} catch (Exception e) {
 			log.error("Could not load PlayerCommonData data for player: {}", playerObjId, e);
+			return null;
 		}
-		return null;
+		if (cd != null) {
+			// loads the quests to find out if the player is a daeva, so it must not run while the connection above is in use. Otherwise, a few
+			// simultaneous logins take all connections of the pool and wait for each other until they time out
+			cd.setExp(exp);
+			cd.setOnline(online); // after the exp, since setExp only looks for the daeva status of offline players
+		}
+		return cd;
 	}
 
 	/**
