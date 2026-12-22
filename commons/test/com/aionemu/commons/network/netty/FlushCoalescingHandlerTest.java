@@ -1,0 +1,94 @@
+package com.aionemu.commons.network.netty;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.concurrent.TimeUnit;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelOutboundHandlerAdapter;
+import io.netty.channel.embedded.EmbeddedChannel;
+
+public class FlushCoalescingHandlerTest {
+
+	private EmbeddedChannel channel;
+	private int flushes;
+
+	@BeforeEach
+	public void connect() {
+		channel = new EmbeddedChannel(new ChannelOutboundHandlerAdapter() {
+
+			@Override
+			public void flush(ChannelHandlerContext ctx) {
+				flushes++;
+				ctx.flush();
+			}
+		}, new FlushCoalescingHandler());
+		channel.freezeTime();
+		advance(10_000_000);
+	}
+
+	@AfterEach
+	public void close() {
+		channel.finishAndReleaseAll();
+	}
+
+	private void send(Object message) {
+		channel.writeAndFlush(message);
+	}
+
+	private void advance(long nanos) {
+		channel.advanceTimeBy(nanos, TimeUnit.NANOSECONDS);
+		channel.runScheduledPendingTasks();
+	}
+
+	@Test
+	public void sendsSinglePacketsImmediately() {
+		for (int i = 0; i < 3; i++) {
+			send(i);
+			assertEquals(i, (Integer) channel.readOutbound());
+			advance(FlushCoalescingHandler.INTERVAL_NANOS);
+		}
+		assertEquals(3, flushes);
+	}
+
+	@Test
+	public void sendsFollowingPacketsTogetherAndInOrder() {
+		for (int i = 0; i < 100; i++)
+			send(i);
+		assertEquals(0, (Integer) channel.readOutbound());
+		assertNull(channel.readOutbound());
+		advance(FlushCoalescingHandler.INTERVAL_NANOS - 1);
+		assertNull(channel.readOutbound());
+		advance(1);
+		for (int i = 1; i < 100; i++)
+			assertEquals(i, (Integer) channel.readOutbound());
+		assertEquals(2, flushes);
+	}
+
+	@Test
+	public void keepsSendingAfterADelayedFlush() {
+		for (int i = 0; i < 10; i++) {
+			send(i);
+			send(-i);
+			advance(FlushCoalescingHandler.INTERVAL_NANOS);
+			assertEquals(i, (Integer) channel.readOutbound());
+			assertEquals(-i, (Integer) channel.readOutbound());
+		}
+	}
+
+	@Test
+	public void sendsWaitingPacketsBeforeClosing() {
+		send(1);
+		send(2);
+		channel.close();
+		assertFalse(channel.isOpen());
+		assertEquals(1, (Integer) channel.readOutbound());
+		assertEquals(2, (Integer) channel.readOutbound());
+		advance(FlushCoalescingHandler.INTERVAL_NANOS); // the timer finds nothing left to flush
+		assertEquals(2, flushes);
+	}
+}

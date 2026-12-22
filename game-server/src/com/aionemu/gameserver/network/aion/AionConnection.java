@@ -11,6 +11,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.commons.network.netty.FlushCoalescingHandler;
 import com.aionemu.commons.network.netty.NettyConnection;
 import com.aionemu.commons.network.netty.NettyPipeline;
 import com.aionemu.commons.network.packet.BaseClientPacket;
@@ -32,7 +33,6 @@ import com.aionemu.gameserver.services.player.PlayerLeaveWorldService;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.Channel;
-import io.netty.handler.flush.FlushConsolidationHandler;
 
 /**
  * Object representing connection between GameServer and Aion Client.
@@ -89,8 +89,7 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 		AionConnection connection = new AionConnection(channel, new SequentialExecutor(packetExecutor));
 		NettyPipeline.init(channel, connection, MAX_PACKET_SIZE, AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE,
 			new AionCryptHandler(connection, connection.getCrypt()));
-		// broadcasts write many packets in a row, this flushes them together
-		channel.pipeline().addFirst("flushConsolidation", new FlushConsolidationHandler(FlushConsolidationHandler.DEFAULT_EXPLICIT_FLUSH_AFTER_FLUSHES, true));
+		channel.pipeline().addFirst("flushCoalescing", new FlushCoalescingHandler());
 		return connection;
 	}
 
