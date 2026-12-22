@@ -10,6 +10,8 @@ import com.aionemu.gameserver.services.QuestService;
 
 public abstract class ArenaTrial extends AbstractQuestHandler {
 
+	private static final int HUNT_COMPLETE = 2 | (3 << 6) | (3 << 12) | (3 << 18);
+	private static final int ARENA_COMPLETE = 0x0A000007;
 	private static final int SUCCESS = 0x0A000005;
 	private static final int RETRY = 0x0A000006;
 
@@ -47,6 +49,37 @@ public abstract class ArenaTrial extends AbstractQuestHandler {
 				return defaultCloseDialog(env, 7, 7);
 		}
 		return false;
+	}
+
+	protected boolean reportTrial(QuestEnv env, QuestState qs) {
+		int progress = qs.getQuestVars().getQuestVars();
+		int action = env.getDialogActionId();
+		boolean talk = action == USE_OBJECT || action == QUEST_SELECT;
+		if (progress == 1 && qs.getStatus() == QuestStatus.START) {
+			if (talk)
+				return sendQuestDialog(env, 1352);
+			return action == SETPRO2 && defaultCloseDialog(env, 1, 2);
+		}
+
+		int group = switch (progress) {
+			case HUNT_COMPLETE -> 0;
+			case ARENA_COMPLETE, 7 -> 1; // Older saves only stored the arena step.
+			case 9 -> 2;
+			default -> -1;
+		};
+		boolean started = qs.getStatus() == QuestStatus.START;
+		if (group < 0 || (started && group == 2))
+			return false;
+		if (talk && group != 2)
+			return sendQuestDialog(env, group == 0 ? 3398 : 3739);
+		if (started && action != SELECT_QUEST_REWARD)
+			return false;
+		qs.setRewardGroup(group);
+		if (started) {
+			qs.setStatus(QuestStatus.REWARD);
+			updateQuestStatus(env);
+		}
+		return sendQuestEndDialog(env);
 	}
 
 	protected boolean recordHuntKill(QuestEnv env, QuestState qs, int counter) {

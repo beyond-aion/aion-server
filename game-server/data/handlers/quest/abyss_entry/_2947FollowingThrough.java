@@ -75,6 +75,8 @@ public class _2947FollowingThrough extends ArenaTrial {
 								return sendQuestDialog(env, 1019);
 							}
 							return false;
+						case SETPRO11:
+							return qs.getQuestVars().getQuestVars() == 0 && defaultCloseDialog(env, 0, 1);
 						case SETPRO12:
 							if (var == 0) {
 								return defaultCloseDialog(env, 0, 4); // 4
@@ -89,17 +91,7 @@ public class _2947FollowingThrough extends ArenaTrial {
 					}
 					break;
 				case 204301: // Aegir
-					switch (dialogActionId) {
-						case USE_OBJECT:
-							if (var == 7) {
-								return sendQuestDialog(env, 3739);
-							}
-							return false;
-						case SELECT_QUEST_REWARD:
-							updateQuestStatus(env);
-							return sendQuestDialog(env, 6);
-					}
-					break;
+					return reportTrial(env, qs);
 				case 204089: // Garm
 					return arenaDialog(env, qs);
 				case 700268: // Statue of Urgasch
@@ -107,16 +99,8 @@ public class _2947FollowingThrough extends ArenaTrial {
 						return true; // loot
 					}
 			}
-		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 204301) { // Aegir
-				if (env.getDialogActionId() == USE_OBJECT)
-					return sendQuestDialog(env, 3739);
-				else {
-					qs.setRewardGroup(1); // not variable anymore (previously you had 3 choices how to finish the quest), so always reward group 1
-					return sendQuestEndDialog(env);
-				}
-			}
-		}
+		} else if (qs.getStatus() == QuestStatus.REWARD && targetId == 204301)
+			return reportTrial(env, qs);
 		return false;
 	}
 

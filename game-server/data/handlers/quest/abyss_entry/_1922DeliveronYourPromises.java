@@ -52,6 +52,8 @@ public class _1922DeliveronYourPromises extends ArenaTrial {
 								return sendQuestDialog(env, 1011);
 							}
 							return false;
+						case SETPRO11:
+							return qs.getQuestVars().getQuestVars() == 0 && defaultCloseDialog(env, 0, 1);
 						case SETPRO12:
 							return defaultCloseDialog(env, 0, 4); // 4
 						case FINISH_DIALOG:
@@ -59,36 +61,12 @@ public class _1922DeliveronYourPromises extends ArenaTrial {
 					}
 					break;
 				case 203901: // Telemachus
-					switch (env.getDialogActionId()) {
-						case USE_OBJECT:
-							if (var == 7)
-								return sendQuestDialog(env, 3739);
-							return false;
-						// Should be removed (it's for backward compatibility)
-						// Epeios sets REWARD status now and doesn't reach this part
-						case SELECT_QUEST_REWARD:
-							if (var == 7) {
-								qs.setStatus(QuestStatus.REWARD);
-								updateQuestStatus(env);
-								return sendQuestDialog(env, 6);
-							}
-					}
-					break;
+					return reportTrial(env, qs);
 				case 203764: // Epeios
 					return arenaDialog(env, qs);
 			}
-		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 203901) { // Telemachus
-				if (env.getDialogActionId() == USE_OBJECT)
-					return sendQuestDialog(env, 3739);
-				else if (env.getDialogActionId() == SELECT_QUEST_REWARD)
-					return sendQuestDialog(env, 6);
-				else {
-					qs.setRewardGroup(1); // always reward group 1 since other choices than arena are not available anymore
-					return sendQuestEndDialog(env);
-				}
-			}
-		}
+		} else if (qs.getStatus() == QuestStatus.REWARD && targetId == 203901)
+			return reportTrial(env, qs);
 		return false;
 	}
 
