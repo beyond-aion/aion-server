@@ -5,9 +5,7 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
-import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.DamageInfo;
@@ -284,9 +282,9 @@ public class NpcController extends CreatureController<Npc> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
-		if (getOwner().isDead())
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+		if (getOwner().isDead() || !getOwner().isSpawned()) // a delayed hit can land after the NPC was removed
 			return;
 		final Creature actingCreature;
 
@@ -296,11 +294,10 @@ public class NpcController extends CreatureController<Npc> {
 		else
 			actingCreature = attacker.getMaster();
 
-		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
 		Npc npc = getOwner();
-		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker);
-		if (actingCreature instanceof Player)
+		if (npc.isSpawned() && actingCreature instanceof Player)
 			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
 	}
 
