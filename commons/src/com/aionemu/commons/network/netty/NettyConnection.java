@@ -244,6 +244,16 @@ public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends E
 	}
 
 	/**
+	 * Encrypts the packet at the end of the buffer on an I/O thread, if the protocol is encrypted. The encryption may append data to the packet, but
+	 * must update the size header then.
+	 *
+	 * @param start
+	 *          Index of the packet's size header. Everything before belongs to other packets.
+	 */
+	protected void encrypt(ByteBuf buffer, int start) {
+	}
+
+	/**
 	 * @return True if a packet that could not be read closes the connection, false if it is just ignored.
 	 */
 	protected boolean isReadFailureFatal() {
