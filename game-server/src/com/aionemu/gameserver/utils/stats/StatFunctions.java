@@ -187,7 +187,8 @@ public class StatFunctions {
 		AbyssRankTemplate rank = getAbyssRank(victim);
 		if (rank == null)
 			return 0;
-		return (long) (rank.getDropPoint() * (DataManager.ABYSS_POINT_WORLD_MOD_TABLE.getDropPointMod(victim.getWorldId(), victim.getRace()) * apMultiplier));
+		float worldMod = DataManager.ABYSS_POINT_WORLD_MOD_TABLE.getDropPointMod(victim.getWorldId(), victim.getRace());
+		return (long) (rank.getDropPoint() * (worldMod * apMultiplier));
 	}
 
 	/**

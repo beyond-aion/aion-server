@@ -155,8 +155,11 @@ public class PvpService {
 			else if (attacker instanceof TemporaryPlayerTeam<?> team && team.getLeaderObject().getRace() != victim.getRace())
 				teamMembers = team.getMembers();
 
+			// the damage of members who are dead or too far away is lost for the team
+			int damage = attacker instanceof TemporaryPlayerTeam<?> team ? teamDamages.getDamageByTeam(team, m -> canGetReward(m, victim))
+				: damageInfo.getDamage();
 			// Add damage last, so we don't include damage from same race. (Duels, Arena)
-			killersAp += rewardPlayerTeam(teamMembers, attacker instanceof TemporaryPlayerTeam, victim, damageInfo.getDamage(), totalDamage, apWinMulti,
+			killersAp += rewardPlayerTeam(teamMembers, attacker instanceof TemporaryPlayerTeam, victim, damage, totalDamage, apWinMulti,
 				victimXp, damageInfo == firstDamage);
 		}
 
@@ -216,22 +219,20 @@ public class PvpService {
 		}
 	}
 
+	private static boolean canGetReward(Player member, Player victim) {
+		return member.isOnline() && !member.isDead() && PositionUtil.isInRange(member, victim, GroupConfig.GROUP_MAX_DISTANCE);
+	}
+
 	/**
 	 * A player alone gets its part of the victim's AP, DP and XP times its level difference modifier. A team gets the part truncated as a whole and
 	 * splits it by weights that decrease the further a member is below the team's highest level, then each member's part is reduced by its own level
-	 * difference to the victim. The order of the float operations matters for the rounding.
+	 * difference to the victim. Mentors share the AP and DP but get no XP. The order of the float operations matters for the rounding.
 	 *
 	 * @return AP of the team members after the rank difference modifier, see {@link AbyssPointsService#addKillAp}.
 	 */
 	private int rewardPlayerTeam(Collection<Player> teamMember, boolean isTeam, Player victim, int damage, int totalDamage, float apWinMulti,
 		int victimXp, boolean firstAttacker) {
-		List<Player> players = new ArrayList<>();
-
-		for (Player member : teamMember) {
-			if (!member.isOnline() || member.isDead() || !PositionUtil.isInRange(member, victim, GroupConfig.GROUP_MAX_DISTANCE))
-				continue;
-			players.add(member);
-		}
+		List<Player> players = teamMember.stream().filter(m -> canGetReward(m, victim)).toList();
 		// They are all dead or out of range.
 		if (players.isEmpty())
 			return 0;
@@ -247,7 +248,9 @@ public class PvpService {
 		int teamDp = StatFunctions.calculateTeamPool(dpBase, split, damage, totalDamage, firstAttacker, true);
 		int teamXp = StatFunctions.calculateTeamPool(victimXp, split, damage, totalDamage, firstAttacker, true);
 		Map<Player, Float> shares = isTeam ? DataManager.PARTY_EXP_MOD_TABLE.getShares(players) : Map.of();
-		boolean isMentorTeam = isTeam && players.stream().anyMatch(Player::isMentor);
+		List<Player> nonMentors = players.stream().filter(p -> !p.isMentor()).toList();
+		Map<Player, Float> xpShares = isTeam ? DataManager.PARTY_EXP_MOD_TABLE.getShares(nonMentors) : Map.of();
+		boolean isMentorTeam = isTeam && teamMember.stream().anyMatch(Player::isMentor);
 		int killersAp = 0;
 
 		for (Player member : players) {
@@ -257,7 +260,8 @@ public class PvpService {
 			boolean killLimitReached = CustomConfig.MAX_DAILY_PVP_KILLS > 0
 				&& KillCounter.addKillFor(member.getObjectId(), victim.getObjectId()) >= CustomConfig.MAX_DAILY_PVP_KILLS;
 			if (!killLimitReached && apBase > 0) {
-				int ap = isTeam ? StatFunctions.calculateTeamMemberAp(teamAp, shares.get(member), pvpMod) : StatFunctions.calculatePvpApReward(member, victim, apPart);
+				int ap = isTeam ? StatFunctions.calculateTeamMemberAp(teamAp, shares.get(member), pvpMod)
+					: StatFunctions.calculatePvpApReward(member, victim, apPart);
 				killersAp += AbyssPointsService.addKillAp(member, victim, victim.getAbyssRank().getRank().getId(), ap, Rates.AP_PVP);
 			}
 			int dp = isTeam ? StatFunctions.calculateTeamMemberDp(teamDp, shares.get(member), pvpMod, member.getLevel())
@@ -265,7 +269,8 @@ public class PvpService {
 			if (dp > 0)
 				member.getCommonData().addDp(Rates.DP_PVP.calcResult(member, dp));
 			// PvP XP has its own limits, independent of the kill count above
-			int xpReward = isTeam ? (int) StatFunctions.calculateTeamMemberXp(teamXp, shares.get(member), xpMod) : (int) (xpPart * (100f * xpMod / 100f));
+			int xpReward = isTeam ? (int) StatFunctions.calculateTeamMemberXp(teamXp, xpShares.getOrDefault(member, 0f), xpMod)
+				: (int) (xpPart * (100f * xpMod / 100f));
 			if (isMentorTeam)
 				xpReward = (int) Math.min(xpReward, DataManager.MENTEE_EXP_LIMIT_TABLE.getExpLimit(member.getLevel()));
 			if (xpReward > 0) {

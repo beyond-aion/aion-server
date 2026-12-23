@@ -160,11 +160,6 @@ public class AbyssRankTemplate {
 	}
 
 	/**
-	 * @param victimRank
-	 *          Rank of the defeated player.
-	 * @return Percent modifier of the AP gain against that rank.
-	 */
-	/**
 	 * @param victimRankId
 	 *          Abyss rank id of the killed player or NPC, 0 if it has none.
 	 * @return The AP modifier in percent for a kill of the given rank by a player of this rank.
@@ -176,7 +171,7 @@ public class AbyssRankTemplate {
 	}
 
 	/**
-	 * @return The AP for a kill of the given rank after the rank difference modifier, rounded half up like retail.
+	 * @return The AP for a kill of the given rank after the rank difference modifier, rounded half up.
 	 */
 	public int applyRankDiffMod(int ap, int victimRankId) {
 		long scaled = (long) ap * getRankDiffMod(victimRankId);

@@ -46,10 +46,9 @@ public class PlayerTeamDistributionService {
 			team.forEach(filteredStats);
 		}
 
-		// All non-mentors are not nearby or dead
-		if (filteredStats.players.isEmpty() || !filteredStats.hasLivingPlayer) {
+		// All members are not nearby or dead
+		if (filteredStats.livingMembers.isEmpty())
 			return;
-		}
 
 		NpcTemplate template = owner.getObjectTemplate();
 		FirstAttackSplitRate splitRate = template.getFirstAttackSplitRate();
@@ -60,24 +59,31 @@ public class PlayerTeamDistributionService {
 		// mentors gain nothing, but their share of the team's XP is lost
 		long teamMentors = team.getMembers().stream().filter(Player::isMentor).count();
 		teamXp = applyMentorPenalty(teamXp, teamMentors, team.size());
+		// unlike XP, the other rewards don't count the damage of members who are dead or too far away, it is lost for the team
+		int countedDamage = teamDamageList.getDamageByTeam(team, filteredStats::canGetReward);
 		// a team's AP and DP never round down to nothing
-		int teamDp = StatFunctions.calculateTeamPool(template.getDp(), splitRate, damage, totalDamage, firstAttacker, true);
+		int teamDp = StatFunctions.calculateTeamPool(template.getDp(), splitRate, countedDamage, totalDamage, firstAttacker, true);
 		boolean apAllowed = !(filteredStats.mentorsInRange > 0 && CustomConfig.MENTOR_GROUP_AP);
-		int teamAp = apAllowed ? StatFunctions.calculateTeamPool(template.getAbyssPoint(), splitRate, damage, totalDamage, firstAttacker, true) : 0;
-		int teamGp = StatFunctions.calculateTeamPool(template.getGloryPoint(), splitRate, damage, totalDamage, firstAttacker, false);
+		int teamAp = !apAllowed ? 0
+			: StatFunctions.calculateTeamPool(template.getAbyssPoint(), splitRate, countedDamage, totalDamage, firstAttacker, true);
+		int teamGp = StatFunctions.calculateTeamPool(template.getGloryPoint(), splitRate, countedDamage, totalDamage, firstAttacker, false);
 		float instanceApMultiplier = owner.getPosition().getWorldMapInstance().getInstanceHandler().getApMultiplier();
-		// dead players shouldn't receive AP/EP/DP
-		List<Player> livingMembers = filteredStats.players.stream().filter(p -> !p.isDead()).toList();
-		Map<Player, Float> shares = DataManager.PARTY_EXP_MOD_TABLE.getShares(livingMembers);
-		for (Player member : livingMembers) {
+		// dead players shouldn't receive AP/EP/DP, mentors only get no XP
+		Map<Player, Float> shares = DataManager.PARTY_EXP_MOD_TABLE.getShares(filteredStats.livingMembers);
+		List<Player> livingNonMentors = filteredStats.livingMembers.stream().filter(p -> !p.isMentor()).toList();
+		Map<Player, Float> xpShares = DataManager.PARTY_EXP_MOD_TABLE.getShares(livingNonMentors);
+		for (Player member : filteredStats.livingMembers) {
+			float levelMod = DataManager.PC_EXP_MOD_TABLE.getMultiplier(member.getLevel(), owner.getLevel());
+			float xpShare = xpShares.getOrDefault(member, 0f);
+			if (xpShare > 0) {
+				long rewardXp = StatFunctions.calculateTeamMemberXp(teamXp, xpShare, levelMod);
+				if (teamMentors > 0)
+					rewardXp = Math.min(rewardXp, DataManager.MENTEE_EXP_LIMIT_TABLE.getExpLimit(member.getLevel()));
+				member.getCommonData().addExp(rewardXp, Rates.XP_GROUP_HUNTING, template.getL10n());
+			}
 			float teamShare = shares.get(member);
 			if (teamShare <= 0)
 				continue;
-			float levelMod = DataManager.PC_EXP_MOD_TABLE.getMultiplier(member.getLevel(), owner.getLevel());
-			long rewardXp = StatFunctions.calculateTeamMemberXp(teamXp, teamShare, levelMod);
-			if (teamMentors > 0)
-				rewardXp = Math.min(rewardXp, DataManager.MENTEE_EXP_LIMIT_TABLE.getExpLimit(member.getLevel()));
-			member.getCommonData().addExp(rewardXp, Rates.XP_GROUP_HUNTING, template.getL10n());
 			if (teamDp > 0)
 				member.getCommonData().addDp(StatFunctions.calculateTeamMemberDp(teamDp, teamShare, levelMod, member.getLevel()));
 			if (teamAp > 0)
@@ -87,7 +93,7 @@ public class PlayerTeamDistributionService {
 			if (rewardGp > 0)
 				GloryPointsService.addGp(member.getObjectId(), rewardGp);
 		}
-		if (owner.getAi().ask(AIQuestion.REWARD_LOOT)) {
+		if (filteredStats.hasLivingPlayer && owner.getAi().ask(AIQuestion.REWARD_LOOT)) {
 			// Give Drop
 			DamageInfo<Player> mostDamageMember = teamDamageList.getMostDamageByTeam(team);
 			if (mostDamageMember == null) {
@@ -116,6 +122,7 @@ public class PlayerTeamDistributionService {
 	private static class PlayerTeamRewardStats implements Consumer<Player> {
 
 		final List<Player> players = new ArrayList<>();
+		final List<Player> livingMembers = new ArrayList<>();
 		final boolean disableRangeChecks;
 		int highestLevel = 0;
 		int mentorsInRange = 0;
@@ -129,9 +136,11 @@ public class PlayerTeamDistributionService {
 
 		@Override
 		public void accept(Player member) {
-			if (member.isOnline() && PositionUtil.isInRange(member, owner, disableRangeChecks ? 9999 : GroupConfig.GROUP_MAX_DISTANCE)) {
+			if (isOnlineInRange(member)) {
 				QuestEngine.getInstance().onKill(new QuestEnv(owner, member, 0));
 
+				if (!member.isDead())
+					livingMembers.add(member);
 				if (member.isMentor()) {
 					mentorsInRange++;
 				} else {
@@ -143,6 +152,14 @@ public class PlayerTeamDistributionService {
 						highestLevel = member.getLevel();
 				}
 			}
+		}
+
+		boolean canGetReward(Player member) {
+			return !member.isDead() && isOnlineInRange(member);
+		}
+
+		private boolean isOnlineInRange(Player member) {
+			return member.isOnline() && PositionUtil.isInRange(member, owner, disableRangeChecks ? 9999 : GroupConfig.GROUP_MAX_DISTANCE);
 		}
 	}
 }
