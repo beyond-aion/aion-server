@@ -1,7 +1,5 @@
 package com.aionemu.gameserver.ai;
 
-import java.util.EnumSet;
-
 import com.aionemu.gameserver.ai.handler.*;
 import com.aionemu.gameserver.ai.manager.SimpleAttackManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
@@ -24,17 +22,12 @@ import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.services.NpcShoutsService;
 import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.knownlist.KnownList;
 
 /**
  * @author ATracer
  */
 public abstract class NpcAI extends AITemplate<Npc> {
-
-	private static final EnumSet<Race> apRewardingRaces = EnumSet.of(Race.ASMODIANS, Race.DARK, Race.DRAGON, Race.DRAGONET, Race.DRAKAN, Race.ELYOS,
-		Race.GCHIEF_DARK, Race.GCHIEF_DRAGON, Race.GCHIEF_LIGHT, Race.GHENCHMAN_DARK, Race.GHENCHMAN_LIGHT, Race.LIGHT, Race.LIZARDMAN, Race.NAGA,
-		Race.SIEGEDRAKAN);
 
 	public NpcAI(Npc owner) {
 		super(owner);
@@ -150,10 +143,6 @@ public abstract class NpcAI extends AITemplate<Npc> {
 			case ALLOW_RESPAWN -> SiegeService.getInstance().isRespawnAllowed(getOwner());
 			case ALLOW_DECAY, REWARD_AP_XP_DP_LOOT, REWARD_LOOT -> true;
 			case IS_IMMUNE_TO_ABNORMAL_STATES -> getOwner().isBoss() || getOwner().hasStatic();
-			case REWARD_AP -> {
-				WorldType wt = getOwner().getWorldType();
-				yield wt == WorldType.ABYSS || wt != WorldType.ELYSEA && wt != WorldType.ASMODAE && apRewardingRaces.contains(getRace());
-			}
 			case REMOVE_EFFECTS_ON_MAP_REGION_DEACTIVATE -> !getOwner().isInInstance();
 			default -> false;
 		};
