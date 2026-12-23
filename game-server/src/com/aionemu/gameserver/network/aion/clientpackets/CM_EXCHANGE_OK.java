@@ -17,6 +17,7 @@ public class CM_EXCHANGE_OK extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		final Player activePlayer = getConnection().getActivePlayer();
+		activePlayer.getHotspot().cancel();
 		ExchangeService.getInstance().confirmExchange(activePlayer);
 	}
 }

@@ -26,6 +26,7 @@ public class CM_UNWRAP_ITEM extends AionClientPacket {
 		if (player == null) {
 			return;
 		}
+		player.getHotspot().cancel();
 		Item item = player.getInventory().getItemByObjId(objectId);
 		if (item != null) {
 			if (item.getPackCount() > 0) {

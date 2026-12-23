@@ -62,6 +62,7 @@ public class PlayerCommonData extends CreatureTemplate {
 	private long salvationPoint;
 	private int mentorFlagTime;
 	private int worldOwnerId;
+	private volatile long hotspotCooldownEnd;
 	private boolean isDaeva;
 	private boolean isInEditMode;
 
@@ -596,6 +597,14 @@ public class PlayerCommonData extends CreatureTemplate {
 
 	public long getLastTransferTime() {
 		return this.lastTransferTime;
+	}
+
+	public long getHotspotCooldownEnd() {
+		return hotspotCooldownEnd;
+	}
+
+	public void setHotspotCooldownEnd(long epochSeconds) {
+		hotspotCooldownEnd = epochSeconds;
 	}
 
 	public int getWorldOwnerId() {

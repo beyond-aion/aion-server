@@ -19,6 +19,7 @@ public class CM_OPEN_STATICDOOR extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = this.getConnection().getActivePlayer();
+		player.getHotspot().cancel();
 		StaticDoorService.getInstance().openStaticDoor(player, doorId);
 	}
 

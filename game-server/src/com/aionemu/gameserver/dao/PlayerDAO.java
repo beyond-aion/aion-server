@@ -67,7 +67,12 @@ public class PlayerDAO {
 	public static void storePlayer(Player player) {
 		try (Connection con = DatabaseFactory.getConnection();
 				 PreparedStatement stmt = con.prepareStatement(
-					 "UPDATE players SET name=?, exp=?, recoverexp=?, x=?, y=?, z=?, heading=?, world_id=?, gender=?, race=?, player_class=?, quest_expands=?, npc_expands=?, item_expands=?, wh_npc_expands=?, wh_bonus_expands=?, note=?, title_id=?, bonus_title_id=?, dp=?, soul_sickness=?, mailbox_letters=?, reposte_energy=?, pvp_exp=?, mentor_flag_time=?, world_owner=? WHERE id=?")) {
+					 """
+					 UPDATE players SET name=?, exp=?, recoverexp=?, x=?, y=?, z=?, heading=?, world_id=?, gender=?, race=?, player_class=?,
+					     quest_expands=?, npc_expands=?, item_expands=?, wh_npc_expands=?, wh_bonus_expands=?, note=?, title_id=?, bonus_title_id=?,
+					     dp=?, soul_sickness=?, mailbox_letters=?, reposte_energy=?, pvp_exp=?, mentor_flag_time=?, world_owner=?, hotspot_cooldown_end=?
+					 WHERE id=?
+					 """)) {
 			PlayerCommonData pcd = player.getCommonData();
 			stmt.setString(1, pcd.getName());
 			stmt.setLong(2, pcd.getExp());
@@ -97,7 +102,8 @@ public class PlayerDAO {
 			stmt.setLong(24, pcd.getPvpExp());
 			stmt.setInt(25, pcd.getMentorFlagTime());
 			stmt.setInt(26, pcd.getWorldOwnerId());
-			stmt.setInt(27, player.getObjectId());
+			stmt.setLong(27, pcd.getHotspotCooldownEnd());
+			stmt.setInt(28, player.getObjectId());
 			stmt.execute();
 		} catch (Exception e) {
 			log.error("Error saving {}", player, e);
@@ -189,6 +195,7 @@ public class PlayerDAO {
 					cd.setHeading(resultSet.getByte("heading"));
 					applyStoredWorldId(cd, resultSet.getInt("world_id"));
 					cd.setWorldOwnerId(resultSet.getInt("world_owner"));
+					cd.setHotspotCooldownEnd(resultSet.getLong("hotspot_cooldown_end"));
 					cd.setMentorFlagTime(resultSet.getInt("mentor_flag_time"));
 					cd.setLastTransferTime(resultSet.getLong("last_transfer_time"));
 				}

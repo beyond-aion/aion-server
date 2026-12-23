@@ -23,6 +23,7 @@ public class CM_GATHER extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		player.getHotspot().cancel();
 		player.getController().cancelUseItem(); // including the stop action
 		player.getController().cancelCurrentSkill(null);
 		switch (actionId) {

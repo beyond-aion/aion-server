@@ -152,7 +152,7 @@ public class CM_MOVE extends AionClientPacket {
 		}
 
 		// before the position update: compares with the position the server had
-		boolean speedChangeStop = player.isCasting() && m.consumeSpeedChangeStop(oldMask, x, y, z);
+		boolean speedChangeStop = (player.isCasting() || player.getHotspot().isCasting()) && m.consumeSpeedChangeStop(oldMask, x, y, z);
 		if (!speedChangeStop)
 			player.getController().cancelCastOnMove();
 

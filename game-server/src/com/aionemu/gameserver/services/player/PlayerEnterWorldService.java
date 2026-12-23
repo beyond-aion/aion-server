@@ -58,7 +58,6 @@ import com.aionemu.gameserver.services.mail.MailService;
 import com.aionemu.gameserver.services.panesterra.PanesterraService;
 import com.aionemu.gameserver.services.reward.AdventService;
 import com.aionemu.gameserver.services.reward.VeteranRewardService;
-import com.aionemu.gameserver.services.teleport.BindPointTeleportService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.services.toypet.PetService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
@@ -278,7 +277,7 @@ public final class PlayerEnterWorldService {
 		client.sendPacket(new SM_PRICES());
 		if (!player.getCraftCooldowns().isEmpty())
 			client.sendPacket(new SM_RECIPE_COOLDOWN(player, 1));
-		BindPointTeleportService.onLogin(player);
+		player.getHotspot().sendCooldown();
 		client.sendPacket(new SM_FRIEND_LIST());
 		client.sendPacket(new SM_BLOCK_LIST());
 		if (AutoGroupConfig.AUTO_GROUP_ENABLE) {

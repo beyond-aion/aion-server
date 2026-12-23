@@ -295,6 +295,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onDie(Creature lastAttacker) {
 		Player player = getOwner();
+		player.getHotspot().cancel();
 		player.getController().cancelCurrentSkill(null);
 		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 		setRebirthReviveInfo();
@@ -646,6 +647,46 @@ public class PlayerController extends CreatureController<Player> {
 		getOwner().getObserveController().abortItemUseObservers(); // each observer knows its item and cancels its own task, message and animation
 	}
 
+	/**
+	 * Cancels any active player action: skill cast, item use, gathering, crafting, and bind point teleport cast.
+	 */
+	public void cancelAllActions() {
+		cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the item use, gathering or crafting and bind point teleport casts when the player's target changes, unless disabled via config.
+	 */
+	public void cancelActionsOnTargetChange() {
+		if (!CustomConfig.CANCEL_ITEM_USE_ON_TARGET_CHANGE)
+			return;
+		if (getOwner().isCastingItemSkill())
+			cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the spawn protection and whatever the player was busy with, except a skill cast, after he took damage or lost control over himself.
+	 */
+	public void interruptActionsExceptSkill() {
+		Player player = getOwner();
+		if (player.isProtectionActive())
+			stopProtectionActiveTask();
+		cancelActionsExceptSkill();
+		if (player.isLooting())
+			DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
+	}
+
+	private void cancelActionsExceptSkill() {
+		Player player = getOwner();
+		cancelUseItem();
+		var interactionTask = player.getInteractionTask();
+		if (interactionTask != null)
+			interactionTask.abort();
+		player.getHotspot().cancel();
+	}
+
 	@Override
 	public void onDialogSelect(int dialogActionId, int prevDialogId, Player player, int questId, int extendedRewardIndex) {
 		switch (dialogActionId) {
@@ -855,16 +896,19 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates.
+	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates. An attack also blocks
+	 * bind point teleports temporarily.
 	 *
 	 * @param attacking
 	 *          True, if the player attacked someone, false if he was attacked
 	 */
 	public void enterCombat(boolean attacking) {
-		if (attacking)
+		if (attacking) {
 			lastAttackMillis = System.currentTimeMillis();
-		else
+			getOwner().getHotspot().blockUseForTenSeconds();
+		} else {
 			lastAttackedMillis = System.currentTimeMillis();
+		}
 		RecallService.getInstance().cancel(getOwner(), CancelReason.CANCELLED);
 	}
 
