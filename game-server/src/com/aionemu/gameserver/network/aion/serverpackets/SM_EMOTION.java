@@ -69,7 +69,7 @@ public class SM_EMOTION extends AionServerPacket {
 		this.currentAttackSpeed = aSpeed.getCurrent();
 		Stat2 mSpeed = creature.getGameStats().getMovementSpeed();
 		this.speed = mSpeed.getCurrent() / 1000f;
-		this.absoluteSpeed = creature instanceof Player && mSpeed.hasMovementSpeedOverride();
+		this.absoluteSpeed = creature instanceof Player && mSpeed.differsFromCalculated();
 	}
 
 	public SM_EMOTION(int Objid, EmotionType emotionType, int state) {

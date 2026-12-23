@@ -17,7 +17,7 @@ public abstract class Stat2 {
 	float fixedBonusRate;
 	float finalRate = 1f;
 	private boolean absolute;
-	private float naturalSpeed = Float.NaN;
+	private float calculatedValue;
 	private float upperLimit = Float.MAX_VALUE;
 	private float lowerLimit = -Float.MAX_VALUE;
 
@@ -102,19 +102,19 @@ public abstract class Stat2 {
 	}
 
 	public final void replaceWithAbsolute(int value) {
-		if (!absolute && (stat == StatEnum.SPEED || stat == StatEnum.FLY_SPEED)) {
-			StatCapUtil.calculateBaseValue(this, owner);
-			naturalSpeed = getExactCurrent();
-		}
+		if (!absolute)
+			calculatedValue = getExactCurrent();
 		base = value;
 		baseRate = bonusRate = finalRate = 1f;
 		bonus = fixedBonusRate = 0;
 		absolute = true;
 	}
 
-	public final boolean hasMovementSpeedOverride() {
-		// Speeds are stored in thousandths of a meter per second.
-		return absolute && Math.abs(naturalSpeed - getCurrent()) >= 0.1f;
+	/**
+	 * @return True if an absolute value replaced the calculated one and is not equal to it.
+	 */
+	public final boolean differsFromCalculated() {
+		return absolute && Math.abs(calculatedValue - getCurrent()) >= 0.1f;
 	}
 
 	public final void setAbsolute(boolean absolute) {

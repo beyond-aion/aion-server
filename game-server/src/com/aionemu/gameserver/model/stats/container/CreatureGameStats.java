@@ -340,7 +340,7 @@ public abstract class CreatureGameStats<T extends Creature> {
 	protected boolean checkSpeedStats() {
 		Stat2 speed = getMovementSpeed();
 		int currentSpeed = speed.getCurrent();
-		boolean override = owner instanceof Player && speed.hasMovementSpeedOverride();
+		boolean override = owner instanceof Player && speed.differsFromCalculated();
 		if (currentSpeed != cachedSpeed || override != cachedSpeedOverride) {
 			updateSpeedInfo();
 			cachedSpeed = currentSpeed;

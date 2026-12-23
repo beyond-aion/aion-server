@@ -38,12 +38,12 @@ class AbsoluteStatsTest {
 	void speedFlagComparesEachOverrideWithTheSameCappedSpeed() {
 		var speed = new AdditionStat(StatEnum.SPEED, 6000, null);
 		speed.addToBonus(9000);
-		speed.replaceWithAbsolute(12000);
-		assertFalse(speed.hasMovementSpeedOverride());
-		speed.replaceWithAbsolute(0);
-		assertTrue(speed.hasMovementSpeedOverride());
-		speed.replaceWithAbsolute(12000);
-		assertFalse(speed.hasMovementSpeedOverride());
+		new StatAbsFunction(StatEnum.SPEED, 12000, false, false).apply(speed, Set.of());
+		assertFalse(speed.differsFromCalculated());
+		new StatAbsFunction(StatEnum.SPEED, 0, false, false).apply(speed, Set.of());
+		assertTrue(speed.differsFromCalculated());
+		new StatAbsFunction(StatEnum.SPEED, 12000, false, false).apply(speed, Set.of());
+		assertFalse(speed.differsFromCalculated());
 	}
 
 	@Test

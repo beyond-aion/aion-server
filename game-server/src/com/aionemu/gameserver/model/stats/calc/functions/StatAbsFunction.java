@@ -3,6 +3,7 @@ package com.aionemu.gameserver.model.stats.calc.functions;
 import java.util.Set;
 
 import com.aionemu.gameserver.model.stats.calc.Stat2;
+import com.aionemu.gameserver.model.stats.calc.StatCapUtil;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.utils.stats.CalculationType;
 
@@ -43,6 +44,7 @@ public class StatAbsFunction extends StatFunction {
 		// an absolute casting speed is only shown to the player, cast times keep using the calculated one
 		if (getName() == StatEnum.BOOST_CASTING_TIME && !calculationTypes.contains(CalculationType.DISPLAY))
 			return;
+		StatCapUtil.calculateBaseValue(stat, stat.getOwner()); // the replaced value is remembered with its caps applied
 		stat.replaceWithAbsolute(getValue());
 	}
 
