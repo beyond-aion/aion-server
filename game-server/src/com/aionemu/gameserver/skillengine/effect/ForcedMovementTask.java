@@ -75,7 +75,7 @@ abstract class ForcedMovementTask implements Runnable {
 		if (task.fall != null)
 			task.fall.catchUpWithJump(); // before the stop goes out, so that it already names where he is
 		takeOverMovement(effected);
-		if (!GeoDataConfig.FEAR_ENABLE || effected instanceof Summon)
+		if (GeoDataConfig.MODE != GeoDataConfig.Mode.ON || effected instanceof Summon)
 			return;
 		task.effect = effect;
 		ScheduledFuture<?> future = ThreadPoolManager.getInstance().scheduleAtFixedRate(task, task.tickInterval, task.tickInterval);

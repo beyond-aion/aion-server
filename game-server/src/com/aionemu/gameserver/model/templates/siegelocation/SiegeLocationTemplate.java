@@ -10,6 +10,7 @@ import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlList;
 import jakarta.xml.bind.annotation.XmlType;
 
+import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.siege.SiegeType;
 import com.aionemu.gameserver.model.templates.L10n;
 
@@ -40,6 +41,8 @@ public class SiegeLocationTemplate implements L10n {
 	protected AssaultData assaultData;
 	@XmlElement(name = "siege_related_bases")
 	protected SiegeRelatedBases siegeRelatedBases;
+	@XmlElement(name = "enemy_exit")
+	protected List<SiegeEnemyExit> enemyExits;
 
 	@XmlAttribute(name = "name_id")
 	protected int nameId = 0;
@@ -56,6 +59,8 @@ public class SiegeLocationTemplate implements L10n {
 	@XmlList
 	@XmlAttribute(name = "fortress_dependency")
 	protected List<Integer> fortressDependency;
+	@XmlAttribute(name = "shield_skill")
+	protected int shieldSkillId;
 
 	public int getId() {
 		return id;
@@ -97,6 +102,10 @@ public class SiegeLocationTemplate implements L10n {
 		return siegeRelatedBases;
 	}
 
+	public List<SiegeEnemyExit> getEnemyExits(Race race) {
+		return enemyExits == null ? Collections.emptyList() : enemyExits.stream().filter(exit -> exit.isFor(race)).toList();
+	}
+
 	@Override
 	public int getL10nId() {
 		return nameId;
@@ -133,6 +142,13 @@ public class SiegeLocationTemplate implements L10n {
 
 	public int getLegionGp() {
 		return legionGp;
+	}
+
+	/**
+	 * @return The skill which the fortress shield applies to creatures of other races passing through it or 0.
+	 */
+	public int getShieldSkillId() {
+		return shieldSkillId;
 	}
 
 	public int getKinahRewardByRewardLevel(int rewardLevel) {

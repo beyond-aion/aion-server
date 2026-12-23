@@ -470,6 +470,9 @@
 	<chest npc_id="801772">
 		<key_item item_ids="0" count="1" />
 	</chest>
+	<chest npc_id="801778">
+		<key_item item_ids="0" count="1" />
+	</chest>
 	<!-- Krotan Barracks -->
 	<chest npc_id="702288">
 		<key_item item_ids="0" count="1" />

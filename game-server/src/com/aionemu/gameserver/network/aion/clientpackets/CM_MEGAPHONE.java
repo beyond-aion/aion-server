@@ -6,6 +6,7 @@ import com.aionemu.gameserver.model.templates.item.actions.MegaphoneAction;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
+import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
@@ -33,6 +34,11 @@ public class CM_MEGAPHONE extends AionClientPacket {
 
 		if (message.length() > MAX_MESSAGE_LENGTH) {
 			AuditLogger.log(player, "sent megaphone message with " + message.length() + " chars, max is " + MAX_MESSAGE_LENGTH);
+			return;
+		}
+
+		if (message.chars().anyMatch(ChatUtil::isInvalidCharacter)) {
+			AuditLogger.log(player, "sent megaphone message containing control characters: " + message);
 			return;
 		}
 

@@ -44,6 +44,7 @@
 		<xs:attribute name="attack_speed" type="xs:int" default="2000"/>
 		<xs:attribute name="state" type="xs:int"/>
 		<xs:attribute name="floatcorpse" type="xs:boolean" default="false"/>
+		<xs:attribute name="rotation" type="NpcRotation" default="ALWAYS"/>
 		<xs:attribute name="stare_range" type="xs:int" default="10"/>
 		<xs:attribute name="on_mist" type="xs:boolean"/>
 		<xs:attribute name="mobile_event" type="xs:int"/>
@@ -120,6 +121,13 @@
 			<xs:enumeration value="EXPERT"/>
 			<xs:enumeration value="VETERAN"/>
 			<xs:enumeration value="MASTER"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NpcRotation">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ALWAYS"/>
+			<xs:enumeration value="COMBAT_ONLY"/>
+			<xs:enumeration value="NEVER"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="NpcRating">

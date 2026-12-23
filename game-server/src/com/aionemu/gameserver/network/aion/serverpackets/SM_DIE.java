@@ -5,6 +5,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.services.player.PlayerReviveService;
 import com.aionemu.gameserver.world.WorldMapType;
 
 /**
@@ -20,10 +21,13 @@ public class SM_DIE extends AionServerPacket {
 
 	public SM_DIE(Player player) {
 		InstanceHandler instanceHandler = player.getWorldMapInstance().getInstanceHandler();
-		allowReviveBySkill = instanceHandler.allowSelfReviveBySkill() && player.canUseRebirthRevive();
-		allowReviveByItem = instanceHandler.allowSelfReviveByItem() && player.haveSelfRezItem();
-		remainingKiskTimeSeconds = instanceHandler.allowKiskRevive() && player.getKisk() != null ? player.getKisk().getRemainingLifetime() : 0;
-		allowInstanceRevive = instanceHandler.allowInstanceRevive();
+		boolean otherRevives = !PlayerReviveService.isLimitedToBindRevive(player);
+		allowReviveBySkill = otherRevives && instanceHandler.allowSelfReviveBySkill() && player.canUseRebirthRevive();
+		allowReviveByItem = otherRevives && instanceHandler.allowSelfReviveByItem() && player.haveSelfRezItem();
+		remainingKiskTimeSeconds = otherRevives && instanceHandler.allowKiskRevive() && player.getKisk() != null
+			? player.getKisk().getRemainingLifetime()
+			: 0;
+		allowInstanceRevive = otherRevives && instanceHandler.allowInstanceRevive();
 		invasion = player.getWorldId() == getInvasionWorld(player).getId();
 	}
 

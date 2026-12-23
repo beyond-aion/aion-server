@@ -23,6 +23,8 @@ public class SM_ATTACK extends AionServerPacket {
 	private List<AttackResult> attackList;
 	private Creature attacker;
 	private Creature target;
+	// calculated once instead of for each receiver, since this applies all max HP modifiers
+	private final int targetHpPercentage, attackerHpPercentage;
 	private Effect criticalProcEffect;
 
 	public SM_ATTACK(Creature attacker, Creature target, int attackno, int time, AttackTypeAnimation attackTypeAnimation, AttackHandAnimation attackHandAnimation, List<AttackResult> attackList) {
@@ -32,6 +34,8 @@ public class SM_ATTACK extends AionServerPacket {
 	public SM_ATTACK(Creature attacker, Creature target, int attackno, int time, AttackTypeAnimation attackTypeAnimation, AttackHandAnimation attackHandAnimation, List<AttackResult> attackList, Effect criticalProcEffect) {
 		this.attacker = attacker;
 		this.target = target;
+		this.targetHpPercentage = target.getLifeStats().getHpPercentage();
+		this.attackerHpPercentage = attacker.getLifeStats().getHpPercentage();
 		this.attackno = attackno;// empty
 		this.time = time;// empty
 		this.attackHandAnimation = attackHandAnimation;
@@ -50,8 +54,8 @@ public class SM_ATTACK extends AionServerPacket {
 
 		writeD(target.getObjectId());
 
-		writeC(target.getLifeStats().getHpPercentage());
-		writeC(attacker.getLifeStats().getHpPercentage());
+		writeC(targetHpPercentage);
+		writeC(attackerHpPercentage);
 
 		// TODO refactor attack controller
 		switch (attackList.get(0).getAttackStatus().getId()) // Counter skills

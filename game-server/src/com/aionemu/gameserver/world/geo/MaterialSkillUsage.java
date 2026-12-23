@@ -1,4 +1,4 @@
-package com.aionemu.gameserver.controllers.observer;
+package com.aionemu.gameserver.world.geo;
 
 import java.util.HashMap;
 import java.util.Map;
