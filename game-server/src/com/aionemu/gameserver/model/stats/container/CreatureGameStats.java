@@ -116,9 +116,9 @@ public abstract class CreatureGameStats<T extends Creature> {
 		return applyStatFunctions(statEnum, stat, calculationTypes);
 	}
 
-	public Stat2 getReverseStat(StatEnum statEnum, float base) {
+	public Stat2 getReverseStat(StatEnum statEnum, float base, CalculationType... calculationTypes) {
 		Stat2 stat = new ReverseStat(statEnum, base, owner);
-		return applyStatFunctions(statEnum, stat, Collections.emptySet());
+		return applyStatFunctions(statEnum, stat, toSet(calculationTypes));
 	}
 
 	public Stat2 applyStatFunctions(StatEnum statEnum, Stat2 stat, Set<CalculationType> calculationTypes) {

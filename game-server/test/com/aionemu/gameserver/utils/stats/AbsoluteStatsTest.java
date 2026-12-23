@@ -11,7 +11,9 @@ import org.junit.jupiter.api.Test;
 
 import com.aionemu.gameserver.dataholders.AbsoluteStatsData;
 import com.aionemu.gameserver.model.stats.calc.AdditionStat;
+import com.aionemu.gameserver.model.stats.calc.ReverseStat;
 import com.aionemu.gameserver.model.stats.calc.StatCapUtil;
+import com.aionemu.gameserver.model.stats.calc.functions.StatAbsFunction;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.item.ItemAttackType;
 import com.aionemu.gameserver.model.templates.stats.ModifiersTemplate;
@@ -42,6 +44,27 @@ class AbsoluteStatsTest {
 		assertTrue(speed.hasMovementSpeedOverride());
 		speed.replaceWithAbsolute(12000);
 		assertFalse(speed.hasMovementSpeedOverride());
+	}
+
+	@Test
+	void anAbsoluteCastingSpeedIsOnlyDisplayed() {
+		var function = new StatAbsFunction(StatEnum.BOOST_CASTING_TIME, 1500, false, false);
+		var castDuration = new ReverseStat(StatEnum.BOOST_CASTING_TIME, 3000, null);
+		function.apply(castDuration, Set.of());
+		assertFalse(castDuration.isAbsolute());
+		assertEquals(3000, castDuration.getCurrent());
+		var displayedSpeed = new ReverseStat(StatEnum.BOOST_CASTING_TIME, 1000, null);
+		function.apply(displayedSpeed, Set.of(CalculationType.DISPLAY));
+		assertTrue(displayedSpeed.isAbsolute());
+		assertEquals(1500, displayedSpeed.getCurrent());
+	}
+
+	@Test
+	void anAbsoluteBlockReductionIsThePercentageOfTheSet() {
+		var reduction = new ReverseStat(StatEnum.DAMAGE_REDUCE, 100, null);
+		new StatAbsFunction(StatEnum.DAMAGE_REDUCE, 30, false, false).apply(reduction, Set.of());
+		assertTrue(reduction.isAbsolute());
+		assertEquals(30, reduction.getCurrent());
 	}
 
 	@Test

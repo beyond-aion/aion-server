@@ -40,6 +40,9 @@ public class StatAbsFunction extends StatFunction {
 	public void apply(Stat2 stat, Set<CalculationType> calculationTypes) {
 		if (isCurrentValueGrant())
 			return;
+		// an absolute casting speed is only shown to the player, cast times keep using the calculated one
+		if (getName() == StatEnum.BOOST_CASTING_TIME && !calculationTypes.contains(CalculationType.DISPLAY))
+			return;
 		stat.replaceWithAbsolute(getValue());
 	}
 

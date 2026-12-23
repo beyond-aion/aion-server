@@ -12,6 +12,7 @@ import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.items.NpcEquippedGear;
+import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.item.ItemAttackType;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
@@ -55,22 +56,13 @@ public class AttackUtil {
 	public static void adjustDamageByStatModifiers(Creature attacker, Creature attacked, AttackStatus status, List<AttackResult> attackResultList, SkillElement element) {
 		float mainMultiplier = 1;
 		float offMultiplier = 1;
-		int reduceMax = Integer.MAX_VALUE;
-		float reduceRatio = 0;
+		boolean blocked = false;
 		switch (AttackStatus.getBaseStatus(status)) {
 			case DODGE:
 			case RESIST:
 				return;
 			case BLOCK:
-				if (attacked instanceof Player p) {
-					Item shield = p.getEquipment().getEquippedShield();
-					if (shield != null) {
-						reduceMax = shield.getItemTemplate().getWeaponStats().getReduceMax();
-						reduceRatio = attacked.getGameStats().getReverseStat(StatEnum.DAMAGE_REDUCE, 100).getCurrent() / 100f;
-					}
-				} else {
-					reduceRatio = 10; // NPCs reduce damage by min. 10%. TODO: Implement blocking for npcs without shield + check ratio for different npcs
-				}
+				blocked = true; // TODO: Implement blocking for npcs without shield (min. 10%) + check ratio for different npcs
 				break;
 			case PARRY:
 				mainMultiplier *= 0.6f;
@@ -117,13 +109,8 @@ public class AttackUtil {
 			float damage = attackResultList.get(i).getDamage() - (defense / 10);
 			damage *= damageMultiplier;
 			damage = StatFunctions.adjustStatByMovementModifier(attacker, attackStat, damage);
-			if (reduceRatio > 0) {
-				float dmgToReduce = damage - (damage * reduceRatio);
-				if (dmgToReduce > reduceMax) {
-					dmgToReduce = reduceMax;
-				}
-				damage -= dmgToReduce;
-			}
+			if (blocked)
+				damage = calculateBlockedDamage(attacked, damage);
 			damage = StatFunctions.adjustDamageByPvpOrPveModifiers(attacker, attacked, damage, 0, false, element);
 			if (damage < 1) {
 				damage = 1;
@@ -172,9 +159,17 @@ public class AttackUtil {
 		}
 	}
 
+	/**
+	 * An absolute stat set replaces the blocked percentage as well as the limit of the shield. Retail multiplies the damage by that percentage without
+	 * dividing it by 100, so there a set always blocks its full limit.
+	 */
 	private static float calculateBlockedDamage(Creature attacked, float damage) {
-		int reduceStat = attacked.getGameStats().getReverseStat(StatEnum.DAMAGE_REDUCE, 100).getCurrent();
-		float reduceVal = damage - (damage * reduceStat / 100);
+		Stat2 reduceStat = attacked.getGameStats().getReverseStat(StatEnum.DAMAGE_REDUCE, 100);
+		if (reduceStat.isAbsolute()) {
+			Stat2 limit = attacked.getGameStats().getStat(StatEnum.DAMAGE_REDUCE_MAX, Integer.MAX_VALUE);
+			return damage - Math.min(damage * reduceStat.getCurrent() / 100, limit.getCurrent());
+		}
+		float reduceVal = damage - (damage * reduceStat.getCurrent() / 100);
 		if (attacked instanceof Player) {
 			Item shield = ((Player) attacked).getEquipment().getEquippedShield();
 			if (shield != null) {

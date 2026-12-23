@@ -116,7 +116,7 @@ public class SM_STATS_INFO extends AionServerPacket {
 
 		writeH(0);// [unk]
 
-		Stat2 castingSpeed = pgs.getReverseStat(StatEnum.BOOST_CASTING_TIME, 1000);
+		Stat2 castingSpeed = pgs.getReverseStat(StatEnum.BOOST_CASTING_TIME, 1000, CalculationType.DISPLAY);
 		writeF(castingSpeed.getCurrent() / 1000f);// [current casting speed]
 		writeH(castingSpeed.isAbsolute() ? 1 : 0); // tells the client the casting speed is not the one it would compute itself
 		writeH(pgs.getStat(StatEnum.CONCENTRATION, 0).getCurrent());// [current concetration]

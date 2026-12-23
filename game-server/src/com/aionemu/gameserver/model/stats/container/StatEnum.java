@@ -76,7 +76,7 @@ public enum StatEnum {
 	FLY_SPEED(37),
 
 	DAMAGE_REDUCE, // how much damage you block
-	DAMAGE_REDUCE_MAX, // whats max damage to block, TODO: implement
+	DAMAGE_REDUCE_MAX, // max damage to block, only set by absolute stat sets
 
 	// resistances
 	BLEED_RESISTANCE(44), // Bleed Resist
