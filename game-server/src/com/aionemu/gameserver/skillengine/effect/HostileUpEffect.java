@@ -13,7 +13,6 @@ import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
-import com.aionemu.gameserver.utils.stats.StatFunctions;
 
 /**
  * @author ATracer, Yeats
@@ -35,16 +34,12 @@ public class HostileUpEffect extends EffectTemplate {
 	public void applyEffect(Effect effect) {
 		Creature effected = effect.getEffected();
 		if (effected instanceof Npc) {
-			int totalHate = effect.getTauntHate();
-			// FIXME some skills never broadcast regular hate. that's why the following check exists as a workaround, which should be removed once fixed
-			// hate broadcasts in Effect.startEffect (if added to EffectController) and applyEffect (if there are no successEffects), so some never do
-			if (effect.getSuccessEffects().size() == 1) // only this effect template is present, therefore we know regular hate will never broadcast
-				totalHate += effect.getEffectHate();
-			effected.getAggroList().addHate(effect.getEffector(), totalHate + tempHate);
-			if (tempHate > 0) {
+			int temp = tempHate > 0 && tempDuration > 0 && tempDuration < 3_600_000 ? tempHate : 0;
+			effected.getAggroList().addHate(effect.getEffector(), effect.getTauntHate() + temp);
+			if (temp > 0) {
 				AtomicReference<DeathObserver> observerRef = new AtomicReference<>();
 				ScheduledFuture<?> task = ThreadPoolManager.getInstance().schedule(() -> {
-					effected.getAggroList().addHate(effect.getEffector(), -tempHate);
+					effected.getAggroList().addHate(effect.getEffector(), -temp);
 					effect.getEffector().getObserveController().removeObserver(observerRef.get());
 				}, tempDuration);
 				observerRef.set(new DeathObserver(_ -> task.cancel(false)));
@@ -59,7 +54,5 @@ public class HostileUpEffect extends EffectTemplate {
 			return;
 		effect.setTauntHate(calculateBaseValue(effect));
 		tempHate = tempValue + tempDelta * effect.getSkillLevel();
-		if (tempHate > 0)
-			tempHate = StatFunctions.calculateHate(effect.getEffected(), tempHate);
 	}
 }

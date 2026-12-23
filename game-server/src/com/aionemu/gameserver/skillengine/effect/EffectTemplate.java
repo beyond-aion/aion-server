@@ -390,23 +390,12 @@ public abstract class EffectTemplate {
 		return effectSubConditions == null || effectSubConditions.validate(effect);
 	}
 
-	@SuppressWarnings("fallthrough")
 	public int calculateHate(Effect effect) {
-		if (hopType != null) {
-			int hate = 0;
-			switch (hopType) {
-				case DAMAGE:
-					hate = effect.getReserveds(0).getValue();
-				case SKILLLV:
-					int skillLvl = effect.getSkillLevel();
-					hate += hopB + hopA * skillLvl; // Aggro-value of the effect
-					break;
-				default:
-					throw new UnsupportedOperationException("Unhandled effect type " + hopType + " for hate calculation");
-			}
-			return Math.max(1, hate);
-		}
-		return 0;
+		return switch (hopType) {
+			case DAMAGE -> 2; // 10 * 0 + 2; hit damage hate is applied by AggroList.addDamage
+			case SKILLLV -> hopB + hopA * effect.getSkillLevel();
+			case null -> 0;
+		};
 	}
 
 	public void startSubEffect(Effect effect) {

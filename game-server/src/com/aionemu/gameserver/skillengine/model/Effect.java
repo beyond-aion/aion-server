@@ -132,7 +132,6 @@ public class Effect implements StatOwner {
 
 	public Effect(Skill skill, Creature effected) {
 		this(skill.getEffector(), effected, skill.getSkillTemplate(), skill.getSkillLevel(), null, null);
-		this.effectHate = skill.getHate();
 		this.skill = skill;
 		ActivationAttribute activationAttribute = skillTemplate.getActivationAttribute();
 		if (activationAttribute == ActivationAttribute.ACTIVE || activationAttribute == ActivationAttribute.CHARGE)
@@ -586,8 +585,7 @@ public class Effect implements StatOwner {
 		if (!isInSuccessEffects(1)) {
 			successEffects.clear();
 		} else {
-			if (effectHate == 0) // can be overridden from constructor with skill (from pet order)
-				effectHate = calculateHateForSuccessEffects();
+			effectHate = calculateHateForSuccessEffects();
 			if (isLaunchSubEffect()) {
 				for (EffectTemplate template : successEffects.values()) {
 					template.calculateSubEffect(this);
@@ -646,6 +644,9 @@ public class Effect implements StatOwner {
 	}
 
 	private int calculateHateForSuccessEffects() {
+		if (skillTemplate.getHostileType() == HostileType.NONE)
+			return 0;
+
 		int effectHate = 0;
 		for (EffectTemplate template : successEffects.values()) {
 			effectHate += template.calculateHate(this);
@@ -714,26 +715,35 @@ public class Effect implements StatOwner {
 				subEffect.applyEffect();
 			if (effected != null)
 				effected.getAi().onEffectApplied(this);
+			if (!addedToController)
+				broadcastHateOnApply();
 		} catch (Exception e) {
 			throw new RuntimeException("Error applying effect of skill " + getSkillId() + " from " + effector + " to " + effected, e);
 		}
 	}
 
+	private void broadcastHateOnApply() {
+		// When the first effect delays the hit, CreatureController.onAttack broadcasts the entire skill's hate at impact.
+		if (!(effectInPos(1) instanceof DelayedSpellAttackInstantEffect))
+			broadcastHate();
+	}
+
 	public void broadcastHate() {
-		if (effectHate != 0 && tauntHate >= 0) { // don't add hate if taunt hate is < 0!
-			Creature effected = getEffected();
+		Creature effected = getEffected();
+		if (effected == null || effectHate == 0 || tauntHate < 0) // don't add hate if taunt hate is < 0!
+			return;
+		if (skillTemplate.getHostileType() == HostileType.INDIRECT) {
+			effected.getKnownList().forEachObject(visibleObject -> {
+				if (visibleObject instanceof Creature creature) {
+					AggroList al = creature.getAggroList();
+					if (al.isHating(effector) || al.isHating(effected))
+						al.addHate(effector, effectHate);
+				}
+			});
+		} else {
 			effected.getAggroList().addHate(effector, effectHate);
-			if (skillTemplate.getHostileType() == HostileType.INDIRECT) {
-				effected.getKnownList().forEachObject(visibleObject -> {
-					if (visibleObject instanceof Creature) {
-						AggroList al = ((Creature) visibleObject).getAggroList();
-						if (al.isHating(effector) || al.isHating(effected))
-							al.addHate(effector, effectHate);
-					}
-				});
-			}
-			effectHate = 0; // set to 0 to avoid external second broadcast
 		}
+		effectHate = 0; // set to 0 to avoid external second broadcast
 	}
 
 	private boolean shouldApplyFurtherEffects(Creature effected) {
@@ -782,7 +792,7 @@ public class Effect implements StatOwner {
 					player.getFlyController().stopGlidingIfTooSlow();
 			}
 
-			broadcastHate();
+			broadcastHateOnApply();
 
 			if (duration == 0)
 				return;

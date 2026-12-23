@@ -93,7 +93,6 @@ public class Skill {
 	private float castSpeedForAnimationBoostAndChargeSkills; // cast speed can boost the animation time of the current skill and the hit time of the following skill
 	private long castStartTime;
 	private boolean chainResetOnCastStart;
-	private int hate;
 
 	public enum SkillMethod {
 		CAST,
@@ -1125,13 +1124,5 @@ public class Skill {
 
 	public boolean isInstantSkill() {
 		return hitTime == 0 || skillTemplate.getMotion() != null && skillTemplate.getMotion().isInstantSkill();
-	}
-
-	public int getHate() {
-		return hate;
-	}
-
-	public void setHate(int hate) {
-		this.hate = hate;
 	}
 }
