@@ -51,10 +51,6 @@ public class TeamDamageList {
 		return damageByCreatureOrTeam.values().stream().min(Comparator.comparingLong(DamageInfo::getFirstDamageTime)).orElse(null);
 	}
 
-	public DamageInfo<Player> getMostDamageByTeam(TemporaryPlayerTeam<?> team) {
-		return memberDamagesByTeam.getOrDefault(team, List.of()).stream().max(Comparator.comparingInt(DamageInfo::getDamage)).orElse(null);
-	}
-
 	/**
 	 * @return The damage dealt by the members of the team that match the filter.
 	 */

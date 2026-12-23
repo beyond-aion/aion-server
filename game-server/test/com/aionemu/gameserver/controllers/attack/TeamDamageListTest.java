@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.Race;
+import com.aionemu.gameserver.model.TribeClass;
 import com.aionemu.gameserver.model.account.Account;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -21,13 +22,16 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerAppearance;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
+import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
+import com.aionemu.gameserver.model.team.alliance.PlayerAllianceGroup;
 import com.aionemu.gameserver.model.team.group.PlayerGroup;
+import com.aionemu.gameserver.model.team.league.League;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 
 import sun.reflect.ReflectionFactory;
 
 /**
- * Pins which damage counts for the reward shares.
+ * Pins which damage counts for the reward shares and who wins the loot.
  */
 class TeamDamageListTest {
 
@@ -47,7 +51,6 @@ class TeamDamageListTest {
 		assertEquals(800, list.getDamageByTeam(group, _ -> true));
 		assertEquals(500, list.getDamageByTeam(group, player -> player != first));
 		assertEquals(0, list.getDamageByTeam(group, _ -> false));
-		assertSame(second, list.getMostDamageByTeam(group).getAttacker());
 		// the total damage and the first attacker don't depend on who can be rewarded
 		assertEquals(1000, list.getTotalDamage());
 		assertSame(group, list.getFirstDamage().getAttacker());
@@ -63,6 +66,75 @@ class TeamDamageListTest {
 		assertEquals(400, mixed.toTeamDamages().getContributedDamage());
 		// the damage counts if there is no other
 		assertEquals(500, damages(damage(npc(true), 500, 1_000)).getContributedDamage());
+	}
+
+	@Test
+	void testLeagueWinsTheLootWithTheDamageOfAllItsAlliances() {
+		Player first = player(1), second = player(2), other = player(3);
+		League league = instantiate(League.class);
+		joinAlliance(first, league);
+		joinAlliance(second, league);
+		joinAlliance(other, null);
+		DamageList list = damages(damage(first, 300, 2_000), damage(second, 310, 3_000), damage(other, 400, 1_000));
+		assertSame(league, list.findLootWinner(0.1f, _ -> true));
+		assertSame(second, list.getMostDamagePlayer(List.of(first, second)));
+		assertNull(list.getMostDamagePlayer(List.of(player(4))));
+	}
+
+	@Test
+	void testFirstAttackerIsPreferredForTheLoot() {
+		Player first = player(1), second = player(2);
+		DamageList list = damages(damage(first, 480, 1_000), damage(second, 520, 2_000));
+		assertSame(first, list.findLootWinner(0.1f, _ -> true));
+		assertSame(second, list.findLootWinner(0, _ -> true));
+		// the damage of a dead player doesn't count, but the first attack does
+		assertSame(second, list.findLootWinner(0.1f, player -> player != first));
+		assertSame(first, damages(damage(first, 480, 1_000)).findLootWinner(0.1f, _ -> false));
+		assertNull(damages(damage(first, 480, 1_000)).findLootWinner(0, _ -> false));
+	}
+
+	@Test
+	void testLootGoesToTheRaceWithTheMostDamage() {
+		Player first = player(1), second = player(2), asmodian = player(3, Race.ASMODIANS);
+		DamageList list = damages(damage(first, 300, 2_000), damage(second, 250, 3_000), damage(asmodian, 450, 1_000));
+		assertSame(first, list.findLootWinner(0, _ -> true));
+	}
+
+	@Test
+	void testNpcsCanPreventLoot() {
+		Player player = player(1);
+		assertSame(player, damages(damage(player, 500, 1_000), damage(npc(TribeClass.GUARD), 499, 2_000)).findLootWinner(0, _ -> true));
+		assertNull(damages(damage(player, 500, 1_000), damage(npc(TribeClass.GUARD), 500, 2_000)).findLootWinner(0, _ -> true));
+		assertNull(damages(damage(player, 500, 1_000), damage(npc(TribeClass.MONSTER), 501, 2_000)).findLootWinner(0, _ -> true));
+		assertSame(player, damages(damage(player, 500, 1_000), damage(npc(TribeClass.GUARD_DARK), 499, 2_000)).findLootWinner(0, _ -> true));
+	}
+
+	private static void joinAlliance(Player player, League league) {
+		PlayerAlliance alliance = instantiate(PlayerAlliance.class);
+		alliance.setLeague(league);
+		PlayerAllianceGroup group = instantiate(PlayerAllianceGroup.class);
+		set(PlayerAllianceGroup.class, group, "alliance", alliance);
+		player.setPlayerAllianceGroup(group);
+	}
+
+	private static Npc npc(TribeClass baseTribe) {
+		TestNpc npc = instantiate(TestNpc.class);
+		npc.baseTribe = baseTribe;
+		return npc;
+	}
+
+	private static class TestNpc extends Npc {
+
+		private TribeClass baseTribe;
+
+		private TestNpc() {
+			super(null, null, null);
+		}
+
+		@Override
+		public TribeClass getBaseTribe() {
+			return baseTribe;
+		}
 	}
 
 	private static DamageInfo<Creature> damage(Creature attacker, int damage, long firstDamageTime) {
@@ -116,9 +188,13 @@ class TeamDamageListTest {
 	}
 
 	private static Player player(int id) {
+		return player(id, Race.ELYOS);
+	}
+
+	private static Player player(int id, Race race) {
 		PlayerCommonData pcd = new PlayerCommonData(id);
 		pcd.setName("P" + id);
-		pcd.setRace(Race.ELYOS);
+		pcd.setRace(race);
 		pcd.setPlayerClass(PlayerClass.GLADIATOR);
 		return new Player(new PlayerAccountData(pcd, new PlayerAppearance()), new Account(1));
 	}

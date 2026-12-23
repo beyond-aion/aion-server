@@ -1,15 +1,15 @@
 package com.aionemu.gameserver.model.team.common.service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
 
-import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.DropConfig;
 import com.aionemu.gameserver.configs.main.GroupConfig;
 import com.aionemu.gameserver.controllers.attack.DamageInfo;
+import com.aionemu.gameserver.controllers.attack.DamageList;
 import com.aionemu.gameserver.controllers.attack.TeamDamageList;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.AionObject;
@@ -18,10 +18,9 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
+import com.aionemu.gameserver.model.team.league.League;
 import com.aionemu.gameserver.model.templates.npc.FirstAttackSplitRate;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.abyss.AbyssPointsService;
 import com.aionemu.gameserver.services.abyss.GloryPointsService;
 import com.aionemu.gameserver.services.drop.DropRegistrationService;
@@ -36,15 +35,11 @@ public class PlayerTeamDistributionService {
 	/**
 	 * This method will send a reward if a player is in a team
 	 */
-	public static void doReward(TemporaryPlayerTeam<?> team, int damage, Npc owner, AionObject winner, TeamDamageList teamDamageList) {
+	public static void doReward(TemporaryPlayerTeam<?> team, int damage, Npc owner, TeamDamageList teamDamageList) {
 		// Find team's members and determine highest level
-		boolean disableRangeChecks = DropConfig.DISABLE_RANGE_CHECK_MAPS.contains(owner.getPosition().getMapId());
-		PlayerTeamRewardStats filteredStats = new PlayerTeamRewardStats(owner, disableRangeChecks);
-		if (team instanceof PlayerAlliance alli && alli.isInLeague()) {
-			alli.getLeague().getMembers().forEach(a -> a.forEach(filteredStats));
-		} else {
-			team.forEach(filteredStats);
-		}
+		League league = team instanceof PlayerAlliance alliance ? alliance.getLeague() : null;
+		PlayerTeamRewardStats filteredStats = new PlayerTeamRewardStats(owner, league == null ? team : league);
+		filteredStats.creditKill();
 
 		// the other alliances of a league share the quest progress and the loot, but each alliance only gets the rewards for its own damage
 		List<Player> rewardedMembers = team.getMembers().stream().filter(filteredStats::canGetReward).toList();
@@ -65,7 +60,7 @@ public class PlayerTeamDistributionService {
 		int countedDamage = teamDamageList.getDamageByTeam(team, filteredStats::canGetReward);
 		// a team's AP and DP never round down to nothing
 		int teamDp = StatFunctions.calculateTeamPool(template.getDp(), splitRate, countedDamage, contributedDamage, firstAttacker, true);
-		boolean apAllowed = !(filteredStats.mentorsInRange > 0 && CustomConfig.MENTOR_GROUP_AP);
+		boolean apAllowed = !(!filteredStats.mentors.isEmpty() && CustomConfig.MENTOR_GROUP_AP);
 		int teamAp = !apAllowed ? 0
 			: StatFunctions.calculateTeamPool(template.getAbyssPoint(), splitRate, countedDamage, contributedDamage, firstAttacker, true);
 		int teamGp = StatFunctions.calculateTeamPool(template.getGloryPoint(), splitRate, countedDamage, contributedDamage, firstAttacker, false);
@@ -95,23 +90,19 @@ public class PlayerTeamDistributionService {
 			if (rewardGp > 0)
 				GloryPointsService.addGp(member.getObjectId(), rewardGp);
 		}
-		if (filteredStats.hasLivingPlayer && owner.getAi().ask(AIQuestion.REWARD_LOOT)) {
-			// Give Drop
-			DamageInfo<Player> mostDamageMember = teamDamageList.getMostDamageByTeam(team);
-			if (mostDamageMember == null) {
-				return;
-			}
-			Player mostDamagePlayer = mostDamageMember.getAttacker();
-			if (mostDamagePlayer.isMentor()) {
-				for (Player member : team.getMembers()) {
-					if (member.getLevel() == filteredStats.highestLevel)
-						mostDamagePlayer = member;
-				}
-			}
-			if (winner.equals(team) && (filteredStats.mentorsInRange == 0 || !owner.getAi().getName().equals("chest"))) {
-				DropRegistrationService.getInstance().registerDrop(owner, mostDamagePlayer, filteredStats.highestLevel, filteredStats.players);
-			}
-		}
+	}
+
+	/**
+	 * Registers the drop for the group, alliance or league that won the loot.
+	 */
+	public static void registerDrop(AionObject team, Npc owner, DamageList damageList) {
+		PlayerTeamRewardStats filteredStats = new PlayerTeamRewardStats(owner, team);
+		if (!filteredStats.hasLivingPlayer || !filteredStats.mentors.isEmpty() && owner.getAi().getName().equals("chest"))
+			return;
+		Player looter = damageList.getMostDamagePlayer(filteredStats.players);
+		if (looter == null) // the damage was dealt by mentors or by members who are too far away
+			looter = filteredStats.players.stream().max(Comparator.comparingInt(Player::getLevel)).orElseThrow();
+		DropRegistrationService.getInstance().registerDrop(owner, looter, filteredStats.highestLevel, filteredStats.players);
 	}
 
 	/**
@@ -121,38 +112,41 @@ public class PlayerTeamDistributionService {
 		return mentors > 0 ? teamXp - (long) ((float) mentors / teamSize * teamXp) : teamXp;
 	}
 
-	private static class PlayerTeamRewardStats implements Consumer<Player> {
+	private static class PlayerTeamRewardStats {
 
 		final List<Player> players = new ArrayList<>();
+		final List<Player> mentors = new ArrayList<>();
 		final boolean disableRangeChecks;
 		final boolean rewardsDeadPlayers;
 		int highestLevel = 0;
-		int mentorsInRange = 0;
 		boolean hasLivingPlayer = false;
-		Npc owner;
+		final Npc owner;
 
-		public PlayerTeamRewardStats(Npc owner, boolean disableRangeChecks) {
+		PlayerTeamRewardStats(Npc owner, AionObject team) {
 			this.owner = owner;
-			this.disableRangeChecks = disableRangeChecks;
+			this.disableRangeChecks = DropConfig.DISABLE_RANGE_CHECK_MAPS.contains(owner.getPosition().getMapId());
 			this.rewardsDeadPlayers = owner.getPosition().getWorldMapInstance().getInstanceHandler().allowRewardsForDeadPlayers();
+			if (team instanceof League league)
+				league.getMembers().forEach(alliance -> alliance.forEach(this::add));
+			else if (team instanceof TemporaryPlayerTeam<?> playerTeam)
+				playerTeam.forEach(this::add);
 		}
 
-		@Override
-		public void accept(Player member) {
-			if (isOnlineInRange(member)) {
-				QuestEngine.getInstance().onKill(new QuestEnv(owner, member, 0));
-
-				if (member.isMentor()) {
-					mentorsInRange++;
-				} else {
-					if (!hasLivingPlayer && !member.isDead())
-						hasLivingPlayer = true;
-
-					players.add(member);
-					if (member.getLevel() > highestLevel)
-						highestLevel = member.getLevel();
-				}
+		private void add(Player member) {
+			if (!isOnlineInRange(member))
+				return;
+			if (member.isMentor()) {
+				mentors.add(member);
+				return;
 			}
+			players.add(member);
+			hasLivingPlayer |= !member.isDead();
+			highestLevel = Math.max(highestLevel, member.getLevel());
+		}
+
+		void creditKill() {
+			players.forEach(owner.getController()::creditKill);
+			mentors.forEach(owner.getController()::creditKill);
 		}
 
 		boolean canGetReward(Player member) {
