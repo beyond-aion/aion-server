@@ -31,7 +31,7 @@ public class CM_HOTSPOT extends AionClientPacket {
 		switch (action) {
 			case START -> player.getHotspot().start(locId, kinah);
 			case CANCEL -> player.getHotspot().cancel();
-			case null, default -> AuditLogger.log(player, "Invalid hotspot action " + actionId);
+			case null, default -> AuditLogger.log(player, "sent invalid hotspot action " + actionId);
 		}
 	}
 }

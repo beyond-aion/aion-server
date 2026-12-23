@@ -63,7 +63,11 @@ public final class HotspotTeleport {
 			return;
 		HotspotTemplate hotspot = DataManager.HOTSPOT_DATA.getHotspotTemplateById(locId);
 		if (hotspot == null) {
-			AuditLogger.log(player, "Invalid hotspot " + locId);
+			AuditLogger.log(player, "tried to use invalid hotspot " + locId);
+			return;
+		}
+		if (player.getInventory().getKinah() < kinah) {
+			AuditLogger.log(player, "tried to use hotspot " + locId + " with insufficient kinah: " + kinah);
 			return;
 		}
 		if (!canUse(hotspot, kinah))
@@ -166,7 +170,7 @@ public final class HotspotTeleport {
 
 	private boolean canUse(HotspotTemplate hotspot, long kinah) {
 		if (player.getWorldId() != hotspot.getWorldId() || hotspot.getRace() != Race.PC_ALL && player.getRace() != hotspot.getRace()) {
-			AuditLogger.log(player, "Invalid world or race for hotspot " + hotspot.getId());
+			AuditLogger.log(player, "is in the wrong world or has the wrong race for hotspot " + hotspot.getId());
 			return false;
 		}
 		var connection = player.getClientConnection();
@@ -179,10 +183,10 @@ public final class HotspotTeleport {
 
 		double distance = PositionUtil.getDistance(player, hotspot.getX(), hotspot.getY(), hotspot.getZ());
 		if (!isValidPrice(hotspot.getPrice(), distance, kinah)) {
-			AuditLogger.log(player, "Invalid price " + kinah + " for hotspot " + hotspot.getId() + " at distance " + distance);
+			AuditLogger.log(player, "sent invalid price " + kinah + " for hotspot " + hotspot.getId() + " at distance " + distance);
 			return false;
 		}
-		return player.getInventory().getKinah() >= kinah;
+		return true;
 	}
 
 	static boolean isValidPrice(long basePrice, double distance, long kinah) {
