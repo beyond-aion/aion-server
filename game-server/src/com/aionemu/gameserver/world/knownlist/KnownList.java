@@ -119,6 +119,7 @@ public class KnownList {
 	private void del(VisibleObject object, ObjectDeleteAnimation animation) {
 		KnownObject knownObject = knownObjects.remove(object);
 		if (knownObject != null) {
+			knownObject.setRemoved();
 			if (knownObject.updateVisible(false))
 				notifyNotSee(object, animation);
 			notifyNotKnow(object);
@@ -251,6 +252,16 @@ public class KnownList {
 	public void forEachPlayer(Consumer<Player> consumer) {
 		forEach(object -> {
 			if (object.get() instanceof Player player)
+				consumer.accept(player);
+		});
+	}
+
+	/**
+	 * Performs the action for all known players who see the owner of this list.
+	 */
+	public void forEachSightedPlayer(Consumer<Player> consumer) {
+		forEach(object -> {
+			if (object.get() instanceof Player player && object.sees(owner))
 				consumer.accept(player);
 		});
 	}
