@@ -140,14 +140,11 @@ public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends E
 	}
 
 	/**
-	 * Writes the packet on an I/O thread. The same packet instance can be sent to several connections, whose I/O threads may differ, so it is
-	 * written by one thread at a time.
+	 * Writes the packet on an I/O thread.
 	 */
 	@SuppressWarnings("unchecked")
 	final void encode(BaseServerPacket<?> packet, ByteBuf out) {
-		synchronized (packet) {
-			writePacket((P) packet, out);
-		}
+		writePacket((P) packet, out);
 	}
 
 	/**

@@ -1,8 +1,7 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * So far I've found only one usage for this packet - to stop character blinking (just after login into game, player's character is blinking)<br>
@@ -10,7 +9,7 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
  *
  * @author Luno, Sweetkr
  */
-public class SM_PLAYER_STATE extends AionServerPacket {
+public class SM_PLAYER_STATE extends SharedServerPacket {
 
 	private int playerObjId;
 	private int visualState;
@@ -33,7 +32,7 @@ public class SM_PLAYER_STATE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjId);
 		writeC(visualState);
 		writeC(seeState);

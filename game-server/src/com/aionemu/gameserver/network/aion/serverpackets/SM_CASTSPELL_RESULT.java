@@ -6,8 +6,7 @@ import java.util.Set;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.EffectReserved;
 import com.aionemu.gameserver.skillengine.model.EffectResult;
@@ -18,7 +17,7 @@ import com.aionemu.gameserver.skillengine.model.Skill;
  * 
  * @author alexa026, Sweetkr
  */
-public class SM_CASTSPELL_RESULT extends AionServerPacket {
+public class SM_CASTSPELL_RESULT extends SharedServerPacket {
 
 	private Creature effector;
 	private final int effectorHpPercentage; // calculated once instead of for each receiver, since this applies all max HP modifiers
@@ -50,7 +49,7 @@ public class SM_CASTSPELL_RESULT extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(effector.getObjectId());
 		writeC(targetType);
 		switch (targetType) {

@@ -514,4 +514,25 @@ public class NettyConnectionTest {
 		assertEquals(1, buffers.size());
 		assertEquals(0, buffers.getFirst().refCnt());
 	}
+
+	@Test
+	public void broadcastKeepsTheOrderOfPackets() {
+		PacketBroadcast<TestServerPacket> broadcast = new PacketBroadcast<>(new TestServerPacket(2, false));
+		assertTrue(broadcast.isEmpty());
+		connection.sendPacket(new TestServerPacket(1, false));
+		broadcast.add(connection);
+		assertFalse(broadcast.isEmpty());
+		broadcast.send();
+		connection.sendPacket(new TestServerPacket(3, false));
+		assertEquals(List.of(1, 2, 3), sentPackets().stream().map(p -> p.length).toList());
+	}
+
+	@Test
+	public void broadcastSkipsClosingConnections() {
+		PacketBroadcast<TestServerPacket> broadcast = new PacketBroadcast<>(new TestServerPacket(2, false));
+		broadcast.add(connection);
+		connection.close();
+		broadcast.send();
+		assertTrue(sentPackets().isEmpty());
+	}
 }

@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Sweetkr, xTz, kecimis
  */
-public class SM_TRANSFORM extends AionServerPacket {
+public class SM_TRANSFORM extends SharedServerPacket {
 
 	private final Creature creature;
 
@@ -16,7 +15,7 @@ public class SM_TRANSFORM extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(creature.getObjectId());
 		writeD(creature.getTransformModel().getModelId());
 		writeH(creature.getState());

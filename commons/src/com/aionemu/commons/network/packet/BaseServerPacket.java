@@ -53,9 +53,10 @@ public abstract class BaseServerPacket<C> extends BasePacket {
 	}
 
 	/**
-	 * Write this packet data for given connection to the end of the buffer, including its size header and opcode.
+	 * Write this packet data for given connection to the end of the buffer, including its size header and opcode. The same packet instance can be
+	 * sent to several connections, whose I/O threads may differ, so it is written by one thread at a time.
 	 */
-	public final void write(C con, ByteBuf buffer) {
+	public synchronized void write(C con, ByteBuf buffer) {
 		buf = buffer;
 		try {
 			int start = buf.writerIndex();

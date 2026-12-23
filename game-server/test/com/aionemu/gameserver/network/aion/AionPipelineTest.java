@@ -196,6 +196,23 @@ public class AionPipelineTest {
 		assertTrue(channel.isOpen());
 	}
 
+	/**
+	 * Its body is a number that grows with every {@link #writeImpl()}.
+	 */
+	private static class SharedTestPacket extends SharedServerPacket {
+
+		static {
+			register(996, SharedTestPacket.class);
+		}
+
+		private int writes;
+
+		@Override
+		protected void writeImpl() {
+			writeD(++writes);
+		}
+	}
+
 	@Test
 	public void encryptsEachPacketOfOneBufferSeparately() {
 		readServerPacketsOfSize(20, 8, 1, 0, 200, 13);
@@ -215,6 +232,19 @@ public class AionPipelineTest {
 			assertArrayEquals(new byte[size], ByteBufUtil.getBytes(packet.body()));
 		}
 		assertFalse(received.isReadable());
+	}
+
+	@Test
+	public void writesSharedPacketsOnlyOnce() {
+		SharedTestPacket packet = new SharedTestPacket();
+		for (int i = 0; i < 3; i++)
+			connection.sendPacket(packet);
+		for (int i = 0; i < 3; i++) {
+			ServerPacket received = readServerPacket();
+			assertEquals(996, received.opcode());
+			assertEquals(1, received.body().readIntLE());
+			assertFalse(received.body().isReadable());
+		}
 	}
 
 	@Test
