@@ -89,7 +89,7 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 		AionConnection connection = new AionConnection(channel, new SequentialExecutor(packetExecutor));
 		NettyPipeline.init(channel, connection, MAX_PACKET_SIZE, AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE,
 			new AionCryptHandler(connection, connection.getCrypt()));
-		channel.pipeline().addAfter("packetEncoder", "flushCoalescing", new FlushCoalescingHandler());
+		channel.pipeline().addAfter("packetEncoder", "flushCoalescing", new FlushCoalescingHandler(NetworkConfig.SEND_INTERVAL_MILLIS));
 		return connection;
 	}
 

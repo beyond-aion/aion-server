@@ -14,6 +14,9 @@ import io.netty.channel.embedded.EmbeddedChannel;
 
 public class FlushCoalescingHandlerTest {
 
+	private static final int INTERVAL_MILLIS = 2;
+	private static final long INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(INTERVAL_MILLIS);
+
 	private EmbeddedChannel channel;
 	private int flushes;
 
@@ -26,7 +29,7 @@ public class FlushCoalescingHandlerTest {
 				flushes++;
 				ctx.flush();
 			}
-		}, new FlushCoalescingHandler());
+		}, new FlushCoalescingHandler(INTERVAL_MILLIS));
 		channel.freezeTime();
 		advance(10_000_000);
 	}
@@ -50,7 +53,7 @@ public class FlushCoalescingHandlerTest {
 		for (int i = 0; i < 3; i++) {
 			send(i);
 			assertEquals(i, (Integer) channel.readOutbound());
-			advance(FlushCoalescingHandler.INTERVAL_NANOS);
+			advance(INTERVAL_NANOS);
 		}
 		assertEquals(3, flushes);
 	}
@@ -61,7 +64,7 @@ public class FlushCoalescingHandlerTest {
 			send(i);
 		assertEquals(0, (Integer) channel.readOutbound());
 		assertNull(channel.readOutbound());
-		advance(FlushCoalescingHandler.INTERVAL_NANOS - 1);
+		advance(INTERVAL_NANOS - 1);
 		assertNull(channel.readOutbound());
 		advance(1);
 		for (int i = 1; i < 100; i++)
@@ -70,11 +73,21 @@ public class FlushCoalescingHandlerTest {
 	}
 
 	@Test
+	public void sendsEveryPacketImmediatelyWithoutInterval() {
+		channel.pipeline().replace(FlushCoalescingHandler.class, null, new FlushCoalescingHandler(0));
+		for (int i = 0; i < 3; i++) {
+			send(i);
+			assertEquals(i, (Integer) channel.readOutbound());
+		}
+		assertEquals(3, flushes);
+	}
+
+	@Test
 	public void keepsSendingAfterADelayedFlush() {
 		for (int i = 0; i < 10; i++) {
 			send(i);
 			send(-i);
-			advance(FlushCoalescingHandler.INTERVAL_NANOS);
+			advance(INTERVAL_NANOS);
 			assertEquals(i, (Integer) channel.readOutbound());
 			assertEquals(-i, (Integer) channel.readOutbound());
 		}
@@ -88,7 +101,7 @@ public class FlushCoalescingHandlerTest {
 		assertFalse(channel.isOpen());
 		assertEquals(1, (Integer) channel.readOutbound());
 		assertEquals(2, (Integer) channel.readOutbound());
-		advance(FlushCoalescingHandler.INTERVAL_NANOS); // the timer finds nothing left to flush
+		advance(INTERVAL_NANOS); // the timer finds nothing left to flush
 		assertEquals(2, flushes);
 	}
 
@@ -97,7 +110,7 @@ public class FlushCoalescingHandlerTest {
 		send(1);
 		send(2);
 		channel.pipeline().remove(FlushCoalescingHandler.class);
-		advance(FlushCoalescingHandler.INTERVAL_NANOS);
+		advance(INTERVAL_NANOS);
 		assertEquals(1, flushes);
 	}
 
@@ -114,7 +127,7 @@ public class FlushCoalescingHandlerTest {
 				}
 				ctx.flush();
 			}
-		}, new FlushCoalescingHandler());
+		}, new FlushCoalescingHandler(INTERVAL_MILLIS));
 		try {
 			ch.freezeTime();
 			ch.advanceTimeBy(10_000_000, TimeUnit.NANOSECONDS);
@@ -123,12 +136,12 @@ public class FlushCoalescingHandlerTest {
 
 			failNextFlush[0] = true;
 			ch.writeAndFlush(2);
-			ch.advanceTimeBy(FlushCoalescingHandler.INTERVAL_NANOS, TimeUnit.NANOSECONDS);
+			ch.advanceTimeBy(INTERVAL_NANOS, TimeUnit.NANOSECONDS);
 			ch.runScheduledPendingTasks();
 			assertThrows(RuntimeException.class, ch::checkException);
 
 			ch.writeAndFlush(3);
-			ch.advanceTimeBy(FlushCoalescingHandler.INTERVAL_NANOS, TimeUnit.NANOSECONDS);
+			ch.advanceTimeBy(INTERVAL_NANOS, TimeUnit.NANOSECONDS);
 			ch.runScheduledPendingTasks();
 			assertEquals(2, (Integer) ch.readOutbound());
 			assertEquals(3, (Integer) ch.readOutbound());
