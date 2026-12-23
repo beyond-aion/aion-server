@@ -45,10 +45,9 @@ public class PetOrderUseUltraSkillEffect extends EffectTemplate {
 			return;
 		}
 		int targetId = effect.getEffected().getObjectId();
-		int hate = effect.getEffectHate() > 1 ? effect.getEffectHate() : 0;
 		// the summon casts at the level of the skill that summoned it, the level of the order skill does not carry over
 		int skillLevel = effector.getSummon().getSkillLevel();
-		effector.getSummon().addSkillOrder(petUseSkillId, skillLevel, effect.getEffected(), hate, release);
+		effector.getSummon().addSkillOrder(petUseSkillId, skillLevel, effect.getEffected(), release);
 		PacketSendUtility.sendPacket(effector, new SM_SUMMON_USESKILL(effectorId, petUseSkillId, skillLevel, targetId));
 	}
 

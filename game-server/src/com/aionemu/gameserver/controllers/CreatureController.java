@@ -248,7 +248,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			getOwner().getObserveController().notifyAttackedObservers(attacker, effect == null ? 0 : effect.getSkillId());
 		}
 
-		getOwner().getAggroList().addDamage(attacker, damage, notifyAttack, hopType);
+		getOwner().getAggroList().addDamage(attacker, damage, notifyAttack, hopType, effect != null);
 
 		// notify all NPC's around that creature is attacking me
 		getOwner().getKnownList().forEachNpc(npc -> npc.getAi().onCreatureEvent(AIEventType.CREATURE_NEEDS_SUPPORT, getOwner()));
