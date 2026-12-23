@@ -14,6 +14,7 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -60,8 +61,14 @@ public class WalkManager {
 			return false;
 		RouteStep nextStep = findNextRoutStep(owner);
 		owner.getMoveController().setRouteStep(nextStep);
-		EmoteManager.emoteStartWalking(npcAI.getOwner());
-		npcAI.getOwner().getMoveController().moveToNextPoint();
+		int spawnState = owner.getSpawn() != null ? owner.getSpawn().getState() : 0;
+		if ((spawnState & CreatureState.WEAPON_EQUIPPED.getId()) != 0)
+			EmoteManager.emoteStartRunning(owner, true);
+		else if (spawnState == CreatureState.ACTIVE.getId())
+			EmoteManager.emoteStartRunning(owner, false);
+		else
+			EmoteManager.emoteStartWalking(owner);
+		owner.getMoveController().moveToNextPoint();
 		return true;
 	}
 
@@ -182,7 +189,7 @@ public class WalkManager {
 				float nextX = Rnd.nextFloat(diameter) - randomWalkRange + owner.getSpawn().getX();
 				float nextY = Rnd.nextFloat(diameter) - randomWalkRange + owner.getSpawn().getY();
 				if (GeoDataConfig.MODE == Mode.ON) {
-					Vector3f loc = GeoService.getInstance().getClosestCollision(owner, nextX, nextY, owner.getZ(), true, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
+					Vector3f loc = GeoService.getInstance().findMovementCollision(owner, nextX, nextY, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
 					owner.getMoveController().moveToPoint(loc.x, loc.y, loc.z);
 				} else {
 					owner.getMoveController().moveToPoint(nextX, nextY, owner.getZ());

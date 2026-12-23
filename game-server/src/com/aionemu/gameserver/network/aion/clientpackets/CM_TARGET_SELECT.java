@@ -58,6 +58,8 @@ public class CM_TARGET_SELECT extends AionClientPacket {
 				newTarget = null;
 			}
 		}
+		if (player.getTarget() != newTarget)
+			player.getController().cancelActionsOnTargetChange();
 		player.setTarget(newTarget);
 	}
 

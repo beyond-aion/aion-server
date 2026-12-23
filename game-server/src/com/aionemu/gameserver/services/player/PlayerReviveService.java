@@ -200,6 +200,7 @@ public class PlayerReviveService {
 		player.getController().cancelTask(TaskId.TELEPORT);
 		player.getController().cancelTask(TaskId.RESURRECTION_TIMEOUT);
 		player.unblockQuitting();
+		player.getHotspot().clearBlock();
 		player.getKnownList().forEachPlayer(p -> {
 			if (player.equals(p.getTarget()))
 				p.setTarget(null);

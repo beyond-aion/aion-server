@@ -204,7 +204,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		onAttack(effect.getEffector(), effect, type, damage, notifyAttack, logId, effect.getAttackStatus(), hopType, null, criticalHit);
 	}
 
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType) {
+	public final void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status,
+		HopType hopType) {
 		onAttack(attacker, effect, type, damage, notifyAttack, logId, status, hopType, null, false);
 	}
 
@@ -222,7 +223,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * @param criticalHit
 	 *          whether the attack status packet must mark this damage as a critical hit
 	 */
-	private void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (!getOwner().isSpawned())
 			return;
 		if (damage != 0 && notifyAttack) {
@@ -257,7 +259,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			if (criticalProcEffect != null) {
 				criticalProcEffect.applyEffect();
 			}
-			if ((effect == null || effect.tryActivateGodstone()) && status != AttackStatus.DODGE && status != AttackStatus.RESIST)
+			if ((effect == null || effect.getEffector() == player && effect.tryActivateGodstone()) && status != AttackStatus.DODGE && status != AttackStatus.RESIST)
 				calculateGodStoneEffects(player);
 		}
 		if (effect != null && type == TYPE.DELAYDAMAGE)
@@ -391,6 +393,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			AIEventType.CREATURE_NEEDS_HELP);
 
 		getOwner().getGameStats().increaseAttackCounter();
+		if (target instanceof Player player) // whatever the outcome
+			player.getHotspot().blockUseForTenSeconds();
 		if (addAttackObservers) {
 			getOwner().getObserveController().notifyAttackObservers(target, 0);
 		}

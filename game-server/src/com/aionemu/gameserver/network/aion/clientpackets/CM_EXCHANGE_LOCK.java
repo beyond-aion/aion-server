@@ -17,6 +17,7 @@ public class CM_EXCHANGE_LOCK extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
+		activePlayer.getHotspot().cancel();
 		ExchangeService.getInstance().lockExchange(activePlayer);
 	}
 }

@@ -120,9 +120,11 @@ class GeoWorldLoaderTest {
 			for (int x = 1; x < w - 1; x++) {
 				for (int y = 1; y < h - 1; y++) {
 					short raw = heights[x * h + y];
-					if (raw == -1)
+					if ((raw & 1) != 0) {
+						assertTrue(Float.isNaN(directMap.getZ(x * 2f, y * 2f, 2048f, -1f, 1)));
 						continue;
-					float expectedZ = Short.toUnsignedInt(raw) * (2048f / 65536f);
+					}
+					float expectedZ = (Short.toUnsignedInt(raw) & ~1) * (2048f / 65536f);
 					assertEquals(expectedZ, directMap.getZ(x * 2f, y * 2f, 2048f, -1f, 1), 1e-3f);
 					int expectedMat = materials[x * h + y] & 0xFF;
 					assertTrue(directMap.mayHaveMaterialAt(x * 2f, y * 2f, expectedZ, id -> id == expectedMat));

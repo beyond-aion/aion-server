@@ -250,6 +250,12 @@ public class PositionUtil {
 		return isInRange(obj.getX(), obj.getY(), obj.getZ(), x, y, z, range);
 	}
 
+	public static boolean isInRange(float x1, float y1, float x2, float y2, float range) {
+		float dx = x1 - x2;
+		float dy = y1 - y2;
+		return dx * dx + dy * dy < range * range;
+	}
+
 	public static boolean isInRange(float x1, float y1, float z1, float x2, float y2, float z2, float range) {
 		float dx = x1 - x2;
 		float dy = y1 - y2;

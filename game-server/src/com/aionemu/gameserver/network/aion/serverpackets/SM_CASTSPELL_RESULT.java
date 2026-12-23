@@ -22,6 +22,7 @@ import com.aionemu.gameserver.skillengine.model.Skill;
 public class SM_CASTSPELL_RESULT extends AionServerPacket {
 
 	private Creature effector;
+	private final int effectorHpPercentage; // calculated once instead of for each receiver, since this applies all max HP modifiers
 	private Creature target;
 	private Skill skill;
 	private int cooldown;
@@ -34,6 +35,7 @@ public class SM_CASTSPELL_RESULT extends AionServerPacket {
 	public SM_CASTSPELL_RESULT(Skill skill, List<Effect> effects, int hitTime, boolean chainSuccess, int dashStatus, CastTargetType targetType) {
 		this.skill = skill;
 		this.effector = skill.getEffector();
+		this.effectorHpPercentage = effector.getLifeStats().getHpPercentage();
 		this.target = skill.getFirstTarget();
 		this.effects = effects;
 		this.cooldown = skill.getCooldown();
@@ -112,7 +114,7 @@ public class SM_CASTSPELL_RESULT extends AionServerPacket {
 				writeC(100);
 			}
 
-			writeC(effector.getLifeStats().getHpPercentage()); // attacker %hp
+			writeC(effectorHpPercentage);
 
 			/**
 			 * Spell Status 1 : stumble 2 : knockback 4 : open aerial 8 : close aerial 16 : spin 32 : block 64 : parry 128 : dodge 256 : resist

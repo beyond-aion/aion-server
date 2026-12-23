@@ -76,6 +76,8 @@ public class CM_CASTSPELL extends AionClientPacket {
 			sendPacket(SM_SYSTEM_MESSAGE.STR_SKILL_CANT_CAST(ActionState.DEAD.getL10n()));
 			return;
 		}
+
+		player.getHotspot().cancel();
 		if (skillId == 0) {
 			player.getController().cancelActions();
 			return;

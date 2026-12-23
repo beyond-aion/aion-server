@@ -9,8 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.GameServer;
-import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.HTMLConfig;
@@ -112,6 +110,8 @@ public class PlayerController extends CreatureController<Player> {
 		if (object instanceof Creature creature) {
 			if (creature instanceof Npc npc) {
 				PacketSendUtility.sendPacket(getOwner(), new SM_NPC_INFO(npc, getOwner()));
+				if (npc.getWaypointMotion() != 0)
+					PacketSendUtility.sendPacket(getOwner(), new SM_SHOW_NPC_MOTION(npc.getObjectId(), SM_SHOW_NPC_MOTION.MotionType.MOVE, npc.getWaypointMotion()));
 				if (npc instanceof SummonedHouseNpc houseNpc)
 					sendHouseScriptsIfButler(houseNpc);
 				if (npc instanceof Kisk) {
@@ -301,6 +301,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onDie(Creature lastAttacker) {
 		Player player = getOwner();
+		player.getHotspot().cancel();
 		player.getController().cancelCurrentSkill(null);
 		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 		setRebirthReviveInfo();
@@ -509,10 +510,6 @@ public class PlayerController extends CreatureController<Player> {
 			}
 		}
 
-		if (target instanceof Npc) {
-			QuestEngine.getInstance().onAttack(new QuestEnv(target, getOwner(), 0));
-		}
-
 		if (!skipChecks && !autoAttackValidator.isAllowed(getOwner(), target))
 			return;
 		enterCombat(true);
@@ -532,22 +529,20 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
-		if (getOwner().isDead())
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+		if (getOwner().isDead() || !getOwner().isSpawned())
 			return;
 
-		// avoid killing players after duel
-		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !getOwner().isEnemy(attacker))
+		// avoid killing players after duel. Asked from the attacker's side, like the attack itself, so summons use their master's position
+		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !attacker.isEnemy(getOwner()))
 			return;
 
-		cancelUseItem();
-		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		// item use is cancelled by lost HP or MP (PlayerLifeStats), not by misses or hits a shield absorbed
+		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
-		if (attacker instanceof Npc) {
-			ShoutEventHandler.onAttack((NpcAI) attacker.getAi(), getOwner());
+		if (attacker instanceof Npc)
 			QuestEngine.getInstance().onAttack(new QuestEnv(attacker, getOwner(), 0));
-		}
 
 		enterCombat(false);
 		getOwner().blockQuitting();
@@ -685,6 +680,46 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void cancelUseItem() {
 		getOwner().getObserveController().abortItemUseObservers(); // each observer knows its item and cancels its own task, message and animation
+	}
+
+	/**
+	 * Cancels any active player action: skill cast, item use, gathering, crafting, and bind point teleport cast.
+	 */
+	public void cancelAllActions() {
+		cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the item use, gathering or crafting and bind point teleport casts when the player's target changes, unless disabled via config.
+	 */
+	public void cancelActionsOnTargetChange() {
+		if (!CustomConfig.CANCEL_ITEM_USE_ON_TARGET_CHANGE)
+			return;
+		if (getOwner().isCastingItemSkill())
+			cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the spawn protection and whatever the player was busy with, except a skill cast, after he took damage or lost control over himself.
+	 */
+	public void interruptActionsExceptSkill() {
+		Player player = getOwner();
+		if (player.isProtectionActive())
+			stopProtectionActiveTask();
+		cancelActionsExceptSkill();
+		if (player.isLooting())
+			DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
+	}
+
+	private void cancelActionsExceptSkill() {
+		Player player = getOwner();
+		cancelUseItem();
+		var interactionTask = player.getInteractionTask();
+		if (interactionTask != null)
+			interactionTask.abort();
+		player.getHotspot().cancel();
 	}
 
 	@Override
@@ -910,16 +945,19 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates.
+	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates. An attack also blocks
+	 * bind point teleports temporarily.
 	 *
 	 * @param attacking
 	 *          True, if the player attacked someone, false if he was attacked
 	 */
 	public void enterCombat(boolean attacking) {
-		if (attacking)
+		if (attacking) {
 			lastAttackMillis = System.currentTimeMillis();
-		else
+			getOwner().getHotspot().blockUseForTenSeconds();
+		} else {
 			lastAttackedMillis = System.currentTimeMillis();
+		}
 		RecallService.getInstance().cancel(getOwner(), CancelReason.CANCELLED);
 	}
 

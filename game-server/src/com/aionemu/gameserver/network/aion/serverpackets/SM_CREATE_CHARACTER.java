@@ -40,7 +40,7 @@ public class SM_CREATE_CHARACTER extends AbstractPlayerInfoPacket {
 	/**
 	 * Newly created player.
 	 */
-	private final PlayerAccountData playerAccData;
+	private final CharacterInfo character;
 
 	/**
 	 * @param accPlData
@@ -49,7 +49,7 @@ public class SM_CREATE_CHARACTER extends AbstractPlayerInfoPacket {
 	 *          response code (invalid nickname, nickname is already taken, ok)
 	 */
 	public SM_CREATE_CHARACTER(PlayerAccountData accPlData, int responseCode) {
-		this.playerAccData = accPlData;
+		this.character = accPlData == null ? null : CharacterInfo.load(accPlData);
 		this.responseCode = responseCode;
 	}
 
@@ -60,6 +60,6 @@ public class SM_CREATE_CHARACTER extends AbstractPlayerInfoPacket {
 		if (responseCode != RESPONSE_OK)
 			return;
 
-		writePlayerInfo(playerAccData, con);
+		writePlayerInfo(character, con);
 	}
 }

@@ -6,6 +6,8 @@ public final class TerrainHeightmap {
 
 	private static final int MAX_Z_EXCLUSIVE = 2048; // valid z values range from 0 (inclusive) to 2048 (exclusive)
 	private static final float Z_SCALE = MAX_Z_EXCLUSIVE / (0xFFFF + 1f);
+	static final int CUTOUT_BIT = 1; // bit 0 marks a per-cell cutout (cell south-east of this corner); vertex heights are even
+	private static final int HEIGHT_MASK = 0xFFFF & ~CUTOUT_BIT;
 
 	private static final int TILE_SHIFT = 3; // 8x8 samples per storage tile
 	private static final int TILE_SIZE = 1 << TILE_SHIFT;
@@ -15,7 +17,7 @@ public final class TerrainHeightmap {
 	private static final int U8_FLAG = 0x40000000;
 	private static final int OFFSET_MASK = 0x3FFFFFFF;
 	private static final int MAX_TILES = OFFSET_MASK / TILE_AREA;
-	private static final int U8_HOLE = 0xFF;
+	private static final int U8_MAX_HEIGHT_DELTA = 0xFE; // height deltas are even, leaving bit 0 for CUTOUT_BIT
 
 	static final int COARSE_SHIFT = 4; // 16x16 cells (32x32 m) per coarse Z-bounds tile
 	static final int COARSE_SIZE = 1 << COARSE_SHIFT;
@@ -63,6 +65,7 @@ public final class TerrainHeightmap {
 		int coarseY = (ySize + COARSE_SIZE - 1) >> COARSE_SHIFT;
 		short[] coarseMin = new short[coarseX * coarseY];
 		short[] coarseMax = new short[coarseX * coarseY];
+		boolean[] coarseHasSolid = new boolean[coarseX * coarseY];
 		Arrays.fill(coarseMin, (short) -1);
 
 		int u8TileCount = 0;
@@ -80,48 +83,44 @@ public final class TerrainHeightmap {
 				int tileIdx = tx * tilesY + ty;
 				int min = 0x10000;
 				int max = -1;
-				boolean hasHole = false;
-				boolean allHole = true;
+				boolean hasCutout = false;
+				boolean allCutout = true;
 				for (int x = x0; x < x1; x++) {
 					int row = x * ySize;
 					for (int y = y0; y < y1; y++) {
-						short s = data[row + y];
-						if (s == -1) {
-							hasHole = true;
-						} else {
-							allHole = false;
-							int u = Short.toUnsignedInt(s);
-							if (u < min)
-								min = u;
-							if (u > max)
-								max = u;
-						}
+						int raw = Short.toUnsignedInt(data[row + y]);
+						if ((raw & CUTOUT_BIT) != 0)
+							hasCutout = true;
+						else
+							allCutout = false;
+						int h = raw & HEIGHT_MASK;
+						if (h < min)
+							min = h;
+						if (h > max)
+							max = h;
 					}
 				}
-				if (allHole) {
-					tileMeta[tileIdx] = FLAT_FLAG | 0xFFFF;
-					if (firstInterior != -1)
+				int cIdx = coarseRow + (ty >> TILE_TO_COARSE_SHIFT);
+				if (!allCutout)
+					coarseHasSolid[cIdx] = true;
+				if (min < Short.toUnsignedInt(coarseMin[cIdx]))
+					coarseMin[cIdx] = (short) min;
+				if (max > Short.toUnsignedInt(coarseMax[cIdx]))
+					coarseMax[cIdx] = (short) max;
+				if (min == max && (!hasCutout || allCutout)) {
+					int flatRaw = allCutout ? (min | CUTOUT_BIT) : min;
+					tileMeta[tileIdx] = FLAT_FLAG | flatRaw;
+					if (firstInterior != (short) flatRaw)
 						allSameInterior = false;
 				} else {
-					int cIdx = coarseRow + (ty >> TILE_TO_COARSE_SHIFT);
-					if (min < Short.toUnsignedInt(coarseMin[cIdx]))
-						coarseMin[cIdx] = (short) min;
-					if (max > Short.toUnsignedInt(coarseMax[cIdx]))
-						coarseMax[cIdx] = (short) max;
-					if (!hasHole && min == max) {
-						tileMeta[tileIdx] = FLAT_FLAG | min;
-						if (firstInterior != (short) min)
-							allSameInterior = false;
+					allSameInterior = false;
+					if (max - min <= U8_MAX_HEIGHT_DELTA) {
+						tileMeta[tileIdx] = U8_FLAG | (u8TileCount * TILE_AREA);
+						tileBase[tileIdx] = (short) min;
+						u8TileCount++;
 					} else {
-						allSameInterior = false;
-						if (max - min <= U8_HOLE - 1) {
-							tileMeta[tileIdx] = U8_FLAG | (u8TileCount * TILE_AREA);
-							tileBase[tileIdx] = (short) min;
-							u8TileCount++;
-						} else {
-							tileMeta[tileIdx] = u16TileCount * TILE_AREA;
-							u16TileCount++;
-						}
+						tileMeta[tileIdx] = u16TileCount * TILE_AREA;
+						u16TileCount++;
 					}
 				}
 			}
@@ -151,10 +150,8 @@ public final class TerrainHeightmap {
 					for (int x = Math.max(1, x0); x < x1; x++) {
 						int row = x * ySize;
 						int localRow = offset + ((x - x0) << TILE_SHIFT);
-						for (int y = Math.max(1, y0); y < y1; y++) {
-							short s = data[row + y];
-							u8Data[localRow + (y - y0)] = s == -1 ? (byte) U8_HOLE : (byte) (Short.toUnsignedInt(s) - min);
-						}
+						for (int y = Math.max(1, y0); y < y1; y++)
+							u8Data[localRow + (y - y0)] = (byte) (Short.toUnsignedInt(data[row + y]) - min);
 					}
 				} else {
 					for (int x = Math.max(1, x0); x < x1; x++) {
@@ -176,6 +173,13 @@ public final class TerrainHeightmap {
 				int vy0 = cy << COARSE_SHIFT;
 				int vyEdge = vy0 + COARSE_SIZE;
 				int idx = coarseRow + cy;
+				if (cx == 0 || cy == 0)
+					coarseHasSolid[idx] = true;
+				if (!coarseHasSolid[idx]) {
+					coarseMin[idx] = (short) -1;
+					coarseMax[idx] = 0;
+					continue;
+				}
 				int min = Short.toUnsignedInt(coarseMin[idx]);
 				int max = Short.toUnsignedInt(coarseMax[idx]);
 				if (cx == 0 || cy == 0 || vxEdge >= xSize || vyEdge >= ySize)
@@ -184,27 +188,21 @@ public final class TerrainHeightmap {
 					int row = vxEdge * ySize;
 					int vyEnd = Math.min(vyEdge, ySize - 1);
 					for (int vy = Math.max(1, vy0); vy <= vyEnd; vy++) {
-						short s = data[row + vy];
-						if (s != -1) {
-							int u = Short.toUnsignedInt(s);
-							if (u < min)
-								min = u;
-							if (u > max)
-								max = u;
-						}
+						int h = Short.toUnsignedInt(data[row + vy]) & HEIGHT_MASK;
+						if (h < min)
+							min = h;
+						if (h > max)
+							max = h;
 					}
 				}
 				if (vyEdge < ySize) {
 					int vxEnd = Math.min(vxEdge - 1, xSize - 1);
 					for (int vx = Math.max(1, vx0); vx <= vxEnd; vx++) {
-						short s = data[vx * ySize + vyEdge];
-						if (s != -1) {
-							int u = Short.toUnsignedInt(s);
-							if (u < min)
-								min = u;
-							if (u > max)
-								max = u;
-						}
+						int h = Short.toUnsignedInt(data[vx * ySize + vyEdge]) & HEIGHT_MASK;
+						if (h < min)
+							min = h;
+						if (h > max)
+							max = h;
 					}
 				}
 				if (min <= max) {
@@ -219,10 +217,10 @@ public final class TerrainHeightmap {
 
 	boolean coarseOverlapsZ(int cx, int cy, float rayMinZ, float rayMaxZ) {
 		if (tileMeta == null) {
+			float flatZ = (Short.toUnsignedInt(flatValue) & HEIGHT_MASK) * Z_SCALE;
+			if ((flatValue & CUTOUT_BIT) != 0)
+				return (cx == 0 || cy == 0) && rayMaxZ >= 0f && rayMinZ <= flatZ;
 			boolean onPerimeter = cx == 0 || cy == 0 || ((cx + 1) << COARSE_SHIFT) >= xSize || ((cy + 1) << COARSE_SHIFT) >= ySize;
-			if (flatValue == -1)
-				return onPerimeter && rayMaxZ >= 0f && rayMinZ <= 0f;
-			float flatZ = Short.toUnsignedInt(flatValue) * Z_SCALE;
 			float minZ = onPerimeter ? 0f : flatZ;
 			return rayMaxZ >= minZ && rayMinZ <= flatZ;
 		}
@@ -236,21 +234,39 @@ public final class TerrainHeightmap {
 
 	/**
 	 * @return The constant Z if all 4 corners of cell {@code (xIndex, yIndex)} lie in the same interior flat tile,
-	 *         {@link Float#NaN} if the cell is in an all-hole tile, or {@link Float#NEGATIVE_INFINITY} otherwise.
+	 *         {@link Float#NaN} if the cell is in an all-cutout tile, or {@link Float#NEGATIVE_INFINITY} otherwise.
 	 */
 	float getFlatCellZ(int xIndex, int yIndex) {
 		if (xIndex >= 1 && yIndex >= 1 && xIndex < xSize - 1 && yIndex < ySize - 1) {
 			if (tileMeta == null)
-				return flatValue == -1 ? Float.NaN : Short.toUnsignedInt(flatValue) * Z_SCALE;
+				return (flatValue & CUTOUT_BIT) != 0 ? Float.NaN : (Short.toUnsignedInt(flatValue) & HEIGHT_MASK) * Z_SCALE;
 			if ((xIndex & TILE_MASK) != TILE_MASK && (yIndex & TILE_MASK) != TILE_MASK) {
 				int meta = tileMeta[(xIndex >> TILE_SHIFT) * tilesY + (yIndex >> TILE_SHIFT)];
-				if (meta < 0) {
-					short raw = (short) meta;
-					return raw == -1 ? Float.NaN : Short.toUnsignedInt(raw) * Z_SCALE;
-				}
+				if (meta < 0)
+					return (meta & CUTOUT_BIT) != 0 ? Float.NaN : (meta & HEIGHT_MASK) * Z_SCALE;
 			}
 		}
 		return Float.NEGATIVE_INFINITY;
+	}
+
+	/**
+	 * @return True if cell {@code (xIndex, yIndex)} is outside the terrain bounds or marked as a cutout.
+	 */
+	boolean isCutoutOrOutOfBounds(int xIndex, int yIndex) {
+		if (xIndex < 0 || yIndex < 0 || xIndex >= xSize || yIndex >= ySize)
+			return true;
+		if (xIndex == 0 || yIndex == 0)
+			return false;
+		if (tileMeta == null)
+			return (flatValue & CUTOUT_BIT) != 0;
+		int tileIdx = (xIndex >> TILE_SHIFT) * tilesY + (yIndex >> TILE_SHIFT);
+		int meta = tileMeta[tileIdx];
+		if (meta < 0)
+			return (meta & CUTOUT_BIT) != 0;
+		int localIdx = ((xIndex & TILE_MASK) << TILE_SHIFT) | (yIndex & TILE_MASK);
+		if ((meta & U8_FLAG) != 0)
+			return (u8Data[(meta & OFFSET_MASK) + localIdx] & CUTOUT_BIT) != 0;
+		return (u16Data[meta + localIdx] & CUTOUT_BIT) != 0;
 	}
 
 	/**
@@ -269,25 +285,22 @@ public final class TerrainHeightmap {
 			return Float.NaN;
 		if (xIndex == 0 || yIndex == 0 || xIndex == xSize || yIndex == ySize)
 			return 0f;
-		short raw;
+		int raw;
 		if (tileMeta == null) {
-			raw = flatValue;
+			raw = Short.toUnsignedInt(flatValue);
 		} else {
 			int tileIdx = (xIndex >> TILE_SHIFT) * tilesY + (yIndex >> TILE_SHIFT);
 			int meta = tileMeta[tileIdx];
 			if (meta < 0) {
-				raw = (short) meta;
+				raw = meta;
 			} else {
 				int localIdx = ((xIndex & TILE_MASK) << TILE_SHIFT) | (yIndex & TILE_MASK);
-				if ((meta & U8_FLAG) != 0) {
-					int delta = u8Data[(meta & OFFSET_MASK) + localIdx] & 0xFF;
-					if (delta == U8_HOLE)
-						return Float.NaN;
-					return (Short.toUnsignedInt(tileBase[tileIdx]) + delta) * Z_SCALE;
-				}
-				raw = u16Data[meta + localIdx];
+				if ((meta & U8_FLAG) != 0)
+					raw = Short.toUnsignedInt(tileBase[tileIdx]) + (u8Data[(meta & OFFSET_MASK) + localIdx] & 0xFF);
+				else
+					raw = Short.toUnsignedInt(u16Data[meta + localIdx]);
 			}
 		}
-		return raw == -1 ? Float.NaN : Short.toUnsignedInt(raw) * Z_SCALE;
+		return (raw & HEIGHT_MASK) * Z_SCALE;
 	}
 }

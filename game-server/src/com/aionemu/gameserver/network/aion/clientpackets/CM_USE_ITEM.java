@@ -44,6 +44,7 @@ public class CM_USE_ITEM extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		player.getHotspot().cancel();
 
 		if (player.isProtectionActive())
 			player.getController().stopProtectionActiveTask();

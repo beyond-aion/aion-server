@@ -29,8 +29,11 @@ public class HotspotTemplate {
 	@XmlAttribute(name = "z")
 	protected float z;
 
+	@XmlAttribute(name = "h")
+	protected byte heading;
+
 	@XmlAttribute(name = "race")
-	protected Race race;
+	protected Race race = Race.PC_ALL;
 
 	@XmlAttribute(name = "price")
 	protected long price;
@@ -53,6 +56,10 @@ public class HotspotTemplate {
 
 	public float getZ() {
 		return z;
+	}
+
+	public byte getHeading() {
+		return heading;
 	}
 
 	public Race getRace() {

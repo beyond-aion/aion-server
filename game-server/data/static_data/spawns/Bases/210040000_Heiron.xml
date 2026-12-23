@@ -13,18 +13,18 @@
 				</spawn>
 				<!-- Elyos Heiron Inspector -->
 				<spawn npc_id="231622" handler="ATTACKER">
-					<spot x="2106.4204" y="1505.787" z="133.4227" h="97"/>
+					<spot x="2106.4204" y="1505.787" z="133.6246" h="97"/>
 				</spawn>
 				<!-- Heiron Sentinel -->
 				<spawn npc_id="231583" handler="SENTINEL" respawn_time="295">
-					<spot x="2103.0276" y="1468.8651" z="136.5206" h="60"/>
-					<spot x="2107.003" y="1484.3868" z="132.54826" h="45"/>
-					<spot x="2114.584" y="1488.7769" z="133.8219" h="30"/>
-					<spot x="2128.4412" y="1484.6045" z="136.6227" h="23"/>
+					<spot x="2103.0276" y="1468.8651" z="134.7671" h="60"/>
+					<spot x="2107.003" y="1484.3868" z="133.0774" h="45"/>
+					<spot x="2114.584" y="1488.7769" z="134.0609" h="30"/>
+					<spot x="2128.4412" y="1484.6045" z="136.8546" h="23"/>
 				</spawn>
 				<!-- Anaxilas General Goods Merchant -->
 				<spawn npc_id="801180" handler="MERCHANT" respawn_time="295">
-					<spot x="2125.8938" y="1475.2031" z="136.32527" h="45"/>
+					<spot x="2125.8938" y="1475.2031" z="137.093" h="45"/>
 				</spawn>
 				<!-- Chares Warehouse Manager -->
 				<spawn npc_id="801181" handler="MERCHANT" respawn_time="295">
@@ -46,25 +46,25 @@
 				</spawn>
 				<!-- Asmodian Heiron Inspector -->
 				<spawn npc_id="231623" handler="ATTACKER">
-					<spot x="2106.4204" y="1505.787" z="133.4227" h="97"/>
+					<spot x="2106.4204" y="1505.787" z="133.6246" h="97"/>
 				</spawn>
 				<!-- Heiron Infiltrator -->
 				<spawn npc_id="231588" handler="SENTINEL" respawn_time="295">
-					<spot x="2103.0276" y="1468.8651" z="136.5206" h="60"/>
-					<spot x="2107.003" y="1484.3868" z="132.54826" h="45"/>
-					<spot x="2114.584" y="1488.7769" z="133.8219" h="30"/>
-					<spot x="2128.4412" y="1484.6045" z="136.6227" h="23"/>
+					<spot x="2103.0276" y="1468.8651" z="134.7671" h="60"/>
+					<spot x="2107.003" y="1484.3868" z="133.0774" h="45"/>
+					<spot x="2114.584" y="1488.7769" z="134.0609" h="30"/>
+					<spot x="2128.4412" y="1484.6045" z="136.8546" h="23"/>
 				</spawn>
 				<!-- Heiron Scout -->
 				<spawn npc_id="232068" handler="SENTINEL" respawn_time="295">
-					<spot x="2081.1812" y="1439.8887" z="131.34332" h="15"/>
-					<spot x="2082.3601" y="1436.9095" z="131.34332" h="23"/>
-					<spot x="2085.4514" y="1453.0295" z="131.34332" h="13"/>
-					<spot x="2087.3589" y="1449.5415" z="131.34332" h="33"/>
+					<spot x="2081.1812" y="1439.8887" z="129.6487" h="15"/>
+					<spot x="2082.3601" y="1436.9095" z="130.4182" h="23"/>
+					<spot x="2085.4514" y="1453.0295" z="129.1049" h="13"/>
+					<spot x="2087.3589" y="1449.5415" z="130.1805" h="33"/>
 				</spawn>
 				<!-- Rasiv General Goods Merchant -->
 				<spawn npc_id="801183" handler="MERCHANT" respawn_time="295">
-					<spot x="2125.8938" y="1475.2031" z="136.32527" h="45"/>
+					<spot x="2125.8938" y="1475.2031" z="137.093" h="45"/>
 				</spawn>
 				<!-- Tullusso Warehouse Manager -->
 				<spawn npc_id="801184" handler="MERCHANT" respawn_time="295">
@@ -90,14 +90,14 @@
 				</spawn>
 				<!-- Kishar Vanguard (Shieldcaptain) -->
 				<spawn npc_id="231602" handler="SENTINEL" respawn_time="295">
-					<spot x="2106.4204" y="1505.787" z="133.4227" h="97"/>
+					<spot x="2106.4204" y="1505.787" z="133.6246" h="97"/>
 				</spawn>
 				<!-- Kishar Protector -->
 				<spawn npc_id="231580" handler="SENTINEL" respawn_time="295">
-					<spot x="2103.0276" y="1468.8651" z="136.5206" h="60"/>
-					<spot x="2107.003" y="1484.3868" z="132.54826" h="45"/>
-					<spot x="2114.584" y="1488.7769" z="133.8219" h="30"/>
-					<spot x="2128.4412" y="1484.6045" z="136.6227" h="23"/>
+					<spot x="2103.0276" y="1468.8651" z="134.7671" h="60"/>
+					<spot x="2107.003" y="1484.3868" z="133.0774" h="45"/>
+					<spot x="2114.584" y="1488.7769" z="134.0609" h="30"/>
+					<spot x="2128.4412" y="1484.6045" z="136.8546" h="23"/>
 				</spawn>
 			</occupier_template>
 		</base_spawn>
@@ -120,7 +120,7 @@
 					<spot x="430.37482" y="915.1075" z="122.5" h="15"/>
 					<spot x="405.0679" y="921.23444" z="122.26764" h="45"/>
 					<spot x="409.64694" y="924.7297" z="122.40442" h="45"/>
-					<spot x="433.39557" y="924.4421" z="122.75288" h="15"/>
+					<spot x="433.39557" y="924.4421" z="122.6032" h="15"/>
 				</spawn>
 				<!-- Brasidas General Goods Merchant -->
 				<spawn npc_id="801186" handler="MERCHANT" respawn_time="295">
@@ -153,7 +153,7 @@
 					<spot x="430.37482" y="915.1075" z="122.5" h="15"/>
 					<spot x="405.0679" y="921.23444" z="122.26764" h="45"/>
 					<spot x="409.64694" y="924.7297" z="122.40442" h="45"/>
-					<spot x="433.39557" y="924.4421" z="122.75288" h="15"/>
+					<spot x="433.39557" y="924.4421" z="122.6032" h="15"/>
 				</spawn>
 				<!-- Tostein General Goods Merchant -->
 				<spawn npc_id="801190" handler="MERCHANT" respawn_time="295">
@@ -190,7 +190,7 @@
 					<spot x="430.37482" y="915.1075" z="122.5" h="15"/>
 					<spot x="405.0679" y="921.23444" z="122.26764" h="45"/>
 					<spot x="409.64694" y="924.7297" z="122.40442" h="45"/>
-					<spot x="433.39557" y="924.4421" z="122.75288" h="15"/>
+					<spot x="433.39557" y="924.4421" z="122.6032" h="15"/>
 				</spawn>
 			</occupier_template>
 		</base_spawn>

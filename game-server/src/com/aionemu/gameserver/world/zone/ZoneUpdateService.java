@@ -22,11 +22,6 @@ public class ZoneUpdateService extends AbstractFIFOPeriodicTaskManager<Creature>
 		creature.revalidateZones();
 	}
 
-	@Override
-	protected String getCalledMethodName() {
-		return "ZoneUpdateService()";
-	}
-
 	public static ZoneUpdateService getInstance() {
 		return SingletonHolder.instance;
 	}

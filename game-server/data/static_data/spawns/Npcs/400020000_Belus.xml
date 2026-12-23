@@ -93,99 +93,99 @@
     </spawn> -->
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880948" respawn_time="295">
-			<spot x="835.63318" y="911.80603" z="1539.6495" h="45" />
+			<spot x="835.63318" y="911.80603" z="1535.574" h="45" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880949" respawn_time="295">
-			<spot x="923.84821" y="854.50873" z="1539.6495" h="30" />
+			<spot x="923.84821" y="854.50873" z="1535.5742" h="30" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880950" respawn_time="295">
-			<spot x="774.64838" y="940.5766" z="1541.8593" h="42" />
+			<spot x="774.64838" y="940.5766" z="1539.4839" h="42" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880951" respawn_time="295">
-			<spot x="636.33997" y="712.13654" z="1511.5331" h="105" />
+			<spot x="636.33997" y="712.13654" z="1508.4819" h="105" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880952" respawn_time="295">
-			<spot x="660.69061" y="589.20282" z="1500.5786" />
+			<spot x="660.69061" y="589.20282" z="1498.6741" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880953" respawn_time="295">
-			<spot x="586.22479" y="860.69849" z="1514.4084" h="60" />
+			<spot x="586.22479" y="860.69849" z="1508.4819" h="60" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880954" respawn_time="295">
-			<spot x="911.6886" y="1212.1364" z="1539.6495" h="45" />
+			<spot x="911.6886" y="1212.1364" z="1535.574" h="45" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880955" respawn_time="295">
-			<spot x="854.54236" y="1123.6338" z="1539.6495" h="30" />
+			<spot x="854.54236" y="1123.6338" z="1535.574" h="30" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880956" respawn_time="295">
-			<spot x="940.15021" y="1273.3875" z="1543.2097" h="42" />
+			<spot x="940.15021" y="1273.3875" z="1539.4839" h="42" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880957" respawn_time="295">
-			<spot x="712.03809" y="1411.179" z="1509.9962" h="105" />
+			<spot x="712.03809" y="1411.179" z="1508.4819" h="105" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880958" respawn_time="295">
-			<spot x="589.33569" y="1387.0619" z="1502.796" />
+			<spot x="589.33569" y="1387.0619" z="1498.6741" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880959" respawn_time="295">
-			<spot x="860.83276" y="1461.5696" z="1511.9658" h="60" />
+			<spot x="860.83276" y="1461.5696" z="1508.4819" h="60" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880960" respawn_time="295">
-			<spot x="1211.3679" y="1136.1724" z="1539.6495" h="45" />
+			<spot x="1211.3679" y="1136.1724" z="1535.574" h="45" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880961" respawn_time="295">
-			<spot x="1123.5083" y="1192.7177" z="1539.6495" h="30" />
+			<spot x="1123.5083" y="1192.7177" z="1535.574" h="30" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880962" respawn_time="295">
-			<spot x="1272.8365" y="1107.1974" z="1541.9974" h="42" />
+			<spot x="1272.8365" y="1107.1974" z="1539.4839" h="42" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880963" respawn_time="295">
-			<spot x="1411.2609" y="1335.885" z="1510.2103" h="105" />
+			<spot x="1411.2609" y="1335.885" z="1508.4819" h="105" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880964" respawn_time="295">
-			<spot x="1386.965" y="1458.3411" z="1499.7411" />
+			<spot x="1386.965" y="1458.3411" z="1498.6741" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880965" respawn_time="295">
-			<spot x="1461.0229" y="1187.6077" z="1510.7666" h="60" />
+			<spot x="1461.0229" y="1187.6077" z="1508.4819" h="60" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880966" respawn_time="295">
-			<spot x="1135.8563" y="836.08447" z="1539.6495" h="45" />
+			<spot x="1135.8563" y="836.08447" z="1535.574" h="45" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880967" respawn_time="295">
-			<spot x="1192.4849" y="924.4201" z="1539.6495" h="30" />
+			<spot x="1192.4849" y="924.4201" z="1535.574" h="30" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880968" respawn_time="295">
-			<spot x="1107.4041" y="774.98218" z="1541.6057" h="42" />
+			<spot x="1107.4041" y="774.98218" z="1539.4839" h="42" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880969" respawn_time="295">
-			<spot x="1335.5912" y="636.67853" z="1515.4049" h="105" />
+			<spot x="1335.5912" y="636.67853" z="1508.4822" h="105" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880970" respawn_time="295">
-			<spot x="1458.731" y="660.89349" z="1500.4138" />
+			<spot x="1458.731" y="660.89349" z="1498.6741" />
 		</spawn>
 		<!-- Ahserion Siegemake Antiaircraft Gun -->
 		<spawn npc_id="880971" respawn_time="295">
-			<spot x="1187.2958" y="586.8775" z="1513.0367" h="60" />
+			<spot x="1187.2958" y="586.8775" z="1508.4819" h="60" />
 		</spawn>
 		<!-- Belus Gate -->
 		<spawn npc_id="731013" respawn_time="295">
@@ -218,7 +218,7 @@
 			<spot x="126.17683" y="1740.7367" z="1489.6788" random_walk="2" />
 			<spot x="110.64803" y="1742.8779" z="1491.3706" random_walk="2" />
 			<spot x="379.3763" y="1874.95" z="1489.3529" random_walk="2" />
-			<spot x="132.0732" y="1763.9869" z="1489.8765" random_walk="2" />
+			<spot x="132.0732" y="1763.9869" z="1489.1841" random_walk="2" />
 		</spawn>
 		<!-- Aureolus Sparkie -->
 		<spawn npc_id="881027" respawn_time="180">
@@ -756,7 +756,7 @@
 			<spot x="1623.4451" y="1653.0834" z="1485.9474" random_walk="2" />
 			<spot x="1641.72" y="1704.0708" z="1487.3254" random_walk="2" />
 			<spot x="1940.6736" y="1276.5326" z="1476.4788" random_walk="2" />
-			<spot x="1618.6523" y="1659.7932" z="NaN" random_walk="2" />
+			<spot x="1618.6523" y="1659.7932" z="1485.9248" random_walk="2" />
 			<spot x="1896.7909" y="1314.6016" z="1481.1304" random_walk="2" />
 		</spawn>
 		<!-- Splitwing Flavi -->
@@ -974,14 +974,14 @@
 		</spawn>
 		<!-- Sharp Taipaum -->
 		<spawn npc_id="881410" respawn_time="21600" pool="2">
-			<spot x="1909.2567" y="1324.6871" z="1449.5116" random_walk="2" />
+			<spot x="1909.2567" y="1324.6871" z="1479.5117" random_walk="2" />
 			<spot x="1649.8313" y="1666.4713" z="1485.955" random_walk="2" />
 			<spot x="108.59451" y="776.71564" z="1476.8014" random_walk="2" />
 			<spot x="399.72223" y="377.0384" z="1486.0388" random_walk="2" />
 		</spawn>
 		<!-- Temporal Dracoba -->
 		<spawn npc_id="881406" respawn_time="600" pool="1">
-			<spot x="1288.1556" y="1923.3348" z="1488.0078" random_walk="2" />
+			<spot x="1288.1556" y="1923.3348" z="1482.187" random_walk="2" />
 			<spot x="1759.3997" y="1473.3584" z="1513.1409" random_walk="2" />
 		</spawn>
 		<!-- Temporal Lupinium -->

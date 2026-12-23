@@ -17,6 +17,7 @@
       <xs:attribute name="x" use="required" type="xs:decimal"/>
       <xs:attribute name="y" use="required" type="xs:decimal"/>
       <xs:attribute name="z" use="required" type="xs:decimal"/>
+      <xs:attribute name="h" type="xs:byte" default="0"/>
     </xs:complexType>
   </xs:element>
 </xs:schema>

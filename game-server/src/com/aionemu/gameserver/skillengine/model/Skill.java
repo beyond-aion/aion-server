@@ -42,11 +42,7 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.action.Action;
 import com.aionemu.gameserver.skillengine.action.Actions;
-import com.aionemu.gameserver.skillengine.condition.ChainCondition;
-import com.aionemu.gameserver.skillengine.condition.Condition;
-import com.aionemu.gameserver.skillengine.condition.Conditions;
-import com.aionemu.gameserver.skillengine.condition.SkillChargeCondition;
-import com.aionemu.gameserver.skillengine.condition.TargetFlyingCondition;
+import com.aionemu.gameserver.skillengine.condition.*;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.skillengine.properties.FirstTargetAttribute;
 import com.aionemu.gameserver.skillengine.properties.Properties;
@@ -785,6 +781,12 @@ public class Skill {
 		if (isHostile() && effector instanceof Player playerEffector) {
 			playerEffector.getController().enterCombat(true);
 			playerEffector.blockQuitting();
+		}
+		if (isHostile()) { // blocks the targets once the effects are calculated, even if they're resisted or land later
+			for (Effect effect : effects) {
+				if (effect.getEffected() instanceof Player effectedPlayer && effectedPlayer != effector)
+					effectedPlayer.getHotspot().blockUseForTenSeconds();
+			}
 		}
 
 		boolean isItemSkill = skillMethod == SkillMethod.ITEM;

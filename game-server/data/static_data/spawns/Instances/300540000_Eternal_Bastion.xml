@@ -151,7 +151,7 @@
 		<!-- Pashid Elite Siege Troublemaker -->
 		<spawn npc_id="231120">
 			<spot x="578.136" y="400.437" z="222.862" h="20" />
-			<spot x="780.360" y="602.510" z="238.992" h="110" />
+			<spot x="780.360" y="602.510" z="240.8306" h="110" />
 		</spawn>
 		<!-- Pashid Elite Siege Rampager -->
 		<spawn npc_id="231123">
@@ -209,7 +209,7 @@
 		</spawn>
 		<!-- Pashid Army Barricade -->
 		<spawn npc_id="230782">
-			<spot x="473.800" y="390.900" z="239.680" h="77" />
+			<spot x="473.800" y="390.900" z="239.4812" h="77" />
 		</spawn>
 		<!-- Pashid Assault Dragon -->
 		<spawn npc_id="230757">
@@ -372,7 +372,7 @@
 		</spawn>
 		<!-- Pashid Assault Rider -->
 		<spawn npc_id="230753">
-			<spot x="604.756" y="884.442" z="195.536" h="87" />
+			<spot x="604.756" y="884.442" z="193.8281" h="87" />
 		</spawn>
 		<!-- Pashid Snare Turret -->
 		<spawn npc_id="230784">
