@@ -209,27 +209,27 @@ public class NpcController extends CreatureController<Npc> {
 		DamageInfo<AionObject> firstDamage = finalList.getFirstDamage();
 		for (DamageInfo<AionObject> info : finalList.getCreatureOrTeamDamages()) {
 			AionObject attacker = info.getAttacker();
-			int damage = info.getDamage(), totalDamage = finalList.getTotalDamage();
+			int damage = info.getDamage(), totalDamage = finalList.getTotalDamage(), contributedDamage = finalList.getContributedDamage();
 			boolean firstAttacker = firstDamage != null && firstDamage.getAttacker().equals(attacker);
 			if (attacker instanceof TemporaryPlayerTeam<?> tmpPlayerTeam) {
 				PlayerTeamDistributionService.doReward(tmpPlayerTeam, damage, getOwner(), winner, finalList);
 			} else if (attacker instanceof Player player) {
+				if (!player.isDead() || instanceHandler.allowRewardsForDeadPlayers()) {
+					int rewardDp = StatFunctions.calculateDPReward(player, getOwner(), damage, contributedDamage, firstAttacker);
+					int rewardAp = StatFunctions.calculatePveApReward(player, getOwner(), damage, contributedDamage, firstAttacker, apMultiplier);
+					int rewardGp = StatFunctions.calculatePveGpReward(player, getOwner(), damage, contributedDamage, firstAttacker);
+					player.getCommonData().addDp(rewardDp);
+					AbyssPointsService.addKillAp(player, getOwner(), getOwner().getObjectTemplate().getAbyssRank(), rewardAp, Rates.AP_PVE);
+					if (rewardGp > 0)
+						GloryPointsService.addGp(player.getObjectId(), rewardGp);
+				}
 				if (!player.isDead()) {
-					// Reward init
 					long rewardXp = StatFunctions.calculateExperienceReward(player.getLevel(), getOwner(), damage, totalDamage, firstAttacker);
-					int rewardDp = StatFunctions.calculateDPReward(player, getOwner(), damage, totalDamage, firstAttacker);
-					int rewardAp = StatFunctions.calculatePveApReward(player, getOwner(), damage, totalDamage, firstAttacker, apMultiplier);
-					int rewardGp = StatFunctions.calculatePveGpReward(player, getOwner(), damage, totalDamage, firstAttacker);
-
 					boolean shouldNotifyQuestEngine = !(instanceHandler instanceof PvpMapHandler); // do not include pvp map
 					if (shouldNotifyQuestEngine)
 						QuestEngine.getInstance().onKill(new QuestEnv(getOwner(), player, 0));
 					EventService.getInstance().onPveKill(player, getOwner());
 					player.getCommonData().addExp(rewardXp, Rates.XP_HUNTING, getOwner().getObjectTemplate().getL10n());
-					player.getCommonData().addDp(rewardDp);
-					AbyssPointsService.addKillAp(player, getOwner(), getOwner().getObjectTemplate().getAbyssRank(), rewardAp, Rates.AP_PVE);
-					if (rewardGp > 0)
-						GloryPointsService.addGp(player.getObjectId(), rewardGp);
 				}
 				if (attacker.equals(winner) && getOwner().getAi().ask(AIQuestion.REWARD_LOOT))
 					DropRegistrationService.getInstance().registerDrop(getOwner(), player, player.getLevel(), null);

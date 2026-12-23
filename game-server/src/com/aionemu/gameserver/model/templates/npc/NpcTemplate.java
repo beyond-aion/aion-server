@@ -127,6 +127,9 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute(name = "first_attack_split_rate")
 	private FirstAttackSplitRate firstAttackSplitRate = FirstAttackSplitRate.Split_None;
 
+	@XmlAttribute(name = "ignore_contribution")
+	private boolean ignoreContribution;
+
 	@XmlElement(name = "talk_info")
 	private TalkInfo talkInfo;
 
@@ -305,6 +308,13 @@ public class NpcTemplate extends CreatureTemplate {
 
 	public FirstAttackSplitRate getFirstAttackSplitRate() {
 		return firstAttackSplitRate;
+	}
+
+	/**
+	 * @return True if the damage of this NPC does not reduce the AP, DP, GP and PvP XP of the players who help it.
+	 */
+	public boolean isIgnoreContribution() {
+		return ignoreContribution;
 	}
 
 	public final int getTalkDistance() {

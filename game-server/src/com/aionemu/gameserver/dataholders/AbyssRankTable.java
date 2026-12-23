@@ -120,10 +120,6 @@ public class AbyssRankTable {
 		return result;
 	}
 
-	public List<AbyssRankTemplate> getRanks() {
-		return ranks;
-	}
-
 	public int size() {
 		return byRace.values().stream().mapToInt(table -> table.length - 1).sum();
 	}

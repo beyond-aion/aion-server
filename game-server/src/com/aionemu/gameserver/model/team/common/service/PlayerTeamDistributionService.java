@@ -46,8 +46,9 @@ public class PlayerTeamDistributionService {
 			team.forEach(filteredStats);
 		}
 
-		// All members are not nearby or dead
-		if (filteredStats.livingMembers.isEmpty())
+		// the other alliances of a league share the quest progress and the loot, but each alliance only gets the rewards for its own damage
+		List<Player> rewardedMembers = team.getMembers().stream().filter(filteredStats::canGetReward).toList();
+		if (rewardedMembers.isEmpty() && !filteredStats.hasLivingPlayer)
 			return;
 
 		NpcTemplate template = owner.getObjectTemplate();
@@ -60,19 +61,20 @@ public class PlayerTeamDistributionService {
 		long teamMentors = team.getMembers().stream().filter(Player::isMentor).count();
 		teamXp = applyMentorPenalty(teamXp, teamMentors, team.size());
 		// unlike XP, the other rewards don't count the damage of members who are dead or too far away, it is lost for the team
+		int contributedDamage = teamDamageList.getContributedDamage();
 		int countedDamage = teamDamageList.getDamageByTeam(team, filteredStats::canGetReward);
 		// a team's AP and DP never round down to nothing
-		int teamDp = StatFunctions.calculateTeamPool(template.getDp(), splitRate, countedDamage, totalDamage, firstAttacker, true);
+		int teamDp = StatFunctions.calculateTeamPool(template.getDp(), splitRate, countedDamage, contributedDamage, firstAttacker, true);
 		boolean apAllowed = !(filteredStats.mentorsInRange > 0 && CustomConfig.MENTOR_GROUP_AP);
 		int teamAp = !apAllowed ? 0
-			: StatFunctions.calculateTeamPool(template.getAbyssPoint(), splitRate, countedDamage, totalDamage, firstAttacker, true);
-		int teamGp = StatFunctions.calculateTeamPool(template.getGloryPoint(), splitRate, countedDamage, totalDamage, firstAttacker, false);
+			: StatFunctions.calculateTeamPool(template.getAbyssPoint(), splitRate, countedDamage, contributedDamage, firstAttacker, true);
+		int teamGp = StatFunctions.calculateTeamPool(template.getGloryPoint(), splitRate, countedDamage, contributedDamage, firstAttacker, false);
 		float instanceApMultiplier = owner.getPosition().getWorldMapInstance().getInstanceHandler().getApMultiplier();
-		// dead players shouldn't receive AP/EP/DP, mentors only get no XP
-		Map<Player, Float> shares = DataManager.PARTY_EXP_MOD_TABLE.getShares(filteredStats.livingMembers);
-		List<Player> livingNonMentors = filteredStats.livingMembers.stream().filter(p -> !p.isMentor()).toList();
-		Map<Player, Float> xpShares = DataManager.PARTY_EXP_MOD_TABLE.getShares(livingNonMentors);
-		for (Player member : filteredStats.livingMembers) {
+		Map<Player, Float> shares = DataManager.PARTY_EXP_MOD_TABLE.getShares(rewardedMembers);
+		// mentors and dead players never get XP
+		List<Player> xpMembers = rewardedMembers.stream().filter(p -> !p.isMentor() && !p.isDead()).toList();
+		Map<Player, Float> xpShares = DataManager.PARTY_EXP_MOD_TABLE.getShares(xpMembers);
+		for (Player member : rewardedMembers) {
 			float levelMod = DataManager.PC_EXP_MOD_TABLE.getMultiplier(member.getLevel(), owner.getLevel());
 			float xpShare = xpShares.getOrDefault(member, 0f);
 			if (xpShare > 0) {
@@ -122,8 +124,8 @@ public class PlayerTeamDistributionService {
 	private static class PlayerTeamRewardStats implements Consumer<Player> {
 
 		final List<Player> players = new ArrayList<>();
-		final List<Player> livingMembers = new ArrayList<>();
 		final boolean disableRangeChecks;
+		final boolean rewardsDeadPlayers;
 		int highestLevel = 0;
 		int mentorsInRange = 0;
 		boolean hasLivingPlayer = false;
@@ -132,6 +134,7 @@ public class PlayerTeamDistributionService {
 		public PlayerTeamRewardStats(Npc owner, boolean disableRangeChecks) {
 			this.owner = owner;
 			this.disableRangeChecks = disableRangeChecks;
+			this.rewardsDeadPlayers = owner.getPosition().getWorldMapInstance().getInstanceHandler().allowRewardsForDeadPlayers();
 		}
 
 		@Override
@@ -139,8 +142,6 @@ public class PlayerTeamDistributionService {
 			if (isOnlineInRange(member)) {
 				QuestEngine.getInstance().onKill(new QuestEnv(owner, member, 0));
 
-				if (!member.isDead())
-					livingMembers.add(member);
 				if (member.isMentor()) {
 					mentorsInRange++;
 				} else {
@@ -155,7 +156,7 @@ public class PlayerTeamDistributionService {
 		}
 
 		boolean canGetReward(Player member) {
-			return !member.isDead() && isOnlineInRange(member);
+			return isOnlineInRange(member) && (!member.isDead() || rewardsDeadPlayers);
 		}
 
 		private boolean isOnlineInRange(Player member) {

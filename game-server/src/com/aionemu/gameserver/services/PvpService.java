@@ -140,7 +140,7 @@ public class PvpService {
 
 		// AP of all killers (ignoring Duels, Arena, NPCs), the victim loses AP in proportion to it
 		int killersAp = 0;
-		int totalDamage = damageList.getTotalDamage();
+		int totalDamage = damageList.getContributedDamage();
 
 		TeamDamageList teamDamages = damageList.toTeamDamages();
 		DamageInfo<AionObject> firstDamage = teamDamages.getFirstDamage();

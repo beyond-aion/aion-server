@@ -260,6 +260,11 @@ public class GeneralInstanceHandler implements InstanceHandler {
 	}
 
 	@Override
+	public boolean allowRewardsForDeadPlayers() {
+		return false;
+	}
+
+	@Override
 	public boolean allowSelfReviveBySkill() {
 		return true; // see skill_prohibit_set_id in client /data/world/worldid.xml + data/skills/client_skill_prohibit.xml
 	}

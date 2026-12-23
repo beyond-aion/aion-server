@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 
 /**
  * List of combined creature damages, grouped by their master (if present, like with Summons and summoned objects).
@@ -39,7 +40,21 @@ public class DamageList {
 	}
 
 	public int getTotalDamage() {
-		return damageByCreature.values().stream().mapToInt(DamageInfo::getDamage).sum();
+		return getCreatureDamages().stream().mapToInt(DamageInfo::getDamage).sum();
+	}
+
+	/**
+	 * AP, DP, GP and PvP XP are shared by this damage, but the XP for an NPC by {@link #getTotalDamage()}.
+	 *
+	 * @return The total damage without NPCs whose contribution is ignored, or the total damage if there is no other.
+	 */
+	public int getContributedDamage() {
+		int damage = getCreatureDamages().stream().filter(info -> !isContributionIgnored(info.getAttacker())).mapToInt(DamageInfo::getDamage).sum();
+		return damage == 0 ? getTotalDamage() : damage;
+	}
+
+	private static boolean isContributionIgnored(Creature attacker) {
+		return attacker instanceof Npc npc && npc.getObjectTemplate().isIgnoreContribution();
 	}
 
 }

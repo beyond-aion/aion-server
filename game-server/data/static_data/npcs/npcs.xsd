@@ -56,6 +56,7 @@
 		<xs:attribute name="abyss_rank" type="xs:int"/>
 		<xs:attribute name="glory_point" type="xs:int"/>
 		<xs:attribute name="first_attack_split_rate" type="FirstAttackSplitRate"/>
+		<xs:attribute name="ignore_contribution" type="xs:boolean" default="false"/>
 	</xs:complexType>
 	<xs:complexType name="npcEquipmentList">
 		<xs:sequence>

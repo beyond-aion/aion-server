@@ -20,9 +20,11 @@ public class TeamDamageList {
 
 	private final Map<AionObject, DamageInfo<AionObject>> damageByCreatureOrTeam = new HashMap<>();
 	private final Map<TemporaryPlayerTeam<?>, List<DamageInfo<Player>>> memberDamagesByTeam = new HashMap<>();
+	private final int contributedDamage;
 
 	@SuppressWarnings("unchecked")
 	TeamDamageList(DamageList damageList) {
+		contributedDamage = damageList.getContributedDamage();
 		for (DamageInfo<? extends Creature> damageInfo : damageList.getCreatureDamages()) {
 			AionObject creatureOrTeam = damageInfo.getAttacker();
 			TemporaryPlayerTeam<?> team = creatureOrTeam instanceof Player player ? player.getCurrentTeam() : null;
@@ -63,5 +65,12 @@ public class TeamDamageList {
 
 	public int getTotalDamage() {
 		return damageByCreatureOrTeam.values().stream().mapToInt(DamageInfo::getDamage).sum();
+	}
+
+	/**
+	 * @see DamageList#getContributedDamage()
+	 */
+	public int getContributedDamage() {
+		return contributedDamage;
 	}
 }
