@@ -76,6 +76,7 @@ import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.skillengine.task.AbstractInteractionTask;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.utils.RequestThrottle;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldPosition;
 
@@ -175,6 +176,7 @@ public class Player extends Creature {
 
 	private long lastMsgTime = 0;
 	private int floodMsgCount = 0;
+	private final RequestThrottle searchThrottle = new RequestThrottle(3000);
 
 	private int lootingNpcOid;
 	private RebirthEffect rebirthEffect;
@@ -1426,6 +1428,10 @@ public class Player extends Creature {
 
 	public int floodMsgCount() {
 		return floodMsgCount;
+	}
+
+	public RequestThrottle getSearchThrottle() {
+		return searchThrottle;
 	}
 
 	public void setRebirthEffect(RebirthEffect rebirthEffect) {
