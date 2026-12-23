@@ -1566,4 +1566,93 @@
 			<gd_item id="123000575" /><!-- Surt's Belt -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="220020000" /><!-- Morheim -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="212928" /><!-- Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Level 1 -->
+			<gd_item id="182400001" min_count="10" max_count="25" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Other" chance="60">
+		<gd_maps>
+			<gd_map map_id="220020000" /><!-- Morheim -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="212928" /><!-- Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Level 20 -->
+			<gd_item id="169000005" min_count="100" /><!-- Power Shard -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessory (Unique)" chance="40">
+		<gd_maps>
+			<gd_map map_id="220020000" /><!-- Morheim -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="212945" /><!-- Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Level 30 -->
+			<gd_item id="125001101" /><!-- Sirocco Mask -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Rare)" chance="50">
+		<gd_maps>
+			<gd_map map_id="220020000" /><!-- Morheim -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="212945" /><!-- Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Level 30 -->
+			<gd_item id="111100404" /><!-- Ice Claw Gloves -->
+			<gd_item id="111500443" /><!-- Ice Claw Handguards -->
+			<gd_item id="111300406" /><!-- Ice Claw Vambrace -->
+			<gd_item id="111600431" /><!-- Ice Claw Gauntlets -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="220020000" /><!-- Morheim -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="212945" /><!-- Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Level 1 -->
+			<gd_item id="182400001" min_count="25" max_count="35" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Potion" chance="50">
+		<gd_maps>
+			<gd_map map_id="220020000" /><!-- Morheim -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="212945" /><!-- Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Level 30 -->
+			<gd_item id="162000004" min_count="20" /><!-- Life Potion -->
+			<gd_item id="162000009" min_count="20" /><!-- Mana Potion -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Power Shard" chance="60">
+		<gd_maps>
+			<gd_map map_id="220020000" /><!-- Morheim -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="212945" /><!-- Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<!-- Level 30 -->
+			<gd_item id="169000007" min_count="200" /><!-- Greater Power Shard -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

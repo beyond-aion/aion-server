@@ -1,6 +1,5 @@
 package ai.instance.kamarBf;
 
-import com.aionemu.gameserver.ai.AIActions;
 import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Item;
@@ -30,7 +29,7 @@ public class KamarCannonsAI extends ActionItemNpcAI {
 			case 701806:
 			case 701902:
 				SkillEngine.getInstance().applyEffectDirectly(21409, player, player);
-				AIActions.deleteOwner(this);
+				getOwner().getController().deleteAndScheduleRespawn(); // retail respawns cannons 180s after use
 				break;
 			case 701808:
 			case 701912:
@@ -38,7 +37,7 @@ public class KamarCannonsAI extends ActionItemNpcAI {
 				if (siegePower != null && siegePower.getItemCount() >= 1) {
 					player.getInventory().decreaseByItemId(164000262, 1);
 					SkillEngine.getInstance().applyEffectDirectly(player.getRace() == Race.ELYOS ? 21403 : 21404, player, player);
-					AIActions.deleteOwner(this);
+					getOwner().getController().deleteAndScheduleRespawn(); // retail respawns cannons 180s after use
 				} else
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_IDKAMAR_CANT_USE_SEIGEWEAPON());
 				break;

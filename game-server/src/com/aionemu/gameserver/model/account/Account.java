@@ -5,6 +5,7 @@ import java.util.*;
 
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.items.storage.Storage;
+import com.aionemu.gameserver.services.player.PlayerReportHistory;
 
 /**
  * This class represents game account and is holding such informations as:
@@ -56,6 +57,7 @@ public class Account implements Iterable<PlayerAccountData> {
 	private int stamps = 0;
 	private PassportsList playerPassports;
 	private Timestamp lastStamp;
+	private final PlayerReportHistory reportHistory;
 
 	public String getSecurityToken() {
 		return securityToken;
@@ -67,6 +69,11 @@ public class Account implements Iterable<PlayerAccountData> {
 
 	public Account(int id) {
 		this.id = id;
+		this.reportHistory = new PlayerReportHistory(id);
+	}
+
+	public PlayerReportHistory getReportHistory() {
+		return reportHistory;
 	}
 
 	public int getId() {

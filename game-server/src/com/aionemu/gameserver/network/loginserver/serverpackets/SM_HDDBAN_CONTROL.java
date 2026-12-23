@@ -9,12 +9,11 @@ import com.aionemu.gameserver.services.ban.BanAction;
  */
 public class SM_HDDBAN_CONTROL extends LsServerPacket {
 
-	private BanAction action;
-	private String serial;
-	private long time;
+	private final BanAction action;
+	private final String serial;
+	private final long time;
 
 	public SM_HDDBAN_CONTROL(BanAction action, String address, long time) {
-		super(10);
 		this.action = action;
 		this.serial = address;
 		this.time = time;

@@ -148,7 +148,7 @@ public class SM_MAIL_SERVICE extends AionServerPacket {
 			writeD(0); // unk
 			writeS(itemTemplate.getL10n());
 
-			ItemInfoBlob itemInfoBlob = ItemInfoBlob.getFullBlob(player, item);
+			ItemInfoBlob itemInfoBlob = ItemInfoBlob.getFullBlob(item);
 			itemInfoBlob.writeMe(getBuf());
 		} else {
 			writeQ(0);

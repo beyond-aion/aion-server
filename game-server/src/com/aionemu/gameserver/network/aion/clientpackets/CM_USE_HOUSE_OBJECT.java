@@ -1,12 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.HouseObject;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.world.World;
 
 /**
@@ -15,10 +12,6 @@ import com.aionemu.gameserver.world.World;
 public class CM_USE_HOUSE_OBJECT extends AionClientPacket {
 
 	int itemObjectId;
-
-	public CM_USE_HOUSE_OBJECT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

@@ -63,6 +63,7 @@ public class AdvanceCorridorAI extends GeneralNpcAI {
 				PanesterraTeam team = PanesterraService.getInstance().getTeam(faction);
 				team.addTeamMemberIfAbsent(player.getObjectId());
 				team.movePlayerToStartPosition(player);
+				player.setPanesterraFaction(team.getFaction());
 			}
 
 		});

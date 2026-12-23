@@ -97,51 +97,30 @@ public abstract class EffectTemplate {
 	@XmlAttribute(name = "max_damage_delta")
 	protected int maxDamageDelta;
 
-	/**
-	 * @return the value
-	 */
 	public int getValue() {
 		return value;
 	}
 
-	/**
-	 * @return the delta
-	 */
 	public int getDelta() {
 		return delta;
 	}
 
-	/**
-	 * @return the duration2
-	 */
 	public int getDuration2() {
 		return duration2;
 	}
 
-	/**
-	 * @return the duration1
-	 */
 	public int getDuration1() {
 		return duration1;
 	}
 
-	/**
-	 * @return the randomtime
-	 */
 	public int getRandomTime() {
 		return randomTime;
 	}
 
-	/**
-	 * @return the modifiers
-	 */
 	public ActionModifiers getModifiers() {
 		return modifiers;
 	}
 
-	/**
-	 * @return the change
-	 */
 	public List<Change> getChange() {
 		return change;
 	}
@@ -153,37 +132,22 @@ public abstract class EffectTemplate {
 		return change != null && !change.isEmpty();
 	}
 
-	/**
-	 * @return the effectid
-	 */
 	public int getEffectId() {
 		return effectid;
 	}
 
-	/**
-	 * @return the position
-	 */
 	public int getPosition() {
 		return position;
 	}
 
-	/**
-	 * @return the basicLvl
-	 */
 	public int getBasicLvl() {
 		return basicLvl;
 	}
 
-	/**
-	 * @return the element
-	 */
 	public SkillElement getElement() {
 		return element;
 	}
 
-	/**
-	 * @return the preEffectProb
-	 */
 	public int getPreEffectProb() {
 		return preEffectProb;
 	}
@@ -200,16 +164,10 @@ public abstract class EffectTemplate {
 		this.noResist = noResist;
 	}
 
-	/**
-	 * @return the critAddDmg1
-	 */
 	public int getCritAddDmg1() {
 		return critAddDmg1;
 	}
 
-	/**
-	 * @return the critAddDmg2
-	 */
 	public int getCritAddDmg2() {
 		return critAddDmg2;
 	}
@@ -245,23 +203,14 @@ public abstract class EffectTemplate {
 		return null;
 	}
 
-	/**
-	 * @return the subEffect
-	 */
 	public SubEffect getSubEffect() {
 		return subEffect;
 	}
 
-	/**
-	 * @return the accMod1
-	 */
 	public int getAccMod1() {
 		return accMod1;
 	}
 
-	/**
-	 * @return the accMod2
-	 */
 	public int getAccMod2() {
 		return accMod2;
 	}
@@ -283,8 +232,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Calculate effect result
-	 *
-	 * @param effect
 	 */
 	public void calculate(Effect effect) {
 		calculate(effect, null, null, element);
@@ -298,10 +245,6 @@ public abstract class EffectTemplate {
 	 * 1) check conditions 2) check preeffect 3) check effectresistrate 4) check noresist 5) decide if its magical or physical effect 6) physical -
 	 * check cannotmiss 7) check magic resist / dodge 8) addsuccess exceptions: buffbind buffsilence buffsleep buffstun randommoveloc recallinstant
 	 * returneffect returnpoint shieldeffect signeteffect summoneffect xpboosteffect
-	 * 
-	 * @param effect
-	 * @param statEnum
-	 * @param spellStatus
 	 */
 	public boolean calculate(Effect effect, StatEnum statEnum, SpellStatus spellStatus, SkillElement element) {
 		if (effect.getSkillTemplate().isPassive()) {
@@ -385,8 +328,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Apply effect to effected
-	 * 
-	 * @param effect
 	 */
 	public abstract void applyEffect(Effect effect);
 
@@ -400,8 +341,6 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Start effect on effected
-	 * 
-	 * @param effect
 	 */
 	public void startEffect(Effect effect) {
 	}
@@ -417,9 +356,6 @@ public abstract class EffectTemplate {
 		}
 	}
 
-	/**
-	 * @param effect
-	 */
 	public void calculateSubEffect(Effect effect) {
 		if (subEffect == null)
 			return;
@@ -461,23 +397,12 @@ public abstract class EffectTemplate {
 		return effectSubConditions == null || effectSubConditions.validate(effect);
 	}
 
-	@SuppressWarnings("fallthrough")
 	public int calculateHate(Effect effect) {
-		if (hopType != null) {
-			int hate = 0;
-			switch (hopType) {
-				case DAMAGE:
-					hate = effect.getReserveds(0).getValue();
-				case SKILLLV:
-					int skillLvl = effect.getSkillLevel();
-					hate += hopB + hopA * skillLvl; // Aggro-value of the effect
-					break;
-				default:
-					throw new UnsupportedOperationException("Unhandled effect type " + hopType + " for hate calculation");
-			}
-			return Math.max(1, hate);
-		}
-		return 0;
+		return switch (hopType) {
+			case DAMAGE -> 2; // 10 * 0 + 2; hit damage hate is applied by AggroList.addDamage
+			case SKILLLV -> hopB + hopA * effect.getSkillLevel();
+			case null -> 0;
+		};
 	}
 
 	public void startSubEffect(Effect effect) {
@@ -492,16 +417,12 @@ public abstract class EffectTemplate {
 
 	/**
 	 * Do periodic effect on effected
-	 * 
-	 * @param effect
 	 */
 	public void onPeriodicAction(Effect effect) {
 	}
 
 	/**
 	 * End effect on effected
-	 * 
-	 * @param effect
 	 */
 	public void endEffect(Effect effect) {
 	}
@@ -564,6 +485,24 @@ public abstract class EffectTemplate {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * @return The player whose stats or flight the effect changes. An effect on a summon stays on the summon even when it acts on its master.
+	 */
+	static Player getPlayerOrSummonMaster(Creature effected) {
+		if (effected instanceof Player player)
+			return player;
+		if (effected instanceof Summon summon)
+			return summon.getMaster();
+		return null;
+	}
+
+	static boolean hasInvulnerableWings(Creature effected) {
+		if (effected.getEffectController().isAbnormalSet(AbnormalState.INVULNERABLE_WING))
+			return true;
+		Player owner = getPlayerOrSummonMaster(effected);
+		return owner != null && owner != effected && owner.getEffectController().isAbnormalSet(AbnormalState.INVULNERABLE_WING);
 	}
 
 	/**

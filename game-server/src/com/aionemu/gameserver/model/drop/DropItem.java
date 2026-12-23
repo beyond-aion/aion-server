@@ -45,45 +45,26 @@ public class DropItem {
 		count = Rnd.get(dropTemplate.getMinAmount(), dropTemplate.getMaxAmount());
 	}
 
-	/**
-	 * @return the index
-	 */
 	public int getIndex() {
 		return index;
 	}
 
-	/**
-	 * @param index
-	 *          the index to set
-	 */
 	public void setIndex(int index) {
 		this.index = index;
 	}
 
-	/**
-	 * @return the count
-	 */
 	public long getCount() {
 		return count;
 	}
 
-	/**
-	 * @param count
-	 */
 	public void setCount(long count) {
 		this.count = count;
 	}
 
-	/**
-	 * @return the dropTemplate
-	 */
 	public Drop getDropTemplate() {
 		return dropTemplate;
 	}
 
-	/**
-	 * @return the playerObjId
-	 */
 	public List<Integer> getPlayerObjIds() {
 		return playerObjIds;
 	}
@@ -92,10 +73,6 @@ public class DropItem {
 		return playerObjIds.isEmpty() || playerObjIds.contains(objId);
 	}
 
-	/**
-	 * @param playerObjId
-	 *          the playerObjId to set
-	 */
 	public void setPlayerObjId(int playerObjId) {
 		if (playerObjId > 0 && !playerObjIds.contains(playerObjId))
 			this.playerObjIds.add(playerObjId);
@@ -109,16 +86,10 @@ public class DropItem {
 		this.isFreeForAll = isFreeForAll;
 	}
 
-	/**
-	 * @return isFreeForAll
-	 */
 	public boolean isFreeForAll() {
 		return isFreeForAll;
 	}
 
-	/**
-	 * @return highestValue
-	 */
 	public long getHighestValue() {
 		return highestValue;
 	}
@@ -179,9 +150,6 @@ public class DropItem {
 		return answers.entrySet().stream().sorted(Map.Entry.<Integer, Long>comparingByValue().reversed()).toList();
 	}
 
-	/**
-	 * @return winningPlayer
-	 */
 	public Player getWinningPlayer() {
 		if (winningPlayer != null) {
 			if (winningPlayer.isOnline()) {
@@ -206,9 +174,6 @@ public class DropItem {
 		this.isItemWonNotCollected = isItemWonNotCollected;
 	}
 
-	/**
-	 * @return isItemWonNotCollected
-	 */
 	public boolean isItemWonNotCollected() {
 		return isItemWonNotCollected;
 	}
@@ -221,9 +186,6 @@ public class DropItem {
 		this.isDistributeItem = isDistributeItem;
 	}
 
-	/**
-	 * @return isDistributeItem
-	 */
 	public boolean isDistributeItem() {
 		return isDistributeItem;
 	}

@@ -11,9 +11,6 @@ public class GroupDisbandEvent extends AlwaysTrueTeamEvent {
 
 	private final PlayerGroup group;
 
-	/**
-	 * @param group
-	 */
 	public GroupDisbandEvent(PlayerGroup group) {
 		this.group = group;
 	}

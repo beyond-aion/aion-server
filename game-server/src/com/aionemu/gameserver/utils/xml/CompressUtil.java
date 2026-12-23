@@ -20,7 +20,7 @@ public final class CompressUtil {
 			decompressor.setInput(bytes);
 			while (!decompressor.finished()) {
 				int count = decompressor.inflate(buffer);
-				if (count == 0 && (decompressor.needsInput() || decompressor.needsDictionary()))
+				if (count == 0 && !decompressor.finished() && (decompressor.needsInput() || decompressor.needsDictionary()))
 					return -1;
 				inflatedSize += count;
 				if (inflatedSize > size)

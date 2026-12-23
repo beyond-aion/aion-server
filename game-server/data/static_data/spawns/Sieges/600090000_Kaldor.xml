@@ -82,67 +82,67 @@
 						<spot x="666.22528" y="343.76501" z="142.23592" h="60"/>
 						<spot x="660.59857" y="236.16972" z="141.75000" h="60"/>
 						<spot x="902.46985" y="362.61896" z="141.97958" h="15"/>
-						<spot x="908.77448" y="244.68440" z="141.82773"/>
+						<spot x="908.77448" y="244.68440" z="141.9854"/>
 					</spawn>
 					<!-- Borghildr (LDF5_Fortress_D_L_warehouse) -->
 					<spawn npc_id="802406" respawn_time="295">
-						<spot x="820.061340" y="277.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="277.781799" z="155.7842" h="59"/>
 					</spawn>
 					<!-- Hildia (LDF5_Fortress_D_L_Apseller_good) -->
 					<spawn npc_id="802408" respawn_time="295">
-						<spot x="820.061340" y="289.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="289.781799" z="155.7903" h="59"/>
 					</spawn>
 					<!-- Ingvud (LDF5_Fortress_D_L_Exchange_v30abyss_35) -->
 					<spawn npc_id="802410" respawn_time="295">
-						<spot x="820.061340" y="280.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="280.781799" z="155.6704" h="59"/>
 					</spawn>
 					<!-- Thamril (LDF5_Fortress_D_L_component) -->
 					<spawn npc_id="802412" respawn_time="295">
-						<spot x="820.061340" y="286.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="286.781799" z="155.8018" h="59"/>
 					</spawn>
 					<!-- Winoa (LDF5_Fortress_D_L_exchange) -->
 					<spawn npc_id="802414" respawn_time="295">
-						<spot x="820.061340" y="283.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="283.781799" z="155.741" h="59"/>
 					</spawn>
 					<!-- Vifo (LDF5_Fortress_D_Seller_PvPCoin_matter) -->
 					<spawn npc_id="802416" respawn_time="295">
-						<spot x="820.061340" y="292.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="292.781799" z="155.7458" h="59"/>
 					</spawn>
 					<!-- Gramul (LDF5_Fortress_D_warehouse) -->
 					<spawn npc_id="802418" respawn_time="295">
-						<spot x="754.054016" y="277.743774" z="156.987228"/>
+						<spot x="754.054016" y="277.743774" z="155.783"/>
 					</spawn>
 					<!-- Faftvin (LDF5_Fortress_D_Holy_Recharger) -->
 					<spawn npc_id="802420" respawn_time="295">
-						<spot x="754.067078" y="286.740662" z="156.987228"/>
+						<spot x="754.067078" y="286.740662" z="155.6707"/>
 					</spawn>
 					<!-- Renga (LDF5_Fortress_D_Spell_Recharger) -->
 					<spawn npc_id="802422" respawn_time="295">
-						<spot x="754.061340" y="283.741882" z="156.987228"/>
+						<spot x="754.061340" y="283.741882" z="155.6707"/>
 					</spawn>
 					<!-- Bergla (LDF5_Fortress_D_master_stigma) -->
 					<spawn npc_id="802424" respawn_time="295">
-						<spot x="754.059570" y="289.750824" z="156.987228"/>
+						<spot x="754.059570" y="289.750824" z="155.6709"/>
 					</spawn>
 					<!-- Dungvar (LDF5_Fortress_D_seller_food) -->
 					<spawn npc_id="802426" respawn_time="295">
-						<spot x="754.070068" y="280.738647" z="156.987228"/>
+						<spot x="754.070068" y="280.738647" z="155.7827"/>
 					</spawn>
 					<!-- Arunerk (LDF5_Fortress_D_Exchange_v30abyss_29) -->
 					<spawn npc_id="804610" respawn_time="295">
-						<spot x="754.059570" y="292.750824" z="156.987228"/>
+						<spot x="754.059570" y="292.750824" z="155.8147"/>
 					</spawn>
 					<!-- Lihum (LDF5_Fortress_D_L_Material_PvE) -->
 					<spawn npc_id="804617" respawn_time="295">
-						<spot x="820.061340" y="274.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="274.781799" z="155.7317" h="59"/>
 					</spawn>
 					<!-- Kanita (LDF5_Fortress_D_L_Material_PvP) -->
 					<spawn npc_id="804618" respawn_time="295">
-						<spot x="820.061340" y="271.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="271.781799" z="155.6707" h="59"/>
 					</spawn>
 					<!-- Kilmorn (LDF5_Fortress_D_mercenary) -->
 					<spawn npc_id="802436" respawn_time="295">
-						<spot x="754.318298" y="281.967621" z="143.977325"/>
+						<spot x="754.318298" y="281.967621" z="142.9897"/>
 					</spawn>
 					<!-- Ildina (ldf5_fortress_7011_DynTeleporter_Da) -->
 					<spawn npc_id="802450" respawn_time="295">
@@ -158,11 +158,11 @@
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_D_C1) -->
 					<spawn npc_id="802473" respawn_time="295">
-						<spot x="770.4316" y="248.5618" z="156.9872" h="61"/>
+						<spot x="770.4316" y="248.5618" z="155.6704" h="61"/>
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_D_C2) -->
 					<spawn npc_id="802475" respawn_time="295">
-						<spot x="802.7849" y="248.5716" z="156.9872"/>
+						<spot x="802.7849" y="248.5716" z="155.6707"/>
 					</spawn>
 					<!-- Teleport Device (ldf5_fortress_7011_Teleporter_Off_Da -->
 					<spawn npc_id="804487" respawn_time="295">
@@ -174,7 +174,7 @@
 					</spawn>
 					<!-- Gordven (LDF5_Fortress_D_mercenary_03) -->
 					<spawn npc_id="804560" respawn_time="295">
-						<spot x="754.318726" y="283.965668" z="143.977325"/>
+						<spot x="754.318726" y="283.965668" z="142.9897"/>
 					</spawn>
 					<!-- Anoha's Sword (LDF5_Fortress_Named_Spawn_FOBJ_D) -->
 					<spawn npc_id="804577" respawn_time="295">
@@ -182,19 +182,19 @@
 					</spawn>
 					<!-- Banuan -->
 					<spawn npc_id="804590" respawn_time="295">
-						<spot x="819.3229" y="283.9717" z="143.97733" h="58"/>
+						<spot x="819.3229" y="283.9717" z="142.9893" h="58"/>
 					</spawn>
 					<!-- Salonte-->
 					<spawn npc_id="804591" respawn_time="295">
-						<spot x="819.3229" y="281.9717" z="143.97733" h="58"/>
+						<spot x="819.3229" y="281.9717" z="142.9895" h="58"/>
 					</spawn>
 					<!-- Falfyr-->
 					<spawn npc_id="804589" respawn_time="295">
-						<spot x="819.323" y="279.972" z="143.97733" h="58"/>
+						<spot x="819.323" y="279.972" z="142.9895" h="58"/>
 					</spawn>
 					<!-- Mailbox -->
 					<spawn npc_id="700079" respawn_time="295">
-						<spot x="754.059570" y="295.750824" z="156.987228"/>
+						<spot x="754.059570" y="295.750824" z="155.811"/>
 					</spawn>
 					<!-- Outer Gate (LDF5_Fortress_7011_Mist_Off_Terrace_Door_Da) -->
 					<spawn npc_id="252495">
@@ -440,7 +440,7 @@
 					</spawn>
 					<!-- Kilmorn (LDF5_Fortress_D_mercenary) -->
 					<spawn npc_id="802436">
-						<spot x="754.318298" y="281.967621" z="143.977325"/>
+						<spot x="754.318298" y="281.967621" z="142.9897"/>
 					</spawn>
 					<!-- Ildina (ldf5_fortress_7011_DynTeleporter_Da) -->
 					<spawn npc_id="802450">
@@ -456,11 +456,11 @@
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_D_C1) -->
 					<spawn npc_id="802473">
-						<spot x="770.4316" y="248.5618" z="156.9872" h="61"/>
+						<spot x="770.4316" y="248.5618" z="155.6704" h="61"/>
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_D_C2) -->
 					<spawn npc_id="802475">
-						<spot x="802.7849" y="248.5716" z="156.9872"/>
+						<spot x="802.7849" y="248.5716" z="155.6707"/>
 					</spawn>
 					<!-- Teleport Device (ldf5_fortress_7011_Teleporter_Off_Da -->
 					<spawn npc_id="804487">
@@ -472,23 +472,23 @@
 					</spawn>
 					<!-- Gordven (LDF5_Fortress_D_mercenary_03) -->
 					<spawn npc_id="804560">
-						<spot x="754.318726" y="283.965668" z="143.977325"/>
+						<spot x="754.318726" y="283.965668" z="142.9897"/>
 					</spawn>
 					<!-- Falfyr (LDF5_Fortress_7011_Phillipa_D_E) -->
 					<spawn npc_id="804589">
-						<spot x="819.322876" y="279.971710" z="143.977325"/>
+						<spot x="819.322876" y="279.971710" z="142.9895"/>
 					</spawn>
 					<!-- Banuan (LDF5_Fortress_7011_Banuan_D_E) -->
 					<spawn npc_id="804590">
-						<spot h="58" z="143.97733" y="283.9717" x="819.3229"/>
+						<spot h="58" z="142.9893" y="283.9717" x="819.3229"/>
 					</spawn>
 					<!-- Salonte (LDF5_Fortress_7011_Salonte_D_L_E) -->
 					<spawn npc_id="804591">
-						<spot h="58" z="143.97733" y="281.9717" x="819.3229"/>
+						<spot h="58" z="142.9895" y="281.9717" x="819.3229"/>
 					</spawn>
 					<!-- Mailbox -->
 					<spawn npc_id="700079">
-						<spot x="754.059570" y="295.750824" z="156.987228"/>
+						<spot x="754.059570" y="295.750824" z="155.811"/>
 					</spawn>
 					<!-- Outer Gate (LDF5_Fortress_7011_Mist_Off_Terrace_Door_Da) -->
 					<spawn npc_id="252495">
@@ -678,67 +678,67 @@
 						<spot x="666.22528" y="343.76501" z="142.23592" h="60"/>
 						<spot x="660.59857" y="236.16972" z="141.75000" h="60"/>
 						<spot x="902.46985" y="362.61896" z="141.97958" h="15"/>
-						<spot x="908.77448" y="244.68440" z="141.82773"/>
+						<spot x="908.77448" y="244.68440" z="141.9854"/>
 					</spawn>
 					<!-- Donia (LDF5_Fortress_L_L_warehouse) -->
 					<spawn npc_id="802405" respawn_time="295">
-						<spot x="820.061340" y="277.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="277.781799" z="155.7842" h="59"/>
 					</spawn>
 					<!-- Luanon (LDF5_Fortress_L_L_Apseller_good) -->
 					<spawn npc_id="802407" respawn_time="295">
-						<spot x="820.061340" y="289.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="289.781799" z="155.7903" h="59"/>
 					</spawn>
 					<!-- Dafine (LDF5_Fortress_L_L_Exchange_v30abyss_35) -->
 					<spawn npc_id="802409" respawn_time="295">
-						<spot x="820.061340" y="280.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="280.781799" z="155.6704" h="59"/>
 					</spawn>
 					<!-- Gnaeus (LDF5_Fortress_L_L_component) -->
 					<spawn npc_id="802411" respawn_time="295">
-						<spot x="820.061340" y="286.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="286.781799" z="155.8018" h="59"/>
 					</spawn>
 					<!-- Gius (LDF5_Fortress_L_L_exchange) -->
 					<spawn npc_id="802413" respawn_time="295">
-						<spot x="820.061340" y="283.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="283.781799" z="155.741" h="59"/>
 					</spawn>
 					<!-- Treia (LDF5_Fortress_L_Seller_PvPCoin_matter) -->
 					<spawn npc_id="802415" respawn_time="295">
-						<spot x="820.061340" y="292.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="292.781799" z="155.7458" h="59"/>
 					</spawn>
 					<!-- Elphina (LDF5_Fortress_L_warehouse) -->
 					<spawn npc_id="802417" respawn_time="295">
-						<spot x="754.054016" y="277.743774" z="156.987228"/>
+						<spot x="754.054016" y="277.743774" z="155.783"/>
 					</spawn>
 					<!-- Hasvinar (LDF5_Fortress_L_Holy_Recharger) -->
 					<spawn npc_id="802419" respawn_time="295">
-						<spot x="754.067078" y="286.740662" z="156.987228"/>
+						<spot x="754.067078" y="286.740662" z="155.6707"/>
 					</spawn>
 					<!-- Ceidon (LDF5_Fortress_L_Spell_Recharger) -->
 					<spawn npc_id="802421" respawn_time="295">
-						<spot x="754.061340" y="283.741882" z="156.987228"/>
+						<spot x="754.061340" y="283.741882" z="155.6707"/>
 					</spawn>
 					<!-- Anantus (LDF5_Fortress_L_master_stigma) -->
 					<spawn npc_id="802423" respawn_time="295">
-						<spot x="754.059570" y="289.750824" z="156.987228"/>
+						<spot x="754.059570" y="289.750824" z="155.6709"/>
 					</spawn>
 					<!-- Chaerus (LDF5_Fortress_L_seller_food) -->
 					<spawn npc_id="802425" respawn_time="295">
-						<spot x="754.070068" y="280.738647" z="156.987228"/>
+						<spot x="754.070068" y="280.738647" z="155.7827"/>
 					</spawn>
 					<!-- Arianerk (LDF5_Fortress_L_Exchange_v30abyss_29) -->
 					<spawn npc_id="804611" respawn_time="295">
-						<spot x="754.059570" y="292.750824" z="156.987228"/>
+						<spot x="754.059570" y="292.750824" z="155.8147"/>
 					</spawn>
 					<!-- Mondus (LDF5_Fortress_L_L_Material_PvE) -->
 					<spawn npc_id="804615" respawn_time="295">
-						<spot x="820.061340" y="274.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="274.781799" z="155.7317" h="59"/>
 					</spawn>
 					<!--Tirdone" cName="LDF5_Fortress_L_L_Material_PvP) -->
 					<spawn npc_id="804616" respawn_time="295">
-						<spot x="820.061340" y="271.781799" z="156.987228" h="59"/>
+						<spot x="820.061340" y="271.781799" z="155.6707" h="59"/>
 					</spawn>
 					<!-- Tilion (LDF5_Fortress_L_mercenary) -->
 					<spawn npc_id="802435" respawn_time="295">
-						<spot x="754.318298" y="281.967621" z="143.977325"/>
+						<spot x="754.318298" y="281.967621" z="142.9897"/>
 					</spawn>
 					<!-- Dinatria (ldf5_fortress_7011_DynTeleporter_Li) -->
 					<spawn npc_id="802449" respawn_time="295">
@@ -754,11 +754,11 @@
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_L_C1) -->
 					<spawn npc_id="802472" respawn_time="295">
-						<spot x="770.4316" y="248.5618" z="156.9872" h="61"/>
+						<spot x="770.4316" y="248.5618" z="155.6704" h="61"/>
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_L_C2) -->
 					<spawn npc_id="802474" respawn_time="295">
-						<spot x="802.7849" y="248.5716" z="156.9872"/>
+						<spot x="802.7849" y="248.5716" z="155.6707"/>
 					</spawn>
 					<!-- Teleport Device (ldf5_fortress_7011_Teleporter_Off_Li -->
 					<spawn npc_id="804486" respawn_time="295">
@@ -770,7 +770,7 @@
 					</spawn>
 					<!-- Beros (LDF5_Fortress_L_mercenary_03) -->
 					<spawn npc_id="804559" respawn_time="295">
-						<spot x="754.318726" y="283.965668" z="143.977325"/>
+						<spot x="754.318726" y="283.965668" z="142.9897"/>
 					</spawn>
 					<!-- Anoha's Sword (LDF5_Fortress_Named_Spawn_FOBJ_L) -->
 					<spawn npc_id="804576" respawn_time="295">
@@ -778,19 +778,19 @@
 					</spawn>
 					<!-- Gantis -->
 					<spawn npc_id="804585" respawn_time="295">
-						<spot x="819.3229" y="283.9717" z="143.97733" h="58"/>
+						<spot x="819.3229" y="283.9717" z="142.9893" h="58"/>
 					</spawn>
 					<!-- Venia-->
 					<spawn npc_id="804586" respawn_time="295">
-						<spot x="819.3229" y="281.9717" z="143.97733" h="58"/>
+						<spot x="819.3229" y="281.9717" z="142.9895" h="58"/>
 					</spawn>
 					<!-- Terenoa-->
 					<spawn npc_id="804584" respawn_time="295">
-						<spot x="819.323" y="279.972" z="143.97733" h="58"/>
+						<spot x="819.323" y="279.972" z="142.9895" h="58"/>
 					</spawn>
 					<!-- Mailbox -->
 					<spawn npc_id="700000" respawn_time="295">
-						<spot x="754.059570" y="295.750824" z="156.987228"/>
+						<spot x="754.059570" y="295.750824" z="155.811"/>
 					</spawn>
 					<!-- Outer Gate (LDF5_Fortress_7011_Mist_Off_Terrace_Door_Li) -->
 					<spawn npc_id="252494" respawn_time="295">
@@ -1034,7 +1034,7 @@
 					</spawn>
 					<!-- Tilion (LDF5_Fortress_L_mercenary) -->
 					<spawn npc_id="802435">
-						<spot x="754.318298" y="281.967621" z="143.977325"/>
+						<spot x="754.318298" y="281.967621" z="142.9897"/>
 					</spawn>
 					<!-- Dinatria (ldf5_fortress_7011_DynTeleporter_Li) -->
 					<spawn npc_id="802449">
@@ -1050,11 +1050,11 @@
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_L_C1) -->
 					<spawn npc_id="802472">
-						<spot x="770.4316" y="248.5618" z="156.9872" h="61"/>
+						<spot x="770.4316" y="248.5618" z="155.6704" h="61"/>
 					</spawn>
 					<!-- Danuar Teleport Device (LDF5_Fortress_Teleporter_7011_L_C2) -->
 					<spawn npc_id="802474">
-						<spot x="802.7849" y="248.5716" z="156.9872"/>
+						<spot x="802.7849" y="248.5716" z="155.6707"/>
 					</spawn>
 					<!-- Teleport Device (ldf5_fortress_7011_Teleporter_Off_Li -->
 					<spawn npc_id="804486">
@@ -1066,23 +1066,23 @@
 					</spawn>
 					<!-- Beros (LDF5_Fortress_L_mercenary_03) -->
 					<spawn npc_id="804559">
-						<spot x="754.318726" y="283.965668" z="143.977325"/>
+						<spot x="754.318726" y="283.965668" z="142.9897"/>
 					</spawn>
 					<!-- Venia (LDF5_Fortress_7011_Benia_L_L_E) -->
 					<spawn npc_id="804586">
-						<spot x="819.322876" y="279.971710" z="143.977325"/>
+						<spot x="819.322876" y="279.971710" z="142.9895"/>
 					</spawn>
 					<!-- Setanos (LDF5_Fortress_7011_Setanos_L_L_E) -->
 					<spawn npc_id="804587">
-						<spot h="58" z="143.97733" y="283.9717" x="819.3229"/>
+						<spot h="58" z="142.9893" y="283.9717" x="819.3229"/>
 					</spawn>
 					<!-- Leton (LDF5_Fortress_Reton_E) -->
 					<spawn npc_id="804588">
-						<spot h="58" z="143.97733" y="281.9717" x="819.3229"/>
+						<spot h="58" z="142.9895" y="281.9717" x="819.3229"/>
 					</spawn>
 					<!-- Mailbox -->
 					<spawn npc_id="700000">
-						<spot x="754.059570" y="295.750824" z="156.987228"/>
+						<spot x="754.059570" y="295.750824" z="155.811"/>
 					</spawn>
 					<!-- Outer Gate (LDF5_Fortress_7011_Mist_Off_Terrace_Door_Li) -->
 					<spawn npc_id="252494">
@@ -1272,7 +1272,7 @@
 						<spot x="666.22528" y="343.76501" z="142.23592" h="60"/>
 						<spot x="660.59857" y="236.16972" z="141.75000" h="60"/>
 						<spot x="902.46985" y="362.61896" z="141.97958" h="15"/>
-						<spot x="908.77448" y="244.68440" z="141.82773"/>
+						<spot x="908.77448" y="244.68440" z="141.9854"/>
 					</spawn>
 					<!-- LDF5_Fortress_7011_Dynamic_Bal (ldf5_fortress_7011_DynTeleporter_Dr) -->
 					<spawn npc_id="802461" respawn_time="295">
@@ -1721,7 +1721,7 @@
 			<siege_race race="ELYOS">
 				<siege_mod mod="PEACE">
 					<spawn npc_id="802443" respawn_time="295">
-						<spot x="865.881653" y="805.2901" z="165.499023" h="60"/>
+						<spot x="865.881653" y="805.2901" z="164.8049" h="60"/>
 					</spawn>
 					<!-- Garrison Veteran Artifact Protector (LDF5_Fortress_7012_Boss_Li_4) -->
 					<spawn npc_id="252181" respawn_time="295">

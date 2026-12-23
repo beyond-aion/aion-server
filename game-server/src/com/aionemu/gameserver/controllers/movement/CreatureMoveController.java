@@ -1,7 +1,5 @@
 package com.aionemu.gameserver.controllers.movement;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
@@ -17,13 +15,12 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 	protected byte heading;
 	protected long lastMoveUpdate = System.currentTimeMillis();
 	protected boolean isInMove = false;
-	protected transient AtomicBoolean started = new AtomicBoolean(false);
+	private volatile boolean started;
 
 	public byte movementMask;
 	protected float targetDestX;
 	protected float targetDestY;
 	protected float targetDestZ;
-	private boolean isJumping = false;
 
 	public CreatureMoveController(T owner) {
 		this.owner = owner;
@@ -61,6 +58,21 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 	public void abortMove() {
 	}
 
+	public boolean canStartMove() {
+		return owner.isSpawned() && (!(owner instanceof Creature c) || !c.isDead());
+	}
+
+	protected boolean isStarted() {
+		return started;
+	}
+
+	protected synchronized boolean setStarted(boolean started) {
+		if (this.started == started || started && !canStartMove())
+			return false;
+		this.started = started;
+		return true;
+	}
+
 	protected void setAndSendStartMove(Creature owner) {
 		setInMove(true);
 		movementMask = MovementMask.NPC_STARTMOVE;
@@ -86,11 +98,7 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 	}
 
 	public boolean isJumping() {
-		return isJumping;
-	}
-
-	public void setIsJumping(boolean isJumping) {
-		this.isJumping = isJumping;
+		return false;
 	}
 
 	public boolean isInMove() {

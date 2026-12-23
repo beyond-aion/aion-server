@@ -14,7 +14,6 @@ public final class SM_ACCOUNT_KICK extends AionServerPacket {
 	private final int msgId;
 
 	public SM_ACCOUNT_KICK(AionAuthResponse msg) {
-		super(0x08);
 		this.msgId = msg.getId();
 	}
 

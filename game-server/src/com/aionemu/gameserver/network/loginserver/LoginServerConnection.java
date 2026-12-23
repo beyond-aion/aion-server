@@ -17,31 +17,17 @@ import io.netty.channel.Channel;
  *
  * @author -Nemesiss-, Neon
  */
-public class LoginServerConnection extends NettyConnection<LsServerPacket> {
+public class LoginServerConnection extends NettyConnection<LsServerPacket, LoginServerConnection.State> {
 
 	private static final Logger log = LoggerFactory.getLogger(LoginServerConnection.class);
 
-	/**
-	 * Possible states of GsConnection
-	 */
 	public enum State {
-		/**
-		 * game server just connect
-		 */
 		CONNECTED,
-		/**
-		 * game server is authenticated
-		 */
 		AUTHED
 	}
 
-	/**
-	 * Current state of this connection
-	 */
-	private volatile State state = State.CONNECTED;
-
 	public LoginServerConnection(Channel channel) {
-		super(channel, ThreadPoolManager.getInstance());
+		super(channel, ThreadPoolManager.getInstance(), State.CONNECTED);
 	}
 
 	@Override
@@ -53,11 +39,6 @@ public class LoginServerConnection extends NettyConnection<LsServerPacket> {
 	@Override
 	protected BaseClientPacket<?> createPacket(ByteBuf data) {
 		return LsClientPacketFactory.tryCreatePacket(data, this);
-	}
-
-	@Override
-	protected void writePacket(LsServerPacket packet, ByteBuf buffer) {
-		packet.write(this, buffer);
 	}
 
 	@Override
@@ -86,24 +67,6 @@ public class LoginServerConnection extends NettyConnection<LsServerPacket> {
 		LoginServer.getInstance().reconnect();
 	}
 
-	/**
-	 * @return Current state of this connection.
-	 */
-	public State getState() {
-		return state;
-	}
-
-	/**
-	 * @param state
-	 *          Set current state of this connection.
-	 */
-	public void setState(State state) {
-		this.state = state;
-	}
-
-	/**
-	 * @return String info about this connection
-	 */
 	@Override
 	public String toString() {
 		return "Login server " + getIP();

@@ -180,7 +180,7 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 			movementSpeed = getStat(StatEnum.FLY_SPEED, Math.round(pst.getFlySpeed() * 1000));
 		else if (owner.isInState(CreatureState.FLYING) && !owner.isInState(CreatureState.RESTING))
 			movementSpeed = new AdditionStat(StatEnum.SPEED, 12000, owner); // glide speed is fixed, no stat function applies to it
-		else if (owner.isInState(CreatureState.WALK_MODE))
+		else if (owner.isInState(CreatureState.WALK_MODE) && !owner.isInAttackMode()) // walk mode has no effect in combat
 			movementSpeed = getStat(StatEnum.SPEED, Math.round(pst.getWalkSpeed() * 1000));
 		else
 			movementSpeed = getStat(StatEnum.SPEED, Math.round(pst.getRunSpeed() * 1000));
@@ -456,6 +456,7 @@ public class PlayerGameStats extends CreatureGameStats<Player> {
 
 	@Override
 	public void updateSpeedInfo() {
+		owner.getMoveController().onSpeedInfoSent();
 		PacketSendUtility.broadcastToSightedPlayers(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED), true);
 	}
 

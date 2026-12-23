@@ -4,6 +4,7 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlType;
 
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
@@ -40,14 +41,16 @@ public class OpenAerialEffect extends EffectTemplate {
 			return;
 		if (effect.isSubEffect() && !(effect.getEffected() instanceof Player))
 			effect.setSubEffectType(SubEffectType.OPENAERIAL);
-		float z = effect.getEffected().getZ();
-		if (!effect.getEffected().isFlying()) {
-			float geoZ = GeoService.getInstance().getZ(effect.getEffected().getWorldId(),effect.getEffected().getX(), effect.getEffected().getY(), effect.getEffected().getZ() + 2, effect.getEffected().getZ() - 1, effect.getEffected().getInstanceId());
-			if (!Float.isNaN(geoZ)) {
+		Creature effected = effect.getEffected();
+		Vector3f pos = effected instanceof Player player ? GeoService.getInstance().calculateCurrentGeoPosition(player)
+			: new Vector3f(effected.getX(), effected.getY(), effected.getZ());
+		float z = pos.getZ();
+		if (!effected.isFlying()) {
+			float geoZ = GeoService.getInstance().getZ(effected.getWorldId(), pos.getX(), pos.getY(), z + 2, z - 1, effected.getInstanceId());
+			if (!Float.isNaN(geoZ))
 				z = geoZ;
-			}
 		}
-		effect.setTargetLoc(effect.getEffected().getX(), effect.getEffected().getY(), z);
+		effect.setTargetLoc(pos.getX(), pos.getY(), z);
 	}
 
 	@Override
@@ -56,7 +59,6 @@ public class OpenAerialEffect extends EffectTemplate {
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		effect.getEffected().getEffectController().removeParalyzeEffects();
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
 		}
 		World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading());

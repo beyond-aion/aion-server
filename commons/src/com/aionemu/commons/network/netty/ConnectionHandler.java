@@ -21,7 +21,7 @@ class ConnectionHandler extends SimpleChannelInboundHandler<ByteBuf> {
 
 	private static final Logger log = LoggerFactory.getLogger(ConnectionHandler.class);
 
-	private final NettyConnection<?> connection;
+	private final NettyConnection<?, ?> connection;
 	private int writabilityChanges;
 	/**
 	 * Timers of this channel, cancelled when it closes: a pending timer keeps the channel and its connection in memory until it runs, and the
@@ -29,7 +29,7 @@ class ConnectionHandler extends SimpleChannelInboundHandler<ByteBuf> {
 	 */
 	private ScheduledFuture<?> authTimeout, sendStallTimeout;
 
-	ConnectionHandler(NettyConnection<?> connection) {
+	ConnectionHandler(NettyConnection<?, ?> connection) {
 		this.connection = connection;
 	}
 
@@ -58,7 +58,7 @@ class ConnectionHandler extends SimpleChannelInboundHandler<ByteBuf> {
 		BaseClientPacket<?> packet = connection.createPacket(frame);
 		if (packet == null)
 			return;
-		if (!packet.read()) {
+		if (!packet.read(frame)) {
 			if (connection.isReadFailureFatal())
 				ctx.close();
 			return;

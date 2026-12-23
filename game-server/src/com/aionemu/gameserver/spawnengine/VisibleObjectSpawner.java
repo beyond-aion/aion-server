@@ -33,7 +33,6 @@ import com.aionemu.gameserver.skillengine.effect.SummonOwner;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.geo.GeoService;
 import com.aionemu.gameserver.world.knownlist.CreatureAwareKnownList;
 import com.aionemu.gameserver.world.knownlist.FlagKnownList;
@@ -162,7 +161,6 @@ public class VisibleObjectSpawner {
 	}
 
 	/**
-	 * @param owner
 	 * @author ViAl Spawns postman for express mail
 	 */
 	public static Npc spawnPostman(final Player owner) {
@@ -244,8 +242,7 @@ public class VisibleObjectSpawner {
 		NpcTemplate npcTemplate = DataManager.NPC_DATA.getNpcTemplate(npcId);
 
 		boolean isSiegeWeapon = "siege_weapon".equals(npcTemplate.getAiName());
-		Summon summon = new Summon(IDFactory.getInstance().nextId(), isSiegeWeapon ? new SiegeWeaponController() : new SummonController(), spawn,
-			npcTemplate, creator, time);
+		Summon summon = new Summon(isSiegeWeapon ? new SiegeWeaponController() : new SummonController(), spawn, npcTemplate, creator, time);
 		summon.setKnownlist(new CreatureAwareKnownList(summon));
 		summon.setEffectController(new EffectController(summon));
 		summon.setSummonedBySkillId(skillId);

@@ -3,10 +3,12 @@ package com.aionemu.gameserver.services;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.animations.ActionAnimation;
 import com.aionemu.gameserver.model.gameobjects.Kisk;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ACTION_ANIMATION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_DIE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_KISK_UPDATE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.teleport.TeleportService;
@@ -24,8 +26,6 @@ public class KiskService {
 
 	/**
 	 * Remove kisk references and containers.
-	 * 
-	 * @param kisk
 	 */
 	public void removeKisk(Kisk kisk) {
 		// remove offline binds
@@ -47,8 +47,8 @@ public class KiskService {
 		for (Player member : kisk.getCurrentMemberList()) {
 			TeleportService.sendKiskBindPoint(member);
 			member.setKisk(null);
-			if (member.isDead()) // player has died and is not revived
-				member.getController().showResurrectionOptions();
+			if (member.isDead() && !member.getController().hasTask(TaskId.TELEPORT)) // player has died and is not revived
+				PacketSendUtility.sendPacket(member, new SM_DIE(member));
 		}
 	}
 

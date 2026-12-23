@@ -114,7 +114,6 @@ public class PositionUtil {
 	}
 
 	/**
-	 * @param clientHeading
 	 * @return Angle in degrees
 	 */
 	public static float convertHeadingToAngle(byte clientHeading) {
@@ -124,7 +123,6 @@ public class PositionUtil {
 	/**
 	 * @param float
 	 *          - angle in degrees
-	 * @return clientHeading
 	 */
 	public static byte convertAngleToHeading(float angle) {
 		return (byte) (angle / 3);
@@ -179,8 +177,6 @@ public class PositionUtil {
 	}
 
 	/**
-	 * Returns distance between two 3D points
-	 * 
 	 * @param point1
 	 *          first point
 	 * @param point2
@@ -252,6 +248,12 @@ public class PositionUtil {
 
 	public static boolean isInRange(VisibleObject obj, float x, float y, float z, float range) {
 		return isInRange(obj.getX(), obj.getY(), obj.getZ(), x, y, z, range);
+	}
+
+	public static boolean isInRange(float x1, float y1, float x2, float y2, float range) {
+		float dx = x1 - x2;
+		float dy = y1 - y2;
+		return dx * dx + dy * dy < range * range;
 	}
 
 	public static boolean isInRange(float x1, float y1, float z1, float x2, float y2, float z2, float range) {
@@ -342,8 +344,6 @@ public class PositionUtil {
 	}
 
 	/**
-	 * Returns closest point on segment to point
-	 * 
 	 * @param sx1
 	 *          segment x coord 1
 	 * @param sy1
@@ -356,7 +356,7 @@ public class PositionUtil {
 	 *          point x coord
 	 * @param py
 	 *          point y coord
-	 * @return closets point on segment to point
+	 * @return closest point on segment to point
 	 */
 	public static Point2D getClosestPointOnSegment(float sx1, float sy1, float sx2, float sy2, float px, float py) {
 		double xDelta = sx2 - sx1;

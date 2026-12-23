@@ -6,8 +6,6 @@ import java.util.concurrent.TimeUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.commons.configs.CommonsConfig;
-
 /**
  * @author NB4L1, Neon
  */
@@ -30,12 +28,7 @@ public class ExecuteWrapper implements Executor {
 		try {
 			long begin = System.nanoTime();
 			runnable.run();
-			long durationNanos = System.nanoTime() - begin;
-
-			if (CommonsConfig.RUNNABLESTATS_ENABLE)
-				RunnableStatsManager.handleStats(runnable.getClass(), durationNanos);
-
-			long durationMillis = TimeUnit.NANOSECONDS.toMillis(durationNanos);
+			long durationMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - begin);
 			if (durationMillis > expectedMaxExecutionTimeMillis) {
 				String name = runnable.getClass().isAnonymousClass() ? runnable.getClass().getName() : runnable.getClass().getSimpleName();
 				log.warn("{} - execution time: {} ms", name, durationMillis);

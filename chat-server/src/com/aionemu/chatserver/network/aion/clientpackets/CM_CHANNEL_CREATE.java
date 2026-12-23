@@ -1,25 +1,18 @@
 package com.aionemu.chatserver.network.aion.clientpackets;
 
-import com.aionemu.chatserver.network.aion.AbstractClientPacket;
-import com.aionemu.chatserver.network.aion.AionConnection;
-
-import io.netty.buffer.ByteBuf;
+import com.aionemu.chatserver.network.aion.AionClientPacket;
 
 /**
  * Request to create a private channel
  * 
  * @author Neon
  */
-public class CM_CHANNEL_CREATE extends AbstractClientPacket {
+public class CM_CHANNEL_CREATE extends AionClientPacket {
 
 	@SuppressWarnings("unused")
 	private int channelRequestId;
 	@SuppressWarnings("unused")
 	private byte[] channelIdentifier, password;
-
-	public CM_CHANNEL_CREATE(ByteBuf buf, AionConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
 
 	@Override
 	protected void readImpl() {

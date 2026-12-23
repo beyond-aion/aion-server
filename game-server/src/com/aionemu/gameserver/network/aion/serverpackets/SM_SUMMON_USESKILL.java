@@ -13,12 +13,6 @@ public class SM_SUMMON_USESKILL extends AionServerPacket {
 	private int skillLvl;
 	private int targetId;
 
-	/**
-	 * @param summonId
-	 * @param skillId
-	 * @param skillLvl
-	 * @param targetId
-	 */
 	public SM_SUMMON_USESKILL(int summonId, int skillId, int skillLvl, int targetId) {
 		this.summonId = summonId;
 		this.skillId = skillId;

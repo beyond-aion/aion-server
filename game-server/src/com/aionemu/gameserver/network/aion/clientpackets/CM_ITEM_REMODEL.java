@@ -1,35 +1,42 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
+import com.aionemu.gameserver.model.DialogAction;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.services.DialogService;
 import com.aionemu.gameserver.services.item.ItemRemodelService;
+import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
  * @author Sarynth
  */
 public class CM_ITEM_REMODEL extends AionClientPacket {
 
-	private int keepItemId;
-	private int extractItemId;
-
-	public CM_ITEM_REMODEL(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
+	private int npcObjId;
+	private int targetItemObjId;
+	private int sourceItemObjId;
 
 	@Override
 	protected void readImpl() {
-		readD(); // npcId
-		keepItemId = readD();
-		extractItemId = readD();
-		readD(); // unk 0
+		npcObjId = readD();
+		targetItemObjId = readD();
+		sourceItemObjId = readD();
+		readD(); // skin transfer ticket, unused by 4.8 NPCs
 	}
 
 	@Override
 	protected void runImpl() {
 		Player activePlayer = getConnection().getActivePlayer();
-		ItemRemodelService.remodelItem(activePlayer, keepItemId, extractItemId);
+		if (!(activePlayer.getKnownList().getObject(npcObjId) instanceof Npc npc) || npc.isDead() || activePlayer.isEnemy(npc))
+			return;
+		if (!DialogService.isInteractionAllowed(activePlayer, npc))
+			return;
+		if (!npc.getObjectTemplate().supportsAction(DialogAction.CHANGE_ITEM_SKIN) || !PositionUtil.isInTalkRange(activePlayer, npc)) {
+			sendPacket(SM_SYSTEM_MESSAGE.STR_CHANGE_ITEM_SKIN_FAR_FROM_NPC());
+			return;
+		}
+		ItemRemodelService.remodelItem(activePlayer, targetItemObjId, sourceItemObjId);
 	}
 }

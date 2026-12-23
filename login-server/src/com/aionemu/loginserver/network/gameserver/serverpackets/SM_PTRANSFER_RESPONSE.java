@@ -44,7 +44,6 @@ public class SM_PTRANSFER_RESPONSE extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(12);
 		writeD(result.getId());
 		switch (result) {
 			case SEND_INFO:

@@ -621,10 +621,12 @@ public class EmpyreanCrucibleInstance extends CrucibleInstance {
 		}, 70000);
 	}
 
-	private synchronized void endBonusStage2() {
-		if (isBonusStage2Over)
-			return;
-		isBonusStage2Over = true;
+	private void endBonusStage2() {
+		synchronized (this) {
+			if (isBonusStage2Over)
+				return;
+			isBonusStage2Over = true;
+		}
 		deleteAliveNpcs(217737, 217738);
 		spawnArenaRecordKeeper(799569); // IDArena_3rd_MC_Start
 	}

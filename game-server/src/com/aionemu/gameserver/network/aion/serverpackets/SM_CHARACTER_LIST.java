@@ -1,7 +1,8 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
+import java.util.List;
+
 import com.aionemu.gameserver.model.account.Account;
-import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.network.aion.AionConnection;
 
 /**
@@ -15,22 +16,19 @@ public class SM_CHARACTER_LIST extends AbstractPlayerInfoPacket {
 	 * PlayOk2 - we dont care...
 	 */
 	private final int playOk2;
+	private final List<CharacterInfo> characters;
 
-	/**
-	 * Constructs new <tt>SM_CHARACTER_LIST </tt> packet
-	 */
-	public SM_CHARACTER_LIST(int playOk2) {
+	public SM_CHARACTER_LIST(Account account, int playOk2) {
 		this.playOk2 = playOk2;
+		this.characters = account.getPlayerAccDataList().stream().map(CharacterInfo::load).toList();
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
-		Account account = con.getAccount();
-
 		writeD(playOk2);
-		writeC(account.size()); // character count
-		for (PlayerAccountData playerData : account.getPlayerAccDataList()) {
-			writePlayerInfo(playerData, con);
+		writeC(characters.size()); // character count
+		for (CharacterInfo character : characters) {
+			writePlayerInfo(character, con);
 		}
 	}
 }

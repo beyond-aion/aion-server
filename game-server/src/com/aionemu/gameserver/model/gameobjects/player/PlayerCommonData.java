@@ -62,6 +62,7 @@ public class PlayerCommonData extends CreatureTemplate {
 	private long salvationPoint;
 	private int mentorFlagTime;
 	private int worldOwnerId;
+	private volatile long hotspotCooldownEnd;
 	private boolean isDaeva;
 	private boolean isInEditMode;
 
@@ -493,23 +494,37 @@ public class PlayerCommonData extends CreatureTemplate {
 		if (playerClass.isStartingClass())
 			return;
 		Player player = getPlayer();
-		int maxDp = player == null ? -1 : player.getGameStats().getMaxDp().getCurrent();
-		updateDp(dp, maxDp, player);
-		if (player != null)
+		if (player == null) {
+			this.dp = dp;
+			return;
+		}
+		if (updateDp(player, dp, player.getGameStats().getMaxDp().getCurrent()))
 			player.getGameStats().updateStatsAndSpeedVisually();
 	}
 
 	public void onMaxDpChanged(int maxDp) {
-		if (!playerClass.isStartingClass())
-			updateDp(dp, maxDp, getPlayer());
+		Player player = getPlayer();
+		if (player != null && !playerClass.isStartingClass())
+			updateDp(player, dp, maxDp);
 	}
 
-	private void updateDp(int value, int maxDp, Player player) {
-		dp = maxDp >= 0 ? Math.min(value, maxDp) : value;
-		if (player != null) {
-			PacketSendUtility.broadcastPacket(player, new SM_DP_INFO(playerObjId, dp), true);
-			PacketSendUtility.sendPacket(player, new SM_STATUPDATE_DP(dp));
-		}
+	/**
+	 * @return True if the DP level changed.
+	 */
+	private boolean updateDp(Player player, int newDp, int maxDp) {
+		int oldDp = dp;
+		dp = Math.min(newDp, maxDp);
+		if (dp == oldDp)
+			return false;
+		PacketSendUtility.sendPacket(player, new SM_STATUPDATE_DP(dp));
+		if (getDpLevel(dp) == getDpLevel(oldDp)) // others only see the level
+			return false;
+		PacketSendUtility.broadcastPacket(player, new SM_DP_INFO(playerObjId, dp), true);
+		return true;
+	}
+
+	private static int getDpLevel(int dp) {
+		return dp < 2000 ? 0 : Math.min(dp / 1000, 4) - 1;
 	}
 
 	public int getDp() {
@@ -595,6 +610,14 @@ public class PlayerCommonData extends CreatureTemplate {
 
 	public long getLastTransferTime() {
 		return this.lastTransferTime;
+	}
+
+	public long getHotspotCooldownEnd() {
+		return hotspotCooldownEnd;
+	}
+
+	public void setHotspotCooldownEnd(long epochSeconds) {
+		hotspotCooldownEnd = epochSeconds;
 	}
 
 	public int getWorldOwnerId() {

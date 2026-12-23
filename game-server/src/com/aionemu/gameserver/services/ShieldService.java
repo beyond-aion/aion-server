@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.services;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -10,10 +9,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
-import com.aionemu.gameserver.geoEngine.scene.Spatial;
+import com.aionemu.gameserver.geoEngine.scene.Geometry;
+import com.aionemu.gameserver.geoEngine.scene.ShieldNode;
 import com.aionemu.gameserver.model.geometry.RectangleArea;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
-import com.aionemu.gameserver.model.siege.SiegeShield;
 import com.aionemu.gameserver.model.siege.SiegeType;
 
 /**
@@ -22,11 +21,7 @@ import com.aionemu.gameserver.model.siege.SiegeType;
 public class ShieldService {
 
 	private static final Logger log = LoggerFactory.getLogger(ShieldService.class);
-	private static final Map<Integer, Set<String>> IGNORED_SHIELDS_BY_MAP_ID = Map.of(
-		310100000, Set.of("BU_AB_CASTLESHIELD_SAMJUNG_03C_TYPE2_487543"), // Azoturan Fortress
-		400010000, Set.of("BU_AB_SAMJUNG_BASE_01_SHIELD_313626", "BU_AB_SAMJUNG_BASE_01_SHIELD_299314", "BU_AB_SAMJUNG_BASE_01_SHIELD_137227") // artifact
-	);
-	private final Map<Integer, List<SiegeShield>> registeredShields = new ConcurrentHashMap<>();
+	private final Map<Integer, Set<ShieldNode>> registeredShields = new ConcurrentHashMap<>();
 
 	private ShieldService() {
 	}
@@ -39,14 +34,19 @@ public class ShieldService {
 	}
 
 	/**
-	 * Registers geo shield for zone lookup
+	 * Registers a geo shield, so it can be attached to its siege location.
 	 */
-	public SiegeShield tryRegisterShield(int worldId, Spatial geometry) {
-		if (isIgnored(worldId, geometry.getName()))
-			return null;
-		SiegeShield shield = new SiegeShield(geometry);
-		registeredShields.computeIfAbsent(worldId, _ -> new ArrayList<>()).add(shield);
-		return shield;
+	public void registerShield(int worldId, ShieldNode shieldNode) {
+		registeredShields.computeIfAbsent(worldId, _ -> new HashSet<>()).add(shieldNode);
+	}
+
+	/**
+	 * @return The siege location the geo shield belongs to or null.
+	 */
+	public SiegeLocation findSiegeLocation(Geometry geometry) {
+		if (geometry.getParent() instanceof ShieldNode shieldNode && shieldNode.getSiegeLocationId() != 0)
+			return SiegeService.getInstance().getSiegeLocation(shieldNode.getSiegeLocationId());
+		return null;
 	}
 
 	/**
@@ -58,41 +58,36 @@ public class ShieldService {
 		if (mapShields == null) {
 			return;
 		}
-		List<SiegeShield> attached = new ArrayList<>();
-		for (int i = mapShields.size() - 1; i >= 0; i--) {
-			var shield = mapShields.get(i);
-			if (isShieldInsideLocation(shield, location)) {
-				attached.add(shield);
-				mapShields.remove(i);
-				shield.setSiegeLocationId(location.getLocationId());
+		boolean attached = false;
+		for (var it = mapShields.iterator(); it.hasNext(); ) {
+			ShieldNode shieldNode = it.next();
+			if (isShieldInsideLocation(shieldNode, location)) {
+				it.remove();
+				shieldNode.setSiegeLocationId(location.getLocationId());
+				attached = true;
 			}
 		}
-		if (attached.isEmpty() && location.getType() != SiegeType.OUTPOST && location.getLocationId() != 1241) // Outposts and Miren don't have shields
+		if (!attached && location.getType() != SiegeType.OUTPOST && location.getLocationId() != 1241) // Outposts and Miren don't have shields
 			log.warn("Could not find a shield for location ID {}", location.getLocationId());
+		else if (attached && location.getTemplate().getShieldSkillId() == 0)
+			log.warn("Location ID {} has a shield but no shield skill", location.getLocationId());
 	}
 
-	private boolean isShieldInsideLocation(SiegeShield shield, SiegeLocation location) {
-		var wb = shield.getGeometry().getWorldBound();
-		var center = wb.getCenter();
-		if (location.isInsideLocation(center.getX(), center.getY(), center.getZ()))
+	private boolean isShieldInsideLocation(ShieldNode shieldNode, SiegeLocation location) {
+		var wb = shieldNode.getWorldBound();
+		if (location.isInsideLocation(wb.getCenterX(), wb.getCenterY(), wb.getCenterZ()))
 			return true;
 		if (wb instanceof BoundingBox bb) {
 			var min = bb.getMin(null);
 			var max = bb.getMax(null);
-			switch (shield.getGeometry().getName()) {
-				case "PR_A_AIRBUNKER_EFFECT_01A_CHILD1_324011", "PR_A_AIRBUNKER_EFFECT_01A_CHILD2_324011" -> min.z -= 6;
-			}
+			if (shieldNode.getChild(0).getName().equals("PR_A_AIRBUNKER_EFFECT_01A_324011"))
+				min.z -= 6;
 			RectangleArea rectangleArea = new RectangleArea(min.x, min.y, max.x, max.y, min.z, max.z);
 			if (location.getZone().stream().anyMatch(z -> z.getAreaTemplate().intersectsRectangle(rectangleArea))) {
 				return true;
 			}
 		}
 		return false;
-	}
-
-	private boolean isIgnored(int mapId, String geometryName) {
-		var ignoredShields = IGNORED_SHIELDS_BY_MAP_ID.get(mapId);
-		return ignoredShields != null && ignoredShields.contains(geometryName);
 	}
 
 	private static class SingletonHolder {

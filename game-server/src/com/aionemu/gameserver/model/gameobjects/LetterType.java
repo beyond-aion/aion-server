@@ -14,9 +14,6 @@ public enum LetterType {
 
 	private int id;
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}

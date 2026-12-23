@@ -19,16 +19,10 @@ public class TownLevel {
 	@XmlElement(name = "spawn")
 	protected List<Spawn> spawns;
 
-	/**
-	 * @return the level
-	 */
 	public int getLevel() {
 		return level;
 	}
 
-	/**
-	 * @return the spawn
-	 */
 	public List<Spawn> getSpawns() {
 		return spawns;
 	}

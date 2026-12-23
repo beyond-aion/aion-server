@@ -97,7 +97,7 @@ public class BrokerService {
 			System.currentTimeMillis() - startTime);
 	}
 
-	public void showRequestedItems(Player player, int clientMask, byte sortType, int startPage, List<Integer> itemList) {
+	public void showRequestedItems(Player player, int clientMask, byte sortType, int startPage, Set<Integer> itemList) {
 		List<BrokerItem> searchItems;
 		int playerBrokerMaskCache = getPlayerMask(player);
 		BrokerItemMask brokerMaskById = BrokerItemMask.getBrokerMaskById(clientMask);
@@ -558,7 +558,7 @@ public class BrokerService {
 	public void showSettledItems(Player player, int startPageIndex) {
 		int itemsPerPage = 9;
 		List<BrokerItem> settledItems = getSettledItemsForPlayer(player.getRace(), player.getObjectId());
-		List<BrokerItem> itemsToSend = settledItems.subList(itemsPerPage * startPageIndex, settledItems.size());
+		List<BrokerItem> itemsToSend = settledItems.subList(Math.min(itemsPerPage * startPageIndex, settledItems.size()), settledItems.size());
 		SplitList<BrokerItem> itemSplitList = new DynamicServerPacketBodySplitList<>(itemsToSend, true, SM_BROKER_SERVICE.SETTLED_ITEMS_STATIC_BODY_SIZE,
 			SM_BROKER_SERVICE.SETTLED_ITEMS_DYNAMIC_BODY_PART_SIZE_CALCULATOR);
 		ListPart<BrokerItem> pagesToSend = itemSplitList.iterator().next(); // client only supports one packet worth of pages
@@ -604,45 +604,23 @@ public class BrokerService {
 		}
 
 		for (BrokerItem item : collectedItems) {
-			if (item.isSold()) {
-				boolean result = false;
-				switch (playerRace) {
-					case ASMODIANS:
-						result = asmodianSettledItems.remove(item.getItemUniqueId()) != null;
-						break;
-					case ELYOS:
-						result = elyosSettledItems.remove(item.getItemUniqueId()) != null;
-						break;
-				}
-
-				if (result) {
-					item.setPersistentState(PersistentState.DELETED);
-					saveManager.add(new BrokerOpSaveTask(item));
-					kinahCollect += item.getPrice() * item.getItemCount();
-				}
-			} else {
-				if (item.getItem() != null) {
-					Item resultItem = player.getInventory().add(item.getItem());
-					if (resultItem != null) {
-						boolean result = false;
-						switch (playerRace) {
-							case ASMODIANS:
-								result = asmodianSettledItems.remove(item.getItemUniqueId()) != null;
-								break;
-							case ELYOS:
-								result = elyosSettledItems.remove(item.getItemUniqueId()) != null;
-								break;
-						}
-						if (result) {
-							item.setPersistentState(PersistentState.DELETED);
-							saveManager.add(new BrokerOpSaveTask(item));
-						}
-					} else
-						itemsLeft = true;
-
-				} else
-					log.warn("Broker settled item missed. ObjID: {}", item.getItemUniqueId());
+			if (!item.isSold() && item.getItem() == null) {
+				log.warn("Broker settled item missed. ObjID: {}", item.getItemUniqueId());
+				continue;
 			}
+			synchronized (this) { // taken off the list before it's handed out, so it can only be collected once
+				if (!brokerSettledItems.remove(item.getItemUniqueId(), item))
+					continue;
+				if (!item.isSold() && player.getInventory().add(item.getItem()) == null) {
+					brokerSettledItems.put(item.getItemUniqueId(), item);
+					itemsLeft = true;
+					continue;
+				}
+				item.setPersistentState(PersistentState.DELETED);
+				saveManager.add(new BrokerOpSaveTask(item));
+			}
+			if (item.isSold())
+				kinahCollect += item.getPrice() * item.getItemCount();
 		}
 
 		player.getInventory().increaseKinah(kinahCollect);
@@ -725,8 +703,6 @@ public class BrokerService {
 	 */
 	public static final class BrokerPeriodicTaskManager extends AbstractFIFOPeriodicTaskManager<BrokerOpSaveTask> {
 
-		private static final String CALLED_METHOD_NAME = "brokerOperation()";
-
 		public BrokerPeriodicTaskManager(int period) {
 			super(period);
 		}
@@ -734,11 +710,6 @@ public class BrokerService {
 		@Override
 		protected void callTask(BrokerOpSaveTask task) {
 			task.run();
-		}
-
-		@Override
-		protected String getCalledMethodName() {
-			return CALLED_METHOD_NAME;
 		}
 
 	}

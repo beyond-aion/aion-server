@@ -42,7 +42,6 @@ public class AttackUtil {
 	 * 4. resolve shields, then add any additional hits<br>
 	 * @param attacker Creature attacking
 	 * @param attacked Creature being attacked
-	 * @param calculationTypes
 	 * @return {@code List<AttackResult>} containing the results for each hand
 	 */
 	public static List<AttackResult> calculatePhysAttackResult(Creature attacker, Creature attacked, Set<CalculationType> calculationTypes) {
@@ -424,7 +423,6 @@ public class AttackUtil {
 	 * 4. resolve shields, then add any additional hits<br>
 	 * @param attacker Creature attacking
 	 * @param attacked Creature being attacked
-	 * @param calculationTypes
 	 * @return {@code List<AttackResult>} containing the results for each hand
 	 */
 	public static List<AttackResult> calculateMagAttackResult(Creature attacker, Creature attacked, SkillElement element, Set<CalculationType> calculationTypes) {

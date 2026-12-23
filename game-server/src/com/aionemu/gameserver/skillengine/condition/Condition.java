@@ -20,7 +20,6 @@ public abstract class Condition implements StatCondition {
 	/**
 	 * Validate condition specified in template
 	 * 
-	 * @param env
 	 * @return true or false
 	 */
 	public abstract boolean validate(Skill env);

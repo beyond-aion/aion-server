@@ -24,12 +24,6 @@ public enum GsAuthResponse {
 	 */
 	private byte responseId;
 
-	/**
-	 * Constructor.
-	 * 
-	 * @param responseId
-	 *          id of the message
-	 */
 	private GsAuthResponse(int responseId) {
 		this.responseId = (byte) responseId;
 	}

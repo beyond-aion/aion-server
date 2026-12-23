@@ -28,6 +28,7 @@ import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.findgroup.FindGroupService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.utils.TimeUtil;
 
 /**
@@ -42,24 +43,23 @@ public class PlayerAllianceService {
 	public static final void inviteToAlliance(final Player inviter, Player invited) {
 		if (PlayerRestrictions.canInviteToAlliance(inviter, invited)) {
 			PlayerGroup playerGroup = invited.getPlayerGroup();
-
-			if (playerGroup != null) {
-				Player leader = playerGroup.getLeaderObject();
-				if (!leader.equals(invited)) {
-					PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_FORCE_INVITE_PARTY_HIM(invited.getName(), leader.getName()));
-					PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_FORCE_INVITE_PARTY(leader.getName(), playerGroup.getMembers().size()));
-					invited = leader;
-				} else {
-					PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_PARTY_ALLIANCE_INVITED_HIS_PARTY(invited.getName()));
-				}
-			} else {
-				PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_FORCE_INVITED_HIM(invited.getName()));
-			}
-
+			Player target = playerGroup != null ? playerGroup.getLeaderObject() : invited;
 			PlayerAllianceInvite invite = new PlayerAllianceInvite(inviter);
-			if (invited.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_PARTY_ALLIANCE_DO_YOU_ACCEPT_HIS_INVITATION, invite)) {
-				PacketSendUtility.sendPacket(invited,
+			if (target.getResponseRequester().putRequest(SM_QUESTION_WINDOW.STR_PARTY_ALLIANCE_DO_YOU_ACCEPT_HIS_INVITATION, invite)) {
+				if (playerGroup != null) {
+					if (!target.equals(invited)) {
+						PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_FORCE_INVITE_PARTY_HIM(invited.getName(), target.getName()));
+						PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_FORCE_INVITE_PARTY(target.getName(), playerGroup.getMembers().size()));
+					} else {
+						PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_PARTY_ALLIANCE_INVITED_HIS_PARTY(invited.getName()));
+					}
+				} else {
+					PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_FORCE_INVITED_HIM(invited.getName()));
+				}
+				PacketSendUtility.sendPacket(target,
 					new SM_QUESTION_WINDOW(SM_QUESTION_WINDOW.STR_PARTY_ALLIANCE_DO_YOU_ACCEPT_HIS_INVITATION, 0, 0, inviter.getName()));
+			} else {
+				PacketSendUtility.sendPacket(inviter, SM_SYSTEM_MESSAGE.STR_FORCE_CANT_INVITE_WHEN_HE_IS_ASKED_QUESTION(target.getName()));
 			}
 		}
 	}
@@ -189,9 +189,11 @@ public class PlayerAllianceService {
 		if (onBefore && league != null)
 			league.onEvent(new LeagueLeftEvent(league, alliance));
 		alliance.onEvent(new AllianceDisbandEvent(alliance));
-		alliances.remove(alliance.getTeamId());
+		boolean removed = alliances.remove(alliance.getTeamId()) != null;
 		if (!onBefore && league != null)
 			league.onEvent(new LeagueLeftEvent(league, alliance));
+		if (removed)
+			IDFactory.getInstance().releaseId(alliance.getTeamId());
 	}
 
 	public static void changeLeader(Player player) {

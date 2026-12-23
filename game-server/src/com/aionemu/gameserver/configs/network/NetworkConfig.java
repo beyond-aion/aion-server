@@ -105,18 +105,6 @@ public class NetworkConfig {
 	public static int CLIENT_AUTH_TIMEOUT_SECONDS;
 
 	/**
-	 * If aion client packets unknown by the server should be logged.
-	 */
-	@Property(key = "gameserver.network.logging.unknown_packets", defaultValue = "false")
-	public static boolean LOG_UNKNOWN_PACKETS;
-
-	/**
-	 * If ignored aion client packets (due to invalid connection state) should be logged.
-	 */
-	@Property(key = "gameserver.network.logging.ignored_packets", defaultValue = "false")
-	public static boolean LOG_IGNORED_PACKETS;
-
-	/**
 	 * Client connections that may be open at the same time, 0 for no limit.
 	 */
 	@Property(key = "gameserver.network.client.max_connections", defaultValue = "20000")

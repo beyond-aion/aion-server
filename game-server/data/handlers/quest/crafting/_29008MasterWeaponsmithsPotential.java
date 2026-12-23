@@ -52,19 +52,15 @@ public class _29008MasterWeaponsmithsPotential extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1011);
 						case SETPRO10:
-							if (!giveQuestItem(env, 152206708, 1))
-								return true;
-							if (!giveQuestItem(env, 152029251, 1))
-								return true;
+							giveQuestItem(env, 152206708, 1);
+							giveQuestItem(env, 152029251, 1);
 							qs.setQuestVarById(0, 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
 							return true;
 						case SETPRO20:
-							if (!giveQuestItem(env, 152206709, 1))
-								return true;
-							if (!giveQuestItem(env, 152029251, 1))
-								return true;
+							giveQuestItem(env, 152206709, 1);
+							giveQuestItem(env, 152029251, 1);
 							qs.setQuestVarById(0, 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

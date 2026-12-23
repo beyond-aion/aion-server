@@ -21,9 +21,6 @@ public enum CreatureVisualState {
 		this.id = id;
 	}
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}

@@ -1,12 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.npc.TalkInfo;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * @author alexa026, Avol, ATracer
@@ -14,10 +11,6 @@ import com.aionemu.gameserver.network.aion.AionConnection.State;
 public class CM_SHOW_DIALOG extends AionClientPacket {
 
 	private int targetObjectId;
-
-	public CM_SHOW_DIALOG(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

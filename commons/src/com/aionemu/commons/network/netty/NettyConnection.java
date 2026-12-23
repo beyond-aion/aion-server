@@ -25,7 +25,7 @@ import io.netty.util.concurrent.GlobalEventExecutor;
  * another if the executor runs one task at a time (a Netty {@code EventExecutor} or a {@link com.aionemu.commons.utils.concurrent.SequentialExecutor}),
  * concurrently if it is a thread pool. In both cases {@link #onDisconnect()} runs after the last of them.
  */
-public abstract class NettyConnection<S extends BaseServerPacket> {
+public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends Enum<S>> {
 
 	private static final Logger log = LoggerFactory.getLogger(NettyConnection.class);
 
@@ -36,6 +36,7 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 
 	private final Channel channel;
 	private final Executor packetExecutor;
+	private volatile S state;
 	private volatile InetSocketAddress remoteAddress;
 	private final AtomicInteger pendingPackets = new AtomicInteger();
 	private final AtomicBoolean closing = new AtomicBoolean();
@@ -46,16 +47,25 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 	private final AtomicBoolean disconnectHandled = new AtomicBoolean();
 	private volatile Future<?> disconnectTimeout;
 
-	protected NettyConnection(Channel channel, Executor packetExecutor) {
+	protected NettyConnection(Channel channel, Executor packetExecutor, S initialState) {
 		this.channel = channel;
 		this.packetExecutor = packetExecutor;
+		this.state = initialState;
 		this.remoteAddress = (InetSocketAddress) channel.remoteAddress(); // null for outgoing connections, until they are established
+	}
+
+	public final S getState() {
+		return state;
+	}
+
+	public void setState(S state) {
+		this.state = state;
 	}
 
 	/**
 	 * Sends the packet, unless the connection is being closed.
 	 */
-	public final void sendPacket(S packet) {
+	public final void sendPacket(P packet) {
 		if (closing.get())
 			return;
 		if (!channel.isWritable()) {
@@ -84,7 +94,7 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 	/**
 	 * Sends the packet and closes the connection afterwards. Packets sent afterwards are dropped. Without a packet (null), this is {@link #close()}.
 	 */
-	public final void close(S packet) {
+	public final void close(P packet) {
 		closeAfter(packet == null ? Unpooled.EMPTY_BUFFER : packet);
 	}
 
@@ -134,13 +144,9 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 	 * written by one thread at a time.
 	 */
 	@SuppressWarnings("unchecked")
-	final void encode(BaseServerPacket packet, ByteBuf out) {
+	final void encode(BaseServerPacket<?> packet, ByteBuf out) {
 		synchronized (packet) {
-			try {
-				writePacket((S) packet, out);
-			} finally {
-				packet.setBuf(null);
-			}
+			writePacket((P) packet, out);
 		}
 	}
 
@@ -232,7 +238,10 @@ public abstract class NettyConnection<S extends BaseServerPacket> {
 	/**
 	 * Writes the packet, including its size header, to the end of the buffer.
 	 */
-	protected abstract void writePacket(S packet, ByteBuf buffer);
+	@SuppressWarnings("unchecked")
+	protected void writePacket(P packet, ByteBuf buffer) {
+		((BaseServerPacket<NettyConnection<?, ?>>) packet).write(this, buffer);
+	}
 
 	/**
 	 * @return True if a packet that could not be read closes the connection, false if it is just ignored.

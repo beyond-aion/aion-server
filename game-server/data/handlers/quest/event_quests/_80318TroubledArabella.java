@@ -53,8 +53,7 @@ public class _80318TroubledArabella extends AbstractQuestHandler {
 						case ASK_QUEST_ACCEPT:
 							return sendQuestDialog(env, 4);
 						case QUEST_ACCEPT_1:
-							if (!giveQuestItem(env, 182215301, 1))
-								return true;
+							giveQuestItem(env, 182215301, 1);
 							qs.setStatus(QuestStatus.REWARD);
 							updateQuestStatus(env);
 							return closeDialogWindow(env);

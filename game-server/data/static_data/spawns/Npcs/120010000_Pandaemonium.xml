@@ -459,7 +459,7 @@
 		</spawn>
 		<!-- Gabrez -->
 		<spawn npc_id="798448" respawn_time="295">
-			<spot x="829.23" y="1414.71" z="219.89" h="107"/>
+			<spot x="829.23" y="1414.71" z="219.447" h="107"/>
 		</spawn>
 		<!-- Gaminart -->
 		<spawn npc_id="204268" respawn_time="295">
@@ -587,7 +587,7 @@
 		</spawn>
 		<!-- Hadubrant -->
 		<spawn npc_id="801222" respawn_time="295">
-			<spot x="1243.47" y="1210.28" z="216.0"/>
+			<spot x="1243.47" y="1210.28" z="215.0925"/>
 		</spawn>
 		<!-- Haink -->
 		<spawn npc_id="204204" respawn_time="295">
@@ -595,7 +595,7 @@
 		</spawn>
 		<!-- Haven -->
 		<spawn npc_id="204221" respawn_time="295">
-			<spot x="1366.50" y="1197.93" z="208.376" h="60"/>
+			<spot x="1366.50" y="1197.93" z="207.9902" h="60"/>
 		</spawn>
 		<!-- Heather -->
 		<spawn npc_id="205651" respawn_time="295">
@@ -895,7 +895,7 @@
 		</spawn>
 		<!-- Machi -->
 		<spawn npc_id="801221" respawn_time="295">
-			<spot x="1438.14" y="1444.51" z="178.0"/>
+			<spot x="1438.14" y="1444.51" z="177.2266"/>
 		</spawn>
 		<!-- Mailbox -->
 		<spawn npc_id="700079" respawn_time="295">
@@ -956,7 +956,7 @@
 		</spawn>
 		<!-- Mezaina -->
 		<spawn npc_id="801220" respawn_time="295">
-			<spot x="1438.09" y="1431.82" z="178.0"/>
+			<spot x="1438.09" y="1431.82" z="177.2285"/>
 		</spawn>
 		<!-- Micorunerk -->
 		<spawn npc_id="798063" respawn_time="295">

@@ -32,45 +32,22 @@ public class NpcShout {
 	@XmlAttribute(name = "poll_delay")
 	protected Integer pollDelay;
 
-	/**
-	 * Gets the value of the stringId property.
-	 */
 	public int getStringId() {
 		return stringId;
 	}
 
-	/**
-	 * Gets the value of the when property.
-	 * 
-	 * @return possible object is {@link ShoutEventType }
-	 */
 	public ShoutEventType getWhen() {
 		return when;
 	}
 
-	/**
-	 * Gets the value of the pattern property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
 	public String getPattern() {
 		return pattern;
 	}
 
-	/**
-	 * Gets the value of the param property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
 	public String getParam() {
 		return param;
 	}
 
-	/**
-	 * Gets the value of the skillNo property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getSkillNo() {
 		if (skillNo == null)
 			return 0;

@@ -7,12 +7,12 @@ import io.netty.util.AttributeKey;
 
 public class NettyPipeline {
 
-	private static final AttributeKey<NettyConnection<?>> CONNECTION = AttributeKey.valueOf(NettyConnection.class, "connection");
+	private static final AttributeKey<NettyConnection<?, ?>> CONNECTION = AttributeKey.valueOf(NettyConnection.class, "connection");
 
 	/**
 	 * Sets up the channel for packets with a little-endian size header of two bytes, which counts itself.
 	 */
-	public static void init(Channel channel, NettyConnection<?> connection, int maxPacketSize) {
+	public static void init(Channel channel, NettyConnection<?, ?> connection, int maxPacketSize) {
 		init(channel, connection, maxPacketSize, maxPacketSize, null);
 	}
 
@@ -27,7 +27,7 @@ public class NettyPipeline {
 	 *          Handler that decrypts received packets (without their size header) and encrypts sent packets (with it, so it can update the size), or
 	 *          null if the data is not encrypted.
 	 */
-	public static void init(Channel channel, NettyConnection<?> connection, int maxReceivedPacketSize, int maxSentPacketSize,
+	public static void init(Channel channel, NettyConnection<?, ?> connection, int maxReceivedPacketSize, int maxSentPacketSize,
 		ChannelHandler cryptHandler) {
 		channel.attr(CONNECTION).set(connection);
 		ChannelPipeline pipeline = channel.pipeline();
@@ -38,7 +38,7 @@ public class NettyPipeline {
 		pipeline.addLast("connectionHandler", new ConnectionHandler(connection));
 	}
 
-	static NettyConnection<?> getConnection(Channel channel) {
+	static NettyConnection<?, ?> getConnection(Channel channel) {
 		return channel.attr(CONNECTION).get();
 	}
 }

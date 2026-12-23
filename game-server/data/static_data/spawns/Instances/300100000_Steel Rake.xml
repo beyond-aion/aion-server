@@ -17,7 +17,7 @@
 		<spawn npc_id="215405">
 			<spot x="524.89" y="503.253" z="1023.2" h="50"/>
 			<spot x="526.256" y="516.044" z="1023.21" h="77"/>
-			<spot x="528.039" y="510.738" z="1024.8" h="60"/>
+			<spot x="528.039" y="510.738" z="1023.198" h="60"/>
 			<spot x="529.656" y="505.17" z="1023.2" h="57"/>
 		</spawn>
 		<!-- Calydon Mystic -->
@@ -130,19 +130,19 @@
 		</spawn>
 		<!-- IDShip_SensoryArea_Entrance_02 -->
 		<spawn npc_id="206100">
-			<spot x="409.454" y="509.677" z="889.155"/>
+			<spot x="409.454" y="509.677" z="885.7603"/>
 		</spawn>
 		<!-- IDShip_SensoryArea_Q3211 -->
 		<spawn npc_id="206098">
-			<spot x="384.996" y="524.758" z="1074.17" h="60"/>
+			<spot x="384.996" y="524.758" z="1072.1211" h="60"/>
 		</spawn>
 		<!-- IDShulackShip_SensoryArea_Q3212A -->
 		<spawn npc_id="206093">
-			<spot x="444.754" y="459.265" z="889.155" h="60"/>
+			<spot x="444.754" y="459.265" z="887.7061" h="60"/>
 		</spawn>
 		<!-- IDShulackShip_SensoryArea_Q3212B -->
 		<spawn npc_id="206094">
-			<spot x="481.527" y="459.039" z="889.155" h="60"/>
+			<spot x="481.527" y="459.039" z="887.7061" h="60"/>
 		</spawn>
 		<!-- Kaneron Agent -->
 		<spawn npc_id="215041">
@@ -164,7 +164,7 @@
 			<spot x="482.939" y="557.22" z="886.018" h="75"/>
 			<spot x="485.06" y="554.175" z="886.018" h="60"/>
 			<spot x="490.333" y="462.764" z="1033.31"/>
-			<spot x="490.979" y="554.187" z="1033.32"/>
+			<spot x="490.979" y="554.187" z="1033.2019"/>
 			<spot x="496.036" y="462.7" z="1033.32"/>
 			<spot x="532.87" y="547.379" z="1021.83"/>
 			<spot x="534.631" y="472.223" z="1021.82" h="55"/>
@@ -248,7 +248,7 @@
 		</spawn>
 		<!-- Old Book -->
 		<spawn npc_id="730195">
-			<spot x="696.922" y="506.838" z="939.85" h="15"/>
+			<spot x="696.922" y="506.838" z="939.6072" h="15"/>
 		</spawn>
 		<!-- Parten -->
 		<spawn npc_id="798336">
@@ -279,7 +279,7 @@
 		</spawn>
 		<!-- Rabinerk -->
 		<spawn npc_id="798331">
-			<spot x="705.18" y="466.3" z="1016" h="90"/>
+			<spot x="705.18" y="466.3" z="1015.1851" h="90"/>
 		</spawn>
 		<!-- Shining Box -->
 		<spawn npc_id="700509">
@@ -355,51 +355,51 @@
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281109">
-			<spot x="688.168" y="482.262" z="868"/>
+			<spot x="688.168" y="482.262" z="867.7981"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281108">
-			<spot x="704.338" y="486.975" z="868"/>
+			<spot x="704.338" y="486.975" z="867.7981"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281111">
-			<spot x="661.379" y="509.586" z="868"/>
+			<spot x="661.379" y="509.586" z="867.7981"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281110">
-			<spot x="671.043" y="488.819" z="868"/>
+			<spot x="671.043" y="488.819" z="867.7979"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281113">
-			<spot x="688.363" y="536.82" z="868"/>
+			<spot x="688.363" y="536.82" z="867.7979"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281112">
-			<spot x="669.51" y="528.695" z="868"/>
+			<spot x="669.51" y="528.695" z="867.7976"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281114">
-			<spot x="707.265" y="529.433" z="868"/>
+			<spot x="707.265" y="529.433" z="867.7979"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281323">
-			<spot x="701.688" y="508.989" z="868"/>
+			<spot x="701.688" y="508.989" z="867.637"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281322">
-			<spot x="716.048" y="507.126" z="868"/>
+			<spot x="716.048" y="507.126" z="867.7979"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281326">
-			<spot x="689.137" y="522.365" z="868"/>
+			<spot x="689.137" y="522.365" z="867.6382"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281325">
-			<spot x="675.688" y="509.442" z="868"/>
+			<spot x="675.688" y="509.442" z="867.637"/>
 		</spawn>
 		<!-- Steam Effusion Nozzle -->
 		<spawn npc_id="281324">
-			<spot x="689.335" y="495.924" z="868"/>
+			<spot x="689.335" y="495.924" z="867.6372"/>
 		</spawn>
 		<!-- Steel Rake Dark Mage -->
 		<spawn npc_id="214999">

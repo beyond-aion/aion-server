@@ -35,6 +35,10 @@ public class AggroList {
 	 * Only add damage from enemies. (Verify this includes summons, traps, pets, and excludes fall damage.)
 	 */
 	public void addDamage(Creature attacker, int damage, boolean notifyAttack, HopType hopType) {
+		addDamage(attacker, damage, notifyAttack, hopType, false);
+	}
+
+	public void addDamage(Creature attacker, int damage, boolean notifyAttack, HopType hopType, boolean fromSkill) {
 		if (!isAware(attacker))
 			return;
 		// If the incoming damage is higher than the rest life it will decreased to the rest life
@@ -44,9 +48,9 @@ public class AggroList {
 			startHateReductionTask();
 		}
 		int hate = 0;
-		if (notifyAttack && hopType == HopType.DAMAGE && damage > 0) {
-			//damage caused by auto attacks and skills with HopType.DAMAGE is multiplied by 10 and added as hate on retail
-			hate = StatFunctions.calculateHate(attacker, damage * 10);
+		if (hopType == HopType.DAMAGE && damage > 0 && (notifyAttack || fromSkill)) {
+			// damage caused by auto attacks and skills with HopType.DAMAGE is multiplied by 10 (+2 for skill hits) and added as hate
+			hate = StatFunctions.calculateHate(attacker, fromSkill ? damage * 10 + 2 : damage * 10);
 		}
 		addDamageAndHate(attacker, damage, hate);
 	}

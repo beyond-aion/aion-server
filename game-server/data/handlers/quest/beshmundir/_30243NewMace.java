@@ -72,7 +72,8 @@ public class _30243NewMace extends AbstractQuestHandler {
 				case 281419:
 				case 215795:
 					if (QuestService.collectItemCheck(env, true)) {
-						return giveQuestItem(env, 182209641, 1);
+						giveQuestItem(env, 182209641, 1);
+						return true;
 					}
 			}
 		}

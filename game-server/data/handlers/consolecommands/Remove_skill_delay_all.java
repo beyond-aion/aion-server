@@ -2,6 +2,8 @@ package consolecommands;
 
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_LAUNCHER_ARGS;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.chathandlers.ConsoleCommand;
 
 import admincommands.RemoveCd;
@@ -12,9 +14,9 @@ import admincommands.RemoveCd;
 public class Remove_skill_delay_all extends ConsoleCommand {
 
 	public Remove_skill_delay_all() {
-		super("remove_skill_delay_all", "Enables/disables your skill cooldowns.", """
-			1 - Enables your skill and item cooldowns.
-			0 - Removes and disables your skill cooldowns.
+		super("remove_skill_delay_all", "Toggles skill and bind point teleport cooldowns.", """
+			1 - Enables skill, item and bind point teleport cooldowns.
+			0 - Clears and disables skill and bind point teleport cooldowns.
 			""");
 	}
 
@@ -26,14 +28,19 @@ public class Remove_skill_delay_all extends ConsoleCommand {
 		}
 		if (params[0].equals("1")) {
 			player.unsetCustomState(CustomPlayerState.NO_SKILL_COOLDOWN_MODE);
-			sendInfo(player, "Cooldown times of all skills have been recovered.");
+			sendInfo(player, "Skill and bind point teleport cooldowns have been enabled.");
 			// ideally, the itemcooltime command should handle it but the 'On' GM panel button only sends this command
 			player.unsetCustomState(CustomPlayerState.NO_ITEM_COOLDOWN_MODE);
 			sendInfo(player, "Cooldown times of all items have been recovered.");
-		} else if (params[0].equals("0")) {
-			RemoveCd.removeSkillCooldowns(player);
+		} else {
 			player.setCustomState(CustomPlayerState.NO_SKILL_COOLDOWN_MODE);
-			sendInfo(player, "Cooldown times of all skills have been disabled.");
+			if (player.getHotspot().hasCooldown() || player.getSkillCoolDowns() != null && !player.getSkillCoolDowns().isEmpty()) {
+				// The GM panel hides cooldowns before sending this command, so temporarily show them for the reset packets.
+				PacketSendUtility.sendPacket(player, SM_LAUNCHER_ARGS.cvars("g_ignoreUICoolTime=0"));
+				RemoveCd.removeSkillAndHotspotCooldowns(player);
+				PacketSendUtility.sendPacket(player, SM_LAUNCHER_ARGS.cvars("g_ignoreUICoolTime=1"));
+			}
+			sendInfo(player, "Skill and bind point teleport cooldowns have been disabled.");
 		}
 	}
 }

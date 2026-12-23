@@ -85,7 +85,7 @@ public class NettyServer {
 		};
 	}
 
-	public <T extends NettyConnection<?>> Stream<T> findConnections(Class<T> type) {
+	public <T extends NettyConnection<?, ?>> Stream<T> findConnections(Class<T> type) {
 		return channels.stream().map(NettyPipeline::getConnection).filter(type::isInstance).map(type::cast);
 	}
 
@@ -105,7 +105,7 @@ public class NettyServer {
 	public void shutdown() {
 		if (!channels.close(ServerChannel.class::isInstance).awaitUninterruptibly(3000))
 			log.warn("The listening sockets didn't close within 3 seconds");
-		findConnections(NettyConnection.class).forEach(NettyConnection::close);
+		findConnections(NettyConnection.class).forEach(NettyConnection<?, ?>::close);
 		long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
 		for (Channel channel : channels)
 			channel.closeFuture().awaitUninterruptibly(Math.max(0, TimeUnit.NANOSECONDS.toMillis(deadlineNanos - System.nanoTime())));

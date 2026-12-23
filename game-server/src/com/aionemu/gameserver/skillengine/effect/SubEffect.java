@@ -21,9 +21,6 @@ public class SubEffect {
 	@XmlAttribute(name = "addeffect")
 	private boolean addEffect = false;
 
-	/**
-	 * @return the skillId
-	 */
 	public int getSkillId() {
 		return skillId;
 	}
@@ -32,9 +29,6 @@ public class SubEffect {
 		return chance + chanceDelta * skillLevel;
 	}
 
-	/**
-	 * @return the addEffect
-	 */
 	public boolean isAddEffect() {
 		return addEffect;
 	}

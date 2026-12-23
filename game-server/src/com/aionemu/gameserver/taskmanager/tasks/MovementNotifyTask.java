@@ -53,9 +53,4 @@ public class MovementNotifyTask extends AbstractFIFOPeriodicTaskManager<Creature
 			log.error("Could not notify {} about movement of {}", npc, creature, ex);
 		}
 	}
-
-	@Override
-	protected String getCalledMethodName() {
-		return "notifyOnMove()";
-	}
 }

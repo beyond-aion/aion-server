@@ -69,10 +69,8 @@ public class _2646TheInscrutableStranger extends AbstractQuestHandler {
 						return false;
 					case SETPRO1:
 						if (var == 0) {
-							if (!giveQuestItem(env, 182204515, 1))
-								return true;
-							if (!giveQuestItem(env, 182204516, 1))
-								return true;
+							giveQuestItem(env, 182204515, 1);
+							giveQuestItem(env, 182204516, 1);
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

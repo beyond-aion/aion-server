@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.configs.main;
 
+import java.util.List;
 import java.util.Set;
 
 import org.quartz.CronExpression;
@@ -11,7 +12,7 @@ public class CustomConfig {
 	/**
 	 * Enables challenge tasks
 	 */
-	@Property(key = "gameserver.challenge.tasks.enabled", defaultValue = "false")
+	@Property(key = "gameserver.challenge.tasks.enabled", defaultValue = "true")
 	public static boolean CHALLENGE_TASKS_ENABLED;
 
 	/**
@@ -250,7 +251,7 @@ public class CustomConfig {
 	public static boolean IGNORE_POTIONS_AT_FULL_HEALTH;
 
 	/**
-	 * Cancel a running item use when the player selects another target, as the retail server does
+	 * Cancels item use (including mounting), gathering, crafting, and bind point teleport casts on target change (retail behavior).
 	 */
 	@Property(key = "gameserver.items.cancel_use_on_target_change", defaultValue = "true")
 	public static boolean CANCEL_ITEM_USE_ON_TARGET_CHANGE;
@@ -301,4 +302,11 @@ public class CustomConfig {
 	 */
 	@Property(key = "gameserver.pet.keep_on_death", defaultValue = "false")
 	public static boolean KEEP_PET_ON_DEATH;
+
+	/**
+	 * Client cvars sent to all accounts on login (comma-separated, e.g. g_auto_disconnect=0, g_teleportUIDelay=5000)<br>
+	 * Note: The console can be enabled from admin.properties
+	 */
+	@Property(key = "gameserver.client.cvars", defaultValue = "")
+	public static List<String> CLIENT_CVARS;
 }

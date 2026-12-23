@@ -58,10 +58,6 @@ public class WalkerTemplate {
 		this.routeId = routeId;
 	}
 
-	/**
-	 * @param u
-	 * @param parent
-	 */
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		if (loopType == LoopType.WALK_BACK) { // add steps in backward order, so npcs turn and walk the same way back
 			for (int i = routeStepList.size() - 2; i > 0; i--) { // skip first and last step

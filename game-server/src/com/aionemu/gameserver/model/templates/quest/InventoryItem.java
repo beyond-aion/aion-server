@@ -18,11 +18,6 @@ public class InventoryItem {
 	@XmlAttribute
 	private Integer count;
 
-	/**
-	 * Gets the value of the itemId property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public Integer getItemId() {
 		return itemId;
 	}

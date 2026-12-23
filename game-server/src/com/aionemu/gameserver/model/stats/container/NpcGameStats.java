@@ -4,7 +4,7 @@ import java.util.Set;
 
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.AILogger;
-import com.aionemu.gameserver.ai.AISubState;
+import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
@@ -63,16 +63,18 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 		Stat2 newSpeedStat;
 		if (owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
 			float speed;
-			if (owner.getWalkerGroup() != null)
-				speed = getStatsTemplate().getGroupRunSpeedFight();
-			else
+			if (owner.getWalkerGroup() != null && !owner.getAi().isInState(AIState.FIGHT)) {
+				float groupSpeed = owner.getWalkerGroup().getGroupSpeed(true);
+				speed = groupSpeed > 0 ? groupSpeed : getStatsTemplate().getGroupRunSpeedFight();
+			} else
 				speed = getStatsTemplate().getRunSpeedFight();
 			newSpeedStat = getStat(StatEnum.SPEED, Math.round(speed * 1000));
 		} else if (owner.isInState(CreatureState.WALK_MODE)) {
 			float speed;
-			if (owner.getWalkerGroup() != null && owner.getAi().getSubState() == AISubState.WALK_PATH)
-				speed = getStatsTemplate().getGroupWalkSpeed();
-			else
+			if (owner.getWalkerGroup() != null && !owner.getAi().isInState(AIState.FIGHT)) {
+				float groupSpeed = owner.getWalkerGroup().getGroupSpeed(false);
+				speed = groupSpeed > 0 ? groupSpeed : getStatsTemplate().getGroupWalkSpeed();
+			} else
 				speed = getStatsTemplate().getWalkSpeed();
 			newSpeedStat = getStat(StatEnum.SPEED, Math.round(speed * 1000));
 		} else {
@@ -202,10 +204,6 @@ public class NpcGameStats extends CreatureGameStats<Npc> {
 		return nextGeoZUpdate;
 	}
 
-	/**
-	 * @param nextGeoZUpdate
-	 *          the nextGeoZUpdate to set
-	 */
 	public void setNextGeoZUpdate(long nextGeoZUpdate) {
 		this.nextGeoZUpdate = nextGeoZUpdate;
 	}

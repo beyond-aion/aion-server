@@ -2,26 +2,19 @@ package com.aionemu.chatserver.network.aion.clientpackets;
 
 import java.nio.charset.StandardCharsets;
 
-import com.aionemu.chatserver.network.aion.AbstractClientPacket;
-import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionClientPacket;
 import com.aionemu.chatserver.service.ChatService;
-
-import io.netty.buffer.ByteBuf;
 
 /**
  * @author ATracer
  */
-public class CM_PLAYER_AUTH extends AbstractClientPacket {
+public class CM_PLAYER_AUTH extends AionClientPacket {
 
 	private int msgIndex;
 	private int playerId;
 	private byte[] token;
 	private byte[] identifier;
 	private String accountName;
-
-	public CM_PLAYER_AUTH(ByteBuf buf, AionConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
 
 	@Override
 	protected void readImpl() {

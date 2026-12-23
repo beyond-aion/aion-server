@@ -15,6 +15,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TribeClass;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.items.NpcEquippedGear;
 import com.aionemu.gameserver.model.skill.NpcSkillEntry;
 import com.aionemu.gameserver.model.skill.NpcSkillList;
@@ -28,6 +29,7 @@ import com.aionemu.gameserver.model.templates.npcskill.QueuedNpcSkillTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CUSTOM_SETTINGS;
 import com.aionemu.gameserver.services.TribeRelationService;
+import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.skillengine.effect.SummonOwner;
 import com.aionemu.gameserver.spawnengine.WalkerGroup;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -51,14 +53,25 @@ public class Npc extends Creature {
 	private CreatureType overriddenType = null;
 	private NpcEquippedGear overriddenEquipment;
 	private SummonOwner summonOwner = null;
+	private int waypointMotion;
 
 	public Npc(NpcController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate) {
 		Objects.requireNonNull(objectTemplate);
-		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()), true);
+		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()));
 		controller.setOwner(this);
 		moveController = new NpcMoveController(this);
 		skillList = DataManager.NPC_SKILL_DATA.getOrCreateNpcSkillList(getNpcId());
 		setupStatContainers();
+	}
+
+	@Override
+	public boolean isAutoReleaseObjectId() {
+		return true;
+	}
+
+	@Override
+	public AbnormalState getCantAttackState() {
+		return AbnormalState.NPC_CANT_ATTACK_STATE;
 	}
 
 	@Override
@@ -396,5 +409,27 @@ public class Npc extends Creature {
 
 	public SummonOwner getSummonOwner() {
 		return summonOwner;
+	}
+
+	public boolean canRotate() {
+		if (hasStatic()) // static map objects never rotate visually on the client
+			return false;
+		return switch (getObjectTemplate().getRotation()) {
+			case ALWAYS -> true;
+			case COMBAT_ONLY -> isInState(CreatureState.WEAPON_EQUIPPED);
+			case NEVER -> false;
+		};
+	}
+
+	public boolean canBroadcastTargetChange() {
+		return getObjectTemplate().getRotation() != NpcRotation.COMBAT_ONLY || isInState(CreatureState.WEAPON_EQUIPPED);
+	}
+
+	public int getWaypointMotion() {
+		return waypointMotion;
+	}
+
+	public void setWaypointMotion(int waypointMotion) {
+		this.waypointMotion = waypointMotion;
 	}
 }

@@ -61,9 +61,39 @@ public class IdgelDomeInstance extends BasicPvpInstance {
 		updateProgress(InstanceProgressionType.START_PROGRESS);
 		instance.forEachDoor(door -> door.setOpen(true));
 		tasks.add(ThreadPoolManager.getInstance().schedule(() -> spawn(287249, 264.4382f, 258.58527f, 88.452042f, (byte) 31), 600000));
-		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), 1200000));
+		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), getBattleDuration()));
 		spawnChest();
 		spawnChest();
+	}
+
+	@Override
+	protected int getBattleDuration() {
+		return 1200000; // retail videos show 20 min, the client data says 30 min
+	}
+
+	@Override
+	protected int getKillScore() {
+		return 100;
+	}
+
+	@Override
+	protected int getScoreModStartTime() {
+		return 300000;
+	}
+
+	@Override
+	protected int getTrailingKillScore() {
+		return 300;
+	}
+
+	@Override
+	protected int getLeadingKillScore() {
+		return 100;
+	}
+
+	@Override
+	protected int getScoreLimitGap() {
+		return 30000;
 	}
 
 	@Override

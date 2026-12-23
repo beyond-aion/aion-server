@@ -23,7 +23,6 @@ public final class ServerTime {
 	}
 
 	/**
-	 * @param localDateTime
 	 * @return The server time at the given date
 	 */
 	public static ZonedDateTime of(LocalDateTime localDateTime) {
@@ -31,7 +30,6 @@ public final class ServerTime {
 	}
 
 	/**
-	 * @param date
 	 * @return The server time at the given (UTC) date
 	 */
 	public static ZonedDateTime atDate(Date date) {
@@ -57,7 +55,6 @@ public final class ServerTime {
 	}
 
 	/**
-	 * @param text
 	 * @return The server time from the parsed {@link ZonedDateTime}
 	 * @see ZonedDateTime#parse(CharSequence)
 	 */
@@ -66,7 +63,6 @@ public final class ServerTime {
 	}
 
 	/**
-	 * @param text
 	 * @return The server time from the parsed {@link LocalDateTime}
 	 * @see LocalDateTime#parse(CharSequence)
 	 */

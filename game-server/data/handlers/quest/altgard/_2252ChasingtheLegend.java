@@ -63,7 +63,8 @@ public class _2252ChasingtheLegend extends AbstractQuestHandler {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
 						if (var == 0) {
-							if (giveQuestItem(env, questActionItemId, 1)) { // Player hasn't action item; dialogue for a new chance
+							if (player.getInventory().getItemCountByItemId(questActionItemId) == 0) { // Player hasn't action item; dialogue for a new chance
+								giveQuestItem(env, questActionItemId, 1);
 								qs.setQuestVarById(0, 0);
 								return sendQuestDialog(env, 1693);
 							} else { // Dialogue for encouragement

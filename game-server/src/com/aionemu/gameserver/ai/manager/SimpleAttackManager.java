@@ -55,7 +55,7 @@ public class SimpleAttackManager {
 	}
 
 	protected static void attackAction(final NpcAI npcAI) {
-		if (!npcAI.isInState(AIState.FIGHT)) {
+		if (!npcAI.isInState(AIState.FIGHT) || !npcAI.getOwner().isSpawned()) {
 			return;
 		}
 		if (npcAI.isLogging()) {
@@ -82,7 +82,8 @@ public class SimpleAttackManager {
 			}
 		} else {
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {
-				npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
+				if (npc.canRotate())
+					npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
 				npc.getController().attackTarget(target, 0, true);
 			}
 			npcAI.onGeneralEvent(AIEventType.ATTACK_COMPLETE);

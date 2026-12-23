@@ -72,7 +72,8 @@ public class _30342ImprovedDagger extends AbstractQuestHandler {
 				case 281419:
 				case 215795:
 					if (QuestService.collectItemCheck(env, true)) {
-						return giveQuestItem(env, 182209740, 1);
+						giveQuestItem(env, 182209740, 1);
+						return true;
 					}
 			}
 		}

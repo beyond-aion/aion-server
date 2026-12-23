@@ -3,6 +3,7 @@ package com.aionemu.gameserver.services.transfers;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import org.slf4j.Logger;
 
@@ -50,12 +51,12 @@ import io.netty.buffer.ByteBuf;
  */
 public class CMT_CHARACTER_INFORMATION extends BaseClientPacket<AionConnection> {
 
-	protected CMT_CHARACTER_INFORMATION(ByteBuf byteBuffer) {
-		super(0, byteBuffer, null);
+	static {
+		register(0, CMT_CHARACTER_INFORMATION.class, Set.of());
 	}
 
-	@Override
-	public void run() {
+	protected CMT_CHARACTER_INFORMATION(ByteBuf byteBuffer) {
+		buf = byteBuffer;
 	}
 
 	@Override

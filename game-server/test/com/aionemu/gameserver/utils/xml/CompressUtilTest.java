@@ -38,6 +38,12 @@ class CompressUtilTest {
 	}
 
 	@Test
+	void measuresAnEmptyStream() {
+		byte[] compressed = CompressUtil.compress(new byte[0]);
+		assertEquals(compressed.length, CompressUtil.zlibStreamLength(compressed, 0));
+	}
+
+	@Test
 	void rejectsAWrongSize() {
 		byte[] compressed = CompressUtil.compress(SCRIPT);
 		assertEquals(-1, CompressUtil.zlibStreamLength(compressed, SCRIPT.length + 2));

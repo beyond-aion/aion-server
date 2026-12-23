@@ -21,6 +21,6 @@ public class PffConfig {
 	 * @return The allowed delay in milliseconds in which two packets of the given type may be sent from one client.
 	 */
 	public static int getAllowedMillisBetweenPackets(AionClientPacket packet) {
-		return THRESHOLD_MILLIS_BY_PACKET_OPCODE.getOrDefault(packet.getOpCode(), 0);
+		return THRESHOLD_MILLIS_BY_PACKET_OPCODE.getOrDefault(packet.getOpcode(), 0);
 	}
 }

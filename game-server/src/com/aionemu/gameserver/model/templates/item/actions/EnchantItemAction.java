@@ -151,7 +151,6 @@ public class EnchantItemAction extends AbstractItemAction {
 	/**
 	 * Rolls the enchant. Supplements are consumed here and only raise the chance if the player still has enough of them.
 	 *
-	 * @param player
 	 * @param parentItem
 	 *          the enchantment-/manastone to insert
 	 * @param targetItem

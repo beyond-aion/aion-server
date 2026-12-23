@@ -1,11 +1,8 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.services.NameRestrictionService;
@@ -23,19 +20,10 @@ import com.aionemu.gameserver.utils.stats.AbyssRankEnum;
  */
 public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
-	/**
-	 * Chat type
-	 */
+	public static final int MAX_MESSAGE_LENGTH = 255;
+
 	private ChatType type;
-
-	/**
-	 * Chat message
-	 */
 	private String message;
-
-	public CM_CHAT_MESSAGE_PUBLIC(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -46,6 +34,11 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		final Player player = getConnection().getActivePlayer();
+
+		if (message.length() > MAX_MESSAGE_LENGTH) {
+			AuditLogger.log(player, "sent chat message with " + message.length() + " chars (the client only allows " + MAX_MESSAGE_LENGTH + ")");
+			return;
+		}
 
 		if (message.chars().anyMatch(ChatUtil::isInvalidCharacter)) {
 			AuditLogger.log(player, "sent chat message containing control characters: " + message);
@@ -116,8 +109,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all players that are not in blocklist (except GMs)
-	 *
-	 * @param player
 	 */
 	private void broadcastToPlayers(final Player player) {
 		PacketSendUtility.broadcastPacket(player, new SM_MESSAGE(player, message, type), true,
@@ -126,8 +117,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all group members.
-	 *
-	 * @param player
 	 */
 	private void broadcastToGroupMembers(final Player player) {
 		player.getCurrentGroup().sendPackets(new SM_MESSAGE(player, message, type));
@@ -135,8 +124,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all alliance members
-	 *
-	 * @param player
 	 */
 	private void broadcastToAllianceMembers(final Player player) {
 		player.getPlayerAlliance().sendPackets(new SM_MESSAGE(player, message, type));
@@ -144,8 +131,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all league members
-	 *
-	 * @param player
 	 */
 	private void broadcastToLeagueMembers(final Player player) {
 		player.getPlayerAlliance().getLeague().sendPackets(new SM_MESSAGE(player, message, type));
@@ -153,8 +138,6 @@ public class CM_CHAT_MESSAGE_PUBLIC extends AionClientPacket {
 
 	/**
 	 * Sends message to all legion members
-	 *
-	 * @param player
 	 */
 	private void broadcastToLegionMembers(final Player player) {
 		PacketSendUtility.broadcastToLegion(player.getLegion(), new SM_MESSAGE(player, message, type));

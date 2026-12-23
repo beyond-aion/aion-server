@@ -97,6 +97,9 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute
 	private boolean floatcorpse;
 
+	@XmlAttribute(name = "rotation")
+	private NpcRotation rotation = NpcRotation.ALWAYS;
+
 	@XmlElement(name = "bound_radius")
 	private BoundRadius boundRadius;
 
@@ -262,7 +265,6 @@ public class NpcTemplate extends CreatureTemplate {
 	}
 
 	/**
-	 * @param action
 	 * @return True if the npc supports this function/action.
 	 */
 	public boolean supportsAction(int dialogActionId) {
@@ -293,9 +295,6 @@ public class NpcTemplate extends CreatureTemplate {
 		return talkInfo != null;
 	}
 
-	/**
-	 * @return the hasDialog
-	 */
 	public boolean isDialogNpc() {
 		return talkInfo != null && talkInfo.isDialogNpc();
 	}
@@ -308,11 +307,12 @@ public class NpcTemplate extends CreatureTemplate {
 		return massiveLoot;
 	}
 
-	/**
-	 * @return the floatcorpse
-	 */
 	public boolean isFloatCorpse() {
 		return floatcorpse;
+	}
+
+	public NpcRotation getRotation() {
+		return rotation;
 	}
 
 	public GroupDropType getGroupDrop() {

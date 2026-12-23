@@ -181,7 +181,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to add to this vector.
-	 * @return this
 	 */
 	public Vector3f addLocal(Vector3f vec) {
 		x += vec.x;
@@ -217,7 +216,6 @@ public final class Vector3f implements Cloneable {
 	 *          value to add to y
 	 * @param addZ
 	 *          value to add to z
-	 * @return this
 	 */
 	public Vector3f addLocal(float addX, float addY, float addZ) {
 		x += addX;
@@ -356,9 +354,11 @@ public final class Vector3f implements Cloneable {
 	}
 
 	public Vector3f project(Vector3f other) {
-		float n = this.dot(other); // A . B
 		float d = other.lengthSquared(); // |B|^2
-		return new Vector3f(other).normalizeLocal().multLocal(n / d);
+		if (d == 0f)
+			return new Vector3f(0, 0, 0);
+		float n = dot(other); // A . B
+		return new Vector3f(other).multLocal(n / d);
 	}
 
 	/**
@@ -367,7 +367,7 @@ public final class Vector3f implements Cloneable {
 	 * @return the length or magnitude of the vector.
 	 */
 	public float length() {
-		return FastMath.sqrt(lengthSquared());
+		return (float) Math.sqrt(lengthSquared());
 	}
 
 	/**
@@ -404,7 +404,7 @@ public final class Vector3f implements Cloneable {
 	 * @return the distance between the two vectors.
 	 */
 	public float distance(Vector3f v) {
-		return FastMath.sqrt(distanceSquared(v));
+		return (float) Math.sqrt(distanceSquared(v));
 	}
 
 	/**
@@ -427,7 +427,6 @@ public final class Vector3f implements Cloneable {
 	 *          the scalar to multiply this vector by.
 	 * @param product
 	 *          the product to store the result in.
-	 * @return product
 	 */
 	public Vector3f mult(float scalar, Vector3f product) {
 		if (null == product) {
@@ -446,7 +445,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param scalar
 	 *          the value to multiply this vector by.
-	 * @return this
 	 */
 	public Vector3f multLocal(float scalar) {
 		x *= scalar;
@@ -462,7 +460,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to mult to this vector.
-	 * @return this
 	 */
 	public Vector3f multLocal(Vector3f vec) {
 		x *= vec.x;
@@ -475,11 +472,6 @@ public final class Vector3f implements Cloneable {
 	 * <code>multLocal</code> multiplies this vector by 3 scalars
 	 * internally, and returns a handle to this vector for easy chaining of
 	 * calls.
-	 *
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @return this
 	 */
 	public Vector3f multLocal(float x, float y, float z) {
 		this.x *= x;
@@ -495,7 +487,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to mult to this vector.
-	 * @return this
 	 */
 	public Vector3f mult(Vector3f vec) {
 		return mult(vec, null);
@@ -510,7 +501,6 @@ public final class Vector3f implements Cloneable {
 	 *          the vector to mult to this vector.
 	 * @param store
 	 *          result vector (null to create a new vector)
-	 * @return this
 	 */
 	public Vector3f mult(Vector3f vec, Vector3f store) {
 		if (store == null)
@@ -538,7 +528,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param scalar
 	 *          the value to divides this vector by.
-	 * @return this
 	 */
 	public Vector3f divideLocal(float scalar) {
 		scalar = 1f / scalar;
@@ -567,7 +556,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param scalar
 	 *          the value to divides this vector by.
-	 * @return this
 	 */
 	public Vector3f divideLocal(Vector3f scalar) {
 		x /= scalar.x;
@@ -618,7 +606,6 @@ public final class Vector3f implements Cloneable {
 	 *
 	 * @param vec
 	 *          the vector to subtract
-	 * @return this
 	 */
 	public Vector3f subtractLocal(Vector3f vec) {
 		x -= vec.x;
@@ -634,7 +621,6 @@ public final class Vector3f implements Cloneable {
 	 *          the vector to subtract from this
 	 * @param result
 	 *          the vector to store the result in
-	 * @return result
 	 */
 	public Vector3f subtract(Vector3f vec, Vector3f result) {
 		if (result == null) {
@@ -673,7 +659,6 @@ public final class Vector3f implements Cloneable {
 	 *          the y value to subtract.
 	 * @param subtractZ
 	 *          the z value to subtract.
-	 * @return this
 	 */
 	public Vector3f subtractLocal(float subtractX, float subtractY, float subtractZ) {
 		x -= subtractX;
@@ -696,7 +681,7 @@ public final class Vector3f implements Cloneable {
 		// return divide(1);
 		float length = x * x + y * y + z * z;
 		if (length != 1f && length != 0f) {
-			length = 1.0f / FastMath.sqrt(length);
+			length = 1.0f / (float) Math.sqrt(length);
 			return new Vector3f(x * length, y * length, z * length);
 		}
 		return clone();
@@ -714,7 +699,7 @@ public final class Vector3f implements Cloneable {
 		// is commonly used.
 		float length = x * x + y * y + z * z;
 		if (length != 1f && length != 0f) {
-			length = 1.0f / FastMath.sqrt(length);
+			length = 1.0f / (float) Math.sqrt(length);
 			x *= length;
 			y *= length;
 			z *= length;
@@ -726,8 +711,6 @@ public final class Vector3f implements Cloneable {
 	 * <code>maxLocal</code> computes the maximum value for each
 	 * component in this and <code>other</code> vector. The result is stored
 	 * in this vector.
-	 * 
-	 * @param other
 	 */
 	public void maxLocal(Vector3f other) {
 		x = other.x > x ? other.x : x;
@@ -739,8 +722,6 @@ public final class Vector3f implements Cloneable {
 	 * <code>minLocal</code> computes the minimum value for each
 	 * component in this and <code>other</code> vector. The result is stored
 	 * in this vector.
-	 * 
-	 * @param other
 	 */
 	public void minLocal(Vector3f other) {
 		x = other.x < x ? other.x : x;
@@ -766,8 +747,7 @@ public final class Vector3f implements Cloneable {
 	 */
 	public float angleBetween(Vector3f otherVector) {
 		float dotProduct = dot(otherVector);
-		float angle = FastMath.acos(dotProduct);
-		return angle;
+		return (float) Math.acos(Math.clamp(dotProduct, -1f, 1f));
 	}
 
 	/**
@@ -832,9 +812,9 @@ public final class Vector3f implements Cloneable {
 	public static void generateComplementBasis(Vector3f u, Vector3f v, Vector3f w) {
 		float fInvLength;
 
-		if (FastMath.abs(w.x) >= FastMath.abs(w.y)) {
+		if (Math.abs(w.x) >= Math.abs(w.y)) {
 			// w.x or w.z is the largest magnitude component, swap them
-			fInvLength = FastMath.invSqrt(w.x * w.x + w.z * w.z);
+			fInvLength = (float) (1.0 / Math.sqrt(w.x * w.x + w.z * w.z));
 			u.x = -w.z * fInvLength;
 			u.y = 0.0f;
 			u.z = +w.x * fInvLength;
@@ -843,7 +823,7 @@ public final class Vector3f implements Cloneable {
 			v.z = -w.y * u.x;
 		} else {
 			// w.y or w.z is the largest magnitude component, swap them
-			fInvLength = FastMath.invSqrt(w.y * w.y + w.z * w.z);
+			fInvLength = (float) (1.0 / Math.sqrt(w.y * w.y + w.z * w.z));
 			u.x = 0.0f;
 			u.y = +w.z * fInvLength;
 			u.z = -w.y * fInvLength;
@@ -964,7 +944,6 @@ public final class Vector3f implements Cloneable {
 	}
 
 	/**
-	 * @param index
 	 * @return x value if index == 0, y value if index == 1 or z value if index ==
 	 *         2
 	 * @throws IllegalArgumentException

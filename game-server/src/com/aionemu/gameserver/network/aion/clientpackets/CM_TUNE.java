@@ -1,12 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.item.actions.TuningAction;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.item.ItemActionService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
@@ -16,10 +13,6 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class CM_TUNE extends AionClientPacket {
 
 	private int itemObjectId, tuningScrollObjectId;
-
-	public CM_TUNE(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {
@@ -33,6 +26,7 @@ public class CM_TUNE extends AionClientPacket {
 		if (player == null)
 			return;
 
+		player.getHotspot().cancel();
 		Item item = player.getInventory().getItemByObjId(itemObjectId);
 		if (item == null)
 			return;

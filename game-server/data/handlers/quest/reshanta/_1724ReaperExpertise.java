@@ -40,13 +40,7 @@ public class _1724ReaperExpertise extends AbstractQuestHandler {
 			if (qs == null) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (env.getDialogActionId() == QUEST_REFUSE_1) {
-					if (giveQuestItem(env, 182203131, 1))
-						return sendQuestStartDialog(env);
-					else
-						return true;
-				} else
-					return sendQuestStartDialog(env);
+				return sendQuestStartDialog(env, 182203131, 1);
 			}
 		} else if (qs != null && qs.getStatus() == QuestStatus.START) {
 			if (targetId == 278591) {
@@ -62,8 +56,7 @@ public class _1724ReaperExpertise extends AbstractQuestHandler {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1693);
 				else if (env.getDialogActionId() == SETPRO2) {
-					if (!giveQuestItem(env, 182202152, 1))
-						return true;
+					giveQuestItem(env, 182202152, 1);
 					qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);

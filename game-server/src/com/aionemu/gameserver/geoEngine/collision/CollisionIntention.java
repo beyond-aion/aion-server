@@ -2,6 +2,7 @@ package com.aionemu.gameserver.geoEngine.collision;
 
 import java.util.EnumSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * @author Rolandas
@@ -36,28 +37,15 @@ public enum CollisionIntention {
 
 	public static Set<CollisionIntention> getFlagsFromValue(int value) {
 		EnumSet<CollisionIntention> result = EnumSet.noneOf(CollisionIntention.class);
-		for (CollisionIntention m : CollisionIntention.values()) {
-			if ((value & m.getId()) == m.getId()) {
-				if (m == NONE || m == ALL)
-					continue;
+		for (CollisionIntention m : values()) {
+			int mask = m.id & 0xFF;
+			if (Integer.bitCount(mask) == 1 && (value & mask) != 0)
 				result.add(m);
-			}
 		}
 		return result;
 	}
 
 	public static String toString(int value) {
-		String str = "";
-		for (CollisionIntention m : CollisionIntention.values()) {
-			if (m == NONE || m == ALL)
-				continue;
-			if ((value & m.getId()) == m.getId()) {
-				str += m.toString();
-				str += ", ";
-			}
-		}
-		if (str.length() > 0)
-			str = str.substring(0, str.length() - 2);
-		return str;
+		return getFlagsFromValue(value).stream().map(Enum::name).collect(Collectors.joining(", "));
 	}
 }
