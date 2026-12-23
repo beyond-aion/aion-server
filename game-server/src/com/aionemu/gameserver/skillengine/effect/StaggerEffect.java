@@ -8,13 +8,10 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
 import com.aionemu.gameserver.skillengine.model.Effect;
-import com.aionemu.gameserver.skillengine.model.SubEffectType;
 import com.aionemu.gameserver.skillengine.model.SpellStatus;
-import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.skillengine.model.SubEffectType;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -25,32 +22,35 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class StaggerEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.STAGGER;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
+		moveEffectedToTarget(effect, effect.getEffector());
 		effect.addToEffectedController();
 	}
 
 	@Override
 	public void startEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
-		effected.getController().cancelCurrentSkill(effect.getEffector());
 		effected.getEffectController().removeParalyzeEffects();
+		effect.setAbnormal(AbnormalState.STAGGER);
+		effected.getEffectController().setAbnormal(AbnormalState.STAGGER);
+		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getController().onStopMove();
 		}
-		World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading());
-		if (effected instanceof Player)
-			PacketSendUtility.broadcastPacketAndReceive(effected, new SM_FORCED_MOVE(effect.getEffector(), effected.getObjectId(),
-					effect.getTargetX(), effect.getTargetY(), effect.getTargetZ()));
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.STAGGER);
-		effect.setAbnormal(AbnormalState.STAGGER);
 	}
 
 	@Override
 	public void calculate(Effect effect) {
-		if (effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.PULLED)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.STAGGER)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.OPENAERIAL)
-			|| effect.getEffected().getEffectController().isAbnormalSet(AbnormalState.STUMBLE))
+		if (effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.PULLED)
+				|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.STAGGER)
+				|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.OPENAERIAL)
+				|| effect.getEffected().getEffectController().isAbnormalSetOrPending(AbnormalState.STUMBLE)
+				|| effect.getEffected().getEffectController().isForcedMoveLocked())
 			return;
 
 		if (!super.calculate(effect, StatEnum.STAGGER_RESISTANCE, SpellStatus.STAGGER))

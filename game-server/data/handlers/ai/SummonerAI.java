@@ -71,15 +71,18 @@ public class SummonerAI extends AggressiveNpcAI {
 	}
 
 	private void removeAndResetHelperSpawns() {
+		List<VisibleObject> helpers = new ArrayList<>();
 		synchronized (spawnedNpc) {
 			for (Integer object : spawnedNpc) {
 				VisibleObject npc = World.getInstance().findVisibleObject(object);
 				if (npc != null && npc.isSpawned()) {
-					npc.getController().delete();
+					helpers.add(npc);
 				}
 			}
 			spawnedNpc.clear();
 		}
+		// deleted after the lock is released, so no thread waits for a helper NPC while it holds the list lock
+		helpers.forEach(npc -> npc.getController().delete());
 		spawnedPercent = 0;
 	}
 

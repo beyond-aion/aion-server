@@ -24,6 +24,7 @@ import com.aionemu.gameserver.services.cron.CronService;
 import com.aionemu.gameserver.skillengine.model.Effect.ForceType;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.time.ServerTime;
+import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
  * @author Rolandas, Neon
@@ -215,6 +216,7 @@ public class EventService {
 		}
 		if (oldEventTheme != newEventTheme) {
 			eventTheme = newEventTheme;
+			GeoService.getInstance().invalidateBlockedNodes(); // event objects of the navigation are active by theme
 			PacketSendUtility.broadcastToWorld(new SM_VERSION_CHECK(eventTheme)); // update city decoration (logged in players see changes after teleport)
 		}
 	}

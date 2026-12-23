@@ -83,6 +83,13 @@ public class Effect implements StatOwner {
 	private int mpShieldSkillId = 0;
 
 	private boolean addedToController;
+	/** Delay from the application of this effect until its abnormal states start. */
+	private int stateDelayMillis;
+	private boolean stateScheduled;
+	/** True if the forced move of a knockback of this effect was already sent, so it is not sent again at the hit. */
+	private boolean forcedMoveHandled;
+	/** Type byte of the forced move packet, 16 for skill effects, the low 4 bits of the attack number for auto attack procs. */
+	private int forcedMoveType = 16;
 	private final List<Runnable> observerRemoveTasks = new ArrayList<>();
 	private boolean launchSubEffect = true;
 	private Effect subEffect;
@@ -658,6 +665,16 @@ public class Effect implements StatOwner {
 	 * Apply all effect templates
 	 */
 	public void applyEffect() {
+		Creature effected = getEffected();
+		if (effected == null || effected.getAi() == null) {
+			applyEffectNow();
+			return;
+		}
+		// the NPC reacts to the whole effect, damage and sub effects, not to the part applied so far
+		effected.getAi().applyThenReact(this::applyEffectNow);
+	}
+
+	private void applyEffectNow() {
 		synchronized (reservedEffects) {
 			applied = true;
 		}
@@ -834,6 +851,10 @@ public class Effect implements StatOwner {
 		}
 		stopTasks();
 		removeObservers();
+		// an effect that ends before its delayed states are set does not set them any more
+		Creature pendingTarget = getEffected();
+		if (pendingTarget != null)
+			pendingTarget.getEffectController().removePendingEffect(this);
 
 		endEffects();
 
@@ -857,6 +878,11 @@ public class Effect implements StatOwner {
 
 		effected.getAi().onEffectEnd(this);
 		effected.getPosition().getWorldMapInstance().getInstanceHandler().onEndEffect(this);
+	}
+
+	/** True once one end path has claimed this effect, before its abnormal flags are released. */
+	public boolean isEnding() {
+		return hasEnded.get();
 	}
 
 	/**
@@ -918,9 +944,58 @@ public class Effect implements StatOwner {
 	}
 
 	/**
-	 * Try to add this effect to effected controller
+	 * Try to add this effect to effected controller. With a state delay, the effect is added once that delay has passed.
 	 */
 	public void addToEffectedController() {
+		if (addedToController)
+			return;
+		if (stateDelayMillis > 0) {
+			if (!stateScheduled) {
+				stateScheduled = true;
+				Creature effected = getEffected();
+				// registered before the timer starts, so the states count as pending from now on, see EffectController#addPendingEffect
+				if (effected != null)
+					effected.getEffectController().addPendingEffect(this, pendingAbnormals());
+				ThreadPoolManager.getInstance().schedule(this::addAfterStateDelay, stateDelayMillis);
+			}
+			return;
+		}
+		addToEffectedControllerNow();
+	}
+
+	private void addAfterStateDelay() {
+		Creature effected = getEffected();
+		if (effected == null)
+			return;
+		try {
+			// an effect that ended meanwhile must not set its states, they would never be released
+			if (effected.isSpawned() && !isEnding()) {
+				addToEffectedControllerNow();
+				// the AI learns of the state only now, when its abnormal flags are set; a delayed effect that ended meanwhile is not announced
+				if (addedToController && !isEnding() && effected.getAi() != null)
+					effected.getAi().onEffectStateSet(this);
+			}
+		} finally {
+			// removed after the flags are set, so the states are never missing from both the flags and the pending ones; a state that was not set
+			// releases the NPC's held combat decision
+			effected.getEffectController().removePendingEffect(this);
+		}
+	}
+
+	/** The union of the abnormal states that the templates of this effect set when they start. */
+	private int pendingAbnormals() {
+		int states = 0;
+		for (EffectTemplate template : successEffects.values())
+			states |= template.getAbnormalState().getId();
+		return states;
+	}
+
+	/** True if the abnormal states of this effect start after a delay, see {@link #addToEffectedController}. */
+	public boolean hasStateDelay() {
+		return stateDelayMillis > 0;
+	}
+
+	private void addToEffectedControllerNow() {
 		if (!addedToController) {
 			Creature effected = getEffected();
 			if (effected.getLifeStats() != null && !effected.isDead()) {
@@ -928,6 +1003,34 @@ public class Effect implements StatOwner {
 				addedToController = true;
 			}
 		}
+	}
+
+	public void setStateDelayMillis(int stateDelayMillis) {
+		this.stateDelayMillis = stateDelayMillis;
+	}
+
+	public void setForcedMoveHandled(boolean forcedMoveHandled) {
+		this.forcedMoveHandled = forcedMoveHandled;
+	}
+
+	public boolean isForcedMoveHandled() {
+		return forcedMoveHandled;
+	}
+
+	public void setForcedMoveType(int forcedMoveType) {
+		this.forcedMoveType = forcedMoveType;
+	}
+
+	public int getForcedMoveType() {
+		return forcedMoveType;
+	}
+
+	/**
+	 * Calculates the duration now, so that the effect can be started before its hit with the same duration. Toggles are not changed.
+	 */
+	public void fixDuration() {
+		if (duration == null && !isToggle())
+			duration = calculateEffectsDuration();
 	}
 
 	public int getEffectHate() {

@@ -29,7 +29,7 @@ public class CustomInstanceBulkyAI extends AggressiveNoLootNpcAI {
 		if (!(wmi.getInstanceHandler() instanceof RoahCustomInstanceHandler))
 			return super.chooseAttackIntention();
 
-		VisibleObject target = getTarget();
+		VisibleObject target = getOwner().getChaseTarget();
 		if (!isDead() && target != null) {
 			if (!GeoService.getInstance().canSee(getOwner(), target)) {
 				World.getInstance().updatePosition(getOwner(), target.getX(), target.getY(), target.getZ(), (byte) 30);

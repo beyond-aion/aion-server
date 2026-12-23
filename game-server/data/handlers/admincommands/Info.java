@@ -1,7 +1,9 @@
 package admincommands;
 
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.SkillElement;
@@ -120,11 +122,15 @@ public class Info extends AdminCommand {
 			} else if (creature instanceof Npc npc) {
 				sendInfo(admin, "[Template info]\n\tRating: " + npc.getRating() + ", Rank: " + npc.getRank()
 						+ "\n\tTemplateType: " + npc.getNpcTemplateType() + ", AbyssType: " + npc.getAbyssNpcType()
+						+ "\n\tMesh: " + Objects.requireNonNullElse(npc.getObjectTemplate().getMesh(), "-")
+						+ ", AmmoSpeed: " + (npc.getObjectTemplate().getAmmoSpeed() > 0 ? npc.getObjectTemplate().getAmmoSpeed() + " m/s" : "-")
 						+ "\n\tRelative XP reward: " + StatFunctions.calculateExperienceReward(admin.getLevel(), npc));
 				if (npc instanceof SiegeNpc siegeNpc)
 					sendInfo(admin, "[Siege info]\n\tSiegeId: " + siegeNpc.getSiegeId() + ", SiegeRace: " + siegeNpc.getSiegeRace());
-				sendInfo(admin,
-					"[AI info]\n\tAI: " + npc.getAi().getName() + "\n\tState: " + npc.getAi().getState() + ", SubState: " + npc.getAi().getSubState());
+				String aiInfo = "[AI info]\n\tAI: " + npc.getAi().getName() + "\n\tState: " + npc.getAi().getState() + ", SubState: " + npc.getAi().getSubState();
+				if (npc.getAi() instanceof NpcAI npcAI)
+					aiInfo += "\n\tActive state: " + npcAI.describeActiveState();
+				sendInfo(admin, aiInfo);
 				sendInfo(admin,
 					"[Sense range]\n\tRadius: " + npc.getAggroRange()
 							+ "\n\tShort-Radius: " + npc.getShortAggroRange()

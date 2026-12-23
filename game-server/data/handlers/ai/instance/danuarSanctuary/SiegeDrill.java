@@ -101,10 +101,12 @@ public class SiegeDrill extends NpcAI {
 				Npc npc = getPosition().getWorldMapInstance().getNpc(233189);
 				if (npc != null) {
 					getOwner().getSpawn().setWalkerId(null);
-					WalkManager.stopWalking(this);
-					getOwner().setTarget(npc);
+					getWorkQueue().run(() -> {
+						WalkManager.stopWalking(this);
+						getOwner().setTarget(npc);
 
-					SkillEngine.getInstance().getSkill(getOwner(), 20778, 65, npc).useSkill();
+						SkillEngine.getInstance().getSkill(getOwner(), 20778, 65, npc).useSkill();
+					});
 					ThreadPoolManager.getInstance().schedule(() -> AIActions.deleteOwner(SiegeDrill.this), 5000);
 				}
 			}, 4800);

@@ -17,6 +17,11 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 public class SleepEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.SLEEP;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
 		effect.addToEffectedController();
 	}
@@ -30,12 +35,12 @@ public class SleepEffect extends EffectTemplate {
 	@Override
 	public void startEffect(final Effect effect) {
 		final Creature effected = effect.getEffected();
+		effect.setAbnormal(AbnormalState.SLEEP);
+		effected.getEffectController().setAbnormal(AbnormalState.SLEEP);
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		if (effected instanceof Player player) {
 			player.getMoveController().abortMove();
 		}
-		effect.setAbnormal(AbnormalState.SLEEP);
-		effected.getEffectController().setAbnormal(AbnormalState.SLEEP);
 		effect.setCancelOnDmg(true);
 	}
 

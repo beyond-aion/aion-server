@@ -3,8 +3,10 @@ package com.aionemu.gameserver.model.gameobjects;
 import java.util.ArrayDeque;
 import java.util.Objects;
 import java.util.Queue;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 
+import com.aionemu.gameserver.ai.NpcWorkQueue;
 import com.aionemu.gameserver.controllers.NpcController;
 import com.aionemu.gameserver.controllers.movement.NpcMoveController;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -47,12 +49,24 @@ public class Npc extends Creature {
 
 	private final NpcSkillList skillList;
 	private Queue<NpcSkillEntry> queuedSkills;
+	private final Object queueLock = new Object();
 	private WalkerGroup walkerGroup;
 	private String masterName;
 	private int creatorId = 0;
+	/**
+	 * Direction index of the NPC's attacker slot around its target.
+	 */
+	private volatile int attackDirIndex = 0;
+	/**
+	 * The enemy this NPC fights: the last creature it targeted that is not itself and is an enemy. The shown target ({@link #getTarget()}) can
+	 * differ, for example the NPC itself while it casts a skill on itself; the NPC still walks to and measures its range to this enemy.
+	 * Null when the NPC does not fight.
+	 */
+	private final AtomicReference<Creature> combatTarget = new AtomicReference<>();
 	private CreatureType overriddenType = null;
 	private NpcEquippedGear overriddenEquipment;
 	private SummonOwner summonOwner = null;
+	private final NpcWorkQueue workQueue = new NpcWorkQueue(this);
 	private int waypointMotion;
 
 	public Npc(NpcController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate) {
@@ -79,6 +93,37 @@ public class Npc extends Creature {
 		return (NpcMoveController) super.getMoveController();
 	}
 
+	/**
+	 * The x coordinate of the NPC at this moment. While the NPC walks a navigation step it is computed from the step, see
+	 * {@link NpcMoveController#currentX}.
+	 */
+	@Override
+	public float getX() {
+		NpcMoveController controller = getMoveController();
+		return controller == null ? super.getX() : controller.currentX();
+	}
+
+	/** The y coordinate of the NPC at this moment, see {@link #getX}. */
+	@Override
+	public float getY() {
+		NpcMoveController controller = getMoveController();
+		return controller == null ? super.getY() : controller.currentY();
+	}
+
+	/** The z coordinate of the NPC at this moment, see {@link #getX}. */
+	@Override
+	public float getZ() {
+		NpcMoveController controller = getMoveController();
+		return controller == null ? super.getZ() : controller.currentZ();
+	}
+
+	/** The x, y and z coordinates of the NPC at the same moment, see {@link #getX}. */
+	@Override
+	public float[] getCoordinates() {
+		NpcMoveController controller = getMoveController();
+		return controller == null ? super.getCoordinates() : controller.currentPosition();
+	}
+
 	protected void setupStatContainers() {
 		setGameStats(new NpcGameStats(this));
 		setLifeStats(new NpcLifeStats(this));
@@ -87,6 +132,11 @@ public class Npc extends Creature {
 	@Override
 	public NpcTemplate getObjectTemplate() {
 		return (NpcTemplate) super.getObjectTemplate();
+	}
+
+	/** The ordered execution context of this NPC, see {@link NpcWorkQueue}. */
+	public NpcWorkQueue getWorkQueue() {
+		return workQueue;
 	}
 
 	public int getNpcId() {
@@ -142,28 +192,38 @@ public class Npc extends Creature {
 		return skillList;
 	}
 
-	public synchronized NpcSkillEntry getNextQueuedSkill() {
-		return queuedSkills == null ? null : queuedSkills.peek();
+	public NpcSkillEntry getNextQueuedSkill() {
+		synchronized (queueLock) {
+			return queuedSkills == null ? null : queuedSkills.peek();
+		}
 	}
 
-	public synchronized boolean hasQueuedSkill(Predicate<NpcSkillEntry> filter) {
-		return queuedSkills != null && queuedSkills.stream().anyMatch(filter);
+	public boolean hasQueuedSkill(Predicate<NpcSkillEntry> filter) {
+		synchronized (queueLock) {
+			return queuedSkills != null && queuedSkills.stream().anyMatch(filter);
+		}
 	}
 
-	public synchronized void removeNextQueuedSkill(NpcSkillEntry skill) {
-		if (queuedSkills != null && queuedSkills.peek() == skill)
-			queuedSkills.poll();
+	public void removeNextQueuedSkill(NpcSkillEntry skill) {
+		synchronized (queueLock) {
+			if (queuedSkills != null && queuedSkills.peek() == skill)
+				queuedSkills.poll();
+		}
 	}
 
-	public synchronized void clearQueuedSkills() {
-		if (queuedSkills != null)
-			queuedSkills.clear();
+	public void clearQueuedSkills() {
+		synchronized (queueLock) {
+			if (queuedSkills != null)
+				queuedSkills.clear();
+		}
 	}
 
-	public synchronized void queueSkill(NpcSkillEntry skill) {
-		if (queuedSkills == null)
-			queuedSkills = new ArrayDeque<>(3);
-		queuedSkills.offer(skill);
+	public void queueSkill(NpcSkillEntry skill) {
+		synchronized (queueLock) {
+			if (queuedSkills == null)
+				queuedSkills = new ArrayDeque<>(3);
+			queuedSkills.offer(skill);
+		}
 	}
 
 	public void queueSkill(int skillId, int level) {
@@ -211,8 +271,7 @@ public class Npc extends Creature {
 	}
 
 	public int getShortAggroRange() {
-		int aggroRange = getAggroRange();
-		return aggroRange < 8 ? aggroRange / 2 : 4;
+		return getObjectTemplate().getShortAggroRange();
 	}
 
 	public int getAggroAngle() {
@@ -320,6 +379,41 @@ public class Npc extends Creature {
 		this.creatorId = creatorId;
 	}
 
+	/**
+	 * Direction index of the attacker slot. Set when the NPC enters the attack state.
+	 */
+	public int getAttackDirIndex() {
+		return attackDirIndex;
+	}
+
+	public void setAttackDirIndex(int attackDirIndex) {
+		this.attackDirIndex = attackDirIndex;
+	}
+
+	/**
+	 * The enemy the NPC fights: the last enemy it chose as its own target. A skill aimed at another enemy only changes the shown target.
+	 */
+	public Creature getCombatTarget() {
+		return combatTarget.get();
+	}
+
+	public void setCombatTarget(Creature combatTarget) {
+		this.combatTarget.set(combatTarget);
+	}
+
+	public boolean compareAndSetCombatTarget(Creature expectedTarget, Creature newTarget) {
+		return combatTarget.compareAndSet(expectedTarget, newTarget);
+	}
+
+	/**
+	 * The object the NPC walks to and measures its attack range against: the enemy it fights ({@link #getCombatTarget()}), or the shown target
+	 * when it fights no enemy.
+	 */
+	public VisibleObject getChaseTarget() {
+		Creature enemy = combatTarget.get();
+		return enemy != null ? enemy : getTarget();
+	}
+
 	public VisibleObject getCreator() {
 		return creatorId == 0 ? null : World.getInstance().findVisibleObject(creatorId);
 	}
@@ -358,6 +452,13 @@ public class Npc extends Creature {
 	@Override
 	public Race getRace() {
 		return getObjectTemplate().getRace();
+	}
+
+	/**
+	 * @return True if this npc ignores walls, see {@link NpcTemplate#canPassWall()}
+	 */
+	public boolean passesWalls() {
+		return getObjectTemplate().canPassWall();
 	}
 
 	/**

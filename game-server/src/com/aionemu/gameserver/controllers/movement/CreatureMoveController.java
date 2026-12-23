@@ -17,7 +17,7 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 	protected boolean isInMove = false;
 	private volatile boolean started;
 
-	public byte movementMask;
+	public volatile byte movementMask;
 	protected float targetDestX;
 	protected float targetDestY;
 	protected float targetDestZ;
@@ -75,7 +75,7 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 
 	protected void setAndSendStartMove(Creature owner) {
 		setInMove(true);
-		movementMask = MovementMask.NPC_STARTMOVE;
+		movementMask = MovementMask.NPC_MOVE_TO_GOAL;
 		PacketSendUtility.broadcastToSightedPlayers(owner, new SM_MOVE(owner));
 	}
 

@@ -9,7 +9,6 @@ import com.aionemu.gameserver.ai.handler.FreezeEventHandler;
 import com.aionemu.gameserver.configs.main.AIConfig;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
@@ -35,7 +34,8 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	private volatile AISubState currentSubState;
 	private boolean thinking;
 
-	private boolean logging = false;
+	/** The AI debug session of this NPC, or null while the logging is off; see {@link AILogger#enable}. */
+	private volatile AiLogSession logSession;
 
 	private volatile AIEventLog eventLog;
 
@@ -49,13 +49,16 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		return eventLog;
 	}
 
+	/**
+	 * The current AI state. All reads of the state go through this method, so subclasses can derive the state from other data (NpcAI does).
+	 */
 	@Override
 	public AIState getState() {
 		return currentState;
 	}
 
 	public final boolean isInState(AIState state) {
-		return currentState == state;
+		return getState() == state;
 	}
 
 	@Override
@@ -64,7 +67,7 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	}
 
 	public final boolean isInSubState(AISubState subState) {
-		return currentSubState == subState;
+		return getSubState() == subState;
 	}
 
 	@Override
@@ -73,14 +76,33 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		return annotation == null ? "noname" : annotation.value();
 	}
 
+	/**
+	 * Whether the NPC acts like an idle one now, so it notices creatures and is noticed as an idle NPC is. Idle and walking NPCs are idle-like; NpcAI adds
+	 * the walk home after a target that cannot be attacked any more.
+	 */
+	public boolean isIdleLikeState() {
+		AIState state = getState();
+		return state == AIState.IDLE || state == AIState.WALKING;
+	}
+
 	protected boolean canHandleEvent(AIEventType eventType) {
 		switch (eventType) {
 			case CREATURE_MOVED:
+				return isIdleLikeState();
 			case DIALOG_START:
 			case DIALOG_FINISH:
-				return currentState == AIState.IDLE || currentState == AIState.WALKING;
+				AIState state = getState();
+				return state == AIState.IDLE || state == AIState.WALKING;
 		}
 		return true;
+	}
+
+	/**
+	 * Whether the AI accepts the event now: the state handles it and {@link #canHandleEvent} allows it. A rejected event is discarded, so a caller may skip
+	 * sending it. The events of {@link #onGeneralEvent} and {@link #onCreatureEvent} follow the same rule.
+	 */
+	public boolean canAcceptEvent(AIEventType eventType) {
+		return getState().canHandle(eventType) && canHandleEvent(eventType);
 	}
 
 	public synchronized boolean setStateIfNot(AIState newState) {
@@ -89,69 +111,114 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		if (newState != AIState.DESPAWNED && !owner.isSpawned())
 			return false;
 
-		if (isLogging()) {
-			AILogger.info(this, "Setting AI state to " + newState);
-			if (this.currentState == AIState.DIED && newState == AIState.FIGHT) {
-				StackTraceElement[] stack = new Throwable().getStackTrace();
-				for (StackTraceElement elem : stack)
-					AILogger.info(this, elem.toString());
-			}
-		}
+		AIState oldState = this.currentState;
 		this.currentState = newState;
+		logStateChange(oldState, newState);
 		return true;
 	}
 
 	public synchronized boolean setSubStateIfNot(AISubState newSubState) {
-		if (this.currentSubState == newSubState) {
-			if (isLogging()) {
-				AILogger.info(this, "Can't change substate to " + newSubState + " from " + currentSubState);
-			}
+		if (this.currentSubState == newSubState)
 			return false;
-		}
-		if (isLogging()) {
-			AILogger.info(this, "Setting AI substate to " + newSubState);
-		}
+
+		AISubState oldSubState = this.currentSubState;
 		this.currentSubState = newSubState;
+		logSubStateChange(oldSubState, newSubState);
 		return true;
+	}
+
+	/** Logs a state change that has just happened, with its cause. A death that turns into a fight also logs the stack, as a debugging aid. */
+	protected void logStateChange(AIState oldState, AIState newState) {
+		if (!isLogging())
+			return;
+		AILogger.transition(this, AiLogCategory.STATE, oldState + " -> " + newState);
+		if (oldState == AIState.DIED && newState == AIState.FIGHT) {
+			for (StackTraceElement elem : new Throwable().getStackTrace())
+				AILogger.info(this, AiLogCategory.EVENT, elem.toString());
+		}
+	}
+
+	/** Logs a substate change that has just happened, with its cause. */
+	protected void logSubStateChange(AISubState oldSubState, AISubState newSubState) {
+		if (isLogging())
+			AILogger.transition(this, AiLogCategory.STATE, "substate " + oldSubState + " -> " + newSubState);
+	}
+
+	/**
+	 * Hook for AIs that order events per creature. The default runs the action at once in the calling thread. Every event of
+	 * {@link #onGeneralEvent}, {@link #onCreatureEvent} and {@link #onCustomEvent} passes through here.
+	 *
+	 * @param event the event type, {@link AIEventType#NONE} for custom events
+	 * @param action the handling of the event, including the state check
+	 */
+	protected void serialize(AIEventType event, Runnable action) {
+		action.run();
+	}
+
+	/**
+	 * Runs the application of an effect on the owner, and the reactions of the owner to it are run after the whole application. The default runs the
+	 * application at once; NpcAI holds the reactions until the application is done.
+	 *
+	 * @param application the application of the effect, including its sub effects
+	 */
+	public void applyThenReact(Runnable application) {
+		application.run();
+	}
+
+	/**
+	 * Called when the abnormal states of a delayed effect are set. The default does nothing; NpcAI reacts to restricting states here.
+	 */
+	@Override
+	public void onEffectStateSet(Effect effect) {
 	}
 
 	@Override
 	public final void onGeneralEvent(AIEventType event) {
-		if (currentState.canHandle(event) && canHandleEvent(event)) {
-			if (isLogging()) {
-				AILogger.info(this, "General event " + event);
+		serialize(event, () -> {
+			if (canAcceptEvent(event)) {
+				if (isLogging()) {
+					AILogger.info(this, "General event " + event);
+				}
+				handleGeneralEvent(event);
 			}
-			handleGeneralEvent(event);
-		}
+		});
 	}
 
 	@Override
 	public final void onCreatureEvent(AIEventType event, Creature creature) {
 		Objects.requireNonNull(creature, "Creature must not be null");
-		if (currentState.canHandle(event) && canHandleEvent(event)) {
-			if (isLogging()) {
-				AILogger.info(this, "Creature event " + event + ": " + creature.getObjectTemplate().getTemplateId());
+		serialize(event, () -> {
+			if (canAcceptEvent(event)) {
+				if (isLogging() && event != AIEventType.CREATURE_MOVED) {
+					AILogger.info(this, "Creature event " + event + ": " + creature.getObjectTemplate().getTemplateId());
+				}
+				dispatchCreatureEvent(event, creature);
 			}
-			try {
-				int depth = DEPTH.get();
-				if (depth > 20)
-					throw new StackOverflowError(
-						"Aborted abnormal AI event recursion for " + owner + " with AIEventType." + event + " and target: " + creature + ", most hated: "
-							+ owner.getAggroList().getTarget(AggroTarget.MOST_HATED));
-				DEPTH.set(depth + 1);
-				handleCreatureEvent(event, creature);
-			} finally {
-				DEPTH.set(0);
-			}
+		});
+	}
+
+	private void dispatchCreatureEvent(AIEventType event, Creature creature) {
+		int depth = DEPTH.get();
+		if (depth > 20)
+			throw new StackOverflowError(
+				"Aborted abnormal AI event recursion for " + owner + " with AIEventType." + event + " and target: " + creature + ", most hated: "
+					+ owner.getAggroList().getTarget(AggroTarget.MOST_HATED));
+		DEPTH.set(depth + 1);
+		try {
+			handleCreatureEvent(event, creature);
+		} finally {
+			DEPTH.set(depth);
 		}
 	}
 
 	@Override
 	public final void onCustomEvent(int eventId, Object... args) {
-		if (isLogging()) {
-			AILogger.info(this, "Custom event - id = " + eventId);
-		}
-		handleCustomEvent(eventId, args);
+		serialize(AIEventType.NONE, () -> {
+			if (isLogging()) {
+				AILogger.info(this, "Custom event - id = " + eventId);
+			}
+			handleCustomEvent(eventId, args);
+		});
 	}
 
 	/**
@@ -189,11 +256,23 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 
 	@Override
 	public final boolean isLogging() {
-		return logging;
+		return logSession != null;
 	}
 
+	/** Turns the standard AI debug logging on or off, without a GM who gets the chat lines. */
 	public void setLogging(boolean logging) {
-		this.logging = logging;
+		if (logging)
+			AILogger.enable(this, null, AILogger.standardCategories());
+		else
+			AILogger.disable(this);
+	}
+
+	public AiLogSession getLogSession() {
+		return logSession;
+	}
+
+	public void setLogSession(AiLogSession logSession) {
+		this.logSession = logSession;
 	}
 
 	protected abstract void handleActivate();
@@ -257,9 +336,6 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	public abstract boolean onPatternShout(ShoutEventType event, String pattern, int skillNumber);
 
 	protected void handleGeneralEvent(AIEventType event) {
-		if (isLogging()) {
-			AILogger.info(this, "Handle general event " + event);
-		}
 		logEvent(event);
 
 		switch (event) {
@@ -330,7 +406,7 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 		}
 	}
 
-	private void handleCreatureEvent(AIEventType event, Creature creature) {
+	void handleCreatureEvent(AIEventType event, Creature creature) {
 		switch (event) {
 			case ATTACK:
 				handleAttack(creature);
@@ -446,11 +522,6 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	@Override
 	public int modifyAggroAngle(int value) {
 		return value;
-	}
-
-	@Override
-	public AttackHandAnimation modifyAttackHandAnimation(AttackHandAnimation attackHandAnimation) {
-		return attackHandAnimation;
 	}
 
 	@Override

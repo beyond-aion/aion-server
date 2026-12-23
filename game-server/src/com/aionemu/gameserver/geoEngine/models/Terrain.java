@@ -370,4 +370,34 @@ public class Terrain {
 		float dz2 = z3 - zCorner;
 		return dz1 * dz1 + dz2 * dz2 > HEIGHTMAP_UNIT_SIZE * HEIGHTMAP_UNIT_SIZE;
 	}
+
+	/**
+	 * Height used for navigation cell heights and terrain ground queries:
+	 * a 4-corner bilinear blend in a fixed float operation order.
+	 * Samples marked as holes give NaN; the perimeter (x = 0 or y = 0) and the extra outer row and column are zero, as in getZ.
+	 * The two low bits of each sample hold a cell type, not height, so they are masked out.
+	 */
+	public float getBilinearZAt(float x, float y) {
+		if (!hasHeightmap() || !(x >= 0) || !(y >= 0))
+			return Float.NaN;
+		float gridX = x * .5f;
+		float gridY = y * .5f;
+		int left = (int) gridX;
+		int bottom = (int) gridY;
+		if (left >= heightmap.xSize || bottom >= heightmap.ySize)
+			return Float.NaN;
+		float lowLow = getSample(left, bottom), highLow = getSample(left + 1, bottom);
+		float lowHigh = getSample(left, bottom + 1), highHigh = getSample(left + 1, bottom + 1);
+		float fractionX = gridX - left, fractionY = gridY - bottom;
+		float restX = 1 - fractionX, restY = 1 - fractionY;
+		return ((lowLow * restX + highLow * fractionX) * restY + (lowHigh * restX + highHigh * fractionX) * fractionY) * TerrainHeightmap.Z_SCALE;
+	}
+
+	private float getSample(int xIndex, int yIndex) {
+		// same border rule as getZ: the perimeter is overwritten with 0 (before the hole check), the outer row and column are 0
+		if (xIndex == 0 || yIndex == 0 || xIndex == heightmap.xSize || yIndex == heightmap.ySize)
+			return 0;
+		int sample = heightmap.getRaw(xIndex, yIndex);
+		return sample == 0xFFFF ? Float.NaN : sample & 0xFFFC;
+	}
 }

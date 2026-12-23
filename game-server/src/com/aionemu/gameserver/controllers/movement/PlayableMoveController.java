@@ -62,14 +62,22 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 			// anything which stops his movement, like a knockback, unregisters him, and without registering him again every step he would never move
 			PlayerMoveTaskManager.getInstance().addPlayer(owner);
 			if (sendMovePacket) { // send a new direction right away, instead of letting the next scheduled position update send it
-				this.movementMask = MovementMask.NPC_STARTMOVE;
+				this.movementMask = MovementMask.NPC_MOVE_TO_GOAL;
 				sendForcedMovePacket();
 			}
 		}
 	}
 
-	private boolean isControlled() {
+	protected boolean isControlled() {
 		return owner.getEffectController().isUnderFear() || owner.getEffectController().isConfused();
+	}
+
+	/**
+	 * Server side controlled movement (fear, confuse) is not affected by the activation and deactivation delays of movement modifiers, since those
+	 * only apply to movement requested by the client. The speed penalty for moving sideways or backwards applies immediately.
+	 */
+	protected float getControlledSpeed() {
+		return StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), owner.getGameStats().getMovementSpeedFloat());
 	}
 
 	private void sendForcedMovePacket() {
@@ -108,9 +116,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		if (dist < ARRIVAL_DISTANCE)
 			return;
 
-		// server side controlled movement (fear, confuse) is not affected by the activation and deactivation delays of movement modifiers, since those
-		// only apply to movement requested by the client. The speed penalty for moving sideways or backwards applies immediately.
-		float currentSpeed = StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), owner.getGameStats().getMovementSpeedFloat());
+		float currentSpeed = getControlledSpeed();
 		long msElapsed = System.currentTimeMillis() - lastMoveUpdate;
 		float futureXYDistPassed = Math.min(currentSpeed * msElapsed / 1000f, dist);
 		float futureZDistPassed = isJumping() ? Math.min(2 * msElapsed / 1000f, dist) : futureXYDistPassed;
@@ -203,7 +209,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 *         to (stop packet, turning on the spot or jumping on the spot). Must be called after the position update, since the direction is calculated
 	 *         from the current position towards the destination.
 	 */
-	private MovementModifierDirection calculateMovementDirection() {
+	protected MovementModifierDirection calculateMovementDirection() {
 		if (PositionUtil.isInRange(owner.getX(), owner.getY(), targetDestX, targetDestY, MOVE_CHECK_OFFSET))
 			return MovementModifierDirection.NONE;
 		return calculateDirection(PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), targetDestX, targetDestY), heading);
@@ -218,9 +224,9 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 * Quantizing both sides puts every diagonal at exactly 15 units.
 	 */
 	static MovementModifierDirection calculateDirection(byte destinationHeading, byte ownHeading) {
-		int headingDiff = (destinationHeading + 120 - ownHeading) % 120;
+		int headingDiff = (destinationHeading + PositionUtil.HEADING_STEPS_PER_TURN - ownHeading) % PositionUtil.HEADING_STEPS_PER_TURN;
 		if (headingDiff > 60)
-			headingDiff = 120 - headingDiff;
+			headingDiff = PositionUtil.HEADING_STEPS_PER_TURN - headingDiff;
 		if (headingDiff <= 15)
 			return MovementModifierDirection.FORWARD;
 		return headingDiff >= 45 ? MovementModifierDirection.BACKWARD : MovementModifierDirection.SIDEWAYS;

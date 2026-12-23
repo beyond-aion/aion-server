@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 import org.slf4j.Logger;
@@ -14,12 +16,14 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.services.ShieldService;
+import com.aionemu.gameserver.taskmanager.tasks.CreatureMoveNotifier;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.container.PlayerContainer;
@@ -45,6 +49,16 @@ public class World {
 	 * Container with all AionObjects in the world [ie Players, Npcs etc]
 	 */
 	private final Map<Integer, VisibleObject> allObjects = new ConcurrentHashMap<>();
+
+	/**
+	 * Object ids whose removal is running right now, each with a latch that counts down when that removal is done. A second removal of the same object waits for
+	 * it, see {@link #awaitRunningRemoval}.
+	 */
+	private final Map<Integer, CountDownLatch> removalsInProgress = new ConcurrentHashMap<>();
+	/**
+	 * The thread that runs the removal of each object id in {@link #removalsInProgress}.
+	 */
+	private final Map<Integer, Thread> removingThreads = new ConcurrentHashMap<>();
 
 	/**
 	 * Container with all SiegeNpcs in the world [SiegeNpcs,SiegeProtectors etc]
@@ -92,17 +106,31 @@ public class World {
 	 * If the object was instantiated with {@code autoReleaseObjectId = true}, its objectId will be released from IDFactory (or deferred until its
 	 * pending respawn completes/cancels).
 	 * 
-	 * @return True if removed, false if the object wasn't in world
+	 * If the object is already being removed by another thread, this call waits (at most 2 s) until that removal is done, unless it is a nested call of
+	 * that removal or the caller runs the work queue of the NPC; it then returns false at once. The removal does not hold a monitor of the object, so it
+	 * never waits for a thread that runs an action of the same object (an NPC work queue action may remove its own NPC).
+	 *
+	 * @return True if removed by this call, false if the object wasn't in world or its removal is already running
 	 */
 	public boolean removeObject(VisibleObject object) {
 		return removeObject(object, false);
 	}
 
-	@SuppressWarnings("SynchronizationOnLocalVariableOrMethodParameter")
+	/**
+	 * Like {@link #removeObject(VisibleObject)}, but the object gets its respawn scheduled when this call removes it and {@code scheduleRespawn} is true.
+	 */
 	public boolean removeObject(VisibleObject object, boolean scheduleRespawn) {
+		int objectId = object.getObjectId();
+		CountDownLatch done = new CountDownLatch(1);
+		CountDownLatch running = removalsInProgress.putIfAbsent(objectId, done);
+		if (running != null) {
+			awaitRunningRemoval(object, running);
+			return false;
+		}
+		removingThreads.put(objectId, Thread.currentThread());
 		boolean removed = false;
-		synchronized (object) {
-			VisibleObject worldObject = allObjects.get(object.getObjectId());
+		try {
+			VisibleObject worldObject = allObjects.get(objectId);
 			if (worldObject == object) {
 				try {
 					if (object.isSpawned())
@@ -111,23 +139,46 @@ public class World {
 				} catch (Exception e) {
 					log.error("{} did not leave world cleanly", object, e);
 				}
-				removed = allObjects.remove(object.getObjectId(), object);
+				removed = allObjects.remove(objectId, object);
+				if (removed) {
+					if (object instanceof SiegeNpc siegeNpc) {
+						localSiegeNpcs.get(siegeNpc.getSiegeId()).remove(siegeNpc);
+					} else if (object instanceof Player player) {
+						allPlayers.remove(player);
+					}
+					if (scheduleRespawn && !RespawnService.hasRespawnTask(object))
+						RespawnService.scheduleRespawn(object);
+					if (object.isAutoReleaseObjectId() && !RespawnService.setAutoReleaseId(object.getObjectId()))
+						IDFactory.getInstance().releaseId(object.getObjectId());
+				}
 			} else if (worldObject != null) {
 				log.warn("Attempt to remove {} from world but ID already belongs to {}", object, worldObject, new Exception());
 			}
-		}
-		if (removed) {
-			if (object instanceof SiegeNpc siegeNpc) {
-				localSiegeNpcs.get(siegeNpc.getSiegeId()).remove(siegeNpc);
-			} else if (object instanceof Player player) {
-				allPlayers.remove(player);
-			}
-			if (scheduleRespawn && !RespawnService.hasRespawnTask(object))
-				RespawnService.scheduleRespawn(object);
-			if (object.isAutoReleaseObjectId() && !RespawnService.setAutoReleaseId(object.getObjectId()))
-				IDFactory.getInstance().releaseId(object.getObjectId());
+		} finally {
+			removingThreads.remove(objectId);
+			removalsInProgress.remove(objectId);
+			done.countDown();
 		}
 		return removed;
+	}
+
+	/**
+	 * Waits, at most 2 s, until the removal of the object that another thread runs is done. No wait for a nested call of that removal (it would wait for
+	 * itself) and none when the caller runs the work queue of the NPC, which the running removal may need to finish.
+	 */
+	private void awaitRunningRemoval(VisibleObject object, CountDownLatch running) {
+		if (removingThreads.get(object.getObjectId()) == Thread.currentThread())
+			return;
+		if (object instanceof Npc npc && npc.getWorkQueue().isOwnedByCurrentThread())
+			return;
+		boolean interrupted = false;
+		try {
+			running.await(2000, TimeUnit.MILLISECONDS);
+		} catch (InterruptedException e) {
+			interrupted = true;
+		}
+		if (interrupted)
+			Thread.currentThread().interrupt();
 	}
 
 	public Collection<SiegeNpc> getLocalSiegeNpcs(int locationId) {
@@ -182,6 +233,27 @@ public class World {
 	}
 
 	public void updatePosition(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList) {
+		updatePosition(object, newX, newY, newZ, newHeading, updateKnownList, true, true);
+	}
+
+	/**
+	 * Same as {@link #updatePosition(VisibleObject, float, float, float, byte)}, but without the move notification of CreatureMoveNotifier. Use it only where the
+	 * controller of the creature always calls onMove, onStartMove or onStopMove right after this, because those notify the move already.
+	 */
+	public void updatePositionBeforeControllerNotice(VisibleObject object, float newX, float newY, float newZ, byte newHeading) {
+		updatePosition(object, newX, newY, newZ, newHeading, true, false, true);
+	}
+
+	/**
+	 * Same as {@link #updatePosition(VisibleObject, float, float, float, byte, boolean)}, but for the own movement of an NPC: the clients get the new position
+	 * by its movement packets, so the movement the clients were told is not forgotten.
+	 */
+	public void updatePositionByOwnMovement(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList) {
+		updatePosition(object, newX, newY, newZ, newHeading, updateKnownList, true, false);
+	}
+
+	private void updatePosition(VisibleObject object, float newX, float newY, float newZ, byte newHeading, boolean updateKnownList, boolean notifyMove,
+		boolean forgetSentMovement) {
 		if (!object.isSpawned()) { // despawned objects should never move
 			log.warn("Can't update position of despawned object: {}", object, new Throwable());
 			return;
@@ -209,6 +281,8 @@ public class World {
 
 		float oldX = position.getX(), oldY = position.getY(), oldZ = position.getZ();
 		position.setXYZH(newX, newY, newZ, newHeading);
+		if (forgetSentMovement && object instanceof Npc npc)
+			npc.getMoveController().forgetSentMovement(); // the clients get this position without a movement packet of the NPC
 
 		if (newRegion != oldRegion) {
 			if (object instanceof Creature creature) {
@@ -220,8 +294,15 @@ public class World {
 			position.setMapRegion(newRegion);
 		}
 
-		if (updateKnownList)
+		if (updateKnownList) {
 			object.updateKnownlist();
+			// a creature whose position the server or the client changed: sight and aggro are checked at once.
+			// The server side step of a player every 200 ms and the movement steps of an NPC pass updateKnownList = false and do not trigger this
+			// (an NPC step notifies through its controller's onMove). updatePositionBeforeControllerNotice skips this notification for the callers
+			// whose controller notifies the move right after the update.
+			if (notifyMove && object instanceof Creature creature)
+				CreatureMoveNotifier.notifyMove(creature);
+		}
 		if (object instanceof Creature creature)
 			PassByMaterialService.onMove(creature, oldX, oldY, oldZ);
 	}

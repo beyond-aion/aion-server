@@ -2,7 +2,6 @@ package com.aionemu.gameserver.ai;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -79,9 +78,10 @@ public interface AI {
 
 	void onEffectApplied(Effect effect);
 
-	void onEffectEnd(Effect effect);
+	/** The abnormal states of an effect with a state delay are set now, after onEffectApplied. */
+	void onEffectStateSet(Effect effect);
 
-	AttackHandAnimation modifyAttackHandAnimation(AttackHandAnimation attackHandAnimation);
+	void onEffectEnd(Effect effect);
 
 	AttackTypeAnimation getAttackTypeAnimation(Creature target);
 

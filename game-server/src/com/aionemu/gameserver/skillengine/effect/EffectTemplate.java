@@ -19,12 +19,15 @@ import com.aionemu.gameserver.model.gameobjects.Summon;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
 import com.aionemu.gameserver.skillengine.change.Change;
 import com.aionemu.gameserver.skillengine.condition.Conditions;
 import com.aionemu.gameserver.skillengine.effect.modifier.ActionModifier;
 import com.aionemu.gameserver.skillengine.effect.modifier.ActionModifiers;
 import com.aionemu.gameserver.skillengine.model.*;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.stats.StatFunctions;
+import com.aionemu.gameserver.world.World;
 
 import jakarta.xml.bind.annotation.*;
 
@@ -325,6 +328,13 @@ public abstract class EffectTemplate {
 	public abstract void applyEffect(Effect effect);
 
 	/**
+	 * @return the abnormal state that startEffect sets on the effected, or NONE. Lets a delayed effect report its state as pending before the hit.
+	 */
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.NONE;
+	}
+
+	/**
 	 * @return True if this effect must still be applied when the target dies between the cast result and the hit. The client has already been told about
 	 *         the hit at the end of the cast, so effects that only benefit the effector (drains) must not be lost to that race.
 	 */
@@ -336,6 +346,32 @@ public abstract class EffectTemplate {
 	 * Start effect on effected
 	 */
 	public void startEffect(Effect effect) {
+	}
+
+	/**
+	 * Moves the effected to the target position of the effect, when the effect is applied. An NPC is moved by its move controller, a player gets the forced
+	 * move, unless the early forced move already sent it. The move is sent only once per effect.
+	 *
+	 * @param forcedMoveEffector the creature the forced move names as its source
+	 */
+	protected void moveEffectedToTarget(Effect effect, Creature forcedMoveEffector) {
+		Creature effected = effect.getEffected();
+		float x = effect.getTargetX();
+		float y = effect.getTargetY();
+		float z = effect.getTargetZ();
+		if (effected instanceof Npc npc) {
+			npc.getMoveController().moveByEffect(x, y, z, effected.getHeading(), true);
+			return;
+		}
+		if (effected instanceof Player player) {
+			player.getMoveController().clearPrediction();
+			player.getController().onStopMoveFromClient();
+		}
+		World.getInstance().updatePosition(effected, x, y, z, effected.getHeading());
+		if (effected instanceof Player && !effect.isForcedMoveHandled()) {
+			effect.setForcedMoveHandled(true);
+			PacketSendUtility.broadcastPacketAndReceive(effected, new SM_FORCED_MOVE(forcedMoveEffector, effected.getObjectId(), x, y, z, effect.getForcedMoveType()));
+		}
 	}
 
 	public void calculateDamage(Effect effect) {

@@ -16,6 +16,11 @@ import com.aionemu.gameserver.skillengine.model.Effect;
 public class PetrificationEffect extends EffectTemplate {
 
 	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.PETRIFICATION;
+	}
+
+	@Override
 	public void applyEffect(Effect effect) {
 		effect.addToEffectedController();
 	}
@@ -28,10 +33,10 @@ public class PetrificationEffect extends EffectTemplate {
 	@Override
 	public void startEffect(Effect effect) {
 		Creature effected = effect.getEffected();
+		effect.setAbnormal(AbnormalState.PETRIFICATION);
+		effected.getEffectController().setAbnormal(AbnormalState.PETRIFICATION);
 		effected.getMoveController().abortMove();
 		effected.getController().cancelCurrentSkill(effect.getEffector());
-		effect.getEffected().getEffectController().setAbnormal(AbnormalState.PETRIFICATION);
-		effect.setAbnormal(AbnormalState.PETRIFICATION);
 	}
 
 	@Override

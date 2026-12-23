@@ -3,12 +3,13 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import java.util.List;
 
 import com.aionemu.gameserver.controllers.attack.AttackResult;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
+import com.aionemu.gameserver.model.animations.AttackAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.services.HitDelayService;
 import com.aionemu.gameserver.skillengine.model.Effect;
 
 /**
@@ -16,29 +17,25 @@ import com.aionemu.gameserver.skillengine.model.Effect;
  */
 public class SM_ATTACK extends AionServerPacket {
 
-	private int attackno;
-	private int time;
-	private AttackHandAnimation attackHandAnimation;
-	private AttackTypeAnimation attackTypeAnimation;
-	private List<AttackResult> attackList;
-	private Creature attacker;
-	private Creature target;
+	private final int attackno;
+	private final int time;
+	private final AttackAnimation attackAnimation;
+	private final AttackTypeAnimation attackTypeAnimation;
+	private final List<AttackResult> attackList;
+	private final Creature attacker;
+	private final Creature target;
 	// calculated once instead of for each receiver, since this applies all max HP modifiers
 	private final int targetHpPercentage, attackerHpPercentage;
-	private Effect criticalProcEffect;
+	private final Effect criticalProcEffect;
 
-	public SM_ATTACK(Creature attacker, Creature target, int attackno, int time, AttackTypeAnimation attackTypeAnimation, AttackHandAnimation attackHandAnimation, List<AttackResult> attackList) {
-		this(attacker, target, attackno, time, attackTypeAnimation, attackHandAnimation, attackList, null);
-	}
-
-	public SM_ATTACK(Creature attacker, Creature target, int attackno, int time, AttackTypeAnimation attackTypeAnimation, AttackHandAnimation attackHandAnimation, List<AttackResult> attackList, Effect criticalProcEffect) {
+	public SM_ATTACK(Creature attacker, Creature target, int attackno, int time, AttackTypeAnimation attackTypeAnimation, AttackAnimation attackAnimation, List<AttackResult> attackList, Effect criticalProcEffect) {
 		this.attacker = attacker;
 		this.target = target;
 		this.targetHpPercentage = target.getLifeStats().getHpPercentage();
 		this.attackerHpPercentage = attacker.getLifeStats().getHpPercentage();
 		this.attackno = attackno;// empty
 		this.time = time;// empty
-		this.attackHandAnimation = attackHandAnimation;
+		this.attackAnimation = attackAnimation;
 		this.attackTypeAnimation = attackTypeAnimation;
 		this.attackList = attackList;
 		this.criticalProcEffect = criticalProcEffect;
@@ -50,7 +47,7 @@ public class SM_ATTACK extends AionServerPacket {
 		writeC(attackno);
 		writeH(time);
 		writeC(attackTypeAnimation.getId());
-		writeC(attackHandAnimation.getId());
+		writeC(attackAnimation.getId());
 
 		writeD(target.getObjectId());
 
@@ -78,7 +75,8 @@ public class SM_ATTACK extends AionServerPacket {
 				break;
 			default:
 				if (criticalProcEffect != null) {
-					if (target instanceof Player)
+					// the higher values (1025/1026) mean no separate forced move packet follows
+					if (target instanceof Player && HitDelayService.earlyForcedMoveDelayMillis(time) >= 0)
 						writeH(criticalProcEffect.getSkillId() == 8218 ? 1 : 2);
 					else
 						writeH(criticalProcEffect.getSkillId() == 8218 ? 1025 : 1026);

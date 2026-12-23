@@ -41,7 +41,7 @@ public class CM_MOVE extends AionClientPacket {
 		heading = readC();
 		type = readC();
 
-		if ((type & MovementMask.POSITION) == MovementMask.POSITION && (type & MovementMask.MANUAL) == MovementMask.MANUAL) {
+		if ((type & MovementMask.MOVE) == MovementMask.MOVE && (type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA) {
 			if ((type & MovementMask.ABSOLUTE) == MovementMask.ABSOLUTE) {
 				x2 = readF();
 				y2 = readF();
@@ -105,7 +105,7 @@ public class CM_MOVE extends AionClientPacket {
 		if (type == MovementMask.IMMEDIATE) { // stopping or turning
 			m.setNewDirection(x, y, z, heading);
 		} else {
-			jumping = !player.isFlying() && (type & MovementMask.POSITION) == MovementMask.POSITION && (type & MovementMask.MANUAL) == MovementMask.MANUAL
+			jumping = !player.isFlying() && (type & MovementMask.MOVE) == MovementMask.MOVE && (type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA
 					&& (type & MovementMask.ABSOLUTE) != MovementMask.ABSOLUTE && (type & MovementMask.GLIDE) != MovementMask.GLIDE
 					&& (type & MovementMask.VEHICLE) != MovementMask.VEHICLE && z2 > z;
 			if ((type & MovementMask.GLIDE) == MovementMask.GLIDE) {
@@ -119,7 +119,7 @@ public class CM_MOVE extends AionClientPacket {
 			} else // a move without the glide flag ends a running glide
 				player.getFlyController().onStopGliding();
 
-			if ((type & MovementMask.POSITION) == MovementMask.POSITION && (type & MovementMask.MANUAL) == MovementMask.MANUAL) { // start move or change direction
+			if ((type & MovementMask.MOVE) == MovementMask.MOVE && (type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA) { // start move or change direction
 				m.setNewDirection(x2, y2, z2, heading);
 				if ((type & MovementMask.ABSOLUTE) == MovementMask.ABSOLUTE) {
 					if (player.isInCustomState(CustomPlayerState.TELEPORTATION_MODE)) {
@@ -169,7 +169,7 @@ public class CM_MOVE extends AionClientPacket {
 			m.onJumpStarted(x, y, z, vectorX, vectorY, vectorZ);
 		else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
 			m.onJumpEnded();
-		World.getInstance().updatePosition(player, x, y, z, heading);
+		World.getInstance().updatePositionBeforeControllerNotice(player, x, y, z, heading);
 		if (player.isDead() || !player.isSpawned())
 			return;
 		player.getFlyController().onMove();
@@ -202,7 +202,7 @@ public class CM_MOVE extends AionClientPacket {
 	 * @return True if the move was refused and the player was put back.
 	 */
 	private boolean handleFlyingOutOfFlyZone(Player player) {
-		boolean gliding = (type & MovementMask.GLIDE) == MovementMask.GLIDE && (type & (MovementMask.POSITION | MovementMask.FALL)) != 0;
+		boolean gliding = (type & MovementMask.GLIDE) == MovementMask.GLIDE && (type & (MovementMask.MOVE | MovementMask.FALL)) != 0;
 		if (gliding || player.isInCustomState(CustomPlayerState.FREE_FLY_MODE) || !player.getFlyController().isFlyingOutOfFlyZone(x, y, z))
 			return false;
 		if (!player.getWorldMapInstance().isInsideFlyZone(player.getX(), player.getY(), player.getZ())) // the player was flying there in free flight mode before
@@ -217,8 +217,8 @@ public class CM_MOVE extends AionClientPacket {
 	 * start or turn (position and manual flags together), a stop, also on a vehicle, and a glide change.
 	 */
 	private boolean isSeenByOthers() {
-		boolean startOrTurn = (type & (MovementMask.POSITION | MovementMask.MANUAL)) == (MovementMask.POSITION | MovementMask.MANUAL);
-		boolean runningOrFalling = (type & (MovementMask.POSITION | MovementMask.FALL)) != 0;
+		boolean startOrTurn = (type & (MovementMask.MOVE | MovementMask.HAS_DATA)) == (MovementMask.MOVE | MovementMask.HAS_DATA);
+		boolean runningOrFalling = (type & (MovementMask.MOVE | MovementMask.FALL)) != 0;
 		return startOrTurn || !runningOrFalling;
 	}
 
@@ -256,7 +256,7 @@ public class CM_MOVE extends AionClientPacket {
 			 * Sending a move packet with the current server-side position works around this client bug and the client will not move you to your target's
 			 * position.
 			 */
-			boolean moveForcefully = type == 0 || (type & MovementMask.MANUAL) == MovementMask.MANUAL && (type & MovementMask.POSITION) == MovementMask.POSITION;
+			boolean moveForcefully = type == 0 || (type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA && (type & MovementMask.MOVE) == MovementMask.MOVE;
 			sendPacket(moveForcefully ? new SM_FORCED_MOVE(player, player) : new SM_MOVE(player));
 			return true;
 		}
@@ -270,7 +270,7 @@ public class CM_MOVE extends AionClientPacket {
 			// notify arrived
 			player.getController().onStopMoveFromClient();
 			player.getFlyController().onStopGliding();
-		} else if ((type & MovementMask.POSITION) == MovementMask.POSITION && (type & MovementMask.MANUAL) == MovementMask.MANUAL
+		} else if ((type & MovementMask.MOVE) == MovementMask.MOVE && (type & MovementMask.HAS_DATA) == MovementMask.HAS_DATA
 			&& !player.getMoveController().isInMove()) { // start move or change direction
 			player.getController().onStartMove();
 		} else {

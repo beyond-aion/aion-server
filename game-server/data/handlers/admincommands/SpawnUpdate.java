@@ -87,6 +87,8 @@ public class SpawnUpdate extends AdminCommand {
 
 		WorldPosition tPos = target.getPosition();
 		tPos.setXYZH(x, y, z, h);
+		if (target instanceof Npc movedNpc)
+			movedNpc.getMoveController().forgetSentMovement(); // the position changes without a movement packet: the remembered movement is no longer valid
 
 		if (target instanceof Npc npc)
 			PacketSendUtility.sendPacket(admin, new SM_NPC_INFO(npc, admin));

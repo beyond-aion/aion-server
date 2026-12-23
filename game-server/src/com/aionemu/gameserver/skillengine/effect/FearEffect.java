@@ -6,8 +6,7 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.ai.AIState;
-import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.controllers.observer.ActionObserver;
 import com.aionemu.gameserver.controllers.observer.ObserverType;
@@ -17,7 +16,6 @@ import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_POSITION;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
  * @author Sarynth, SVDNESS
@@ -25,6 +23,11 @@ import com.aionemu.gameserver.utils.PositionUtil;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FearEffect")
 public class FearEffect extends EffectTemplate {
+
+	@Override
+	public AbnormalState getAbnormalState() {
+		return AbnormalState.FEAR;
+	}
 
 	@XmlAttribute
 	protected int resistchance = 100;
@@ -48,9 +51,9 @@ public class FearEffect extends EffectTemplate {
 		effected.getController().cancelCurrentSkill(effector);
 		effect.setAbnormal(AbnormalState.FEAR);
 		effected.getEffectController().setAbnormal(AbnormalState.FEAR);
-		if (effected instanceof Npc) {
-			EmoteManager.emoteStartAttacking((Npc) effected, effector); // set weapon_equipped for faster walk speed
-			effected.getAi().setStateIfNot(AIState.FEAR);
+		if (effected instanceof Npc npc && npc.getAi() instanceof NpcAI npcAI) {
+			npcAI.interruptForFear(effector);
+			npcAI.getWorkQueue().run(() -> EmoteManager.emoteStartAttacking(npc, effector)); // set weapon_equipped for faster walk speed
 		}
 		ForcedMovementTask.start(effect, position, new FearTask(effector, effected));
 		// resistchance of fear effect to damage, if value is lower than 100, fear can be interrupted bz damage
@@ -69,49 +72,16 @@ public class FearEffect extends EffectTemplate {
 
 	@Override
 	public void endEffect(Effect effect) {
-		effect.getEffected().getEffectController().unsetAbnormal(AbnormalState.FEAR);
-		effect.getEffected().getMoveController().abortMove();
-		PacketSendUtility.broadcastPacketAndReceive(effect.getEffected(), new SM_POSITION(effect.getEffected()));
-		if (effect.getEffected() instanceof Npc) {
-			effect.getEffected().getAi().setStateIfNot(AIState.IDLE);
-			effect.getEffected().getAi().onCreatureEvent(AIEventType.ATTACK, effect.getEffected());
+		Creature effected = effect.getEffected();
+		effected.getEffectController().unsetAbnormal(AbnormalState.FEAR);
+		if (effected instanceof Npc npc) {
+			if (npc.getAi() instanceof NpcAI npcAI)
+				npcAI.onFearEnded();
+			if (!npc.getEffectController().isUnderFear())
+				npc.getMoveController().broadcastPositionSnapshot(); // the position packet forgets what the clients were told, see NpcMoveController
+			return;
 		}
-	}
-
-	static final class FearTask extends ForcedMovementTask {
-
-		/** Maximum heading deviation from the direct escape route, in heading units (3° each), one entry per attempt. */
-		private static final byte[] PLAYER_HEADING_DEVIATIONS = { 6, 6, 6, 6 };
-		/** Npcs try harder to get away, so their deviation cone widens with each attempt. */
-		private static final byte[] NPC_HEADING_DEVIATIONS = { 6, 17, 28, 38, 49 };
-		/** No step is taken while the target is farther away from the source of its fear than this. */
-		private static final int LEASH_DISTANCE = 100;
-		/** Closer than this the direction away from the source is undefined, and the target runs where the source faces. */
-		private static final float MIN_ESCAPE_DISTANCE = 0.05f;
-
-		private final Creature effector;
-
-		FearTask(Creature effector, Creature effected) {
-			super(effected);
-			this.effector = effector;
-		}
-
-		@Override
-		protected boolean isInControl() {
-			return effected.getEffectController().isUnderFear();
-		}
-
-		@Override
-		protected boolean act() {
-			if (!PositionUtil.isInRangeLimited(effected, effector, 0, LEASH_DISTANCE))
-				return false;
-			return step(getEscapeHeading(), effected instanceof Npc ? NPC_HEADING_DEVIATIONS : PLAYER_HEADING_DEVIATIONS);
-		}
-
-		private byte getEscapeHeading() {
-			if (Math.abs(effected.getX() - effector.getX()) < MIN_ESCAPE_DISTANCE && Math.abs(effected.getY() - effector.getY()) < MIN_ESCAPE_DISTANCE)
-				return effector.getHeading();
-			return PositionUtil.convertAngleToHeading(PositionUtil.calculateAngleFrom(effector, effected));
-		}
+		effected.getMoveController().abortMove();
+		PacketSendUtility.broadcastPacketAndReceive(effected, new SM_POSITION(effected));
 	}
 }

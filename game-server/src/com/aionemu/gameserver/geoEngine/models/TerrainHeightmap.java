@@ -5,7 +5,7 @@ import java.util.Arrays;
 public final class TerrainHeightmap {
 
 	private static final int MAX_Z_EXCLUSIVE = 2048; // valid z values range from 0 (inclusive) to 2048 (exclusive)
-	private static final float Z_SCALE = MAX_Z_EXCLUSIVE / (0xFFFF + 1f);
+	static final float Z_SCALE = MAX_Z_EXCLUSIVE / (0xFFFF + 1f);
 	static final int CUTOUT_BIT = 1; // bit 0 marks a per-cell cutout (cell south-east of this corner); vertex heights are even
 	private static final int HEIGHT_MASK = 0xFFFF & ~CUTOUT_BIT;
 
@@ -267,6 +267,19 @@ public final class TerrainHeightmap {
 		if ((meta & U8_FLAG) != 0)
 			return (u8Data[(meta & OFFSET_MASK) + localIdx] & CUTOUT_BIT) != 0;
 		return (u16Data[meta + localIdx] & CUTOUT_BIT) != 0;
+	}
+
+	int getRaw(int xIndex, int yIndex) {
+		if (tileMeta == null)
+			return Short.toUnsignedInt(flatValue);
+		int tileIdx = (xIndex >> TILE_SHIFT) * tilesY + (yIndex >> TILE_SHIFT);
+		int meta = tileMeta[tileIdx];
+		if (meta < 0)
+			return meta & 0xFFFF;
+		int localIdx = ((xIndex & TILE_MASK) << TILE_SHIFT) | (yIndex & TILE_MASK);
+		if ((meta & U8_FLAG) != 0)
+			return Short.toUnsignedInt(tileBase[tileIdx]) + (u8Data[(meta & OFFSET_MASK) + localIdx] & 0xFF);
+		return Short.toUnsignedInt(u16Data[meta + localIdx]);
 	}
 
 	/**
