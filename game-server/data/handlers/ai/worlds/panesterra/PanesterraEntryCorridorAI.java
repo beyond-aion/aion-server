@@ -55,8 +55,8 @@ public class PanesterraEntryCorridorAI extends GeneralNpcAI {
 			.anyMatch(event -> event.getEventTemplate().getName().equalsIgnoreCase("Beyond Aion Birthday Event"))) {
 			return true;
 		}
-		// Don't allow access if any fortress is under siege
-		if (Stream.of(10111, 10211, 10311, 10411).anyMatch(id -> SiegeService.getInstance().getSiege(id) != null)) {
+		// Don't allow access if any fortress is under siege or about to be
+		if (Stream.of(10111, 10211, 10311, 10411).anyMatch(id -> SiegeService.getInstance().isSiegePreparingOrActive(id))) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_CANT_READY_PANGAEA());
 			return false;
 		}

@@ -33,6 +33,7 @@ import com.aionemu.gameserver.spawnengine.SpawnEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldType;
 
 /**
@@ -53,10 +54,16 @@ public class SiegeService {
 	 * Singleton that is loaded on the class initialization. Guys, we really do not SingletonHolder classes
 	 */
 	private static final SiegeService instance = new SiegeService();
+	private static final int PVP_COUNTDOWN_SECONDS = 10;
+	/** Remaining seconds of the countdown at which enemies have to leave the location. */
+	private static final int ENEMY_EVICTION_SECONDS = 5;
+
 	/**
 	 * Map that holds fortressId to Siege. We can easily know what fortresses are under siege ATM :)
 	 */
 	private final Map<Integer, Siege<? extends SiegeLocation>> activeSieges = new ConcurrentHashMap<>();
+	private final Map<Integer, Object> pvpCountdowns = new ConcurrentHashMap<>();
+	private final Set<Integer> preparingSieges = ConcurrentHashMap.newKeySet();
 
 	// Player list on RVR Event.
 	private final AtomicBoolean isInitialized = new AtomicBoolean();
@@ -182,7 +189,14 @@ public class SiegeService {
 		log.debug("Starting preparations of siege Location:{}", locationId);
 		FortressLocation loc = getFortress(locationId);
 		// Set siege start timer..
-		ThreadPoolManager.getInstance().schedule(() -> startSiege(locationId), 300 * 1000);
+		preparingSieges.add(locationId);
+		ThreadPoolManager.getInstance().schedule(() -> {
+			try {
+				startSiege(locationId);
+			} finally {
+				preparingSieges.remove(locationId);
+			}
+		}, getPreparationMinutes(locationId) * 60 * 1000);
 		if (loc.getTemplate().getMaxOccupyCount() > 0 && loc.getOccupiedCount() >= loc.getTemplate().getMaxOccupyCount()
 			&& !loc.getRace().equals(SiegeRace.BALAUR)) {
 			log.debug("Resetting fortress to balaur control due to exceeded occupy count! locId:{}", locationId);
@@ -194,14 +208,45 @@ public class SiegeService {
 		}
 	}
 
+	/**
+	 * Sieges of fortresses and outposts start after {@link #PVP_COUNTDOWN_SECONDS} seconds, enemies are sent out of the location shortly before that.
+	 * Other locations start at once.
+	 */
 	public synchronized void startSiege(final int siegeLocationId) {
 		log.debug("Starting siege of siege location: {}", siegeLocationId);
 
 		// Siege should not be started two times
-		if (activeSieges.containsKey(siegeLocationId)) {
+		if (activeSieges.containsKey(siegeLocationId) || pvpCountdowns.containsKey(siegeLocationId)) {
 			log.error("Attempt to start siege twice for siege location: {}", siegeLocationId, new Exception());
 			return;
 		}
+		SiegeLocation location = getSiegeLocation(siegeLocationId);
+		if (!(location instanceof FortressLocation || location instanceof OutpostLocation)) {
+			beginSiege(siegeLocationId);
+			return;
+		}
+		// An expired callback must not consume a newer countdown for the same location.
+		Object countdownToken = new Object();
+		pvpCountdowns.put(siegeLocationId, countdownToken);
+		ThreadPoolManager.getInstance().schedule(() -> {
+			synchronized (this) {
+				if (pvpCountdowns.get(siegeLocationId) != countdownToken)
+					return;
+				if (WorldMapType.isPanesterraMap(location.getWorldId()))
+					PanesterraService.getInstance().clearFortressMap(location);
+				else
+					location.clearLocation();
+			}
+		}, (PVP_COUNTDOWN_SECONDS - ENEMY_EVICTION_SECONDS) * 1000);
+		ThreadPoolManager.getInstance().schedule(() -> {
+			synchronized (this) {
+				if (pvpCountdowns.remove(siegeLocationId, countdownToken))
+					beginSiege(siegeLocationId);
+			}
+		}, PVP_COUNTDOWN_SECONDS * 1000);
+	}
+
+	private void beginSiege(int siegeLocationId) {
 		Siege<? extends SiegeLocation> siege = newSiege(siegeLocationId);
 		activeSieges.put(siegeLocationId, siege);
 
@@ -219,6 +264,8 @@ public class SiegeService {
 	public synchronized void stopSiege(int siegeLocationId) {
 		log.debug("Stopping siege of siege location: {}", siegeLocationId);
 
+		if (pvpCountdowns.remove(siegeLocationId) != null)
+			return;
 		Siege<? extends SiegeLocation> siege = activeSieges.remove(siegeLocationId);
 		if (siege == null) {
 			log.debug("Siege of siege location {} is not in progress, it was captured earlier?", siegeLocationId);
@@ -241,6 +288,7 @@ public class SiegeService {
 			stopSiege(locId);
 			loc.setLegionId(legionId);
 		} else {
+			pvpCountdowns.remove(locId);
 			deSpawnNpcs(locId);
 			loc.setVulnerable(false);
 			loc.setUnderShield(false);
@@ -358,6 +406,21 @@ public class SiegeService {
 
 	public Siege<? extends SiegeLocation> getSiege(int siegeLocationId) {
 		return activeSieges.get(siegeLocationId);
+	}
+
+	public boolean isPvpCountdown(int locationId) {
+		return pvpCountdowns.containsKey(locationId);
+	}
+
+	public boolean isSiegeStartingOrActive(SiegeLocation location) {
+		return location.isVulnerable() || isPvpCountdown(location.getLocationId());
+	}
+
+	/**
+	 * @return True from the start of the siege preparations until the end of the siege.
+	 */
+	public boolean isSiegePreparingOrActive(int locationId) {
+		return preparingSieges.contains(locationId) || isPvpCountdown(locationId) || isSiegeInProgress(locationId);
 	}
 
 	public boolean isSiegeInProgress(int fortressId) {
@@ -570,6 +633,17 @@ public class SiegeService {
 		return null;
 	}
 
+	public SiegeLocation findFortressOrOutpost(int worldId, float x, float y, float z) {
+		FortressLocation fortress = findFortress(worldId, x, y, z);
+		if (fortress != null)
+			return fortress;
+		for (OutpostLocation outpost : getOutposts().values()) {
+			if (outpost.getWorldId() == worldId && outpost.isInsideLocation(x, y, z))
+				return outpost;
+		}
+		return null;
+	}
+
 	public void onPlayerLogin(final Player player) {
 		// not on login
 		// PacketSendUtility.sendPacket(player, new SM_ABYSS_ARTIFACT_INFO(getSiegeLocations().values()));
@@ -694,16 +768,21 @@ public class SiegeService {
 	}
 
 	/**
+	 * @return Five minutes for regular fortress sieges, ten minutes for Panesterra fortress sieges.
+	 */
+	private int getPreparationMinutes(int fortressId) {
+		return fortressId < 10000 ? 5 : 10;
+	}
+
+	/**
 	 * Modifies to original cron expression to add additional time for preparations.
-	 * Five minutes for regular fortress sieges.
-	 * Ten minutes for Panesterra fortress sieges.
 	 */
 	private String getPreparationCronString(String siegeTime, int fortressId) {
 		try {
 			String[] cronParts = siegeTime.split(" ");
 			byte minutes = Byte.parseByte(cronParts[1]);
 			byte hours = Byte.parseByte(cronParts[2]);
-			minutes -= (byte) (fortressId < 10000 ? 5 : 10);
+			minutes -= (byte) getPreparationMinutes(fortressId);
 			if (minutes < 0) {
 				minutes += 60;
 				hours -= 1;
