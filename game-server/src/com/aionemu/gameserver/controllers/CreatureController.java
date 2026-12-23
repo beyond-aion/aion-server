@@ -245,6 +245,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			}
 			getOwner().getObserveController().notifyAttackedObservers(attacker, effect == null ? 0 : effect.getSkillId());
 		}
+		if (notifyAttack)
+			getOwner().getObserveController().notifyHitReceivedObservers(attacker, effect == null ? 0 : effect.getSkillId());
 
 		getOwner().getAggroList().addDamage(attacker, damage, notifyAttack, hopType, effect != null);
 

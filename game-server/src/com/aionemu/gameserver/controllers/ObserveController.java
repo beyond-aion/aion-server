@@ -91,6 +91,9 @@ public class ObserveController {
 			case ATTACKED:
 				observer.attacked((Creature) object[0], (int) object[1]);
 				break;
+			case HIT_RECEIVED:
+				observer.hitReceived((Creature) object[0], (int) object[1]);
+				break;
 			case DEATH:
 				observer.died((Creature) object[0]);
 				break;
@@ -151,6 +154,10 @@ public class ObserveController {
 
 	public void notifyAttackedObservers(Creature creature, int skillId) {
 		notifyObservers(ObserverType.ATTACKED, creature, skillId);
+	}
+
+	public void notifyHitReceivedObservers(Creature attacker, int skillId) {
+		notifyObservers(ObserverType.HIT_RECEIVED, attacker, skillId);
 	}
 
 	public void notifyDotAttackedObservers(Creature creature, Effect effect) {
