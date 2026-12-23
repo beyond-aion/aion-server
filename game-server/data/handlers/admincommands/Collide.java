@@ -61,6 +61,7 @@ public class Collide extends AdminCommand {
 		vertices.add(new Vector3f(admin.getX(), admin.getY(), admin.getZ() + GeoService.getInstance().getSeeCheckOffset(admin)));
 
 		CollisionResults results = GeoService.getInstance().getCollisions(admin, targetX, targetY, targetZ + targetSeeCheckOffset);
+		msg.append(GeoService.getInstance().canSee(admin, target) ? "Your target is in sight.\n" : "Your target is not in sight.\n");
 		if (results.size() == 0) {
 			msg.append("No collisions found between you and your target.");
 		} else {

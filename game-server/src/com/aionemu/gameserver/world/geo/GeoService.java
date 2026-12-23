@@ -27,6 +27,7 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.house.HouseDoorState;
+import com.aionemu.gameserver.model.templates.BoundRadius;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -110,8 +111,6 @@ public class GeoService implements GameEngine {
 	 * @return True if object has unobstructed view on its target.
 	 */
 	public boolean canSee(VisibleObject object, VisibleObject target) {
-		float objectSeeCheckZ = object.getZ() + getSeeCheckOffset(object);
-		float targetSeeCheckZ = target.getZ() + getSeeCheckOffset(target);
 		float x = object.getX();
 		float y = object.getY();
 		float targetX = target.getX();
@@ -131,11 +130,24 @@ public class GeoService implements GameEngine {
 		if (target.getSpawn() != null) {
 			staticId = target.getSpawn().getStaticId();
 		}
+		if (staticId == 0 && object.getSpawn() != null)
+			staticId = object.getSpawn().getStaticId(); // its own mesh must not block its view
 		if (object instanceof Creature creature) {
 			race = creature.getRace();
 		}
 		IgnoreProperties ignoreProperties = IgnoreProperties.of(race, staticId);
-		return geoMaps.get(object.getWorldId()).canSee(x, y, objectSeeCheckZ, targetX, targetY, targetSeeCheckZ, object.getInstanceId(), ignoreProperties);
+		return geoMaps.get(object.getWorldId()).canSee(createBody(object, x, y), createBody(target, targetX, targetY), object.getInstanceId(),
+			ignoreProperties);
+	}
+
+	private GeoMap.Body createBody(VisibleObject object, float x, float y) {
+		BoundRadius boundRadius = object.getObjectTemplate().getBoundRadius();
+		if (object instanceof Player p && p.isTransformed() && p.getTransformModel().cantMove()) {
+			NpcTemplate t = DataManager.NPC_DATA.getNpcTemplate(p.getTransformModel().getModelId());
+			if (t != null)
+				boundRadius = t.getBoundRadius();
+		}
+		return new GeoMap.Body(x, y, object.getZ(), Math.max(boundRadius.getUpper(), 2));
 	}
 
 	public boolean canSee(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
