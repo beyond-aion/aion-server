@@ -185,6 +185,7 @@ public class CM_EMOTION extends AionClientPacket {
 			case WALK:
 				if (player.isFlying()) // cannot toggle walk when flying or gliding
 					return;
+				player.getController().cancelAllActions();
 				player.setState(CreatureState.WALK_MODE);
 				break;
 			case RUN:
@@ -211,6 +212,7 @@ public class CM_EMOTION extends AionClientPacket {
 					|| !player.ride.canSprint()) {
 					return;
 				}
+				player.getController().cancelAllActions();
 				player.setSprintMode(true);
 				player.getLifeStats().triggerFpReduce();
 				break;
@@ -218,6 +220,7 @@ public class CM_EMOTION extends AionClientPacket {
 				if (!player.isInPlayerMode(PlayerMode.RIDE) || !player.ride.canSprint() || !player.isInSprintMode()) {
 					return;
 				}
+				player.getController().cancelAllActions();
 				player.setSprintMode(false);
 				player.getLifeStats().triggerFpRestore();
 				break;
@@ -233,12 +236,12 @@ public class CM_EMOTION extends AionClientPacket {
 
 	/**
 	 * @return True if the action ends casts, item uses, gathering, crafting and the map teleport cast. Emotes and standing up from a chair don't.
-	 *         Flying, landing and switching the weapon booster on end them in their own case, once the action is allowed.
+	 *         FLY, LAND, WALK, POWERSHARD_ON, START_SPRINT, and END_SPRINT end them in their own case, once the action is allowed.
 	 */
 	private static boolean cancelsActions(EmotionType type) {
 		return switch (type) {
-			case JUMP, SIT, STAND, CHAIR_SIT, LAND_FLYTELEPORT, ATTACKMODE_IN_MOVE, NEUTRALMODE_IN_MOVE, WALK, RUN, POWERSHARD_OFF, ATTACKMODE_IN_STANDING,
-				NEUTRALMODE_IN_STANDING, START_SPRINT, END_SPRINT -> true;
+			case JUMP, SIT, STAND, CHAIR_SIT, LAND_FLYTELEPORT, ATTACKMODE_IN_MOVE, NEUTRALMODE_IN_MOVE, RUN, POWERSHARD_OFF, ATTACKMODE_IN_STANDING,
+				NEUTRALMODE_IN_STANDING -> true;
 			default -> false;
 		};
 	}
