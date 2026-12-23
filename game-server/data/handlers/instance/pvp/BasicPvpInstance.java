@@ -35,11 +35,12 @@ import com.aionemu.gameserver.world.WorldMapInstance;
  * - Idgel Dome<br>
  * - Engulfed Ophidan Bridge<br>
  * - Kamar Battlefield<br>
- * - Iron Wall Warfront
+ * - Iron Wall Warfront<br>
+ * Timings and scores are per battleground, see retail instant_dungeon_battleground.xml (field names in the hook comments).
  *
  * @author Estrayl
  */
-public class BasicPvpInstance extends GeneralInstanceHandler {
+public abstract class BasicPvpInstance extends GeneralInstanceHandler {
 
 	protected final List<Future<?>> tasks = new ArrayList<>();
 	protected final int raceStartPosition = Rnd.nextInt(2);
@@ -55,8 +56,8 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 		if (instanceScore == null)
 			return;
 
-		instanceScore.addPointsByRace(Race.ELYOS, 1000);
-		instanceScore.addPointsByRace(Race.ASMODIANS, 1000);
+		instanceScore.addPointsByRace(Race.ELYOS, getBaseScore());
+		instanceScore.addPointsByRace(Race.ASMODIANS, getBaseScore());
 		updateProgress(InstanceProgressionType.REINFORCE_MEMBER);
 		spawnFactionRelatedNpcs();
 		tasks.add(ThreadPoolManager.getInstance().schedule(this::startPreparation, getReinforceMemberPhaseDelay()));
@@ -67,13 +68,16 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 
 	private void startPreparation() {
 		updateProgress(InstanceProgressionType.PREPARING);
-		tasks.add(ThreadPoolManager.getInstance().schedule(this::onStart, 60000));
+		instance.getPlayersInside().forEach(this::portToStartPosition); // split the alliance groups, no teleport once the battle runs
+		tasks.add(ThreadPoolManager.getInstance().schedule(this::onStart, getPreparingPhaseDelay()));
 	}
 
 	protected void onStart() {
 	}
 
-	protected void onStop(boolean isBossKilled) {
+	protected synchronized void onStop(boolean isBossKilled) {
+		if (instanceScore.getInstanceProgressionType() == InstanceProgressionType.END_PROGRESS)
+			return;
 		cancelTasks();
 		updateProgress(InstanceProgressionType.END_PROGRESS);
 
@@ -84,9 +88,7 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 		tasks.add(ThreadPoolManager.getInstance().schedule(() -> instance.getPlayersInside().forEach(this::leaveInstance), 60000));
 	}
 
-	protected void setAndDistributeRewards(Player player, PvpInstancePlayerReward reward, Race winningRace, boolean isBossKilled) {
-
-	}
+	protected abstract void setAndDistributeRewards(Player player, PvpInstancePlayerReward reward, Race winningRace, boolean isBossKilled);
 
 	protected void distributeRewards(Player player, PvpInstancePlayerReward reward) {
 		PacketSendUtility.sendPacket(player, new SM_INSTANCE_SCORE(instance.getMapId(),
@@ -129,17 +131,15 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 		sendPacket(new SM_INSTANCE_SCORE(instance.getMapId(),
 			new PvpInstanceScoreWriter(instanceScore, InstanceScoreType.UPDATE_PLAYER_BUFF_STATUS, victim.getObjectId(), 60), getTime()));
 		if (lastAttacker instanceof Player killer && killer.getRace() != victim.getRace()) {
-			int killPoints = 200;
-			if (instanceScore.isStartProgress() && getTime() <= 600000 && victim.getRace() != instanceScore.getRaceWithHighestPoints())
-				killPoints += 100; // After 10 minutes the outplayed faction gets bonus points
-
+			int killPoints = getPlayerKillPoints(killer);
 			if (victim.getAbyssRank().getRank().getId() - killer.getAbyssRank().getRank().getId() >= 4)
 				killPoints *= 1.6f;
 
 			updatePoints(killer, killer.getRace(), null, killPoints, false, true);
 		}
 
-		updatePoints(victim, victim.getRace(), null, -100, true, false);
+		if (getDeathScore() > 0)
+			updatePoints(victim, victim.getRace(), null, -getDeathScore(), true, false);
 		return true;
 	}
 
@@ -172,16 +172,86 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 		cancelTasks();
 	}
 
+	/**
+	 * adjust_time
+	 */
 	protected int getReinforceMemberPhaseDelay() {
+		return 0;
+	}
+
+	/**
+	 * wait_time
+	 */
+	protected int getPreparingPhaseDelay() {
 		return 60000;
+	}
+
+	/**
+	 * limit_time
+	 */
+	protected abstract int getBattleDuration();
+
+	/**
+	 * base_score
+	 */
+	protected int getBaseScore() {
+		return 0;
+	}
+
+	/**
+	 * pc_kill_score, used until {@link #getScoreModStartTime()} and on a tie
+	 */
+	protected abstract int getKillScore();
+
+	/**
+	 * pc_die_score
+	 */
+	protected int getDeathScore() {
+		return 0;
+	}
+
+	/**
+	 * scoremod_starttime
+	 */
+	protected abstract int getScoreModStartTime();
+
+	/**
+	 * scoremod_win, assumed to go to the trailing faction (comeback rule), the client text is unverified
+	 */
+	protected abstract int getTrailingKillScore();
+
+	/**
+	 * scoremod_lose, assumed to go to the leading faction
+	 */
+	protected abstract int getLeadingKillScore();
+
+	/**
+	 * score_limit_gap: the battle ends once one faction leads by this many points
+	 */
+	protected int getScoreLimitGap() {
+		return Integer.MAX_VALUE;
+	}
+
+	private int getPlayerKillPoints(Player killer) {
+		Race leadingRace = instanceScore.getRaceWithHighestPoints();
+		if (getElapsedBattleTime() < getScoreModStartTime() || leadingRace == Race.NONE)
+			return getKillScore();
+		return killer.getRace() == leadingRace ? getLeadingKillScore() : getTrailingKillScore();
+	}
+
+	/**
+	 * @return Milliseconds since the battle (START_PROGRESS) began, or 0 if it is not running.
+	 */
+	protected long getElapsedBattleTime() {
+		return instanceScore.isStartProgress() ? System.currentTimeMillis() - startTime : 0;
 	}
 
 	protected int getTime() {
 		int current = (int) (System.currentTimeMillis() - startTime);
 		return switch (instanceScore.getInstanceProgressionType()) {
-			case REINFORCE_MEMBER -> 120000 - current;
-			case PREPARING -> 60000 - current;
-			case START_PROGRESS, END_PROGRESS -> 1200000 - current;
+			case REINFORCE_MEMBER -> getReinforceMemberPhaseDelay() - current;
+			case PREPARING -> getPreparingPhaseDelay() - current;
+			case START_PROGRESS, END_PROGRESS -> getBattleDuration() - current;
 		};
 	}
 
@@ -224,6 +294,8 @@ public class BasicPvpInstance extends GeneralInstanceHandler {
 			new SM_INSTANCE_SCORE(instance.getMapId(), new PvpInstanceScoreWriter(instanceScore, InstanceScoreType.UPDATE_FACTION_SCORE, race), getTime()));
 		sendPacket(new SM_INSTANCE_SCORE(instance.getMapId(),
 			new PvpInstanceScoreWriter(instanceScore, InstanceScoreType.UPDATE_ALL_PLAYER_INFO, instance.getPlayersInside()), getTime()));
+		if (Math.abs(instanceScore.getElyosPoints() - instanceScore.getAsmodiansPoints()) >= getScoreLimitGap())
+			onStop(false);
 	}
 
 	protected void revivePlayerOnEnd(Player player) {

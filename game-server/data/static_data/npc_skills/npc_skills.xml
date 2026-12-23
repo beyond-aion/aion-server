@@ -35169,53 +35169,10 @@
 		<npc_skill id="17298" lv="65" prob="67" />
 		<npc_skill id="20664" lv="65" prob="0" />
 	</npc_skills>
-	<npc_skills npc_ids="232847">
-		<npc_skill id="20700" lv="1" prob="57" min_hp="95" />
-		<npc_skill id="20701" lv="20" prob="43" min_hp="95" />
-		<npc_skill id="17294" lv="1" prob="0" />
-		<npc_skill id="21285" lv="1" prob="0" />
-		<npc_skill id="20702" lv="10" prob="0" />
-	</npc_skills>
-	<npc_skills npc_ids="232848">
-		<npc_skill id="20700" lv="1" prob="41" min_hp="95" />
-		<npc_skill id="20701" lv="20" prob="34" min_hp="95" />
-		<npc_skill id="20712" lv="1" prob="24" />
-		<npc_skill id="17722" lv="1" prob="0" />
-		<npc_skill id="17338" lv="1" prob="0" />
-		<npc_skill id="17335" lv="1" prob="0" />
-	</npc_skills>
-	<npc_skills npc_ids="232849">
-		<npc_skill id="20700" lv="1" prob="42" min_hp="95" />
-		<npc_skill id="20701" lv="1" prob="42" min_hp="95" />
-		<npc_skill id="21292" lv="1" prob="16" />
-		<npc_skill id="20858" lv="1" prob="0" />
-		<npc_skill id="21293" lv="1" prob="0" />
-		<npc_skill id="21299" lv="1" prob="0" />
-	</npc_skills>
-	<npc_skills npc_ids="232850">
-		<npc_skill id="20700" lv="1" prob="65" min_hp="95" />
-		<npc_skill id="20960" lv="1" prob="18" />
-		<npc_skill id="20715" lv="1" prob="18" />
-		<npc_skill id="20959" lv="1" prob="0" />
-		<npc_skill id="20714" lv="1" prob="0" />
-	</npc_skills>
-	<npc_skills npc_ids="232851">
-		<npc_skill id="20700" lv="1" prob="31" min_hp="95" />
-		<npc_skill id="21294" lv="1" prob="31" />
-		<npc_skill id="21296" lv="10" prob="0" />
-		<npc_skill id="20704" lv="10" prob="19" />
-		<npc_skill id="21297" lv="1" prob="19" />
-	</npc_skills>
 	<npc_skills npc_ids="232852">
 		<npc_skill id="20897" lv="1" prob="58" />
 		<npc_skill id="16443" lv="30" prob="17" />
 		<npc_skill id="21285" lv="65" prob="25" />
-	</npc_skills>
-	<npc_skills npc_ids="232855">
-		<npc_skill id="17122" lv="65" prob="100" />
-	</npc_skills>
-	<npc_skills npc_ids="232856">
-		<npc_skill id="17122" lv="65" prob="25" max_hp="0" />
 	</npc_skills>
 	<npc_skills npc_ids="232995">
 		<npc_skill id="16465" lv="1" prob="60" />
@@ -35410,18 +35367,9 @@
 		<npc_skill id="20700" lv="1" prob="15" />
 		<npc_skill id="16822" lv="1" prob="15" />
 	</npc_skills>
-	<npc_skills npc_ids="233261">
-		<npc_skill id="20700" lv="1" prob="44" />
-		<npc_skill id="16822" lv="1" prob="29" />
-		<npc_skill id="17332" lv="1" prob="20" />
-		<npc_skill id="17333" lv="1" prob="7" />
-	</npc_skills>
 	<npc_skills npc_ids="233318">
 		<npc_skill id="21300" lv="1" prob="33" />
 		<npc_skill id="17558" lv="1" prob="11" />
-	</npc_skills>
-	<npc_skills npc_ids="233324">
-		<npc_skill id="17332" lv="1" prob="25" max_hp="0" />
 	</npc_skills>
 	<npc_skills npc_ids="233388">
 		<npc_skill id="16516" lv="56" prob="25" max_hp="5" />

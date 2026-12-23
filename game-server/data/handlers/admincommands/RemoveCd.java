@@ -20,8 +20,8 @@ import consolecommands.Clearusercoolt;
 public class RemoveCd extends AdminCommand {
 
 	public RemoveCd() {
-		super("removecd", "Clears cooldowns for skills, items and instances.", """
-			 - Removes all item and skill cooldowns of your target.
+		super("removecd", "Clears cooldowns for skills, items, bind point teleports and instances.", """
+			 - Removes all skill, item and bind point teleport cooldowns of your target.
 			instance all - Removes all instance cooldowns of your target.
 			instance <world ID> - Removes the specified instance cooldown of your target.
 			Note: Any actions default to your character, if no player is targeted.
@@ -32,14 +32,14 @@ public class RemoveCd extends AdminCommand {
 	public void execute(Player admin, String... params) {
 		Player target = admin.getTarget() instanceof Player p ? p : admin;
 		if (params.length == 0) {
-			removeSkillCooldowns(target);
+			removeSkillAndHotspotCooldowns(target);
 			removeItemCooldowns(target);
 			target.getHouseObjectCooldowns().clear();
 			if (target.equals(admin)) {
-				sendInfo(admin, "Your item and skill cooldowns were removed.");
+				sendInfo(admin, "Your skill, item and bind point teleport cooldowns were removed.");
 			} else {
-				sendInfo(admin, "You have removed item and skill cooldowns of " + name(target) + '.');
-				sendInfo(target, name(admin) + " removed your item and skill cooldowns.");
+				sendInfo(admin, "You have removed skill, item and bind point teleport cooldowns of " + name(target) + '.');
+				sendInfo(target, name(admin) + " removed your skill, item and bind point teleport cooldowns.");
 			}
 		} else if (params[0].equalsIgnoreCase("instance") && params.length >= 2) {
 			if (params[1].equalsIgnoreCase("all")) {
@@ -63,13 +63,15 @@ public class RemoveCd extends AdminCommand {
 		}
 	}
 
-	public static void removeSkillCooldowns(Player player) {
-		if (player.getSkillCoolDowns() == null || player.getSkillCoolDowns().isEmpty())
-			return;
-		long nowMillis = System.currentTimeMillis();
-		List<Integer> cooldownIds = player.getSkillCoolDowns().entrySet().stream().filter(e -> e.getValue() > nowMillis).map(Entry::getKey).toList();
-		PacketSendUtility.sendPacket(player, new SM_SKILL_COOLDOWN(player, cooldownIds));
-		player.getSkillCoolDowns().clear();
+	public static void removeSkillAndHotspotCooldowns(Player player) {
+		if (player.getSkillCoolDowns() != null && !player.getSkillCoolDowns().isEmpty()) {
+			long nowMillis = System.currentTimeMillis();
+			List<Integer> cooldownIds = player.getSkillCoolDowns().entrySet().stream().filter(e -> e.getValue() > nowMillis).map(Entry::getKey).toList();
+			PacketSendUtility.sendPacket(player, new SM_SKILL_COOLDOWN(player, cooldownIds));
+			player.getSkillCoolDowns().clear();
+		}
+		if (player.getHotspot().hasCooldown())
+			player.getHotspot().resetCooldown();
 	}
 
 	public static void removeItemCooldowns(Player player) {

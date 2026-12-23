@@ -24,10 +24,10 @@
 		<routestep x="286.4007" y="225.9253" z="392.402" />
 	</walker_template>
 	<walker_template route_id="0AC9FB86BF5B4F08FEE97404449CDC164D508B0B">
-		<routestep x="287.62" y="290.30" z="351.27" />
-		<routestep x="282.90" y="295.99" z="351.27" />
-		<routestep x="278.56" y="301.37" z="351.27" />
-		<routestep x="282.82" y="296.11" z="351.27" />
+		<routestep x="287.62" y="290.30" z="351.8989" />
+		<routestep x="282.90" y="295.99" z="351.8994" />
+		<routestep x="278.56" y="301.37" z="351.8992" />
+		<routestep x="282.82" y="296.11" z="351.8994" />
 	</walker_template>
 	<walker_template route_id="1A0768D74C165449BC9B5CFDEDA691B1306F58FA">
 		<routestep x="296.28" y="250.75" z="392.48" />
@@ -50,12 +50,12 @@
 		<routestep x="297.23" y="307.83" z="351.89493" />
 	</walker_template>
 	<walker_template route_id="B214720058BC3BBA7DAA44808BD8326DD54BA3B5">
-		<routestep x="297.33" y="210.89" z="392.62" />
-		<routestep x="294.27" y="207.29" z="392.62" />
-		<routestep x="291.03" y="203.18" z="392.62" />
-		<routestep x="295.02" y="207.61" z="392.62" />
-		<routestep x="298.42" y="211.55" z="392.62" />
-		<routestep x="301.21" y="214.72" z="392.62" />
+		<routestep x="297.33" y="210.89" z="392.4016" />
+		<routestep x="294.27" y="207.29" z="392.4021" />
+		<routestep x="291.03" y="203.18" z="392.4021" />
+		<routestep x="295.02" y="207.61" z="392.4021" />
+		<routestep x="298.42" y="211.55" z="392.4016" />
+		<routestep x="301.21" y="214.72" z="392.4019" />
 	</walker_template>
 	<walker_template route_id="2534AC534E22B6FCF775619522B33EE9904217CF">
 		<routestep x="243.69" y="330.70" z="392.4409" />

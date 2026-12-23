@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
@@ -25,6 +26,7 @@ public class CM_CLOSE_DIALOG extends AionClientPacket {
 		if (target == null)
 			return;
 		DialogService.onCloseDialog(player, target);
-		sendPacket(new SM_LOOKATOBJECT(target));
+		if (!(target instanceof Npc npc) || npc.canBroadcastTargetChange())
+			sendPacket(new SM_LOOKATOBJECT(target));
 	}
 }

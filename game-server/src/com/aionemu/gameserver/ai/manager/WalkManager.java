@@ -17,6 +17,7 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -118,7 +119,13 @@ public class WalkManager {
 			return false;
 		RouteStep nextStep = findNextRoutStep(owner);
 		owner.getMoveController().setRouteStep(nextStep);
-		EmoteManager.emoteStartWalking(npcAI.getOwner());
+		int spawnState = owner.getSpawn() != null ? owner.getSpawn().getState() : 0;
+		if ((spawnState & CreatureState.WEAPON_EQUIPPED.getId()) != 0)
+			EmoteManager.emoteStartRunning(owner, true);
+		else if (spawnState == CreatureState.ACTIVE.getId())
+			EmoteManager.emoteStartRunning(owner, false);
+		else
+			EmoteManager.emoteStartWalking(owner);
 		startRouteStepNow(npcAI, nextStep);
 		return true;
 	}
@@ -296,8 +303,8 @@ public class WalkManager {
 	 * The geo based goal: the height comes from the closest collision of the geo data, as before the navigation goal existed.
 	 */
 	private static void moveToGeoRandomPoint(Npc owner, float nextX, float nextY) {
-		if (GeoDataConfig.MODE == Mode.ON && GeoDataConfig.GEO_NPC_MOVE) {
-			Vector3f loc = GeoService.getInstance().getClosestCollision(owner, nextX, nextY, owner.getZ(), true, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
+		if (GeoDataConfig.MODE == Mode.ON) {
+			Vector3f loc = GeoService.getInstance().findMovementCollision(owner, nextX, nextY, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
 			owner.getMoveController().moveToPoint(loc.x, loc.y, loc.z);
 		} else {
 			owner.getMoveController().moveToPoint(nextX, nextY, owner.getZ());

@@ -46,8 +46,7 @@ public class CM_MANASTONE extends AionClientPacket {
 			return;
 		Player player = getConnection().getActivePlayer();
 
-		player.getController().cancelCurrentSkill(null);
-		player.getController().cancelUseItem();
+		player.getController().cancelAllActions();
 
 		switch (action) {
 			case ENCHANT, SOCKET_MANASTONE -> {

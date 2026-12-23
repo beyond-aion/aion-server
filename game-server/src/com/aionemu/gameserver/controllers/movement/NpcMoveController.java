@@ -1083,7 +1083,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		float endX = ownerX + (targetDestX - ownerX) * fraction;
 		float endY = ownerY + (targetDestY - ownerY) * fraction;
 		float endZ = ownerZ + (targetDestZ - ownerZ) * fraction;
-		if (GeoDataConfig.GEO_NPC_MOVE && GeoDataConfig.MODE == Mode.ON && owner.getAi().getSubState() != AISubState.WALK_PATH
+		if (GeoDataConfig.MODE == Mode.ON && owner.getAi().getSubState() != AISubState.WALK_PATH
 				&& owner.getAi().getState() != AIState.RETURNING && owner.getGameStats().getNextGeoZUpdate() < now
 				&& (owner.getSpawn().getX() != targetDestX || owner.getSpawn().getY() != targetDestY || owner.getSpawn().getZ() != targetDestZ)) {
 			float geoZ = GeoService.getInstance().getZ(owner.getWorldId(), endX, endY, endZ + 2, Math.min(endZ, ownerZ) - 2, owner.getInstanceId());

@@ -103,7 +103,6 @@ public class Skill {
 	private float castSpeedForAnimationBoostAndChargeSkills; // cast speed can boost the animation time of the current skill and the hit time of the following skill
 	private long castStartTime;
 	private boolean chainResetOnCastStart;
-	private int hate;
 	private NpcUseSkillState npcSkillUseState;
 
 	public enum SkillMethod {
@@ -804,6 +803,12 @@ public class Skill {
 			playerEffector.getController().enterCombat(true);
 			playerEffector.blockQuitting();
 		}
+		if (isHostile()) { // blocks the targets once the effects are calculated, even if they're resisted or land later
+			for (Effect effect : effects) {
+				if (effect.getEffected() instanceof Player effectedPlayer && effectedPlayer != effector)
+					effectedPlayer.getHotspot().blockUseForTenSeconds();
+			}
+		}
 
 		boolean isItemSkill = skillMethod == SkillMethod.ITEM;
 		boolean sentCastSpellResultPacket = false;
@@ -1274,13 +1279,5 @@ public class Skill {
 
 	public boolean isInstantSkill() {
 		return hitTime == 0 || skillTemplate.getMotion() != null && skillTemplate.getMotion().isInstantSkill();
-	}
-
-	public int getHate() {
-		return hate;
-	}
-
-	public void setHate(int hate) {
-		this.hate = hate;
 	}
 }

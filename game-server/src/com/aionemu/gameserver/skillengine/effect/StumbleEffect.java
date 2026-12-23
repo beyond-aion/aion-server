@@ -59,12 +59,8 @@ public class StumbleEffect extends EffectTemplate {
 			return;
 		if (effect.isSubEffect() && !(effect.getEffected() instanceof Player))
 			effect.setSubEffectType(SubEffectType.STUMBLE);
-		final Creature effector = effect.getEffector();
-		final Creature effected = effect.getEffected();
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(PositionUtil.getHeadingTowards(effector, effect.getEffected())));
-		float x1 = (float) (Math.cos(radian) * 2);
-		float y1 = (float) (Math.sin(radian) * 2);
-		Vector3f closestCollision = GeoService.getInstance().getClosestCollision(effected, effected.getX() + x1, effected.getY() + y1, effected.getZ());
+		float directionAngle = PositionUtil.convertHeadingToAngle(PositionUtil.getHeadingTowards(effect.getEffector(), effect.getEffected()));
+		Vector3f closestCollision = GeoService.getInstance().findMovementCollision(effect.getEffected(), directionAngle, 2);
 		effect.setTargetLoc(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ());
 	}
 

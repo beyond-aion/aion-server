@@ -210,7 +210,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 *         from the current position towards the destination.
 	 */
 	protected MovementModifierDirection calculateMovementDirection() {
-		if (PositionUtil.getDistance(owner.getX(), owner.getY(), targetDestX, targetDestY) < MOVE_CHECK_OFFSET)
+		if (PositionUtil.isInRange(owner.getX(), owner.getY(), targetDestX, targetDestY, MOVE_CHECK_OFFSET))
 			return MovementModifierDirection.NONE;
 		return calculateDirection(PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), targetDestX, targetDestY), heading);
 	}

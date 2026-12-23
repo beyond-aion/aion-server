@@ -105,7 +105,7 @@ final class NpcMoveGoal {
 				return false;
 			}
 			if (!PositionUtil.isInRange(target, pointX, pointY, pointZ, CreatureMoveController.MOVE_CHECK_OFFSET)) {
-				if (!useNavigation && GeoDataConfig.GEO_NPC_MOVE && !owner.isInFlyingState() && target instanceof Creature creature && (nextPointFromGeo || (nextPointFromGeo = !isOnGround(creature)))) {
+				if (!useNavigation && GeoDataConfig.MODE == GeoDataConfig.Mode.ON && !owner.isInFlyingState() && target instanceof Creature creature && (nextPointFromGeo || (nextPointFromGeo = !isOnGround(creature)))) {
 					if (trySetValidGeoPoint(target.getX(), target.getY()) && nextPointFromGeo) {
 						nextPointFromGeo = !isOnGround(creature);
 					}

@@ -84,29 +84,35 @@ public class AIActions {
 	 */
 	public static void addRequest(AbstractAI<? extends Creature> ai, Player player, int requestId, int rangeOrCooldownSeconds, AIRequest request,
 		Object... requestParams) {
+		DialogObserver observer = rangeOrCooldownSeconds <= 0 ? null : new DialogObserver(ai.getOwner(), player, rangeOrCooldownSeconds) {
+
+			@Override
+			public void tooFar() {
+				responder.getObserveController().removeObserver(this);
+				if (responder.getResponseRequester().remove(requestId))
+					request.denyRequest(requester, responder);
+			}
+		};
 		boolean requested = player.getResponseRequester().putRequest(requestId, new RequestResponseHandler<Creature>(ai.getOwner()) {
 
 			@Override
 			public void denyRequest(Creature requester, Player responder) {
+				if (observer != null)
+					responder.getObserveController().removeObserver(observer);
 				request.denyRequest(requester, responder);
 			}
 
 			@Override
 			public void acceptRequest(Creature requester, Player responder) {
+				if (observer != null)
+					responder.getObserveController().removeObserver(observer);
 				request.acceptRequest(requester, responder, requestId);
 			}
 		});
 
 		if (requested) {
-			if (rangeOrCooldownSeconds > 0) {
-				player.getObserveController().addObserver(new DialogObserver(ai.getOwner(), player, rangeOrCooldownSeconds) {
-
-					@Override
-					public void tooFar() {
-						request.denyRequest(requester, responder);
-					}
-				});
-			}
+			if (observer != null)
+				player.getObserveController().addObserver(observer);
 			PacketSendUtility.sendPacket(player, new SM_QUESTION_WINDOW(requestId, ai.getObjectId(), rangeOrCooldownSeconds, requestParams));
 		}
 	}

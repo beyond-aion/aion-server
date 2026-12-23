@@ -1,6 +1,5 @@
 package com.aionemu.gameserver.geoEngine.scene;
 
-import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
@@ -20,24 +19,24 @@ public final class ShieldNode extends DespawnableNode {
 	}
 
 	@Override
-	public int collideWith(Collidable other, CollisionResults results) {
+	protected boolean canCollide(CollisionResults results) {
 		if (siegeLocationId == 0) // not registered by ShieldService
-			return 0;
+			return false;
 		IgnoreProperties ignoreProperties = results.getIgnoreProperties();
 		if (ignoreProperties == IgnoreProperties.ANY_RACE)
-			return 0;
+			return false;
 		SiegeLocation loc = SiegeService.getInstance().getSiegeLocation(siegeLocationId);
 		if (loc != null) {
 			if (!loc.isUnderShield())
-				return 0;
-			if (ignoreProperties != null) {
+				return false;
+			if (ignoreProperties != null && ignoreProperties.getRace() != null) {
 				if (loc.getRace() != SiegeRace.BALAUR && ignoreProperties.getRace().getRaceId() == loc.getRace().getRaceId())
-					return 0;
+					return false;
 				if (loc.getRace() == SiegeRace.BALAUR && ignoreProperties.getRace() == IgnoreProperties.BALAUR.getRace())
-					return 0;
+					return false;
 			}
 		}
-		return super.collideWith(other, results);
+		return true;
 	}
 
 	@Override

@@ -10,6 +10,7 @@ import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.templates.npc.NpcRotation;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_HEADING_UPDATE;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -114,6 +115,9 @@ public class ThinkEventHandler {
 
 	public static boolean shouldResetHeading(NpcAI npcAI) {
 		SpawnTemplate spawn = npcAI.getOwner().getSpawn();
-		return npcAI.getTarget() == null && spawn != null && !npcAI.getOwner().getMoveController().isInMove() && npcAI.getPosition().getHeading() != spawn.getHeading() && npcAI.getOwner().isAtSpawnLocation();
+		return npcAI.getTarget() == null && spawn != null && !npcAI.getOwner().hasStatic()
+			&& npcAI.getOwner().getObjectTemplate().getRotation() != NpcRotation.NEVER
+			&& !npcAI.getOwner().getMoveController().isInMove() && npcAI.getPosition().getHeading() != spawn.getHeading()
+			&& npcAI.getOwner().isAtSpawnLocation();
 	}
 }

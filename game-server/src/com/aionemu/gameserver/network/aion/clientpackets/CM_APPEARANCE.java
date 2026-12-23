@@ -42,6 +42,7 @@ public class CM_APPEARANCE extends AionClientPacket {
 			return;
 		final Player player = getConnection().getActivePlayer();
 
+		player.getHotspot().cancel();
 		switch (service) {
 			case RENAME_CHARACTER -> tryChangeCharacterName(player, Util.convertName(newName), itemObjId);
 			case RENAME_LEGION -> tryChangeLegionName(player, newName, itemObjId);

@@ -62,16 +62,19 @@ public class SiegeCommand extends AdminCommand {
 	}
 
 	private void startSiege(Player player, SiegeLocation loc) {
-		if (SiegeService.getInstance().isSiegeInProgress(loc.getLocationId())) {
+		if (SiegeService.getInstance().isSiegeInProgress(loc.getLocationId()) || SiegeService.getInstance().isPvpCountdown(loc.getLocationId())) {
 			sendInfo(player, "This location is already under siege.");
 		} else {
 			SiegeService.getInstance().startSiege(loc.getLocationId());
-			sendInfo(player, "Started siege at " + getLocationName(loc));
+			if (SiegeService.getInstance().isPvpCountdown(loc.getLocationId()))
+				sendInfo(player, "Siege at " + getLocationName(loc) + " starts in a few seconds");
+			else
+				sendInfo(player, "Started siege at " + getLocationName(loc));
 		}
 	}
 
 	private void stopSiege(Player player, SiegeLocation loc) {
-		if (!SiegeService.getInstance().isSiegeInProgress(loc.getLocationId())) {
+		if (!SiegeService.getInstance().isSiegeInProgress(loc.getLocationId()) && !SiegeService.getInstance().isPvpCountdown(loc.getLocationId())) {
 			sendInfo(player, "This location is not under siege.");
 		} else {
 			SiegeService.getInstance().stopSiege(loc.getLocationId());

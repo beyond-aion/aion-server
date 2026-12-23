@@ -15,7 +15,6 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
-import com.aionemu.gameserver.model.gameobjects.AionObject;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
@@ -30,6 +29,7 @@ import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.container.PlayerContainer;
 import com.aionemu.gameserver.world.exceptions.AlreadySpawnedException;
 import com.aionemu.gameserver.world.exceptions.DuplicateAionObjectException;
+import com.aionemu.gameserver.world.geo.PassByMaterialService;
 
 /**
  * World object for storing and spawning, despawning etc players and other in-game objects. It also manage WorldMaps and instances.
@@ -279,6 +279,7 @@ public class World {
 			return;
 		}
 
+		float oldX = position.getX(), oldY = position.getY(), oldZ = position.getZ();
 		position.setXYZH(newX, newY, newZ, newHeading);
 		if (forgetSentMovement && object instanceof Npc npc)
 			npc.getMoveController().forgetSentMovement(); // the clients get this position without a movement packet of the NPC
@@ -302,6 +303,8 @@ public class World {
 			if (notifyMove && object instanceof Creature creature)
 				CreatureMoveNotifier.notifyMove(creature);
 		}
+		if (object instanceof Creature creature)
+			PassByMaterialService.onMove(creature, oldX, oldY, oldZ);
 	}
 
 	/**

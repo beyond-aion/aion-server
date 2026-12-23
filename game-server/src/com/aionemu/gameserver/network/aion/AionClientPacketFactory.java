@@ -260,7 +260,7 @@ public class AionClientPacketFactory extends ClientPacketFactory<AionConnection,
 		// register(241, ); // C_REQUEST_NP_LOGIN_GAMESVR
 		// register(242, ); // C_REQUEST_NP_CONSUME_TOKEN
 		// register(243, ); // C_REQUEST_NP_AUTH_TOKEN
-		register(244, CM_BIND_POINT_TELEPORT.class, State.IN_GAME);// C_HOTSPOT
+		register(244, CM_HOTSPOT.class, State.IN_GAME); // C_HOTSPOT
 		// register(245, ); // C_ACCUSE_CHAT_SPAMMER
 		register(246, CM_UPGRADE_ARCADE.class, State.IN_GAME); // C_GOTCHA_REQUEST
 		register(247, CM_ITEM_PURIFICATION.class, State.IN_GAME); // C_ITEM_UPGRADE

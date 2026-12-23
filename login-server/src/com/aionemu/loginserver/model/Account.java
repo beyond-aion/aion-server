@@ -307,4 +307,9 @@ public class Account {
 
 		return result;
 	}
+
+	@Override
+	public String toString() {
+		return "Account [id=" + id + ", name=" + name + "]";
+	}
 }

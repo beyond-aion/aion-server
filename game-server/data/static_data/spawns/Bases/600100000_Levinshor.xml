@@ -13,7 +13,7 @@
 				</spawn>
 				<!-- Guardian Windblade -->
 				<spawn npc_id="235318" handler="ATTACKER">
-					<spot x="809.0790" y="626.8760" z="275.5" h="75"/>
+					<spot x="809.0790" y="626.8760" z="276.5" h="75"/>
 				</spawn>
 				<!-- Guardian Templar -->
 				<spawn npc_id="235184" handler="SENTINEL" respawn_time="295">
@@ -100,7 +100,7 @@
 				</spawn>
 				<!-- Archon Quickblade -->
 				<spawn npc_id="235312" handler="ATTACKER">
-					<spot x="809.0790" y="626.8760" z="275.5" h="75"/>
+					<spot x="809.0790" y="626.8760" z="276.5" h="75"/>
 				</spawn>
 				<!-- Archon Knight -->
 				<spawn npc_id="235196" handler="SENTINEL" respawn_time="295">
@@ -187,7 +187,7 @@
 				</spawn>
 				<!-- Drakan Spiralblade -->
 				<spawn npc_id="235313" handler="ATTACKER">
-					<spot x="809.0790" y="626.8760" z="275.5" h="75"/>
+					<spot x="809.0790" y="626.8760" z="276.5" h="75"/>
 				</spawn>
 				<!-- Sheban Scaleguard -->
 				<spawn npc_id="235172" handler="SENTINEL" respawn_time="295">
@@ -334,11 +334,11 @@
 				</spawn>
 				<!-- Widena -->
 				<spawn npc_id="802571" handler="SENTINEL" respawn_time="295">
-					<spot x="539.07776" y="577.54901" z="265.25113" h="45"/>
+					<spot x="539.07776" y="577.54901" z="265.375" h="45"/>
 				</spawn>
 				<!-- Ketide -->
 				<spawn npc_id="802578" handler="SENTINEL" respawn_time="295">
-					<spot x="531.72668" y="589.90375" z="264.86246" h="110"/>
+					<spot x="531.72668" y="589.90375" z="265.256" h="110"/>
 				</spawn>
 				<!-- Dukke -->
 				<spawn npc_id="805282" handler="MERCHANT" respawn_time="295">
@@ -502,9 +502,9 @@
 				<!-- Tomul Shaman PR -->
 				<spawn npc_id="235348" handler="OUTRIDER_ENHANCED" respawn_time="295">
 					<spot x="451.51210" y="865.1479" z="263.20404" h="48"/>
-					<spot x="418.36160" y="965.1999" z="249.89276" h="82"/>
+					<spot x="418.36160" y="965.1999" z="248.925" h="82"/>
 					<spot x="348.53240" y="947.9398" z="243.48260" h="81"/>
-					<spot x="389.94930" y="923.6627" z="240.66980" h="34"/>
+					<spot x="389.94930" y="923.6627" z="245.539" h="34"/>
 					<spot x="321.04920" y="939.1599" z="241.24500"/>
 					<spot x="327.63846" y="1002.819" z="261.81183"/>
 					<spot x="367.00740" y="1036.133" z="252.89160"/>
@@ -602,9 +602,9 @@
 				<!-- Denku Priest PR -->
 				<spawn npc_id="235352" handler="OUTRIDER_ENHANCED" respawn_time="295">
 					<spot x="451.51210" y="865.1479" z="263.20404" h="48"/>
-					<spot x="418.36160" y="965.1999" z="249.89276" h="82"/>
+					<spot x="418.36160" y="965.1999" z="248.925" h="82"/>
 					<spot x="348.53240" y="947.9398" z="243.48260" h="81"/>
-					<spot x="389.94930" y="923.6627" z="240.66980" h="34"/>
+					<spot x="389.94930" y="923.6627" z="245.539" h="34"/>
 					<spot x="321.04920" y="939.1599" z="241.24500"/>
 					<spot x="327.63846" y="1002.819" z="261.81183"/>
 					<spot x="367.00740" y="1036.133" z="252.89160"/>
@@ -701,27 +701,27 @@
 				</spawn>
 				<!-- Olympon -->
 				<spawn npc_id="802329" handler="MERCHANT" respawn_time="295">
-					<spot x="508.18683" y="1156.55" z="276.6104" h="60"/>
+					<spot x="508.18683" y="1156.55" z="276.5" h="60"/>
 				</spawn>
 				<!-- Dalia -->
 				<spawn npc_id="802563" handler="MERCHANT" respawn_time="295">
-					<spot x="480.77573" y="1148.5426" z="276.5" h="15"/>
+					<spot x="480.77573" y="1148.5426" z="276.2015" h="15"/>
 				</spawn>
 				<!-- Advance Corridor -->
 				<spawn npc_id="804565" handler="MERCHANT" respawn_time="295">
-					<spot x="524.90576" y="1171.7664" z="278.37909" h="59"/>
+					<spot x="524.90576" y="1171.7664" z="277.4934" h="59"/>
 				</spawn>
 				<!-- Categion -->
 				<spawn npc_id="802568" handler="MERCHANT" respawn_time="295">
-					<spot x="481.86017" y="1208.6219" z="277.06323" h="105"/>
+					<spot x="481.86017" y="1208.6219" z="276.1639" h="105"/>
 				</spawn>
 				<!-- Pygme -->
 				<spawn npc_id="802621" handler="MERCHANT" respawn_time="295">
-					<spot x="478.08047" y="1202.0717" z="276.37500" h="105"/>
+					<spot x="478.08047" y="1202.0717" z="276.1211" h="105"/>
 				</spawn>
 				<!-- Clarckia -->
 				<spawn npc_id="805270" handler="MERCHANT" respawn_time="295">
-					<spot x="510.3" y="1189.5" z="276.26" h="57"/>
+					<spot x="510.3" y="1189.5" z="276.5" h="57"/>
 				</spawn>
 
 				<!-- Guardian Elite Warrior -->
@@ -809,27 +809,27 @@
 				</spawn>
 				<!-- Kenoen -->
 				<spawn npc_id="802348" handler="MERCHANT" respawn_time="295">
-					<spot x="508.18683" y="1156.55" z="276.6104" h="60"/>
+					<spot x="508.18683" y="1156.55" z="276.5" h="60"/>
 				</spawn>
 				<!-- Advance Corridor -->
 				<spawn npc_id="804568" handler="MERCHANT" respawn_time="295">
-					<spot x="524.90576" y="1171.7664" z="278.37909" h="59"/>
+					<spot x="524.90576" y="1171.7664" z="277.4934" h="59"/>
 				</spawn>
 				<!-- Drins -->
 				<spawn npc_id="802577" handler="MERCHANT" respawn_time="295">
-					<spot x="480.77573" y="1148.5426" z="276.5" h="15"/>
+					<spot x="480.77573" y="1148.5426" z="276.2015" h="15"/>
 				</spawn>
 				<!-- Anmir -->
 				<spawn npc_id="802582" handler="MERCHANT" respawn_time="295">
-					<spot x="481.86017" y="1208.6219" z="277.06323" h="105"/>
+					<spot x="481.86017" y="1208.6219" z="276.1639" h="105"/>
 				</spawn>
 				<!-- Vetmimir -->
 				<spawn npc_id="802643" handler="MERCHANT" respawn_time="295">
-					<spot x="478.08047" y="1202.0717" z="276.375" h="105"/>
+					<spot x="478.08047" y="1202.0717" z="276.1211" h="105"/>
 				</spawn>
 				<!-- Varte -->
 				<spawn npc_id="805283" handler="MERCHANT" respawn_time="295">
-					<spot x="510.3" y="1189.5" z="276.26" h="57"/>
+					<spot x="510.3" y="1189.5" z="276.5" h="57"/>
 				</spawn>
 
 				<!-- Archon Elite Aggressor -->
@@ -953,15 +953,15 @@
 				</spawn>
 				<!-- Feleus -->
 				<spawn npc_id="802332" handler="MERCHANT" respawn_time="295">
-					<spot x="892.56335" y="1857.2535" z="229.42825" h="105"/>
+					<spot x="892.56335" y="1857.2535" z="229.625" h="105"/>
 				</spawn>
 				<!-- Melly -->
 				<spawn npc_id="802614" handler="MERCHANT" respawn_time="295">
-					<spot x="892.21436" y="1850.1084" z="229.42825" h="52"/>
+					<spot x="892.21436" y="1850.1084" z="229.2769" h="52"/>
 				</spawn>
 				<!-- Antos -->
 				<spawn npc_id="802558" handler="MERCHANT" respawn_time="295">
-					<spot x="878.75586" y="1860.849" z="229.23175"/>
+					<spot x="878.75586" y="1860.849" z="229.4339"/>
 				</spawn>
 				<!-- Logiste -->
 				<spawn npc_id="805274" handler="MERCHANT" respawn_time="295">
@@ -970,7 +970,7 @@
 
 				<!-- Guardian Warrior -->
 				<spawn npc_id="235185" handler="GUARDIAN" respawn_time="295">
-					<spot x="882.55060" y="1857.3875" z="229.62500" h="66"/>
+					<spot x="882.55060" y="1857.3875" z="229" h="66"/>
 					<spot x="883.42400" y="1854.6995" z="229.00000" h="75"/>
 					<spot x="869.21590" y="1875.7251" z="230.03920" h="74"/>
 				</spawn>
@@ -1044,15 +1044,15 @@
 				</spawn>
 				<!-- Reheln -->
 				<spawn npc_id="802340" handler="MERCHANT" respawn_time="295">
-					<spot x="892.56335" y="1857.2535" z="229.42825" h="105"/>
+					<spot x="892.56335" y="1857.2535" z="229.625" h="105"/>
 				</spawn>
 				<!-- Niberus -->
 				<spawn npc_id="802572" handler="MERCHANT" respawn_time="295">
-					<spot x="878.75586" y="1860.849" z="229.23175"/>
+					<spot x="878.75586" y="1860.849" z="229.4339"/>
 				</spawn>
 				<!-- Valdmark -->
 				<spawn npc_id="802583" handler="MERCHANT" respawn_time="295">
-					<spot x="892.21436" y="1850.1084" z="229.42825" h="52"/>
+					<spot x="892.21436" y="1850.1084" z="229.2769" h="52"/>
 				</spawn>
 				<!-- Dekker -->
 				<spawn npc_id="805287" handler="MERCHANT" respawn_time="295">
@@ -1061,7 +1061,7 @@
 
 				<!-- Archon Aggressor -->
 				<spawn npc_id="235197" handler="GUARDIAN" respawn_time="295">
-					<spot x="882.55060" y="1857.3875" z="229.62500" h="66"/>
+					<spot x="882.55060" y="1857.3875" z="229" h="66"/>
 					<spot x="883.42400" y="1854.6995" z="229.00000" h="75"/>
 					<spot x="869.21590" y="1875.7251" z="230.03920" h="74"/>
 				</spawn>
@@ -1273,7 +1273,7 @@
 				</spawn>
 				<!-- Shri -->
 				<spawn npc_id="802341" handler="MERCHANT" respawn_time="295">
-					<spot x="537.73688" y="1559.0624" z="234.49362" h="15"/>
+					<spot x="537.73688" y="1559.0624" z="234.625" h="15"/>
 				</spawn>
 				<!-- Gafyr -->
 				<spawn npc_id="802574" handler="MERCHANT" respawn_time="295">
@@ -1656,7 +1656,7 @@
 					<spot x="1384.6633" y="809.00885" z="258.97974" h="88"/>
 					<spot x="1395.7843" y="903.27620" z="258.86212" h="33"/>
 					<spot x="1396.9653" y="846.70135" z="259.54037"/>
-					<spot x="1397.5420" y="859.61670" z="256.54037" h="114"/>
+					<spot x="1397.5420" y="859.61670" z="258.66" h="114"/>
 				</spawn>
 
 				<!-- Tomul Brawler -->
@@ -1767,7 +1767,7 @@
 					<spot x="1384.6633" y="809.00885" z="258.97974" h="88"/>
 					<spot x="1395.7843" y="903.27620" z="258.86212" h="33"/>
 					<spot x="1396.9653" y="846.70135" z="259.54037"/>
-					<spot x="1397.5420" y="859.61670" z="256.54037" h="114"/>
+					<spot x="1397.5420" y="859.61670" z="258.66" h="114"/>
 				</spawn>
 
 				<!-- Denku Feralclaw -->
@@ -1921,13 +1921,13 @@
 					<spot x="1634.5841" y="1482.7504" z="258.31772"/>
 					<spot x="1634.5544" y="1610.3077" z="254.25583" h="83"/>
 					<spot x="1476.8923" y="1552.4363" z="268.82070" h="94"/>
-					<spot x="1538.4868" y="1440.6069" z="252.32535"/>
+					<spot x="1538.4868" y="1440.6069" z="252.1058"/>
 				</spawn>
 				<!-- Tomul Aquamancer WI -->
 				<spawn npc_id="235365" handler="OUTRIDER" respawn_time="295">
 					<spot x="1666.7379" y="1412.1923" z="274.31060" h="110"/>
 					<spot x="1624.3987" y="1452.4230" z="259.37195"/>
-					<spot x="1654.7974" y="1528.5281" z="249.55751" h="61"/>
+					<spot x="1654.7974" y="1528.5281" z="249.0997" h="61"/>
 					<spot x="1472.1111" y="1527.2914" z="260.03120" h="100"/>
 					<spot x="1598.5886" y="1437.2911" z="263.18820" h="43"/>
 				</spawn>
@@ -2007,13 +2007,13 @@
 					<spot x="1634.5841" y="1482.7504" z="258.31772"/>
 					<spot x="1634.5544" y="1610.3077" z="254.25583" h="83"/>
 					<spot x="1476.8923" y="1552.4363" z="268.82070" h="94"/>
-					<spot x="1538.4868" y="1440.6069" z="252.32535"/>
+					<spot x="1538.4868" y="1440.6069" z="252.1058"/>
 				</spawn>
 				<!-- Denku Feralmage WI -->
 				<spawn npc_id="235369" handler="OUTRIDER" respawn_time="295">
 					<spot x="1666.7379" y="1412.1923" z="274.31060" h="110"/>
 					<spot x="1624.3987" y="1452.4230" z="259.37195"/>
-					<spot x="1654.7974" y="1528.5281" z="249.55751" h="61"/>
+					<spot x="1654.7974" y="1528.5281" z="249.0997" h="61"/>
 					<spot x="1472.1111" y="1527.2914" z="260.03120" h="100"/>
 					<spot x="1598.5886" y="1437.2911" z="263.18820" h="43"/>
 				</spawn>
@@ -2407,15 +2407,15 @@
 				</spawn>
 				<!-- Gemuit -->
 				<spawn npc_id="802345" handler="MERCHANT" respawn_time="295">
-					<spot x="1671.74" y="232.40367" z="253.25974" h="45"/>
+					<spot x="1671.74" y="232.40367" z="251.75" h="45"/>
 				</spawn>
 				<!-- Illadil -->
 				<spawn npc_id="802591" handler="MERCHANT" respawn_time="295">
-					<spot x="1666.5803" y="247.95821" z="253.05057" h="90"/>
+					<spot x="1666.5803" y="247.95821" z="251.625" h="90"/>
 				</spawn>
 				<!-- Vidblainn -->
 				<spawn npc_id="802598" handler="MERCHANT" respawn_time="295">
-					<spot x="1665.1614" y="226.34572" z="251.5" h="30"/>
+					<spot x="1665.1614" y="226.34572" z="251.375" h="30"/>
 				</spawn>
 				<!-- Gauschief -->
 				<spawn npc_id="805289" handler="MERCHANT" respawn_time="295">
@@ -2561,7 +2561,7 @@
 
 				<!-- Tomul Brawler FI -->
 				<spawn npc_id="235354" handler="OUTRIDER" respawn_time="295">
-					<spot x="1153.6527" y="1537.5183" z="268.48950" h="109"/>
+					<spot x="1153.6527" y="1537.5183" z="268.8495" h="109"/>
 					<spot x="1240.7333" y="1544.4396" z="269.86575" h="93"/>
 					<spot x="1175.8538" y="1432.5319" z="281.09710" h="49"/>
 					<spot x="1263.6431" y="1521.7944" z="266.59930" h="77"/>
@@ -2588,7 +2588,7 @@
 				<spawn npc_id="235357" handler="OUTRIDER" respawn_time="295">
 					<spot x="1178.3553" y="1509.3795" z="265.14722" h="47"/>
 					<spot x="1246.4740" y="1599.2544" z="276.70123" h="88"/>
-					<spot x="1496.9302" y="1448.4067" z="285.24237" h="98"/>
+					<spot x="1496.9302" y="1448.4067" z="261.4579" h="98"/>
 					<spot x="1320.0033" y="1463.4612" z="264.37500"/>
 					<spot x="1357.2180" y="1441.1904" z="261.64880"/>
 					<spot x="1342.5810" y="1479.6690" z="263.01560" h="42"/>
@@ -2630,7 +2630,7 @@
 				</spawn>
 				<!-- Kaymen -->
 				<spawn npc_id="802346" handler="MERCHANT" respawn_time="295">
-					<spot x="1256.0966" y="1445.7599" z="275.2316"/>
+					<spot x="1256.0966" y="1445.7599" z="275.3539"/>
 				</spawn>
 				<!-- Aramilda -->
 				<spawn npc_id="802588" handler="MERCHANT" respawn_time="295">
@@ -2638,7 +2638,7 @@
 				</spawn>
 				<!-- Holdor -->
 				<spawn npc_id="802651" handler="MERCHANT" respawn_time="295">
-					<spot x="1261.1362" y="1451.3992" z="274.66406" h="97"/>
+					<spot x="1261.1362" y="1451.3992" z="274.858" h="97"/>
 				</spawn>
 				<!-- Krieger -->
 				<spawn npc_id="805285" handler="MERCHANT" respawn_time="295">
@@ -2654,7 +2654,7 @@
 
 				<!-- Denku Feralclaw FI -->
 				<spawn npc_id="235358" handler="OUTRIDER" respawn_time="295">
-					<spot x="1153.6527" y="1537.5183" z="268.48950" h="109"/>
+					<spot x="1153.6527" y="1537.5183" z="268.8495" h="109"/>
 					<spot x="1240.7333" y="1544.4396" z="269.86575" h="93"/>
 					<spot x="1175.8538" y="1432.5319" z="281.09710" h="49"/>
 					<spot x="1263.6431" y="1521.7944" z="266.59930" h="77"/>
@@ -2681,7 +2681,7 @@
 				<spawn npc_id="235361" handler="OUTRIDER" respawn_time="295">
 					<spot x="1178.3553" y="1509.3795" z="265.14722" h="47"/>
 					<spot x="1246.4740" y="1599.2544" z="276.70123" h="88"/>
-					<spot x="1496.9302" y="1448.4067" z="285.24237" h="98"/>
+					<spot x="1496.9302" y="1448.4067" z="261.4579" h="98"/>
 					<spot x="1320.0033" y="1463.4612" z="264.37500"/>
 					<spot x="1357.2180" y="1441.1904" z="261.64880"/>
 					<spot x="1342.5810" y="1479.6690" z="263.01560" h="42"/>
@@ -2810,11 +2810,11 @@
 				</spawn>
 				<!-- Advance Corridor -->
 				<spawn npc_id="804563" handler="MERCHANT" respawn_time="295">
-					<spot x="957.64752" y="1034.6707" z="334.24686" h="49"/>
+					<spot x="957.64752" y="1034.6707" z="334.9939" h="49"/>
 				</spawn>
 				<!-- Bonecar -->
 				<spawn npc_id="805281" handler="MERCHANT" respawn_time="295">
-					<spot x="953.5" y="1055.9" z="334.94" h="48"/>
+					<spot x="953.5" y="1055.9" z="334.2468" h="48"/>
 				</spawn>
 				<!-- Teleport Device -->
 				<spawn npc_id="731457" handler="MERCHANT" respawn_time="295">
@@ -2839,7 +2839,7 @@
 					<spot x="828.8974" y="1053.9001" z="332.55643"/>
 					<spot x="842.3781" y="1083.1769" z="335.75270"/>
 					<spot x="899.5434" y="1143.8344" z="331.97638"/>
-					<spot x="944.2136" y="1124.7611" z="332.23666" h="37"/>
+					<spot x="944.2136" y="1124.7611" z="330.2366" h="37"/>
 					<spot x="1063.288" y="1077.6847" z="328.51970" h="63"/>
 					<spot x="1074.709" y="1017.9739" z="336.47330" h="59"/>
 					<spot x="1018.379" y="924.74110" z="327.01495" h="53"/>
@@ -2851,14 +2851,14 @@
 				<spawn npc_id="235380" handler="OUTRIDER" respawn_time="295">
 					<spot x="808.6298" y="1043.2267" z="333.88397"/>
 					<spot x="821.9268" y="1078.4340" z="337.36307"/>
-					<spot x="925.3181" y="1179.4775" z="332.94750" h="99"/>
+					<spot x="925.3181" y="1179.4775" z="330.9475" h="99"/>
 					<spot x="956.7221" y="1127.8336" z="328.61460" h="30"/>
 					<spot x="1090.623" y="1079.3851" z="331.86510" h="51"/>
 					<spot x="1080.974" y="1035.2052" z="336.80432" h="59"/>
 					<spot x="1032.963" y="1036.7009" z="332.26575"/>
 					<spot x="1010.313" y="909.76180" z="324.84520" h="54"/>
 					<spot x="880.1271" y="981.73895" z="327.99207" h="93"/>
-					<spot x="830.8509" y="994.42755" z="332.53730"/>
+					<spot x="830.8509" y="994.42755" z="330.5373"/>
 				</spawn>
 				<!-- Tomul Aquamancer -->
 				<spawn npc_id="235381" handler="OUTRIDER" respawn_time="295">
@@ -2952,7 +2952,7 @@
 				</spawn>
 				<!-- Advance Corridor -->
 				<spawn npc_id="804566" handler="MERCHANT" respawn_time="295">
-					<spot x="957.64752" y="1034.6707" z="334.24686" h="49"/>
+					<spot x="957.64752" y="1034.6707" z="334.9939" h="49"/>
 				</spawn>
 				<!-- Sirot -->
 				<spawn npc_id="832841" handler="MERCHANT" respawn_time="295">
@@ -2960,7 +2960,7 @@
 				</spawn>
 				<!-- Jitetiche -->
 				<spawn npc_id="805294" handler="MERCHANT" respawn_time="295">
-					<spot x="953.5" y="1055.9" z="334.94" h="48"/>
+					<spot x="953.5" y="1055.9" z="334.2468" h="48"/>
 				</spawn>
 				<!-- Teleport Device -->
 				<spawn npc_id="731460" handler="MERCHANT" respawn_time="295">
@@ -2985,7 +2985,7 @@
 					<spot x="828.8974" y="1053.9001" z="332.55643"/>
 					<spot x="842.3781" y="1083.1769" z="335.75270"/>
 					<spot x="899.5434" y="1143.8344" z="331.97638"/>
-					<spot x="944.2136" y="1124.7611" z="332.23666" h="37"/>
+					<spot x="944.2136" y="1124.7611" z="330.2366" h="37"/>
 					<spot x="1063.288" y="1077.6847" z="328.51970" h="63"/>
 					<spot x="1074.709" y="1017.9739" z="336.47330" h="59"/>
 					<spot x="1018.379" y="924.74110" z="327.01495" h="53"/>
@@ -2997,14 +2997,14 @@
 				<spawn npc_id="235384" handler="OUTRIDER" respawn_time="295">
 					<spot x="808.6298" y="1043.2267" z="333.88397"/>
 					<spot x="821.9268" y="1078.4340" z="337.36307"/>
-					<spot x="925.3181" y="1179.4775" z="332.94750" h="99"/>
+					<spot x="925.3181" y="1179.4775" z="330.9475" h="99"/>
 					<spot x="956.7221" y="1127.8336" z="328.61460" h="30"/>
 					<spot x="1090.623" y="1079.3851" z="331.86510" h="51"/>
 					<spot x="1080.974" y="1035.2052" z="336.80432" h="59"/>
 					<spot x="1032.963" y="1036.7009" z="332.26575"/>
 					<spot x="1010.313" y="909.76180" z="324.84520" h="54"/>
 					<spot x="880.1271" y="981.73895" z="327.99207" h="93"/>
-					<spot x="830.8509" y="994.42755" z="332.53730"/>
+					<spot x="830.8509" y="994.42755" z="330.5373"/>
 				</spawn>
 				<!-- Denku Feralmage -->
 				<spawn npc_id="235385" handler="OUTRIDER" respawn_time="295">

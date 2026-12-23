@@ -67,6 +67,7 @@ import com.aionemu.gameserver.services.DuelService;
 import com.aionemu.gameserver.services.ExchangeService;
 import com.aionemu.gameserver.services.HousingService;
 import com.aionemu.gameserver.services.panesterra.ahserion.PanesterraFaction;
+import com.aionemu.gameserver.services.teleport.HotspotTeleport;
 import com.aionemu.gameserver.skillengine.condition.ChainCondition;
 import com.aionemu.gameserver.skillengine.effect.RebirthEffect;
 import com.aionemu.gameserver.skillengine.model.ChainSkills;
@@ -88,6 +89,7 @@ public class Player extends Creature {
 	public volatile RideInfo ride;
 
 	private final PlayerAccountData playerAccountData;
+	private final HotspotTeleport hotspot = new HotspotTeleport(this);
 	private final Account playerAccount;
 	private final Object itemSaveLock = new Object();
 	private LegionMember legionMember;
@@ -127,7 +129,7 @@ public class Player extends Creature {
 	private Summon summon;
 	private Pet pet;
 	private Kisk kisk;
-	private boolean isResByPlayer = false;
+	private volatile long resByPlayerMillis;
 	private int resurrectionSkill = 0;
 	private boolean isFlyingBeforeDeath = false;
 	private Npc postman = null;
@@ -671,6 +673,7 @@ public class Player extends Creature {
 	}
 
 	public void setFlyState(FlyState flyState) {
+		hotspot.cancel();
 		this.flyState |= flyState.getId();
 	}
 
@@ -742,6 +745,10 @@ public class Player extends Creature {
 
 	public void setFlyController(FlyController flyController) {
 		this.flyController = flyController;
+	}
+
+	public HotspotTeleport getHotspot() {
+		return hotspot;
 	}
 
 	public void setInteractionTask(AbstractInteractionTask interactionTask) {
@@ -976,11 +983,14 @@ public class Player extends Creature {
 	}
 
 	public void setPlayerResActivate(boolean isActivated) {
-		this.isResByPlayer = isActivated;
+		resByPlayerMillis = isActivated ? System.currentTimeMillis() : 0;
 	}
 
+	/**
+	 * @return True if someone offered a resurrection within the last 5 minutes, as long as the client lets the player accept it.
+	 */
 	public boolean getResStatus() {
-		return isResByPlayer;
+		return resByPlayerMillis != 0 && System.currentTimeMillis() - resByPlayerMillis < 5 * 60 * 1000;
 	}
 
 	public int getResurrectionSkill() {
@@ -1375,6 +1385,8 @@ public class Player extends Creature {
 	}
 
 	public void setLootingNpcOid(int lootingNpcOid) {
+		if (lootingNpcOid != 0)
+			hotspot.cancel();
 		this.lootingNpcOid = lootingNpcOid;
 	}
 

@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.spawnengine;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -10,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.AILogger;
+import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.manager.WalkManager;
@@ -18,8 +20,10 @@ import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
+import com.aionemu.gameserver.model.templates.stats.StatsTemplate;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
+import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -31,11 +35,13 @@ public class WalkerGroup {
 	/** Half height of the window in which the ground of a group member is searched, so a member cannot snap to a floor 3 m or more above or below. */
 	private static final float GROUND_SEARCH_RANGE = 3;
 
-	private List<ClusteredNpc> members;
-	private WalkerGroupType type;
+	private final List<ClusteredNpc> members;
+	private final WalkerGroupType type;
 	private final float walkerXpos;
 	private final float walkerYpos;
-	private int[] memberSteps;
+	private final float groupWalkSpeed;
+	private final float groupRunSpeedFight;
+	private final int[] memberSteps;
 	private volatile int groupStep;
 	private final String versionId;
 	private boolean isSpawned;
@@ -44,17 +50,26 @@ public class WalkerGroup {
 		this.members = members.stream().sorted(Comparator.comparing(ClusteredNpc::getWalkerIndex, Comparator.nullsLast(Comparator.naturalOrder())).reversed())
 			.collect(Collectors.toList());
 		memberSteps = new int[members.size()];
-		walkerXpos = members.get(0).getX();
-		walkerYpos = members.get(0).getY();
-		type = members.get(0).getWalkTemplate().getType();
-		versionId = members.get(0).getWalkTemplate().getVersionId();
+		walkerXpos = members.getFirst().getX();
+		walkerYpos = members.getFirst().getY();
+		type = members.getFirst().getWalkTemplate().getType();
+		versionId = members.getFirst().getWalkTemplate().getVersionId();
+		float maxWalk = 0;
+		float maxRunFight = 0;
+		for (ClusteredNpc snpc : this.members) {
+			StatsTemplate stats = snpc.getNpc().getObjectTemplate().getStatsTemplate();
+			maxWalk = Math.max(maxWalk, stats.getGroupWalkSpeed());
+			maxRunFight = Math.max(maxRunFight, stats.getGroupRunSpeedFight());
+		}
+		groupWalkSpeed = maxWalk;
+		groupRunSpeedFight = maxRunFight;
 	}
 
 	public void form() {
 		if (getWalkType() == WalkerGroupType.SQUARE) {
-			int[] rows = members.get(0).getWalkTemplate().getRows();
+			int[] rows = members.getFirst().getWalkTemplate().getRows();
 			if (IntStream.of(rows).sum() != members.size()) {
-				log.warn("Invalid row sizes for walk cluster {}", members.get(0).getWalkTemplate().getRouteId());
+				log.warn("Invalid row sizes for walk cluster {}", members.getFirst().getWalkTemplate().getRouteId());
 			}
 			if (rows.length == 1) {
 				// Line formation: distance 2 meters from each other (divide by 2 and multiple by 2)
@@ -62,8 +77,8 @@ public class WalkerGroup {
 				float bounds = (float) members.stream().mapToDouble(cNpc -> cNpc.getNpc().getObjectTemplate().getBoundRadius().getSide()).sum();
 				float distance = (1 - members.size()) / 2f * (WalkerGroupShift.DISTANCE + bounds);
 				Point2D origin = new Point2D(walkerXpos, walkerYpos);
-				Point2D destination = new Point2D(members.get(0).getWalkTemplate().getRouteStep(1).getX(),
-					members.get(0).getWalkTemplate().getRouteStep(1).getY());
+				Point2D destination = new Point2D(members.getFirst().getWalkTemplate().getRouteStep(1).getX(),
+					members.getFirst().getWalkTemplate().getRouteStep(1).getY());
 				for (int i = 0; i < members.size(); i++, distance += WalkerGroupShift.DISTANCE) {
 					WalkerGroupShift shift = new WalkerGroupShift(distance, 0);
 					Point2D loc = getLinePoint(origin, destination, shift);
@@ -76,7 +91,7 @@ public class WalkerGroup {
 					// distance += npc.getObjectTemplate().getBoundRadius().getSide();
 				}
 			} else if (rows.length != 0) {
-				float rowDistances[] = new float[rows.length - 1];
+				float[] rowDistances = new float[rows.length - 1];
 				float coronalDist = 0;
 				for (int i = 0; i < rows.length - 1; i++) {
 					if (rows[i] % 2 != rows[i + 1] % 2)
@@ -86,8 +101,8 @@ public class WalkerGroup {
 					coronalDist -= rowDistances[i];
 				}
 				Point2D origin = new Point2D(walkerXpos, walkerYpos);
-				Point2D destination = new Point2D(members.get(0).getWalkTemplate().getRouteStep(1).getX(),
-					members.get(0).getWalkTemplate().getRouteStep(1).getY());
+				Point2D destination = new Point2D(members.getFirst().getWalkTemplate().getRouteStep(1).getX(),
+					members.getFirst().getWalkTemplate().getRouteStep(1).getY());
 				int index = 0;
 				for (int i = 0; i < rows.length; i++) {
 					float sagittalDist = (1 - rows[i]) / 2f * WalkerGroupShift.DISTANCE;
@@ -107,13 +122,8 @@ public class WalkerGroup {
 				}
 			}
 		} else if (getWalkType() == WalkerGroupType.POINT) {
-			log.warn("No formation specified for walk cluster {}", members.get(0).getWalkTemplate().getRouteId());
+			log.warn("No formation specified for walk cluster {}", members.getFirst().getWalkTemplate().getRouteId());
 		}
-	}
-
-	@SuppressWarnings("unused")
-	private float getSidesExtra(int[] rows, int startIndex, int endIndex) {
-		return 0;
 	}
 
 	/**
@@ -130,7 +140,7 @@ public class WalkerGroup {
 	public static Point2D getLinePoint(Point2D origin, Point2D destination, WalkerGroupShift shift) {
 		// TODO: implement angle shift
 		WalkerGroupShift dir = getShiftSigns(origin, destination);
-		Point2D result = null;
+		Point2D result;
 		if (origin.getY() - destination.getY() == 0) {
 			return new Point2D(origin.getX() + dir.getCoronalShift() * shift.getCoronalShift(),
 				origin.getY() - dir.getSagittalShift() * shift.getSagittalShift());
@@ -146,7 +156,7 @@ public class WalkerGroup {
 				result = new Point2D((float) (origin.getX() + dx), (float) (origin.getY() - dx * slope));
 		}
 		if (shift.getCoronalShift() != 0) {
-			Point2D rotatedShift = null;
+			Point2D rotatedShift;
 			if (shift.getSagittalShift() != 0) {
 				rotatedShift = getLinePoint(origin, destination,
 					new WalkerGroupShift(Math.signum(shift.getSagittalShift()) * Math.abs(shift.getCoronalShift()), 0));
@@ -220,18 +230,28 @@ public class WalkerGroup {
 		List<Npc> walkOn = new ArrayList<>();
 		synchronized (members) {
 			npcAI.setSubStateIfNot(AISubState.WALK_WAIT_GROUP);
-			boolean allArrived = true;
-			for (ClusteredNpc snpc : members) {
-				Npc npc = snpc.getNpc();
-				allArrived &= npc.isDead() || npc.getAi().getSubState() == AISubState.WALK_WAIT_GROUP;
-				if (!allArrived)
+			boolean canProceed = true;
+			for (int i = 0; i < members.size(); i++) {
+				Npc npc = members.get(i).getNpc();
+				if (npc.isDead() || npc.getAi().getSubState() == AISubState.WALK_WAIT_GROUP)
+					continue;
+				if (npc.getAi().getState() != AIState.WALKING || memberSteps[i] != groupStep) {
+					canProceed = false;
 					break;
+				}
+				float speed = npc.getGameStats().getMovementSpeedFloat();
+				double dist = PositionUtil.getDistance(npc, npc.getMoveController().getTargetX2(), npc.getMoveController().getTargetY2(),
+					npc.getMoveController().getTargetZ2());
+				if (speed <= 0 || dist / speed >= 1.0) {
+					canProceed = false;
+					break;
+				}
 			}
 
 			for (int i = 0; i < members.size(); i++) {
 				ClusteredNpc snpc = members.get(i);
 				if (!snpc.getNpc().isDead() && snpc.getNpc().getAi().getSubState() == AISubState.WALK_WAIT_GROUP) {
-					if (memberSteps[i] == groupStep && !allArrived)
+					if (memberSteps[i] == groupStep && !canProceed)
 						keepWaiting.add(snpc.getNpc());
 					else
 						walkOn.add(snpc.getNpc());
@@ -254,6 +274,10 @@ public class WalkerGroup {
 		return !npc.isDead() && npc.getAi().getSubState() == AISubState.WALK_WAIT_GROUP;
 	}
 
+	public float getGroupSpeed(boolean isCombatRun) {
+		return isCombatRun ? groupRunSpeedFight : groupWalkSpeed;
+	}
+
 	public boolean isSpawned() {
 		return isSpawned;
 	}
@@ -270,7 +294,7 @@ public class WalkerGroup {
 		for (int index = 0; index < members.size(); index++) {
 			ClusteredNpc snpc = members.get(index);
 			if (snpc.getNpc().getNpcId() == npc.getNpcId() && (npc.getSpawn().getWalkerIndex() == null && snpc.getNpc().isDead()
-				|| npc.getSpawn().getWalkerIndex() != null && npc.getSpawn().getWalkerIndex() == snpc.getWalkerIndex())) {
+				|| npc.getSpawn().getWalkerIndex() != null && npc.getSpawn().getWalkerIndex().equals(snpc.getWalkerIndex()))) {
 				RouteStep step;
 				int stepIndex;
 				synchronized (members) {
@@ -292,8 +316,7 @@ public class WalkerGroup {
 			snpc.despawn();
 			// reset positions
 			form();
-			for (int index = 0; index < memberSteps.length; index++)
-				memberSteps[index] = 0;
+			Arrays.fill(memberSteps, 0);
 			groupStep = 0;
 		}
 		isSpawned = false;
@@ -317,7 +340,7 @@ public class WalkerGroup {
 	 * keeping the height of the route centre line. Returns z when geo data is not used, when the npc flies or will fly once spawned, or when no ground is found.
 	 */
 	public static float getGroundZ(Npc npc, int worldId, int instanceId, float x, float y, float z) {
-		if (!GeoDataConfig.GEO_NPC_MOVE || GeoDataConfig.MODE != Mode.ON || spawnsFlying(npc))
+		if (GeoDataConfig.MODE != Mode.ON || spawnsFlying(npc))
 			return z;
 		float groundZ = GeoService.getInstance().getZ(worldId, x, y, z + GROUND_SEARCH_RANGE, z - GROUND_SEARCH_RANGE, instanceId);
 		return Float.isNaN(groundZ) ? z : groundZ;
@@ -342,16 +365,6 @@ public class WalkerGroup {
 
 	public WalkerGroupType getWalkType() {
 		return type;
-	}
-
-	public boolean isLinearlyPositioned(Npc npc) {
-		if (type != WalkerGroupType.SQUARE)
-			return false;
-		for (ClusteredNpc snpc : members) {
-			if (snpc.getNpc().equals(npc))
-				return snpc.getWalkTemplate().getRows().length == 1;
-		}
-		return false;
 	}
 
 	public int getGroupStep() {

@@ -2,7 +2,10 @@ package com.aionemu.gameserver.world.geo;
 
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.IntPredicate;
 
 import org.slf4j.LoggerFactory;
 
@@ -20,12 +23,14 @@ import com.aionemu.gameserver.geoEngine.models.GeoMap;
 import com.aionemu.gameserver.geoEngine.navigation.BlockedNodes;
 import com.aionemu.gameserver.geoEngine.navigation.NavigationLoader;
 import com.aionemu.gameserver.geoEngine.navigation.model.Graph;
+import com.aionemu.gameserver.geoEngine.scene.Geometry;
 import com.aionemu.gameserver.model.GameEngine;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -38,17 +43,20 @@ import com.aionemu.gameserver.world.WorldPosition;
  */
 public class GeoService implements GameEngine {
 
+	private static final IntPredicate HAS_MATERIAL_SKILLS = materialId -> DataManager.MATERIAL_DATA.getTemplate(materialId) != null;
+	private static final IntPredicate IS_NO_BREATHING_MATERIAL = materialId -> materialId == GeoMap.NO_BREATHING_MATERIAL_ID;
 	private final Map<Integer, GeoMap> geoMaps = new HashMap<>();
 	private final Map<Integer, Graph> navigationGraphs = new HashMap<>();
 	private final Map<Integer, BlockedNodes> blockedNodes = new HashMap<>();
+	private final Set<Integer> skillMaterialWorldIds = new HashSet<>();
 
 	@Override
 	public void init() {
 		DataManager.WORLD_MAPS_DATA.forEach(map -> geoMaps.put(map.getMapId(), new GeoMap(map.getMapId())));
 		switch (GeoDataConfig.MODE) {
-			case MATERIALS_ONLY -> LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled with only materials active. Obstacle detection, terrain checks and terrain-based effects, such as lava damage, will not work.");
+			case MATERIALS_ONLY -> LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled with only materials active. Obstacle detection, terrain checks and terrain-based effects, such as lava damage or drowning, will not work.");
 			case OFF -> {
-				LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled. Obstacle detection, terrain checks and environment effects, such as lava damage, fortress shields or EoR recovery zones will not work.");
+				LoggerFactory.getLogger(GeoService.class).warn("Geo data is disabled. Obstacle detection, terrain checks and environment effects, such as lava damage, drowning, fortress shields or EoR recovery zones will not work.");
 				return;
 			}
 		}
@@ -60,6 +68,10 @@ public class GeoService implements GameEngine {
 					instanceId -> World.getInstance().getWorldMap(worldId).getWorldMapInstance(instanceId) != null));
 			});
 		}
+		geoMaps.forEach((worldId, geoMap) -> {
+			if (geoMap.hasMaterial(HAS_MATERIAL_SKILLS))
+				skillMaterialWorldIds.add(worldId);
+		});
 	}
 
 	/**
@@ -178,9 +190,6 @@ public class GeoService implements GameEngine {
 	}
 
 	private boolean geoCanSee(VisibleObject object, float objectX, float objectY, float objectZ, VisibleObject target) {
-		if (!GeoDataConfig.CANSEE_ENABLE)
-			return true;
-
 		float objectSeeCheckZ = objectZ + getSeeCheckOffset(object);
 		float targetSeeCheckZ = target.getZ() + getSeeCheckOffset(target);
 		float x = objectX;
@@ -198,7 +207,7 @@ public class GeoService implements GameEngine {
 			targetY += (float) (Math.sin(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
 		}
 		Race race = null;
-		int staticId = -1;
+		int staticId = 0;
 		if (target.getSpawn() != null) {
 			staticId = target.getSpawn().getStaticId();
 		}
@@ -243,16 +252,26 @@ public class GeoService implements GameEngine {
 		double rad = Math.toRadians(directionAngle);
 		float x1 = (float) (Math.cos(rad) * maxDistance);
 		float y1 = (float) (Math.sin(rad) * maxDistance);
-		Vector3f startPos;
+		Vector3f startPos = creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		return findMovementCollision(creature, startPos, startPos.getX() + x1, startPos.getY() + y1, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
+	}
+
+	/**
+	 * Terrain agnostic check toward the given target XY.
+	 *
+	 * @see #findMovementCollision(Creature, float, float)
+	 */
+	public Vector3f findMovementCollision(Creature creature, float targetX, float targetY, byte intentions, IgnoreProperties ignoreProperties) {
+		Vector3f startPos = creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		return findMovementCollision(creature, startPos, targetX, targetY, intentions, ignoreProperties);
+	}
+
+	private Vector3f findMovementCollision(Creature creature, Vector3f startPos, float targetX, float targetY, byte intentions, IgnoreProperties ignoreProperties) {
 		GeoMap map = geoMaps.get(creature.getWorldId());
-		if (creature instanceof Player player) {
-			startPos = calculateCurrentGeoPosition(player);
-			if (creature.isFlying())
-				return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), startPos.getX() + x1, startPos.getY() + y1,
-					startPos.getZ(), false, creature.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
-		} else
-			startPos = new Vector3f(creature.getX(), creature.getY(), creature.getZ());
-		return map.findMovementCollision(startPos, startPos.getX() + x1, startPos.getY() + y1, creature.getInstanceId());
+		if (creature.isFlying() || creature instanceof Npc npc && npc.getSpawn() != null && npc.getSpawn().isAerialSpawn())
+			return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), targetX, targetY, startPos.getZ(), false,
+				creature.getInstanceId(), intentions, ignoreProperties);
+		return map.findMovementCollision(startPos, targetX, targetY, creature.getInstanceId(), intentions, ignoreProperties);
 	}
 
 	/**
@@ -273,14 +292,14 @@ public class GeoService implements GameEngine {
 			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
 	}
 
-	private Vector3f calculateCurrentGeoPosition(Player player) {
+	public Vector3f calculateCurrentGeoPosition(Player player) {
 		WorldPosition approximatePos = player.getPosition();
 		WorldPosition lastPos = player.getMoveController().getLastPositionFromClient();
 		if (lastPos == null)
 			return new Vector3f(approximatePos.getX(), approximatePos.getY(), approximatePos.getZ());
 		// client sends CM_MOVE in intervals when moving straight, so we search for possible collisions between lastPos and the server side position
 		return geoMaps.get(approximatePos.getMapId()).getClosestCollision(lastPos.getX(), lastPos.getY(), lastPos.getZ(), approximatePos.getX(),
-			approximatePos.getY(), approximatePos.getZ(), true, approximatePos.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(),
+			approximatePos.getY(), approximatePos.getZ(), !player.isFlying(), approximatePos.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(),
 			IgnoreProperties.ANY_RACE);
 	}
 
@@ -348,12 +367,65 @@ public class GeoService implements GameEngine {
 		return geoMaps.get(worldId).getDoorBounds(doorId);
 	}
 
-	public boolean worldHasTerrainMaterials(int worldId) {
-		return geoMaps.get(worldId).hasTerrainMaterials();
+	/**
+	 * @return True if the given world has meshes with a pass-by material.
+	 * @see GeoMap#isPassByMaterial(int)
+	 */
+	public boolean worldHasPassByMaterials(int worldId) {
+		GeoMap geoMap = geoMaps.get(worldId);
+		return geoMap != null && geoMap.hasPassByMaterials();
 	}
 
-	public int getTerrainMaterialAt(int worldId, float x, float y, float z, int instanceId) {
-		return geoMaps.get(worldId).getTerrainMaterialAt(x, y, z, instanceId);
+	/**
+	 * @return The first mesh with a pass-by material which the object passed through on its way from the given position to its current one or null.
+	 * @see GeoMap#findPassByMaterialGeometry(float, float, float, float, float, float)
+	 */
+	public Geometry findPassByMaterialGeometry(VisibleObject object, float fromX, float fromY, float fromZ) {
+		return geoMaps.get(object.getWorldId()).findPassByMaterialGeometry(fromX, fromY, fromZ, object.getX(), object.getY(), object.getZ());
+	}
+
+	/**
+	 * @return True if a terrain or mesh surface of the given world has a material with skills.
+	 */
+	public boolean worldHasSkillMaterials(int worldId) {
+		return skillMaterialWorldIds.contains(worldId);
+	}
+
+	/**
+	 * @return The ID of the material with skills on the surface the creature stands on or 0. Always 0 for flying players.
+	 * @see GeoMap#getMaterialAt(float, float, float, int)
+	 */
+	public int getSkillMaterialAt(Creature creature) {
+		return getMaterialAt(creature, HAS_MATERIAL_SKILLS);
+	}
+
+	/**
+	 * @return True if the surface the object stands on is water it cannot breathe in. Always false for flying players.
+	 */
+	public boolean isInNoBreathingMaterial(VisibleObject object) {
+		return getMaterialAt(object, IS_NO_BREATHING_MATERIAL) != 0;
+	}
+
+	private int getMaterialAt(VisibleObject object, IntPredicate materialFilter) {
+		if (object instanceof Player player && !touchesSurfaceMaterials(player))
+			return 0;
+		GeoMap geoMap = geoMaps.get(object.getWorldId());
+		float x = object.getX(), y = object.getY(), z = object.getZ();
+		if (!geoMap.mayHaveMaterialAt(x, y, z, materialFilter))
+			return 0;
+		int materialId = geoMap.getMaterialAt(x, y, z, object.getInstanceId());
+		return materialId != 0 && materialFilter.test(materialId) ? materialId : 0;
+	}
+
+	/**
+	 * Players touch surface materials only while standing, riding, resting or dead. Flying over lava or water does nothing. Gliding doesn't change
+	 * the stance: gliding off the ground still touches the materials, gliding out of free flight doesn't.
+	 */
+	private static boolean touchesSurfaceMaterials(Player player) {
+		return switch (player.getState() & CreatureState.ANY_STANCE.getId()) {
+			case 1, 4, 5, 7 -> true; // standing, riding, resting, dead
+			default -> false;
+		};
 	}
 
 	public static GeoService getInstance() {

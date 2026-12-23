@@ -117,6 +117,9 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute(name = "max_chase_time")
 	private int maxChaseTimeSeconds;
 
+	@XmlAttribute(name = "rotation")
+	private NpcRotation rotation = NpcRotation.ALWAYS;
+
 	@XmlElement(name = "bound_radius")
 	private BoundRadius boundRadius;
 
@@ -363,6 +366,10 @@ public class NpcTemplate extends CreatureTemplate {
 	 */
 	public boolean isChaseAreaMode() {
 		return maxChaseTimeSeconds == -1;
+	}
+
+	public NpcRotation getRotation() {
+		return rotation;
 	}
 
 	public GroupDropType getGroupDrop() {

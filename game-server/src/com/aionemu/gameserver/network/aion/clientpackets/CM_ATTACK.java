@@ -40,6 +40,7 @@ public class CM_ATTACK extends AionClientPacket {
 		if (player.isDead())
 			return;
 
+		player.getHotspot().cancel();
 		if (player.isProtectionActive())
 			player.getController().stopProtectionActiveTask();
 

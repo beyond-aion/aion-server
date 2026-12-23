@@ -383,7 +383,7 @@ public final class NpcFleeState extends NpcState {
 
 	/** The geo path of a heading: the closest collision along it, as the fear movement takes it; without geo the straight point. */
 	private void walkGeoPath(NpcAI ai, Npc owner, float angle, float distance) {
-		if (GeoDataConfig.MODE == Mode.ON && GeoDataConfig.GEO_NPC_MOVE) {
+		if (GeoDataConfig.MODE == Mode.ON) {
 			Vector3f loc = GeoService.getInstance().findMovementCollision(owner, angle, distance);
 			walkTo(ai, loc.x, loc.y, loc.z);
 		} else {

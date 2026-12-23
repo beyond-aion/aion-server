@@ -16,7 +16,7 @@
         </spawn> -->
 		<!-- Portal Boss Destroy -->
 		<spawn npc_id="702216">
-            <spot x="268.62" y="267.75" z="455.2" h="75"/>
+            <spot x="268.62" y="267.75" z="454.9832" h="75"/>
         </spawn>
 		<!-- Generator 1 -->
         <spawn npc_id="702010" respawn_time="15">

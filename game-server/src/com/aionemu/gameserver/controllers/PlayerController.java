@@ -9,8 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.GameServer;
-import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.HTMLConfig;
@@ -19,6 +17,7 @@ import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.observer.StanceObserver;
 import com.aionemu.gameserver.custom.pvpmap.PvpMapService;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.instance.handlers.InstanceHandler;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TaskId;
@@ -52,6 +51,7 @@ import com.aionemu.gameserver.services.RecallService.CancelReason;
 import com.aionemu.gameserver.services.conquerorAndProtectorSystem.ConquerorAndProtectorService;
 import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.services.instance.InstanceService;
+import com.aionemu.gameserver.services.player.PlayerReviveService;
 import com.aionemu.gameserver.services.reward.StarterKitService;
 import com.aionemu.gameserver.services.summons.SummonsService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
@@ -73,6 +73,7 @@ import com.aionemu.gameserver.world.MapRegion;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.geo.GeoService;
+import com.aionemu.gameserver.world.zone.DrowningService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
@@ -90,6 +91,9 @@ public class PlayerController extends CreatureController<Player> {
 	private long lastAttackedMillis = 0;
 	private long lastAutoAttackMillis = 0;
 	private StanceObserver stanceObserver;
+	private volatile long deathWindowMillis;
+	private volatile long selfReviveExpiryMillis;
+	private boolean forcedDeath;
 	private final Set<House> registeredHouses = new HashSet<>();
 
 	@Override
@@ -98,6 +102,8 @@ public class PlayerController extends CreatureController<Player> {
 		if (object instanceof Creature creature) {
 			if (creature instanceof Npc npc) {
 				PacketSendUtility.sendPacket(getOwner(), new SM_NPC_INFO(npc, getOwner()));
+				if (npc.getWaypointMotion() != 0)
+					PacketSendUtility.sendPacket(getOwner(), new SM_SHOW_NPC_MOTION(npc.getObjectId(), SM_SHOW_NPC_MOTION.MotionType.MOVE, npc.getWaypointMotion()));
 				if (npc instanceof SummonedHouseNpc houseNpc)
 					sendHouseScriptsIfButler(houseNpc);
 				if (npc instanceof Kisk) {
@@ -287,6 +293,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onDie(Creature lastAttacker) {
 		Player player = getOwner();
+		player.getHotspot().cancel();
 		player.getController().cancelCurrentSkill(null);
 		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 		setRebirthReviveInfo();
@@ -308,6 +315,8 @@ public class PlayerController extends CreatureController<Player> {
 			}
 		}
 
+		deathWindowMillis = System.currentTimeMillis() + PlayerReviveService.getDeathWindowDelayMillis(player);
+		selfReviveExpiryMillis = 0; // set by the death window
 		// a delayed teleport is executed on client confirmation; death during the animation cancels it
 		cancelTask(TaskId.TELEPORT);
 
@@ -339,9 +348,34 @@ public class PlayerController extends CreatureController<Player> {
 		if (pet != null && !CustomConfig.KEEP_PET_ON_DEATH)
 			pet.getController().delete();
 
-		scheduleShowResurrectionOptions();
+		InstanceHandler instanceHandler = player.getWorldMapInstance().getInstanceHandler();
+		onDieInWorld(lastAttacker, master, instanceHandler);
 
-		if (player.getPosition().getWorldMapInstance().getInstanceHandler().onDie(player, lastAttacker))
+		// after the death handlers, which can revive the player or schedule a revive
+		if (forcedDeath && !instanceHandler.showResurrectionOptionsAfterForcedDeath()) {
+			PlayerReviveService.scheduleForcedDeathRevive(player);
+		} else if (player.isDead() && !hasTask(TaskId.TELEPORT)) {
+			showResurrectionOptions();
+			PlayerReviveService.scheduleResurrectionTimeout(player);
+		}
+	}
+
+	/**
+	 * A lethal fall shows no resurrection options, except in instances that ask for them: the player is revived within a second in the instance, at an
+	 * active kisk or at the bind point. A revive already scheduled on death, like the one of PvP zones, is kept.
+	 */
+	public void dieFromFall() {
+		forcedDeath = true;
+		try {
+			die(TYPE.FALL_DAMAGE, LOG.REGULAR, getOwner());
+		} finally {
+			forcedDeath = false;
+		}
+	}
+
+	private void onDieInWorld(Creature lastAttacker, Creature master, InstanceHandler instanceHandler) {
+		Player player = getOwner();
+		if (instanceHandler.onDie(player, lastAttacker))
 			return;
 
 		MapRegion mapRegion = player.getPosition().getMapRegion();
@@ -383,16 +417,25 @@ public class PlayerController extends CreatureController<Player> {
 		super.onDespawn();
 	}
 
-	public void scheduleShowResurrectionOptions() {
-		ThreadPoolManager.getInstance().schedule(() -> {
-			// teleportation task can be assigned shortly after death (see PlayerReviveService#scheduleReviveAtBase)
-			if (getOwner().isDead() && !hasTask(TaskId.TELEPORT))
-				showResurrectionOptions();
-		}, 500);
+	/**
+	 * @return Milliseconds until the client shows the death window, negative once it does.
+	 */
+	public long getMillisUntilDeathWindow() {
+		return deathWindowMillis - System.currentTimeMillis();
+	}
+
+	/**
+	 * @return True if the client no longer offers the self-resurrection by a skill or an item, which it does for 5 minutes after showing them.
+	 */
+	public boolean isSelfReviveExpired() {
+		return System.currentTimeMillis() > selfReviveExpiryMillis;
 	}
 
 	public void showResurrectionOptions() {
+		if (PlayerReviveService.isLimitedToBindRevive(getOwner()))
+			PacketSendUtility.sendPacket(getOwner(), SM_SYSTEM_MESSAGE.STR_ABYSS_RESURRECT());
 		PacketSendUtility.sendPacket(getOwner(), new SM_DIE(getOwner()));
+		selfReviveExpiryMillis = Math.max(deathWindowMillis, System.currentTimeMillis()) + 5 * 60 * 1000;
 	}
 
 	private boolean isInvader(Player player) {
@@ -446,10 +489,6 @@ public class PlayerController extends CreatureController<Player> {
 			}
 		}
 
-		if (target instanceof Npc) {
-			QuestEngine.getInstance().onAttack(new QuestEnv(target, getOwner(), 0));
-		}
-
 		int attackSpeed = gameStats.getAttackSpeed().getCurrent();
 
 		long now = System.currentTimeMillis();
@@ -467,22 +506,20 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
-		if (getOwner().isDead())
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+		if (getOwner().isDead() || !getOwner().isSpawned())
 			return;
 
-		// avoid killing players after duel
-		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !getOwner().isEnemy(attacker))
+		// avoid killing players after duel. Asked from the attacker's side, like the attack itself, so summons use their master's position
+		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !attacker.isEnemy(getOwner()))
 			return;
 
-		cancelUseItem();
-		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		// item use is cancelled by lost HP or MP (PlayerLifeStats), not by misses or hits a shield absorbed
+		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
-		if (attacker instanceof Npc) {
-			ShoutEventHandler.onAttack((NpcAI) attacker.getAi(), getOwner());
+		if (attacker instanceof Npc)
 			QuestEngine.getInstance().onAttack(new QuestEnv(attacker, getOwner(), 0));
-		}
 
 		enterCombat(false);
 		getOwner().blockQuitting();
@@ -518,6 +555,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStartMove();
 		PlayerMoveTaskManager.getInstance().addPlayer(getOwner());
 		cancelUseItem();
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	/**
@@ -537,6 +575,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onMove();
 		if (getOwner().isInTeam())
 			TeamMoveUpdater.getInstance().add(getOwner());
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	/**
@@ -553,6 +592,7 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStopMove();
 		PlayerMoveTaskManager.getInstance().removePlayer(getOwner());
 		updateZone();
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	@Override
@@ -605,6 +645,46 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void cancelUseItem() {
 		getOwner().getObserveController().abortItemUseObservers(); // each observer knows its item and cancels its own task, message and animation
+	}
+
+	/**
+	 * Cancels any active player action: skill cast, item use, gathering, crafting, and bind point teleport cast.
+	 */
+	public void cancelAllActions() {
+		cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the item use, gathering or crafting and bind point teleport casts when the player's target changes, unless disabled via config.
+	 */
+	public void cancelActionsOnTargetChange() {
+		if (!CustomConfig.CANCEL_ITEM_USE_ON_TARGET_CHANGE)
+			return;
+		if (getOwner().isCastingItemSkill())
+			cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the spawn protection and whatever the player was busy with, except a skill cast, after he took damage or lost control over himself.
+	 */
+	public void interruptActionsExceptSkill() {
+		Player player = getOwner();
+		if (player.isProtectionActive())
+			stopProtectionActiveTask();
+		cancelActionsExceptSkill();
+		if (player.isLooting())
+			DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
+	}
+
+	private void cancelActionsExceptSkill() {
+		Player player = getOwner();
+		cancelUseItem();
+		var interactionTask = player.getInteractionTask();
+		if (interactionTask != null)
+			interactionTask.abort();
+		player.getHotspot().cancel();
 	}
 
 	@Override
@@ -816,16 +896,33 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates.
+	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates. An attack also blocks
+	 * bind point teleports temporarily.
 	 *
 	 * @param attacking
 	 *          True, if the player attacked someone, false if he was attacked
 	 */
 	public void enterCombat(boolean attacking) {
-		if (attacking)
+		if (attacking) {
 			lastAttackMillis = System.currentTimeMillis();
-		else
+			getOwner().getHotspot().blockUseForTenSeconds();
+		} else {
 			lastAttackedMillis = System.currentTimeMillis();
+		}
 		RecallService.getInstance().cancel(getOwner(), CancelReason.CANCELLED);
+	}
+
+	/**
+	 * Applies the skill of a fortress shield or the field of a start area in the Abyss. Death by it is handled like a lethal fall.
+	 *
+	 * @see com.aionemu.gameserver.world.geo.PassByMaterialService
+	 */
+	public void applyAbyssDefenseSkill(Runnable applySkill) {
+		forcedDeath = true;
+		try {
+			applySkill.run();
+		} finally {
+			forcedDeath = false;
+		}
 	}
 }

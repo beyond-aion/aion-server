@@ -152,7 +152,7 @@ public class CM_MOVE extends AionClientPacket {
 		}
 
 		// before the position update: compares with the position the server had
-		boolean speedChangeStop = player.isCasting() && m.consumeSpeedChangeStop(oldMask, x, y, z);
+		boolean speedChangeStop = (player.isCasting() || player.getHotspot().isCasting()) && m.consumeSpeedChangeStop(oldMask, x, y, z);
 		if (!speedChangeStop)
 			player.getController().cancelCastOnMove();
 
@@ -170,6 +170,8 @@ public class CM_MOVE extends AionClientPacket {
 		else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
 			m.onJumpEnded();
 		World.getInstance().updatePositionBeforeControllerNotice(player, x, y, z, heading);
+		if (player.isDead() || !player.isSpawned())
+			return;
 		player.getFlyController().onMove();
 		m.onMoveFromClient();
 		if (speedChangeStop)

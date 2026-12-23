@@ -131,7 +131,7 @@
 		</spawn>
 		<!-- IDAB1_SensoryArea_Timer_C -->
 		<spawn npc_id="206089">
-			<spot x="572.718" y="585.926" z="354" h="60"/>
+			<spot x="572.718" y="585.926" z="350.9065" h="60"/>
 		</spawn>
 		<!-- Shining Magic Ward -->
 		<spawn npc_id="700455">

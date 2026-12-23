@@ -270,7 +270,7 @@ public abstract class VisibleObject extends AionObject {
 	 * @return Distance in in-game meters how far this object can be seen/detected (a.k.a. known)
 	 */
 	public float getVisibleDistance() {
-		return 95;
+		return 100;
 	}
 
 	@Override

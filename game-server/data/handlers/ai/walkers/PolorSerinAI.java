@@ -1,15 +1,16 @@
 package ai.walkers;
 
 import com.aionemu.gameserver.ai.AIName;
-import com.aionemu.gameserver.ai.handler.MoveEventHandler;
+import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.model.gameobjects.Npc;
-import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
+
+import ai.GeneralNpcAI;
 
 /**
  * @author Rolandas
  */
 @AIName("polorserin")
-public class PolorSerinAI extends WalkGeneralRunnerAI {
+public class PolorSerinAI extends GeneralNpcAI {
 
 	public PolorSerinAI(Npc owner) {
 		super(owner);
@@ -19,11 +20,10 @@ public class PolorSerinAI extends WalkGeneralRunnerAI {
 	protected void handleMoveArrived() {
 		boolean adultsNear = getKnownList().stream()
 			.anyMatch(obj -> obj.get() instanceof Npc npc && (npc.getNpcId() == 203129 || npc.getNpcId() == 203132) && isInRange(npc, getOwner().getAggroRange()));
-		if (adultsNear) {
-			MoveEventHandler.onMoveArrived(this);
-			getOwner().unsetState(CreatureState.WEAPON_EQUIPPED);
-		} else {
-			super.handleMoveArrived();
-		}
+		if (adultsNear)
+			EmoteManager.emoteStartWalking(getOwner());
+		else
+			EmoteManager.emoteStartRunning(getOwner(), false);
+		super.handleMoveArrived();
 	}
 }

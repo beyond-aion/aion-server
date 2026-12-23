@@ -93,7 +93,8 @@ public class SimpleAttackManager {
 			}
 		} else {
 			if (npc.isSpawned() && !npc.isDeadOrDoomed() && npc.canAttack()) {
-				npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
+				if (npc.canRotate())
+					npc.getPosition().setH(PositionUtil.getHeadingTowards(npc, target));
 				if (npc.getTarget() != target)
 					npc.setTarget(target); // the shown target changes only right before the attack that needs it
 				int animation = NpcMotionService.chooseAutoAttackAnimation(npc);

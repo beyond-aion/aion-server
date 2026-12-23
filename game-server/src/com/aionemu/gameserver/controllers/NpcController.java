@@ -127,11 +127,11 @@ public class NpcController extends CreatureController<Npc> {
 						getOwner().getAi().think();
 					}
 				});
-			} else if (newTarget != null && !getOwner().equals(newTarget)) {
+			} else if (newTarget != null && !getOwner().equals(newTarget) && getOwner().canRotate()) {
 				getOwner().getPosition().setH(PositionUtil.getHeadingTowards(getOwner(), newTarget));
 			}
-			// broadcast NPC's current target and heading
-			PacketSendUtility.broadcastPacket(getOwner(), new SM_LOOKATOBJECT(getOwner()));
+			if (getOwner().canBroadcastTargetChange())
+				PacketSendUtility.broadcastPacket(getOwner(), new SM_LOOKATOBJECT(getOwner()));
 		}
 	}
 
@@ -371,9 +371,9 @@ public class NpcController extends CreatureController<Npc> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
-		if (getOwner().isDead())
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+		if (getOwner().isDead() || !getOwner().isSpawned()) // a delayed hit can land after the NPC was removed
 			return;
 		final Creature actingCreature;
 
@@ -383,12 +383,12 @@ public class NpcController extends CreatureController<Npc> {
 		else
 			actingCreature = attacker.getMaster();
 
-		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
 		Npc npc = getOwner();
 		if (npc.getAi() instanceof NpcAI npcAI)
 			ShoutEventHandler.onEnemyAttack(npcAI, attacker);
-		if (actingCreature instanceof Player)
+		if (npc.isSpawned() && actingCreature instanceof Player)
 			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
 	}
 
