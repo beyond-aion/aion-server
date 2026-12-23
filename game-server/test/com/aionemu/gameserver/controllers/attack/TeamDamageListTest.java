@@ -54,7 +54,6 @@ class TeamDamageListTest {
 		// the total damage and the first attacker don't depend on who can be rewarded
 		assertEquals(1000, list.getTotalDamage());
 		assertSame(group, list.getFirstDamage().getAttacker());
-		assertEquals(800, list.getMostDamage().getDamage());
 	}
 
 	@Test
@@ -107,6 +106,27 @@ class TeamDamageListTest {
 		assertNull(damages(damage(player, 500, 1_000), damage(npc(TribeClass.GUARD), 500, 2_000)).findLootWinner(0, _ -> true));
 		assertNull(damages(damage(player, 500, 1_000), damage(npc(TribeClass.MONSTER), 501, 2_000)).findLootWinner(0, _ -> true));
 		assertSame(player, damages(damage(player, 500, 1_000), damage(npc(TribeClass.GUARD_DARK), 499, 2_000)).findLootWinner(0, _ -> true));
+	}
+
+	@Test
+	void testKillerIsTheBestPlayerOfTheWinningRace() {
+		// the race wins even if another race has the best player
+		Player first = player(1), second = player(2), asmodian = player(3, Race.ASMODIANS);
+		assertSame(first, damages(damage(first, 300, 2_000), damage(second, 250, 3_000), damage(asmodian, 450, 1_000)).findKiller(0, _ -> true));
+
+		// the team gets the loot, but the best single player is the killer
+		PlayerGroup group = group();
+		first.setPlayerGroup(group);
+		second.setPlayerGroup(group);
+		Player solo = player(4);
+		DamageList list = damages(damage(first, 300, 1_000), damage(second, 250, 2_000), damage(solo, 400, 3_000));
+		assertSame(group, list.findLootWinner(0, _ -> true));
+		assertSame(solo, list.findKiller(0, _ -> true));
+
+		Npc guard = npc(TribeClass.GUARD), monster = npc(TribeClass.MONSTER);
+		assertSame(guard, damages(damage(solo, 400, 1_000), damage(guard, 400, 2_000)).findKiller(0, _ -> true));
+		assertSame(monster, damages(damage(solo, 400, 1_000), damage(monster, 401, 2_000)).findKiller(0, _ -> true));
+		assertNull(damages().findKiller(0, _ -> true));
 	}
 
 	private static void joinAlliance(Player player, League league) {

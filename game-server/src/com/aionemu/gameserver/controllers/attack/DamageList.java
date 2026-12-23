@@ -2,6 +2,7 @@ package com.aionemu.gameserver.controllers.attack;
 
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Predicate;
@@ -83,12 +84,22 @@ public class DamageList {
 	 * @return The player, group, alliance or league that gets the loot, null if nobody does.
 	 */
 	public AionObject findLootWinner(float firstAttackSplitRate, Predicate<Player> canLootAlone) {
+		return findWinner(firstAttackSplitRate, canLootAlone).looter();
+	}
+
+	/**
+	 * @return The player with the most damage among the race that dealt the most damage, even if a team of other players gets the loot. If no
+	 *         player can get the loot, it's the NPC with the most damage of that race. Null if nobody dealt damage.
+	 * @see #findLootWinner(float, Predicate)
+	 */
+	public Creature findKiller(float firstAttackSplitRate, Predicate<Player> canLootAlone) {
+		return findWinner(firstAttackSplitRate, canLootAlone).killer();
+	}
+
+	private Winner findWinner(float firstAttackSplitRate, Predicate<Player> canLootAlone) {
 		int totalDamage = getTotalDamage();
 		DamageInfo<Creature> firstDamage = getCreatureDamages().stream().min(Comparator.comparingLong(DamageInfo::getFirstDamageTime)).orElse(null);
-		Map<Race, Long> damageByRace = new HashMap<>();
-		Map<Race, Long> npcDamageByRace = new HashMap<>();
-		// Not retail: there, a team only beats the single players of its race if it also beats every single player of the other race
-		Map<Race, Map<AionObject, Long>> playerDamageByRace = new HashMap<>();
+		Map<Race, RaceDamage> damageByRace = new EnumMap<>(Race.class);
 		for (DamageInfo<Creature> info : getCreatureDamages()) {
 			Creature attacker = info.getAttacker();
 			AionObject looter = attacker instanceof Player player ? getLootingTeamOrPlayer(player) : null;
@@ -96,27 +107,51 @@ public class DamageList {
 			long damage = damageCounts ? (long) ((1 - firstAttackSplitRate) * 100d * info.getDamage()) : 0;
 			if (info == firstDamage)
 				damage += (long) (firstAttackSplitRate * 100d * totalDamage);
-			Race race = getLootRace(attacker);
-			damageByRace.merge(race, damage, Long::sum);
-			if (looter == null)
-				npcDamageByRace.merge(race, damage, Long::sum);
-			else
-				playerDamageByRace.computeIfAbsent(race, _ -> new HashMap<>()).merge(looter, damage, Long::sum);
+			if (damage > 0)
+				damageByRace.computeIfAbsent(getLootRace(attacker), _ -> new RaceDamage()).add(attacker, looter, damage);
 		}
 		Race winnerRace = Race.NONE;
 		long winnerRaceDamage = 0;
 		for (Race race : new Race[] { Race.ELYOS, Race.ASMODIANS, Race.NONE }) {
-			long damage = damageByRace.getOrDefault(race, 0L);
-			if (damage > winnerRaceDamage) {
+			RaceDamage damage = damageByRace.get(race);
+			if (damage != null && damage.total > winnerRaceDamage) {
 				winnerRace = race;
-				winnerRaceDamage = damage;
+				winnerRaceDamage = damage.total;
 			}
 		}
-		if (winnerRace == Race.NONE)
-			return null;
-		long npcDamage = npcDamageByRace.getOrDefault(winnerRace, 0L);
-		return playerDamageByRace.getOrDefault(winnerRace, Map.of()).entrySet().stream().filter(entry -> entry.getValue() > npcDamage)
-			.max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+		RaceDamage winner = damageByRace.get(winnerRace);
+		if (winner == null)
+			return new Winner(null, null);
+		// Not retail: there, a team only beats the single players of its race if it also beats every single player of the other race
+		AionObject looter = getMost(winner.byLooter);
+		if (looter == null || winner.byLooter.get(looter) <= winner.npcTotal)
+			return new Winner(null, getMost(winner.byNpc));
+		return new Winner(looter, getMost(winner.byPlayer));
+	}
+
+	private static <T> T getMost(Map<T, Long> damages) {
+		return damages.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+	}
+
+	private record Winner(AionObject looter, Creature killer) {}
+
+	private static class RaceDamage {
+
+		private final Map<AionObject, Long> byLooter = new HashMap<>();
+		private final Map<Creature, Long> byPlayer = new HashMap<>();
+		private final Map<Creature, Long> byNpc = new HashMap<>();
+		private long total, npcTotal;
+
+		private void add(Creature attacker, AionObject looter, long damage) {
+			total += damage;
+			if (looter == null) {
+				npcTotal += damage;
+				byNpc.merge(attacker, damage, Long::sum);
+			} else {
+				byLooter.merge(looter, damage, Long::sum);
+				byPlayer.merge(attacker, damage, Long::sum);
+			}
+		}
 	}
 
 	private static AionObject getLootingTeamOrPlayer(Player player) {

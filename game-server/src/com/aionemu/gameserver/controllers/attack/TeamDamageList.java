@@ -40,10 +40,6 @@ public class TeamDamageList {
 		return damageByCreatureOrTeam.values();
 	}
 
-	public DamageInfo<AionObject> getMostDamage() {
-		return damageByCreatureOrTeam.values().stream().max(Comparator.comparingInt(DamageInfo::getDamage)).orElse(null);
-	}
-
 	/**
 	 * @return The creature or team that dealt damage first.
 	 */
