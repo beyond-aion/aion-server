@@ -20,7 +20,7 @@ public class FlyRing extends VisibleObject {
 
 	public FlyRing(FlyRingTemplate template, int instanceId) {
 		super(IDFactory.getInstance().nextId(), new FlyRingController(), null, null, World.getInstance().createPosition(template.getMap(),
-			template.getCenter().getX(), template.getCenter().getY(), template.getCenter().getZ(), (byte) 0, instanceId), true);
+			template.getCenter().getX(), template.getCenter().getY(), template.getCenter().getZ(), (byte) 0, instanceId));
 
 		((FlyRingController) getController()).setOwner(this);
 		this.template = template;
@@ -38,6 +38,11 @@ public class FlyRing extends VisibleObject {
 
 	public FlyRingTemplate getTemplate() {
 		return template;
+	}
+
+	@Override
+	public boolean isAutoReleaseObjectId() {
+		return true;
 	}
 
 	@Override

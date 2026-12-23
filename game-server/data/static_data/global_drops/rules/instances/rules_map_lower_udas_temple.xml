@@ -332,4 +332,42 @@
 			<gd_item id="185000086" /><!-- Shadowy Prison Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Head (Legend)" chance="10">
+		<gd_maps>
+			<gd_map map_id="300160000" /><!-- Lower Udas Temple -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="216150" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125002258" /><!-- Forsaken Temple Headband -->
+			<gd_item id="125002259" /><!-- Forsaken Temple Hat -->
+			<gd_item id="125002260" /><!-- Forsaken Temple Chain Hood -->
+			<gd_item id="125002261" /><!-- Forsaken Temple Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Head (Unique)" chance="5">
+		<gd_maps>
+			<gd_map map_id="300160000" /><!-- Lower Udas Temple -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="216150" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125002263" /><!-- Jotun Worthy Hat -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Belt (Epic)" chance="3">
+		<gd_maps>
+			<gd_map map_id="300160000" /><!-- Lower Udas Temple -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="216150" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="123001030" /><!-- Jotun Blacksmith's Leather Belt -->
+			<gd_item id="123001031" /><!-- Jotun Blacksmith's Sash -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

@@ -6,11 +6,18 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
+import com.aionemu.commons.utils.Rnd;
+import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Kisk;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.templates.siegelocation.SiegeEnemyExit;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeLocationTemplate;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeReward;
+import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
+import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.zone.SiegeZoneInstance;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 import com.aionemu.gameserver.world.zone.handler.ZoneHandler;
@@ -85,8 +92,6 @@ public class SiegeLocation implements ZoneHandler {
 
 	/**
 	 * Next State: 0 invulnerable 1 vulnerable
-	 * 
-	 * @return nextState
 	 */
 	public int getNextState() {
 		return nextState;
@@ -124,8 +129,6 @@ public class SiegeLocation implements ZoneHandler {
 	 * ±9 = strongest support buff<br>
 	 * <br>
 	 * Should only be used for {@link FortressLocation}.
-	 * 
-	 * @return factionBalance
 	 */
 	public int getFactionBalance() {
 		return factionBalance;
@@ -134,15 +137,9 @@ public class SiegeLocation implements ZoneHandler {
 	/**
 	 * In- or decrements the faction balance whether adjustment is positive or negative and limits
 	 * it to 9 or -9;
-	 * 
-	 * @param adjustment
 	 */
 	public void adjustFactionBalance(int adjustment) {
-		factionBalance += Integer.signum(adjustment);
-		if (factionBalance > 9)
-			factionBalance = 9;
-		else if (factionBalance < -9)
-			factionBalance = -9;
+		factionBalance = Math.clamp(factionBalance + Integer.signum(adjustment), -9, 9);
 	}
 
 	public void setFactionBalance(int factionBalance) {
@@ -202,7 +199,63 @@ public class SiegeLocation implements ZoneHandler {
 		return false;
 	}
 
+	public boolean isEnemy(Creature creature) {
+		return creature.getRace().getRaceId() != getRace().getRaceId();
+	}
+
+	/**
+	 * @return True if the player must not stay inside this location when its siege starts.
+	 */
+	public boolean isEvictable(Player player) {
+		return isEnemy(player) && !(player.isStaff() && SiegeConfig.IGNORE_STAFF_ON_LOCATION_CLEAR);
+	}
+
+	/**
+	 * @return A random position outside this location where the player is sent to, null if there is none for his race.
+	 */
+	public WorldPosition findEnemyExit(Player player) {
+		SiegeEnemyExit exit = Rnd.get(template.getEnemyExits(player.getRace()));
+		if (exit == null)
+			return null;
+		return World.getInstance().createPosition(getWorldId(), exit.getX(), exit.getY(), exit.getZ(), exit.getHeading(), player.getInstanceId());
+	}
+
+	/**
+	 * Destroys enemy kisks and sends enemy players out of this location.
+	 */
 	public void clearLocation() {
+		forEachCreature(creature -> {
+			if (creature instanceof Kisk kisk && isEnemy(kisk))
+				kisk.getController().die();
+		});
+		// zones only know spawned players, but those who are still loading the map would appear inside after the siege started
+		World.getInstance().forEachPlayer(player -> {
+			if (player.getWorldId() == getWorldId() && isEvictable(player) && isInsideLocation(player.getX(), player.getY(), player.getZ()))
+				evict(player);
+		});
+	}
+
+	private void evict(Player player) {
+		WorldPosition exit = findEnemyExit(player);
+		if (exit != null)
+			moveOut(player, exit);
+		else if (player.isSpawned())
+			TeleportService.moveToBindLocation(player);
+	}
+
+	/**
+	 * Moves the player to the given position, even if he is still loading the map.
+	 */
+	public static void moveOut(Player player, WorldPosition exit) {
+		if (player.isSpawned() || player.getWorldId() != exit.getMapId()) {
+			if (player.isSpawned() && !player.isDead())
+				player.getFlyController().forceEndFlight(); // the client lands on teleport
+			TeleportService.teleportTo(player, exit); // the dead stay dead
+		} else { // the client receives its new position when it finished loading
+			World.getInstance().setPosition(player, exit.getMapId(), exit.getInstanceId(), exit.getX(), exit.getY(), exit.getZ(), exit.getHeading());
+			World.getInstance().setPosition(player.getPet(), exit.getMapId(), exit.getInstanceId(), exit.getX(), exit.getY(), exit.getZ(),
+				exit.getHeading());
+		}
 	}
 
 	@Override

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<global_rules xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../global_rules.xsd">
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Chest Drop" chance="100" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701663" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000409" /><!-- Daeva's Respite Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701663" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052163" /><!-- Ancient Treasure Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="25" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701663" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="160002418" /><!-- Fried Kusien -->
+			<gd_item id="160002421" /><!-- Pepento Salad -->
+			<gd_item id="160003586" /><!-- Refreshing kokonat juice -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="25" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701663" /><!-- Ancient Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000122" /><!-- Premium Life Serum -->
+			<gd_item id="162000123" /><!-- Premium Mana Serum -->
+			<gd_item id="162000124" /><!-- Premium Recovery Serum -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701664" /><!-- Golden Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000409" min_count="2" /><!-- Daeva's Respite Coin -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701664" /><!-- Golden Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052162" min_count="2" /><!-- Bundle of ancient items -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701664" /><!-- Golden Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000242" min_count="2" max_count="3" /><!-- Ceramium Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="25" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701664" /><!-- Golden Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000243" min_count="8" max_count="15" chance="10" /><!-- Fragmented Ceramium -->
+			<gd_item id="186000147" max_count="3" chance="15" /><!-- Mithril Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="10" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300700000" /><!-- The Hexway -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701664" /><!-- Golden Treasure Box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053610" /><!-- Manastone Bundle (Level 70) -->
+		</gd_items>
+	</gd_rule>
+</global_rules>

@@ -52,8 +52,6 @@ public class PlayerAccountData {
 
 	/**
 	 * Sets deletion date.
-	 * 
-	 * @param deletionDate
 	 */
 	public void setDeletionDate(Timestamp deletionDate) {
 		this.deletionDate = deletionDate;
@@ -77,9 +75,6 @@ public class PlayerAccountData {
 		return deletionDate == null ? 0 : (int) (deletionDate.getTime() / 1000);
 	}
 
-	/**
-	 * @return the playerCommonData
-	 */
 	public PlayerCommonData getPlayerCommonData() {
 		return playerCommonData;
 	}

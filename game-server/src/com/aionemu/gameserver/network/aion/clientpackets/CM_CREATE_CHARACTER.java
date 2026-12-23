@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
 import java.sql.Timestamp;
-import java.util.Set;
 
 import com.aionemu.gameserver.configs.main.GSConfig;
 import com.aionemu.gameserver.configs.main.MembershipConfig;
@@ -9,7 +8,6 @@ import com.aionemu.gameserver.model.account.Account;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CREATE_CHARACTER;
 import com.aionemu.gameserver.services.AccountService;
 import com.aionemu.gameserver.services.NameRestrictionService;
@@ -24,10 +22,6 @@ import com.aionemu.gameserver.utils.idfactory.IDFactory;
 public class CM_CREATE_CHARACTER extends AbstractCharacterEditPacket {
 
 	private int type;
-
-	public CM_CREATE_CHARACTER(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

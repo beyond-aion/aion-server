@@ -2,7 +2,6 @@ package com.aionemu.gameserver.controllers;
 
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
@@ -18,8 +17,6 @@ import com.aionemu.gameserver.controllers.attack.AttackResult;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.AttackUtil;
 import com.aionemu.gameserver.controllers.attack.ShieldDamage;
-import com.aionemu.gameserver.controllers.observer.MaterialSkillUsage;
-import com.aionemu.gameserver.controllers.observer.TerrainZoneCollisionMaterialActor;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.TaskId;
@@ -53,7 +50,8 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.utils.stats.CalculationType;
-import com.aionemu.gameserver.world.geo.GeoService;
+import com.aionemu.gameserver.world.geo.MaterialSkillUsage;
+import com.aionemu.gameserver.world.geo.SurfaceMaterialService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 
@@ -65,9 +63,8 @@ import com.aionemu.gameserver.world.zone.ZoneUpdateService;
 public abstract class CreatureController<T extends Creature> extends VisibleObjectController<T> {
 
 	private static final Logger log = LoggerFactory.getLogger(CreatureController.class);
-	private volatile TerrainZoneCollisionMaterialActor actor;
 	private MaterialSkillUsage materialSkillUsage;
-	private final ConcurrentHashMap<Integer, Future<?>> tasks = new ConcurrentHashMap<>();
+	private final ConcurrentHashMap<TaskId, Future<?>> tasks = new ConcurrentHashMap<>();
 
 	@Override
 	public void notSee(VisibleObject object, ObjectDeleteAnimation animation) {
@@ -102,6 +99,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 */
 	public void onStartMove() {
 		getOwner().getMoveController().setInMove(true);
+		SurfaceMaterialService.check(getOwner());
 		getOwner().getObserveController().notifyMoveObservers();
 		notifyAIOnMove();
 	}
@@ -110,6 +108,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * Perform tasks on Creature move in progress
 	 */
 	public void onMove() {
+		SurfaceMaterialService.check(getOwner());
 		getOwner().getObserveController().notifyMoveObservers();
 		notifyAIOnMove();
 		updateZone();
@@ -120,6 +119,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 */
 	public void onStopMove() {
 		getOwner().getMoveController().setInMove(false);
+		SurfaceMaterialService.check(getOwner());
 		getOwner().getObserveController().notifyMoveObservers();
 		notifyAIOnMove();
 	}
@@ -202,7 +202,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		onAttack(effect.getEffector(), effect, type, damage, notifyAttack, logId, effect.getAttackStatus(), hopType, null, criticalHit);
 	}
 
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType) {
+	public final void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status,
+		HopType hopType) {
 		onAttack(attacker, effect, type, damage, notifyAttack, logId, status, hopType, null, false);
 	}
 
@@ -220,7 +221,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * @param criticalHit
 	 *          whether the attack status packet must mark this damage as a critical hit
 	 */
-	private void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status, HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus status,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
 		if (!getOwner().isSpawned())
 			return;
 		if (damage != 0 && notifyAttack) {
@@ -244,7 +246,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			getOwner().getObserveController().notifyAttackedObservers(attacker, effect == null ? 0 : effect.getSkillId());
 		}
 
-		getOwner().getAggroList().addDamage(attacker, damage, notifyAttack, hopType);
+		getOwner().getAggroList().addDamage(attacker, damage, notifyAttack, hopType, effect != null);
 
 		// notify all NPC's around that creature is attacking me
 		getOwner().getKnownList().forEachNpc(npc -> npc.getAi().onCreatureEvent(AIEventType.CREATURE_NEEDS_SUPPORT, getOwner()));
@@ -255,7 +257,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			if (criticalProcEffect != null) {
 				criticalProcEffect.applyEffect();
 			}
-			if ((effect == null || effect.tryActivateGodstone()) && status != AttackStatus.DODGE && status != AttackStatus.RESIST)
+			if ((effect == null || effect.getEffector() == player && effect.tryActivateGodstone()) && status != AttackStatus.DODGE && status != AttackStatus.RESIST)
 				calculateGodStoneEffects(player);
 		}
 		if (effect != null && type == TYPE.DELAYDAMAGE)
@@ -267,7 +269,6 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 		applyGodStoneEffect(attacker, attacker.getEquipment().getOffHandWeapon(), false);
 	}
 
-	@SuppressWarnings("lossy-conversions")
 	private void applyGodStoneEffect(Player attacker, Item weapon, boolean isMainHandWeapon) {
 		if (weapon == null || !weapon.hasGodStone())
 			return;
@@ -356,6 +357,8 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			AIEventType.CREATURE_NEEDS_HELP);
 
 		getOwner().getGameStats().increaseAttackCounter();
+		if (target instanceof Player player) // whatever the outcome
+			player.getHotspot().blockUseForTenSeconds();
 		if (addAttackObservers) {
 			getOwner().getObserveController().notifyAttackObservers(target, 0);
 		}
@@ -379,16 +382,31 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	}
 
 	public boolean hasTask(TaskId taskId) {
-		return tasks.containsKey(taskId.ordinal());
+		return tasks.containsKey(taskId);
 	}
 
 	public boolean hasScheduledTask(TaskId taskId) {
-		Future<?> task = tasks.get(taskId.ordinal());
+		Future<?> task = tasks.get(taskId);
 		return task != null && !task.isDone();
 	}
 
+	public boolean addTaskIfNotScheduled(TaskId taskId, Future<?> task) {
+		return tasks.compute(taskId, (_, current) -> current == null || current.isDone() ? task : current) == task;
+	}
+
+	public Future<?> getTask(TaskId taskId) {
+		return tasks.get(taskId);
+	}
+
 	public Future<?> getAndRemoveTask(TaskId taskId) {
-		return tasks.remove(taskId.ordinal());
+		return tasks.remove(taskId);
+	}
+
+	/**
+	 * @return True if the given task was still registered under this id and has been removed.
+	 */
+	public boolean removeTask(TaskId taskId, Future<?> task) {
+		return tasks.remove(taskId, task);
 	}
 
 	public Future<?> cancelTask(TaskId taskId) {
@@ -400,7 +418,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	}
 
 	public boolean cancelTaskIfPresent(TaskId taskId, Future<?> task) {
-		if (tasks.remove(taskId.ordinal(), task)) {
+		if (tasks.remove(taskId, task)) {
 			task.cancel(false);
 			return true;
 		}
@@ -411,7 +429,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * If task already exist - it will be canceled
 	 */
 	public void addTask(TaskId taskId, Future<?> task) {
-		tasks.compute(taskId.ordinal(), (k, oldTask) -> {
+		tasks.compute(taskId, (_, oldTask) -> {
 			if (oldTask != null) {
 				oldTask.cancel(false);
 				if (taskId == TaskId.DESPAWN) {
@@ -426,8 +444,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	 * Cancel all tasks associated with this controller
 	 */
 	public void cancelAllTasks() {
-		for (Entry<Integer, Future<?>> e : tasks.entrySet()) {
-			Future<?> task = e.getValue();
+		for (Future<?> task : tasks.values()) {
 			if (task != null)
 				task.cancel(false);
 		}
@@ -556,20 +573,11 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	public void onAfterSpawn() {
 		super.onAfterSpawn();
 		getOwner().revalidateZones();
-		if (actor == null && getOwner().getMoveController() != null && GeoService.getInstance().worldHasTerrainMaterials(getOwner().getWorldId())) {
-			actor = new TerrainZoneCollisionMaterialActor(getOwner());
-			getOwner().getObserveController().addObserver(actor);
-		}
 	}
 
 	@Override
 	public void onDespawn() {
 		super.onDespawn();
-		if (actor != null) {
-			actor.abort();
-			getOwner().getObserveController().removeObserver(actor);
-			actor = null;
-		}
 		cancelTask(TaskId.DECAY);
 		getOwner().getMoveController().abortMove();
 		getOwner().getAggroList().clear();

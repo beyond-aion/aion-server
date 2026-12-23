@@ -22,13 +22,6 @@ public class CM_CS_PLAYER_AUTH_RESPONSE extends CsClientPacket {
 	 */
 	private byte[] token;
 
-	/**
-	 * @param opcode
-	 */
-	public CM_CS_PLAYER_AUTH_RESPONSE(int opcode) {
-		super(opcode);
-	}
-
 	@Override
 	protected void readImpl() {
 		playerId = readD();

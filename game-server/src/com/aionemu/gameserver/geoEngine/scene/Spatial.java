@@ -48,7 +48,7 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
  * @author Rolandas - added materials
  * @version $Revision: 4075 $, $Data$
  */
-public abstract class Spatial implements Collidable, Cloneable {
+public abstract sealed class Spatial implements Collidable, Cloneable permits Node, Geometry {
 
 	public enum CullHint {
 		/**
@@ -71,11 +71,6 @@ public abstract class Spatial implements Collidable, Cloneable {
 		 */
 		Never;
 	}
-
-	/**
-	 * Spatial's bounding volume relative to the world.
-	 */
-	protected BoundingVolume worldBound;
 
 	/**
 	 * This spatial's name.
@@ -200,11 +195,7 @@ public abstract class Spatial implements Collidable, Cloneable {
 
 	public abstract void setCollisionIntentions(byte collisionIntentions);
 
-	public abstract void setMaterialId(byte materialId);
-
 	public abstract byte getCollisionIntentions();
-
-	public abstract int getMaterialId();
 
 	/**
 	 * Note that we are <i>matching</i> the pattern, therefore the pattern must match the entire pattern (i.e. it behaves
@@ -226,15 +217,6 @@ public abstract class Spatial implements Collidable, Cloneable {
 			return false;
 
 		return true;
-	}
-
-	/**
-	 * <code>getWorldBound</code> retrieves the world bound at this node level.
-	 * 
-	 * @return the world bound at this level.
-	 */
-	public BoundingVolume getWorldBound() {
-		return worldBound;
 	}
 
 	/**

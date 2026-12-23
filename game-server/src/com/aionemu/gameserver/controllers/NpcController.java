@@ -5,9 +5,7 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
-import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.DamageInfo;
@@ -85,11 +83,11 @@ public class NpcController extends CreatureController<Npc> {
 					if (getOwner().getTarget() == null)
 						getOwner().getAi().think(); // resume walking or reset heading
 				}, 750);
-			} else if (newTarget != null && !getOwner().equals(newTarget)) {
+			} else if (newTarget != null && !getOwner().equals(newTarget) && getOwner().canRotate()) {
 				getOwner().getPosition().setH(PositionUtil.getHeadingTowards(getOwner(), newTarget));
 			}
-			// broadcast NPC's current target and heading
-			PacketSendUtility.broadcastPacket(getOwner(), new SM_LOOKATOBJECT(getOwner()));
+			if (getOwner().canBroadcastTargetChange())
+				PacketSendUtility.broadcastPacket(getOwner(), new SM_LOOKATOBJECT(getOwner()));
 		}
 	}
 
@@ -175,10 +173,10 @@ public class NpcController extends CreatureController<Npc> {
 			int npcObjId = owner.getObjectId();
 			Set<DropItem> drops = DropRegistrationService.getInstance().getCurrentDropMap().get(npcObjId);
 			if (drops != null && !drops.isEmpty()) {
-				PacketSendUtility.sendPacket(lootingPet.getMaster(), new SM_PET(PetSpecialFunction.AUTOLOOT, true, npcObjId));
+				PacketSendUtility.sendPacket(lootingPet.getMaster(), SM_PET.specialFunction(PetSpecialFunction.AUTOLOOT, true, npcObjId));
 				for (DropItem dropItem : drops.toArray(new DropItem[drops.size()])) // array copy since the drops get removed on retrieval
 					DropService.getInstance().requestDropItem(lootingPet.getMaster(), npcObjId, dropItem.getIndex(), true);
-				PacketSendUtility.sendPacket(lootingPet.getMaster(), new SM_PET(PetSpecialFunction.AUTOLOOT, false, npcObjId));
+				PacketSendUtility.sendPacket(lootingPet.getMaster(), SM_PET.specialFunction(PetSpecialFunction.AUTOLOOT, false, npcObjId));
 			}
 		}
 	}
@@ -278,9 +276,9 @@ public class NpcController extends CreatureController<Npc> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
-		if (getOwner().isDead())
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+		if (getOwner().isDead() || !getOwner().isSpawned()) // a delayed hit can land after the NPC was removed
 			return;
 		final Creature actingCreature;
 
@@ -290,11 +288,10 @@ public class NpcController extends CreatureController<Npc> {
 		else
 			actingCreature = attacker.getMaster();
 
-		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		super.onAttack(actingCreature, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
 		Npc npc = getOwner();
-		ShoutEventHandler.onEnemyAttack((NpcAI) npc.getAi(), attacker);
-		if (actingCreature instanceof Player)
+		if (npc.isSpawned() && actingCreature instanceof Player)
 			QuestEngine.getInstance().onAttack(new QuestEnv(npc, (Player) actingCreature, 0));
 	}
 

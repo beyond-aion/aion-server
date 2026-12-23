@@ -33,6 +33,7 @@ public class ChatUtil {
 	private static final char ASMO_NAME_PREFIX = '\uE053';
 	private static final char ELYOS_NAME_PREFIX = '\uE052';
 	private static final char CONTINUATION_MARK = '\u200B'; // zero-width space, which our client mod detects to skip the chat time prefix
+	private static final Pattern PLAIN_ASCII_NAME_PATTERN = Pattern.compile("^[A-Za-z]+$");
 
 	/**
 	 * @see #color(String, int, int, int)
@@ -56,7 +57,6 @@ public class ChatUtil {
 	 * Does not work in public chats. The valid message length is limited. In fact the message limit depends on the length of the internal link
 	 * parameters, the whole link becomes invalid when exceeding x characters.
 	 * 
-	 * @param message
 	 * @param r
 	 *          red component (0-255)
 	 * @param g
@@ -132,8 +132,6 @@ public class ChatUtil {
 	}
 
 	/**
-	 * @param linkName
-	 * @param npcId
 	 * @return The objects spawn point link, based on its ID.
 	 */
 	public static String path(String linkName, int npcId) {
@@ -184,18 +182,13 @@ public class ChatUtil {
 		int layer = posStr.length > 4 ? Integer.parseInt(posStr[4]) : 0;
 		Integer zSearchOffset = null;
 		if (layer > 0 && z == 0 && mapAndInstanceId == 400010000) { // abyss
-			switch (layer) {
-				case 1: // lower
-					z = 1700f;
-					break;
-				case 2: // core
-					z = 2350f;
-					break;
-				case 3: // upper
-					z = 2950f;
-					break;
-			}
-			zSearchOffset = -250;
+			z = switch (layer) {
+				case 1 -> 1700f; // lower
+				case 2 -> 2400f; // core
+				case 3 -> 3100f; // upper
+				default -> z;
+			};
+			zSearchOffset = -400;
 		}
 
 		return parsedCoordsToWorldPosition(mapAndInstanceId, x, y, z == 0 ? null : z, zSearchOffset);
@@ -212,16 +205,15 @@ public class ChatUtil {
 		instanceId += 1; // client counts instanceIds starting at 0, but on server side it starts at 1 (TODO change server side)
 		if (instanceId > 1 && !map.getAvailableInstanceIds().contains(instanceId))
 			instanceId = 1;
-		float geoZ;
-		if (z == null)
-			geoZ = GeoService.getInstance().getZ(mapId, x, y, 4000, 0, instanceId);
-		else if (zSearchOffset == null)
-			geoZ = GeoService.getInstance().getZ(mapId, x, y, z, instanceId); // search relative to input z (max diff = z ±2)
-		else
-			geoZ = GeoService.getInstance().getZ(mapId, x, y, z, z + zSearchOffset, instanceId);
-
-		if (!Float.isNaN(geoZ))
-			z = geoZ;
+		if (z == null) {
+			float geoZ = GeoService.getInstance().getZ(mapId, x, y, 4000, 0, instanceId);
+			if (!Float.isNaN(geoZ))
+				z = geoZ;
+		} else if (zSearchOffset != null) {
+			float geoZ = GeoService.getInstance().getZ(mapId, x, y, z, z + zSearchOffset, instanceId);
+			if (!Float.isNaN(geoZ))
+				z = geoZ;
+		}
 
 		return z == null ? null : World.getInstance().createPosition(mapId, x, y, z, (byte) 0, instanceId);
 	}
@@ -295,7 +287,7 @@ public class ChatUtil {
 
 	public static String getRealCharName(String name, boolean nameIsFromGMCommand) {
 		// don't perform expensive checks if name is already qualified
-		if (name.matches("^[A-Za-z]+$"))
+		if (name.isBlank() || PLAIN_ASCII_NAME_PATTERN.matcher(name).matches())
 			return Util.convertName(name);
 
 		boolean replaceUnsupportedCommandChars = nameIsFromGMCommand && name.contains(AbstractGmCommandPacket.UNSUPPORTED_COMMAND_CHAR_PLACEHOLDER);
@@ -308,15 +300,15 @@ public class ChatUtil {
 			int nameStartIndex = nameFormat.indexOf(nameFlag);
 			if (nameStartIndex == -1)
 				continue;
-			String namePrefix = nameFormat.substring(0, nameStartIndex > 0 ? nameStartIndex : 0);
+			String namePrefix = nameFormat.substring(0, nameStartIndex);
 			String nameSuffix = nameFormat.substring(nameStartIndex + nameFlag.length());
 			if (replaceUnsupportedCommandChars) {
 				namePrefix = AbstractGmCommandPacket.replaceUnsupportedCommandChars(namePrefix);
 				nameSuffix = AbstractGmCommandPacket.replaceUnsupportedCommandChars(nameSuffix);
 			}
-			if ((namePrefix + nameSuffix).length() > 0 && name.startsWith(namePrefix) && name.endsWith(nameSuffix)) {
-				int endIndex = name.indexOf(nameSuffix) - 1;
-				name = name.substring(namePrefix.length(), endIndex > 0 ? endIndex : name.length());
+			if ((!namePrefix.isEmpty() || !nameSuffix.isEmpty()) && name.length() >= namePrefix.length() + nameSuffix.length()
+				&& name.startsWith(namePrefix) && name.endsWith(nameSuffix)) {
+				name = name.substring(namePrefix.length(), name.length() - nameSuffix.length());
 				break;
 			}
 		}

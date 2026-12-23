@@ -96,44 +96,44 @@
 		<!-- Autumn Agrint -->
 		<spawn npc_id="218864" custom="true">
 			<temporary_spawn/>
-			<spot x="635.10339" y="2353.249" z="199.1403" h="62">
+			<spot x="635.10339" y="2353.249" z="198.25" h="62">
 				<temporary_spawn spawn_time="0.01.09" despawn_time="0.16.09"/>
 			</spot>
-			<spot x="635.10339" y="2353.249" z="199.1403" h="62">
+			<spot x="635.10339" y="2353.249" z="198.25" h="62">
 				<temporary_spawn spawn_time="0.16.09" despawn_time="0.31.09"/>
 			</spot>
-			<spot x="635.10339" y="2353.249" z="199.1403" h="62">
+			<spot x="635.10339" y="2353.249" z="198.25" h="62">
 				<temporary_spawn spawn_time="0.01.10" despawn_time="0.16.10"/>
 			</spot>
-			<spot x="635.10339" y="2353.249" z="199.1403" h="62">
+			<spot x="635.10339" y="2353.249" z="198.25" h="62">
 				<temporary_spawn spawn_time="0.16.10" despawn_time="0.31.10"/>
 			</spot>
-			<spot x="635.10339" y="2353.249" z="199.1403" h="62">
+			<spot x="635.10339" y="2353.249" z="198.25" h="62">
 				<temporary_spawn spawn_time="0.01.11" despawn_time="0.16.11"/>
 			</spot>
-			<spot x="635.10339" y="2353.249" z="199.1403" h="62">
+			<spot x="635.10339" y="2353.249" z="198.25" h="62">
 				<temporary_spawn spawn_time="0.16.11" despawn_time="0.31.11"/>
 			</spot>
 		</spawn>
 		<!-- Spring Agrint -->
 		<spawn npc_id="218862" custom="true">
 			<temporary_spawn/>
-			<spot x="763.6795" y="532.53076" z="123.08408" h="62">
+			<spot x="763.6795" y="532.53076" z="122.355" h="62">
 				<temporary_spawn spawn_time="0.01.03" despawn_time="0.16.03"/>
 			</spot>
-			<spot x="763.6795" y="532.53076" z="123.08408" h="62">
+			<spot x="763.6795" y="532.53076" z="122.355" h="62">
 				<temporary_spawn spawn_time="0.16.03" despawn_time="0.31.03"/>
 			</spot>
-			<spot x="763.6795" y="532.53076" z="123.08408" h="62">
+			<spot x="763.6795" y="532.53076" z="122.355" h="62">
 				<temporary_spawn spawn_time="0.01.04" despawn_time="0.16.04"/>
 			</spot>
-			<spot x="763.6795" y="532.53076" z="123.08408" h="62">
+			<spot x="763.6795" y="532.53076" z="122.355" h="62">
 				<temporary_spawn spawn_time="0.16.04" despawn_time="0.31.04"/>
 			</spot>
-			<spot x="763.6795" y="532.53076" z="123.08408" h="62">
+			<spot x="763.6795" y="532.53076" z="122.355" h="62">
 				<temporary_spawn spawn_time="0.01.05" despawn_time="0.16.05"/>
 			</spot>
-			<spot x="763.6795" y="532.53076" z="123.08408" h="62">
+			<spot x="763.6795" y="532.53076" z="122.355" h="62">
 				<temporary_spawn spawn_time="0.16.05" despawn_time="0.31.05"/>
 			</spot>
 		</spawn>
@@ -162,22 +162,22 @@
 		<!-- Winter Agrint -->
 		<spawn npc_id="218865" custom="true">
 			<temporary_spawn/>
-			<spot x="2605.9629" y="2243.2695" z="328.58087" h="62">
+			<spot x="2605.9629" y="2243.2695" z="325.875" h="62">
 				<temporary_spawn spawn_time="0.01.12" despawn_time="0.16.12"/>
 			</spot>
-			<spot x="2605.9629" y="2243.2695" z="328.58087" h="62">
+			<spot x="2605.9629" y="2243.2695" z="325.875" h="62">
 				<temporary_spawn spawn_time="0.16.12" despawn_time="0.31.12"/>
 			</spot>
-			<spot x="2605.9629" y="2243.2695" z="328.58087" h="62">
+			<spot x="2605.9629" y="2243.2695" z="325.875" h="62">
 				<temporary_spawn spawn_time="0.01.01" despawn_time="0.16.01"/>
 			</spot>
-			<spot x="2605.9629" y="2243.2695" z="328.58087" h="62">
+			<spot x="2605.9629" y="2243.2695" z="325.875" h="62">
 				<temporary_spawn spawn_time="0.16.01" despawn_time="0.31.01"/>
 			</spot>
-			<spot x="2605.9629" y="2243.2695" z="328.58087" h="62">
+			<spot x="2605.9629" y="2243.2695" z="325.875" h="62">
 				<temporary_spawn spawn_time="0.01.02" despawn_time="0.16.02"/>
 			</spot>
-			<spot x="2605.9629" y="2243.2695" z="328.58087" h="62">
+			<spot x="2605.9629" y="2243.2695" z="325.875" h="62">
 				<temporary_spawn spawn_time="0.16.02" despawn_time="0.31.02"/>
 			</spot>
 		</spawn>

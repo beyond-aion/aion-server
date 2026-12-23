@@ -1,7 +1,5 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -9,7 +7,6 @@ import com.aionemu.gameserver.model.gameobjects.player.DeniedStatus;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.ExchangeService;
@@ -23,13 +20,9 @@ import com.aionemu.gameserver.world.World;
  */
 public class CM_EXCHANGE_REQUEST extends AionClientPacket {
 
-	public Integer targetObjectId;
-
 	private static final Logger log = LoggerFactory.getLogger(CM_EXCHANGE_REQUEST.class);
 
-	public CM_EXCHANGE_REQUEST(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
+	private int targetObjectId;
 
 	@Override
 	protected void readImpl() {

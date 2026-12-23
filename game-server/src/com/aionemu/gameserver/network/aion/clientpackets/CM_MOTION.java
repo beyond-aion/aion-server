@@ -1,11 +1,8 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.motion.MotionType;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 
 /**
  * @author MrPoke
@@ -18,10 +15,6 @@ public class CM_MOTION extends AionClientPacket {
 	private int request;
 	private int motionId;
 	private MotionType motionType;
-
-	public CM_MOTION(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

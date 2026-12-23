@@ -29,20 +29,10 @@ public class QuestItems {
 		this.count = count;
 	}
 
-	/**
-	 * Gets the value of the itemId property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public int getItemId() {
 		return itemId;
 	}
 
-	/**
-	 * Gets the value of the count property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
 	public long getCount() {
 		return count;
 	}

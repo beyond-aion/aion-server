@@ -26,7 +26,6 @@ public class SM_REQUEST_KICK_ACCOUNT extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(2);
 		writeD(accountId);
 		writeC(notifyDoubleLogin ? 1 : 0);
 	}

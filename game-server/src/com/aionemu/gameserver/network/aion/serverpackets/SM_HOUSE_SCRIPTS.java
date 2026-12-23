@@ -15,7 +15,6 @@ public class SM_HOUSE_SCRIPTS extends AionServerPacket {
 
 	public static final int STATIC_BODY_SIZE = 6;
 	private static final byte[] SCRIPT_PADDING = { -51, -51, -51, -51, -51, -51, -51, -51 }; // values seem to not matter, but length does
-	public final static int MAX_COMPRESSED_SCRIPT_SIZE = AionServerPacket.MAX_USABLE_PACKET_BODY_SIZE - STATIC_BODY_SIZE - 11 - SCRIPT_PADDING.length;
 	public static final Function<PlayerScript, Integer> DYNAMIC_BODY_PART_SIZE_CALCULATOR = (
 		script) -> script.hasData() ? 11 + script.compressedBytes().length + SCRIPT_PADDING.length : 3;
 
@@ -23,8 +22,7 @@ public class SM_HOUSE_SCRIPTS extends AionServerPacket {
 	private final List<PlayerScript> scripts;
 
 	public SM_HOUSE_SCRIPTS(int houseAddress, PlayerScript script) {
-		this.houseAddress = houseAddress;
-		this.scripts = script == null ? Collections.emptyList() : Collections.singletonList(script);
+		this(houseAddress, script == null ? Collections.emptyList() : Collections.singletonList(script));
 	}
 
 	public SM_HOUSE_SCRIPTS(int houseAddress, List<PlayerScript> scripts) {
@@ -46,7 +44,7 @@ public class SM_HOUSE_SCRIPTS extends AionServerPacket {
 				writeB(scriptContent);
 				writeB(SCRIPT_PADDING);
 			} else {
-				writeH(0); // removes script from the in-game list
+				writeH(script.isUnused() ? 0xFFFF : 0); // 0xFFFF leaves the client's slot as it is, 0 makes the client delete it
 			}
 		}
 	}

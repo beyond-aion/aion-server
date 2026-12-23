@@ -31,8 +31,8 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	private static final ThreadLocal<Integer> DEPTH = ThreadLocal.withInitial(() -> 0);
 
 	private final T owner;
-	private AIState currentState;
-	private AISubState currentSubState;
+	private volatile AIState currentState;
+	private volatile AISubState currentSubState;
 	private boolean thinking;
 
 	private boolean logging = false;
@@ -85,6 +85,8 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 
 	public synchronized boolean setStateIfNot(AIState newState) {
 		if (this.currentState == newState)
+			return false;
+		if (newState != AIState.DESPAWNED && !owner.isSpawned())
 			return false;
 
 		if (isLogging()) {
@@ -154,8 +156,6 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 
 	/**
 	 * Will be hidden for all AI's below NpcAI
-	 * 
-	 * @return
 	 */
 	public T getOwner() {
 		return owner;

@@ -71,8 +71,7 @@ public class _14031AHyperVention extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1693);
 						case SETPRO3:
-							if (!giveQuestItem(env, 182215388, 1))
-								return true;
+							giveQuestItem(env, 182215388, 1);
 							return defaultCloseDialog(env, 2, 3);
 					}
 					break;
@@ -81,8 +80,7 @@ public class _14031AHyperVention extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 2375);
 						case SETPRO5:
-							if (!giveQuestItem(env, 182215389, 1))
-								return true;
+							giveQuestItem(env, 182215389, 1);
 							return defaultCloseDialog(env, 4, 5);
 					}
 					break;
@@ -97,8 +95,7 @@ public class _14031AHyperVention extends AbstractQuestHandler {
 							}
 							return false;
 						case SETPRO7:
-							if (!giveQuestItem(env, 182215390, 1))
-								return true;
+							giveQuestItem(env, 182215390, 1);
 							return defaultCloseDialog(env, 6, 7);
 						case SETPRO9:
 							WorldMapInstance newInstance = InstanceService.getNextAvailableInstance(WorldMapType.NIDALBER.getId(), player);

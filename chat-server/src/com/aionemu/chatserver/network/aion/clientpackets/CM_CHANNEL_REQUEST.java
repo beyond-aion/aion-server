@@ -1,10 +1,8 @@
 package com.aionemu.chatserver.network.aion.clientpackets;
 
-import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 
-import com.aionemu.chatserver.network.aion.AbstractClientPacket;
-import com.aionemu.chatserver.network.aion.AionConnection;
+import com.aionemu.chatserver.network.aion.AionClientPacket;
 import com.aionemu.chatserver.service.ChatService;
 
 /**
@@ -12,21 +10,15 @@ import com.aionemu.chatserver.service.ChatService;
  * 
  * @author ATracer
  */
-public class CM_CHANNEL_REQUEST extends AbstractClientPacket {
+public class CM_CHANNEL_REQUEST extends AionClientPacket {
 
 	private int channelRequestId;
 	private byte[] channelIdentifier;
 
-	public CM_CHANNEL_REQUEST(ByteBuffer buf, AionConnection connection, int opCode) {
-		super(buf, connection, opCode);
-	}
-
 	@Override
 	protected void readImpl() {
-		readC(); // 0x40 = @
-		readH(); // 0
 		channelRequestId = readD(); // client increases this by 1 for each request (e.g. after teleport)
-		readB(16); // 0
+		readB(16); // user ID, 0
 		int length = (readUH() * 2);
 		channelIdentifier = readB(length);
 		readD(); // 0

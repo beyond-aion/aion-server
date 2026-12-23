@@ -13,7 +13,6 @@ public class SM_ACCOUNT_CONNECTION_INFO extends LsServerPacket {
 	private final String ip, mac, hddSerial;
 
 	public SM_ACCOUNT_CONNECTION_INFO(int accountId, long time, String ip, String mac, String hddSerial) {
-		super(7);
 		this.accountId = accountId;
 		this.time = time;
 		this.ip = ip;

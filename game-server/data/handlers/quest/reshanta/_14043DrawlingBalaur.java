@@ -123,8 +123,7 @@ public class _14043DrawlingBalaur extends AbstractQuestHandler {
 
 				case SETPRO11:
 					if (var == 1 && player.getInventory().tryDecreaseKinah(20000)) {
-						if (!giveQuestItem(env, 182215351, 1))
-							return true;
+						giveQuestItem(env, 182215351, 1);
 						qs.setQuestVar(7);
 						updateQuestStatus(env);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
@@ -163,8 +162,7 @@ public class _14043DrawlingBalaur extends AbstractQuestHandler {
 					return false;
 				case SETPRO4:
 					if (var == 3) {
-						if (!giveQuestItem(env, 182202002, 1))
-							return true;
+						giveQuestItem(env, 182202002, 1);
 						qs.setQuestVarById(0, var + 1);
 						updateQuestStatus(env);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

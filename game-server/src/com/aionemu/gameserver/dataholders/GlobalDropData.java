@@ -1,21 +1,20 @@
 package com.aionemu.gameserver.dataholders;
 
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
 
+import jakarta.xml.bind.Unmarshaller;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
 
 import com.aionemu.gameserver.model.templates.globaldrops.GlobalDropNpc;
-import com.aionemu.gameserver.model.templates.globaldrops.GlobalDropNpcName;
-import com.aionemu.gameserver.model.templates.globaldrops.GlobalDropNpcs;
 import com.aionemu.gameserver.model.templates.globaldrops.GlobalRule;
-import com.aionemu.gameserver.model.templates.globaldrops.StringFunction;
-import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 
 /**
  * @author AionCool, Bobobear, Neon
@@ -26,58 +25,32 @@ public class GlobalDropData {
 
 	@XmlElement(name = "gd_rule")
 	private List<GlobalRule> globalDropRules;
+	@XmlTransient
+	private final List<GlobalRule> generalRules = new ArrayList<>();
+	@XmlTransient
+	private final Map<Integer, List<GlobalRule>> rulesByNpcId = new HashMap<>();
 
-	public void processRules(Collection<NpcTemplate> npcs) {
-		List<NpcTemplate> npcList = new ArrayList<>(npcs);
+	void afterUnmarshal(Unmarshaller u, Object parent) {
 		for (GlobalRule gr : globalDropRules) {
-			if (gr.getGlobalRuleNpcNames() != null) {
-				List<GlobalDropNpc> allowedNpcs = getAllowedNpcs(gr, npcList);
-				if (!allowedNpcs.isEmpty()) {
-					gr.setNpcs(new GlobalDropNpcs());
-					gr.getGlobalRuleNpcs().addNpcs(allowedNpcs);
-					gr.getGlobalRuleNpcNames().getGlobalDropNpcNames().clear();
-				}
+			if (gr.getGlobalRuleNpcs() != null) {
+				for (GlobalDropNpc gdNpc : gr.getGlobalRuleNpcs().getGlobalDropNpcs())
+					rulesByNpcId.computeIfAbsent(gdNpc.getNpcId(), _ -> new ArrayList<>()).add(gr);
+			} else {
+				generalRules.add(gr);
 			}
 		}
+		globalDropRules = null;
 	}
 
-	private List<GlobalDropNpc> getAllowedNpcs(GlobalRule rule, List<NpcTemplate> npcs) {
-		List<GlobalDropNpc> allowedNpcs = new ArrayList<>();
-		if (rule.getGlobalRuleNpcs() != null) {
-			allowedNpcs = rule.getGlobalRuleNpcs().getGlobalDropNpcs();
-		}
-		if (rule.getGlobalRuleNpcNames() != null) {
-			for (GlobalDropNpcName gdNpcName : rule.getGlobalRuleNpcNames().getGlobalDropNpcNames()) {
-				List<NpcTemplate> matchedNpcs = new ArrayList<>();
-				if (gdNpcName.getFunction().equals(StringFunction.CONTAINS))
-					matchedNpcs = npcs.stream().filter(npc -> npc.getName().contains(gdNpcName.getValue().toLowerCase())).collect(Collectors.toList());
-				else if (gdNpcName.getFunction().equals(StringFunction.END_WITH))
-					matchedNpcs = npcs.stream().filter(npc -> npc.getName().endsWith(gdNpcName.getValue().toLowerCase())).collect(Collectors.toList());
-				else if (gdNpcName.getFunction().equals(StringFunction.START_WITH))
-					matchedNpcs = npcs.stream().filter(npc -> npc.getName().startsWith(gdNpcName.getValue().toLowerCase())).collect(Collectors.toList());
-				else if (gdNpcName.getFunction().equals(StringFunction.EQUALS)) {
-					matchedNpcs = npcs.stream().filter(npc -> npc.getName().equalsIgnoreCase(gdNpcName.getValue())).collect(Collectors.toList());
-				}
-				for (NpcTemplate npc : matchedNpcs) {
-					GlobalDropNpc gdNpc = new GlobalDropNpc();
-					gdNpc.setNpcId(npc.getTemplateId());
-					if (!allowedNpcs.contains(gdNpc)) {
-						allowedNpcs.add(gdNpc);
-					}
-				}
-			}
-		}
-		return allowedNpcs;
+	public List<GlobalRule> getGeneralRules() {
+		return generalRules;
 	}
 
-	/**
-	 * Gets the value of the globalDrop property.
-	 */
-	public List<GlobalRule> getAllRules() {
-		return globalDropRules;
+	public List<GlobalRule> getRulesForNpc(int npcId) {
+		return rulesByNpcId.getOrDefault(npcId, Collections.emptyList());
 	}
 
 	public int size() {
-		return globalDropRules.size();
+		return generalRules.size() + (int) rulesByNpcId.values().stream().flatMap(List::stream).distinct().count();
 	}
 }

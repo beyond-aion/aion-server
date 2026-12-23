@@ -10,10 +10,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.utils.Rnd;
+import com.aionemu.gameserver.configs.main.SiegeConfig;
+import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.dataholders.PlayerInitialData;
 import com.aionemu.gameserver.model.base.BaseOccupier;
 import com.aionemu.gameserver.model.base.BaseType;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.siege.FortressLocation;
+import com.aionemu.gameserver.model.siege.SiegeLocation;
 import com.aionemu.gameserver.model.siege.SiegeRace;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeRelatedBases;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
@@ -62,8 +66,68 @@ public class PanesterraService {
 	 */
 	public void prepareFortressSiege(FortressLocation loc) {
 		createTeams(loc.getLocationId());
+		clearFortressMap(loc);
 		spawnAdvanceCorridors();
 		prepareBases(loc.getTemplate().getSiegeRelatedBases());
+	}
+
+	/**
+	 * Only team members may stay on the map of a fortress which is about to be sieged, but they have to leave the fortress itself.
+	 */
+	public void clearFortressMap(SiegeLocation loc) {
+		World.getInstance().forEachPlayer(player -> {
+			if (player.getWorldId() != loc.getWorldId() || player.isStaff() && SiegeConfig.IGNORE_STAFF_ON_LOCATION_CLEAR)
+				return;
+			PanesterraTeam team = getActiveTeam(player);
+			if (team == null)
+				SiegeLocation.moveOut(player, getHomePosition(player));
+			else if (loc.isInsideLocation(player.getX(), player.getY(), player.getZ()))
+				SiegeLocation.moveOut(player, team.getStartPosition());
+		});
+	}
+
+	/**
+	 * Checks if the player can enter the world on the map of a fortress during the preparations or the siege. Team members can always come back, all
+	 * others are sent home, no matter when they logged out.
+	 *
+	 * @return False if the position of the player was changed.
+	 */
+	public boolean validateLoginPosition(Player player) {
+		int siegeId = getSiegeId(player.getWorldId());
+		if (siegeId <= 0 || !SiegeService.getInstance().isSiegePreparingOrActive(siegeId))
+			return true;
+		if (player.isStaff() && SiegeConfig.IGNORE_STAFF_ON_LOCATION_CLEAR)
+			return true;
+		PanesterraTeam team = getActiveTeam(player);
+		WorldPosition newPosition;
+		if (team == null)
+			newPosition = getHomePosition(player);
+		else if (isLoggedOutInFortressBeforeSiege(player, siegeId))
+			newPosition = team.getStartPosition();
+		else
+			return true;
+		World.getInstance().setPosition(player, newPosition.getMapId(), newPosition.getX(), newPosition.getY(), newPosition.getZ(),
+			newPosition.getHeading());
+		return false;
+	}
+
+	private boolean isLoggedOutInFortressBeforeSiege(Player player, int siegeId) {
+		if (!SiegeService.getInstance().getFortress(siegeId).isInsideLocation(player.getX(), player.getY(), player.getZ()))
+			return false;
+		var siege = SiegeService.getInstance().getSiege(siegeId);
+		if (siege == null)
+			return SiegeService.getInstance().isPvpCountdown(siegeId);
+		return player.getCommonData().getLastOnline() == null || player.getCommonData().getLastOnline().getTime() < siege.getStartTime();
+	}
+
+	private PanesterraTeam getActiveTeam(Player player) {
+		PanesterraTeam team = getTeam(player);
+		return team == null || team.isEliminated() ? null : team;
+	}
+
+	private WorldPosition getHomePosition(Player player) {
+		PlayerInitialData.LocationData start = DataManager.PLAYER_INITIAL_DATA.getSpawnLocation(player.getRace());
+		return new WorldPosition(start.getMapId(), start.getX(), start.getY(), start.getZ(), start.getHeading());
 	}
 
 	private void prepareBases(SiegeRelatedBases relatedBases) {
@@ -240,9 +304,11 @@ public class PanesterraService {
 		if (siegeId == 0)
 			return;
 		// Player is in Transidium Annex or on a map with an active siege
-		if (siegeId == -1 || SiegeService.getInstance().isSiegeInProgress(siegeId)) {
+		if (siegeId == -1 || SiegeService.getInstance().isSiegePreparingOrActive(siegeId)) {
 			PanesterraTeam team = getTeam(player);
-			if (team == null)
+			if (team == null && siegeId > 0 && player.isStaff() && SiegeConfig.IGNORE_STAFF_ON_LOCATION_CLEAR)
+				player.setPanesterraFaction(PEACE);
+			else if (team == null)
 				TeleportService.moveToBindLocation(player);
 			else if (team.isEliminated())
 				team.movePlayerToOriginPosition(player);
@@ -297,13 +363,11 @@ public class PanesterraService {
 	public boolean teleportToStartPosition(Player player) {
 		if (!WorldMapType.isPanesterraMap(player.getWorldId()))
 			return false;
-
-		PanesterraTeam team = getTeam(player);
-		if (team != null && !team.isEliminated()) {
-			team.movePlayerToStartPosition(player);
-			return true;
-		}
-		return false;
+		PanesterraTeam team = getActiveTeam(player);
+		if (team == null)
+			return false;
+		team.movePlayerToStartPosition(player);
+		return true;
 	}
 
 	// TODO: Event START
@@ -311,6 +375,8 @@ public class PanesterraService {
 		if (!WorldMapType.isPanesterraMap(player.getWorldId()))
 			return false;
 
+		if (SiegeService.getInstance().isSiegePreparingOrActive(getSiegeId(player.getWorldId())) && teleportToStartPosition(player))
+			return true;
 		teleportToEventLocation(player);
 		return true;
 	}

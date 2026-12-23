@@ -10,9 +10,6 @@ public class BrokerPlayerClassFilter extends BrokerFilter {
 
 	private PlayerClass playerClass;
 
-	/**
-	 * @param playerClass
-	 */
 	public BrokerPlayerClassFilter(PlayerClass playerClass) {
 		super();
 		this.playerClass = playerClass;

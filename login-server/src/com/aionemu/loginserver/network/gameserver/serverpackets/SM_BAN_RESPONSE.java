@@ -28,7 +28,6 @@ public class SM_BAN_RESPONSE extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(5);
 		writeC(type);
 		writeD(accountId);
 		writeS(ip);

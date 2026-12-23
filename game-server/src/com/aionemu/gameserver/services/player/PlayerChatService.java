@@ -16,17 +16,18 @@ public class PlayerChatService {
 	private static final Logger playerLog = LoggerFactory.getLogger("CHAT_LOG");
 	private static final Logger gmLog = LoggerFactory.getLogger("ADMINAUDIT_LOG");
 
-	public static boolean isFlooding(final Player player) {
+	public static boolean isFlooding(Player player) {
 		player.setLastMessageTime();
-
-		if (player.floodMsgCount() > SecurityConfig.FLOOD_MSG)
-			return true;
-
-		return false;
+		return player.floodMsgCount() > SecurityConfig.FLOOD_MSG;
 	}
 
 	public static void logWhisper(Player sender, Player receiver, String message) {
 		logMessage(sender, ChatType.WHISPER, message, receiver);
+	}
+
+	public static void logMegaphone(Player sender, String message) {
+		if (LoggingConfig.LOG_GENERAL_CHATS)
+			playerLog.info("[MEGAPHONE] - [{}]({}): {}", sender.getName(), sender.getRace(), message);
 	}
 
 	public static void logMessage(Player sender, ChatType type, String message) {
@@ -34,43 +35,24 @@ public class PlayerChatService {
 	}
 
 	private static void logMessage(Player sender, ChatType type, String message, Player receiver) {
-		Logger log = playerLog;
-
-		// log whisper to adminaudit.log, if GM is involved (ignores private chat logging settings)
-		if (type == ChatType.WHISPER && (sender.isStaff() || (receiver != null && receiver.isStaff())) && LoggingConfig.LOG_GMAUDIT)
+		Logger log;
+		// GM whispers are audited even when private chat logging is off.
+		if (type == ChatType.WHISPER && LoggingConfig.LOG_GMAUDIT && (sender.isStaff() || receiver != null && receiver.isStaff()))
 			log = gmLog;
-		else {
-			switch (type) {
-				case WHISPER:
-				case LEGION:
-					if (!LoggingConfig.LOG_PRIVATE_CHATS)
-						return;
-					break;
-				default:
-					if (!LoggingConfig.LOG_GENERAL_CHATS)
-						return;
-			}
-		}
+		else if (type == ChatType.WHISPER || type == ChatType.LEGION ? LoggingConfig.LOG_PRIVATE_CHATS : LoggingConfig.LOG_GENERAL_CHATS)
+			log = playerLog;
+		else
+			return;
 
 		switch (type) {
-			case WHISPER:
-				log.info(String.format("[%s] - [%s]>[%s]: %s", type.toString(), sender.getName(), receiver != null ? receiver.getName() : "", message));
-				break;
-			case GROUP:
-			case ALLIANCE:
-			case GROUP_LEADER:
-			case LEAGUE:
-			case LEAGUE_ALERT:
-				log.info(String.format("[%s] <%d> - [%s]: %s", type.toString(), sender.getCurrentTeamId(), sender.getName(), message));
-				break;
-			case LEGION:
-				log.info(String.format("[%s] <%s> - [%s]: %s", type.toString(), sender.getLegion().getName(), sender.getName(), message));
-				break;
-			case NORMAL:
-			case SHOUT:
-			default:
-				log.info(String.format("[%s] - [%s](%s): %s", type.toString(), sender.getName(), sender.getRace().toString(), message));
-				break;
+			case WHISPER -> log.info("[{}] - [{}]>[{}]: {}", type, sender.getName(), receiver == null ? "" : receiver.getName(), message);
+			case GROUP, ALLIANCE, GROUP_LEADER, LEAGUE, LEAGUE_ALERT ->
+				log.info("[{}] <{}> - [{}]: {}", type, sender.getCurrentTeamId(), sender.getName(), message);
+			case LEGION -> {
+				if (sender.isLegionMember())
+					log.info("[{}] <{}> - [{}]: {}", type, sender.getLegion().getName(), sender.getName(), message);
+			}
+			default -> log.info("[{}] - [{}]({}): {}", type, sender.getName(), sender.getRace(), message);
 		}
 	}
 }

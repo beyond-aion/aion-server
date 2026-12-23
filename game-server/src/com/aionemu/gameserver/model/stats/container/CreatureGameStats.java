@@ -39,17 +39,10 @@ public abstract class CreatureGameStats<T extends Creature> {
 		this.owner = owner;
 	}
 
-	/**
-	 * @return the atcount
-	 */
 	public int getAttackCounter() {
 		return attackCounter;
 	}
 
-	/**
-	 * @param attackCounter
-	 *          the atcount to set
-	 */
 	protected void setAttackCounter(int attackCounter) {
 		if (attackCounter <= 0) {
 			this.attackCounter = 1;

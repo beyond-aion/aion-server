@@ -72,6 +72,9 @@ public class TransformModel {
 		}
 
 		this.updateVisually();
+		// the client does not close the wings on its own when a form forbids flight, so the form ends the flight for it
+		if (this.cantFly && owner instanceof Player player)
+			player.getFlyController().forceEndFlight();
 	}
 
 	public void updateVisually() {
@@ -92,9 +95,6 @@ public class TransformModel {
 		}
 	}
 
-	/**
-	 * @return the modelId
-	 */
 	public int getModelId() {
 		if (eventModelId == owner.getObjectTemplate().getTemplateId() && transformType == TransformType.PC && isUnrestricted()) { // Player removed visual appearance via Nomorph command
 			return eventModelId;
@@ -126,16 +126,10 @@ public class TransformModel {
 		return this.eventModelId;
 	}
 
-	/**
-	 * @return the type
-	 */
 	public TransformType getType() {
 		return transformType;
 	}
 
-	/**
-	 * @return the panelId
-	 */
 	public int getPanelId() {
 		return panelId;
 	}
@@ -144,17 +138,10 @@ public class TransformModel {
 		return modelId > 0 && modelId != owner.getObjectTemplate().getTemplateId();
 	}
 
-	/**
-	 * @return the transformTribe
-	 */
 	public TribeClass getTribe() {
 		return transformTribe;
 	}
 
-	/**
-	 * @param transformTribe
-	 *          the transformTribe to set
-	 */
 	public void setTribe(TribeClass transformTribe) {
 		boolean tribeChanged = this.transformTribe != transformTribe;
 		this.transformTribe = transformTribe;

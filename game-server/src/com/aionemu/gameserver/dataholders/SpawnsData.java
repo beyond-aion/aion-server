@@ -412,7 +412,6 @@ public class SpawnsData {
 	/**
 	 * @param worldId
 	 *          Optional. If provided, searches in this world first
-	 * @param npcId
 	 * @return template for the spot
 	 */
 	public SpawnSearchResult getFirstSpawnByNpcId(int worldId, int npcId) {

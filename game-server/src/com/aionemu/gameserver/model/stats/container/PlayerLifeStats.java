@@ -39,7 +39,7 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 			sendHpPacketUpdate();
 			sendGroupPacketUpdate();
 			if (newHp < previousHp)
-				endProtectionOnDamage(type);
+				interruptOnDamage(type);
 			if (previousHp == 0 || newHp < previousHp)
 				triggerRestoreTask();
 			if (previousHp == 0)
@@ -55,20 +55,22 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 			sendMpPacketUpdate();
 			sendGroupPacketUpdate();
 			if (newMp < previousMp) {
-				endProtectionOnDamage(type);
+				interruptOnDamage(type);
 				triggerRestoreTask();
 			}
 		}
 	}
 
 	/**
-	 * Ends the spawn protection when HP or MP were lost to damage. Setting them directly (login, max stat changes, revive) and skill costs don't count.
+	 * Ends spawn protection and cancels active player actions on HP/MP loss from any damage source (excludes skill costs). Damage other than drowning
+	 * or a fall also temporarily blocks bind point teleports.
 	 */
-	private void endProtectionOnDamage(TYPE type) {
+	private void interruptOnDamage(TYPE type) {
 		if (type == TYPE.HP || type == TYPE.HEAL_MP || type == TYPE.USED_HP || type == TYPE.USED_MP)
 			return;
-		if (owner.isProtectionActive())
-			owner.getController().stopProtectionActiveTask();
+		owner.getController().interruptActionsExceptSkill();
+		if (type != TYPE.DROWNING && type != TYPE.FALL_DAMAGE)
+			owner.getHotspot().blockUseForTenSeconds();
 	}
 
 	private void sendGroupPacketUpdate() {
@@ -111,9 +113,6 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 		PacketSendUtility.sendPacket(owner, new SM_STATUPDATE_MP(getCurrentMp(), getMaxMp()));
 	}
 
-	/**
-	 * @return the currentFp
-	 */
 	@Override
 	public int getCurrentFp() {
 		return this.currentFp;
@@ -133,9 +132,6 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 
 	/**
 	 * This method is called whenever caller wants to restore creatures' FP
-	 * 
-	 * @param value
-	 * @return
 	 */
 	public int increaseFp(TYPE type, int value, int skillId, LOG log) {
 		synchronized (fpLock) {

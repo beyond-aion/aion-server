@@ -145,7 +145,7 @@ public enum WorldMapType {
 	THE_NIGHTMARE_CIRCUS(301200000),
 
 	// Maps 4.3 NA
-	LIFE_PARTY_CONCERT_HALL(600080000),
+	LIVE_PARTY_CONCERT_HALL(600080000),
 
 	// Maps 4.5 NA + Instances
 	ENGULFED_OPHIDAN_BRIDGE(301210000),
@@ -231,7 +231,6 @@ public enum WorldMapType {
 	/**
 	 * @param id
 	 *          of world
-	 * @return WorldMapType
 	 */
 	public static WorldMapType getWorld(int id) {
 		for (WorldMapType type : values()) {

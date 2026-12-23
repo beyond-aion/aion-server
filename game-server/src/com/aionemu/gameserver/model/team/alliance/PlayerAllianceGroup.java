@@ -11,7 +11,7 @@ public class PlayerAllianceGroup extends TemporaryPlayerTeam<PlayerAllianceMembe
 	private final PlayerAlliance alliance;
 
 	public PlayerAllianceGroup(PlayerAlliance alliance, int objId) {
-		super(objId, false);
+		super(objId);
 		this.alliance = alliance;
 	}
 

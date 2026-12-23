@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
+import java.util.function.ToIntFunction;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,8 +14,9 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.database.DatabaseFactory;
 import com.aionemu.commons.utils.GenericValidator;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
+import com.aionemu.gameserver.model.gameobjects.BrokerItem;
 import com.aionemu.gameserver.model.gameobjects.Item;
-import com.aionemu.gameserver.model.gameobjects.Persistable;
+import com.aionemu.gameserver.model.gameobjects.Letter;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemSlot;
@@ -41,6 +42,7 @@ public class InventoryDAO {
 	public static final String SELECT_ACCOUNT_QUERY = "SELECT `account_id` FROM `players` WHERE `id`=?";
 	public static final String SELECT_LEGION_QUERY = "SELECT `legion_id` FROM `legion_members` WHERE `player_id`=?";
 	public static final String DELETE_ACCOUNT_WH = "DELETE FROM inventory WHERE item_owner=? AND item_location=2";
+	public static final String DELETE_ALL_REPURCHASE_QUERY = "DELETE FROM inventory WHERE item_location=?";
 
 	public static void loadStorage(int ownerId, Storage storage) {
 		loadItems(ownerId, storage.getStorageType(), storage::onLoadHandler);
@@ -182,8 +184,51 @@ public class InventoryDAO {
 		Integer accountId = player.getAccount() != null ? player.getAccount().getId() : null;
 		Integer legionId = player.getLegion() != null ? player.getLegion().getLegionId() : null;
 
-		List<Item> allPlayerItems = player.getDirtyItemsToUpdate();
-		return store(allPlayerItems, playerId, accountId, legionId);
+		// Another thread may save the same player at the same time (a trade partner, the auto save, the logout): both would insert the same new item
+		// or release the id of the same deleted one. Not the inventory's monitor, which would stall its changes while the save waits for the database.
+		synchronized (player.getItemSaveLock()) {
+			List<Item> allPlayerItems = getDirtyItemsToUpdate(player);
+			if (store(allPlayerItems, playerId, accountId, legionId))
+				return true;
+			markItemsForSave(player); // collecting them marked their storages as saved, the items that failed would be skipped until the next change
+			return false;
+		}
+	}
+
+	private static List<Item> getDirtyItemsToUpdate(Player player) {
+		List<Item> dirtyItems = new ArrayList<>();
+
+		for (StorageType st : StorageType.values()) {
+			Storage storage = player.getStorage(st.getId());
+			if (storage == null)
+				continue;
+			synchronized (storage) {
+				if (storage.getPersistentState() == PersistentState.UPDATE_REQUIRED) {
+					dirtyItems.addAll(storage.getItemsWithKinah());
+					dirtyItems.addAll(storage.getDeletedItems());
+					storage.setPersistentState(PersistentState.UPDATED);
+				}
+			}
+		}
+
+		if (player.getEquipment().getPersistentState() == PersistentState.UPDATE_REQUIRED) {
+			dirtyItems.addAll(player.getEquipment().getEquippedItems());
+			player.getEquipment().setPersistentState(PersistentState.UPDATED);
+		}
+
+		return dirtyItems;
+	}
+
+	private static void markItemsForSave(Player player) {
+		for (StorageType st : StorageType.values()) {
+			Storage storage = player.getStorage(st.getId());
+			if (storage == null)
+				continue;
+			synchronized (storage) {
+				storage.setPersistentState(PersistentState.UPDATE_REQUIRED);
+			}
+		}
+		player.getEquipment().setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
 
 	public static boolean store(Item item, Player player) {
@@ -191,7 +236,9 @@ public class InventoryDAO {
 		int accountId = player.getAccount().getId();
 		Integer legionId = player.getLegion() != null ? player.getLegion().getLegionId() : null;
 
-		return store(item, playerId, accountId, legionId);
+		synchronized (player.getItemSaveLock()) { // see store(Player)
+			return store(item, playerId, accountId, legionId);
+		}
 	}
 
 	public static boolean store(List<Item> items, int playerId) {
@@ -216,28 +263,118 @@ public class InventoryDAO {
 	}
 
 	public static boolean store(List<Item> items, Integer playerId, Integer accountId, Integer legionId) {
-		Collection<Item> itemsToUpdate = items.stream().filter(Persistable.CHANGED).collect(Collectors.toList());
-		Collection<Item> itemsToInsert = items.stream().filter(Persistable.NEW).collect(Collectors.toList());
-		Collection<Item> itemsToDelete = items.stream().filter(Persistable.DELETED).collect(Collectors.toList());
+		return store(items, playerId, item -> getItemOwnerId(item, playerId, accountId, legionId), false, null, null, null);
+	}
+
+	public static boolean storeAtomically(List<Item> items, int playerId) {
+		return store(items, playerId, item -> playerId, true, null, null, null);
+	}
+
+	public static boolean storePrivateStoreSale(List<Item> buyerItems, int buyerId, List<Item> sellerItems, int sellerId) {
+		List<Item> items = new ArrayList<>(buyerItems);
+		items.addAll(sellerItems);
+		return store(items, buyerId, item -> sellerItems.contains(item) ? sellerId : buyerId, true, null, null, null);
+	}
+
+	/**
+	 * Saves the items together with the broker listings in one transaction.
+	 */
+	static boolean storeWithBrokerItems(List<Item> items, int playerId, List<BrokerItem> listings) {
+		return store(items, playerId, item -> getItemOwnerId(item, playerId, null, null), true, listings, null, null);
+	}
+
+	/**
+	 * Saves the items together with the letter in one transaction. The letter's attachment belongs to its recipient, the other items to the
+	 * player.
+	 * 
+	 * @param letterState
+	 *          how to write the letter, given by the caller since the mailbox save may reset the letter's own state at any time
+	 */
+	public static boolean storeWithLetter(List<Item> items, int playerId, Letter letter, PersistentState letterState) {
+		Item attachment = letter.getAttachedItem();
+		return store(items, playerId, item -> item == attachment ? letter.getRecipientId() : playerId, true, null, letter, letterState);
+	}
+
+	private static boolean store(List<Item> items, Integer playerId, ToIntFunction<Item> ownerId, boolean atomic, List<BrokerItem> listings,
+		Letter letter, PersistentState letterState) {
+		int[] changeCounts = new int[items.size()];
+		PersistentState[] savedStates = new PersistentState[items.size()];
+		List<Item> itemsToUpdate = new ArrayList<>();
+		List<Item> itemsToInsert = new ArrayList<>();
+		List<Item> itemsToDelete = new ArrayList<>();
+		for (int i = 0; i < items.size(); i++) {
+			Item item = items.get(i);
+			// A deletion classified with an older version would remain pending after its ID was released.
+			synchronized (item) {
+				changeCounts[i] = item.getChangeCount();
+				savedStates[i] = item.getPersistentState();
+			}
+			switch (savedStates[i]) {
+				case NEW -> itemsToInsert.add(item);
+				case UPDATE_REQUIRED -> itemsToUpdate.add(item);
+				case DELETED -> itemsToDelete.add(item);
+			}
+		}
 
 		boolean deleteResult = false;
 		boolean insertResult = false;
 		boolean updateResult = false;
 
+		if (listings != null && !itemsToDelete.isEmpty())
+			return false;
+		BrokerItem.SaveSnapshot[] listingSnapshots = null;
+		boolean[] listingWritten = null;
 		try (Connection con = DatabaseFactory.getConnection()) {
 			con.setAutoCommit(false);
-			deleteResult = deleteItems(con, itemsToDelete);
-			insertResult = insertItems(con, itemsToInsert, playerId, accountId, legionId);
-			updateResult = updateItems(con, itemsToUpdate, playerId, accountId, legionId);
+			deleteResult = deleteItems(con, itemsToDelete, !atomic);
+			insertResult = insertItems(con, itemsToInsert, ownerId, !atomic);
+			updateResult = updateItems(con, itemsToUpdate, ownerId, !atomic);
+			if (atomic && (!deleteResult || !insertResult || !updateResult)) {
+				con.rollback();
+				return false;
+			}
+			if (listings != null) {
+				listingSnapshots = new BrokerItem.SaveSnapshot[listings.size()];
+				listingWritten = new boolean[listings.size()];
+				for (int i = 0; i < listings.size(); i++) {
+					BrokerItem listing = listings.get(i);
+					listingSnapshots[i] = listing.snapshotForSave();
+					listingWritten[i] = BrokerDAO.write(con, listing, listingSnapshots[i]);
+				}
+			}
+			if (letter != null)
+				MailDAO.write(con, letter, letterState);
+			if (atomic)
+				con.commit();
 		} catch (SQLException e) {
 			log.error("Can't save inventory for player: {}", playerId, e);
+			if (atomic)
+				return false;
 		}
 
-		for (Item item : items) {
-			item.setPersistentState(PersistentState.UPDATED);
+		if (letter != null && letterState != PersistentState.DELETED)
+			letter.setPersistentState(PersistentState.UPDATED);
+
+		if (listingSnapshots != null) {
+			for (int i = 0; i < listings.size(); i++)
+				if (listingWritten[i])
+					listings.get(i).setSaved(listingSnapshots[i].changeCount(), listingSnapshots[i].state());
 		}
 
-		if (deleteResult)
+		for (int i = 0; i < items.size(); i++) {
+			PersistentState savedState = savedStates[i];
+			boolean saved = switch (savedState) {
+				case NEW -> insertResult;
+				case UPDATE_REQUIRED -> updateResult;
+				case DELETED -> deleteResult;
+				case NOACTION -> true;
+				case UPDATED -> false;
+			};
+			if (saved)
+				items.get(i).setSaved(changeCounts[i], savedState);
+		}
+
+		if (deleteResult && !itemsToDelete.isEmpty())
 			IDFactory.getInstance().releaseObjectIds(itemsToDelete);
 
 		return deleteResult && insertResult && updateResult;
@@ -255,7 +392,7 @@ public class InventoryDAO {
 		return playerId;
 	}
 
-	private static boolean insertItems(Connection con, Collection<Item> items, Integer playerId, Integer accountId, Integer legionId) {
+	private static boolean insertItems(Connection con, Collection<Item> items, ToIntFunction<Item> ownerId, boolean commit) {
 
 		if (GenericValidator.isBlankOrNull(items)) {
 			return true;
@@ -271,7 +408,7 @@ public class InventoryDAO {
 				stmt.setString(6, item.getItemCreator());
 				stmt.setInt(7, item.getExpireTime());
 				stmt.setInt(8, item.getActivationCount());
-				stmt.setInt(9, getItemOwnerId(item, playerId, accountId, legionId));
+				stmt.setInt(9, ownerId.applyAsInt(item));
 				stmt.setBoolean(10, item.isEquipped());
 				stmt.setInt(11, item.isSoulBound() ? 1 : 0);
 				stmt.setLong(12, item.getEquipmentSlot());
@@ -296,7 +433,8 @@ public class InventoryDAO {
 			}
 
 			stmt.executeBatch();
-			con.commit();
+			if (commit)
+				con.commit();
 		} catch (Exception e) {
 			log.error("Failed to execute insert batch", e);
 			return false;
@@ -304,7 +442,7 @@ public class InventoryDAO {
 		return true;
 	}
 
-	private static boolean updateItems(Connection con, Collection<Item> items, Integer playerId, Integer accountId, Integer legionId) {
+	private static boolean updateItems(Connection con, Collection<Item> items, ToIntFunction<Item> ownerId, boolean commit) {
 
 		if (GenericValidator.isBlankOrNull(items)) {
 			return true;
@@ -318,7 +456,7 @@ public class InventoryDAO {
 				stmt.setString(4, item.getItemCreator());
 				stmt.setInt(5, item.getExpireTime());
 				stmt.setInt(6, item.getActivationCount());
-				stmt.setInt(7, getItemOwnerId(item, playerId, accountId, legionId));
+				stmt.setInt(7, ownerId.applyAsInt(item));
 				stmt.setBoolean(8, item.isEquipped());
 				stmt.setInt(9, item.isSoulBound() ? 1 : 0);
 				stmt.setLong(10, item.getEquipmentSlot());
@@ -344,7 +482,8 @@ public class InventoryDAO {
 			}
 
 			stmt.executeBatch();
-			con.commit();
+			if (commit)
+				con.commit();
 		} catch (Exception e) {
 			log.error("Failed to execute update batch", e);
 			return false;
@@ -352,7 +491,7 @@ public class InventoryDAO {
 		return true;
 	}
 
-	private static boolean deleteItems(Connection con, Collection<Item> items) {
+	private static boolean deleteItems(Connection con, Collection<Item> items, boolean commit) {
 
 		if (GenericValidator.isBlankOrNull(items)) {
 			return true;
@@ -365,7 +504,8 @@ public class InventoryDAO {
 			}
 
 			stmt.executeBatch();
-			con.commit();
+			if (commit)
+				con.commit();
 		} catch (Exception e) {
 			log.error("Failed to execute delete batch", e);
 			return false;
@@ -385,6 +525,18 @@ public class InventoryDAO {
 			return false;
 		}
 		return true;
+	}
+
+	/**
+	 * Removes all items left in the repurchase stock of the previous server run.
+	 */
+	public static void deleteAllRepurchaseItems() {
+		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(DELETE_ALL_REPURCHASE_QUERY)) {
+			stmt.setInt(1, StorageType.REPURCHASE.getId());
+			stmt.execute();
+		} catch (Exception e) {
+			log.error("Error deleting all repurchase items", e);
+		}
 	}
 
 	public static void deleteAccountWH(int accountId) {

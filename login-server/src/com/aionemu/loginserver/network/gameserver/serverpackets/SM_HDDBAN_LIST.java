@@ -13,17 +13,15 @@ import com.aionemu.loginserver.network.gameserver.GsServerPacket;
  */
 public class SM_HDDBAN_LIST extends GsServerPacket {
 
-	private Map<String, Timestamp> bannedList;
+	private final Map<String, Timestamp> bannedList;
 
 	public SM_HDDBAN_LIST() {
-		this.bannedList = BannedHDDController.getInstance().getMap();
+		bannedList = Map.copyOf(BannedHDDController.getInstance().getMap()); // the count must match the entries written on the I/O thread
 	}
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(10);
 		writeD(bannedList.size());
-
 		for (Entry<String, Timestamp> e : bannedList.entrySet()) {
 			writeS(e.getKey());
 			writeQ(e.getValue().getTime());

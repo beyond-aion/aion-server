@@ -44,9 +44,6 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 
 	/**
 	 * Display Timer
-	 * 
-	 * @param questId
-	 * @param timer
 	 */
 	public SM_QUEST_ACTION(int questId, int timer) {
 		this.actionType = ActionType.TIMER;

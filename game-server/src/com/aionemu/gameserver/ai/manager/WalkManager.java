@@ -14,6 +14,7 @@ import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -60,17 +61,17 @@ public class WalkManager {
 			return false;
 		RouteStep nextStep = findNextRoutStep(owner);
 		owner.getMoveController().setRouteStep(nextStep);
-		EmoteManager.emoteStartWalking(npcAI.getOwner());
-		npcAI.getOwner().getMoveController().moveToNextPoint();
+		int spawnState = owner.getSpawn() != null ? owner.getSpawn().getState() : 0;
+		if ((spawnState & CreatureState.WEAPON_EQUIPPED.getId()) != 0)
+			EmoteManager.emoteStartRunning(owner, true);
+		else if (spawnState == CreatureState.ACTIVE.getId())
+			EmoteManager.emoteStartRunning(owner, false);
+		else
+			EmoteManager.emoteStartWalking(owner);
+		owner.getMoveController().moveToNextPoint();
 		return true;
 	}
 
-	/**
-	 * @param npcAI
-	 * @param x
-	 * @param y
-	 * @param z
-	 */
 	public static void startForcedWalking(NpcAI npcAI, float x, float y, float z) {
 		npcAI.setStateIfNot(AIState.FORCED_WALKING);
 		npcAI.setSubStateIfNot(AISubState.NONE);
@@ -78,10 +79,6 @@ public class WalkManager {
 		npcAI.getOwner().getMoveController().forcedMoveToPoint(x, y, z);
 	}
 
-	/**
-	 * @param owner
-	 * @return
-	 */
 	protected static RouteStep findNextRoutStep(Npc owner) {
 		RouteStep currentStep = owner.getMoveController().getCurrentStep();
 		RouteStep nextStep = null;
@@ -93,10 +90,6 @@ public class WalkManager {
 		return nextStep;
 	}
 
-	/**
-	 * @param owner
-	 * @return
-	 */
 	protected static RouteStep findClosestRouteStep(Npc owner) {
 		List<RouteStep> route = owner.getMoveController().getWalkerTemplate().getRouteSteps();
 		RouteStep nextStep = null;
@@ -118,12 +111,6 @@ public class WalkManager {
 		return nextStep;
 	}
 
-	/**
-	 * @param owner
-	 * @param route
-	 * @param currentStep
-	 * @return
-	 */
 	protected static RouteStep findNextRouteStepAfterPause(Npc owner, RouteStep currentStep) {
 		if (PositionUtil.isInRange(owner, currentStep.getX(), currentStep.getY(), currentStep.getZ(), 1)) {
 			List<RouteStep> route = owner.getMoveController().getWalkerTemplate().getRouteSteps();
@@ -135,9 +122,6 @@ public class WalkManager {
 		return currentStep;
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void targetReached(final NpcAI npcAI) {
 		if (npcAI.isInState(AIState.WALKING)) {
 			switch (npcAI.getSubState()) {
@@ -168,9 +152,6 @@ public class WalkManager {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	protected static void chooseNextRouteStep(NpcAI npcAI) {
 		int walkPause = npcAI.getOwner().getMoveController().getCurrentStep().getRestTime();
 		if (walkPause == 0) {
@@ -193,9 +174,6 @@ public class WalkManager {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	private static void chooseNextRandomPoint(NpcAI npcAI) {
 		Npc owner = npcAI.getOwner();
 		owner.getMoveController().abortMove();
@@ -210,8 +188,8 @@ public class WalkManager {
 				int diameter = randomWalkRange * 2;
 				float nextX = Rnd.nextFloat(diameter) - randomWalkRange + owner.getSpawn().getX();
 				float nextY = Rnd.nextFloat(diameter) - randomWalkRange + owner.getSpawn().getY();
-				if (GeoDataConfig.MODE == Mode.ON && GeoDataConfig.GEO_NPC_MOVE) {
-					Vector3f loc = GeoService.getInstance().getClosestCollision(owner, nextX, nextY, owner.getZ(), true, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
+				if (GeoDataConfig.MODE == Mode.ON) {
+					Vector3f loc = GeoService.getInstance().findMovementCollision(owner, nextX, nextY, RANDOM_WALK_GEO_FLAGS, IgnoreProperties.of(owner.getRace()));
 					owner.getMoveController().moveToPoint(loc.x, loc.y, loc.z);
 				} else {
 					owner.getMoveController().moveToPoint(nextX, nextY, owner.getZ());
@@ -220,9 +198,6 @@ public class WalkManager {
 		}, Rnd.get(AIConfig.MINIMIMUM_DELAY, AIConfig.MAXIMUM_DELAY) * 1000);
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void stopWalking(NpcAI npcAI) {
 		npcAI.getOwner().getMoveController().abortMove();
 		npcAI.setStateIfNot(AIState.IDLE);
@@ -231,10 +206,6 @@ public class WalkManager {
 		EmoteManager.emoteStopWalking(npcAI.getOwner());
 	}
 
-	/**
-	 * @param npcAI
-	 * @return
-	 */
 	public static boolean isArrivedAtPoint(NpcAI npcAI) {
 		return npcAI.getOwner().getMoveController().isReachedPoint();
 	}

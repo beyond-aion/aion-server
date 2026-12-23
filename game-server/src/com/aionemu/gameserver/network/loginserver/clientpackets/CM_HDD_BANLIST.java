@@ -14,10 +14,6 @@ public class CM_HDD_BANLIST extends LsClientPacket {
 	private static final Logger log = LoggerFactory.getLogger(CM_HDD_BANLIST.class);
 	private int count;
 
-	public CM_HDD_BANLIST(int opCode) {
-		super(opCode);
-	}
-
 	@Override
 	protected void readImpl() {
 		count = readD();

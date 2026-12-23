@@ -24,12 +24,6 @@ public enum Gender {
 	 */
 	private int genderId;
 
-	/**
-	 * Constructor.
-	 * 
-	 * @param genderId
-	 *          id of the gender
-	 */
 	private Gender(int genderId) {
 		this.genderId = genderId;
 	}

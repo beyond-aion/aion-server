@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.item.ItemSplitService;
 
 /**
@@ -19,10 +16,6 @@ public class CM_SPLIT_ITEM extends AionClientPacket {
 	byte destinationStorageType;
 	short slotNum;
 
-	public CM_SPLIT_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
-
 	@Override
 	protected void readImpl() {
 		sourceItemObjId = readD();
@@ -36,6 +29,7 @@ public class CM_SPLIT_ITEM extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		player.getHotspot().cancel();
 		ItemSplitService.splitItem(player, sourceItemObjId, destinationItemObjId, itemAmount, slotNum, sourceStorageType, destinationStorageType);
 	}
 }

@@ -145,4 +145,182 @@
 			<gd_item id="190100004" /><!-- Pagati Veyron -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Armor (Unique)" chance="100">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218572" /><!-- ariana's jewelry box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="114101284" /><!-- Rebel Sorcerer's Shoes -->
+			<gd_item id="114101285" /><!-- Rebel Spiritmaster's Shoes -->
+			<gd_item id="114101434" /><!-- Rebel Songweaver's Shoes -->
+			<gd_item id="114301290" /><!-- Rebel Assassin's Boots -->
+			<gd_item id="114301291" /><!-- Rebel Ranger's Boots -->
+			<gd_item id="114301440" /><!-- Rebel Gunslinger's Boots -->
+			<gd_item id="114501248" /><!-- Rebel Cleric's Brogans -->
+			<gd_item id="114501249" /><!-- Rebel Chanter's Brogans -->
+			<gd_item id="114501646" /><!-- Rebel Aethertech's Magic Brogans -->
+			<gd_item id="114601190" /><!-- Rebel Gladiator's Sabatons -->
+			<gd_item id="114601191" /><!-- Rebel Templar's Sabatons -->
+			<gd_item id="111101238" /><!-- Rebel Sorcerer's Gloves -->
+			<gd_item id="111101239" /><!-- Rebel Spiritmaster's Gloves -->
+			<gd_item id="111101387" /><!-- Rebel Songweaver's Gloves -->
+			<gd_item id="111301233" /><!-- Rebel Assassin's Vambrace -->
+			<gd_item id="111301234" /><!-- Rebel Ranger's Vambrace -->
+			<gd_item id="111301379" /><!-- Rebel Gunslinger's Vambrace -->
+			<gd_item id="111501227" /><!-- Rebel Cleric's Handguards -->
+			<gd_item id="111501228" /><!-- Rebel Chanter's Handguards -->
+			<gd_item id="111501617" /><!-- Rebel Aethertech's Magic Handguards -->
+			<gd_item id="111601206" /><!-- Rebel Gladiator's Gauntlets -->
+			<gd_item id="111601207" /><!-- Rebel Templar's Gauntlets -->
+			<gd_item id="112101196" /><!-- Rebel Sorcerer's Pauldrons -->
+			<gd_item id="112101197" /><!-- Rebel Spiritmaster's Pauldrons -->
+			<gd_item id="112101341" /><!-- Rebel Songweaver's Pauldrons -->
+			<gd_item id="112301179" /><!-- Rebel Assassin's Shoulderguards -->
+			<gd_item id="112301180" /><!-- Rebel Ranger's Shoulderguards -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="100">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218572" /><!-- ariana's jewelry box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="113101257" /><!-- Rebel Sorcerer's Leggings -->
+			<gd_item id="113101258" /><!-- Rebel Spiritmaster's Leggings -->
+			<gd_item id="113101403" /><!-- Rebel Songweaver's Leggings -->
+			<gd_item id="113301259" /><!-- Rebel Assassin's Breeches -->
+			<gd_item id="113301260" /><!-- Rebel Ranger's Breeches -->
+			<gd_item id="113301402" /><!-- Rebel Gunslinger's Breeches -->
+			<gd_item id="113501244" /><!-- Rebel Cleric's Chausses -->
+			<gd_item id="113501245" /><!-- Rebel Chanter's Chausses -->
+			<gd_item id="113501637" /><!-- Rebel Aethertech's Magic Chausses -->
+			<gd_item id="113601197" /><!-- Rebel Gladiator's Greaves -->
+			<gd_item id="113601198" /><!-- Rebel Templar's Greaves -->
+			<gd_item id="110101363" /><!-- Rebel Sorcerer's Tunic -->
+			<gd_item id="110101364" /><!-- Rebel Spiritmaster's Tunic -->
+			<gd_item id="110101541" /><!-- Rebel Songweaver's Tunic -->
+			<gd_item id="110301290" /><!-- Rebel Assassin's Jerkin -->
+			<gd_item id="110301291" /><!-- Rebel Ranger's Jerkin -->
+			<gd_item id="110301437" /><!-- Rebel Gunslinger's Jerkin -->
+			<gd_item id="110501268" /><!-- Rebel Cleric's Hauberk -->
+			<gd_item id="110501269" /><!-- Rebel Chanter's Hauberk -->
+			<gd_item id="110551060" /><!-- Rebel Aethertech's Magic Hauberk -->
+			<gd_item id="110601237" /><!-- Rebel Gladiator's Breastplate -->
+			<gd_item id="110601238" /><!-- Rebel Templar's Breastplate -->
+			<gd_item id="112301323" /><!-- Rebel Gunslinger's Shoulderguards -->
+			<gd_item id="112501172" /><!-- Rebel Cleric's Spaulders -->
+			<gd_item id="112501173" /><!-- Rebel Chanter's Spaulders -->
+			<gd_item id="112501558" /><!-- Rebel Aethertech's Magic Spaulder -->
+			<gd_item id="112601184" /><!-- Rebel Gladiator's Shoulderplates -->
+			<gd_item id="112601185" /><!-- Rebel Templar's Shoulderplates -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Head (Unique)" chance="100">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218572" /><!-- ariana's jewelry box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125002896" /><!-- Rebel Sorcerer's Headband -->
+			<gd_item id="125002897" /><!-- Rebel Spiritmaster's Headband -->
+			<gd_item id="125003321" /><!-- Rebel Songweaver's Headband -->
+			<gd_item id="125002898" /><!-- Rebel Assassin's Hat -->
+			<gd_item id="125002899" /><!-- Rebel Ranger's Hat -->
+			<gd_item id="125003320" /><!-- Rebel Gunslinger's Hat -->
+			<gd_item id="125002900" /><!-- Rebel Cleric's Chain Hood -->
+			<gd_item id="125002901" /><!-- Rebel Chanter's Chain Hood -->
+			<gd_item id="125003902" /><!-- Rebel Aethertech's Magic Helm -->
+			<gd_item id="125002902" /><!-- Rebel Gladiator's Helm -->
+			<gd_item id="125002903" /><!-- Rebel Templar's Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Guestbloom (Unique)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+			<gd_map map_id="300620000" /><!-- Occupied Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218572" /><!-- ariana's jewelry box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="170195109" /><!-- Resistance Army's Guestbloom -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Epic)" chance="35">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="219215" /><!-- kuhara's treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="113101693" /><!-- Leggings of Rentus Recovery Squad -->
+			<gd_item id="113301826" /><!-- Legguards of Rentus Recovery Squad -->
+			<gd_item id="113301827" /><!-- Leather Gaiters of Rentus Recovery Squad -->
+			<gd_item id="113501761" /><!-- Chausses of Rentus Recovery Squad -->
+			<gd_item id="113501762" /><!-- Chain Gaiters of Rentus Recovery Squad -->
+			<gd_item id="113601600" /><!-- Greaves of Rentus Recovery Squad -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Name Weapon (Epic)" chance="25">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="833047" /><!-- rentus supplies storage box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="100001262" /><!-- Vasharti's Sword -->
+			<gd_item id="101701008" /><!-- Vasharti's Longbow -->
+			<gd_item id="101500991" /><!-- Vasharti's Staff -->
+			<gd_item id="101300928" /><!-- Vasharti's Spear -->
+			<gd_item id="100900965" /><!-- Vasharti's Greatsword -->
+			<gd_item id="100601037" /><!-- Vasharti's Tome -->
+			<gd_item id="100500983" /><!-- Vasharti's Jewel -->
+			<gd_item id="100201121" /><!-- Vasharti's Dagger -->
+			<gd_item id="100100963" /><!-- Vasharti's Warhammer -->
+			<gd_item id="101800855" /><!-- Vasharti's Pistol -->
+			<gd_item id="101900853" /><!-- Vasharti's Aethercannon -->
+			<gd_item id="102000887" /><!-- Vasharti's Harp -->
+			<gd_item id="102100747" /><!-- Vasharti's Cipher-Blade -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessoire (Epic)" chance="35">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="833047" /><!-- rentus supplies storage box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125004221" /><!-- Cloth Bandana of Rentus Recovery Squad -->
+			<gd_item id="125004222" /><!-- Leather Hat of Rentus Recovery Squad -->
+			<gd_item id="125004223" /><!-- Chain Helm of Rentus Recovery Squad -->
+			<gd_item id="125004224" /><!-- Plate Helmet of Rentus Recovery Squad -->
+			<gd_item id="125004225" /><!-- Leather Helmet of Rentus Recovery Squad -->
+			<gd_item id="125004226" /><!-- Chain Combat Helmet of Rentus Recovery Squad -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Souvenir (Unique)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300280000" /><!-- Rentus Base -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="833047" /><!-- rentus supplies storage box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="170030052" /><!-- [Souvenir] Vasharti's Gloves Wall Decoration -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

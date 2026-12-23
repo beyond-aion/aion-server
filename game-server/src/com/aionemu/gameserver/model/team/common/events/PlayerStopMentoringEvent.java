@@ -32,8 +32,5 @@ public abstract class PlayerStopMentoringEvent<T extends TemporaryPlayerTeam<? e
 		PacketSendUtility.broadcastPacketAndReceive(player, new SM_ABYSS_RANK_UPDATE(2, player));
 	}
 
-	/**
-	 * @param member
-	 */
 	protected abstract void sendGroupPacketOnMentorEnd(Player member);
 }

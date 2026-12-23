@@ -787,4 +787,270 @@
 			<gd_item id="188052556" /><!-- Veteran's Composite Manastone Bundle -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Ancient Manastone" chance="30">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233192" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="167020024" /><!-- Ancient Manastone: HP +105 -->
+			<gd_item id="167020026" /><!-- Ancient Manastone: Accuracy +31 -->
+			<gd_item id="167020027" /><!-- Ancient Manastone: Evasion +21 -->
+			<gd_item id="167020028" /><!-- Ancient Manastone: Parry +31 -->
+			<gd_item id="167020029" /><!-- Ancient Manastone: Block +31 -->
+			<gd_item id="167020030" /><!-- Ancient Manastone: Crit Strike +20 -->
+			<gd_item id="167020031" /><!-- Ancient Manastone: Strike Resist +21 -->
+			<gd_item id="167020032" /><!-- Ancient Manastone: Crit Spell +7 -->
+			<gd_item id="167020033" /><!-- Ancient Manastone: Magical Critical Resistance +8 -->
+			<gd_item id="167020034" /><!-- Ancient Manastone: Physical Defense +70 -->
+			<gd_item id="167020035" /><!-- Ancient Manastone: Resist Magic +19 -->
+			<gd_item id="167020036" /><!-- Ancient Manastone: Attack +6 -->
+			<gd_item id="167020037" /><!-- Ancient Manastone: Magical Accuracy +18 -->
+			<gd_item id="167020038" /><!-- Ancient Manastone: Magic Boost +30 -->
+			<gd_item id="167020039" /><!-- Ancient Manastone: Magic Suppression +40 -->
+			<gd_item id="167020040" /><!-- Ancient Manastone: Healing Boost +5 -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Random Special Reward" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233192" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000242" chance="20" /><!-- Ceramium Medal -->
+			<gd_item id="166020000" chance="20" /><!-- Omega Enchantment Stone -->
+			<gd_item id="166500002" chance="20" /><!-- Amplification Stone -->
+			<gd_item id="166030005" chance="20" /><!-- Tempering Solution -->
+			<gd_item id="188053783" chance="20" /><!-- Stigma Sack -->
+			<gd_item id="188053618" chance="20" /><!-- Honorable Elim's Idian Bundle -->
+			<gd_item id="188053905" chance="20" /><!-- Faded High Grade Composite Manastone Bundle -->
+			<gd_item id="186000236" min_count="2" max_count="7" chance="30" /><!-- Blood Mark -->
+			<gd_item id="186000237" min_count="8" max_count="17" chance="30" /><!-- Ancient Coin -->
+			<gd_item id="186000243" min_count="2" max_count="7" chance="30" /><!-- Fragmented Ceramium -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Supplies" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233192" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="162000124" min_count="25" chance="40" /><!-- Superior Recovery Serum -->
+			<gd_item id="164000076" min_count="10" max_count="25" chance="35" /><!-- Greater Running Scroll -->
+			<gd_item id="164000073" min_count="10" max_count="25" chance="35" /><!-- Greater Courage Scroll -->
+			<gd_item id="164000134" min_count="10" max_count="25" chance="35" /><!-- Greater Awakening Scroll -->
+			<gd_item id="164000079" min_count="10" max_count="25" chance="35" /><!-- Greater Raging Wind Scroll -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Kinah" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233192" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="182400001" min_count="20242" max_count="94120" /><!-- Kinah -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conquerors Mark" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="233192" /><!-- stone treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="10" max_count="30" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="10">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701388" /><!-- Rare Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000147" max_count="2" /><!-- Mithril Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Safe" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701388" /><!-- Rare Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Standard" chance="30">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701388" /><!-- Rare Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" max_count="2" /><!-- Ancient Crown -->
+			<gd_item id="186000054" max_count="4" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000055" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" max_count="2" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" max_count="3" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" max_count="4" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Additional" chance="15">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701388" /><!-- Rare Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000060" max_count="2" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" max_count="5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" max_count="5" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000063" max_count="2" /><!-- Major Ancient Icon -->
+			<gd_item id="186000064" max_count="3" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000065" max_count="5" /><!-- Ancient Icon -->
+			<gd_item id="186000066" max_count="5" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="50">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701389" /><!-- Unique Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000147" max_count="3" /><!-- Mithril Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Safe" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701389" /><!-- Unique Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000055" min_count="3" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Standard" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701389" /><!-- Unique Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" chance="30" /><!-- Major Ancient Crown -->
+			<gd_item id="186000052" chance="30" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" max_count="2" chance="40" /><!-- Ancient Crown -->
+			<gd_item id="186000054" max_count="4" chance="30" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000056" max_count="3" chance="30" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" max_count="3" chance="30" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" max_count="2" chance="30" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Additional" chance="15">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701389" /><!-- Unique Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" max_count="2" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" max_count="3" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" max_count="3" /><!-- Ancient Seal -->
+			<gd_item id="186000062" max_count="4" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000063" max_count="3" /><!-- Major Ancient Icon -->
+			<gd_item id="186000064" max_count="4" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000065" max_count="5" /><!-- Ancient Icon -->
+			<gd_item id="186000066" max_count="5" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701390" /><!-- Legend Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000147" min_count="2" max_count="4" /><!-- Mithril Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Enchantment Stone" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701390" /><!-- Legend Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166000195" /><!-- Epsilon Enchantment Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Safe" chance="100">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701390" /><!-- Legend Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000051" min_count="3" /><!-- Major Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Standard" chance="40">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701390" /><!-- Legend Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000052" max_count="3" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000053" max_count="4" /><!-- Ancient Crown -->
+			<gd_item id="186000054" max_count="5" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000055" max_count="5" /><!-- Major Ancient Goblet -->
+			<gd_item id="186000056" max_count="4" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000057" max_count="3" /><!-- Ancient Goblet -->
+			<gd_item id="186000058" max_count="2" /><!-- Lesser Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named AP Additional" chance="15">
+		<gd_maps>
+			<gd_map map_id="301220000" /><!-- Iron Wall Warfront -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701390" /><!-- Legend Chest -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000059" max_count="5" /><!-- Major Ancient Seal -->
+			<gd_item id="186000060" max_count="5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000061" max_count="5" /><!-- Ancient Seal -->
+			<gd_item id="186000062" max_count="5" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000063" max_count="5" /><!-- Major Ancient Icon -->
+			<gd_item id="186000064" max_count="5" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000065" max_count="5" /><!-- Ancient Icon -->
+			<gd_item id="186000066" max_count="5" /><!-- Lesser Ancient Icon -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

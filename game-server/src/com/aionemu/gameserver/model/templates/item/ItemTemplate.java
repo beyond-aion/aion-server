@@ -441,16 +441,10 @@ public class ItemTemplate extends VisibleObjectTemplate {
 		return useLimits.getUseArea();
 	}
 
-	/**
-	 * @return the tradeinList
-	 */
 	public TradeinList getTradeinList() {
 		return tradeinList;
 	}
 
-	/**
-	 * @return the acquisition
-	 */
 	public Acquisition getAcquisition() {
 		return acquisition;
 	}
@@ -473,16 +467,10 @@ public class ItemTemplate extends VisibleObjectTemplate {
 		return maxTuneCount != 0;
 	}
 
-	/**
-	 * @return the conditioning
-	 */
 	public Improvement getImprovement() {
 		return improvement;
 	}
 
-	/**
-	 * @return the useLimits
-	 */
 	public ItemUseLimits getUseLimits() {
 		return useLimits;
 	}

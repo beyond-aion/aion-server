@@ -1,7 +1,5 @@
 package com.aionemu.loginserver.network.aion.clientpackets;
 
-import java.nio.ByteBuffer;
-
 import com.aionemu.loginserver.GameServerInfo;
 import com.aionemu.loginserver.GameServerTable;
 import com.aionemu.loginserver.network.aion.AionAuthResponse;
@@ -29,10 +27,6 @@ public class CM_PLAY extends AionClientPacket {
 	 * Id of game server that this client is trying to play on.
 	 */
 	private byte servId;
-
-	public CM_PLAY(ByteBuffer buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
 
 	@Override
 	protected void readFields() {

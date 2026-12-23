@@ -47,6 +47,8 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	private boolean isEquipped = false;
 	private long equipmentSlot = ItemStorage.FIRST_AVAILABLE_SLOT;
 	private PersistentState persistentState;
+	// Counts changes, so that a save marks the item saved only if no thread changed it while the save ran (see InventoryDAO.store)
+	private int changeCount;
 	private Set<ManaStone> manaStones;
 	private Set<ManaStone> fusionStones;
 	private int optionalSockets;
@@ -176,17 +178,10 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return itemTemplate.getName();
 	}
 
-	/**
-	 * @return itemCreator
-	 */
 	public String getItemCreator() {
 		return itemCreator == null ? "" : itemCreator;
 	}
 
-	/**
-	 * @param itemCreator
-	 *          the itemCreator to set
-	 */
 	public void setItemCreator(String itemCreator) {
 		this.itemCreator = itemCreator;
 	}
@@ -231,16 +226,10 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return itemTemplate.getStigma() != null && itemTemplate.getStigma().isChargeable();
 	}
 
-	/**
-	 * @return the itemTemplate
-	 */
 	public ItemTemplate getItemTemplate() {
 		return itemTemplate;
 	}
 
-	/**
-	 * @return the itemAppearanceTemplate
-	 */
 	public ItemTemplate getItemSkinTemplate() {
 		if (this.itemSkinTemplate == null)
 			return this.itemTemplate;
@@ -301,10 +290,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return itemTemplate.getMaxStackCount() - itemCount;
 	}
 
-	/**
-	 * @param itemCount
-	 *          the itemCount to set
-	 */
 	public void setItemCount(long itemCount) {
 		this.itemCount = itemCount;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
@@ -313,8 +298,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	/**
 	 * This method should be called ONLY from Storage class In all other ways it is not guaranteed to be udpated in a regular update service It is
 	 * allowed to use this method for newly created items which are not yet in any storage
-	 *
-	 * @param count
 	 */
 	public long increaseItemCount(long count) {
 		if (count <= 0) {
@@ -332,14 +315,12 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	/**
 	 * This method should be called ONLY from Storage class In all other ways it is not guaranteed to be udpated in a regular update service It is
 	 * allowed to use this method for newly created items which are not yet in any storage
-	 *
-	 * @param count
 	 */
 	public long decreaseItemCount(long count) {
 		if (count <= 0) {
 			return 0;
 		}
-		long removeCount = count >= itemCount ? itemCount : count;
+		long removeCount = Math.min(count, itemCount);
 		this.itemCount -= removeCount;
 		if (itemCount == 0 && !this.itemTemplate.isKinah()) {
 			setPersistentState(PersistentState.DELETED);
@@ -349,17 +330,10 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return count - removeCount;
 	}
 
-	/**
-	 * @return the isEquipped
-	 */
 	public boolean isEquipped() {
 		return isEquipped;
 	}
 
-	/**
-	 * @param isEquipped
-	 *          the isEquipped to set
-	 */
 	public void setEquipped(boolean isEquipped) {
 		this.isEquipped = isEquipped;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
@@ -373,10 +347,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return equipmentSlot;
 	}
 
-	/**
-	 * @param equipmentSlot
-	 *          the equipmentSlot to set
-	 */
 	public void setEquipmentSlot(long equipmentSlot) {
 		this.equipmentSlot = equipmentSlot;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
@@ -431,8 +401,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 
 	/**
 	 * Check manastones without initialization
-	 *
-	 * @return
 	 */
 	public boolean hasManaStones() {
 		return manaStones != null && manaStones.size() > 0;
@@ -440,8 +408,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 
 	/**
 	 * Check fusionstones without initialization
-	 *
-	 * @return
 	 */
 	public boolean hasFusionStones() {
 		return fusionStones != null && fusionStones.size() > 0;
@@ -486,17 +452,10 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		this.godStone = godStone;
 	}
 
-	/**
-	 * @return the echantLevel
-	 */
 	public int getEnchantLevel() {
 		return enchantLevel;
 	}
 
-	/**
-	 * @param enchantLevel
-	 *          the echantLevel to set
-	 */
 	public void setEnchantLevel(int enchantLevel) {
 		this.enchantLevel = enchantLevel;
 		if (enchantLevel > 0)
@@ -504,11 +463,8 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
 
-	/**
-	 * @return the persistentState
-	 */
 	@Override
-	public PersistentState getPersistentState() {
+	public synchronized PersistentState getPersistentState() {
 		return persistentState;
 	}
 
@@ -521,7 +477,9 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 	 */
 	@Override
 	@SuppressWarnings("fallthrough")
-	public void setPersistentState(PersistentState persistentState) {
+	public synchronized void setPersistentState(PersistentState persistentState) {
+		if (persistentState != PersistentState.UPDATED)
+			changeCount++;
 		switch (persistentState) {
 			case DELETED:
 				if (this.persistentState == PersistentState.NEW)
@@ -534,6 +492,25 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 					break;
 			default:
 				this.persistentState = persistentState;
+		}
+	}
+
+	/**
+	 * @return A number that changes whenever the item needs saving.
+	 */
+	public synchronized int getChangeCount() {
+		return changeCount;
+	}
+
+	public synchronized void setSaved(int changeCount, PersistentState savedState) {
+		if (this.changeCount == changeCount || savedState == PersistentState.DELETED && persistentState == PersistentState.DELETED) {
+			persistentState = PersistentState.UPDATED;
+		} else if (savedState == PersistentState.NEW) {
+			// The row now exists even if the item changed or was discarded while its insert was in progress.
+			if (persistentState == PersistentState.NEW)
+				persistentState = PersistentState.UPDATE_REQUIRED;
+			else if (persistentState == PersistentState.NOACTION)
+				persistentState = PersistentState.DELETED;
 		}
 	}
 
@@ -664,9 +641,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return (getItemMask() & ItemMask.CAN_PROC_ENCHANT) == ItemMask.CAN_PROC_ENCHANT;
 	}
 
-	/**
-	 * @return Returns the expireTime.
-	 */
 	@Override
 	public int getExpireTime() {
 		return expireTime;
@@ -689,9 +663,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
 
-	/**
-	 * @return Returns the temporaryExchangeTime.
-	 */
 	public int getTemporaryExchangeTime() {
 		return temporaryExchangeTime;
 	}
@@ -702,10 +673,6 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 		return temporaryExchangeTime - (int) (System.currentTimeMillis() / 1000);
 	}
 
-	/**
-	 * @param temporaryExchangeTime
-	 *          The temporaryExchangeTime to set.
-	 */
 	public void setTemporaryExchangeTime(int temporaryExchangeTime) {
 		this.temporaryExchangeTime = temporaryExchangeTime;
 	}
@@ -721,8 +688,7 @@ public class Item extends AionObject implements Expirable, StatOwner, Persistabl
 				continue;
 			IStorage storage = player.getStorage(i.getId());
 
-			if (storage != null && storage.getItemByObjId(getObjectId()) != null) {
-				storage.delete(this);
+			if (storage != null && storage.getItemByObjId(getObjectId()) == this && storage.delete(this) != null) {
 				switch (i) {
 					case CUBE:
 						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DELETE_CASH_ITEM_BY_TIMEOUT(getL10n()));

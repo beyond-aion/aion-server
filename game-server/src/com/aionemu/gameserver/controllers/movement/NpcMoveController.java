@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.controllers.movement;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -13,13 +12,16 @@ import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.handler.TargetEventHandler;
 import com.aionemu.gameserver.ai.manager.WalkManager;
+import com.aionemu.gameserver.configs.main.AIConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.geometry.Point3D;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
@@ -29,6 +31,7 @@ import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
 import com.aionemu.gameserver.model.templates.walker.WalkerTemplate.LoopType;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_RENDER_PATH;
 import com.aionemu.gameserver.spawnengine.WalkerFormator;
 import com.aionemu.gameserver.spawnengine.WalkerGroup;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -44,6 +47,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	private static final Logger log = LoggerFactory.getLogger(NpcMoveController.class);
 	private static final float MOVE_OFFSET = 0.05f;
 	private static final int MAX_GEO_POINT_DISTANCE = 5;
+	private static final int BACK_STEP_DISTANCE = 8;
+	private static final int MAX_BACK_STEPS = 10;
 
 	private Destination destination = Destination.TARGET_OBJECT;
 
@@ -53,7 +58,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	private boolean nextPointFromGeo;
 	private boolean isStop;
 
-	private Deque<Point3D> lastSteps;
+	private List<Point3D> lastSteps;
 
 	private WalkerTemplate walkerTemplate;
 	private RouteStep currentStep;
@@ -71,8 +76,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	/**
 	 * Move to current target
 	 */
-	public void moveToTargetObject() {
-		if (started.compareAndSet(false, true)) {
+	public synchronized void moveToTargetObject() {
+		if (setStarted(true)) {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "MC: moveToTarget started");
 			}
@@ -82,9 +87,11 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		}
 	}
 
-	public boolean moveToPoint(float x, float y, float z) {
-		boolean startedMoving = started.compareAndSet(false, true);
-		if (!startedMoving && destination != Destination.POINT)
+	public synchronized boolean moveToPoint(float x, float y, float z) {
+		if (isStarted() && destination != Destination.POINT)
+			return false;
+		boolean startedMoving = setStarted(true);
+		if (!isStarted())
 			return false;
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "MC: moveToPoint (startedMoving=" + startedMoving + ")");
@@ -99,8 +106,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		return true;
 	}
 
-	public void forcedMoveToPoint(float x, float y, float z) {
-		if (started.compareAndSet(false, true)) {
+	public synchronized void forcedMoveToPoint(float x, float y, float z) {
+		if (setStarted(true)) {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "MC: forcedMoveToPoint started");
 			}
@@ -113,13 +120,21 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		}
 	}
 
-	public void moveToNextPoint() {
-		if (started.compareAndSet(false, true)) {
+	public synchronized void moveToNextPoint() {
+		if (setStarted(true)) {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "MC: moveToNextPoint started");
 			}
 			destination = Destination.POINT;
 			updateLastMove();
+			if (owner.canPerformMove() && (pointX != 0 || pointY != 0)) {
+				heading = PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), pointX, pointY);
+				targetDestX = pointX;
+				targetDestY = pointY;
+				targetDestZ = pointZ;
+				movementMask = getMoveMask(false);
+				PacketSendUtility.broadcastPacket(owner, new SM_MOVE(owner));
+			}
 			owner.getController().onStartMove();
 		}
 	}
@@ -129,7 +144,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "moveToDestination destination: " + destination);
 		}
-		if (owner.isDead()) {
+		if (!canStartMove()) {
 			abortMove();
 			return;
 		}
@@ -137,13 +152,13 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "moveToDestination can't perform move");
 			}
-			if (started.compareAndSet(true, false)) {
+			if (setStarted(false)) {
 				setAndSendStopMove(owner);
 				updateLastMove();
 			}
 			return;
 		}
-		if (started.compareAndSet(false, true)) {
+		if (setStarted(true)) {
 			updateLastMove();
 			setAndSendStartMove(owner);
 		}
@@ -154,7 +169,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 				if (target == null)
 					return;
 				if (!PositionUtil.isInRange(target, pointX, pointY, pointZ, MOVE_CHECK_OFFSET)) {
-					if (GeoDataConfig.GEO_NPC_MOVE && !owner.isInFlyingState() && target instanceof Creature creature && (nextPointFromGeo || (nextPointFromGeo = !isOnGround(creature)))) {
+					if (GeoDataConfig.MODE == Mode.ON && !owner.isInFlyingState() && target instanceof Creature creature && (nextPointFromGeo || (nextPointFromGeo = !isOnGround(creature)))) {
 						if (trySetValidGeoPoint(target.getX(), target.getY()) && nextPointFromGeo)
 							nextPointFromGeo = !isOnGround(creature);
 					} else {
@@ -230,7 +245,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			targetZ = owner.getSpawn().getZ();
 			clearBackSteps();
 		} else if (owner.getAi().getState() == AIState.FIGHT || owner.getAi().getState() == AIState.FOLLOWING) {
-			tryStoreStep(targetX, targetY, targetZ);
+			tryStoreStep();
 		}
 
 		boolean destinationChanged = targetX != targetDestX || targetY != targetDestY || targetZ != targetDestZ;
@@ -272,21 +287,23 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		float newX = (targetDestX - ownerX) * distFraction + ownerX;
 		float newY = (targetDestY - ownerY) * distFraction + ownerY;
 		float newZ = (targetDestZ - ownerZ) * distFraction + ownerZ;
-		if (GeoDataConfig.GEO_NPC_MOVE && GeoDataConfig.MODE == Mode.ON && owner.getAi().getSubState() != AISubState.WALK_PATH
-			&& owner.getAi().getState() != AIState.RETURNING && owner.getGameStats().getNextGeoZUpdate() < System.currentTimeMillis()) {
+		boolean broadcastMove = destinationChanged;
+		if (GeoDataConfig.MODE == Mode.ON && !owner.isFlying() && !owner.getSpawn().isAerialSpawn() && owner.getAi().getState() != AIState.RETURNING) {
 			// fix Z if npc doesn't move to spawn point
 			if (owner.getSpawn().getX() != targetDestX || owner.getSpawn().getY() != targetDestY || owner.getSpawn().getZ() != targetDestZ) {
-				float geoZ = GeoService.getInstance().getZ(owner.getWorldId(), newX, newY, newZ + 2, Math.min(newZ, ownerZ) - 2, owner.getInstanceId());
+				float maxStepZ = (float) PositionUtil.getDistance(ownerX, ownerY, newX, newY) + 0.5f;
+				float geoZ = GeoService.getInstance().getZ(owner.getWorldId(), newX, newY, Math.max(ownerZ, newZ) + maxStepZ,
+					Math.min(ownerZ, newZ) - Math.max(2f, maxStepZ), owner.getInstanceId());
 				if (!Float.isNaN(geoZ)) {
 					if (Math.abs(newZ - geoZ) > 1)
-						destinationChanged = true;
+						broadcastMove = true;
 					newZ = geoZ;
-					boolean isXYDestinationReached = PositionUtil.getDistance(newX, newY, pointX, pointY) < MOVE_OFFSET;
-					if (isXYDestinationReached && !PositionUtil.isInRange(newX, newY, newZ, pointX, pointY, pointZ, MOVE_OFFSET))
+					float offset = getReachedPointOffset();
+					boolean isXYDestinationReached = PositionUtil.isInRange(newX, newY, pointX, pointY, offset);
+					if (isXYDestinationReached && !PositionUtil.isInRange(newX, newY, newZ, pointX, pointY, pointZ, offset))
 						pointZ = newZ; // original pointZ is unreachable, override it so isReachedPoint() can return true
 				}
 			}
-			owner.getGameStats().setNextGeoZUpdate(System.currentTimeMillis() + 1000);
 		}
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "newX=" + newX + " newY=" + newY + " newZ=" + newZ + " mask=" + movementMask);
@@ -295,7 +312,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		World.getInstance().updatePosition(owner, newX, newY, newZ, heading, false);
 
 		byte newMask = getMoveMask(destinationChanged);
-		if (movementMask != newMask || destinationChanged) {
+		if (movementMask != newMask || broadcastMove) {
 			if (movementMask != newMask) {
 				if (owner.getAi().isLogging()) {
 					AILogger.moveinfo(owner, "oldMask=" + movementMask + " newMask=" + newMask);
@@ -315,11 +332,15 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			return MovementMask.NPC_WALK_SLOW;
 
 		byte mask = MovementMask.IMMEDIATE;
-		final Stat2 stat = owner.getGameStats().getMovementSpeed();
-		if (owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
-			mask = stat.getBonus() < 0 ? MovementMask.NPC_RUN_FAST : MovementMask.NPC_RUN_SLOW;
-		} else if (owner.isInState(CreatureState.WALK_MODE) || owner.isInState(CreatureState.ACTIVE)) {
-			mask = stat.getBonus() < 0 ? MovementMask.NPC_WALK_FAST : MovementMask.NPC_WALK_SLOW;
+		if (owner.getAi().getSubState() == AISubState.WALK_PATH && currentStep != null && currentStep.getRestTime() == 0 && !isStop) {
+			mask = MovementMask.NPC_WALK_FAST;
+		} else {
+			Stat2 stat = owner.getGameStats().getMovementSpeed();
+			if (owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
+				mask = stat.getBonus() < 0 ? MovementMask.NPC_RUN_FAST : MovementMask.NPC_RUN_SLOW;
+			} else if (owner.isInState(CreatureState.WALK_MODE) || owner.isInState(CreatureState.ACTIVE)) {
+				mask = stat.getBonus() < 0 ? MovementMask.NPC_WALK_FAST : MovementMask.NPC_WALK_SLOW;
+			}
 		}
 		if (owner.isFlying())
 			mask |= MovementMask.GLIDE;
@@ -327,8 +348,13 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	}
 
 	@Override
-	public void abortMove() {
-		if (!started.get())
+	public boolean canStartMove() {
+		return super.canStartMove() && owner.getAi().getState() != AIState.DESPAWNED;
+	}
+
+	@Override
+	public synchronized void abortMove() {
+		if (!isStarted())
 			return;
 		resetMove();
 		setAndSendStopMove(owner);
@@ -337,12 +363,12 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	/**
 	 * Initialize values to default ones
 	 */
-	public void resetMove() {
+	public synchronized void resetMove() {
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "MC perform stop");
 		}
 		owner.getController().onStopMove();
-		started.set(false);
+		setStarted(false);
 		targetDestX = 0;
 		targetDestY = 0;
 		targetDestZ = 0;
@@ -382,8 +408,14 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		return currentStep;
 	}
 
+	private float getReachedPointOffset() {
+		if (owner.getAi().getSubState() == AISubState.WALK_PATH && currentStep != null && currentStep.getRestTime() == 0 && !isStop)
+			return Math.max(MOVE_OFFSET, owner.getGameStats().getMovementSpeedFloat() * 0.1f);
+		return MOVE_OFFSET;
+	}
+
 	public boolean isReachedPoint() {
-		return PositionUtil.isInRange(owner, pointX, pointY, pointZ, MOVE_OFFSET);
+		return PositionUtil.isInRange(owner, pointX, pointY, pointZ, getReachedPointOffset());
 	}
 
 	public boolean isNextRouteStepChosen() {
@@ -414,60 +446,90 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 	@Override
 	public final float getTargetX2() {
-		return started.get() ? targetDestX : owner.getX();
+		return isStarted() ? targetDestX : owner.getX();
 	}
 
 	@Override
 	public final float getTargetY2() {
-		return started.get() ? targetDestY : owner.getY();
+		return isStarted() ? targetDestY : owner.getY();
 	}
 
 	@Override
 	public final float getTargetZ2() {
-		return started.get() ? targetDestZ : owner.getZ();
+		return isStarted() ? targetDestZ : owner.getZ();
 	}
 
 	public boolean isStop() {
 		return isStop;
 	}
 
-	private synchronized void tryStoreStep(float x, float y, float z) {
+	private synchronized void tryStoreStep() {
 		if (lastSteps == null)
-			lastSteps = new ArrayDeque<>(3);
+			lastSteps = new ArrayList<>(3);
 		Point3D lastStep = lastSteps.isEmpty() ? null : lastSteps.getLast();
-		if (lastStep == null || !PositionUtil.isInRange(lastStep.getX(), lastStep.getY(), lastStep.getZ(), x, y, z, 10)) {
-			if (owner.getAi().isLogging()) {
-				AILogger.moveinfo(owner, "store back step: X=" + owner.getX() + " Y=" + owner.getY() + " Z=" + owner.getZ());
+		if (lastStep == null || !PositionUtil.isInRange(owner, lastStep.getX(), lastStep.getY(), lastStep.getZ(), BACK_STEP_DISTANCE)) {
+			if (pruneBackSteps()) {
+				renderLastSteps();
+				return;
 			}
-			lastSteps.add(new Point3D(x, y, z));
-			if (lastSteps.size() > 10)
+			if (owner.getAi().isLogging())
+				AILogger.moveinfo(owner, "store back step: X=" + owner.getX() + " Y=" + owner.getY() + " Z=" + owner.getZ());
+			lastSteps.add(new Point3D(owner.getX(), owner.getY(), owner.getZ()));
+			if (lastSteps.size() > MAX_BACK_STEPS)
 				lastSteps.removeFirst();
+			renderLastSteps();
 		}
+	}
+
+	private boolean pruneBackSteps() {
+		for (int i = 0; i < lastSteps.size() - 1; i++) {
+			Point3D step = lastSteps.get(i);
+			if (PositionUtil.isInRange(owner, step.getX(), step.getY(), step.getZ(), BACK_STEP_DISTANCE)
+				&& GeoService.getInstance().canSee(owner, step.getX(), step.getY(), step.getZ(), IgnoreProperties.ANY_RACE)) {
+				if (owner.getAi().isLogging())
+					AILogger.moveinfo(owner, "prune " + (lastSteps.size() - i - 1) + " back step(s) to: X=" + step.getX() + " Y=" + step.getY() + " Z=" + step.getZ());
+				lastSteps.subList(i + 1, lastSteps.size()).clear();
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public synchronized void returnToLastStepOrSpawn() {
 		SpawnTemplate spawn = owner.getSpawn();
-		Point3D step = lastSteps == null || lastSteps.isEmpty() ? null : lastSteps.removeLast();
-		if (step != null && !lastSteps.isEmpty() && PositionUtil.isInRange(owner, step.getX(), step.getY(), step.getZ(), 2))
-			step = lastSteps.removeLast();
-		if (step == null || GeoService.getInstance().canSee(owner, spawn.getX(), spawn.getY(), spawn.getZ(), IgnoreProperties.ANY_RACE)) {
+		if (lastSteps == null || lastSteps.isEmpty() || GeoService.getInstance().canSee(owner, spawn.getX(), spawn.getY(), spawn.getZ(), IgnoreProperties.ANY_RACE)) {
 			targetDestX = spawn.getX();
 			targetDestY = spawn.getY();
 			targetDestZ = spawn.getZ();
+			clearBackSteps();
 			if (owner.getAi().isLogging())
 				AILogger.moveinfo(owner, "recall back step: spawn point");
 		} else {
+			pruneBackSteps();
+			Point3D step = lastSteps.getLast();
 			targetDestX = step.getX();
 			targetDestY = step.getY();
 			targetDestZ = step.getZ();
+			renderLastSteps();
 			if (owner.getAi().isLogging())
 				AILogger.moveinfo(owner, "recall back step: X=" + step.getX() + " Y=" + step.getY() + " Z=" + step.getZ());
+			lastSteps.removeLast();
 		}
 		moveToPoint(targetDestX, targetDestY, targetDestZ);
 	}
 
 	public synchronized void clearBackSteps() {
-		lastSteps = null;
-		movementMask = MovementMask.IMMEDIATE;
+		if (lastSteps != null) {
+			lastSteps = null;
+			renderLastSteps();
+		}
+	}
+
+	private void renderLastSteps() {
+		if (AIConfig.MOVE_DEBUG && owner.getAi().isLogging()) {
+			List<Vector3f> vertices = lastSteps == null ? List.of() : lastSteps.stream().map(
+				p -> new Vector3f(p.getX(), p.getY(), p.getZ() + 0.2f)).toList();
+			PacketSendUtility.broadcastPacket(owner, new SM_RENDER_PATH(vertices), Player::isStaff);
+		}
 	}
 }

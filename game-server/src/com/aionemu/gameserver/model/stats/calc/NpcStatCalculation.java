@@ -19,13 +19,13 @@ public class NpcStatCalculation {
 	private static float getBaseValue(StatEnum stat, byte level) {
 		return switch (stat) {
 			// https://www.wolframalpha.com/input/?i=-0.0007x%5E3+%2B+0.1x%5E2+%2B+5.3x
-			case PHYSICAL_ATTACK -> -0.0007f * (float) Math.pow(level, 3) + 0.1f * (float) Math.pow(level, 2) + 5.3f * level;
+			case PHYSICAL_ATTACK -> -0.0007f * (level * level * level) + 0.1f * (level * level) + 5.3f * level;
 			case MAGICAL_DEFEND -> level * 5f;
 			case MAGICAL_ATTACK -> level * 20f;
 			case PHYSICAL_DEFENSE -> level * 17f;
 			case MAGICAL_ACCURACY -> level * 25f;
 			// formula with help of https://www.wolframalpha.com/input/?i=fit+(1,20),(15,270),(30,585),(50,1075),(60,1350),(65,1495)
-			case MAGICAL_RESIST -> 0.1f * (float) Math.pow(level, 2) + 16.5f * level;
+			case MAGICAL_RESIST -> 0.1f * (level * level) + 16.5f * level;
 			case PHYSICAL_ACCURACY -> level * 37f;
 			case PARRY -> level * 40f;
 			case PHYSICAL_CRITICAL_RESIST -> (level - 50) * 2.5f;

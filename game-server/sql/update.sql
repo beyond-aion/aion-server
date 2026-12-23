@@ -1,5 +1,5 @@
 /*
- * DB changes since 53363eea9 (11.11.2026)
+ * DB changes since 48ecfb9 (23.12.2026)
  */
 
 ALTER TABLE `players`

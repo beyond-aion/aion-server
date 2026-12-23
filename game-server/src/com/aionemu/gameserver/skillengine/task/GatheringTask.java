@@ -37,7 +37,7 @@ public class GatheringTask extends AbstractCraftTask {
 		this.material = material;
 		this.delay = Rnd.get(200, 600);
 		int gatherInterval = 2500 - (skillLvlDiff * 60);
-		this.interval = gatherInterval < 1200 ? 1200 : gatherInterval;
+		this.interval = Math.max(gatherInterval, 1200);
 	}
 
 	@Override
@@ -128,7 +128,7 @@ public class GatheringTask extends AbstractCraftTask {
 		}
 
 		int speed = 900 - (skillLvlDiff * 30);
-		executionSpeed = speed < 300 ? 300 : speed;
+		executionSpeed = Math.max(speed, 300);
 		showBarDelay = Math.max(500, 1200 - (skillLvlDiff * 30));
 	}
 

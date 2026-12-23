@@ -1,9 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.loginserver.LoginServer;
 
 /**
@@ -38,15 +35,6 @@ public class CM_L2AUTH_LOGIN_CHECK extends AionClientPacket {
 	 */
 	@SuppressWarnings("unused")
 	private long passportKey;
-
-	/**
-	 * Constructs new instance of <tt>CM_L2AUTH_LOGIN_CHECK </tt> packet
-	 * 
-	 * @param opcode
-	 */
-	public CM_L2AUTH_LOGIN_CHECK(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

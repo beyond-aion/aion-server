@@ -13,9 +13,6 @@ public class SM_DELETE_CHARACTER extends AionServerPacket {
 	private int playerObjId;
 	private int deletionTime;
 
-	/**
-	 * Constructs new <tt>SM_DELETE_CHARACTER </tt> packet
-	 */
 	public SM_DELETE_CHARACTER(int playerObjId, int deletionTime) {
 		this.playerObjId = playerObjId;
 		this.deletionTime = deletionTime;

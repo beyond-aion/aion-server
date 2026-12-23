@@ -78,8 +78,7 @@ public class _2538CurseoftheWereRibbit extends AbstractQuestHandler {
 					case SETPRO3:
 						if (var == 2) {
 							removeQuestItem(env, 182204517, 1);
-							if (!giveQuestItem(env, 182204518, 1))
-								return true;
+							giveQuestItem(env, 182204518, 1);
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
@@ -95,8 +94,7 @@ public class _2538CurseoftheWereRibbit extends AbstractQuestHandler {
 						return false;
 					case SETPRO2:
 						if (var == 1) {
-							if (!giveQuestItem(env, 182204517, 1))
-								return true;
+							giveQuestItem(env, 182204517, 1);
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

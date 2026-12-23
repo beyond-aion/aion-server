@@ -43,10 +43,8 @@ public class _1725CenturionsForgetfulness extends AbstractQuestHandler {
 					return sendQuestDialog(env, 1011);
 				} else if (env.getDialogActionId() == QUEST_ACCEPT_1) {
 					if (QuestService.startQuest(env)) {
-						if (giveQuestItem(env, 182202153, 1))
-							return sendQuestDialog(env, 1003);
-						else
-							return true;
+						giveQuestItem(env, 182202153, 1);
+						return sendQuestDialog(env, 1003);
 					}
 				} else
 					return sendQuestStartDialog(env);

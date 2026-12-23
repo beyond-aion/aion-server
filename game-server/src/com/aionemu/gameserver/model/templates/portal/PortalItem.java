@@ -19,23 +19,14 @@ public class PortalItem {
 	@XmlAttribute(name = "quantity")
 	protected int quantity;
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}
 
-	/**
-	 * @return the itemid
-	 */
 	public int getItemid() {
 		return itemid;
 	}
 
-	/**
-	 * @return the quantity
-	 */
 	public int getQuantity() {
 		return quantity;
 	}

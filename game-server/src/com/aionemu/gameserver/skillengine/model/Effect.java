@@ -132,7 +132,6 @@ public class Effect implements StatOwner {
 
 	public Effect(Skill skill, Creature effected) {
 		this(skill.getEffector(), effected, skill.getSkillTemplate(), skill.getSkillLevel(), null, null);
-		this.effectHate = skill.getHate();
 		this.skill = skill;
 		ActivationAttribute activationAttribute = skillTemplate.getActivationAttribute();
 		if (activationAttribute == ActivationAttribute.ACTIVE || activationAttribute == ActivationAttribute.CHARGE)
@@ -430,8 +429,12 @@ public class Effect implements StatOwner {
 		Set<EffectReserved> toSend = new TreeSet<>();
 		synchronized (reservedEffects) {
 			for (EffectReserved er : reservedEffects) {
-				if (er.isSend() && er.getValue() != 0)
-					toSend.add(er);
+				if (!er.isSend() || er.getValue() == 0)
+					continue;
+				// A later resist can remove an earlier FP or MP attack from the successful effects.
+				if (er.isDamage() && (er.getType() == ResourceType.FP || er.getType() == ResourceType.MP) && !isInSuccessEffects(er.getPosition()))
+					continue;
+				toSend.add(er);
 			}
 		}
 		if (toSend.isEmpty()) // effects without a sent value (like damage over time) can still show their attack status
@@ -582,8 +585,7 @@ public class Effect implements StatOwner {
 		if (!isInSuccessEffects(1)) {
 			successEffects.clear();
 		} else {
-			if (effectHate == 0) // can be overridden from constructor with skill (from pet order)
-				effectHate = calculateHateForSuccessEffects();
+			effectHate = calculateHateForSuccessEffects();
 			if (isLaunchSubEffect()) {
 				for (EffectTemplate template : successEffects.values()) {
 					template.calculateSubEffect(this);
@@ -642,6 +644,9 @@ public class Effect implements StatOwner {
 	}
 
 	private int calculateHateForSuccessEffects() {
+		if (skillTemplate.getHostileType() == HostileType.NONE)
+			return 0;
+
 		int effectHate = 0;
 		for (EffectTemplate template : successEffects.values()) {
 			effectHate += template.calculateHate(this);
@@ -710,26 +715,35 @@ public class Effect implements StatOwner {
 				subEffect.applyEffect();
 			if (effected != null)
 				effected.getAi().onEffectApplied(this);
+			if (!addedToController)
+				broadcastHateOnApply();
 		} catch (Exception e) {
 			throw new RuntimeException("Error applying effect of skill " + getSkillId() + " from " + effector + " to " + effected, e);
 		}
 	}
 
+	private void broadcastHateOnApply() {
+		// When the first effect delays the hit, CreatureController.onAttack broadcasts the entire skill's hate at impact.
+		if (!(effectInPos(1) instanceof DelayedSpellAttackInstantEffect))
+			broadcastHate();
+	}
+
 	public void broadcastHate() {
-		if (effectHate != 0 && tauntHate >= 0) { // don't add hate if taunt hate is < 0!
-			Creature effected = getEffected();
+		Creature effected = getEffected();
+		if (effected == null || effectHate == 0 || tauntHate < 0) // don't add hate if taunt hate is < 0!
+			return;
+		if (skillTemplate.getHostileType() == HostileType.INDIRECT) {
+			effected.getKnownList().forEachObject(visibleObject -> {
+				if (visibleObject instanceof Creature creature) {
+					AggroList al = creature.getAggroList();
+					if (al.isHating(effector) || al.isHating(effected))
+						al.addHate(effector, effectHate);
+				}
+			});
+		} else {
 			effected.getAggroList().addHate(effector, effectHate);
-			if (skillTemplate.getHostileType() == HostileType.INDIRECT) {
-				effected.getKnownList().forEachObject(visibleObject -> {
-					if (visibleObject instanceof Creature) {
-						AggroList al = ((Creature) visibleObject).getAggroList();
-						if (al.isHating(effector) || al.isHating(effected))
-							al.addHate(effector, effectHate);
-					}
-				});
-			}
-			effectHate = 0; // set to 0 to avoid external second broadcast
 		}
+		effectHate = 0; // set to 0 to avoid external second broadcast
 	}
 
 	private boolean shouldApplyFurtherEffects(Creature effected) {
@@ -773,9 +787,12 @@ public class Effect implements StatOwner {
 				for (EffectTemplate template : successEffects.values())
 					template.startEffect(this);
 				addCancelOnDmgObserver();
+				// a slow can come with another effect of the skill than the abnormal state, so the speed is only looked at once all of them started
+				if (abnormals != 0 && effected instanceof Player player)
+					player.getFlyController().stopGlidingIfTooSlow();
 			}
 
-			broadcastHate();
+			broadcastHateOnApply();
 
 			if (duration == 0)
 				return;
@@ -1233,6 +1250,10 @@ public class Effect implements StatOwner {
 
 	public final void setEffectResult(EffectResult effectResult) {
 		this.effectResult = effectResult;
+	}
+
+	public boolean hasEnded() {
+		return hasEnded.get();
 	}
 
 	public boolean isEndedByTime() {

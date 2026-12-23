@@ -13,10 +13,6 @@ public class SM_STATUPDATE_HP extends AionServerPacket {
 	private int currentHp;
 	private int maxHp;
 
-	/**
-	 * @param currentHp
-	 * @param maxHp
-	 */
 	public SM_STATUPDATE_HP(int currentHp, int maxHp) {
 		this.currentHp = currentHp;
 		this.maxHp = maxHp;
