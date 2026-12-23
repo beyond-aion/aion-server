@@ -82,7 +82,7 @@
 		</spawn>
 		<!-- Special Lab Sniper -->
 		<spawn npc_id="212190">
-			<spot x="334.12" y="183.12" z="141.63165" h="120"/>
+			<spot x="334.12" y="183.12" z="141.8716" h="120"/>
 		</spawn>
 		<!-- RM-108c -->
 		<spawn npc_id="212191">

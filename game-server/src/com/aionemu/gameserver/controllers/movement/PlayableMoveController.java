@@ -2,7 +2,6 @@ package com.aionemu.gameserver.controllers.movement;
 
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
 import com.aionemu.gameserver.taskmanager.tasks.PlayerMoveTaskManager;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -205,7 +204,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 	 *         from the current position towards the destination.
 	 */
 	private MovementModifierDirection calculateMovementDirection() {
-		if (PositionUtil.getDistance(owner.getX(), owner.getY(), targetDestX, targetDestY) < MOVE_CHECK_OFFSET)
+		if (PositionUtil.isInRange(owner.getX(), owner.getY(), targetDestX, targetDestY, MOVE_CHECK_OFFSET))
 			return MovementModifierDirection.NONE;
 		return calculateDirection(PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), targetDestX, targetDestY), heading);
 	}

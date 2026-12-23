@@ -113,11 +113,11 @@
 		<routestep x="578.99" y="180.9" z="1683.7333" />
 	</walker_template>
 	<walker_template route_id="301390000_NPCPathFunction_Npc_Path05" loop_type="NONE">
-		<routestep x="635.40" y="901.95" z="1601.77" />
-		<routestep x="635.50" y="898.19" z="1601.73" />
-		<routestep x="635.62" y="892.27" z="1601.82" />
-		<routestep x="638.99" y="892.21" z="1601.99" />
-		<routestep x="639.04" y="890.16" z="1602.03" />
+		<routestep x="635.40" y="901.95" z="1600.4875" />
+		<routestep x="635.50" y="898.19" z="1600.4617" />
+		<routestep x="635.62" y="892.27" z="1600.5298" />
+		<routestep x="638.99" y="892.21" z="1600.5276" />
+		<routestep x="639.04" y="890.16" z="1600.6084" />
 	</walker_template>
 	<walker_template route_id="301390000_NPCPathFunction_Npc_Path06" loop_type="NONE">
 		<routestep x="635.74" y="886.85" z="1600.72" />
@@ -127,38 +127,38 @@
 	</walker_template>
 	<walker_template route_id="301390000_NPCPathFunction_Npc_Path07" loop_type="NONE">
 		<routestep x="637.75" y="847.98" z="1599.94" />
-		<routestep x="637.55" y="851.00" z="1599.89" />
-		<routestep x="637.80" y="857.37" z="1600.30" />
+		<routestep x="637.55" y="851.00" z="1600.0847" />
+		<routestep x="637.80" y="857.37" z="1600.5127" />
 		<routestep x="637.70" y="865.23" z="1600.78" />
 		<routestep x="637.52" y="873.38" z="1600.91" />
-		<routestep x="636.88" y="879.26" z="1600.67" />
+		<routestep x="636.88" y="879.26" z="1600.8276" />
 	</walker_template>
 	<walker_template route_id="301390000_NPCPathFunction_Npc_Path08" loop_type="NONE">
 		<routestep x="637.47" y="847.81" z="1599.94" />
-		<routestep x="639.28" y="850.50" z="1599.89" />
-		<routestep x="639.55" y="857.50" z="1600.30" />
+		<routestep x="639.28" y="850.50" z="1600.1074" />
+		<routestep x="639.55" y="857.50" z="1600.5127" />
 		<routestep x="639.39" y="863.75" z="1600.78" />
 		<routestep x="639.33" y="870.87" z="1600.91" />
-		<routestep x="638.99" y="876.28" z="1600.67" />
-		<routestep x="638.09" y="880.92" z="1600.70" />
+		<routestep x="638.99" y="876.28" z="1600.8745" />
+		<routestep x="638.09" y="880.92" z="1600.8069" />
 	</walker_template>
 	<walker_template route_id="301390000_NPCPathFunction_Npc_Path09" loop_type="NONE">
 		<routestep x="637.52" y="847.71" z="1599.94" />
-		<routestep x="640.46" y="850.16" z="1599.89" />
-		<routestep x="640.98" y="856.57" z="1600.30" />
+		<routestep x="640.46" y="850.16" z="1600.1228" />
+		<routestep x="640.98" y="856.57" z="1600.4749" />
 		<routestep x="641.21" y="863.78" z="1600.78" />
 		<routestep x="641.67" y="871.52" z="1600.91" />
-		<routestep x="641.47" y="878.53" z="1600.67" />
+		<routestep x="641.47" y="878.53" z="1600.8481" />
 		<routestep x="640.64" y="882.77" z="1600.81" />
 		<routestep x="638.17" y="885.40" z="1600.70" />
 	</walker_template>
 	<walker_template route_id="301390000_NPCPathFunction_Npc_Path10" loop_type="NONE">
 		<routestep x="637.70" y="847.75" z="1599.94" />
-		<routestep x="641.30" y="850.14" z="1599.89" />
-		<routestep x="642.47" y="856.31" z="1600.30" />
+		<routestep x="641.30" y="850.14" z="1600.1448" />
+		<routestep x="642.47" y="856.31" z="1600.4614" />
 		<routestep x="643.24" y="864.27" z="1600.78" />
 		<routestep x="643.94" y="871.63" z="1600.91" />
-		<routestep x="643.47" y="881.95" z="1600.67" />
+		<routestep x="643.47" y="881.95" z="1600.8042" />
 		<routestep x="641.48" y="887.08" z="1600.81" />
 		<routestep x="637.21" y="888.23" z="1600.70" />
 	</walker_template>
@@ -168,7 +168,7 @@
 		<routestep x="635.37" y="855.47" z="1600.30" />
 		<routestep x="635.75" y="863.96" z="1600.78" />
 		<routestep x="635.09" y="871.76" z="1600.91" />
-		<routestep x="634.42" y="879.28" z="1600.67" />
+		<routestep x="634.42" y="879.28" z="1600.822" />
 	</walker_template>
 	<walker_template route_id="301390000_NPCPathFunction_Npc_Path14" loop_type="NONE">
 		<routestep x="633.91" y="847.10" z="1599.87" />
@@ -176,7 +176,7 @@
 		<routestep x="633.84" y="855.69" z="1600.30" />
 		<routestep x="633.99" y="863.98" z="1600.78" />
 		<routestep x="633.24" y="870.72" z="1600.91" />
-		<routestep x="632.15" y="875.75" z="1600.67" />
+		<routestep x="632.15" y="875.75" z="1600.8623" />
 		<routestep x="631.47" y="879.40" z="1600.81" />
 		<routestep x="633.18" y="880.96" z="1600.70" />
 	</walker_template>
@@ -186,7 +186,7 @@
 		<routestep x="632.63" y="855.66" z="1600.30" />
 		<routestep x="631.34" y="864.03" z="1600.78" />
 		<routestep x="630.65" y="871.12" z="1600.91" />
-		<routestep x="629.93" y="876.76" z="1600.67" />
+		<routestep x="629.93" y="876.76" z="1600.8464" />
 		<routestep x="629.57" y="881.04" z="1600.81" />
 		<routestep x="632.19" y="885.03" z="1600.70" />
 	</walker_template>
@@ -197,7 +197,7 @@
 		<routestep x="629.41" y="863.88" z="1600.78" />
 		<routestep x="627.93" y="871.66" z="1600.91" />
 		<routestep x="627.77" y="880.43" z="1600.67" />
-		<routestep x="628.59" y="884.47" z="1600.81" />
+		<routestep x="628.59" y="884.47" z="1600.6404" />
 		<routestep x="632.27" y="887.46" z="1600.70" />
 	</walker_template>
 	<walker_template route_id="301390000_NPCPath2nd_Monster_Path01">
@@ -492,7 +492,7 @@
 	<walker_template route_id="301390000_Wave_Commander_Left" loop_type="NONE">
 		<routestep x="633.09" y="819.41" z="1599.42" />
 		<routestep x="633.12" y="840.52" z="1600.11" />
-		<routestep x="632.34" y="848.08" z="1599.99" />
+		<routestep x="632.34" y="848.08" z="1599.8296" />
 		<routestep x="632.15" y="865.65" z="1600.85" />
 		<routestep x="633.00" y="876.87" z="1600.85" />
 	</walker_template>
@@ -524,7 +524,7 @@
 		<routestep x="607.11" y="851.41" z="1602.99" />
 		<routestep x="613.88" y="858.98" z="1600.53" />
 		<routestep x="622.16" y="868.65" z="1600.70" />
-		<routestep x="634.42" y="879.28" z="1600.67" />
+		<routestep x="634.42" y="879.28" z="1600.822" />
 	</walker_template>
 	<walker_template route_id="301390000_Wave_Top_Central_01" loop_type="NONE">
 		<routestep x="608.80" y="874.78" z="1599.79" />
@@ -576,7 +576,7 @@
 		<routestep x="643.81" y="885.75" z="1600.75" />
 	</walker_template>
 	<walker_template route_id="301390000_Wave_Bottom_Right_02" loop_type="NONE">
-		<routestep x="669.01" y="913.63" z="1608.89" />
+		<routestep x="669.01" y="913.63" z="1609.1133" />
 		<routestep x="652.27" y="898.42" z="1600.77" />
 		<routestep x="641.06" y="889.55" z="1600.63" />
 	</walker_template>

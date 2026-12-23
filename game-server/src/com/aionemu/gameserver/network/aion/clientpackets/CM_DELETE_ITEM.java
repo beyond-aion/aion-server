@@ -24,6 +24,7 @@ public class CM_DELETE_ITEM extends AionClientPacket {
 	protected void runImpl() {
 
 		Player player = getConnection().getActivePlayer();
+		player.getHotspot().cancel();
 		Storage inventory = player.getInventory();
 		Item item = inventory.getItemByObjId(itemObjectId);
 

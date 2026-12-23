@@ -97,6 +97,9 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute
 	private boolean floatcorpse;
 
+	@XmlAttribute(name = "rotation")
+	private NpcRotation rotation = NpcRotation.ALWAYS;
+
 	@XmlElement(name = "bound_radius")
 	private BoundRadius boundRadius;
 
@@ -306,6 +309,10 @@ public class NpcTemplate extends CreatureTemplate {
 
 	public boolean isFloatCorpse() {
 		return floatcorpse;
+	}
+
+	public NpcRotation getRotation() {
+		return rotation;
 	}
 
 	public GroupDropType getGroupDrop() {

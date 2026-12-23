@@ -3,7 +3,7 @@
 	<spawn_map map_id="210060000">
 		<!-- Vortex -->
 		<spawn npc_id="831144" handler="RIFT">
-			<spot x="954.8070" y="2430.6829" z="109.3725" h="75" anchor="MARCHUTAN_AS"/>
+			<spot x="954.8070" y="2430.6829" z="107.0108" h="75" anchor="MARCHUTAN_AS"/>
 		</spawn>
 		<vortex_spawn id="0">
 			<state_type state="INVASION">

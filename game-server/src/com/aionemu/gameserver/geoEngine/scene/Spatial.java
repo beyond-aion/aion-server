@@ -73,11 +73,6 @@ public abstract sealed class Spatial implements Collidable, Cloneable permits No
 	}
 
 	/**
-	 * Spatial's bounding volume relative to the world.
-	 */
-	protected BoundingVolume worldBound;
-
-	/**
 	 * This spatial's name.
 	 */
 	protected String name;
@@ -222,15 +217,6 @@ public abstract sealed class Spatial implements Collidable, Cloneable permits No
 			return false;
 
 		return true;
-	}
-
-	/**
-	 * <code>getWorldBound</code> retrieves the world bound at this node level.
-	 * 
-	 * @return the world bound at this level.
-	 */
-	public BoundingVolume getWorldBound() {
-		return worldBound;
 	}
 
 	/**

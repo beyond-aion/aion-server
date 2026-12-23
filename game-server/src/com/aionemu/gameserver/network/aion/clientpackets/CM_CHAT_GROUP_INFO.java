@@ -13,20 +13,20 @@ import com.aionemu.gameserver.world.World;
 public class CM_CHAT_GROUP_INFO extends AionClientPacket {
 
 	private String playerName;
-	@SuppressWarnings("unused")
-	private int unk;
 
 	@Override
 	protected void readImpl() {
 		playerName = readS();
-		unk = readD();
+		readD(); // groupId (always 0 in 4.8)
 	}
 
 	@Override
 	protected void runImpl() {
-		Player target = World.getInstance().getPlayer(ChatUtil.getRealCharName(playerName));
+		String realName = ChatUtil.getRealCharName(playerName);
+		Player target = World.getInstance().getPlayer(realName);
 		if (target == null) {
-			sendPacket(SM_SYSTEM_MESSAGE.STR_NO_SUCH_USER(playerName));
+			// send a message for clear feedback (retail sends SM_CHAT_WINDOW form 4 (classId 17, level 0) here, which opens an empty group info window)
+			sendPacket(SM_SYSTEM_MESSAGE.STR_NO_SUCH_USER(realName));
 			return;
 		}
 		sendPacket(new SM_CHAT_WINDOW(target, true));

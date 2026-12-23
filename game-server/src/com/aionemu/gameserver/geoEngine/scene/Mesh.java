@@ -37,9 +37,9 @@ import java.nio.FloatBuffer;
 
 import com.aionemu.gameserver.geoEngine.bounding.BoundingBox;
 import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
-import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.bih.BIHTree;
+import com.aionemu.gameserver.geoEngine.math.Ray;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.mesh.IndexArray;
 
@@ -50,7 +50,7 @@ public class Mesh {
 	 */
 	private BoundingVolume meshBound = new BoundingBox();
 
-	private BIHTree collisionTree = null;
+	private volatile BIHTree collisionTree = null;
 
 	private float[] vertices;
 	private IndexArray indices;
@@ -66,7 +66,7 @@ public class Mesh {
 	}
 
 	public int getVertexCount() {
-		return vertices.length;
+		return vertices.length / 3;
 	}
 
 	public void getTriangle(int index, Vector3f v1, Vector3f v2, Vector3f v3) {
@@ -89,7 +89,7 @@ public class Mesh {
 		indices.swap(i1, i2);
 	}
 
-	public void createCollisionData() {
+	public synchronized void createCollisionData() {
 		if (collisionTree != null || getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
 			return;
 		BIHTree tree = new BIHTree(this);
@@ -97,13 +97,15 @@ public class Mesh {
 		collisionTree = tree;
 	}
 
-	public int collideWith(Collidable other, Geometry geometry, CollisionResults results) {
-		if (collisionTree == null) {
+	public int collideWith(Ray ray, Geometry geometry, float sceneMin, float sceneMax, CollisionResults results) {
+		BIHTree tree = collisionTree;
+		if (tree == null) {
 			if (getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
-				return BIHTree.collideLeaf(this, other, geometry, results);
+				return BIHTree.collideLeaf(this, ray, geometry, results);
 			createCollisionData();
+			tree = collisionTree;
 		}
-		return collisionTree.collideWith(other, geometry, results);
+		return tree.collideWith(ray, geometry, sceneMin, sceneMax, results);
 	}
 
 	public void setVertices(FloatBuffer vertices) {

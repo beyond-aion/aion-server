@@ -15,6 +15,7 @@ import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TribeClass;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.items.NpcEquippedGear;
 import com.aionemu.gameserver.model.skill.NpcSkillEntry;
 import com.aionemu.gameserver.model.skill.NpcSkillList;
@@ -52,6 +53,7 @@ public class Npc extends Creature {
 	private CreatureType overriddenType = null;
 	private NpcEquippedGear overriddenEquipment;
 	private SummonOwner summonOwner = null;
+	private int waypointMotion;
 
 	public Npc(NpcController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate) {
 		Objects.requireNonNull(objectTemplate);
@@ -407,5 +409,27 @@ public class Npc extends Creature {
 
 	public SummonOwner getSummonOwner() {
 		return summonOwner;
+	}
+
+	public boolean canRotate() {
+		if (hasStatic()) // static map objects never rotate visually on the client
+			return false;
+		return switch (getObjectTemplate().getRotation()) {
+			case ALWAYS -> true;
+			case COMBAT_ONLY -> isInState(CreatureState.WEAPON_EQUIPPED);
+			case NEVER -> false;
+		};
+	}
+
+	public boolean canBroadcastTargetChange() {
+		return getObjectTemplate().getRotation() != NpcRotation.COMBAT_ONLY || isInState(CreatureState.WEAPON_EQUIPPED);
+	}
+
+	public int getWaypointMotion() {
+		return waypointMotion;
+	}
+
+	public void setWaypointMotion(int waypointMotion) {
+		this.waypointMotion = waypointMotion;
 	}
 }

@@ -2,7 +2,6 @@ package com.aionemu.gameserver.geoEngine.scene;
 
 import java.util.BitSet;
 
-import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 
 public abstract class ToggleableNode extends DespawnableNode {
@@ -22,9 +21,7 @@ public abstract class ToggleableNode extends DespawnableNode {
 	}
 
 	@Override
-	public int collideWith(Collidable other, CollisionResults results) {
-		if (!isActive(results.getInstanceId()))
-			return 0;
-		return super.collideWith(other, results);
+	protected boolean canCollide(CollisionResults results) {
+		return isActive(results.getInstanceId());
 	}
 }

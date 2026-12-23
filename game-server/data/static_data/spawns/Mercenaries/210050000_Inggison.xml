@@ -144,7 +144,7 @@
 				<mercenary_zone zone="3">
 					<!-- Legion Aetheric Cannon -->
 					<spawn npc_id="832085">
-						<spot x="859.6723" y="1649.7955" z="339.5091" h="83"/>
+						<spot x="859.6723" y="1649.7955" z="341.6631" h="83"/>
 					</spawn>
 				</mercenary_zone>
 				<mercenary_zone zone="4">
@@ -194,7 +194,7 @@
 				<mercenary_zone zone="3">
 					<!-- Legion Aetheric Cannon -->
 					<spawn npc_id="832077">
-						<spot x="859.6723" y="1649.7955" z="339.5091" h="83"/>
+						<spot x="859.6723" y="1649.7955" z="341.6631" h="83"/>
 					</spawn>
 				</mercenary_zone>
 				<mercenary_zone zone="4">

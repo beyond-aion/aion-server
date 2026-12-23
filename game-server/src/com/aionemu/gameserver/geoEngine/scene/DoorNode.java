@@ -1,6 +1,5 @@
 package com.aionemu.gameserver.geoEngine.scene;
 
-import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 
 public final class DoorNode extends ToggleableNode {
@@ -22,10 +21,10 @@ public final class DoorNode extends ToggleableNode {
 	}
 
 	@Override
-	public int collideWith(Collidable other, CollisionResults results) {
+	protected boolean canCollide(CollisionResults results) {
 		if (results.getIgnoreProperties() != null && staticId > 0 && results.getIgnoreProperties().getStaticId() == staticId)
-			return 0;
-		return super.collideWith(other, results);
+			return false;
+		return super.canCollide(results);
 	}
 
 	@Override

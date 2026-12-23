@@ -24,6 +24,7 @@ public class IgnoreProperties {
 				return ASMODIANS;
 			if (race == Race.DRAKAN)
 				return BALAUR;
+			return null;
 		}
 		return new IgnoreProperties(race, staticId);
 

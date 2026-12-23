@@ -110,9 +110,6 @@ public class GeoService implements GameEngine {
 	 * @return True if object has unobstructed view on its target.
 	 */
 	public boolean canSee(VisibleObject object, VisibleObject target) {
-		if (!GeoDataConfig.CANSEE_ENABLE)
-			return true;
-
 		float objectSeeCheckZ = object.getZ() + getSeeCheckOffset(object);
 		float targetSeeCheckZ = target.getZ() + getSeeCheckOffset(target);
 		float x = object.getX();
@@ -130,7 +127,7 @@ public class GeoService implements GameEngine {
 			targetY += (float) (Math.sin(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
 		}
 		Race race = null;
-		int staticId = -1;
+		int staticId = 0;
 		if (target.getSpawn() != null) {
 			staticId = target.getSpawn().getStaticId();
 		}
@@ -175,16 +172,26 @@ public class GeoService implements GameEngine {
 		double rad = Math.toRadians(directionAngle);
 		float x1 = (float) (Math.cos(rad) * maxDistance);
 		float y1 = (float) (Math.sin(rad) * maxDistance);
-		Vector3f startPos;
+		Vector3f startPos = creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		return findMovementCollision(creature, startPos, startPos.getX() + x1, startPos.getY() + y1, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
+	}
+
+	/**
+	 * Terrain agnostic check toward the given target XY.
+	 *
+	 * @see #findMovementCollision(Creature, float, float)
+	 */
+	public Vector3f findMovementCollision(Creature creature, float targetX, float targetY, byte intentions, IgnoreProperties ignoreProperties) {
+		Vector3f startPos = creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		return findMovementCollision(creature, startPos, targetX, targetY, intentions, ignoreProperties);
+	}
+
+	private Vector3f findMovementCollision(Creature creature, Vector3f startPos, float targetX, float targetY, byte intentions, IgnoreProperties ignoreProperties) {
 		GeoMap map = geoMaps.get(creature.getWorldId());
-		if (creature instanceof Player player) {
-			startPos = calculateCurrentGeoPosition(player);
-			if (creature.isFlying())
-				return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), startPos.getX() + x1, startPos.getY() + y1,
-					startPos.getZ(), false, creature.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
-		} else
-			startPos = new Vector3f(creature.getX(), creature.getY(), creature.getZ());
-		return map.findMovementCollision(startPos, startPos.getX() + x1, startPos.getY() + y1, creature.getInstanceId());
+		if (creature.isFlying() || creature instanceof Npc npc && npc.getSpawn() != null && npc.getSpawn().isAerialSpawn())
+			return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), targetX, targetY, startPos.getZ(), false,
+				creature.getInstanceId(), intentions, ignoreProperties);
+		return map.findMovementCollision(startPos, targetX, targetY, creature.getInstanceId(), intentions, ignoreProperties);
 	}
 
 	/**
@@ -205,14 +212,14 @@ public class GeoService implements GameEngine {
 			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
 	}
 
-	private Vector3f calculateCurrentGeoPosition(Player player) {
+	public Vector3f calculateCurrentGeoPosition(Player player) {
 		WorldPosition approximatePos = player.getPosition();
 		WorldPosition lastPos = player.getMoveController().getLastPositionFromClient();
 		if (lastPos == null)
 			return new Vector3f(approximatePos.getX(), approximatePos.getY(), approximatePos.getZ());
 		// client sends CM_MOVE in intervals when moving straight, so we search for possible collisions between lastPos and the server side position
 		return geoMaps.get(approximatePos.getMapId()).getClosestCollision(lastPos.getX(), lastPos.getY(), lastPos.getZ(), approximatePos.getX(),
-			approximatePos.getY(), approximatePos.getZ(), true, approximatePos.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(),
+			approximatePos.getY(), approximatePos.getZ(), !player.isFlying(), approximatePos.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(),
 			IgnoreProperties.ANY_RACE);
 	}
 
