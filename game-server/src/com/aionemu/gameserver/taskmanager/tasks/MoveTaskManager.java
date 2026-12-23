@@ -38,9 +38,8 @@ public class MoveTaskManager extends AbstractPeriodicTaskManager {
 	@Override
 	public void run() {
 		movingCreatures.parallelStream().forEach(creature -> {
-			if (!creature.isSpawned()) { // can despawn concurrently, while this thread is already running
-				if (removeCreature(creature)) // should have been removed via onDespawn (MoveController#abortMove())
-					LoggerFactory.getLogger(MoveTaskManager.class).warn("{} was still in moving creatures list but already despawned", creature);
+			if (!creature.isSpawned()) { // onDespawn aborts the move before the spawned flag is cleared, so a concurrent move start can re-add it
+				removeCreature(creature);
 				return;
 			}
 			creature.getMoveController().moveToDestination();
