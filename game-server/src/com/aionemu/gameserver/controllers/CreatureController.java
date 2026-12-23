@@ -257,7 +257,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			if (criticalProcEffect != null) {
 				criticalProcEffect.applyEffect();
 			}
-			if ((effect == null || effect.tryActivateGodstone()) && status != AttackStatus.DODGE && status != AttackStatus.RESIST)
+			if ((effect == null || effect.getEffector() == player && effect.tryActivateGodstone()) && status != AttackStatus.DODGE && status != AttackStatus.RESIST)
 				calculateGodStoneEffects(player);
 		}
 		if (effect != null && type == TYPE.DELAYDAMAGE)
