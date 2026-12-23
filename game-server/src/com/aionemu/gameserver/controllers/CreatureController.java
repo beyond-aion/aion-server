@@ -356,7 +356,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 
 		getOwner().getGameStats().increaseAttackCounter();
 		if (target instanceof Player player) // whatever the outcome
-			player.getHotspot().blockUse();
+			player.getHotspot().blockUseForTenSeconds();
 		if (addAttackObservers) {
 			getOwner().getObserveController().notifyAttackObservers(target, 0);
 		}

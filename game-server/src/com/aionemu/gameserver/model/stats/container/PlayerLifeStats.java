@@ -62,16 +62,15 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	}
 
 	/**
-	 * Ends the spawn protection and whatever the player was busy with when HP or MP were lost to damage, no matter where it came from. Setting them
-	 * directly (login, max stat changes, revive) and skill costs don't count. Damage other than drowning or a fall also blocks map teleports for a
-	 * while.
+	 * Ends spawn protection and cancels active player actions on HP/MP loss from any damage source (excludes skill costs). Damage other than drowning
+	 * or a fall also temporarily blocks bind point teleports.
 	 */
 	private void interruptOnDamage(TYPE type) {
 		if (type == TYPE.HP || type == TYPE.HEAL_MP || type == TYPE.USED_HP || type == TYPE.USED_MP)
 			return;
 		owner.getController().interruptActionsExceptSkill();
 		if (type != TYPE.DROWNING && type != TYPE.FALL_DAMAGE)
-			owner.getHotspot().blockUse();
+			owner.getHotspot().blockUseForTenSeconds();
 	}
 
 	private void sendGroupPacketUpdate() {

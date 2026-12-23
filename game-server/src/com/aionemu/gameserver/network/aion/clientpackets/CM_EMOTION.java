@@ -235,7 +235,7 @@ public class CM_EMOTION extends AionClientPacket {
 	}
 
 	/**
-	 * @return True if the action ends casts, item uses, gathering, crafting and the map teleport cast. Emotes and standing up from a chair don't.
+	 * @return True if the action ends casts, item uses, gathering, crafting, and bind point teleport casts. Emotes and standing up from a chair don't.
 	 *         FLY, LAND, WALK, POWERSHARD_ON, START_SPRINT, and END_SPRINT end them in their own case, once the action is allowed.
 	 */
 	private static boolean cancelsActions(EmotionType type) {

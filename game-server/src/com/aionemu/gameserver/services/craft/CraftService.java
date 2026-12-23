@@ -142,7 +142,7 @@ public class CraftService {
 			craftingTask.setInterval(Math.max(interval, intervalCap));
 		}
 		player.blockQuitting();
-		player.getHotspot().blockUse();
+		player.getHotspot().blockUseForTenSeconds();
 		craftingTask.start();
 	}
 

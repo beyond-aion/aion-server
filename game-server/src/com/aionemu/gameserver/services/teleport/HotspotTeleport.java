@@ -125,18 +125,10 @@ public final class HotspotTeleport {
 		onComplete.run();
 	}
 
-	/**
-	 * Blocks map teleports for 10 seconds: after an attack or hostile skill of the player, any attack or hostile skill on him, a hit that cost HP
-	 * or MP, and the start of a craft. A block that starts during the cast fails it on completion, but the cast bar stays up until the timer
-	 * expires.
-	 */
-	public synchronized void blockUse() {
+	public synchronized void blockUseForTenSeconds() {
 		busyUntil = System.currentTimeMillis() + BUSY_MILLIS;
 	}
 
-	/**
-	 * Lifts the block after the player was moved somewhere else or revived.
-	 */
 	public synchronized void clearBlock() {
 		busyUntil = 0;
 	}

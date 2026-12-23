@@ -648,7 +648,7 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Ends whatever the player is busy with before an action of his own: the skill cast, item use, gathering or crafting and the map teleport cast.
+	 * Cancels any active player action: skill cast, item use, gathering, crafting, and bind point teleport cast.
 	 */
 	public void cancelAllActions() {
 		cancelCurrentSkill(null);
@@ -656,8 +656,7 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Ends the item use, gathering or crafting and the map teleport cast after the player's target changed, unless the server lets them survive a
-	 * target change. Skill casts keep running.
+	 * Ends the item use, gathering or crafting and bind point teleport casts when the player's target changes, unless disabled via config.
 	 */
 	public void cancelActionsOnTargetChange() {
 		if (!CustomConfig.CANCEL_ITEM_USE_ON_TARGET_CHANGE)
@@ -898,7 +897,7 @@ public class PlayerController extends CreatureController<Player> {
 
 	/**
 	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates. An attack also blocks
-	 * map teleports for a while.
+	 * bind point teleports temporarily.
 	 *
 	 * @param attacking
 	 *          True, if the player attacked someone, false if he was attacked
@@ -906,7 +905,7 @@ public class PlayerController extends CreatureController<Player> {
 	public void enterCombat(boolean attacking) {
 		if (attacking) {
 			lastAttackMillis = System.currentTimeMillis();
-			getOwner().getHotspot().blockUse();
+			getOwner().getHotspot().blockUseForTenSeconds();
 		} else {
 			lastAttackedMillis = System.currentTimeMillis();
 		}
