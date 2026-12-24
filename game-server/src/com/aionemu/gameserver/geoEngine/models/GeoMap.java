@@ -16,7 +16,6 @@ import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.geoEngine.scene.*;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.utils.PositionUtil;
-import com.aionemu.gameserver.world.RegionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
 
 /**
@@ -30,7 +29,7 @@ public class GeoMap extends Node {
 	private static final float MAX_GRAZING_BACKOFF_MULTIPLIER = 2f; // keep COLLISION_BOUND_OFFSET * this <= COLLISION_CHECK_Z_OFFSET (1 step)
 	private static final float MIN_MOVEMENT_EPSILON = 0.05f;
 	private static final float STEP_OVERLAP_EPSILON = 0.005f;
-	private static final int NODE_CHUNK_SIZE = 256;
+	private static final int MATERIAL_CHUNK_SIZE = 256;
 	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
 	public static final int NO_BREATHING_MATERIAL_ID = 10;
 	private static final float MATERIAL_SURFACE_Z_TOLERANCE = 2;
@@ -41,7 +40,8 @@ public class GeoMap extends Node {
 	private static final float MIN_PASS_BY_DISTANCE = 0.0316f;
 
 	private Terrain terrain;
-	private Map<Integer, List<Spatial>> pendingChunks;
+	private List<Spatial> pendingChildren;
+	private ObjectGrid objectGrid;
 
 	private final Map<Integer, PlaceableNode> despawnables = new HashMap<>();
 	private final Map<Integer, List<TownObjectNode>> despawnableTownObjects = new HashMap<>();
@@ -73,54 +73,26 @@ public class GeoMap extends Node {
 			}
 			default -> {}
 		}
-		if (pendingChunks == null)
-			pendingChunks = new HashMap<>();
-		float cx, cy;
-		if (child instanceof Geometry g) {
-			cx = g.getWorldCenterX();
-			cy = g.getWorldCenterY();
-		} else {
-			var wb = ((Node) child).getWorldBound();
-			cx = wb.getCenterX();
-			cy = wb.getCenterY();
-		}
-		int chunkId = RegionUtil.get2DRegionId(NODE_CHUNK_SIZE, cx, cy);
-		pendingChunks.computeIfAbsent(chunkId, _ -> new ArrayList<>()).add(child);
-		return 0;
+		if (pendingChildren == null)
+			pendingChildren = new ArrayList<>();
+		pendingChildren.add(child);
+		return children.length;
 	}
 
 	@Override
 	public void updateModelBound() {
-		if (pendingChunks != null) {
-			List<Spatial> newChunks = new ArrayList<>();
-			BoundingBox scratch = null;
-			for (var entry : pendingChunks.entrySet()) {
-				ChunkNode chunk = findChunk(entry.getKey());
-				boolean rebuildFlatBounds = chunk != null && chunk.childBounds != null;
-				if (chunk == null) {
-					chunk = new ChunkNode(entry.getKey());
-					newChunks.add(chunk);
-				}
-				chunk.attachChildren(entry.getValue());
-				chunk.mergeChildBounds();
-				if (rebuildFlatBounds) {
-					if (scratch == null)
-						scratch = new BoundingBox();
-					chunk.buildFlatBounds(scratch);
-				}
-			}
-			attachChildren(newChunks);
-			pendingChunks = null;
-		}
-		mergeChildBounds();
+		if (pendingChildren == null)
+			return;
+		attachChildren(pendingChildren);
+		pendingChildren = null;
+		objectGrid = new ObjectGrid(children);
 	}
 
-	private ChunkNode findChunk(int chunkId) {
-		for (Spatial child : children) {
-			if (child instanceof ChunkNode chunk && chunk.chunkId == chunkId)
-				return chunk;
-		}
-		return null;
+	@Override
+	public int collideWith(Collidable other, CollisionResults results) {
+		if (objectGrid == null)
+			return 0;
+		return other instanceof Ray ray ? objectGrid.collideWith(ray, results) : super.collideWith(other, results);
 	}
 
 	public boolean hasTerrain() {
@@ -136,14 +108,7 @@ public class GeoMap extends Node {
 	}
 
 	public int getEntityCount() {
-		int count = 0;
-		for (Spatial child : children)
-			count += ((Node) child).getQuantity();
-		if (pendingChunks != null) {
-			for (List<Spatial> chunkChildren : pendingChunks.values())
-				count += chunkChildren.size();
-		}
-		return count;
+		return children.length + (pendingChildren == null ? 0 : pendingChildren.size());
 	}
 
 	/**
@@ -388,14 +353,10 @@ public class GeoMap extends Node {
 					materialBoundsByChunk.computeIfAbsent(toChunkId(chunkX, chunkY), _ -> new ArrayList<>()).add(bounds);
 			}
 		});
-		for (Spatial child : children) {
-			if (child instanceof ChunkNode chunk)
-				chunk.buildFlatBounds(scratch);
-		}
 	}
 
 	private static int toChunk(float coordinate) {
-		return (int) Math.floor(coordinate / NODE_CHUNK_SIZE);
+		return (int) Math.floor(coordinate / MATERIAL_CHUNK_SIZE);
 	}
 
 	private static int toChunkId(int chunkX, int chunkY) {
@@ -429,163 +390,6 @@ public class GeoMap extends Node {
 	 */
 	public boolean hasMaterial(IntPredicate materialFilter) {
 		return terrain != null && terrain.materialIds().anyMatch(materialFilter) || meshMaterialIds.stream().anyMatch(materialFilter);
-	}
-
-	private static final class ChunkNode extends Node {
-
-		private final int chunkId;
-		private float[] childBounds;
-		private byte[] childIntentions;
-
-		private ChunkNode(int chunkId) {
-			super("");
-			this.chunkId = chunkId;
-		}
-
-		@Override
-		public int attachChild(Spatial child) {
-			collisionIntentions = CollisionIntention.ALL.getId();
-			childBounds = null;
-			childIntentions = null;
-			return super.attachChild(child);
-		}
-
-		@Override
-		public void attachChildren(List<Spatial> newChildren) {
-			if (!newChildren.isEmpty()) {
-				collisionIntentions = CollisionIntention.ALL.getId();
-				childBounds = null;
-				childIntentions = null;
-			}
-			super.attachChildren(newChildren);
-		}
-
-		private void buildFlatBounds(BoundingBox scratch) {
-			int n = children.length;
-			if (n == 0) {
-				collisionIntentions = 0;
-				return;
-			}
-			float[] bounds = new float[n * 6];
-			byte[] intentions = new byte[n];
-			byte combinedIntentions = 0;
-			for (int i = 0, off = 0; i < n; i++, off += 6) {
-				Spatial child = children[i];
-				byte childIntention = child.getCollisionIntentions();
-				intentions[i] = childIntention;
-				combinedIntentions |= childIntention;
-				BoundingBox box = null;
-				if (child instanceof Geometry g) {
-					box = g.computeWorldBound(scratch);
-				} else if (child instanceof Node node && node.getWorldBound() instanceof BoundingBox nb) {
-					box = nb;
-				}
-				if (box != null) {
-					bounds[off] = box.getCenterX() - box.getXExtent();
-					bounds[off + 1] = box.getCenterY() - box.getYExtent();
-					bounds[off + 2] = box.getCenterZ() - box.getZExtent();
-					bounds[off + 3] = box.getCenterX() + box.getXExtent();
-					bounds[off + 4] = box.getCenterY() + box.getYExtent();
-					bounds[off + 5] = box.getCenterZ() + box.getZExtent();
-					if (child instanceof Node node && !(child instanceof DoorNode || child instanceof ShieldNode))
-						node.clearWorldBound();
-				} else {
-					bounds[off] = Float.NEGATIVE_INFINITY;
-					bounds[off + 1] = Float.NEGATIVE_INFINITY;
-					bounds[off + 2] = Float.NEGATIVE_INFINITY;
-					bounds[off + 3] = Float.POSITIVE_INFINITY;
-					bounds[off + 4] = Float.POSITIVE_INFINITY;
-					bounds[off + 5] = Float.POSITIVE_INFINITY;
-				}
-			}
-			collisionIntentions = combinedIntentions;
-			childBounds = bounds;
-			childIntentions = intentions;
-		}
-
-		@Override
-		public int collideWith(Collidable other, CollisionResults results) {
-			byte req = results.getIntentions();
-			if ((getCollisionIntentions() & req) == 0)
-				return 0;
-			if (!(other instanceof Ray ray))
-				return super.collideWith(other, results);
-			if (worldBound == null || !worldBound.intersects(ray))
-				return 0;
-			float[] bounds = childBounds;
-			if (bounds == null)
-				return collideWithNoBoundCheck(ray, results);
-			float limit = ray.getLimit();
-			if (!(limit >= 0f))
-				return 0;
-			float ox = ray.origin.x, oy = ray.origin.y, oz = ray.origin.z;
-			float dx = ray.direction.x, dy = ray.direction.y, dz = ray.direction.z;
-			float invDx = Math.abs(dx) < Float.MIN_NORMAL ? 0f : 1f / dx;
-			float invDy = Math.abs(dy) < Float.MIN_NORMAL ? 0f : 1f / dy;
-			float invDz = Math.abs(dz) < Float.MIN_NORMAL ? 0f : 1f / dz;
-			byte[] intentions = childIntentions;
-			Spatial[] kids = children;
-			boolean onlyFirst = results.isOnlyFirst();
-			int total = 0;
-			for (int i = 0, off = 0, n = kids.length; i < n; i++, off += 6) {
-				if ((intentions[i] & req) == 0)
-					continue;
-				float tMin = 0f, tMax = limit;
-				float b0 = bounds[off], b3 = bounds[off + 3];
-				if (invDx == 0f) {
-					if (!(ox >= b0 && ox <= b3))
-						continue;
-				} else {
-					float t1 = (invDx > 0f ? b0 - ox : b3 - ox) * invDx;
-					float t2 = (invDx > 0f ? b3 - ox : b0 - ox) * invDx;
-					if (!(t1 <= tMax && t2 >= tMin))
-						continue;
-					if (t1 > tMin)
-						tMin = t1;
-					if (t2 < tMax)
-						tMax = t2;
-				}
-				float b1 = bounds[off + 1], b4 = bounds[off + 4];
-				if (invDy == 0f) {
-					if (!(oy >= b1 && oy <= b4))
-						continue;
-				} else {
-					float t1 = (invDy > 0f ? b1 - oy : b4 - oy) * invDy;
-					float t2 = (invDy > 0f ? b4 - oy : b1 - oy) * invDy;
-					if (!(t1 <= tMax && t2 >= tMin))
-						continue;
-					if (t1 > tMin)
-						tMin = t1;
-					if (t2 < tMax)
-						tMax = t2;
-				}
-				float b2 = bounds[off + 2], b5 = bounds[off + 5];
-				if (invDz == 0f) {
-					if (!(oz >= b2 && oz <= b5))
-						continue;
-				} else {
-					float t1 = (invDz > 0f ? b2 - oz : b5 - oz) * invDz;
-					float t2 = (invDz > 0f ? b5 - oz : b2 - oz) * invDz;
-					if (!(t1 <= tMax && t2 >= tMin))
-						continue;
-					if (t1 > tMin)
-						tMin = t1;
-					if (t2 < tMax)
-						tMax = t2;
-				}
-				Spatial child = kids[i];
-				int hits = child instanceof Geometry g
-					? g.collideWithClipped(ray, tMin, tMax, results)
-					: ((Node) child).collideWithNoBoundCheck(ray, tMin, tMax, results);
-				if (hits > 0) {
-					total += hits;
-					if (onlyFirst)
-						return total;
-					limit = ray.limit;
-				}
-			}
-			return total;
-		}
 	}
 
 	private record PassByMaterial(Geometry geometry, BoundingBox bound) {}
