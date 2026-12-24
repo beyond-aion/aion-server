@@ -28,6 +28,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.BoundRadius;
+import com.aionemu.gameserver.model.templates.npc.AbyssNpcType;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -147,7 +148,10 @@ public class GeoService implements GameEngine {
 			if (t != null)
 				boundRadius = t.getBoundRadius();
 		}
-		return new GeoMap.Body(x, y, object.getZ(), Math.max(boundRadius.getUpper(), 2));
+		float height = boundRadius.getUpper();
+		if (object instanceof Npc npc && npc.getAbyssNpcType() == AbyssNpcType.DOOR)
+			height /= 2; // otherwise the top of fortress gates would be visible over walls
+		return new GeoMap.Body(x, y, object.getZ(), Math.max(height, 2));
 	}
 
 	public boolean canSee(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
