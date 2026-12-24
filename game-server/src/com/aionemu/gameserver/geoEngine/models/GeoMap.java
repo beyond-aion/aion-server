@@ -32,9 +32,11 @@ public class GeoMap extends Node {
 	private static final float STEP_OVERLAP_EPSILON = 0.005f;
 	private static final int NODE_CHUNK_SIZE = 256;
 	private static final Vector3f DOWN = new Vector3f(0, 0, -1);
+	private static final Vector3f UP = new Vector3f(0, 0, 1);
 	public static final int NO_BREATHING_MATERIAL_ID = 10;
 	private static final float MATERIAL_SURFACE_Z_TOLERANCE = 2;
-	private static final float MATERIAL_SURFACE_ABOVE_TOLERANCE = 0.1f;
+	private static final float SURFACE_ABOVE_TOLERANCE = 0.1f;
+	private static final float MAX_SURFACE_DISTANCE = 10000;
 	private static final float GROUND_STEP_UP_HEIGHT = 0.5f;
 	private static final float SURFACE_ABOVE_RANK = 10000;
 	private static final byte MATERIAL_SURFACE_INTENTIONS = (byte) (CollisionIntention.PHYSICAL.getId() | CollisionIntention.MATERIAL.getId());
@@ -169,6 +171,34 @@ public class GeoMap extends Node {
 	public Vector3f getSurfaceNormal(float x, float y, float zMax, float zMin, int instanceId) {
 		CollisionResult closestCollision = getDownwardCollision(x, y, zMax, zMin, instanceId, false, true);
 		return closestCollision == null ? null : closestCollision.getSurfaceNormal();
+	}
+
+	/**
+	 * @return The z coordinate of the ground at the given position, no matter how far away it is: the nearest surface below z. A surface above z wins
+	 *         only if it's nearer and at most {@value #SURFACE_ABOVE_TOLERANCE} m above, or if nothing is below. {@link Float#NaN} if there's
+	 *         no surface.
+	 */
+	public float getGroundZ(float x, float y, float z, int instanceId) {
+		float terrainZ = terrain == null ? Float.NaN : terrain.getZ(x, y);
+		float belowZ = getNearestSurfaceZ(x, y, z, false, MAX_SURFACE_DISTANCE, terrainZ, instanceId);
+		float maxDistanceAbove = Float.isNaN(belowZ) ? MAX_SURFACE_DISTANCE : Math.min(z - belowZ, SURFACE_ABOVE_TOLERANCE);
+		float aboveZ = getNearestSurfaceZ(x, y, z, true, maxDistanceAbove, terrainZ, instanceId);
+		return Float.isNaN(aboveZ) ? belowZ : aboveZ;
+	}
+
+	private float getNearestSurfaceZ(float x, float y, float z, boolean above, float maxDistance, float terrainZ, int instanceId) {
+		float nearestZ = Float.NaN;
+		float terrainDistance = above ? terrainZ - z : z - terrainZ;
+		if (terrainDistance >= 0 && terrainDistance <= maxDistance) {
+			nearestZ = terrainZ;
+			maxDistance = terrainDistance;
+		}
+		CollisionResults results = CollisionResults.closest(CollisionIntention.PHYSICAL.getId(), instanceId);
+		Ray ray = new Ray(new Vector3f(x, y, z), above ? UP : DOWN);
+		ray.setLimit(maxDistance);
+		collideWith(ray, results);
+		CollisionResult closestCollision = results.getClosestCollision();
+		return closestCollision == null ? nearestZ : closestCollision.getContactPoint().z;
 	}
 
 	private CollisionResult getDownwardCollision(float x, float y, float zMax, float zMin, int instanceId, boolean ignoreSlopingSurface, boolean collectSurfaceNormals) {
@@ -600,7 +630,7 @@ public class GeoMap extends Node {
 	/**
 	 * Finds the material of the surface a creature at the given position stands on. Candidates are the terrain and all physical or material mesh
 	 * surfaces less than {@value #MATERIAL_SURFACE_Z_TOLERANCE} m above or below the position. The nearest surface below wins, a surface above wins
-	 * only if it's at most {@value #MATERIAL_SURFACE_ABOVE_TOLERANCE} m above or nothing is below. Surfaces without a material compete too, so a
+	 * only if it's at most {@value #SURFACE_ABOVE_TOLERANCE} m above or nothing is below. Surfaces without a material compete too, so a
 	 * floor shadows lava below it. The {@link #NO_BREATHING_MATERIAL_ID no breathing} terrain material is a candidate at any depth below it.<br>
 	 * Before that, the position is lifted onto the ground it stands in, which is the nearest surface below the position plus
 	 * {@value #GROUND_STEP_UP_HEIGHT} m (material surfaces like lava count as ground here), so feet sunk into lava are in lava. A position with no
@@ -716,7 +746,7 @@ public class GeoMap extends Node {
 	private static float rankMaterialSurface(float zDiff) {
 		if (zDiff >= 0)
 			return zDiff;
-		return -zDiff <= MATERIAL_SURFACE_ABOVE_TOLERANCE ? -zDiff : SURFACE_ABOVE_RANK - zDiff;
+		return -zDiff <= SURFACE_ABOVE_TOLERANCE ? -zDiff : SURFACE_ABOVE_RANK - zDiff;
 	}
 
 	private boolean hasSurfaceBelow(float x, float y, float z, int instanceId) {

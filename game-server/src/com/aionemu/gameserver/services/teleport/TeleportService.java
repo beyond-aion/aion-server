@@ -13,6 +13,7 @@ import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.PlayerInitialData;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.CreatureType;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
@@ -356,16 +357,13 @@ public class TeleportService {
 		else
 			instance = World.getInstance().getWorldMap(searchResult.getWorldId()).getMainWorldMapInstance();
 
-		// calculate position 1m in front of the npc
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(spot.getHeading()));
-		float x = spot.getX() + (float) Math.cos(radian) * (1f + npcRadius);
-		float y = spot.getY() + (float) Math.sin(radian) * (1f + npcRadius);
-		float z = GeoService.getInstance().getZ(searchResult.getWorldId(), x, y, spot.getZ(), instance.getInstanceId());
-		if (Float.isNaN(z)) // no collision found or geo disabled
-			z = spot.getZ() + 0.5f;
-		byte heading = (byte) ((spot.getHeading() & 0xFF) >= 60 ? spot.getHeading() - 60 : spot.getHeading() + 60); // look towards npc
+		// 1m in front of the npc, or next to it if something is in the way
+		float distance = 1 + npcRadius;
+		Vector3f pos = GeoService.getInstance().findPlaceNextToObject(searchResult.getWorldId(), instance.getInstanceId(), spot.getX(),
+			spot.getY(), spot.getZ(), PositionUtil.convertHeadingToAngle(spot.getHeading()), distance, distance + 2);
+		byte heading = PositionUtil.getHeadingTowards(pos.getX(), pos.getY(), spot.getX(), spot.getY());
 
-		teleportTo(player, instance, x, y, z, heading, TeleportAnimation.NONE);
+		teleportTo(player, instance, pos.getX(), pos.getY(), pos.getZ(), heading, TeleportAnimation.NONE);
 	}
 
 	/**

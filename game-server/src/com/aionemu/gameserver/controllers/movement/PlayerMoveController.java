@@ -196,7 +196,7 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	 */
 	public void stopFalling(float newZ, boolean moved) {
 		divingFromFlight = false;
-		if (isBelowWorld(newZ)) {
+		if (!owner.isInFlyingState() && isBelowWorld(newZ)) {
 			dieFromFall();
 			return;
 		}
@@ -287,10 +287,17 @@ public class PlayerMoveController extends PlayableMoveController<Player> {
 	}
 
 	/**
-	 * @return True if the player is more than 2 m below z 0.
+	 * Being below z 0 alone doesn't mean that the player fell out of the world, as some maps have ground at or below it. He did if the ground is
+	 * above him. It's not searched while he's above z 0: if he fell through it, he gets down there soon enough.
+	 * 
+	 * @return True if the player is at z 0 or below and the ground is more than 2 m above him. Where there's no ground at all, it counts as being at
+	 *         z 0.
 	 */
-	private static boolean isBelowWorld(float z) {
-		return z < -2;
+	private boolean isBelowWorld(float z) {
+		if (z > 0)
+			return false;
+		float groundZ = GeoService.getInstance().getGroundZ(owner.getWorldId(), owner.getX(), owner.getY(), z, owner.getInstanceId());
+		return (Float.isNaN(groundZ) ? 0 : groundZ) > z + 2;
 	}
 
 	private void dieFromFall() {

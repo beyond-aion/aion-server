@@ -4219,7 +4219,7 @@
 		</effects>
 		<motion name="sweepwi2" />
 	</skill_template>
-	<skill_template skill_id="336" name="Searing Blaze" nameId="2285615" group="IDSWEEP_SKILL" stack="IDSWEEP_WI3_LASER" lvl="1" skilltype="MAGICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="5" duration="0" ground="true" cancel_rate="10" hostile_type="INDIRECT">
+	<skill_template skill_id="336" name="Searing Blaze" nameId="2285615" group="IDSWEEP_SKILL" stack="IDSWEEP_WI3_LASER" lvl="1" skilltype="MAGICAL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="5" duration="0" cancel_rate="10" hostile_type="INDIRECT">
 		<properties first_target="TARGET" first_target_range="20" target_relation="ENEMY" target_type="AREA" target_maxcount="8" target_status="OPENAERIAL" effective_altitude="4" effective_range="10" />
 		<startconditions>
 			<form value="FORM1" />
@@ -79885,7 +79885,7 @@
 		</effects>
 		<motion name="phburst" />
 	</skill_template>
-	<skill_template skill_id="8198" name="Move" nameId="280400" stack="ITEM_RETURNPOINT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="NONE" activation="ACTIVE" cooldown="0" duration="5000" ground="true" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="8198" name="Move" nameId="280400" stack="ITEM_RETURNPOINT" lvl="1" skilltype="MAGICAL" skillsubtype="NONE" tslot="NONE" activation="ACTIVE" cooldown="0" duration="5000" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="ME" />
 		<startconditions>
 			<weapon weapon="GREATSWORD SPELLBOOK BOW DAGGER MACE ORB POLEARM STAFF SWORD GUN CANNON HARP KEYBLADE" />
@@ -110860,7 +110860,7 @@
 		</effects>
 		<motion name="frontdash" speed="85" />
 	</skill_template>
-	<skill_template skill_id="11517" name="Stigma Dash Attack I" nameId="288945" cooldownId="645" stack="STIGMA_DASHATTACK" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="160" duration="0" ground="true" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="11517" name="Stigma Dash Attack I" nameId="288945" cooldownId="645" stack="STIGMA_DASHATTACK" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="160" duration="0" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="20" target_relation="ENEMY" target_type="ONLYONE" />
 		<startconditions>
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
@@ -110937,7 +110937,7 @@
 		</effects>
 		<motion name="heal" />
 	</skill_template>
-	<skill_template skill_id="11522" name="Stigma Ambush I" nameId="288958" cooldownId="652" stack="STIGMA_BLINDSIDE_OLD" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="120" duration="0" ground="true" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="11522" name="Stigma Ambush I" nameId="288958" cooldownId="652" stack="STIGMA_BLINDSIDE_OLD" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="120" duration="0" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="5" target_relation="ENEMY" target_type="ONLYONE" />
 		<startconditions>
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
@@ -111028,7 +111028,7 @@
 		</effects>
 		<motion name="pointfire" />
 	</skill_template>
-	<skill_template skill_id="11529" name="Stigma Retreating Slash I" nameId="288977" cooldownId="543" stack="STIGMA_BACKDASHSTAB_OLD" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0" ground="true" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="11529" name="Stigma Retreating Slash I" nameId="288977" cooldownId="543" stack="STIGMA_BACKDASHSTAB_OLD" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="1" target_relation="ENEMY" target_type="ONLYONE" />
 		<startconditions>
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
@@ -111111,7 +111111,7 @@
 		</effects>
 		<motion name="frontdash" speed="85" />
 	</skill_template>
-	<skill_template skill_id="11534" name="Stigma Dash Attack I" nameId="288945" cooldownId="645" stack="STIGMA_FAKE_DASHATTACK" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="480" duration="0" ground="true" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="11534" name="Stigma Dash Attack I" nameId="288945" cooldownId="645" stack="STIGMA_FAKE_DASHATTACK" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="480" duration="0" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="20" target_relation="ENEMY" target_type="ONLYONE" />
 		<startconditions>
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
@@ -111182,7 +111182,7 @@
 		</effects>
 		<motion name="pointfire" />
 	</skill_template>
-	<skill_template skill_id="11539" name="Stigma Retreating Slash I" nameId="288977" cooldownId="543" stack="STIGMA_FAKE_BACKDASHSTAB" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="1800" duration="0" ground="true" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="11539" name="Stigma Retreating Slash I" nameId="288977" cooldownId="543" stack="STIGMA_FAKE_BACKDASHSTAB" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="1800" duration="0" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="1" target_relation="ENEMY" target_type="ONLYONE" />
 		<startconditions>
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
@@ -111423,7 +111423,7 @@
 		</effects>
 		<motion name="phburst" />
 	</skill_template>
-	<skill_template skill_id="11557" name="Stigma Retreating Slash I" nameId="289774" cooldownId="543" stack="STIGMA_BACKDASHSTAB" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0" ground="true" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="11557" name="Stigma Retreating Slash I" nameId="289774" cooldownId="543" stack="STIGMA_BACKDASHSTAB" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="600" duration="0" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="1" target_relation="ENEMY" target_type="ONLYONE" />
 		<startconditions>
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
@@ -111623,7 +111623,7 @@
 		</effects>
 		<motion name="phbuff" speed="85" />
 	</skill_template>
-	<skill_template skill_id="11569" name="Stigma Ambush I" nameId="289786" cooldownId="652" stack="STIGMA_BLINDSIDE" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="120" duration="0" ground="true" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="11569" name="Stigma Ambush I" nameId="289786" cooldownId="652" stack="STIGMA_BLINDSIDE" lvl="1" skilltype="PHYSICAL" skillsubtype="ATTACK" tslot="DEBUFF" activation="ACTIVE" cooldown="120" duration="0" cancel_rate="10" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="5" target_relation="ENEMY" target_type="ONLYONE" />
 		<startconditions>
 			<weapon weapon="GREATSWORD DAGGER MACE POLEARM STAFF SWORD" />
@@ -113040,7 +113040,7 @@
 			<procatk_instant value="9000000" e="1" noresist="true" element="FIRE" />
 		</effects>
 	</skill_template>
-	<skill_template skill_id="12040" name="Elyos Siege Spirit" nameId="288668" stack="ABYSS_LIGHT_SIEGE_PET" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" ground="true" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
+	<skill_template skill_id="12040" name="Elyos Siege Spirit" nameId="288668" stack="ABYSS_LIGHT_SIEGE_PET" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
 			<targetflying restriction="GROUND" />
@@ -113054,7 +113054,7 @@
 		</effects>
 		<motion name="alterfire" />
 	</skill_template>
-	<skill_template skill_id="12041" name="Asmodian Siege Spirit" nameId="288670" stack="ABYSS_DARK_SIEGE_PET" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" ground="true" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
+	<skill_template skill_id="12041" name="Asmodian Siege Spirit" nameId="288670" stack="ABYSS_DARK_SIEGE_PET" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
 			<targetflying restriction="GROUND" />
@@ -113851,7 +113851,7 @@
 			</snare>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="12101" name="Elyos Siege Spirit" nameId="288668" stack="IDAB1_MINICASTLE_LIGHT_SIEGE_PET_Q" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" ground="true" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
+	<skill_template skill_id="12101" name="Elyos Siege Spirit" nameId="288668" stack="IDAB1_MINICASTLE_LIGHT_SIEGE_PET_Q" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
 			<targetflying restriction="GROUND" />
@@ -113865,7 +113865,7 @@
 		</effects>
 		<motion name="alterfire" />
 	</skill_template>
-	<skill_template skill_id="12102" name="Asmodian Siege Spirit" nameId="288670" stack="IDAB1_MINICASTLE_DARK_SIEGE_PET_Q" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" ground="true" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
+	<skill_template skill_id="12102" name="Asmodian Siege Spirit" nameId="288670" stack="IDAB1_MINICASTLE_DARK_SIEGE_PET_Q" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
 			<targetflying restriction="GROUND" />
@@ -114156,7 +114156,7 @@
 			</statup>
 		</effects>
 	</skill_template>
-	<skill_template skill_id="12121" name="Summon Elyos Battle Spirit" nameId="296118" stack="ABYSS_LIGHT_SIEGE_PET" lvl="2" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" ground="true" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
+	<skill_template skill_id="12121" name="Summon Elyos Battle Spirit" nameId="296118" stack="ABYSS_LIGHT_SIEGE_PET" lvl="2" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
 			<targetflying restriction="GROUND" />
@@ -114170,7 +114170,7 @@
 		</effects>
 		<motion name="alterfire" />
 	</skill_template>
-	<skill_template skill_id="12122" name="Summon Asmodian Battle Spirit" nameId="296120" stack="ABYSS_DARK_SIEGE_PET" lvl="2" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" ground="true" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
+	<skill_template skill_id="12122" name="Summon Asmodian Battle Spirit" nameId="296120" stack="ABYSS_DARK_SIEGE_PET" lvl="2" skilltype="MAGICAL" skillsubtype="SUMMON" tslot="NONE" activation="ACTIVE" cooldown="10" duration="2000" cancel_rate="20" hostile_type="INDIRECT" apply_magical_skill_boost_bonus="true">
 		<properties first_target="ME" first_target_range="1" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
 			<targetflying restriction="GROUND" />
@@ -127951,7 +127951,7 @@
 		</effects>
 		<motion name="chainatk2" />
 	</skill_template>
-	<skill_template skill_id="17066" name="Wide Area Aerial Lockdown" nameId="289171" cooldownId="2" stack="GFI_OPENAERIALTA_NR" lvl="1" skilltype="MAGICAL" skillsubtype="DEBUFF" tslot="NONE" activation="ACTIVE" cooldown="0" duration="2500" ground="true" cancel_rate="30" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="17066" name="Wide Area Aerial Lockdown" nameId="289171" cooldownId="2" stack="GFI_OPENAERIALTA_NR" lvl="1" skilltype="MAGICAL" skillsubtype="DEBUFF" tslot="NONE" activation="ACTIVE" cooldown="0" duration="2500" cancel_rate="30" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="37" target_relation="ENEMY" target_type="AREA" target_maxcount="36" effective_altitude="7" effective_range="7" />
 		<startconditions>
 			<weapon weapon="GREATSWORD SPELLBOOK BOW DAGGER MACE ORB POLEARM STAFF SWORD GUN CANNON HARP KEYBLADE" />
@@ -164727,7 +164727,7 @@
 		</effects>
 		<motion name="stuckatk" speed="85" />
 	</skill_template>
-	<skill_template skill_id="19579" name="Binding Rune II" nameId="297587" cooldownId="823" stack="NPC_HEAVENSEDGE" lvl="2" skilltype="MAGICAL" skill_category="CHAIN_SKILL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="0" duration="0" ground="true" cancel_rate="20" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
+	<skill_template skill_id="19579" name="Binding Rune II" nameId="297587" cooldownId="823" stack="NPC_HEAVENSEDGE" lvl="2" skilltype="MAGICAL" skill_category="CHAIN_SKILL" skillsubtype="ATTACK" tslot="NONE" activation="ACTIVE" cooldown="0" duration="0" cancel_rate="20" hostile_type="DIRECT" apply_magical_skill_boost_bonus="true" apply_magical_critical="true">
 		<properties first_target="TARGET" first_target_range="10" target_relation="ENEMY" target_type="ONLYONE" target_maxcount="1" />
 		<startconditions>
 			<targetflying restriction="GROUND" />
@@ -170445,7 +170445,7 @@
 		</effects>
 		<motion name="poweratk" instant_skill="true" />
 	</skill_template>
-	<skill_template skill_id="20029" name="Lay Landmine" nameId="298483" cooldownId="2" stack="IDYUN_POLYMORPH_DEALER_SUMMONTRAP" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMONTRAP" tslot="NONE" activation="ACTIVE" cooldown="100" duration="1000" ground="true" hostile_type="DIRECT">
+	<skill_template skill_id="20029" name="Lay Landmine" nameId="298483" cooldownId="2" stack="IDYUN_POLYMORPH_DEALER_SUMMONTRAP" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMONTRAP" tslot="NONE" activation="ACTIVE" cooldown="100" duration="1000" hostile_type="DIRECT">
 		<properties first_target="POINT" first_target_range="1" target_relation="FRIEND" target_type="POINT" />
 		<startconditions>
 			<form value="FORM1" />
@@ -193584,7 +193584,7 @@
 		</effects>
 		<motion name="normalfire" instant_skill="true" />
 	</skill_template>
-	<skill_template skill_id="21803" name="Install Bomb" nameId="2285188" stack="IDSTATION_TRAP" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMONTRAP" tslot="NONE" activation="ACTIVE" cooldown="150" duration="0" ground="true">
+	<skill_template skill_id="21803" name="Install Bomb" nameId="2285188" stack="IDSTATION_TRAP" lvl="1" skilltype="MAGICAL" skillsubtype="SUMMONTRAP" tslot="NONE" activation="ACTIVE" cooldown="150" duration="0">
 		<properties first_target="ME" first_target_range="2" target_relation="FRIEND" target_type="ONLYONE" />
 		<startconditions>
 			<form value="FORM1" />
