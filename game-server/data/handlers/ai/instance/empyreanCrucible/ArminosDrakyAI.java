@@ -46,7 +46,7 @@ public class ArminosDrakyAI extends GeneralNpcAI {
 	@Override
 	public boolean ask(AIQuestion question) {
 		return switch (question) {
-			case IS_IMMUNE_TO_ABNORMAL_STATES, REWARD_AP -> true;
+			case IS_IMMUNE_TO_ABNORMAL_STATES -> true;
 			default -> super.ask(question);
 		};
 	}

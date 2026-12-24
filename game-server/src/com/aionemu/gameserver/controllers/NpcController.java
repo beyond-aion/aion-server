@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.controllers;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import org.slf4j.Logger;
@@ -9,6 +10,7 @@ import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.DamageInfo;
+import com.aionemu.gameserver.controllers.attack.DamageList;
 import com.aionemu.gameserver.controllers.attack.TeamDamageList;
 import com.aionemu.gameserver.custom.pvpmap.PvpMapHandler;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -31,6 +33,7 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.DialogService;
 import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.services.abyss.AbyssPointsService;
+import com.aionemu.gameserver.services.abyss.GloryPointsService;
 import com.aionemu.gameserver.services.drop.DropRegistrationService;
 import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.services.event.EventService;
@@ -54,6 +57,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class NpcController extends CreatureController<Npc> {
 
 	private static final Logger log = LoggerFactory.getLogger(NpcController.class);
+
+	private Set<Integer> killCredits;
 
 	@Override
 	public void see(VisibleObject object) {
@@ -94,6 +99,9 @@ public class NpcController extends CreatureController<Npc> {
 	public void onBeforeSpawn() {
 		super.onBeforeSpawn();
 		Npc owner = getOwner();
+		synchronized (this) {
+			killCredits = null;
+		}
 
 		if (owner.getSpawn().getState() > 0)
 			owner.setState(owner.getSpawn().getState());
@@ -197,50 +205,58 @@ public class NpcController extends CreatureController<Npc> {
 	@Override
 	public void doReward() {
 		super.doReward();
-		TeamDamageList finalList = getOwner().getAggroList().getFinalDamageList().toTeamDamages();
-		DamageInfo<AionObject> mostDamage = finalList.getMostDamage();
-		AionObject winner = mostDamage == null ? null : mostDamage.getAttacker();
-		if (winner == null)
-			return;
-
+		DamageList damageList = getOwner().getAggroList().getFinalDamageList();
+		TeamDamageList finalList = damageList.toTeamDamages();
 		InstanceHandler instanceHandler = getOwner().getPosition().getWorldMapInstance().getInstanceHandler();
 		float apMultiplier = instanceHandler.getApMultiplier();
+		DamageInfo<AionObject> firstDamage = finalList.getFirstDamage();
 		for (DamageInfo<AionObject> info : finalList.getCreatureOrTeamDamages()) {
 			AionObject attacker = info.getAttacker();
-			float percentage = info.getDamage() / (float) finalList.getTotalDamage();
+			int damage = info.getDamage(), totalDamage = finalList.getTotalDamage(), contributedDamage = finalList.getContributedDamage();
+			boolean firstAttacker = firstDamage != null && firstDamage.getAttacker().equals(attacker);
 			if (attacker instanceof TemporaryPlayerTeam<?> tmpPlayerTeam) {
-				PlayerTeamDistributionService.doReward(tmpPlayerTeam, percentage, getOwner(), winner, finalList);
+				PlayerTeamDistributionService.doReward(tmpPlayerTeam, damage, getOwner(), finalList);
 			} else if (attacker instanceof Player player) {
+				if (!player.isDead() || instanceHandler.allowRewardsForDeadPlayers()) {
+					int rewardDp = StatFunctions.calculateDPReward(player, getOwner(), damage, contributedDamage, firstAttacker);
+					int rewardAp = StatFunctions.calculatePveApReward(player, getOwner(), damage, contributedDamage, firstAttacker, apMultiplier);
+					int rewardGp = StatFunctions.calculatePveGpReward(player, getOwner(), damage, contributedDamage, firstAttacker);
+					player.getCommonData().addDp(rewardDp);
+					AbyssPointsService.addKillAp(player, getOwner(), getOwner().getObjectTemplate().getAbyssRank(), rewardAp, Rates.AP_PVE);
+					if (rewardGp > 0)
+						GloryPointsService.addGp(player.getObjectId(), rewardGp);
+				}
 				if (!player.isDead()) {
-					// Reward init
-					long rewardXp = StatFunctions.calculateExperienceReward(player.getLevel(), getOwner());
-					int rewardDp = StatFunctions.calculateDPReward(player, getOwner());
-					float rewardAp = 1;
-
-					// Dmg percent correction
-					rewardXp *= percentage;
-					rewardDp *= percentage;
-					rewardAp *= percentage;
-					rewardAp *= apMultiplier;
-
+					long rewardXp = StatFunctions.calculateExperienceReward(player.getLevel(), getOwner(), damage, totalDamage, firstAttacker);
 					boolean shouldNotifyQuestEngine = !(instanceHandler instanceof PvpMapHandler); // do not include pvp map
 					if (shouldNotifyQuestEngine)
-						QuestEngine.getInstance().onKill(new QuestEnv(getOwner(), player, 0));
+						creditKill(player);
 					EventService.getInstance().onPveKill(player, getOwner());
 					player.getCommonData().addExp(rewardXp, Rates.XP_HUNTING, getOwner().getObjectTemplate().getL10n());
-					player.getCommonData().addDp(rewardDp);
-					if (getOwner().getAi().ask(AIQuestion.REWARD_AP)) {
-						int calculatedAp = StatFunctions.calculatePvEApGained(player, getOwner());
-						rewardAp *= calculatedAp;
-						if (rewardAp >= 1) {
-							AbyssPointsService.addAp(player, getOwner(), (int) rewardAp);
-						}
-					}
 				}
-				if (attacker.equals(winner) && getOwner().getAi().ask(AIQuestion.REWARD_LOOT))
-					DropRegistrationService.getInstance().registerDrop(getOwner(), player, player.getLevel(), null);
 			}
 		}
+		if (getOwner().getAi().ask(AIQuestion.REWARD_LOOT)) {
+			float splitRate = getOwner().getObjectTemplate().getFirstAttackSplitRate().getRate();
+			AionObject winner = damageList.findLootWinner(splitRate, p -> !p.isDead() || instanceHandler.allowRewardsForDeadPlayers());
+			if (winner instanceof Player player)
+				DropRegistrationService.getInstance().registerDrop(getOwner(), player, player.getLevel(), null);
+			else if (winner != null)
+				PlayerTeamDistributionService.registerDrop(winner, getOwner(), damageList);
+		}
+	}
+
+	/**
+	 * Notifies the quests of the player that this NPC died. Each player is only credited once per death.
+	 */
+	public void creditKill(Player player) {
+		synchronized (this) {
+			if (killCredits == null)
+				killCredits = new HashSet<>();
+			if (!killCredits.add(player.getObjectId()))
+				return;
+		}
+		QuestEngine.getInstance().onKill(new QuestEnv(getOwner(), player, 0));
 	}
 
 	@Override

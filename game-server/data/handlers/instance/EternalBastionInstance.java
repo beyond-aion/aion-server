@@ -864,4 +864,9 @@ public class EternalBastionInstance extends GeneralInstanceHandler {
 			default -> false;
 		};
 	}
+
+	@Override
+	public boolean allowRewardsForDeadPlayers() {
+		return true;
+	}
 }

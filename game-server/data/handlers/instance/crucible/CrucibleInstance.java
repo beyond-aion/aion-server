@@ -88,4 +88,12 @@ public class CrucibleInstance extends GeneralInstanceHandler {
 	public boolean allowSelfReviveByItem() {
 		return false;
 	}
+
+	/**
+	 * Not retail: the damage of dead players counts for their group in the Empyrean Crucible too. Retail rewards them there, but drops their damage.
+	 */
+	@Override
+	public boolean allowRewardsForDeadPlayers() {
+		return true;
+	}
 }

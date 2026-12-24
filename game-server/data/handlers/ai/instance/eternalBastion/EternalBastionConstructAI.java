@@ -43,7 +43,7 @@ public class EternalBastionConstructAI extends NpcAI {
 	public boolean ask(AIQuestion question) {
 		return switch (question) {
 			case IS_IMMUNE_TO_ABNORMAL_STATES -> true;
-			case REWARD_LOOT, REWARD_AP -> false;
+			case REWARD_LOOT -> false;
 			default -> super.ask(question);
 		};
 	}

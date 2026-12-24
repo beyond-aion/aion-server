@@ -3,15 +3,12 @@ package ai.siege;
 import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.SiegeConfig;
-import com.aionemu.gameserver.controllers.attack.DamageInfo;
 import com.aionemu.gameserver.model.base.Base;
 import com.aionemu.gameserver.model.base.BaseOccupier;
-import com.aionemu.gameserver.model.gameobjects.AionObject;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
-import com.aionemu.gameserver.model.team.TemporaryPlayerTeam;
 import com.aionemu.gameserver.model.templates.spawns.basespawns.BaseSpawnTemplate;
 import com.aionemu.gameserver.services.BaseService;
 
@@ -38,8 +35,8 @@ public class BaseProtectorAI extends AggressiveNpcAI {
 		Base<?> base = BaseService.getInstance().getActiveBase(getSpawnTemplate().getId());
 		if (base == null)
 			return;
-		DamageInfo<AionObject> mostDamage = getAggroList().getFinalDamageList().toTeamDamages().getMostDamage();
-		Creature bossKiller = mostDamage.getAttacker() instanceof TemporaryPlayerTeam<?> team ? team.getLeaderObject() : (Creature) mostDamage.getAttacker();
+		float splitRate = getOwner().getObjectTemplate().getFirstAttackSplitRate().getRate();
+		Creature bossKiller = getAggroList().getFinalDamageList().findKiller(splitRate, player -> !player.isDead());
 		BaseOccupier newOccupier = base.getOccupier(bossKiller);
 		BaseService.getInstance().capture(base.getId(), newOccupier);
 	}

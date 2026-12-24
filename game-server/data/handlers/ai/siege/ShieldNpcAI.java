@@ -39,7 +39,7 @@ public class ShieldNpcAI extends SiegeNpcAI {
 	@Override
 	public boolean ask(AIQuestion question) {
 		return switch (question) {
-			case REWARD_AP_XP_DP_LOOT, REWARD_AP -> true;
+			case REWARD_AP_XP_DP_LOOT -> true;
 			case REWARD_LOOT, ALLOW_RESPAWN -> false;
 			default -> super.ask(question);
 		};
