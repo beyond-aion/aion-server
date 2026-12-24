@@ -4,10 +4,12 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.function.IntPredicate;
 
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -39,6 +41,9 @@ public class GeoService implements GameEngine {
 
 	private static final IntPredicate HAS_MATERIAL_SKILLS = materialId -> DataManager.MATERIAL_DATA.getTemplate(materialId) != null;
 	private static final IntPredicate IS_NO_BREATHING_MATERIAL = materialId -> materialId == GeoMap.NO_BREATHING_MATERIAL_ID;
+	private static final int MAX_RANDOM_PLACES = 32;
+	private static final float MIN_DISTANCE_TO_OBSTACLE = 0.5f;
+	private static final float MAX_PLACE_HEIGHT_DIFFERENCE = 3;
 	private final Map<Integer, GeoMap> geoMaps = new HashMap<>();
 	private final Set<Integer> skillMaterialWorldIds = new HashSet<>();
 
@@ -68,10 +73,89 @@ public class GeoService implements GameEngine {
 	}
 
 	/**
-	 * @return The surface Z coordinate nearest to the given Z value at the given position or {@link Float#NaN} if not found.
+	 * @return The z coordinate of the ground below the given position, or above it if there's none below, or {@link Float#NaN} if there's no surface.
+	 * @see GeoMap#getGroundZ(float, float, float, int)
 	 */
-	public float getZ(int worldId, float x, float y, float z, int instanceId) {
-		return getZ(worldId, x, y, z + 2, z - 2, instanceId);
+	public float getGroundZ(int worldId, float x, float y, float z, int instanceId) {
+		return geoMaps.get(worldId).getGroundZ(x, y, z, instanceId);
+	}
+
+	/**
+	 * Finds a place for something next to a position. It can be reached on foot from there, so it's not inside or behind an obstacle and not at the
+	 * bottom of a cliff. If the place in the given direction can't be reached, random ones around the position are tried, the first ones close to that
+	 * direction.
+	 * 
+	 * @param angle
+	 *          direction from the position to the place, in degrees
+	 * @param distance
+	 *          distance to the place
+	 * @param maxDistance
+	 *          maximum distance to a random place
+	 * @return The place next to the position or the position itself if there's none. Without geo data, it's always the one in the given direction.
+	 */
+	public Vector3f findReachablePlace(int worldId, int instanceId, float x, float y, float z, float angle, float distance, float maxDistance) {
+		return findPlace(worldId, instanceId, x, y, z, angle, distance, maxDistance, false);
+	}
+
+	/**
+	 * Same as {@link #findReachablePlace(int, int, float, float, float, float, float, float)} for a position that may be inside an obstacle, because
+	 * the object there is one itself, like an obelisk. If no place can be reached from there, this finds one which has a way out instead.
+	 */
+	public Vector3f findPlaceNextToObject(int worldId, int instanceId, float x, float y, float z, float angle, float distance, float maxDistance) {
+		return findPlace(worldId, instanceId, x, y, z, angle, distance, maxDistance, true);
+	}
+
+	private Vector3f findPlace(int worldId, int instanceId, float x, float y, float z, float angle, float distance, float maxDistance,
+		boolean mayBeInsideObstacle) {
+		if (GeoDataConfig.MODE != GeoDataConfig.Mode.ON) {
+			double radian = Math.toRadians(angle);
+			return new Vector3f(x + (float) Math.cos(radian) * distance, y + (float) Math.sin(radian) * distance, z);
+		}
+		float groundZ = getGroundZ(worldId, x, y, z + 1, instanceId);
+		float startZ = Math.abs(groundZ - z) <= MAX_PLACE_HEIGHT_DIFFERENCE ? groundZ : z;
+		Vector3f place = findPlace(angle, distance, maxDistance, (direction, placeDistance) -> {
+			if (walk(worldId, instanceId, x, y, startZ, direction, placeDistance + MIN_DISTANCE_TO_OBSTACLE) == null)
+				return null;
+			return walk(worldId, instanceId, x, y, startZ, direction, placeDistance);
+		});
+		if (place == null && mayBeInsideObstacle) {
+			place = findPlace(angle, distance, maxDistance, (direction, placeDistance) -> {
+				float placeX = x + direction.getX() * placeDistance;
+				float placeY = y + direction.getY() * placeDistance;
+				float placeZ = getGroundZ(worldId, placeX, placeY, startZ + 1, instanceId);
+				if (!(Math.abs(placeZ - startZ) <= MAX_PLACE_HEIGHT_DIFFERENCE))
+					return null;
+				return walk(worldId, instanceId, placeX, placeY, placeZ, direction, 2) == null ? null : new Vector3f(placeX, placeY, placeZ);
+			});
+		}
+		return place == null ? new Vector3f(x, y, z) : place;
+	}
+
+	/**
+	 * @param finder
+	 *          returns the place in the given direction and distance or null if it's not suitable
+	 */
+	private Vector3f findPlace(float angle, float distance, float maxDistance, BiFunction<Vector3f, Float, Vector3f> finder) {
+		for (int attempt = 0; attempt <= MAX_RANDOM_PLACES; attempt++) {
+			float maxDeviation = 180f * attempt / MAX_RANDOM_PLACES;
+			double radian = Math.toRadians(attempt == 0 ? angle : angle + Rnd.nextFloat(-maxDeviation, maxDeviation));
+			float placeDistance = attempt == 0 ? distance : Rnd.nextFloat(1, maxDistance);
+			Vector3f place = finder.apply(new Vector3f((float) Math.cos(radian), (float) Math.sin(radian), 0), placeDistance);
+			if (place != null)
+				return place;
+		}
+		return null;
+	}
+
+	/**
+	 * @return The position at the given distance or null if something is in the way.
+	 */
+	private Vector3f walk(int worldId, int instanceId, float x, float y, float z, Vector3f direction, float distance) {
+		float targetX = x + direction.getX() * distance;
+		float targetY = y + direction.getY() * distance;
+		Vector3f end = geoMaps.get(worldId).findMovementCollision(new Vector3f(x, y, z), targetX, targetY, instanceId,
+			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
+		return PositionUtil.isInRange(end.getX(), end.getY(), targetX, targetY, 0.01f) ? end : null;
 	}
 
 	/**

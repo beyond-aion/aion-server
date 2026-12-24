@@ -12,6 +12,7 @@ import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.controllers.NpcController;
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.instance.handlers.GeneralInstanceHandler;
 import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.Race;
@@ -85,14 +86,10 @@ public class PvpMapHandler extends GeneralInstanceHandler {
 	private void spawnShugo(Player player) {
 		if (CustomConfig.PVP_MAP_ENABLED && Rnd.chance() < SHUGO_SPAWN_RATE) {
 			deleteAliveNpcs(833543);
-			double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(player.getHeading()));
-			float x = player.getX() + (float) (Math.cos(radian) * 2);
-			float y = player.getY() + (float) (Math.sin(radian) * 2);
-			float z = GeoService.getInstance().getZ(player.getWorldId(), x, y, player.getZ(), instance.getInstanceId());
-			if (Float.isNaN(z))
-				z = player.getZ() + 0.5f;
-			byte heading = PositionUtil.getHeadingTowards(x, y, player.getX(), player.getY());
-			SpawnTemplate template = SpawnEngine.newSingleTimeSpawn(mapId, 833543, x, y, z, heading, null, "customcdreset");
+			Vector3f pos = GeoService.getInstance().findReachablePlace(player.getWorldId(), instance.getInstanceId(), player.getX(), player.getY(),
+				player.getZ(), PositionUtil.convertHeadingToAngle(player.getHeading()), 2, 4);
+			byte heading = PositionUtil.getHeadingTowards(pos.getX(), pos.getY(), player.getX(), player.getY());
+			SpawnTemplate template = SpawnEngine.newSingleTimeSpawn(mapId, 833543, pos.getX(), pos.getY(), pos.getZ(), heading, null, "customcdreset");
 			SpawnEngine.spawnObject(template, instance.getInstanceId());
 		}
 	}
