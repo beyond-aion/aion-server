@@ -363,6 +363,17 @@ public class GeoMap extends Node {
 	}
 
 	/**
+	 * Checks the view from top to top and from center to center, so low cover does not block it. The result is the same in both directions, otherwise
+	 * one side could attack the other without being attacked back.
+	 *
+	 * @return True if at least one of both lines is unobstructed.
+	 */
+	public boolean canSee(Body a, Body b, int instanceId, IgnoreProperties ignoreProperties) {
+		return canSee(a.x, a.y, a.topZ(), b.x, b.y, b.topZ(), instanceId, ignoreProperties)
+			|| canSee(a.x, a.y, a.centerZ(), b.x, b.y, b.centerZ(), instanceId, ignoreProperties);
+	}
+
+	/**
 	 * Indexes the surface and pass-by materials of all loaded meshes. Must be called once after all geometries have been attached.
 	 */
 	public void indexMeshMaterials() {
@@ -810,5 +821,20 @@ public class GeoMap extends Node {
 			else if (child instanceof Node node)
 				getGeometries(node.getChildren()).forEach(consumer);
 		});
+	}
+
+	/**
+	 * @param z
+	 *          bottom of the body
+	 */
+	public record Body(float x, float y, float z, float height) {
+
+		private float topZ() {
+			return z + height;
+		}
+
+		private float centerZ() {
+			return z + height / 2;
+		}
 	}
 }

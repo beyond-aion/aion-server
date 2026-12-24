@@ -47,7 +47,7 @@ import com.aionemu.gameserver.geoEngine.scene.Mesh;
 public class BIHTree {
 
 	public static final int MAX_TREE_DEPTH = 100;
-	public static final int MAX_TRIS_PER_NODE = 21;
+	public static final int MAX_TRIS_PER_NODE = 8;
 	private static final int NODE_STRIDE = 3;
 	private static final int LEAF_AXIS = 3;
 	private static final float PLANE_EPS = 0.0001f;
