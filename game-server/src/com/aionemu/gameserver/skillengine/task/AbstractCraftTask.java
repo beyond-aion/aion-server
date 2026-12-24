@@ -26,19 +26,9 @@ public abstract class AbstractCraftTask extends AbstractInteractionTask {
 	protected CraftType craftType = CraftType.NORMAL;
 
 	protected enum CraftType {
-		NORMAL(1),
-		CRIT_BLUE(2),
-		CRIT_PURPLE(3);
-
-		private final int progressId;
-
-		CraftType(int progressId) {
-			this.progressId = progressId;
-		}
-
-		public int getProgressId() {
-			return progressId;
-		}
+		NORMAL,
+		CRIT_BLUE,
+		CRIT_PURPLE
 	}
 
 	/**

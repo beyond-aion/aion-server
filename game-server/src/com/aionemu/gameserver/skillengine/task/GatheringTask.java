@@ -13,7 +13,9 @@ import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 import com.aionemu.gameserver.model.templates.gather.Material;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_ANIMATION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_ANIMATION.Animation;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_UPDATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_UPDATE.Action;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.skillengine.model.Effect;
@@ -42,16 +44,16 @@ public class GatheringTask extends AbstractCraftTask {
 	@Override
 	protected void onInteractionStart() {
 		requester.getObserveController().attach(gathererObserver);
-		sendUpdate(maxSuccessValue, maxFailureValue, 0, 0);
+		sendUpdate(Action.START, maxSuccessValue, maxFailureValue, 0);
 		advance();
-		broadcastAnimation(0);
-		broadcastAnimation(1);
+		broadcastAnimation(Animation.START);
+		broadcastAnimation(Animation.LOOP);
 	}
 
 	@Override
 	protected void onInteractionAbort() {
-		broadcastAnimation(4);
-		sendUpdate(5);
+		broadcastAnimation(Animation.CANCEL);
+		sendUpdate(Action.CANCEL);
 	}
 
 	@Override
@@ -67,8 +69,8 @@ public class GatheringTask extends AbstractCraftTask {
 	}
 
 	private void showFailure() {
-		broadcastAnimation(3);
-		sendUpdate(7);
+		broadcastAnimation(Animation.FAILURE);
+		sendUpdate(Action.FAILURE);
 	}
 
 	@Override
@@ -82,8 +84,8 @@ public class GatheringTask extends AbstractCraftTask {
 			return true;
 		}
 		((Gatherable) responder).getController().rewardSkillExp(requester, skillLvlDiff, true);
-		broadcastAnimation(2);
-		sendUpdate(6);
+		broadcastAnimation(Animation.SUCCESS);
+		sendUpdate(Action.SUCCESS);
 		((Gatherable) responder).getController().rewardExp(requester, skillLvlDiff);
 		ItemService.addItem(requester, material.getItemId(), Rates.GATHERING_COUNT.calcResult(requester, 1));
 		requester.getPosition().getWorldMapInstance().getInstanceHandler().onGather(requester, (Gatherable) responder);
@@ -92,20 +94,24 @@ public class GatheringTask extends AbstractCraftTask {
 
 	@Override
 	protected void sendInteractionUpdate() {
-		sendUpdate(craftType.getProgressId());
+		sendUpdate(switch (craftType) {
+			case NORMAL -> Action.PROGRESS;
+			case CRIT_BLUE -> Action.BLUE_CRIT;
+			case CRIT_PURPLE -> Action.PURPLE_CRIT;
+		});
 	}
 
-	private void sendUpdate(int action) {
-		sendUpdate(currentSuccessValue, currentFailureValue, action, BAR_SPEED);
+	private void sendUpdate(Action action) {
+		sendUpdate(action, currentSuccessValue, currentFailureValue, BAR_SPEED);
 	}
 
-	private void sendUpdate(int success, int failure, int action, int executionSpeed) {
+	private void sendUpdate(Action action, int successValue, int failureValue, int barSpeed) {
 		PacketSendUtility.sendPacket(requester,
-			new SM_GATHER_UPDATE(requester, template, material, success, failure, action, executionSpeed, BAR_DELAY));
+			new SM_GATHER_UPDATE(requester, template, action, material, successValue, failureValue, barSpeed, BAR_DELAY));
 	}
 
-	private void broadcastAnimation(int action) {
-		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), 0, action), true);
+	private void broadcastAnimation(Animation animation) {
+		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), animation), true);
 	}
 
 	@Override

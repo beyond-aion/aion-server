@@ -14,32 +14,36 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 public class SM_GATHER_UPDATE extends AionServerPacket {
 
 	private final int skillId;
-	private final int action;
+	private final Action action;
 	private final int itemId;
-	private final int success;
-	private final int failure;
-	private final int executionSpeed;
-	private final int delay;
+	private final int successValue;
+	private final int failureValue;
+	private final int barSpeed;
+	private final int barDelay;
 	private final int msgId;
-	private final String l10n;
+	private final String itemNameL10n;
 
-	public SM_GATHER_UPDATE(Player player, GatherableTemplate template, Material material, int success, int failure, int action, int executionSpeed,
-		int delay) {
+	/**
+	 * @param successValue
+	 *          progress of the success bar, or its size if the action is {@link Action#START}
+	 * @param failureValue
+	 *          progress of the failure bar, or its size if the action is {@link Action#START}
+	 * @param barSpeed
+	 *          time in milliseconds the bars take to move to their new values
+	 * @param barDelay
+	 *          time in milliseconds before the bars start to move
+	 */
+	public SM_GATHER_UPDATE(Player player, GatherableTemplate template, Action action, Material material, int successValue, int failureValue,
+		int barSpeed, int barDelay) {
 		this.skillId = template.getHarvestSkill();
 		this.action = action;
 		this.itemId = material.getItemId();
-		this.success = success;
-		this.failure = failure;
-		this.executionSpeed = executionSpeed;
-		this.delay = delay;
-		boolean isBeginner = player.getLevel() < 10;
-		this.msgId = switch (action) {
-			case 0 -> isBeginner ? 1330011 : 1330077; // start, success and failure are the bar sizes
-			case 5 -> isBeginner ? 1330026 : 1330080; // canceled
-			case 7 -> isBeginner ? 1330021 : 1330079; // failure
-			default -> 0; // 1 = regular step, 2 = blue crit, 3 = purple crit, 6 = success (the client announces the item from the inventory update)
-		};
-		this.l10n = action == 0 || action == 7 ? material.getL10n() : null;
+		this.successValue = successValue;
+		this.failureValue = failureValue;
+		this.barSpeed = barSpeed;
+		this.barDelay = barDelay;
+		this.msgId = player.getLevel() < 10 ? action.beginnerMsgId : action.msgId;
+		this.itemNameL10n = action.showsItemName ? material.getL10n() : null;
 	}
 
 	/**
@@ -47,26 +51,50 @@ public class SM_GATHER_UPDATE extends AionServerPacket {
 	 */
 	public SM_GATHER_UPDATE() {
 		this.skillId = 0;
-		this.action = 8;
+		this.action = Action.REFUSE;
 		this.itemId = 0;
-		this.success = 0;
-		this.failure = 0;
-		this.executionSpeed = 0;
-		this.delay = 0;
+		this.successValue = 0;
+		this.failureValue = 0;
+		this.barSpeed = 0;
+		this.barDelay = 0;
 		this.msgId = 0;
-		this.l10n = null;
+		this.itemNameL10n = null;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
 		writeH(skillId);
-		writeC(action);
+		writeC(action.id);
 		writeD(itemId);
-		writeD(success);
-		writeD(failure);
-		writeD(executionSpeed);
-		writeD(delay);
+		writeD(successValue);
+		writeD(failureValue);
+		writeD(barSpeed);
+		writeD(barDelay);
 		writeD(msgId);
-		writeS(l10n);
+		writeS(itemNameL10n);
+	}
+
+	public enum Action {
+
+		START(0, 1330011, 1330077, true),
+		PROGRESS(1, 0, 0, false),
+		BLUE_CRIT(2, 0, 0, false),
+		PURPLE_CRIT(3, 0, 0, false),
+		CANCEL(5, 1330026, 1330080, false),
+		SUCCESS(6, 0, 0, false), // the client announces the item from the inventory update
+		FAILURE(7, 1330021, 1330079, true),
+		REFUSE(8, 0, 0, false);
+
+		private final int id;
+		private final int beginnerMsgId;
+		private final int msgId;
+		private final boolean showsItemName;
+
+		Action(int id, int beginnerMsgId, int msgId, boolean showsItemName) {
+			this.id = id;
+			this.beginnerMsgId = beginnerMsgId;
+			this.msgId = msgId;
+			this.showsItemName = showsItemName;
+		}
 	}
 }

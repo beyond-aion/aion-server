@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.StringReader;
 import java.util.Map;
+import java.util.Set;
 
 import javax.xml.transform.stream.StreamSource;
 
@@ -28,10 +29,10 @@ class CraftServiceTest {
 	void componentSetNeedsAllItsItems() throws Exception {
 		RecipeTemplate recipe = recipe("<component quantity=\"5\" itemid=\"1\"/><component quantity=\"5\" itemid=\"2\"/>",
 			"<component quantity=\"5\" itemid=\"1\"/><component quantity=\"5\" itemid=\"3\"/>");
-		assertSame(recipe.getComponents().get(0), CraftService.findComponents(recipe, Map.of(1, 5L, 2, 5L)));
-		assertSame(recipe.getComponents().get(1), CraftService.findComponents(recipe, Map.of(1, 5L, 3, 5L)));
-		assertNull(CraftService.findComponents(recipe, Map.of(1, 5L)));
-		assertNull(CraftService.findComponents(recipe, Map.of()));
+		assertSame(recipe.getComponents().get(0), CraftService.findComponents(recipe, Set.of(1, 2)));
+		assertSame(recipe.getComponents().get(1), CraftService.findComponents(recipe, Set.of(1, 3)));
+		assertNull(CraftService.findComponents(recipe, Set.of(1)));
+		assertNull(CraftService.findComponents(recipe, Set.of()));
 	}
 
 	@Test

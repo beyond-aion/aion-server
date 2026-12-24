@@ -13,7 +13,9 @@ import com.aionemu.gameserver.model.templates.recipe.ComboProduct;
 import com.aionemu.gameserver.model.templates.recipe.ComponentsData;
 import com.aionemu.gameserver.model.templates.recipe.RecipeTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_ANIMATION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_ANIMATION.Animation;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_UPDATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_UPDATE.Action;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.craft.CraftService;
 import com.aionemu.gameserver.utils.ChatUtil;
@@ -56,13 +58,13 @@ public class CraftingTask extends AbstractCraftTask {
 
 	@Override
 	protected void onInteractionStart() {
-		sendNewBars(0, productTemplate);
+		sendNewBars(Action.START, productTemplate);
 		if (recipeTemplate.isMorph())
 			sendInteractionUpdate(); // morphing always succeeds after a single step, so the bars stay empty
 		else
 			advance();
-		broadcastAnimation(recipeTemplate.getSkillId(), 0);
-		broadcastAnimation(recipeTemplate.getSkillId(), 1);
+		broadcastAnimation(recipeTemplate.getSkillId(), Animation.START);
+		broadcastAnimation(recipeTemplate.getSkillId(), Animation.LOOP);
 	}
 
 	@Override
@@ -89,8 +91,8 @@ public class CraftingTask extends AbstractCraftTask {
 		}
 		CraftService.rewardSkillExp(requester, recipeTemplate, skillLvlDiff, bonus, false);
 		CraftService.failCrafting(requester, recipeTemplate, components);
-		broadcastAnimation(0, 3);
-		sendUpdate(6);
+		broadcastAnimation(0, Animation.FAILURE);
+		sendUpdate(Action.FAILURE);
 		notifyGroup(SM_SYSTEM_MESSAGE.STR_OTHER_combine_FAIL(requester.getName(), getProductLink()));
 	}
 
@@ -104,8 +106,8 @@ public class CraftingTask extends AbstractCraftTask {
 
 	@Override
 	protected void onInteractionAbort() {
-		broadcastAnimation(0, 4);
-		sendUpdate(4);
+		broadcastAnimation(0, Animation.CANCEL);
+		sendUpdate(Action.CANCEL);
 	}
 
 	@Override
@@ -129,38 +131,38 @@ public class CraftingTask extends AbstractCraftTask {
 		maxFailureValue += COMBO_BAR_INCREASE;
 		currentSuccessValue = 0;
 		currentFailureValue = 0;
-		sendNewBars(3, DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getProductId(critCount)));
-		broadcastAnimation(recipeTemplate.getSkillId(), 5);
+		sendNewBars(Action.COMBO, DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getProductId(critCount)));
+		broadcastAnimation(recipeTemplate.getSkillId(), Animation.COMBO);
 		advance();
 	}
 
 	private void finish() {
 		CraftService.rewardSkillExp(requester, recipeTemplate, skillLvlDiff, bonus, true);
-		broadcastAnimation(0, 2);
-		sendUpdate(5);
+		broadcastAnimation(0, Animation.SUCCESS);
+		sendUpdate(Action.SUCCESS);
 		CraftService.finishCrafting(requester, recipeTemplate, critCount, skillLvlDiff, responder, bonus);
 		notifyGroup(SM_SYSTEM_MESSAGE.STR_OTHER_combine_SUCCESS(requester.getName(), getProductLink()));
 	}
 
-	private void sendNewBars(int action, ItemTemplate product) {
+	private void sendNewBars(Action action, ItemTemplate product) {
 		PacketSendUtility.sendPacket(requester,
-			new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), product, maxSuccessValue, maxFailureValue, action, 0, barDelay));
+			new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), action, product, maxSuccessValue, maxFailureValue, 0, barDelay));
 		notifyGroup(SM_SYSTEM_MESSAGE.STR_OTHER_combine_START(requester.getName(), getProductLink()));
 	}
 
 	@Override
 	protected void sendInteractionUpdate() {
-		sendUpdate(craftType.getProgressId());
+		sendUpdate(craftType == CraftType.CRIT_BLUE ? Action.BLUE_CRIT : Action.PROGRESS);
 	}
 
-	private void sendUpdate(int action) {
+	private void sendUpdate(Action action) {
 		PacketSendUtility.sendPacket(requester,
-			new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), productTemplate, currentSuccessValue, currentFailureValue, action, barSpeed, barDelay));
+			new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), action, productTemplate, currentSuccessValue, currentFailureValue, barSpeed, barDelay));
 	}
 
-	private void broadcastAnimation(int skillId, int action) {
+	private void broadcastAnimation(int skillId, Animation animation) {
 		int targetObjectId = recipeTemplate.isMorph() ? 0 : responder.getObjectId();
-		PacketSendUtility.broadcastPacket(requester, new SM_CRAFT_ANIMATION(requester.getObjectId(), targetObjectId, skillId, action), true);
+		PacketSendUtility.broadcastPacket(requester, new SM_CRAFT_ANIMATION(requester.getObjectId(), targetObjectId, skillId, animation), true);
 	}
 
 	private void notifyGroup(SM_SYSTEM_MESSAGE message) {

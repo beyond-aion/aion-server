@@ -3,6 +3,7 @@ package com.aionemu.gameserver.services.craft;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,6 +25,7 @@ import com.aionemu.gameserver.model.templates.recipe.Component;
 import com.aionemu.gameserver.model.templates.recipe.ComponentsData;
 import com.aionemu.gameserver.model.templates.recipe.RecipeTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_ANIMATION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_ANIMATION.Animation;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_UPDATE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
@@ -145,32 +147,31 @@ public class CraftService {
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CRAFT_SUCCESS_GETEXP());
 	}
 
-	public static void startCrafting(Player player, int recipeId, int targetObjId, int craftType, Map<Integer, Long> sendMaterialsData) {
+	public static void startCrafting(Player player, int recipeId, int toolObjectId, boolean isBoosted, Set<Integer> materialItemIds) {
 		RecipeTemplate recipeTemplate = DataManager.RECIPE_DATA.getRecipeTemplateById(recipeId);
 		if (recipeTemplate == null) {
 			AuditLogger.log(player, "tried to craft unknown recipe " + recipeId);
 			return;
 		}
-		ComponentsData components = findComponents(recipeTemplate, sendMaterialsData);
+		ComponentsData components = findComponents(recipeTemplate, materialItemIds);
 		if (components == null) {
-			AuditLogger.log(player, "tried to craft recipe " + recipeTemplate.getId() + " without sending any of its component sets " + sendMaterialsData.keySet());
+			AuditLogger.log(player, "tried to craft recipe " + recipeTemplate.getId() + " without sending any of its component sets " + materialItemIds);
 			return;
 		}
 
 		int skillId = recipeTemplate.getSkillId();
-		VisibleObject target = player.getKnownList().getObject(targetObjId);
+		VisibleObject target = player.getKnownList().getObject(toolObjectId);
 
-		boolean isBoosted = craftType == 1;
 		Map<Integer, Integer> requiredItems = getRequiredItems(components, isBoosted ? getBonusReqItem(skillId) : 0);
 		if (!checkCraft(player, recipeTemplate, skillId, target, isBoosted, requiredItems)) {
-			sendCancelCraft(player, skillId, targetObjId);
+			sendCancelCraft(player, skillId, toolObjectId);
 			return;
 		}
 		// a production of a limited recipe is used up on craft start, regardless of the result
 		player.getRecipeList().decreaseProductionLimit(player, recipeId);
 		// another thread (e.g. an exchange) can take the components after they were checked
 		if (!player.getInventory().decreaseByItemIds(player, requiredItems)) {
-			sendCancelCraft(player, skillId, targetObjId);
+			sendCancelCraft(player, skillId, toolObjectId);
 			return;
 		}
 		if (recipeTemplate.getDp() != null)
@@ -282,17 +283,17 @@ public class CraftService {
 	/**
 	 * The client doesn't say which component set of the recipe it uses, but it sends all items of the set.
 	 */
-	static ComponentsData findComponents(RecipeTemplate recipeTemplate, Map<Integer, Long> sendMaterialsData) {
+	static ComponentsData findComponents(RecipeTemplate recipeTemplate, Set<Integer> materialItemIds) {
 		for (ComponentsData componentsData : recipeTemplate.getComponents()) {
-			if (componentsData.getComponent().stream().allMatch(component -> sendMaterialsData.containsKey(component.getItemId())))
+			if (componentsData.getComponent().stream().allMatch(component -> materialItemIds.contains(component.getItemId())))
 				return componentsData;
 		}
 		return null;
 	}
 
 	private static void sendCancelCraft(Player player, int skillId, int targetObjId) {
-		PacketSendUtility.broadcastPacket(player, new SM_CRAFT_ANIMATION(player.getObjectId(), targetObjId, 0, 4), true);
-		PacketSendUtility.sendPacket(player, new SM_CRAFT_UPDATE(skillId, null, 0, 0, 4, 0, 0));
+		PacketSendUtility.broadcastPacket(player, new SM_CRAFT_ANIMATION(player.getObjectId(), targetObjId, 0, Animation.CANCEL), true);
+		PacketSendUtility.sendPacket(player, new SM_CRAFT_UPDATE(skillId));
 	}
 
 	private static boolean isBoostTool(VisibleObject tool) {
