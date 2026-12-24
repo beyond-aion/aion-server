@@ -40,7 +40,7 @@ public class ProvokerEffect extends ShieldEffect {
 	@Override
 	public void startEffect(Effect effect) {
 		Creature effector = effect.getEffector();
-		ObserverType observerType = hitType == HitType.NMLATK || hitType == HitType.BACKATK ? ObserverType.ATTACK : ObserverType.ATTACKED;
+		ObserverType observerType = hitType == HitType.NMLATK || hitType == HitType.BACKATK ? ObserverType.ATTACK : ObserverType.HIT_RECEIVED;
 		effect.addObserver(effect.getEffected(), new ActionObserver(observerType) {
 
 			@Override
@@ -49,7 +49,7 @@ public class ProvokerEffect extends ShieldEffect {
 			}
 
 			@Override
-			public void attacked(Creature attacker, int attackSkillId) {
+			public void hitReceived(Creature attacker, int attackSkillId) {
 				tryApplyEffect(attacker, attackSkillId, effector);
 			}
 

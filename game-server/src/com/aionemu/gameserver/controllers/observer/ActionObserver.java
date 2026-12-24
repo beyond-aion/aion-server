@@ -50,6 +50,12 @@ public class ActionObserver {
 	public void attacked(Creature creature, int skillId) {
 	}
 
+	/**
+	 * @param skillId 0 for auto attacks
+	 */
+	public void hitReceived(Creature attacker, int skillId) {
+	}
+
 	public void attack(Creature creature, int skillId) {
 	}
 
