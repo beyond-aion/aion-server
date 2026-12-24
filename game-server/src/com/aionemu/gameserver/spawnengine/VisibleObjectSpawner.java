@@ -166,10 +166,11 @@ public class VisibleObjectSpawner {
 	public static Npc spawnPostman(final Player owner) {
 		int npcId = owner.getRace() == Race.ELYOS ? 798100 : 798101;
 		NpcTemplate template = DataManager.NPC_DATA.getNpcTemplate(npcId);
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(owner.getHeading()));
-		Vector3f pos = GeoService.getInstance().getClosestCollision(owner, owner.getX() + (float) (Math.cos(radian) * 7),
-			owner.getY() + (float) (Math.sin(radian) * 7), owner.getZ());
-		SpawnTemplate spawn = SpawnEngine.newSingleTimeSpawn(owner.getWorldId(), npcId, pos.getX(), pos.getY(), pos.getZ(), (byte) 0);
+		Vector3f ownerPos = GeoService.getInstance().calculateCurrentGeoPosition(owner);
+		Vector3f pos = GeoService.getInstance().findReachablePlace(owner.getWorldId(), owner.getInstanceId(), ownerPos.getX(), ownerPos.getY(),
+			ownerPos.getZ(), PositionUtil.convertHeadingToAngle(owner.getHeading()), 4, 6);
+		byte heading = PositionUtil.getHeadingTowards(pos.getX(), pos.getY(), owner.getX(), owner.getY());
+		SpawnTemplate spawn = SpawnEngine.newSingleTimeSpawn(owner.getWorldId(), npcId, pos.getX(), pos.getY(), pos.getZ(), heading);
 		Npc postman = new Npc(new NpcController(), spawn, template);
 		postman.setCreatorId(owner.getObjectId());
 		postman.setMasterName(owner.getName());
