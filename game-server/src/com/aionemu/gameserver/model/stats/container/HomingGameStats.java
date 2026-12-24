@@ -37,10 +37,10 @@ public class HomingGameStats extends SummonedObjectGameStats {
 		Homing homing = (Homing) owner;
 		int power = getStatsTemplate().getMagicalAttack();
 		SkillTemplate skill = DataManager.SKILL_DATA.getSkillTemplate(homing.getSkillId());
-		int skillLvl = skill.getLvl();
+		int grade = skill.getGrade();
 		if (homing.getName().equals("gryphu"))
 			power = 324;
-		switch (skillLvl) {
+		switch (grade) {
 			case 3:
 				if (homing.getName().equals("stone energy"))
 					power = 316;

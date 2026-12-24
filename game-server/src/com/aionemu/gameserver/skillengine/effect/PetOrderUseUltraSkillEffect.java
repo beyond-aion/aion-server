@@ -44,10 +44,11 @@ public class PetOrderUseUltraSkillEffect extends EffectTemplate {
 				.warn("Couldn't find summon skill template for ID {} (summon order skill ID {})", petUseSkillId, orderSkillId);
 			return;
 		}
-		int skillLvl = skillTemplate.getLvl();
 		int targetId = effect.getEffected().getObjectId();
-		effector.getSummon().addSkillOrder(petUseSkillId, skillLvl, effect.getEffected(), release);
-		PacketSendUtility.sendPacket(effector, new SM_SUMMON_USESKILL(effectorId, petUseSkillId, skillLvl, targetId));
+		// the summon casts at the level of the skill that summoned it, the level of the order skill does not carry over
+		int skillLevel = effector.getSummon().getSkillLevel();
+		effector.getSummon().addSkillOrder(petUseSkillId, skillLevel, effect.getEffected(), release);
+		PacketSendUtility.sendPacket(effector, new SM_SUMMON_USESKILL(effectorId, petUseSkillId, skillLevel, targetId));
 	}
 
 	@Override

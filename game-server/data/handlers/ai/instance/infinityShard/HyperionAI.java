@@ -10,7 +10,6 @@ import com.aionemu.gameserver.ai.HpPhases;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.model.EmotionType;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -79,11 +78,6 @@ public class HyperionAI extends AggressiveNpcAI implements HpPhases.PhaseHandler
 			return ItemAttackType.MAGICAL_EARTH;
 		}
 		return ItemAttackType.PHYSICAL;
-	}
-
-	@Override
-	public AttackHandAnimation modifyAttackHandAnimation(AttackHandAnimation attackHandAnimation) {
-		return Rnd.get(AttackHandAnimation.values());
 	}
 
 	@Override

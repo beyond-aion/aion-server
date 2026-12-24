@@ -110,6 +110,7 @@ public class SM_ATTACK_STATUS extends AionServerPacket {
 		this.value = switch (type) {
 			case DAMAGE, DELAYDAMAGE, FALL_DAMAGE, FP_DAMAGE, FP_DAMAGE_INSTANT, DELAYED_FP_DAMAGE, MAGICCOUNTERATK, DISPELBUFFCOUNTERATK, USED_HP,
 				DROWNING, USED_MP, DAMAGE_MP -> -value;
+			case REGULAR -> 0; // SM_ATTACK or SM_CASTSPELL_RESULT already carries the amount
 			default -> value;
 		};
 		this.hpOrMpPercentage = switch (type) {
