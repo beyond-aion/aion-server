@@ -1,15 +1,14 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * Instantly moves the object to the given position and cancels movement on client side if it is a player.
  * 
  * @author Sweetkr
  */
-public class SM_POSITION extends AionServerPacket {
+public class SM_POSITION extends SharedServerPacket {
 
 	private final VisibleObject object;
 
@@ -18,7 +17,7 @@ public class SM_POSITION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(object.getObjectId());
 		writeF(object.getX());
 		writeF(object.getY());

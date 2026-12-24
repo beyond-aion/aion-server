@@ -89,7 +89,7 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 		AionConnection connection = new AionConnection(channel, new SequentialExecutor(packetExecutor));
 		NettyPipeline.init(channel, connection, MAX_PACKET_SIZE, AionServerPacket.MAX_CLIENT_SUPPORTED_PACKET_SIZE,
 			new AionCryptHandler(connection, connection.getCrypt()));
-		channel.pipeline().addFirst("flushCoalescing", new FlushCoalescingHandler());
+		channel.pipeline().addAfter("packetEncoder", "flushCoalescing", new FlushCoalescingHandler(NetworkConfig.SEND_INTERVAL_MILLIS));
 		return connection;
 	}
 
@@ -172,6 +172,11 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 		if (packet.getClass() != SM_MESSAGE.class && canReceivePacketInfoInChat()) // sent after this packet, it's being written right now
 			getChannel().eventLoop().execute(() -> sendPacketInfo(packet));
 		packet.write(this, buffer);
+	}
+
+	@Override
+	protected final void encrypt(ByteBuf buffer, int start) {
+		crypt.encrypt(buffer, start + 2); // everything after the size header
 	}
 
 	private boolean canReceivePacketInfoInChat() {

@@ -8,6 +8,8 @@ public class KnownObject {
 
 	private final VisibleObject object;
 	private boolean visible;
+	private volatile boolean removed;
+	private volatile KnownObject counterpart;
 
 	public KnownObject(VisibleObject object) {
 		this.object = object;
@@ -29,6 +31,26 @@ public class KnownObject {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Same as {@code get().getKnownList().sees(owner)}, but looks the owner up only once instead of on each call.
+	 *
+	 * @param owner
+	 *          the owner of the list this known object is in
+	 */
+	boolean sees(VisibleObject owner) {
+		KnownObject counterpart = this.counterpart;
+		if (counterpart == null || counterpart.removed) {
+			counterpart = object.getKnownList().knownObjects.get(owner);
+			this.counterpart = counterpart;
+		}
+		return counterpart != null && counterpart.visible;
+	}
+
+	void setRemoved() {
+		removed = true;
+		counterpart = null;
 	}
 
 	@Override

@@ -5,15 +5,14 @@ import java.util.stream.Collectors;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.SkillTargetSlot;
 
 /**
  * @author ATracer
  */
-public class SM_ABNORMAL_EFFECT extends AionServerPacket {
+public class SM_ABNORMAL_EFFECT extends SharedServerPacket {
 
 	private Creature effected;
 	private int effectType;
@@ -36,7 +35,7 @@ public class SM_ABNORMAL_EFFECT extends AionServerPacket {
 
 	@Override
 	@SuppressWarnings("fallthrough")
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(effected.getObjectId());
 		writeC(effectType); // unk
 		writeD(0); // TODO time

@@ -7,6 +7,7 @@ import java.net.SocketAddress;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 import org.junit.jupiter.api.AfterEach;
@@ -96,6 +97,7 @@ public class NettyConnectionTest {
 		private final AtomicInteger disconnects = new AtomicInteger();
 		private final CountDownLatch disconnectLatch = new CountDownLatch(1);
 		private volatile IntConsumer packetAction = _ -> {};
+		private Consumer<ByteBuf> packetWritten = _ -> {};
 		private volatile List<Integer> executedBeforeDisconnect;
 		private boolean readFailureFatal = true;
 		private volatile boolean disconnected;
@@ -121,6 +123,12 @@ public class NettyConnectionTest {
 		protected BaseClientPacket<?> createPacket(ByteBuf data) {
 			createdPackets++;
 			return new TestClientPacket(this);
+		}
+
+		@Override
+		protected void writePacket(TestServerPacket packet, ByteBuf buffer) {
+			super.writePacket(packet, buffer);
+			packetWritten.accept(buffer);
 		}
 
 		@Override
@@ -453,5 +461,78 @@ public class NettyConnectionTest {
 			for (Future<ByteBuf> result : results)
 				assertEquals(expected, result.get());
 		}
+	}
+
+	@Test
+	public void sendsPacketsInOneBufferUntilTheNextFlush() {
+		for (int i = 1; i <= 3; i++)
+			channel.write(new TestServerPacket(i, false), channel.voidPromise());
+		assertNull(channel.readOutbound());
+		channel.flush();
+		ByteBuf out = channel.readOutbound();
+		for (int i = 1; i <= 3; i++) {
+			int size = out.readUnsignedShortLE();
+			out.skipBytes(size - 2);
+		}
+		assertFalse(out.isReadable());
+		out.release();
+		assertNull(channel.readOutbound());
+	}
+
+	@Test
+	public void passesOnAFullBufferWithoutFlush() {
+		int writtenBytes = 0;
+		while (channel.unsafe().outboundBuffer().totalPendingWriteBytes() == 0) {
+			assertTrue(writtenBytes < PacketEncoder.MAX_BUFFER_SIZE + MAX_PACKET_SIZE, "the buffer grows without limit");
+			channel.write(new TestServerPacket(50, false), channel.voidPromise());
+			writtenBytes += 52;
+		}
+	}
+
+	@Test
+	public void writesOtherMessagesAfterThePacketsBeforeThem() {
+		channel.write(new TestServerPacket(1, false), channel.voidPromise());
+		ByteBuf raw = Unpooled.buffer().writeByte(42);
+		channel.writeAndFlush(raw);
+		ByteBuf packet = channel.readOutbound();
+		assertNotSame(raw, packet);
+		packet.release();
+		assertSame(raw, channel.readOutbound());
+		raw.release();
+	}
+
+	@Test
+	public void completesThePromiseOfAPacketAndReleasesUnsentPackets() {
+		assertTrue(channel.writeAndFlush(new TestServerPacket(1, false)).isSuccess());
+		assertTrue(channel.writeAndFlush(new TestServerPacket(1, true)).isSuccess()); // dropped, but nobody may wait for it forever
+		sentPackets();
+		List<ByteBuf> buffers = new ArrayList<>();
+		connection.packetWritten = buffers::add;
+		channel.write(new TestServerPacket(1, false), channel.voidPromise());
+		channel.unsafe().closeForcibly();
+		channel.finishAndReleaseAll();
+		assertEquals(1, buffers.size());
+		assertEquals(0, buffers.getFirst().refCnt());
+	}
+
+	@Test
+	public void broadcastKeepsTheOrderOfPackets() {
+		PacketBroadcast<TestServerPacket> broadcast = new PacketBroadcast<>(new TestServerPacket(2, false));
+		assertTrue(broadcast.isEmpty());
+		connection.sendPacket(new TestServerPacket(1, false));
+		broadcast.add(connection);
+		assertFalse(broadcast.isEmpty());
+		broadcast.send();
+		connection.sendPacket(new TestServerPacket(3, false));
+		assertEquals(List.of(1, 2, 3), sentPackets().stream().map(p -> p.length).toList());
+	}
+
+	@Test
+	public void broadcastSkipsClosingConnections() {
+		PacketBroadcast<TestServerPacket> broadcast = new PacketBroadcast<>(new TestServerPacket(2, false));
+		broadcast.add(connection);
+		connection.close();
+		broadcast.send();
+		assertTrue(sentPackets().isEmpty());
 	}
 }

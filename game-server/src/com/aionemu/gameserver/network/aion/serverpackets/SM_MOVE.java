@@ -6,15 +6,14 @@ import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.controllers.movement.PlayableMoveController;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * This packet is displaying movement of players etc.
  *
  * @author -Nemesiss-
  */
-public class SM_MOVE extends AionServerPacket {
+public class SM_MOVE extends SharedServerPacket {
 
 	private final int objectId;
 	private final float x, y, z;
@@ -78,7 +77,7 @@ public class SM_MOVE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection client) {
+	protected void writeImpl() {
 		writeD(objectId);
 		writeF(x);
 		writeF(y);

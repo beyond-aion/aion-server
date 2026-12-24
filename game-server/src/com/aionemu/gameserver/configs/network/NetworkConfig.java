@@ -75,6 +75,13 @@ public class NetworkConfig {
 	public static int IO_THREADS;
 
 	/**
+	 * Minimum time in milliseconds between two sends to the same client. Packets following sooner wait and are sent together, a single packet is
+	 * still sent immediately. 0 sends every packet immediately.
+	 */
+	@Property(key = "gameserver.network.client.send_interval_millis", defaultValue = "1")
+	public static int SEND_INTERVAL_MILLIS;
+
+	/**
 	 * Maximum number of packets of one client that may wait for execution. A client exceeding it gets disconnected.
 	 */
 	@Property(key = "gameserver.network.packet.processor.max_pending_per_connection", defaultValue = "500")

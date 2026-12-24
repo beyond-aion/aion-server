@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.items.ItemUseAnimation;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author ATracer
  */
-public class SM_ITEM_USAGE_ANIMATION extends AionServerPacket {
+public class SM_ITEM_USAGE_ANIMATION extends SharedServerPacket {
 
 	private final int playerObjId;
 	private final int targetObjId;
@@ -52,7 +51,7 @@ public class SM_ITEM_USAGE_ANIMATION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjId);
 		writeD(targetObjId);
 		writeD(itemObjId);

@@ -13,27 +13,36 @@ import io.netty.util.concurrent.AbstractScheduledEventExecutor;
 import io.netty.util.concurrent.EventExecutor;
 
 /**
- * Sends a packet immediately if the last one was sent at least a millisecond ago. Otherwise it waits for the rest of that millisecond and is sent
+ * Sends a packet immediately if the last one was sent at least the given interval ago. Otherwise it waits for the rest of the interval and is sent
  * together with all packets written meanwhile. In a crowd, every player receives thousands of packets per second, and one system call for each of
  * them keeps the network threads so busy that packets wait much longer than that.
  */
 public class FlushCoalescingHandler extends ChannelOutboundHandlerAdapter {
 
 	private static final Logger log = LoggerFactory.getLogger(FlushCoalescingHandler.class);
-	static final long INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(1);
 
 	private static final Map<EventExecutor, DelayedFlushes> delayedFlushesByEventLoop = Collections.synchronizedMap(new WeakHashMap<>());
 
+	private final long intervalNanos;
 	private ChannelHandlerContext ctx;
 	private DelayedFlushes delayedFlushes;
 	private long lastFlushNanos;
 	private boolean isFlushPending;
 
+	/**
+	 * @param intervalMillis
+	 *          Longest time a packet waits for others, 0 to send every packet immediately. Must be the same for all channels of an event loop, since
+	 *          they share a timer.
+	 */
+	public FlushCoalescingHandler(int intervalMillis) {
+		intervalNanos = TimeUnit.MILLISECONDS.toNanos(intervalMillis);
+	}
+
 	@Override
 	public void handlerAdded(ChannelHandlerContext ctx) {
 		this.ctx = ctx;
 		delayedFlushes = delayedFlushesByEventLoop.computeIfAbsent(ctx.executor(), _ -> new DelayedFlushes());
-		lastFlushNanos = nanoTime() - INTERVAL_NANOS;
+		lastFlushNanos = nanoTime() - intervalNanos;
 	}
 
 	@Override
@@ -46,7 +55,7 @@ public class FlushCoalescingHandler extends ChannelOutboundHandlerAdapter {
 		if (isFlushPending)
 			return;
 		isFlushPending = true;
-		long delayNanos = lastFlushNanos + INTERVAL_NANOS - nanoTime();
+		long delayNanos = lastFlushNanos + intervalNanos - nanoTime();
 		if (delayNanos <= 0)
 			flushPending();
 		else

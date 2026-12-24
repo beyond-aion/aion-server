@@ -17,6 +17,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.*;
 
 import com.aionemu.commons.network.netty.NettyServer;
+import com.aionemu.commons.network.netty.PacketBroadcast;
 import com.aionemu.commons.network.netty.Transport;
 import com.aionemu.gameserver.configs.network.NetworkConfig;
 
@@ -40,7 +41,7 @@ import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
 public class AionTransportStressTest {
 
 	private static final byte[] STATIC_KEY = "nKO/WctQ0AVLbpzfBkS6NevDYT8ourG5CRlmdjyJ72aswx4EPq1UgZhFMXH?3iI9".getBytes(StandardCharsets.US_ASCII);
-	private static final int OPCODE = 998;
+	private static final int OPCODE = 998, SHARED_OPCODE = 995;
 	private static final int CONNECTIONS = Integer.getInteger("stress.connections", 1000);
 	private static final int SENDERS = Integer.getInteger("stress.senders", 8);
 	private static final int BROADCASTS_PER_SENDER = Integer.getInteger("stress.broadcasts", 200);
@@ -50,6 +51,7 @@ public class AionTransportStressTest {
 		NetworkConfig.PACKET_PROCESSOR_MAX_PENDING_PACKETS_PER_CONNECTION = 500;
 		NetworkConfig.MAX_PENDING_SEND_KILOBYTES = 4096;
 		NetworkConfig.MAX_SEND_STALL_SECONDS = 60;
+		NetworkConfig.SEND_INTERVAL_MILLIS = 1;
 		NetworkConfig.CLIENT_AUTH_TIMEOUT_SECONDS = 0;
 	}
 
@@ -106,9 +108,15 @@ public class AionTransportStressTest {
 						int sender = s;
 						senders.execute(() -> {
 							for (int seq = 0; seq < BROADCASTS_PER_SENDER; seq++) {
-								StressPacket packet = new StressPacket(sender, seq);
-								for (AionConnection c : connections)
-									c.sendPacket(packet);
+								AionServerPacket packet = seq % 3 == 0 ? new StressPacket(sender, seq) : new SharedStressPacket(sender, seq);
+								if (seq % 2 == 0) {
+									for (AionConnection c : connections)
+										c.sendPacket(packet);
+								} else {
+									PacketBroadcast<AionServerPacket> broadcast = new PacketBroadcast<>(packet);
+									connections.forEach(broadcast::add);
+									broadcast.send();
+								}
 							}
 						});
 					}
@@ -173,6 +181,31 @@ public class AionTransportStressTest {
 		}
 	}
 
+	static class SharedStressPacket extends SharedServerPacket {
+
+		static {
+			register(SHARED_OPCODE, SharedStressPacket.class);
+		}
+
+		final int sender, seq;
+
+		SharedStressPacket(int sender, int seq) {
+			this.sender = sender;
+			this.seq = seq;
+		}
+
+		@Override
+		protected void writeImpl() {
+			writeD(sender);
+			writeD(seq);
+			int length = StressPacket.length(sender, seq);
+			writeH(length);
+			for (int i = 0; i < length; i++)
+				writeC(StressPacket.byteAt(sender, seq, i));
+			writeS("s" + sender + "#" + seq);
+		}
+	}
+
 	private static class Client extends SimpleChannelInboundHandler<ByteBuf> {
 
 		private final int expected;
@@ -228,7 +261,8 @@ public class AionTransportStressTest {
 
 		private String check(ByteBuf p) {
 			int wireOpcode = p.readUnsignedShortLE();
-			if ((wireOpcode ^ 0xDF) - 207 != OPCODE || p.readByte() != 0x44 || p.readUnsignedShortLE() != (~wireOpcode & 0xFFFF))
+			int opcode = (wireOpcode ^ 0xDF) - 207;
+			if (opcode != OPCODE && opcode != SHARED_OPCODE || p.readByte() != 0x44 || p.readUnsignedShortLE() != (~wireOpcode & 0xFFFF))
 				return "header";
 			int sender = p.readIntLE(), seq = p.readIntLE();
 			if (sender < 0 || sender >= SENDERS || seq != nextSeq[sender])
