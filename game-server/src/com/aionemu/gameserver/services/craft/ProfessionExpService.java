@@ -39,7 +39,7 @@ public class ProfessionExpService {
 	public static void addSkillExp(Player player, int skillId, int skillExp, int bonus, Rates rate) {
 		StatEnum boostStat = StatEnum.getModifier(skillId);
 		int percent = bonus + (boostStat == null ? 100 : player.getGameStats().getStat(boostStat, 100).getCurrent());
-		player.getSkillList().addSkillXp(player, skillId, (int) (rate.calcResult(player, skillExp) * percent / 100));
+		player.getSkillList().addSkillXp(player, skillId, rate.calcResult(player, skillExp) * percent / 100);
 	}
 
 	public static long calculateGatheringExp(int sourceLvl, int skillLvl, boolean isHumanGathering) {
