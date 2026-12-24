@@ -27,7 +27,10 @@ public class CraftLearnAction extends AbstractItemAction {
 		// must come first, the design would be lost if the recipe could not be stored
 		if (!RecipeService.addRecipe(player, recipeid, false))
 			return;
-		player.getInventory().decreaseByObjectId(parentItem.getObjectId(), 1);
+		if (!player.getInventory().decreaseByObjectId(parentItem.getObjectId(), 1)) {
+			player.getRecipeList().deleteRecipe(player, recipeid);
+			return;
+		}
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_USE_ITEM(parentItem.getL10n()));
 		// client shows the "you learned" toast from this
 		PacketSendUtility.sendPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemTemplate()

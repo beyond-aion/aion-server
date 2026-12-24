@@ -2,6 +2,8 @@ package com.aionemu.gameserver.skillengine.task;
 
 import static com.aionemu.gameserver.controllers.observer.ObserverType.*;
 
+import java.util.Map;
+
 import com.aionemu.gameserver.controllers.observer.ActionObserver;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Gatherable;
@@ -12,9 +14,11 @@ import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 import com.aionemu.gameserver.model.templates.gather.Material;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_UPDATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.Skill;
+import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
@@ -59,17 +63,27 @@ public class GatheringTask extends AbstractCraftTask {
 	@Override
 	protected void onFailureFinish() {
 		((Gatherable) responder).getController().rewardSkillExp(requester, skillLvlDiff, false);
+		showFailure();
+	}
+
+	private void showFailure() {
 		broadcastAnimation(3);
 		sendUpdate(7);
 	}
 
 	@Override
 	protected boolean onSuccessFinish() {
+		// must come first, the player could have given the item away since the start
+		if (template.getEraseValue() > 0
+			&& !requester.getInventory().decreaseByItemIds(requester, Map.of(template.getRequiredItemId(), template.getEraseValue()))) {
+			PacketSendUtility.sendPacket(requester,
+				SM_SYSTEM_MESSAGE.STR_MSG_CANT_GATHERING_B_ITEM_CHECK(ChatUtil.l10n(template.getRequiredItemNameId())));
+			showFailure();
+			return true;
+		}
 		((Gatherable) responder).getController().rewardSkillExp(requester, skillLvlDiff, true);
 		broadcastAnimation(2);
 		sendUpdate(6);
-		if (template.getEraseValue() > 0)
-			requester.getInventory().decreaseByItemId(template.getRequiredItemId(), template.getEraseValue());
 		((Gatherable) responder).getController().rewardExp(requester, skillLvlDiff);
 		ItemService.addItem(requester, material.getItemId(), Rates.GATHERING_COUNT.calcResult(requester, 1));
 		requester.getPosition().getWorldMapInstance().getInstanceHandler().onGather(requester, (Gatherable) responder);

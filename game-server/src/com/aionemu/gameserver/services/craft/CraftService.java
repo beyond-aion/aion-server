@@ -1,6 +1,8 @@
 package com.aionemu.gameserver.services.craft;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +18,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.templates.item.ItemQuality;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
+import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 import com.aionemu.gameserver.model.templates.recipe.ComboProduct;
 import com.aionemu.gameserver.model.templates.recipe.Component;
 import com.aionemu.gameserver.model.templates.recipe.ComponentsData;
@@ -157,33 +160,52 @@ public class CraftService {
 		int skillId = recipeTemplate.getSkillId();
 		VisibleObject target = player.getKnownList().getObject(targetObjId);
 
-		if (!checkCraft(player, recipeTemplate, skillId, target, craftType, components)) {
+		boolean isBoosted = craftType == 1;
+		Map<Integer, Integer> requiredItems = getRequiredItems(components, isBoosted ? getBonusReqItem(skillId) : 0);
+		if (!checkCraft(player, recipeTemplate, skillId, target, isBoosted, requiredItems)) {
 			sendCancelCraft(player, skillId, targetObjId);
 			return;
 		}
 		// a production of a limited recipe is used up on craft start, regardless of the result
 		player.getRecipeList().decreaseProductionLimit(player, recipeId);
-		consumeComponents(player, components);
+		// another thread (e.g. an exchange) can take the components after they were checked
+		if (!player.getInventory().decreaseByItemIds(player, requiredItems)) {
+			sendCancelCraft(player, skillId, targetObjId);
+			return;
+		}
 		if (recipeTemplate.getDp() != null)
 			player.getCommonData().addDp(-recipeTemplate.getDp());
 
 		int skillLvlDiff = player.getSkillList().getSkillLevel(skillId) - recipeTemplate.getDifficulty();
-		int bonus = craftType == 1 ? SKILL_EXP_BOOST : 0;
-		CraftingTask craftingTask = new CraftingTask(player, (StaticObject) target, recipeTemplate, components, skillLvlDiff, bonus);
+		int bonus = isBoosted ? SKILL_EXP_BOOST : 0;
+		StaticObject tool = recipeTemplate.isMorph() ? null : (StaticObject) target;
+		CraftingTask craftingTask = new CraftingTask(player, tool, recipeTemplate, components, skillLvlDiff, bonus);
 		player.blockQuitting();
 		player.getHotspot().blockUseForTenSeconds();
 		craftingTask.start();
 	}
 
-	private static boolean checkCraft(Player player, RecipeTemplate recipeTemplate, int skillId, VisibleObject target, int craftType, ComponentsData components) {
+	private static boolean checkCraft(Player player, RecipeTemplate recipeTemplate, int skillId, VisibleObject target, boolean isBoosted,
+		Map<Integer, Integer> requiredItems) {
+		if (player.isDead())
+			return false;
+
 		if (player.getInteractionTask() instanceof CraftingTask craftingTask && craftingTask.isInProgress()) {
 			return false;
 		}
 
 		// morphing dont need static object/npc to use
-		if (!recipeTemplate.isMorph()) {
-			if (!(target instanceof StaticObject)) {
-				AuditLogger.log(player, "tried to craft with incorrect target");
+		if (recipeTemplate.isMorph()) {
+			if (isBoosted) {
+				AuditLogger.log(player, "tried to boost morphing");
+				return false;
+			}
+		} else {
+			if (!(target instanceof StaticObject) || getToolSkillId(target.getObjectTemplate().getTemplateId()) != skillId) {
+				AuditLogger.log(player, "tried to craft recipe " + recipeTemplate.getId() + " with incorrect target " + target);
+				return false;
+			} else if (isBoosted != isBoostTool(target)) {
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_DISABLE_ABNORMAL_TOOL());
 				return false;
 			} else if (!PositionUtil.isInRange(player, target, 5, false)) {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_TOO_FAR_FROM_TOOL(target.getObjectTemplate().getL10n()));
@@ -229,39 +251,40 @@ public class CraftService {
 			return false;
 		}
 
-		for (Component component : components.getComponent()) {
-			long availableComponentCount = player.getInventory().getItemCountByItemId(component.getItemId());
-			if (availableComponentCount < component.getQuantity()) {
-				String itemL10n = DataManager.ITEM_DATA.getItemTemplate(component.getItemId()).getL10n();
-				if (component.getQuantity() == 1)
+		for (Entry<Integer, Integer> requiredItem : requiredItems.entrySet()) {
+			int count = requiredItem.getValue();
+			if (player.getInventory().getItemCountByItemId(requiredItem.getKey()) < count) {
+				String itemL10n = DataManager.ITEM_DATA.getItemTemplate(requiredItem.getKey()).getL10n();
+				if (count == 1)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_NO_COMPONENT_ITEM_SINGLE(itemL10n));
 				else
-					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_NO_COMPONENT_ITEM_MULTIPLE(itemL10n, component.getQuantity()));
+					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_NO_COMPONENT_ITEM_MULTIPLE(itemL10n, count));
 				return false;
 			}
-		}
-
-		if (craftType == 1 && !player.getInventory().decreaseByItemId(getBonusReqItem(skillId), 1)) {
-			PacketSendUtility.sendPacket(player,
-				SM_SYSTEM_MESSAGE.STR_COMBINE_NO_COMPONENT_ITEM_SINGLE(DataManager.ITEM_DATA.getItemTemplate(getBonusReqItem(skillId)).getL10n()));
-			return false;
 		}
 
 		return true;
 	}
 
-	private static void consumeComponents(Player player, ComponentsData components) {
+	/**
+	 * @return The count of each item the crafting uses up. A set can list the same item more than once, so the counts must be summed up before
+	 *         comparing them with the inventory.
+	 */
+	static Map<Integer, Integer> getRequiredItems(ComponentsData components, int boostItemId) {
+		Map<Integer, Integer> requiredItems = new LinkedHashMap<>();
 		for (Component component : components.getComponent())
-			player.getInventory().decreaseByItemId(component.getItemId(), component.getQuantity());
+			requiredItems.merge(component.getItemId(), component.getQuantity(), Integer::sum);
+		if (boostItemId != 0)
+			requiredItems.merge(boostItemId, 1, Integer::sum);
+		return requiredItems;
 	}
 
 	/**
-	 * The client doesn't say which component set of the recipe it uses, so the set is matched by its first component in the material list the client
-	 * sent.
+	 * The client doesn't say which component set of the recipe it uses, but it sends all items of the set.
 	 */
-	private static ComponentsData findComponents(RecipeTemplate recipeTemplate, Map<Integer, Long> sendMaterialsData) {
+	static ComponentsData findComponents(RecipeTemplate recipeTemplate, Map<Integer, Long> sendMaterialsData) {
 		for (ComponentsData componentsData : recipeTemplate.getComponents()) {
-			if (sendMaterialsData.containsKey(componentsData.getComponent().getFirst().getItemId()))
+			if (componentsData.getComponent().stream().allMatch(component -> sendMaterialsData.containsKey(component.getItemId())))
 				return componentsData;
 		}
 		return null;
@@ -270,6 +293,26 @@ public class CraftService {
 	private static void sendCancelCraft(Player player, int skillId, int targetObjId) {
 		PacketSendUtility.broadcastPacket(player, new SM_CRAFT_ANIMATION(player.getObjectId(), targetObjId, 0, 4), true);
 		PacketSendUtility.sendPacket(player, new SM_CRAFT_UPDATE(skillId, null, 0, 0, 4, 0, 0));
+	}
+
+	private static boolean isBoostTool(VisibleObject tool) {
+		return tool.getObjectTemplate() instanceof ItemTemplate template && template.getItemGroup() == ItemGroup.CRAFT_BOOST;
+	}
+
+	/**
+	 * @return The crafting skill the tool is made for, 0 if the object is no crafting tool
+	 */
+	static int getToolSkillId(int toolTemplateId) {
+		return switch (toolTemplateId) {
+			case 150000009, 150000017, 150000025, 150000032 -> 40001; // Cooking
+			case 150000011, 150000019, 150000027, 150000034 -> 40002; // Weaponsmithing
+			case 150000010, 150000018, 150000026, 150000033 -> 40003; // Armorsmithing
+			case 150000015, 150000022, 150000030, 150000037 -> 40004; // Tailoring
+			case 150000013, 150000021, 150000029, 150000036 -> 40007; // Alchemy
+			case 150000012, 150000020, 150000028, 150000035 -> 40008; // Handicrafting
+			case 150000023, 150000024, 150000031, 150000038 -> 40010; // Menusier
+			default -> 0;
+		};
 	}
 
 	private static int getBonusReqItem(int skillId) {

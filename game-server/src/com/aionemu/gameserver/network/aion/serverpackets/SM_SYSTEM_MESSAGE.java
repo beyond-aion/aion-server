@@ -25193,6 +25193,13 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 	}
 
 	/**
+	 * In the Crafting Window you've selected a craft table that you cannot use here.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_COMBINE_DISABLE_ABNORMAL_TOOL() {
+		return new SM_SYSTEM_MESSAGE(1401143);
+	}
+
+	/**
 	 * You can only whisper to your own faction.
 	 */
 	public static SM_SYSTEM_MESSAGE STR_MSG_CANT_WHISPER_OTHER_RACE() {

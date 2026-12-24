@@ -37,6 +37,8 @@ public class GatherableController extends VisibleObjectController<Gatherable> {
 	}
 
 	private boolean tryStartGathering(Player player) {
+		if (player.isDead())
+			return false;
 		boolean isBeginner = isBeginner(player);
 		GatherableTemplate template = getOwner().getObjectTemplate();
 		if (player.getLevel() < template.getLevelLimit()) {
