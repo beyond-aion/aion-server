@@ -51,6 +51,14 @@ public class CM_PLAYER_SEARCH extends AionClientPacket {
 			return;
 		}
 
+		// the client doesn't limit the search button or /who, so frequent searches are delayed instead of being reported by the packet flood filter
+		activePlayer.getSearchThrottle().submit(() -> search(activePlayer));
+	}
+
+	private void search(Player activePlayer) {
+		if (getConnection().getActivePlayer() != activePlayer) // left the game while the search was delayed
+			return;
+
 		List<Player> matches = new ArrayList<>();
 		for (Player player : World.getInstance().getAllPlayers()) {
 			if (!activePlayer.isStaff()) { // staff can find all players
