@@ -44,13 +44,7 @@ public class OpenAerialEffect extends EffectTemplate {
 		Creature effected = effect.getEffected();
 		Vector3f pos = effected instanceof Player player ? GeoService.getInstance().calculateCurrentGeoPosition(player)
 			: new Vector3f(effected.getX(), effected.getY(), effected.getZ());
-		float z = pos.getZ();
-		if (!effected.isFlying()) {
-			float geoZ = GeoService.getInstance().getZ(effected.getWorldId(), pos.getX(), pos.getY(), z + 2, z - 1, effected.getInstanceId());
-			if (!Float.isNaN(geoZ))
-				z = geoZ;
-		}
-		effect.setTargetLoc(pos.getX(), pos.getY(), z);
+		effect.setTargetLoc(pos.getX(), pos.getY(), pos.getZ());
 	}
 
 	@Override
