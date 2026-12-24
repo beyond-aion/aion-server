@@ -503,7 +503,10 @@
 	</xs:complexType>
 	<xs:complexType name="AbsoluteSlowEffect">
 		<xs:complexContent>
-			<xs:extension base="BufEffect" />
+			<xs:extension base="BufEffect">
+				<xs:attribute name="percent" type="xs:int" />
+				<xs:attribute name="percent_delta" type="xs:int" />
+			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:complexType name="StumbleEffect">
@@ -1714,7 +1717,6 @@
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="ADD" />
 			<xs:enumeration value="PERCENT" />
-			<xs:enumeration value="REPLACE" />
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="HealType">

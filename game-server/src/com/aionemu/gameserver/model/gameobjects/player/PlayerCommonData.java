@@ -493,21 +493,34 @@ public class PlayerCommonData extends CreatureTemplate {
 	public void setDp(int dp) {
 		if (playerClass.isStartingClass())
 			return;
-
 		Player player = getPlayer();
 		if (player == null) {
 			this.dp = dp;
 			return;
 		}
-		int oldDp = this.dp;
-		this.dp = Math.min(dp, player.getGameStats().getMaxDp().getCurrent());
-		if (this.dp == oldDp)
-			return;
-		PacketSendUtility.sendPacket(player, new SM_STATUPDATE_DP(this.dp));
-		if (getDpLevel(this.dp) != getDpLevel(oldDp)) { // others only see the level
-			PacketSendUtility.broadcastPacket(player, new SM_DP_INFO(playerObjId, this.dp), true);
+		if (updateDp(player, dp, player.getGameStats().getMaxDp().getCurrent()))
 			player.getGameStats().updateStatsAndSpeedVisually();
-		}
+	}
+
+	public void onMaxDpChanged(int maxDp) {
+		Player player = getPlayer();
+		if (player != null && !playerClass.isStartingClass())
+			updateDp(player, dp, maxDp);
+	}
+
+	/**
+	 * @return True if the DP level changed.
+	 */
+	private boolean updateDp(Player player, int newDp, int maxDp) {
+		int oldDp = dp;
+		dp = Math.min(newDp, maxDp);
+		if (dp == oldDp)
+			return false;
+		PacketSendUtility.sendPacket(player, new SM_STATUPDATE_DP(dp));
+		if (getDpLevel(dp) == getDpLevel(oldDp)) // others only see the level
+			return false;
+		PacketSendUtility.broadcastPacket(player, new SM_DP_INFO(playerObjId, dp), true);
+		return true;
 	}
 
 	private static int getDpLevel(int dp) {

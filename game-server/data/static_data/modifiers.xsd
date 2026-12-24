@@ -56,6 +56,7 @@
 			<xs:enumeration value="ALLSPEED"/>
 			<xs:enumeration value="HIT_COUNT"/>
 			<xs:enumeration value="ATTACK_RANGE"/>
+			<xs:enumeration value="ATTACK_GAP"/>
 			<xs:enumeration value="ATTACK_SPEED"/>
 			<xs:enumeration value="PHYSICAL_ATTACK"/>
 			<xs:enumeration value="PHYSICAL_ACCURACY"/>

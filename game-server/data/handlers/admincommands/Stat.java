@@ -18,6 +18,7 @@ import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.L10n;
 import com.aionemu.gameserver.model.templates.stats.ModifiersTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.skillengine.effect.AbstractAbsoluteStatEffect;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -67,7 +68,8 @@ public class Stat extends AdminCommand {
 				sendInfo(admin, "Invalid stat set ID.");
 				return;
 			}
-			template.getModifiers().forEach(m -> applyStatFunction(creature, m));
+			applyStatFunctions(creature, template.getModifiers());
+			AbstractAbsoluteStatEffect.grantCurrentValues(creature, template.getModifiers());
 			sendInfo(admin, "Applied absolute stats to " + name(creature) + ".");
 		} else {
 			sendInfo(admin);
@@ -133,15 +135,22 @@ public class Stat extends AdminCommand {
 		StatEnum stat = findStat(admin, searchStat);
 		if (stat == null)
 			return;
-		applyStatFunction(target, new CommandStatFunction(stat, value));
+		applyStatFunctions(target, List.of(new CommandStatFunction(stat, value)));
 		String targetInfo = admin.equals(target) ? "Your " : name(target) + "'s ";
 		sendInfo(admin, targetInfo + ChatUtil.color(stat.name(), Color.WHITE) + " is now set to " + value + ".");
 	}
 
-	private void applyStatFunction(Creature creature, StatFunction statFunction) {
-		StatOwner statOwner = CommandStatOwner.get(statFunction.getName());
-		creature.getGameStats().endEffect(statOwner);
-		creature.getGameStats().addEffect(statOwner, List.of(statFunction));
+	/**
+	 * Replaces the previously applied functions of each stat, keeping several functions of the same stat (like a maximum and its bonus) together.
+	 */
+	private void applyStatFunctions(Creature creature, List<StatFunction> statFunctions) {
+		Map<StatEnum, List<StatFunction>> functionsByStat = statFunctions.stream()
+			.collect(Collectors.groupingBy(StatFunction::getName, () -> new EnumMap<>(StatEnum.class), Collectors.toList()));
+		functionsByStat.forEach((stat, functions) -> {
+			StatOwner statOwner = CommandStatOwner.get(stat);
+			creature.getGameStats().endEffect(statOwner);
+			creature.getGameStats().addEffect(statOwner, functions);
+		});
 	}
 
 	public void cancelStatOverrides(Player admin, Creature target) {
