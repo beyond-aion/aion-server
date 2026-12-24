@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import static com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE.*;
-
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 import com.aionemu.gameserver.model.templates.gather.Material;
 import com.aionemu.gameserver.network.aion.AionConnection;
@@ -15,48 +14,87 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 public class SM_GATHER_UPDATE extends AionServerPacket {
 
 	private final int skillId;
-	private final int action;
+	private final Action action;
 	private final int itemId;
-	private final int success;
-	private final int failure;
-	private final String l10n;
-	private final int executionSpeed;
-	private final int delay;
+	private final int successValue;
+	private final int failureValue;
+	private final int barSpeed;
+	private final int barDelay;
+	private final int msgId;
+	private final String itemNameL10n;
 
-	public SM_GATHER_UPDATE(GatherableTemplate template, Material material, int success, int failure, int action, int executionSpeed, int delay) {
+	/**
+	 * @param successValue
+	 *          progress of the success bar, or its size if the action is {@link Action#START}
+	 * @param failureValue
+	 *          progress of the failure bar, or its size if the action is {@link Action#START}
+	 * @param barSpeed
+	 *          time in milliseconds the bars take to move to their new values
+	 * @param barDelay
+	 *          time in milliseconds before the bars start to move
+	 */
+	public SM_GATHER_UPDATE(Player player, GatherableTemplate template, Action action, Material material, int successValue, int failureValue,
+		int barSpeed, int barDelay) {
 		this.skillId = template.getHarvestSkill();
 		this.action = action;
 		this.itemId = material.getItemId();
-		this.success = success;
-		this.failure = failure;
-		this.executionSpeed = executionSpeed;
-		this.delay = delay;
-		this.l10n = material.getL10n();
+		this.successValue = successValue;
+		this.failureValue = failureValue;
+		this.barSpeed = barSpeed;
+		this.barDelay = barDelay;
+		this.msgId = player.getLevel() < 10 ? action.beginnerMsgId : action.msgId;
+		this.itemNameL10n = action.showsItemName ? material.getL10n() : null;
+	}
+
+	/**
+	 * Tells the client that the gathering could not be started, makes it deselect the targeted gatherable.
+	 */
+	public SM_GATHER_UPDATE() {
+		this.skillId = 0;
+		this.action = Action.REFUSE;
+		this.itemId = 0;
+		this.successValue = 0;
+		this.failureValue = 0;
+		this.barSpeed = 0;
+		this.barDelay = 0;
+		this.msgId = 0;
+		this.itemNameL10n = null;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
 		writeH(skillId);
-		writeC(action);
+		writeC(action.id);
 		writeD(itemId);
-		writeD(success);
-		writeD(failure);
-		writeD(executionSpeed);
-		writeD(delay);
-		switch (action) {
-			case 0 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_START_1_BASIC(null).getId()); // init
-			case 1 -> writeSystemMsgInfo(0); // For updates both for ground and aerial
-			case 2 -> writeSystemMsgInfo(0); // Light blue bar = +10%
-			case 3 -> writeSystemMsgInfo(0); // Purple bar = 100%
-			case 5 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_CANCEL_1_BASIC().getId()); // canceled
-			case 6 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_SUCCESS_1_BASIC(null).getId()); // success
-			case 7 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_FAIL_1_BASIC(null).getId()); // failure
-			case 8 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_OCCUPIED_BY_OTHER().getId()); // deselects target
-		}
+		writeD(successValue);
+		writeD(failureValue);
+		writeD(barSpeed);
+		writeD(barDelay);
+		writeD(msgId);
+		writeS(itemNameL10n);
 	}
 
-	private void writeSystemMsgInfo(int msgId) {
-		writeD(msgId); // msgId
-		writeS(msgId == 0 ? null : l10n); // parameter
+	public enum Action {
+
+		START(0, 1330011, 1330077, true),
+		PROGRESS(1, 0, 0, false),
+		BLUE_CRIT(2, 0, 0, false),
+		PURPLE_CRIT(3, 0, 0, false),
+		CANCEL(5, 1330026, 1330080, false),
+		SUCCESS(6, 0, 0, false), // the client announces the item from the inventory update
+		FAILURE(7, 1330021, 1330079, true),
+		REFUSE(8, 0, 0, false);
+
+		private final int id;
+		private final int beginnerMsgId;
+		private final int msgId;
+		private final boolean showsItemName;
+
+		Action(int id, int beginnerMsgId, int msgId, boolean showsItemName) {
+			this.id = id;
+			this.beginnerMsgId = beginnerMsgId;
+			this.msgId = msgId;
+			this.showsItemName = showsItemName;
+		}
 	}
 }

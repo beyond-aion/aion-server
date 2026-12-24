@@ -111,6 +111,7 @@
 	<import file="pets/pet_feed.xml" />
 	<import file="pets/pets.xml" />
 	<import file="player_experience_table.xml" />
+	<import file="profession_experience_table.xml" />
 	<import file="exp_mod_table/pvp_exp_table.xml"/>
 	<import file="exp_mod_table/pvp_exp_mod_table.xml"/>
 	<import file="exp_mod_table/party_exp_mod_table.xml"/>

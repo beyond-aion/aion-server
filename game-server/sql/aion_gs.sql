@@ -867,6 +867,7 @@ CREATE TABLE `player_skills` (
   `player_id` int NOT NULL,
   `skill_id` int NOT NULL,
   `skill_level` int NOT NULL DEFAULT '1',
+  `skill_xp` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`player_id`,`skill_id`),
   CONSTRAINT `player_skills_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

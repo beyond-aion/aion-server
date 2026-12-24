@@ -14,9 +14,15 @@ public class ComboProduct {
 
 	@XmlAttribute
 	protected int itemid;
+	@XmlAttribute
+	protected int chance;
 
 	public int getItemId() {
 		return itemid;
+	}
+
+	public int getChance() {
+		return chance;
 	}
 
 }

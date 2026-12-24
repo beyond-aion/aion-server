@@ -5,64 +5,89 @@ import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 
 /**
+ * Updates the crafting window of the player: the success and failure bar and the result.
+ * 
  * @author Mr. Poke, Yeats
  */
 public class SM_CRAFT_UPDATE extends AionServerPacket {
 
-	private int skillId;
-	private int itemId;
-	private int action;
-	private int success;
-	private int failure;
-	private String itemNameL10n;
-	private int executionSpeed;
-	private int delay;
+	private final int skillId;
+	private final Action action;
+	private final int itemId;
+	private final int successValue;
+	private final int failureValue;
+	private final int barSpeed;
+	private final int barDelay;
+	private final String itemNameL10n;
 
-	public SM_CRAFT_UPDATE(int skillId, ItemTemplate item, int success, int failure, int action, int executionSpeed, int delay) {
-		this.action = action;
+	/**
+	 * @param item
+	 *          the product of the recipe
+	 * @param successValue
+	 *          progress of the success bar, or its size if the action is {@link Action#START} or {@link Action#COMBO}
+	 * @param failureValue
+	 *          progress of the failure bar, or its size if the action is {@link Action#START} or {@link Action#COMBO}
+	 * @param barSpeed
+	 *          time in milliseconds the bars take to move to their new values
+	 * @param barDelay
+	 *          time in milliseconds before the bars start to move
+	 */
+	public SM_CRAFT_UPDATE(int skillId, Action action, ItemTemplate item, int successValue, int failureValue, int barSpeed, int barDelay) {
 		this.skillId = skillId;
+		this.action = action;
 		this.itemId = item.getTemplateId();
-		this.success = success;
-		this.failure = failure;
-		this.itemNameL10n = item.getL10n();
-		this.executionSpeed = executionSpeed;
-		this.delay = delay;
+		this.successValue = successValue;
+		this.failureValue = failureValue;
+		this.barSpeed = barSpeed;
+		this.barDelay = barDelay;
+		this.itemNameL10n = action.showsItemName ? item.getL10n() : null;
+	}
+
+	/**
+	 * Tells the client that the crafting could not be started.
+	 */
+	public SM_CRAFT_UPDATE(int skillId) {
+		this.skillId = skillId;
+		this.action = Action.CANCEL;
+		this.itemId = 0;
+		this.successValue = 0;
+		this.failureValue = 0;
+		this.barSpeed = 0;
+		this.barDelay = 0;
+		this.itemNameL10n = null;
 	}
 
 	@Override
 	protected void writeImpl(AionConnection con) {
 		writeH(skillId);
-		writeC(action);
+		writeC(action.id);
 		writeD(itemId);
-		writeD(success); // max
-		writeD(failure); // max
-		writeD(executionSpeed);
-		writeD(delay); // delay
+		writeD(successValue);
+		writeD(failureValue);
+		writeD(barSpeed);
+		writeD(barDelay);
+		writeD(action.msgId);
+		writeS(itemNameL10n);
+	}
 
-		switch (action) {
-			case 0: // init
-			case 3: // crit = proc
-				writeD(1330048); // msgId
-				writeS(itemNameL10n); // param
-				break;
-			case 1: // update (normal)
-			case 2: // crit (blue) = +10%
-				writeD(0);
-				writeS(null);
-				break;
-			case 4: // cancelled
-				writeD(1330051);
-				writeS(null);
-				break;
-			case 5: // success (end), the client announces the product from the inventory update
-				writeD(0);
-				writeS(null);
-				break;
-			case 6: // failed (end)
-			case 7: // failure (never used?)
-				writeD(1330050);
-				writeS(itemNameL10n); // param
-				break;
+	public enum Action {
+
+		START(0, 1330048, true),
+		PROGRESS(1, 0, false),
+		BLUE_CRIT(2, 0, false),
+		COMBO(3, 1330048, true), // starts over with empty bars and a better product
+		CANCEL(4, 1330051, false),
+		SUCCESS(5, 0, false), // the client announces the product from the inventory update
+		FAILURE(6, 1330050, true);
+
+		private final int id;
+		private final int msgId;
+		private final boolean showsItemName;
+
+		Action(int id, int msgId, boolean showsItemName) {
+			this.id = id;
+			this.msgId = msgId;
+			this.showsItemName = showsItemName;
 		}
 	}
 }

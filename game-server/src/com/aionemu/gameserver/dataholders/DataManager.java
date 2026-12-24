@@ -77,6 +77,7 @@ public final class DataManager {
 	public static PetFeedData PET_FEED_DATA;
 	public static PetSkillData PET_SKILL_DATA;
 	public static PlayerExperienceTable PLAYER_EXPERIENCE_TABLE;
+	public static ProfessionExperienceTable PROFESSION_EXPERIENCE_TABLE;
 	public static PvpExpTable PVP_EXP_TABLE;
 	public static PvpExpModTable PVP_EXP_MOD_TABLE;
 	public static PartyExpModTable PARTY_EXP_MOD_TABLE;
@@ -133,6 +134,7 @@ public final class DataManager {
 		MATERIAL_DATA = data.materiaData;
 		MAP_WEATHER_DATA = data.mapWeatherData;
 		PLAYER_EXPERIENCE_TABLE = data.playerExperienceTable;
+		PROFESSION_EXPERIENCE_TABLE = data.professionExperienceTable;
 		PVP_EXP_TABLE = data.pvpExpTable;
 		PVP_EXP_MOD_TABLE = data.pvpExpModTable;
 		PARTY_EXP_MOD_TABLE = data.partyExpModTable;

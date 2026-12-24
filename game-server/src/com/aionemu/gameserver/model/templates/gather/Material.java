@@ -22,6 +22,10 @@ public class Material implements Comparable<Material>, L10n {
 	protected int nameid;
 	@XmlAttribute
 	protected int rate;
+	@XmlAttribute
+	protected int maxSuccess;
+	@XmlAttribute
+	protected int maxFailure;
 
 	public String getName() {
 		return name;
@@ -38,6 +42,17 @@ public class Material implements Comparable<Material>, L10n {
 
 	public int getRate() {
 		return rate;
+	}
+
+	/**
+	 * @return The size of the success bar, materials without bars are gathered in a single step
+	 */
+	public int getMaxSuccess() {
+		return maxSuccess;
+	}
+
+	public int getMaxFailure() {
+		return maxFailure;
 	}
 
 	@Override

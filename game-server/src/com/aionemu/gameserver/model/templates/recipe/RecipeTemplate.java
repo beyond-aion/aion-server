@@ -50,23 +50,22 @@ public class RecipeTemplate implements L10n {
 	protected int nameid;
 	@XmlAttribute
 	protected int id;
+	@XmlAttribute(name = "max_success")
+	protected int maxSuccess;
+	@XmlAttribute(name = "max_failure")
+	protected int maxFailure;
+	@XmlAttribute
+	protected Integer difficulty;
 
 	public List<ComponentsData> getComponents() {
 		return componentsData == null ? Collections.<ComponentsData> emptyList() : componentsData;
 	}
 
-	public Integer getComboProduct(int num) {
-		if (comboproduct == null || comboproduct.get(num - 1) == null) {
-			return null;
-		}
-		return comboproduct.get(num - 1).getItemId();
-	}
-
-	public Integer getComboProductSize() {
-		if (comboproduct == null) {
-			return 0;
-		}
-		return comboproduct.size();
+	/**
+	 * @return The product of the given combo (starting with 1), null if the recipe has less combos
+	 */
+	public ComboProduct getComboProduct(int num) {
+		return comboproduct == null || num > comboproduct.size() ? null : comboproduct.get(num - 1);
 	}
 
 	public Integer getQuantity() {
@@ -75,6 +74,13 @@ public class RecipeTemplate implements L10n {
 
 	public Integer getProductId() {
 		return productid;
+	}
+
+	/**
+	 * @return The product after the given number of successful combos
+	 */
+	public int getProductId(int critCount) {
+		return critCount == 0 ? productid : getComboProduct(critCount).getItemId();
 	}
 
 	public int getAutoLearn() {
@@ -87,6 +93,21 @@ public class RecipeTemplate implements L10n {
 
 	public Integer getSkillpoint() {
 		return skillpoint;
+	}
+
+	/**
+	 * @return The skill level the progress is calculated with, few recipes are easier than the skill level they require
+	 */
+	public int getDifficulty() {
+		return difficulty == null ? skillpoint : difficulty;
+	}
+
+	public int getMaxSuccess() {
+		return maxSuccess;
+	}
+
+	public int getMaxFailure() {
+		return maxFailure;
 	}
 
 	public Race getRace() {

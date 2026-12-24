@@ -27,10 +27,10 @@ public class PlayerSkillListDAO {
 
 	private static final Logger log = LoggerFactory.getLogger(PlayerSkillListDAO.class);
 
-	public static final String INSERT_QUERY = "REPLACE INTO `player_skills` (`player_id`, `skill_id`, `skill_level`) VALUES (?, ?, ?)";
-	public static final String UPDATE_QUERY = "UPDATE `player_skills` set skill_level=? where player_id=? AND skill_id=?";
+	public static final String INSERT_QUERY = "REPLACE INTO `player_skills` (`player_id`, `skill_id`, `skill_level`, `skill_xp`) VALUES (?, ?, ?, ?)";
+	public static final String UPDATE_QUERY = "UPDATE `player_skills` set skill_level=?, skill_xp=? where player_id=? AND skill_id=?";
 	public static final String DELETE_QUERY = "DELETE FROM `player_skills` WHERE `player_id`=? AND skill_id=?";
-	public static final String SELECT_QUERY = "SELECT `skill_id`, `skill_level` FROM `player_skills` WHERE `player_id`=?";
+	public static final String SELECT_QUERY = "SELECT `skill_id`, `skill_level`, `skill_xp` FROM `player_skills` WHERE `player_id`=?";
 
 	public static PlayerSkillList loadSkillList(int playerId) {
 		List<PlayerSkillEntry> skills = new ArrayList<>();
@@ -41,7 +41,8 @@ public class PlayerSkillListDAO {
 				while (rset.next()) {
 					int id = rset.getInt("skill_id");
 					int lv = rset.getInt("skill_level");
-					skills.add(new PlayerSkillEntry(id, lv, 0, PersistentState.UPDATED));
+					int xp = rset.getInt("skill_xp");
+					skills.add(new PlayerSkillEntry(id, lv, xp, 0, PersistentState.UPDATED));
 				}
 			}
 		} catch (Exception e) {
@@ -87,6 +88,7 @@ public class PlayerSkillListDAO {
 				ps.setInt(1, player.getObjectId());
 				ps.setInt(2, skill.getSkillId());
 				ps.setInt(3, skill.getSkillLevel());
+				ps.setInt(4, skill.getCurrentXp());
 				ps.addBatch();
 			}
 
@@ -105,8 +107,9 @@ public class PlayerSkillListDAO {
 		try (PreparedStatement ps = con.prepareStatement(UPDATE_QUERY)) {
 			for (PlayerSkillEntry skill : skills) {
 				ps.setInt(1, skill.getSkillLevel());
-				ps.setInt(2, player.getObjectId());
-				ps.setInt(3, skill.getSkillId());
+				ps.setInt(2, skill.getCurrentXp());
+				ps.setInt(3, player.getObjectId());
+				ps.setInt(4, skill.getSkillId());
 				ps.addBatch();
 			}
 
