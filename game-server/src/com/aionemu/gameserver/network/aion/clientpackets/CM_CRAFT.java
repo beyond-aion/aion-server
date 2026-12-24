@@ -8,6 +8,7 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
 import com.aionemu.gameserver.services.craft.CraftService;
+import com.aionemu.gameserver.skillengine.task.CraftingTask;
 import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
@@ -40,6 +41,11 @@ public class CM_CRAFT extends AionClientPacket {
 
 		if (player == null || !player.isSpawned())
 			return;
+		if (targetTemplateId == 0) { // the client sends an empty request to cancel
+			if (player.getInteractionTask() instanceof CraftingTask craftingTask)
+				craftingTask.cancel();
+			return;
+		}
 		if (GameServer.isShuttingDownSoon()) // stop crafting to avoid unnecessary material loss 
 			return;
 

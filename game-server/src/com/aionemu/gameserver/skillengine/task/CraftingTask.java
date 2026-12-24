@@ -1,182 +1,183 @@
 package com.aionemu.gameserver.skillengine.task;
 
 import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.configs.main.CraftConfig;
 import com.aionemu.gameserver.configs.main.RatesConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.StaticObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.house.House;
+import com.aionemu.gameserver.model.templates.housing.HouseType;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
+import com.aionemu.gameserver.model.templates.recipe.ComboProduct;
+import com.aionemu.gameserver.model.templates.recipe.ComponentsData;
 import com.aionemu.gameserver.model.templates.recipe.RecipeTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_UPDATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.craft.CraftService;
+import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.collections.Predicates;
 
 /**
- * @author Mr. Poke, synchro2, Yeats
+ * @author Mr. Poke, synchro2, Yeats, Birthright
  */
 public class CraftingTask extends AbstractCraftTask {
 
 	private static final int MORPH_BAR_DELAY = 3000;
+	private static final int COMBO_BAR_INCREASE = 25;
+	private static final int MIN_CANCEL_DELAY = 1000;
 
 	private final RecipeTemplate recipeTemplate;
-	private final boolean isMorph;
-	private final int maxCritCount;
+	private final ComponentsData components;
+	private final ItemTemplate productTemplate;
+	private final int barDelay;
+	private final int barSpeed;
 	private final int bonus;
-	private ItemTemplate itemTemplate;
+	private final long startMillis = System.currentTimeMillis();
 	private int critCount;
-	private int showBarDelay;
-	private int executionSpeed;
 
-	public CraftingTask(Player requester, StaticObject responder, RecipeTemplate recipeTemplate, int skillLvlDiff, int bonus) {
-		super(requester, responder, skillLvlDiff);
+	public CraftingTask(Player requester, StaticObject responder, RecipeTemplate recipeTemplate, ComponentsData components, int skillLvlDiff,
+		int bonus) {
+		super(requester, responder, skillLvlDiff, recipeTemplate.getMaxSuccess(), recipeTemplate.getMaxFailure(), getStepMillis(recipeTemplate));
 		this.recipeTemplate = recipeTemplate;
-		this.maxCritCount = recipeTemplate.getComboProductSize();
+		this.components = components;
+		this.productTemplate = DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getProductId());
+		this.barDelay = recipeTemplate.isMorph() ? MORPH_BAR_DELAY : BAR_DELAY;
+		this.barSpeed = recipeTemplate.isMorph() ? 0 : BAR_SPEED;
 		this.bonus = bonus;
-		this.itemTemplate = DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getProductId());
-		this.isMorph = recipeTemplate.isMorph();
-		if (isMorph) {
-			// morphing has no progress steps and no combo, the result comes once the client bar has run out
-			showBarDelay = MORPH_BAR_DELAY;
-			delay = interval = MORPH_BAR_DELAY;
-		}
+	}
+
+	private static int getStepMillis(RecipeTemplate recipeTemplate) {
+		// the client only shows a timer of MORPH_BAR_DELAY for morphing, any extra time would be a visible pause between the items of a batch
+		return recipeTemplate.isMorph() ? MORPH_BAR_DELAY : BAR_DELAY + BAR_SPEED;
 	}
 
 	@Override
-	protected void onFailureFinish() {
-		PacketSendUtility.sendPacket(requester,
-			new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), itemTemplate, currentSuccessValue, currentFailureValue, 6, 0, 0));
-		PacketSendUtility.broadcastPacket(requester, new SM_CRAFT_ANIMATION(requester.getObjectId(), responder.getObjectId(), 0, 3), true);
+	protected void onInteractionStart() {
+		sendNewBars(0, productTemplate);
+		if (recipeTemplate.isMorph())
+			sendInteractionUpdate(); // morphing always succeeds after a single step, so the bars stay empty
+		else
+			advance();
+		broadcastAnimation(recipeTemplate.getSkillId(), 0);
+		broadcastAnimation(recipeTemplate.getSkillId(), 1);
+	}
+
+	@Override
+	protected boolean onInteraction() {
+		return recipeTemplate.isMorph() ? onSuccessFinish() : super.onInteraction();
 	}
 
 	@Override
 	protected boolean onSuccessFinish() {
-		if (!isMorph && calculateCrit()) {
-			onInteractionStart();
+		if (rollCombo()) {
+			startCombo();
 			return false;
-		} else {
-			PacketSendUtility.broadcastPacket(requester, new SM_CRAFT_ANIMATION(requester.getObjectId(), responder.getObjectId(), 0, 2), true);
-			PacketSendUtility.sendPacket(requester,
-				new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), itemTemplate, currentSuccessValue, currentFailureValue, 5, 0, isMorph ? showBarDelay : 0));
-			CraftService.finishCrafting(requester, recipeTemplate, critCount, bonus);
-			return true;
 		}
-	}
-
-	private boolean calculateCrit() {
-		if (critCount >= maxCritCount)
-			return false;
-
-		if (recipeTemplate.getComboProduct(critCount + 1) == null)
-			return false;
-
-		// first crit uses base rate, subsequent crits use combo rate
-		float chance;
-		if (critCount == 0)
-			chance = Rates.get(requester, RatesConfig.CRAFT_CRIT_CHANCES);
-		else
-			chance = Rates.get(requester, RatesConfig.CRAFT_COMBO_CHANCES);
-		House house = requester.getActiveHouse();
-		if (house != null)
-			switch (house.getHouseType()) {
-				case ESTATE:
-				case PALACE:
-					chance += 5;
-					break;
-			}
-
-		if (Rnd.chance() >= chance)
-			return false;
-
-		critCount++;
-		itemTemplate = DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getComboProduct(critCount));
+		finish();
 		return true;
 	}
 
 	@Override
-	protected void sendInteractionUpdate() {
-		PacketSendUtility.sendPacket(requester, new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), itemTemplate, currentSuccessValue, currentFailureValue,
-			craftType.getProgressId(), executionSpeed, showBarDelay));
+	protected void onFailureFinish() {
+		if (critCount > 0) { // a failed combo only costs the last upgrade
+			critCount--;
+			finish();
+			return;
+		}
+		CraftService.failCrafting(requester, recipeTemplate, components);
+		broadcastAnimation(0, 3);
+		sendUpdate(6);
+		notifyGroup(SM_SYSTEM_MESSAGE.STR_OTHER_combine_FAIL(requester.getName(), getProductLink()));
+	}
+
+	/**
+	 * Cancels the crafting at the player's request, which is not possible right after the start.
+	 */
+	public void cancel() {
+		if (System.currentTimeMillis() - startMillis >= MIN_CANCEL_DELAY)
+			abort();
 	}
 
 	@Override
 	protected void onInteractionAbort() {
-		PacketSendUtility.sendPacket(requester, new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), itemTemplate, 0, 0, 4, 0, 0));
-		PacketSendUtility.broadcastPacket(requester, new SM_CRAFT_ANIMATION(requester.getObjectId(), responder.getObjectId(), 0, 2), true);
+		broadcastAnimation(0, 4);
+		sendUpdate(4);
 	}
 
 	@Override
 	protected void onInteractionFinish() {
 	}
 
-	@Override
-	protected void onInteractionStart() {
+	private boolean rollCombo() {
+		ComboProduct comboProduct = recipeTemplate.getComboProduct(critCount + 1);
+		if (comboProduct == null)
+			return false;
+		float chance = comboProduct.getChance() * Rates.get(requester, RatesConfig.CRAFT_COMBO_RATES);
+		House house = requester.getActiveHouse();
+		if (house != null && (house.getHouseType() == HouseType.ESTATE || house.getHouseType() == HouseType.PALACE))
+			chance += 5;
+		return Rnd.chance() < chance;
+	}
+
+	private void startCombo() {
+		critCount++;
+		maxSuccessValue += COMBO_BAR_INCREASE;
+		maxFailureValue += COMBO_BAR_INCREASE;
 		currentSuccessValue = 0;
 		currentFailureValue = 0;
+		sendNewBars(3, DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getProductId(critCount)));
+		broadcastAnimation(recipeTemplate.getSkillId(), 5);
+		advance();
+	}
 
-		PacketSendUtility.sendPacket(requester, new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), itemTemplate, fullBarValue, fullBarValue,
-			critCount == 0 ? 0 : 3, 0, isMorph ? showBarDelay : 0));
-		PacketSendUtility.sendPacket(requester, new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), itemTemplate, 0, 0, 1, 0, isMorph ? showBarDelay : 0));
-		PacketSendUtility.broadcastPacket(requester,
-			new SM_CRAFT_ANIMATION(requester.getObjectId(), responder.getObjectId(), recipeTemplate.getSkillId(), 0), true);
-		PacketSendUtility.broadcastPacket(requester,
-			new SM_CRAFT_ANIMATION(requester.getObjectId(), responder.getObjectId(), recipeTemplate.getSkillId(), 1), true);
-		if (isMorph)
-			currentSuccessValue = fullBarValue;
+	private void finish() {
+		broadcastAnimation(0, 2);
+		sendUpdate(5);
+		CraftService.finishCrafting(requester, recipeTemplate, critCount, bonus);
+		notifyGroup(SM_SYSTEM_MESSAGE.STR_OTHER_combine_SUCCESS(requester.getName(), getProductLink()));
+	}
+
+	private void sendNewBars(int action, ItemTemplate product) {
+		PacketSendUtility.sendPacket(requester,
+			new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), product, maxSuccessValue, maxFailureValue, action, 0, barDelay));
+		notifyGroup(SM_SYSTEM_MESSAGE.STR_OTHER_combine_START(requester.getName(), getProductLink()));
 	}
 
 	@Override
-	protected final void analyzeInteraction() {
-		if (skillLvlDiff < 0) {
-			currentFailureValue = fullBarValue;
-			return;
-		}
+	protected void sendInteractionUpdate() {
+		sendUpdate(craftType.getProgressId());
+	}
 
-		craftType = CraftType.NORMAL;
-		float multi = Rnd.nextFloat(1f, 2f);
-		float failReduction = Math.max(1 - skillLvlDiff * 0.015f, 0.25f); // dynamic fail rate multiplier
-		boolean success = skillLvlDiff >= 41 || Rnd.chance() >= CraftConfig.MAX_CRAFT_FAILURE_CHANCE * failReduction;
+	private void sendUpdate(int action) {
+		PacketSendUtility.sendPacket(requester,
+			new SM_CRAFT_UPDATE(recipeTemplate.getSkillId(), productTemplate, currentSuccessValue, currentFailureValue, action, barSpeed, barDelay));
+	}
 
-		float bonusModifier = 1;
-		switch (itemTemplate.getItemQuality()) {
-			case LEGEND:
-				bonusModifier = 0.9f;
-				break;
-			case UNIQUE:
-				bonusModifier = 0.7f;
-				break;
-			case EPIC:
-				bonusModifier = 0.5f;
-				break;
-			case MYTHIC:
-				bonusModifier = 0.3f;
-				break;
-		}
+	private void broadcastAnimation(int skillId, int action) {
+		int targetObjectId = recipeTemplate.isMorph() ? 0 : responder.getObjectId();
+		PacketSendUtility.broadcastPacket(requester, new SM_CRAFT_ANIMATION(requester.getObjectId(), targetObjectId, skillId, action), true);
+	}
 
-		if (success) {
-			if (Rnd.chance() < (15 + skillLvlDiff / 3f))
-				craftType = CraftType.CRIT_BLUE; // LIGHT BLUE + 10-20%
+	private void notifyGroup(SM_SYSTEM_MESSAGE message) {
+		var group = requester.getCurrentGroup();
+		if (group != null)
+			group.sendPacket(Predicates.Players.allExcept(requester), message);
+	}
 
-			int minStep = 70;
-			int lvlBoni = skillLvlDiff > 10 ? ((skillLvlDiff - 10) * 2) : 0;
-			int bonus = (int) (((craftType == CraftType.CRIT_BLUE ? 100 : 0) + (((skillLvlDiff + 1) / 2f) + lvlBoni) * 10) * multi);
-			currentSuccessValue += Math.round(minStep + (bonus * bonusModifier));
-		} else {
-			int minStep = recipeTemplate.getMaxProductionCount() != null ? 70 : 120;
-			int bonus = (int) (((skillLvlDiff + 1) / 1.5f * 10) * multi);
-			currentFailureValue += Math.round(minStep + (bonus * bonusModifier));
-		}
+	private String getProductLink() {
+		return ChatUtil.itemName(recipeTemplate.getProductId(critCount), requester.getName());
+	}
 
-		if (currentSuccessValue > fullBarValue)
-			currentSuccessValue = fullBarValue;
-		else if (currentFailureValue > fullBarValue)
-			currentFailureValue = fullBarValue;
+	@Override
+	protected int getPurpleCritRoll() {
+		return 0; // a purple crit of crafting is the combo that starts over with a better product
+	}
 
-		int speed = bonusModifier < 1 ? Math.round(900 * (2 - bonusModifier)) : (900 - (skillLvlDiff * 30));
-		executionSpeed = Math.max(speed, 300);
-		showBarDelay = bonusModifier < 1 ? 1200 : Math.max(500, 1200 - (skillLvlDiff * 30));
+	@Override
+	protected int getMinFailureStep() {
+		return 0;
 	}
 }

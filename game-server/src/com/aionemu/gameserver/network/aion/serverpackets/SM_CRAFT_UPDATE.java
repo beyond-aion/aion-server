@@ -21,10 +21,10 @@ public class SM_CRAFT_UPDATE extends AionServerPacket {
 	public SM_CRAFT_UPDATE(int skillId, ItemTemplate item, int success, int failure, int action, int executionSpeed, int delay) {
 		this.action = action;
 		this.skillId = skillId;
-		this.itemId = item.getTemplateId();
+		this.itemId = item == null ? 0 : item.getTemplateId();
 		this.success = success;
 		this.failure = failure;
-		this.itemNameL10n = item.getL10n();
+		this.itemNameL10n = item == null ? null : item.getL10n();
 		this.executionSpeed = executionSpeed;
 		this.delay = delay;
 	}

@@ -5,6 +5,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.main.LoggingConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.actions.PlayerMode;
@@ -14,7 +15,9 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
+import com.aionemu.gameserver.model.templates.item.ItemQuality;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
+import com.aionemu.gameserver.model.templates.recipe.ComboProduct;
 import com.aionemu.gameserver.model.templates.recipe.Component;
 import com.aionemu.gameserver.model.templates.recipe.ComponentsData;
 import com.aionemu.gameserver.model.templates.recipe.RecipeTemplate;
@@ -39,19 +42,18 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class CraftService {
 
 	private static final Logger log = LoggerFactory.getLogger("CRAFT_LOG");
+	private static final int COMPONENT_RECOVERY_CHANCE = 2;
 
 	public static void finishCrafting(Player player, RecipeTemplate recipetemplate, int critCount, int bonus) {
 
-		if (recipetemplate.getMaxProductionCount() != null && critCount == 0) {
-			QuestEngine.getInstance().onFailCraft(new QuestEnv(null, player, 0),
-				recipetemplate.getComboProduct(1) == null ? 0 : recipetemplate.getComboProduct(1));
-		}
+		if (critCount == 0)
+			notifyQuestOnMissingCombo(player, recipetemplate);
 
 		// morphing has no skill points and grants no experience
 		if (!recipetemplate.isMorph())
 			rewardCraftXp(player, recipetemplate, bonus);
 
-		int productItemId = critCount > 0 ? recipetemplate.getComboProduct(critCount) : recipetemplate.getProductId();
+		int productItemId = recipetemplate.getProductId(critCount);
 
 		ItemService.addItem(player, productItemId, recipetemplate.getQuantity(), true,
 			new ItemUpdatePredicate(ItemAddType.CRAFTED_ITEM, ItemUpdateType.INC_ITEM_CRAFT) {
@@ -66,8 +68,13 @@ public class CraftService {
 				}
 			});
 
+		ItemTemplate itemTemplate = DataManager.ITEM_DATA.getItemTemplate(productItemId);
+		if (itemTemplate.getItemQuality().compareTo(ItemQuality.EPIC) >= 0) {
+			PacketSendUtility.broadcastToMap(player.getPosition().getWorldMapInstance(),
+				SM_SYSTEM_MESSAGE.STR_MSG_COMBINE_BROADCAST_COMBINE_SUCCESS(player.getName(), itemTemplate.getL10n()));
+		}
+
 		if (LoggingConfig.LOG_CRAFT) {
-			ItemTemplate itemTemplate = DataManager.ITEM_DATA.getItemTemplate(productItemId);
 			log.info("Player {} crafted item {} [{}] (count: {}){}", player.getName(), productItemId, itemTemplate.getName(),
 				recipetemplate.getQuantity(), critCount > 0 ? " - critical" : "");
 		}
@@ -76,6 +83,31 @@ public class CraftService {
 			long reuseTimeMillis = System.currentTimeMillis() + recipetemplate.getCraftDelayTime() * 1000;
 			player.getCraftCooldowns().put(recipetemplate.getCraftDelayId(), reuseTimeMillis);
 		}
+	}
+
+	/**
+	 * Gives back the few components that survived the failed attempt.
+	 */
+	public static void failCrafting(Player player, RecipeTemplate recipeTemplate, ComponentsData components) {
+		notifyQuestOnMissingCombo(player, recipeTemplate);
+		for (Component component : components.getComponent()) {
+			int recoveredCount = 0;
+			for (int i = 0; i < component.getQuantity(); i++) {
+				if (Rnd.chance() < COMPONENT_RECOVERY_CHANCE)
+					recoveredCount++;
+			}
+			if (recoveredCount > 0)
+				ItemService.addItem(player, component.getItemId(), recoveredCount, true);
+		}
+	}
+
+	/**
+	 * Limited recipes are quest recipes, the player must get a new one if the attempt didn't yield the combo product the quest asks for.
+	 */
+	private static void notifyQuestOnMissingCombo(Player player, RecipeTemplate recipeTemplate) {
+		ComboProduct comboProduct = recipeTemplate.getComboProduct(1);
+		if (recipeTemplate.getMaxProductionCount() != null && comboProduct != null)
+			QuestEngine.getInstance().onFailCraft(new QuestEnv(null, player, 0), comboProduct.getItemId());
 	}
 
 	@SuppressWarnings("lossy-conversions")
@@ -92,6 +124,7 @@ public class CraftService {
 
 		if (player.getSkillList().addSkillXp(player, skillId, gainedCraftXp, skillLvl)) {
 			player.getCommonData().addExp(xpReward, Rates.XP_CRAFTING);
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CRAFT_SUCCESS_GETEXP());
 		} else {
 			PacketSendUtility.sendPacket(player,
 				SM_SYSTEM_MESSAGE.STR_MSG_DONT_GET_PRODUCTION_EXP(DataManager.SKILL_DATA.getSkillTemplate(skillId).getL10n()));
@@ -112,10 +145,9 @@ public class CraftService {
 
 		int skillId = recipeTemplate.getSkillId();
 		VisibleObject target = player.getKnownList().getObject(targetObjId);
-		ItemTemplate itemTemplate = DataManager.ITEM_DATA.getItemTemplate(recipeTemplate.getProductId());
 
 		if (!checkCraft(player, recipeTemplate, skillId, target, craftType, components)) {
-			sendCancelCraft(player, skillId, targetObjId, itemTemplate);
+			sendCancelCraft(player, skillId, targetObjId);
 			return;
 		}
 		// a production of a limited recipe is used up on craft start, regardless of the result
@@ -124,23 +156,8 @@ public class CraftService {
 		if (recipeTemplate.getDp() != null)
 			player.getCommonData().addDp(-recipeTemplate.getDp());
 
-		int intervalCap = 1200;
-		switch (itemTemplate.getItemQuality()) {
-			case UNIQUE:
-			case EPIC:
-				intervalCap = 1500;
-				break;
-			case MYTHIC:
-				intervalCap = 1700;
-				break;
-		}
-		int skillLvlDiff = player.getSkillList().getSkillLevel(skillId) - recipeTemplate.getSkillpoint();
-		CraftingTask craftingTask = new CraftingTask(player, (StaticObject) target, recipeTemplate, skillLvlDiff, craftType == 1 ? 15 : 0);
-
-		if (!recipeTemplate.isMorph()) {
-			int interval = 2500 - (skillLvlDiff * 60);
-			craftingTask.setInterval(Math.max(interval, intervalCap));
-		}
+		int skillLvlDiff = player.getSkillList().getSkillLevel(skillId) - recipeTemplate.getDifficulty();
+		CraftingTask craftingTask = new CraftingTask(player, (StaticObject) target, recipeTemplate, components, skillLvlDiff, craftType == 1 ? 15 : 0);
 		player.blockQuitting();
 		player.getHotspot().blockUseForTenSeconds();
 		craftingTask.start();
@@ -238,9 +255,9 @@ public class CraftService {
 		return null;
 	}
 
-	private static void sendCancelCraft(Player player, int skillId, int targetObjId, ItemTemplate itemTemplate) {
-		PacketSendUtility.sendPacket(player, new SM_CRAFT_UPDATE(skillId, itemTemplate, 0, 0, 4, 0, 0));
-		PacketSendUtility.broadcastPacket(player, new SM_CRAFT_ANIMATION(player.getObjectId(), targetObjId, 0, 2), true);
+	private static void sendCancelCraft(Player player, int skillId, int targetObjId) {
+		PacketSendUtility.broadcastPacket(player, new SM_CRAFT_ANIMATION(player.getObjectId(), targetObjId, 0, 4), true);
+		PacketSendUtility.sendPacket(player, new SM_CRAFT_UPDATE(skillId, null, 0, 0, 4, 0, 0));
 	}
 
 	private static int getBonusReqItem(int skillId) {

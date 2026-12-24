@@ -53,5 +53,7 @@
 		<xs:attribute name="itemid" type="xs:int"/>
 		<xs:attribute name="nameid" type="xs:int"/>
 		<xs:attribute name="rate" type="xs:int"/>
+		<xs:attribute name="maxSuccess" type="xs:int"/>
+		<xs:attribute name="maxFailure" type="xs:int"/>
 	</xs:complexType>
 </xs:schema>

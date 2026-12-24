@@ -14,8 +14,8 @@ import com.aionemu.gameserver.utils.ThreadPoolManager;
 public abstract class AbstractInteractionTask {
 
 	private Future<?> task;
-	protected int interval = 2500;
-	protected int delay = 1000;
+	protected int interval;
+	protected int delay;
 
 	protected final Player requester;
 	protected final VisibleObject responder;
@@ -98,9 +98,5 @@ public abstract class AbstractInteractionTask {
 	 */
 	public boolean isInProgress() {
 		return task != null && !task.isCancelled();
-	}
-
-	public void setInterval(int interval) {
-		this.interval = interval;
 	}
 }

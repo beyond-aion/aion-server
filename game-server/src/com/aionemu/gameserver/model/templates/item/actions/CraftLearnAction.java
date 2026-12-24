@@ -24,14 +24,14 @@ public class CraftLearnAction extends AbstractItemAction {
 
 	@Override
 	public void act(Player player, Item parentItem, Item targetItem, Object... params) {
-		if (!player.getInventory().decreaseByObjectId(parentItem.getObjectId(), 1))
+		// must come first, the design would be lost if the recipe could not be stored
+		if (!RecipeService.addRecipe(player, recipeid, false))
 			return;
+		player.getInventory().decreaseByObjectId(parentItem.getObjectId(), 1);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_USE_ITEM(parentItem.getL10n()));
 		// client shows the "you learned" toast from this
-		if (RecipeService.addRecipe(player, recipeid, false)) {
-			PacketSendUtility.sendPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemTemplate()
-				.getTemplateId()));
-		}
+		PacketSendUtility.sendPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemTemplate()
+			.getTemplateId()));
 	}
 
 	@Override

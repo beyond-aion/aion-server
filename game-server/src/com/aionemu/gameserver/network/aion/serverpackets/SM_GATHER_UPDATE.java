@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import static com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE.*;
-
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 import com.aionemu.gameserver.model.templates.gather.Material;
 import com.aionemu.gameserver.network.aion.AionConnection;
@@ -19,11 +18,13 @@ public class SM_GATHER_UPDATE extends AionServerPacket {
 	private final int itemId;
 	private final int success;
 	private final int failure;
-	private final String l10n;
 	private final int executionSpeed;
 	private final int delay;
+	private final int msgId;
+	private final String l10n;
 
-	public SM_GATHER_UPDATE(GatherableTemplate template, Material material, int success, int failure, int action, int executionSpeed, int delay) {
+	public SM_GATHER_UPDATE(Player player, GatherableTemplate template, Material material, int success, int failure, int action, int executionSpeed,
+		int delay) {
 		this.skillId = template.getHarvestSkill();
 		this.action = action;
 		this.itemId = material.getItemId();
@@ -31,7 +32,29 @@ public class SM_GATHER_UPDATE extends AionServerPacket {
 		this.failure = failure;
 		this.executionSpeed = executionSpeed;
 		this.delay = delay;
-		this.l10n = material.getL10n();
+		boolean isBeginner = player.getLevel() < 10;
+		this.msgId = switch (action) {
+			case 0 -> isBeginner ? 1330011 : 1330077; // start, success and failure are the bar sizes
+			case 5 -> isBeginner ? 1330026 : 1330080; // canceled
+			case 7 -> isBeginner ? 1330021 : 1330079; // failure
+			default -> 0; // 1 = regular step, 2 = blue crit, 3 = purple crit, 6 = success (the client announces the item from the inventory update)
+		};
+		this.l10n = action == 0 || action == 7 ? material.getL10n() : null;
+	}
+
+	/**
+	 * Tells the client that the gathering could not be started, makes it deselect the targeted gatherable.
+	 */
+	public SM_GATHER_UPDATE() {
+		this.skillId = 0;
+		this.action = 8;
+		this.itemId = 0;
+		this.success = 0;
+		this.failure = 0;
+		this.executionSpeed = 0;
+		this.delay = 0;
+		this.msgId = 0;
+		this.l10n = null;
 	}
 
 	@Override
@@ -43,20 +66,7 @@ public class SM_GATHER_UPDATE extends AionServerPacket {
 		writeD(failure);
 		writeD(executionSpeed);
 		writeD(delay);
-		switch (action) {
-			case 0 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_START_1_BASIC(null).getId()); // init
-			case 1 -> writeSystemMsgInfo(0); // For updates both for ground and aerial
-			case 2 -> writeSystemMsgInfo(0); // Light blue bar = +10%
-			case 3 -> writeSystemMsgInfo(0); // Purple bar = 100%
-			case 5 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_CANCEL_1_BASIC().getId()); // canceled
-			case 6 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_SUCCESS_1_BASIC(null).getId()); // success
-			case 7 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_FAIL_1_BASIC(null).getId()); // failure
-			case 8 -> writeSystemMsgInfo(STR_EXTRACT_GATHER_OCCUPIED_BY_OTHER().getId()); // deselects target
-		}
-	}
-
-	private void writeSystemMsgInfo(int msgId) {
-		writeD(msgId); // msgId
-		writeS(msgId == 0 ? null : l10n); // parameter
+		writeD(msgId);
+		writeS(l10n);
 	}
 }
