@@ -14,7 +14,6 @@ import com.aionemu.gameserver.model.gameobjects.StaticObject;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
-import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.item.ItemQuality;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.recipe.ComboProduct;
@@ -43,15 +42,15 @@ public class CraftService {
 
 	private static final Logger log = LoggerFactory.getLogger("CRAFT_LOG");
 	private static final int COMPONENT_RECOVERY_CHANCE = 2;
+	private static final int SKILL_EXP_BOOST = 30;
+	private static final int MAX_FAILURE_EXP_SKILL_LVL = 40; // failures only teach beginners
 
-	public static void finishCrafting(Player player, RecipeTemplate recipetemplate, int critCount, int bonus) {
+	public static void finishCrafting(Player player, RecipeTemplate recipetemplate, int critCount, int skillLvlDiff, VisibleObject tool, int bonus) {
 
 		if (critCount == 0)
 			notifyQuestOnMissingCombo(player, recipetemplate);
 
-		// morphing has no skill points and grants no experience
-		if (!recipetemplate.isMorph())
-			rewardCraftXp(player, recipetemplate, bonus);
+		rewardExp(player, recipetemplate, skillLvlDiff, tool, bonus);
 
 		int productItemId = recipetemplate.getProductId(critCount);
 
@@ -110,25 +109,37 @@ public class CraftService {
 			QuestEngine.getInstance().onFailCraft(new QuestEnv(null, player, 0), comboProduct.getItemId());
 	}
 
-	@SuppressWarnings("lossy-conversions")
-	private static void rewardCraftXp(Player player, RecipeTemplate recipetemplate, int bonus) {
-		int skillId = recipetemplate.getSkillId();
-		int skillLvl = recipetemplate.getSkillpoint();
-		int xpReward = (int) ((0.008 * (skillLvl + 100) * (skillLvl + 100) + 60));
-		xpReward = xpReward + (xpReward * bonus / 100); // bonus
-		int gainedCraftXp = Rates.SKILL_XP_CRAFTING.calcResult(player, xpReward);
-		StatEnum boostStat = StatEnum.getModifier(skillId);
-		if (boostStat != null)
-			gainedCraftXp *= player.getGameStats().getStat(boostStat, 100).getCurrent() / 100f;
-		gainedCraftXp = Math.max(1, gainedCraftXp);
-
-		if (player.getSkillList().addSkillXp(player, skillId, gainedCraftXp, skillLvl)) {
-			player.getCommonData().addExp(xpReward, Rates.XP_CRAFTING);
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CRAFT_SUCCESS_GETEXP());
-		} else {
+	/**
+	 * @param skillLvlDiff
+	 *          skill level at the start of the crafting minus the difficulty of the recipe
+	 */
+	public static void rewardSkillExp(Player player, RecipeTemplate recipeTemplate, int skillLvlDiff, int bonus, boolean success) {
+		if (recipeTemplate.isMorph()) // morphing has no skill points
+			return;
+		int skillId = recipeTemplate.getSkillId();
+		int skillLvl = recipeTemplate.getDifficulty() + skillLvlDiff;
+		if (success && skillLvl >= 500 && recipeTemplate.getSkillpoint() < 500) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DONT_GET_COMBINE_EXP_GRAND_MASTER());
+		} else if (skillLvl >= 400 && recipeTemplate.getSkillpoint() < 400) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_DONT_GET_COMBINE_EXP());
+		} else if (success && ProfessionExpService.isTooEasy(skillLvlDiff)) {
 			PacketSendUtility.sendPacket(player,
 				SM_SYSTEM_MESSAGE.STR_MSG_DONT_GET_PRODUCTION_EXP(DataManager.SKILL_DATA.getSkillTemplate(skillId).getL10n()));
+		} else if (success) {
+			ProfessionExpService.addSkillExp(player, skillId, ProfessionExpService.rollSkillExp(skillLvlDiff, 100), bonus, Rates.SKILL_XP_CRAFTING);
+		} else if (skillLvl <= recipeTemplate.getDifficulty() / 10 + MAX_FAILURE_EXP_SKILL_LVL) {
+			ProfessionExpService.addSkillExp(player, skillId, ProfessionExpService.MIN_SKILL_EXP, bonus, Rates.SKILL_XP_CRAFTING);
 		}
+	}
+
+	private static void rewardExp(Player player, RecipeTemplate recipeTemplate, int skillLvlDiff, VisibleObject tool, int bonus) {
+		if (recipeTemplate.isMorph() || ProfessionExpService.isTooEasy(skillLvlDiff))
+			return;
+		int difficulty = recipeTemplate.getDifficulty();
+		player.getCommonData().addExp(ProfessionExpService.calculateCraftingExp(difficulty, difficulty + skillLvlDiff), Rates.XP_CRAFTING);
+		if (bonus > 0)
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_EXP_BOOST_SUCCEEDED(tool.getObjectTemplate().getL10n()));
+		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CRAFT_SUCCESS_GETEXP());
 	}
 
 	public static void startCrafting(Player player, int recipeId, int targetObjId, int craftType, Map<Integer, Long> sendMaterialsData) {
@@ -157,7 +168,8 @@ public class CraftService {
 			player.getCommonData().addDp(-recipeTemplate.getDp());
 
 		int skillLvlDiff = player.getSkillList().getSkillLevel(skillId) - recipeTemplate.getDifficulty();
-		CraftingTask craftingTask = new CraftingTask(player, (StaticObject) target, recipeTemplate, components, skillLvlDiff, craftType == 1 ? 15 : 0);
+		int bonus = craftType == 1 ? SKILL_EXP_BOOST : 0;
+		CraftingTask craftingTask = new CraftingTask(player, (StaticObject) target, recipeTemplate, components, skillLvlDiff, bonus);
 		player.blockQuitting();
 		player.getHotspot().blockUseForTenSeconds();
 		craftingTask.start();

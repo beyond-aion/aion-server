@@ -25179,6 +25179,13 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 	}
 
 	/**
+	 * The effect of %0 has been applied.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_COMBINE_EXP_BOOST_SUCCEEDED(String value0) {
+		return new SM_SYSTEM_MESSAGE(1401125, value0);
+	}
+
+	/**
 	 * This emblem is already registered.
 	 */
 	public static SM_SYSTEM_MESSAGE STR_GUILD_ALREADY_POSTED_THIS_EMBLEM() {

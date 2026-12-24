@@ -10,12 +10,12 @@ import com.aionemu.gameserver.model.actions.PlayerMode;
 import com.aionemu.gameserver.model.gameobjects.Gatherable;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
-import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 import com.aionemu.gameserver.model.templates.gather.Material;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_UPDATE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.PunishmentService;
+import com.aionemu.gameserver.services.craft.ProfessionExpService;
 import com.aionemu.gameserver.skillengine.task.GatheringTask;
 import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -180,27 +180,27 @@ public class GatherableController extends VisibleObjectController<Gatherable> {
 		}
 	}
 
-	@SuppressWarnings("lossy-conversions")
-	public void rewardPlayer(Player player) {
-		if (player != null) {
-			int skillLvl = getOwner().getObjectTemplate().getSkillLevel();
-			int xpReward = (int) ((0.0031 * (skillLvl + 5.3) * (skillLvl + 1592.8) + 60));
-
-			int skillId = getOwner().getObjectTemplate().getHarvestSkill();
-			int gainedGatherXp = Rates.SKILL_XP_GATHERING.calcResult(player, xpReward);
-			StatEnum boostStat = StatEnum.getModifier(skillId);
-			if (boostStat != null)
-				gainedGatherXp *= player.getGameStats().getStat(boostStat, 100).getCurrent() / 100f;
-			gainedGatherXp = Math.max(1, gainedGatherXp);
-
-			if (player.getSkillList().addSkillXp(player, skillId, gainedGatherXp, skillLvl)) {
-				PacketSendUtility.sendPacket(player,
-					isBeginner(player) ? SM_SYSTEM_MESSAGE.STR_GATHERING_SUCCESS_GETEXP() : SM_SYSTEM_MESSAGE.STR_EXTRACT_GATHERING_SUCCESS_GETEXP());
-				player.getCommonData().addExp(xpReward, Rates.XP_GATHERING);
-			} else
-				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE
-					.STR_MSG_DONT_GET_PRODUCTION_EXP(DataManager.SKILL_DATA.getSkillTemplate(skillId).getL10n()));
+	public void rewardSkillExp(Player player, int skillLvlDiff, boolean success) {
+		GatherableTemplate template = getOwner().getObjectTemplate();
+		int skillId = template.getHarvestSkill();
+		if (!ProfessionExpService.isTooEasy(skillLvlDiff)) {
+			int skillExp = success ? ProfessionExpService.rollSkillExp(skillLvlDiff, template.getAerialAdj()) : ProfessionExpService.MIN_SKILL_EXP;
+			ProfessionExpService.addSkillExp(player, skillId, skillExp, 0, Rates.SKILL_XP_GATHERING);
+		} else if (success) {
+			PacketSendUtility.sendPacket(player,
+				SM_SYSTEM_MESSAGE.STR_MSG_DONT_GET_PRODUCTION_EXP(DataManager.SKILL_DATA.getSkillTemplate(skillId).getL10n()));
 		}
+	}
+
+	public void rewardExp(Player player, int skillLvlDiff) {
+		if (ProfessionExpService.isTooEasy(skillLvlDiff))
+			return;
+		GatherableTemplate template = getOwner().getObjectTemplate();
+		int sourceLvl = template.getSkillLevel();
+		long exp = ProfessionExpService.calculateGatheringExp(sourceLvl, sourceLvl + skillLvlDiff, template.getHarvestSkill() == 30001);
+		player.getCommonData().addExp(exp, Rates.XP_GATHERING);
+		PacketSendUtility.sendPacket(player,
+			isBeginner(player) ? SM_SYSTEM_MESSAGE.STR_GATHERING_SUCCESS_GETEXP() : SM_SYSTEM_MESSAGE.STR_EXTRACT_GATHERING_SUCCESS_GETEXP());
 	}
 
 	@Override

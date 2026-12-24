@@ -58,17 +58,19 @@ public class GatheringTask extends AbstractCraftTask {
 
 	@Override
 	protected void onFailureFinish() {
+		((Gatherable) responder).getController().rewardSkillExp(requester, skillLvlDiff, false);
 		broadcastAnimation(3);
 		sendUpdate(7);
 	}
 
 	@Override
 	protected boolean onSuccessFinish() {
+		((Gatherable) responder).getController().rewardSkillExp(requester, skillLvlDiff, true);
 		broadcastAnimation(2);
 		sendUpdate(6);
 		if (template.getEraseValue() > 0)
 			requester.getInventory().decreaseByItemId(template.getRequiredItemId(), template.getEraseValue());
-		((Gatherable) responder).getController().rewardPlayer(requester);
+		((Gatherable) responder).getController().rewardExp(requester, skillLvlDiff);
 		ItemService.addItem(requester, material.getItemId(), Rates.GATHERING_COUNT.calcResult(requester, 1));
 		requester.getPosition().getWorldMapInstance().getInstanceHandler().onGather(requester, (Gatherable) responder);
 		return true;

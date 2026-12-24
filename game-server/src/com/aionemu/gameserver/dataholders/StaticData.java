@@ -47,6 +47,9 @@ public class StaticData {
 	@XmlElement(name = "player_experience_table")
 	public PlayerExperienceTable playerExperienceTable;
 
+	@XmlElement(name = "profession_experience_table")
+	public ProfessionExperienceTable professionExperienceTable;
+
 	@XmlElement(name = "pvp_exp_table")
 	public PvpExpTable pvpExpTable;
 
@@ -312,6 +315,7 @@ public class StaticData {
 		log.info("Loaded {} material ids", materiaData.size());
 		log.info("Loaded weather for {} maps", mapWeatherData.size());
 		log.info("Loaded {} player experience table entries", playerExperienceTable.getMaxLevel());
+		log.info("Loaded {} profession experience table entries", professionExperienceTable.getMaxLevel());
 		log.info("Loaded {} pvp experience table entries", pvpExpTable.getMaxLevel());
 		log.info("Loaded {} pvp experience modifier entries", pvpExpModTable.size());
 		log.info("Loaded {} party experience modifier entries", partyExpModTable.size());

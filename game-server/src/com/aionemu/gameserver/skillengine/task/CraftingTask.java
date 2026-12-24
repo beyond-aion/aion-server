@@ -87,6 +87,7 @@ public class CraftingTask extends AbstractCraftTask {
 			finish();
 			return;
 		}
+		CraftService.rewardSkillExp(requester, recipeTemplate, skillLvlDiff, bonus, false);
 		CraftService.failCrafting(requester, recipeTemplate, components);
 		broadcastAnimation(0, 3);
 		sendUpdate(6);
@@ -134,9 +135,10 @@ public class CraftingTask extends AbstractCraftTask {
 	}
 
 	private void finish() {
+		CraftService.rewardSkillExp(requester, recipeTemplate, skillLvlDiff, bonus, true);
 		broadcastAnimation(0, 2);
 		sendUpdate(5);
-		CraftService.finishCrafting(requester, recipeTemplate, critCount, bonus);
+		CraftService.finishCrafting(requester, recipeTemplate, critCount, skillLvlDiff, responder, bonus);
 		notifyGroup(SM_SYSTEM_MESSAGE.STR_OTHER_combine_SUCCESS(requester.getName(), getProductLink()));
 	}
 

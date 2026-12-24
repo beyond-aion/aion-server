@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.aionemu.gameserver.configs.main.CraftConfig;
+import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -68,52 +69,32 @@ public final class PlayerSkillList implements SkillList<Player> {
 	}
 
 	/**
-	 * Only for usage with gathering and crafting skills.
+	 * Only for usage with gathering and crafting skills. A skill at its current maximum keeps the experience for the level, but needs a promotion.
 	 */
-	@SuppressWarnings("fallthrough")
-	public synchronized boolean addSkillXp(Player player, int skillId, int xpReward, int objSkillLvl) {
+	public synchronized void addSkillXp(Player player, int skillId, int skillXp) {
 		PlayerSkillEntry skill = getSkillEntry(skillId);
 		int skillLvl = skill.getSkillLevel();
-		if (skillLvl - objSkillLvl > 40)
-			return false;
-
-		switch (skillId) {
-			case 30001:
-				if (skillLvl == 49)
-					return false; // human gathering is capped at 49 points
-			case 30002:
-			case 30003:
-				if (skillLvl == 449 || skillLvl >= 499 && CraftConfig.DISABLE_AETHER_AND_ESSENCE_TAPPING_CAP)
-					break; // break here to enable gather exp on master max lvl
-			case 40001:
-			case 40002:
-			case 40003:
-			case 40004:
-			case 40007:
-			case 40008:
-			case 40010:
-				switch (skillLvl) {
-					case 99:
-					case 199:
-					case 299:
-					case 399:
-					case 449:
-					case 499:
-					case 549:
-						PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CRAFT_INFO_MAXPOINT_UP());
-						return false; // disable exp gain to force mastering upgrade via npc
-				}
+		int requiredXp = skill.isTappingSkill() ? DataManager.PROFESSION_EXPERIENCE_TABLE.getGatheringExp(skillLvl)
+			: DataManager.PROFESSION_EXPERIENCE_TABLE.getCraftingExp(skillLvl);
+		if (skill.getCurrentXp() + skillXp <= requiredXp) {
+			skill.setCurrentXp(skill.getCurrentXp() + skillXp);
+		} else if (needsPromotion(skill)) {
+			skill.setCurrentXp(requiredXp);
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CRAFT_INFO_MAXPOINT_UP());
+		} else {
+			skill.setSkillLvl(skillLvl + 1);
+			SkillLearnService.onLearnSkill(player, skillId, skillLvl + 1, false);
 		}
+	}
 
-		int requiredExp = (int) (0.23 * (skillLvl + 17.2) * (skillLvl + 17.2));
-		if (skill.getCurrentXp() + xpReward >= requiredExp) {
-			skillLvl++;
-			skill.setCurrentXp(0);
-			skill.setSkillLvl(skillLvl);
-			SkillLearnService.onLearnSkill(player, skillId, skillLvl, false);
-		} else
-			skill.setCurrentXp(skill.getCurrentXp() + xpReward);
-		return true;
+	private static boolean needsPromotion(PlayerSkillEntry skill) {
+		return switch (skill.getSkillLevel()) {
+			case 49 -> skill.getSkillId() == 30001; // only Daevas can improve further, with other skills
+			case 99, 199, 299, 399 -> true;
+			case 449 -> !skill.isTappingSkill();
+			case 499, 549 -> !skill.isTappingSkill() || !CraftConfig.DISABLE_AETHER_AND_ESSENCE_TAPPING_CAP;
+			default -> false;
+		};
 	}
 
 	@Override

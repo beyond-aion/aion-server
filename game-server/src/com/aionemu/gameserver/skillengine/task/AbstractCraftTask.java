@@ -18,7 +18,7 @@ public abstract class AbstractCraftTask extends AbstractInteractionTask {
 	private static final int SUCCESS_ROLL = 600;
 	private static final int BLUE_CRIT_ROLL = 60;
 
-	private final int skillLvlDiff;
+	protected final int skillLvlDiff;
 	protected int maxSuccessValue;
 	protected int maxFailureValue;
 	protected int currentSuccessValue;
