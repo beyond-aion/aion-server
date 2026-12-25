@@ -78,7 +78,7 @@ public class _3074DangerousProbability extends AbstractQuestHandler {
 	}
 
 	private boolean selectBet(QuestEnv env, QuestState qs, int bet) {
-		if (!canPay(env.getPlayer(), bet))
+		if (!hasAngelsEye(env.getPlayer())) // kinah is only checked when paying
 			return refuseBet(env);
 		qs.setRewardGroup(bet);
 		changeQuestStep(env, 0, 0, true);
@@ -86,7 +86,11 @@ public class _3074DangerousProbability extends AbstractQuestHandler {
 	}
 
 	private boolean canPay(Player player, int bet) {
-		return player.getInventory().getKinah() >= KINAH_BETS[bet] && player.getInventory().getItemCountByItemId(ANGELS_EYE) >= 1;
+		return player.getInventory().getKinah() >= KINAH_BETS[bet] && hasAngelsEye(player);
+	}
+
+	private boolean hasAngelsEye(Player player) {
+		return player.getInventory().getItemCountByItemId(ANGELS_EYE) >= 1;
 	}
 
 	private boolean refuseBet(QuestEnv env) {

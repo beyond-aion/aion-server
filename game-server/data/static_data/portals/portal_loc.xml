@@ -37,7 +37,7 @@
 	<!-- Eltnen -->
 	<portal_loc world_id="210020000" loc_id="2100200" x="285.4" y="2750.8" z="270.5"/> <!-- Scroll -->
 	<portal_loc world_id="210020000" loc_id="2100201" x="1343.28" y="350.96" z="348.67"/> <!-- Fire Temple Exit -->
-	<portal_loc world_id="210020000" loc_id="2100202" x="2500.15" y="780.9" z="409" h="75"/> <!-- Geranaia Exit -->
+	<portal_loc world_id="210020000" loc_id="2100202" x="2508" y="788" z="411.70645" h="16"/> <!-- Geranaia Exit -->
 	<!-- Verteron -->
 	<portal_loc world_id="210030000" loc_id="2100300" x="1690.4" y="1481.4" z="121.4"/> <!-- Scroll -->
 	<portal_loc world_id="210030000" loc_id="2100301" x="2533.8564" y="835.055" z="103.967476" h="59"/> <!-- Haramel Exit -->
@@ -118,7 +118,7 @@
 	<portal_loc world_id="220020000" loc_id="2200207" x="1690.505" y="1139.1676" z="200.3536"/> <!-- Fire Room Exit -->
 	<portal_loc world_id="220020000" loc_id="2200208" x="2157.6121" y="2095.8579" z="598.1250" h="80"/> <!-- Teleport Stone Statue -->
 	<portal_loc world_id="220020000" loc_id="2200209" x="1979.7205" y="853.2568" z="248.5204" h="115"/> <!-- Mist Mane Teleport Statue -->
-	<portal_loc world_id="220020000" loc_id="2200210" x="3024" y="867" z="363.125" h="65"/> <!-- Nidalber Exit -->
+	<portal_loc world_id="220020000" loc_id="2200210" x="3027.5" y="871.5" z="362.91" h="17"/> <!-- Nidalber Exit -->
 	<!-- Altgard -->
 	<portal_loc world_id="220030000" loc_id="2200300" x="1661.2" y="1816.3" z="253.712"/> <!-- Scroll -->
 	<portal_loc world_id="220030000" loc_id="2200301" x="2907.624" y="1464.1887" z="252.59264" h="36"/> <!-- Haramel Exit -->

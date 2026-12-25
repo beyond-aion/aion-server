@@ -70,6 +70,8 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 		if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 790009) {
 				Npc npc = (Npc) env.getVisibleObject();
+				if (env.getDialogActionId() == QUEST_SELECT && qs.getQuestVarById(0) == 2)
+					playQuestMovie(env, 216);
 				boolean handled = sendQuestEndDialog(env);
 				if (qs.getStatus() == QuestStatus.COMPLETE && summonedNpcs.remove(player.getObjectId(), npc))
 					ThreadPoolManager.getInstance().schedule(() -> npc.getController().delete(), 10000);
@@ -124,9 +126,8 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 
 		if (id != 182203130)
 			return HandlerResult.UNKNOWN;
-		if (qs == null || qs.isStartable()) {
-			QuestService.startQuest(env);
-		}
+		if (qs == null || qs.isStartable())
+			sendQuestDialog(env, 4);
 		return HandlerResult.SUCCESS;
 	}
 
@@ -144,7 +145,7 @@ public class _2136TheLostAxe extends AbstractQuestHandler {
 		ThreadPoolManager.getInstance().schedule(() -> {
 			if (onNpcLost(playerId, npc))
 				npc.getController().delete();
-		}, 2 * 60000);
+		}, 125_000);
 	}
 
 	@Override
