@@ -49,7 +49,8 @@ public enum AbnormalState {
 	STANCE_OFF(ANY_STUN.id | PARALYZE.id | FEAR.id | OPENAERIAL.id | PULLED.id | SANCTUARY.id | CONFUSE.id),
 	CANT_MOVE_STATE(ANY_STUN.id | PARALYZE.id | SLEEP.id | ROOT.id | OPENAERIAL.id | PULLED.id | SANCTUARY.id),
 	DISMOUNT_RIDE(ANY_STUN.id | PARALYZE.id | SLEEP.id | ROOT.id | OPENAERIAL.id | PULLED.id | FEAR.id | SNARE.id | DEFORM.id | CONFUSE.id),
-	AUTOMATICALLY_STANDUP(PARALYZE.id | SLEEP.id | FEAR.id | STUN.id | STAGGER.id | OPENAERIAL.id | SPIN.id | DEFORM.id | PULLED.id | CONFUSE.id),
+	// states which throw a sitting player around or make him walk, the ones which only hold him in place leave him sitting
+	AUTOMATICALLY_STANDUP(CHARM.id | FEAR.id | CONFUSE.id | STUMBLE.id | STAGGER.id | OPENAERIAL.id | SPIN.id | PULLED.id),
 	CANCEL_ITEM_USE(ANY_STUN.id | PARALYZE.id | SLEEP.id | CHARM.id | FEAR.id | CONFUSE.id | PETRIFICATION.id | OPENAERIAL.id | PULLED.id),
 	// npcs carry on with their fight when confused
 	NPC_CANT_ATTACK_STATE(CANT_ATTACK_STATE.id & ~CONFUSE.id),
