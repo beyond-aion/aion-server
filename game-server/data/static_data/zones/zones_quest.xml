@@ -382,8 +382,16 @@
     <zone mapid="220080000" name="F5_DIRECTPOTALMONSTER_CTRL_01_804816_5_220080000" area_type="SPHERE" zone_type="SUB">
         <sphere x="334.99066" y="2347.253" z="218.04715" r="90.0"/>
     </zone>
-    <zone mapid="220080000" name="DF5_SENSORYAREA_Q25084_206403_6_220080000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1478.0" y="68.0" z="206.625" r="10.0"/>
+    <zone mapid="220080000" name="DF5_SENSORYAREA_Q25084_206403_6_220080000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="154.86687" top="254.86687">
+            <point x="1434.4492" y="57.047241"/>
+            <point x="1456.5" y="42.0"/>
+            <point x="1489.8668" y="42.989777"/>
+            <point x="1509.2556" y="47.992737"/>
+            <point x="1489.0923" y="88.055847"/>
+            <point x="1466.3992" y="98.024048"/>
+            <point x="1432.5" y="81.5"/>
+        </points>
     </zone>
     <zone mapid="220080000" name="DF5_SENSORYAREA_Q16987_206411_7_220080000" area_type="SPHERE" zone_type="SUB">
         <sphere x="1696.996" y="541.0302" z="259.42725" r="20.0"/>
