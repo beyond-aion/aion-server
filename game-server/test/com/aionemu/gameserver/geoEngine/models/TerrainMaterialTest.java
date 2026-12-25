@@ -20,7 +20,7 @@ class TerrainMaterialTest {
 		Random random = new Random(seed);
 		short[] heightmap = new short[SIZE * SIZE];
 		for (int i = 0; i < heightmap.length; i++)
-			heightmap[i] = (short) (3200 + random.nextInt(320)); // z 100-110
+			heightmap[i] = (short) ((3200 + random.nextInt(320)) & ~TerrainHeightmap.CUTOUT_BIT); // z 100-110
 		Terrain terrain = new Terrain();
 		terrain.setHeightmap(heightmap, SIZE, SIZE);
 		byte[] materials = new byte[SIZE * SIZE];
@@ -47,10 +47,13 @@ class TerrainMaterialTest {
 	void terrainCutoutHasNoZ() {
 		short[] heightmap = new short[SIZE * SIZE];
 		Arrays.fill(heightmap, (short) 3200);
-		heightmap[3 * SIZE + 3] = -1;
+		heightmap[3 * SIZE + 3] = (short) (3200 | TerrainHeightmap.CUTOUT_BIT);
 		Terrain terrain = new Terrain();
 		terrain.setHeightmap(heightmap, SIZE, SIZE);
 		assertTrue(Float.isNaN(terrain.getZ(6.2f, 6.2f)));
+		assertTrue(Float.isNaN(terrain.getZ(7.8f, 7.8f)));
+		assertEquals(100, terrain.getZ(5.8f, 6.2f), 0.001f);
+		assertEquals(100, terrain.getZ(6.2f, 5.8f), 0.001f);
 		assertEquals(100, terrain.getZ(10.5f, 10.5f), 0.001f);
 	}
 

@@ -11,7 +11,6 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_FLY_TIME;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATUPDATE_HP;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_STATUPDATE_MP;
 import com.aionemu.gameserver.services.LifeStatsRestoreService;
-import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.taskmanager.tasks.TeamStatUpdater;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
@@ -63,20 +62,15 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	}
 
 	/**
-	 * Ends the spawn protection and whatever the player was busy with when HP or MP were lost to damage, no matter where it came from. Setting them
-	 * directly (login, max stat changes, revive) and skill costs don't count.
+	 * Ends spawn protection and cancels active player actions on HP/MP loss from any damage source (excludes skill costs). Damage other than drowning
+	 * or a fall also temporarily blocks bind point teleports.
 	 */
 	private void interruptOnDamage(TYPE type) {
 		if (type == TYPE.HP || type == TYPE.HEAL_MP || type == TYPE.USED_HP || type == TYPE.USED_MP)
 			return;
-		if (owner.isProtectionActive())
-			owner.getController().stopProtectionActiveTask();
-		owner.getController().cancelUseItem();
-		var interactionTask = owner.getInteractionTask();
-		if (interactionTask != null)
-			interactionTask.abort();
-		if (owner.isLooting())
-			DropService.getInstance().closeDropList(owner, owner.getLootingNpcOid());
+		owner.getController().interruptActionsExceptSkill();
+		if (type != TYPE.DROWNING && type != TYPE.FALL_DAMAGE)
+			owner.getHotspot().blockUseForTenSeconds();
 	}
 
 	private void sendGroupPacketUpdate() {

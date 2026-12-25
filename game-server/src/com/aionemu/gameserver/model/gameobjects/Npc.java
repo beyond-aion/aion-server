@@ -53,6 +53,7 @@ public class Npc extends Creature {
 	private CreatureType overriddenType = null;
 	private NpcEquippedGear overriddenEquipment;
 	private SummonOwner summonOwner = null;
+	private int waypointMotion;
 
 	public Npc(NpcController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate) {
 		Objects.requireNonNull(objectTemplate);
@@ -422,5 +423,13 @@ public class Npc extends Creature {
 
 	public boolean canBroadcastTargetChange() {
 		return getObjectTemplate().getRotation() != NpcRotation.COMBAT_ONLY || isInState(CreatureState.WEAPON_EQUIPPED);
+	}
+
+	public int getWaypointMotion() {
+		return waypointMotion;
+	}
+
+	public void setWaypointMotion(int waypointMotion) {
+		this.waypointMotion = waypointMotion;
 	}
 }

@@ -25,6 +25,7 @@ public class CM_MOVE_ITEM extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		player.getHotspot().cancel();
 		ItemMoveService.moveItem(player, itemObjId, source, destination, slot);
 	}
 }

@@ -213,7 +213,7 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		register(195, SM_FORCED_MOVE.class); // S_MOVEBACK
 		register(196, SM_TELEPORT_MAP.class); // S_ROUTEMAP_INFO
 		register(197, SM_USE_OBJECT.class); // S_GAUGE
-		// register(198, ); // S_SHOW_NPC_MOTION format: d - oid, cdd - smth related to SM_NPC_INFO
+		register(198, SM_SHOW_NPC_MOTION.class); // S_SHOW_NPC_MOTION
 		register(199, SM_L2AUTH_LOGIN_CHECK.class); // S_L2AUTH_LOGIN_CHECK
 		register(200, SM_CHARACTER_LIST.class); // S_CHARACTER_LIST
 		register(201, SM_CREATE_CHARACTER.class); // S_CREATE_CHARACTER
@@ -311,7 +311,7 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		register(293, SM_AFTER_SIEGE_LOCINFO_475.class); // S_ABYSS_INFO_GAB1_SPEC
 		// register(294, ); // S_REPLY_NP_CONSUME_TOKEN_RESULT
 		// register(295, ); // S_REPLY_NP_AUTH_TOKEN
-		register(296, SM_BIND_POINT_TELEPORT.class); // S_HOTSPOT
+		register(296, SM_HOTSPOT.class); // S_HOTSPOT
 		// register(297, ); // S_CHAT_ACCUSE
 		register(298, SM_UPGRADE_ARCADE.class); // S_GOTCHA_NOTIFY
 		register(299, SM_ATREIAN_PASSPORT.class); // S_LOGIN_EVENT_LIST

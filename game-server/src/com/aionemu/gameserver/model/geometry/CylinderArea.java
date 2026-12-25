@@ -64,7 +64,7 @@ public class CylinderArea extends AbstractArea {
 
 	@Override
 	public boolean isInside2D(float x, float y) {
-		return PositionUtil.getDistance(centerX, centerY, x, y) < radius;
+		return PositionUtil.isInRange(centerX, centerY, x, y, radius);
 	}
 
 	@Override

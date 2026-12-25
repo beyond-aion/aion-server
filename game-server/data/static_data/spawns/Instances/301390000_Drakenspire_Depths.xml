@@ -99,7 +99,7 @@
 		</spawn>
 		<!-- Fedit Deathchar Patroler -->
 		<spawn npc_id="236221">
-			<spot x="488.53" y="210.88" z="1686.44" h="60" />
+			<spot x="488.53" y="210.88" z="1686.2661" h="60" />
 		</spawn>
 		<!-- Fedit Phantomscorch Chimera -->
 		<spawn npc_id="236223">
@@ -167,11 +167,11 @@
 		</spawn>
 		<!-- Heatvent Protector -->
 		<spawn npc_id="236228">
-			<spot x="530.8584" y="151.8681" z="1683.4116" h="60" />
+			<spot x="530.8584" y="151.8681" z="1681.8223" h="60" />
 		</spawn>
 		<!-- Lava Protector -->
 		<spawn npc_id="236227">
-			<spot x="531.0885" y="212.43806" z="1683.4116" h="60" />
+			<spot x="531.0885" y="212.43806" z="1681.8223" h="60" />
 		</spawn>
 		<!-- Phantomscorch Bonerival -->
 		<spawn npc_id="236159">

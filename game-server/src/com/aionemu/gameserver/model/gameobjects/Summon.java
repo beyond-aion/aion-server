@@ -242,8 +242,8 @@ public class Summon extends Creature {
 		return pendingRelease != null;
 	}
 
-	public void addSkillOrder(int skillId, int skillLvl, Creature target, int hate, boolean release) {
-		skillOrders.add(new SkillOrder(skillId, skillLvl, target, hate, release));
+	public void addSkillOrder(int skillId, int skillLvl, Creature target, boolean release) {
+		skillOrders.add(new SkillOrder(skillId, skillLvl, target, release));
 	}
 
 	public SkillOrder retrieveNextSkillOrder() {

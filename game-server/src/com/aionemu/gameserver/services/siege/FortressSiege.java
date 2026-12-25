@@ -71,9 +71,6 @@ public class FortressSiege extends Siege<FortressLocation> {
 		// Let the world know where the siege is
 		broadcastState(getSiegeLocation());
 
-		// Clear fortress from enemys
-		getSiegeLocation().clearLocation();
-
 		// Remove all and spawn siege NPCs
 		despawnNpcs(getSiegeLocationId());
 		spawnNpcs(getSiegeLocationId(), getSiegeLocation().getRace(), SiegeModType.SIEGE);

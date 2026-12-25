@@ -703,8 +703,6 @@ public class BrokerService {
 	 */
 	public static final class BrokerPeriodicTaskManager extends AbstractFIFOPeriodicTaskManager<BrokerOpSaveTask> {
 
-		private static final String CALLED_METHOD_NAME = "brokerOperation()";
-
 		public BrokerPeriodicTaskManager(int period) {
 			super(period);
 		}
@@ -712,11 +710,6 @@ public class BrokerService {
 		@Override
 		protected void callTask(BrokerOpSaveTask task) {
 			task.run();
-		}
-
-		@Override
-		protected String getCalledMethodName() {
-			return CALLED_METHOD_NAME;
 		}
 
 	}

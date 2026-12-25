@@ -242,7 +242,7 @@
 		</spawn>
 		<!-- Bodyguard Yatakin -->
 		<spawn npc_id="235655">
-			<spot x="1054.795" y="823.89166" z="284.00943" h="30"/>
+			<spot x="1054.795" y="823.89166" z="284.4863" h="30"/>
 		</spawn>
 		<!-- Unscrupulous Sachirunerk -->
 		<spawn npc_id="235654">
@@ -250,7 +250,7 @@
 		</spawn>
 		<!-- Siege Drill -->
 		<spawn npc_id="233331">
-			<spot x="1048.6477" y="823.97369" z="286.021" h="93"/>
+			<spot x="1048.6477" y="823.97369" z="284.4863" h="93"/>
 		</spawn>
 	</spawn_map>
 </spawns>

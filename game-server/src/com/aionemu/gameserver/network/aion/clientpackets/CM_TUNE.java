@@ -26,6 +26,7 @@ public class CM_TUNE extends AionClientPacket {
 		if (player == null)
 			return;
 
+		player.getHotspot().cancel();
 		Item item = player.getInventory().getItemByObjId(itemObjectId);
 		if (item == null)
 			return;

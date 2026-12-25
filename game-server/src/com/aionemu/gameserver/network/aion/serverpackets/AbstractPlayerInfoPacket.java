@@ -29,10 +29,25 @@ public abstract class AbstractPlayerInfoPacket extends AionServerPacket {
 	 */
 	public static final int CHARNAME_MAX_LENGTH = 25;
 
-	protected void writePlayerInfo(PlayerAccountData accPlData, AionConnection con) {
+	/**
+	 * The parts of a character's info that are loaded from the database. Packets load them when they are created, because they are written by the
+	 * network threads, and a query would block all connections of that thread.
+	 */
+	protected record CharacterInfo(PlayerAccountData accountData, LegionMember legionMember, int displaySettings, boolean hasUnreadMail) {
+
+		static CharacterInfo load(PlayerAccountData accountData) {
+			PlayerCommonData pcd = accountData.getPlayerCommonData();
+			int playerId = pcd.getPlayerObjId();
+			return new CharacterInfo(accountData, LegionService.getInstance().getLegionMember(pcd), PlayerSettingsDAO.loadSettings(playerId).getDisplay(),
+				MailDAO.haveUnread(playerId));
+		}
+	}
+
+	protected void writePlayerInfo(CharacterInfo characterInfo, AionConnection con) {
+		PlayerAccountData accPlData = characterInfo.accountData();
 		PlayerCommonData pcd = accPlData.getPlayerCommonData();
 		int playerId = pcd.getPlayerObjId();
-		LegionMember legionMember = LegionService.getInstance().getLegionMember(pcd);
+		LegionMember legionMember = characterInfo.legionMember();
 		PlayerAppearance playerAppearance = accPlData.getAppearance();
 		CharacterBanInfo cbi = getCharBanInfo(accPlData, con);
 
@@ -128,10 +143,10 @@ public abstract class AbstractPlayerInfoPacket extends AionServerPacket {
 		writeD(0); // 4.5
 		writeB(new byte[68]); // 4.7
 		writeD(accPlData.getDeletionTimeInSeconds());
-		writeH(PlayerSettingsDAO.loadSettings(playerId).getDisplay()); // display helmet 0 show, 5 dont show , possible bit operation
+		writeH(characterInfo.displaySettings()); // display helmet 0 show, 5 dont show , possible bit operation
 		writeH(0);
 		writeD(0); // total mail count
-		writeD(MailDAO.haveUnread(playerId) ? 1 : 0); // unread mail count
+		writeD(characterInfo.hasUnreadMail() ? 1 : 0); // unread mail count
 		writeD(0); // express mail count
 		writeD(0); // blackcloud mail count
 		writeQ(BrokerService.getInstance().getEarnedKinahFromSoldItems(pcd)); // collected money from broker

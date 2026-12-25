@@ -3,16 +3,16 @@
 	<spawn_map map_id="320010000">
 		<!-- Archon Legionary -->
 		<spawn npc_id="205036">
-			<spot x="447" y="412" z="229" h="45" state="1"/>
+			<spot x="447" y="412" z="229.8428" h="45" state="1"/>
 		</spawn>
 		<!-- Archon Legionary -->
 		<spawn npc_id="205035">
-			<spot x="442" y="413" z="230" state="1"/>
-			<spot x="451" y="415" z="229" h="45" state="1"/>
+			<spot x="442" y="413" z="230.4102" state="1"/>
+			<spot x="451" y="415" z="229.8582" h="45" state="1"/>
 		</spawn>
 		<!-- Archon Legionary -->
 		<spawn npc_id="205024">
-			<spot x="444" y="409" z="230" h="45" state="1"/>
+			<spot x="444" y="409" z="230.8579" h="45" state="1"/>
 			<spot x="448" y="420" z="230" state="1"/>
 		</spawn>
 		<!-- Archon Legionary -->
@@ -29,7 +29,7 @@
 		</spawn>
 		<!-- Archon Legionary -->
 		<spawn npc_id="205023">
-			<spot x="444" y="416" z="229" state="1"/>
+			<spot x="444" y="416" z="229.7126" state="1"/>
 		</spawn>
 		<!-- Archon Legionary -->
 		<spawn npc_id="205022">
@@ -62,7 +62,7 @@
 		</spawn>
 		<!-- Hagen -->
 		<spawn npc_id="205020">
-			<spot x="434.75" y="399.5" z="235" h="25"/>
+			<spot x="434.75" y="399.5" z="233.5662" h="25"/>
 		</spawn>
 		<!-- Legionary -->
 		<spawn npc_id="205004">

@@ -189,11 +189,25 @@ public class GeoService implements GameEngine {
 		float x1 = (float) (Math.cos(rad) * maxDistance);
 		float y1 = (float) (Math.sin(rad) * maxDistance);
 		Vector3f startPos = creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		return findMovementCollision(creature, startPos, startPos.getX() + x1, startPos.getY() + y1, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
+	}
+
+	/**
+	 * Terrain agnostic check toward the given target XY.
+	 *
+	 * @see #findMovementCollision(Creature, float, float)
+	 */
+	public Vector3f findMovementCollision(Creature creature, float targetX, float targetY, byte intentions, IgnoreProperties ignoreProperties) {
+		Vector3f startPos = creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+		return findMovementCollision(creature, startPos, targetX, targetY, intentions, ignoreProperties);
+	}
+
+	private Vector3f findMovementCollision(Creature creature, Vector3f startPos, float targetX, float targetY, byte intentions, IgnoreProperties ignoreProperties) {
 		GeoMap map = geoMaps.get(creature.getWorldId());
-		if (creature.isFlying())
-			return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), startPos.getX() + x1, startPos.getY() + y1,
-				startPos.getZ(), false, creature.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
-		return map.findMovementCollision(startPos, startPos.getX() + x1, startPos.getY() + y1, creature.getInstanceId());
+		if (creature.isFlying() || creature instanceof Npc npc && npc.getSpawn() != null && npc.getSpawn().isAerialSpawn())
+			return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), targetX, targetY, startPos.getZ(), false,
+				creature.getInstanceId(), intentions, ignoreProperties);
+		return map.findMovementCollision(startPos, targetX, targetY, creature.getInstanceId(), intentions, ignoreProperties);
 	}
 
 	/**

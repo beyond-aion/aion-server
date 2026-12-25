@@ -790,8 +790,8 @@ public class StonespearReachInstance extends GeneralInstanceHandler {
 	}
 
 	private boolean isValidPoint(float x, float y) {
-		return (PositionUtil.getDistance(x, y, 211.254f, 264.134f) >= 2.5) && (PositionUtil.getDistance(x, y, 230.8977f, 285.5198f) >= 2.5) && (
-			PositionUtil.getDistance(x, y, 251.3068f, 264.307f) >= 2.5) && (PositionUtil.getDistance(x, y, 231.2034f, 243.8273f) >= 2.5);
+		return !PositionUtil.isInRange(x, y, 211.254f, 264.134f, 2.5f) && !PositionUtil.isInRange(x, y, 230.8977f, 285.5198f, 2.5f)
+			&& !PositionUtil.isInRange(x, y, 251.3068f, 264.307f, 2.5f) && !PositionUtil.isInRange(x, y, 231.2034f, 243.8273f, 2.5f);
 	}
 
 	private void addWorldPoints() {

@@ -182,7 +182,7 @@
 		</spawn>
 		<!-- Trained Vespine -->
         <spawn npc_id="236009">
-			<spot x="477.37967" y="385.73495" z="928.49066" random_walk="2"/>
+			<spot x="477.37967" y="385.73495" z="926.5261" random_walk="2"/>
         </spawn>
     </spawn_map>
 </spawns>

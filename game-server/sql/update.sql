@@ -26,6 +26,9 @@ CREATE TABLE IF NOT EXISTS `player_studio_scripts` (
 ALTER TABLE `house_bids`
 	ADD COLUMN `step` bigint NOT NULL DEFAULT '100000' AFTER `bid`;
 
+ALTER TABLE `players`
+	ADD COLUMN `hotspot_cooldown_end` bigint NOT NULL DEFAULT '0' AFTER `world_owner`;
+
 ALTER TABLE `player_quests`
 	ADD COLUMN `branch` tinyint unsigned NOT NULL DEFAULT '0' AFTER `reward`;
 

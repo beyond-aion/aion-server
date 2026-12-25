@@ -46,9 +46,9 @@
 		</spawn>
 		<!-- Collapsed Reian Building -->
 		<spawn npc_id="282626">
-			<spot x="490.28" y="569.31" z="149" />
-			<spot x="327.75" y="602.38" z="152" />
-			<spot x="168.17" y="341.24" z="210" />
+			<spot x="490.28" y="569.31" z="147.1414" />
+			<spot x="327.75" y="602.38" z="150.8919" />
+			<spot x="168.17" y="341.24" z="207.9451" />
 		</spawn>
 		<!-- Collapsed Stone Wall -->
 		<spawn npc_id="701097">
@@ -56,15 +56,15 @@
 		</spawn>
 		<!-- Dancing Blue Flame -->
 		<spawn npc_id="282999">
-			<spot x="208.580" y="410.710" z="262.540"/>
+			<spot x="208.580" y="410.710" z="260.7197"/>
 		</spawn>
 		<!-- Dancing Red Flame -->
 		<spawn npc_id="282998">
-			<spot x="167.600" y="418.220" z="262.540"/>
+			<spot x="167.600" y="418.220" z="260.7207"/>
 		</spawn>
 		<!-- Destroyed Building -->
 		<spawn npc_id="282470">
-			<spot x="482.1451" y="564.4037" z="149.6161" />
+			<spot x="482.1451" y="564.4037" z="147.1414" />
 			<spot x="378.01" y="486.48" z="140" aerial_spawn="true" />
 			<spot x="347.0732" y="622.2233" z="152" aerial_spawn="true" />
 			<spot x="339.6676" y="686.378" z="156.7905" />
@@ -458,11 +458,11 @@
 		</spawn>
 		<!-- Vasharti Mage -->
 		<spawn npc_id="236288">
-			<spot x="114.73" y="246.9" z="253.0" walker_id="300280000_drakanwi_60_ae_sz6_1" />
-			<spot x="157.95" y="295.48" z="210.0" walker_id="300280000_drakanwi_60_ae_sz5_1" />
-			<spot x="184.2" y="398.66" z="210.0" walker_id="300280000_npcpathsz4_named1" />
-			<spot x="185.27" y="359.02" z="209.0" walker_id="300280000_drakanwi_60_ae_sz5_2" />
-			<spot x="190.34" y="249.99" z="253.0" walker_id="300280000_drakanwi_60_ae_sz6_2" />
+			<spot x="114.73" y="246.9" z="252.6289" walker_id="300280000_drakanwi_60_ae_sz6_1" />
+			<spot x="157.95" y="295.48" z="209.4441" walker_id="300280000_drakanwi_60_ae_sz5_1" />
+			<spot x="184.2" y="398.66" z="207.7295" walker_id="300280000_npcpathsz4_named1" />
+			<spot x="185.27" y="359.02" z="207.9453" walker_id="300280000_drakanwi_60_ae_sz5_2" />
+			<spot x="190.34" y="249.99" z="252.6289" walker_id="300280000_drakanwi_60_ae_sz6_2" />
 			<spot x="207.7906" y="324.2737" z="206.7875" h="25" />
 		</spawn>
 		<!-- Vasharti Swiftshot -->

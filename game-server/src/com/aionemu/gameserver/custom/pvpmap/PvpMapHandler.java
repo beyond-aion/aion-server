@@ -11,8 +11,6 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.controllers.NpcController;
 import com.aionemu.gameserver.controllers.effect.EffectController;
-import com.aionemu.gameserver.controllers.observer.ActionObserver;
-import com.aionemu.gameserver.controllers.observer.ItemUseObserver;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.instance.handlers.GeneralInstanceHandler;
 import com.aionemu.gameserver.model.ChatType;
@@ -26,14 +24,13 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_BIND_POINT_TELEPORT;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_HOTSPOT;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.PvpService;
 import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.services.cron.CronService;
 import com.aionemu.gameserver.services.player.PlayerReviveService;
-import com.aionemu.gameserver.services.teleport.BindPointTeleportService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.spawnengine.SpawnEngine;
@@ -204,15 +201,9 @@ public class PvpMapHandler extends GeneralInstanceHandler {
 	}
 
 	private void startTeleportation(Player p, boolean isLeaving) {
-		ActionObserver observer = getAllObserver(p);
-		PacketSendUtility.broadcastPacket(p, new SM_BIND_POINT_TELEPORT(1, p.getObjectId(), 1, 0), true);
-		p.getObserveController().addObserver(observer);
-
-		p.getController().addTask(TaskId.SKILL_USE, ThreadPoolManager.getInstance().schedule(() -> {
-			PacketSendUtility.broadcastPacket(p, new SM_BIND_POINT_TELEPORT(3, p.getObjectId(), 1, 0), true);
+		p.getHotspot().startCustomCast(1, () -> {
+			PacketSendUtility.broadcastPacket(p, SM_HOTSPOT.complete(p.getObjectId(), 1, 0), true);
 			ThreadPoolManager.getInstance().schedule(() -> {
-				p.getObserveController().removeObserver(observer);
-				p.getController().cancelTask(TaskId.SKILL_USE);
 				if (!p.getController().isInCombat() && !p.isDeadOrDoomed()) {
 					if (isLeaving) {
 						removePlayer(p);
@@ -225,17 +216,7 @@ public class PvpMapHandler extends GeneralInstanceHandler {
 					}
 				}
 			}, 1000);
-		}, 10000));
-	}
-
-	private ActionObserver getAllObserver(final Player p) {
-		return new ItemUseObserver(p) {
-
-			@Override
-			protected void onAbort() {
-				BindPointTeleportService.cancelTeleport(p, 1);
-			}
-		};
+		});
 	}
 
 	private boolean canJoin(Player p) {
@@ -267,7 +248,8 @@ public class PvpMapHandler extends GeneralInstanceHandler {
 	private boolean checkState(Player p) {
 		return !p.getController().isInCombat() && !p.isDeadOrDoomed() && !p.isLooting() && !p.isInGlidingState()
 			&& !p.isFlying() && !p.isUsingFlightTransporterOrWindstream() && !p.isInPlayerMode(PlayerMode.RIDE) && !p.hasStore()
-			&& p.getCastingSkill() == null && !p.getEffectController().isInAnyAbnormalState(AbnormalState.CANT_ATTACK_STATE)
+			&& p.getCastingSkill() == null && !p.getHotspot().isCasting()
+			&& !p.getEffectController().isInAnyAbnormalState(AbnormalState.CANT_ATTACK_STATE)
 			&& !p.getEffectController().isInAnyAbnormalState(AbnormalState.ROOT);
 	}
 

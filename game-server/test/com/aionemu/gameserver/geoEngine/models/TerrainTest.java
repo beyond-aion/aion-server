@@ -33,6 +33,8 @@ class TerrainTest {
 					assertTrue(Float.isNaN(actual), "Expected NaN at (" + x + "," + y + ") but got " + actual);
 				else
 					assertEquals(expected, actual, "Mismatch at (" + x + "," + y + ")");
+				assertEquals(referenceIsCutoutOrOutOfBounds(raw, xSize, ySize, x, y), hm.isCutoutOrOutOfBounds(x, y),
+					"Cutout mismatch at (" + x + "," + y + ")");
 			}
 		}
 	}
@@ -42,7 +44,7 @@ class TerrainTest {
 		int xSize = 20;
 		int ySize = 24;
 		short[] flat = new short[xSize * ySize];
-		Arrays.fill(flat, (short) 12345);
+		Arrays.fill(flat, (short) 12344);
 		// Put different garbage on ignored x==0 and y==0 borders
 		flat[0] = 999;
 		flat[5] = 777;
@@ -51,16 +53,20 @@ class TerrainTest {
 		assertEquals(0f, flatHm.getZ(0, 5));
 		assertEquals(0f, flatHm.getZ(xSize, 5));
 		assertEquals(0f, flatHm.getZ(5, ySize));
-		assertEquals(12345 * Z_SCALE, flatHm.getZ(1, 1));
-		assertEquals(12345 * Z_SCALE, flatHm.getZ(10, 10));
+		assertEquals(12344 * Z_SCALE, flatHm.getZ(1, 1));
+		assertEquals(12344 * Z_SCALE, flatHm.getZ(10, 10));
+		assertFalse(flatHm.isCutoutOrOutOfBounds(0, 5));
+		assertFalse(flatHm.isCutoutOrOutOfBounds(5, 5));
 		assertTrue(Float.isNaN(flatHm.getZ(-1, 5)));
 		assertTrue(Float.isNaN(flatHm.getZ(xSize + 1, 5)));
 
 		short[] allHoles = new short[xSize * ySize];
-		Arrays.fill(allHoles, (short) -1);
+		Arrays.fill(allHoles, (short) (12344 | TerrainHeightmap.CUTOUT_BIT));
 		TerrainHeightmap holeHm = TerrainHeightmap.from(allHoles, xSize, ySize);
 		assertEquals(0f, holeHm.getZ(0, 5));
-		assertTrue(Float.isNaN(holeHm.getZ(5, 5)));
+		assertEquals(12344 * Z_SCALE, holeHm.getZ(5, 5));
+		assertFalse(holeHm.isCutoutOrOutOfBounds(0, 5));
+		assertTrue(holeHm.isCutoutOrOutOfBounds(5, 5));
 	}
 
 	@Test
@@ -289,6 +295,39 @@ class TerrainTest {
 		assertEquals(2, allResults.size());
 	}
 
+	@Test
+	void cutoutAffectsOnlyOwnCellAndPreservesNeighborHeights() {
+		int size = 16;
+		short[] raw = new short[size * size];
+		Arrays.fill(raw, (short) 3200); // z = 100.0
+		// 2x2 cutout at cells (5..6, 5..6) -> world [10..14) x [10..14), with distinct vertex heights preserved
+		raw[5 * size + 5] = (short) (3328 | TerrainHeightmap.CUTOUT_BIT); // z = 104.0
+		raw[5 * size + 6] = (short) (3200 | TerrainHeightmap.CUTOUT_BIT);
+		raw[6 * size + 5] = (short) (3200 | TerrainHeightmap.CUTOUT_BIT);
+		raw[6 * size + 6] = (short) (3200 | TerrainHeightmap.CUTOUT_BIT);
+		Terrain terrain = new Terrain();
+		terrain.setHeightmap(raw, size, size);
+
+		// Both triangles of every cutout cell (including SE triangle of (6,6)) must have no terrain
+		for (int cx = 5; cx <= 6; cx++) {
+			for (int cy = 5; cy <= 6; cy++) {
+				for (float[] uv : new float[][] { { 0.4f, 0.4f }, { 1.6f, 1.6f } }) {
+					float x = cx * 2f + uv[0], y = cy * 2f + uv[1];
+					assertTrue(Float.isNaN(terrain.getZ(x, y)), "Expected cutout at (" + x + "," + y + ")");
+					Ray r = new Ray(new Vector3f(x, y, 200f), DOWN);
+					r.setLimit(200f);
+					assertFalse(terrain.collideAtOrigin(r, new CollisionResults(CollisionIntention.PHYSICAL.getId(), 1)));
+				}
+			}
+		}
+
+		// Adjacent solid cells north/west of the cutout must remain solid and use the preserved vertex height at (5,5)=104
+		assertEquals(103f, terrain.getZ(10.5f, 9.5f), 1e-3f); // cell (5,4), fx=0.25, fy=0.75 -> 100 + 0.75*(104-100)
+		assertEquals(102f, terrain.getZ(9.5f, 9.5f), 1e-3f); // cell (4,4), upper tri uses p4=(5,5)=104 -> 100 + 0.5*(104-100)
+		assertEquals(100f, terrain.getZ(9.5f, 12.5f), 1e-3f); // cell (4,6)
+		assertEquals(100f, terrain.getZ(12.5f, 9.5f), 1e-3f); // cell (6,4)
+	}
+
 	private static short[] buildMixedHeightmap(int xSize, int ySize) {
 		short[] raw = new short[xSize * ySize];
 		Random rng = new Random(7);
@@ -297,17 +336,25 @@ class TerrainTest {
 				int tx = x / 8;
 				int ty = y / 8;
 				int mode = (tx * 3 + ty) % 5;
-				short val = switch (mode) {
+				int h = switch (mode) {
 					case 0 -> 10000; // flat tile
-					case 1 -> -1; // all-hole tile
-					case 2 -> (short) (20000 + rng.nextInt(200)); // u8 delta tile (no holes)
-					case 3 -> rng.nextInt(5) == 0 ? (short) -1 : (short) (30000 + rng.nextInt(250)); // u8 delta tile with holes
-					default -> rng.nextInt(15) == 0 ? (short) -1 : (short) rng.nextInt(65534); // u16 tile with steep slopes and holes
+					case 1 -> 10000 | TerrainHeightmap.CUTOUT_BIT; // all-cutout flat tile
+					case 2 -> (20000 + rng.nextInt(200)) & ~1; // u8 delta tile (no cutouts)
+					case 3 -> ((30000 + rng.nextInt(250)) & ~1) | (rng.nextInt(5) == 0 ? TerrainHeightmap.CUTOUT_BIT : 0); // u8 delta tile with cutouts
+					default -> (rng.nextInt(65534) & ~1) | (rng.nextInt(15) == 0 ? TerrainHeightmap.CUTOUT_BIT : 0); // u16 tile with steep slopes and cutouts
 				};
-				raw[x * ySize + y] = val;
+				raw[x * ySize + y] = (short) h;
 			}
 		}
 		return raw;
+	}
+
+	private static boolean referenceIsCutoutOrOutOfBounds(short[] raw, int xSize, int ySize, int xIndex, int yIndex) {
+		if (xIndex < 0 || yIndex < 0 || xIndex >= xSize || yIndex >= ySize)
+			return true;
+		if (xIndex == 0 || yIndex == 0)
+			return false;
+		return (raw[yIndex + xIndex * ySize] & TerrainHeightmap.CUTOUT_BIT) != 0;
 	}
 
 	private static float referenceGetZ(short[] raw, int xSize, int ySize, int xIndex, int yIndex) {
@@ -315,8 +362,7 @@ class TerrainTest {
 			return Float.NaN;
 		if (xIndex == 0 || yIndex == 0 || xIndex == xSize || yIndex == ySize)
 			return 0f;
-		short s = raw[yIndex + xIndex * ySize];
-		return s == -1 ? Float.NaN : Short.toUnsignedInt(s) * Z_SCALE;
+		return (Short.toUnsignedInt(raw[yIndex + xIndex * ySize]) & ~TerrainHeightmap.CUTOUT_BIT) * Z_SCALE;
 	}
 
 	private static int referenceGetMaterialAt(byte[] materials, int xSize, int ySize, float x, float y) {
@@ -364,22 +410,18 @@ class TerrainTest {
 	}
 
 	private static boolean referenceCollideCell(short[] raw, int xSize, int ySize, int xNorthIdx, int yWestIdx, Ray ray, CollisionResults results) {
-		float z2 = referenceGetZ(raw, xSize, ySize, xNorthIdx, yWestIdx + 1);
-		if (Float.isNaN(z2))
-			return false;
-		float z3 = referenceGetZ(raw, xSize, ySize, xNorthIdx + 1, yWestIdx);
-		if (Float.isNaN(z3))
+		if (referenceIsCutoutOrOutOfBounds(raw, xSize, ySize, xNorthIdx, yWestIdx))
 			return false;
 		float z1 = referenceGetZ(raw, xSize, ySize, xNorthIdx, yWestIdx);
+		float z2 = referenceGetZ(raw, xSize, ySize, xNorthIdx, yWestIdx + 1);
+		float z3 = referenceGetZ(raw, xSize, ySize, xNorthIdx + 1, yWestIdx);
 		float z4 = referenceGetZ(raw, xSize, ySize, xNorthIdx + 1, yWestIdx + 1);
 		int xNorth = xNorthIdx * 2;
 		int yWest = yWestIdx * 2;
 		Vector3f p2 = new Vector3f(xNorth, yWest + 2, z2);
 		Vector3f p3 = new Vector3f(xNorth + 2, yWest, z3);
-		boolean collided = false;
-		if (!Float.isNaN(z1))
-			collided |= referenceCollideTriangle(new Vector3f(xNorth, yWest, z1), p2, p3, ray, results);
-		if (!Float.isNaN(z4) && (!collided || results != null && !results.isOnlyFirst()))
+		boolean collided = referenceCollideTriangle(new Vector3f(xNorth, yWest, z1), p2, p3, ray, results);
+		if (!collided || results != null && !results.isOnlyFirst())
 			collided |= referenceCollideTriangle(new Vector3f(xNorth + 2, yWest + 2, z4), p2, p3, ray, results);
 		return collided;
 	}
