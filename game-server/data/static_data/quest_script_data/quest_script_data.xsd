@@ -218,7 +218,6 @@
 				<xs:attribute name="npc_id" type="xs:int" use="required"/>
 				<xs:attribute name="count" type="xs:int"/>
 				<xs:attribute name="lifetime" type="xs:int"/>
-				<xs:attribute name="distance" type="xs:float"/>
 				<xs:attribute name="x" type="xs:float"/>
 				<xs:attribute name="y" type="xs:float"/>
 				<xs:attribute name="z" type="xs:float"/>

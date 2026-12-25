@@ -97,7 +97,11 @@ public abstract class AbyssGateDefenseQuest extends AbstractQuestHandler {
 
 	@Override
 	public boolean onLogOutEvent(QuestEnv env) {
-		return onLeaveGate(env);
+		boolean isDefending = defenses.containsKey(env.getPlayer().getObjectId());
+		boolean handled = onLeaveGate(env);
+		if (isDefending)
+			InstanceService.moveToExitPoint(env.getPlayer());
+		return handled;
 	}
 
 	@Override

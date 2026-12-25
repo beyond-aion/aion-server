@@ -165,7 +165,7 @@
 					</dialog>
 					<dialog id="10001">
 						<operations>
-							<spawn_npc npc_id="833465" x="1056" y="194" z="227" h="30" lifetime="30"/>
+							<spawn_npc npc_id="833465" x="1056" y="194" z="227" h="21" lifetime="35"/>
 							<!-- the burning bonfire lures the tyrant out three seconds later -->
 							<spawn_npc npc_id="220037" x="1056" y="194" z="227" aggro="true" delay="3"/>
 							<add_timer seconds="300"/>
@@ -257,7 +257,7 @@
 				<quest_var var_id="0" value="2" op="EQUAL"/>
 			</conditions>
 			<operations>
-				<spawn_npc npc_id="220038" count="2" distance="7" lifetime="300" aggro="true"/>
+				<spawn_npc npc_id="220038" count="2" lifetime="305" aggro="true"/>
 				<set_quest_var var_id="0" value="3"/>
 				<set_quest_status status="REWARD"/>
 			</operations>

@@ -2,13 +2,21 @@ package quest.cygnea;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import java.time.Duration;
+
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
+import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
  * @Author Majka
@@ -24,6 +32,7 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  */
 public class _10501ResearchtheRuins extends AbstractQuestHandler {
 
+	private static final int BERITRA_RAIDER = 236250;
 	private final static int workItemId = 182215598; // Ruins Location Map
 
 	public _10501ResearchtheRuins() {
@@ -97,7 +106,7 @@ public class _10501ResearchtheRuins extends AbstractQuestHandler {
 					if (dialogActionId == QUEST_SELECT)
 						return sendQuestDialog(env, 2375);
 					if (dialogActionId == SETPRO5) {
-						spawnNearby(236250, player, 1); // Beritra Raider
+						spawnRaider(player);
 						return defaultCloseDialog(env, var, var + 1);
 					}
 				}
@@ -112,6 +121,13 @@ public class _10501ResearchtheRuins extends AbstractQuestHandler {
 				break;
 		}
 		return false;
+	}
+
+	private void spawnRaider(Player player) {
+		Vector3f point = GeoService.getInstance().findSpawnLocation(player.getWorldMapInstance(), player.getX(), player.getY(), player.getZ(), 5);
+		byte heading = PositionUtil.getHeadingTowards(point.getX(), point.getY(), player.getX(), player.getY());
+		spawnTemporarily(BERITRA_RAIDER, player.getWorldMapInstance(), point.getX(), point.getY(), point.getZ(), heading, Duration.ofSeconds(65));
+		PacketSendUtility.broadcastPacket(player, new SM_SYSTEM_MESSAGE(ChatType.NORMAL, player, 1111568), true); // An ambush...!
 	}
 
 	@Override

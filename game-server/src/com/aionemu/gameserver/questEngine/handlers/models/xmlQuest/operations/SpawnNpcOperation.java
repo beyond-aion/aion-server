@@ -5,7 +5,6 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlType;
 
-import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -31,9 +30,6 @@ public class SpawnNpcOperation extends QuestOperation {
 	/** seconds until the spawn despawns again, 0 keeps it until it dies */
 	@XmlAttribute
 	protected int lifetime;
-	/** distance to the player, only used when no position is given */
-	@XmlAttribute
-	protected float distance = 5;
 	@XmlAttribute
 	protected Float x;
 	@XmlAttribute
@@ -72,12 +68,11 @@ public class SpawnNpcOperation extends QuestOperation {
 				spawnY = y;
 				spawnZ = z;
 			} else {
-				double angle = Math.toRadians(Rnd.nextFloat(360f));
-				Vector3f collision = GeoService.getInstance().getClosestCollision(player, position.getX() + (float) (Math.cos(angle) * distance),
-					position.getY() + (float) (Math.sin(angle) * distance), position.getZ());
-				spawnX = collision.getX();
-				spawnY = collision.getY();
-				spawnZ = collision.getZ();
+				Vector3f point = GeoService.getInstance().findSpawnLocation(player.getWorldMapInstance(), position.getX(), position.getY(),
+					position.getZ(), 5);
+				spawnX = point.getX();
+				spawnY = point.getY();
+				spawnZ = point.getZ();
 			}
 			byte heading = h != null ? h : PositionUtil.getHeadingTowards(spawnX, spawnY, position.getX(), position.getY());
 			Npc npc = (Npc) SpawnEngine.spawnObject(SpawnEngine.newSingleTimeSpawn(mapId, npcId, spawnX, spawnY, spawnZ, heading), instanceId);

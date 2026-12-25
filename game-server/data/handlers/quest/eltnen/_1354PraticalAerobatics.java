@@ -69,7 +69,7 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 		if (qs == null || qs.getStatus() != QuestStatus.START)
 			return false;
 		int step = qs.getQuestVarById(0);
-		if (step == 0 || step == STEP_FINISHED)
+		if (step == 0)
 			return false;
 		QuestService.questTimerEnd(env);
 		return changeQuestStep(env, step, 0);

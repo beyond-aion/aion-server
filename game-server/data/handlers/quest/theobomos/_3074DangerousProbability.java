@@ -19,9 +19,12 @@ import com.aionemu.gameserver.services.item.ItemService;
 public class _3074DangerousProbability extends AbstractQuestHandler {
 
 	private static final int NAGRUNERK = 798193;
-	private static final int ANGELS_EYE = 186000037, REWARD_COIN = 186000005;
+	private static final int ANGELS_EYE = 186000037, REWARD_COIN = 186000005, BROKEN_COIN = 182005367;
 	private static final int[] KINAH_BETS = { 1000, 5000, 25000 };
-	private static final int[] MAX_REWARDS = { 1, 3, 6 };
+	private static final int[][] REWARD_CHANCES = { // in percent, by number of coins (0 = Broken Coin)
+		{ 25, 20, 15, 15, 10, 10, 5 },
+		{ 5, 5, 40, 20, 20, 10 },
+		{ 0, 0, 0, 20, 40, 30, 10 } };
 
 	public _3074DangerousProbability() {
 		super(3074);
@@ -71,7 +74,7 @@ public class _3074DangerousProbability extends AbstractQuestHandler {
 				return refuseBet(env);
 			if (!QuestService.finishQuest(env) || !player.getInventory().tryDecreaseKinah(KINAH_BETS[bet]) || !removeQuestItem(env, ANGELS_EYE, 1))
 				return closeDialogWindow(env);
-			ItemService.addItem(player, REWARD_COIN, Rnd.get(1, MAX_REWARDS[bet]));
+			addReward(player, bet);
 			return sendQuestDialog(env, 1008);
 		}
 		return false;
@@ -83,6 +86,16 @@ public class _3074DangerousProbability extends AbstractQuestHandler {
 		qs.setRewardGroup(bet);
 		changeQuestStep(env, 0, 0, true);
 		return sendQuestDialog(env, DialogPage.getRewardPageByIndex(bet).id());
+	}
+
+	private void addReward(Player player, int bet) {
+		int roll = Rnd.get(1, 100), coins = 0;
+		while ((roll -= REWARD_CHANCES[bet][coins]) > 0)
+			coins++;
+		if (coins == 0)
+			ItemService.addItem(player, BROKEN_COIN, 1);
+		else
+			ItemService.addItem(player, REWARD_COIN, coins);
 	}
 
 	private boolean canPay(Player player, int bet) {
