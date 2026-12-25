@@ -100,20 +100,46 @@
 		<sphere x="2527" y="834" z="104" r="10.0"/>
 		<!-- CLIENT: sphere x="2531.256" y="849.5465" z="106.06438" r="10.0"/-->
     </zone>
-    <zone mapid="210030000" name="LF1A_SENSORYAREA_Q1012_2_206005_4_210030000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1826.4846" y="1375.7574" z="110.0" r="10.0"/>
+    <zone mapid="210030000" name="LF1A_SENSORYAREA_Q1012_2_206005_4_210030000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="50.0" top="130.0">
+            <point x="1831.3" y="1377.66"/>
+            <point x="1840.62" y="1372.7611"/>
+            <point x="1861.5302" y="1376.7041"/>
+            <point x="1870.3721" y="1391.0425"/>
+            <point x="1858.0649" y="1431.5485"/>
+            <point x="1840.0225" y="1439.3151"/>
+            <point x="1828.4324" y="1418.0465"/>
+            <point x="1827.4764" y="1384.8292"/>
+        </points>
     </zone>
     <zone mapid="210030000" name="LF1A_SENSORYAREA_Q1130_206009_5_210030000" area_type="SPHERE" zone_type="SUB">
         <sphere x="1641.0602" y="1495.1125" z="122.0" r="10.0"/>
     </zone>
-    <zone mapid="210030000" name="LF1A_SENSORYAREA_Q1012_3_206006_6_210030000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1666.6576" y="1308.6576" z="110.0" r="10.0"/>
+    <zone mapid="210030000" name="LF1A_SENSORYAREA_Q1012_3_206006_6_210030000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="50.0" top="130.0">
+            <point x="1595.1899" y="1286.88"/>
+            <point x="1614.4011" y="1254.1079"/>
+            <point x="1631.7759" y="1257.9219"/>
+            <point x="1656.7787" y="1273.6017"/>
+            <point x="1658.1913" y="1314.0016"/>
+            <point x="1606.6318" y="1327.5625"/>
+        </points>
     </zone>
     <zone mapid="210030000" name="LF1_SENSORYAREA_Q74_206003_7_210030000" area_type="SPHERE" zone_type="SUB">
         <sphere x="2223.9746" y="679.95374" z="118.40382" r="10.0"/>
     </zone>
-    <zone mapid="210030000" name="LF1A_SENSORYAREA_Q1012_1_206004_8_210030000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1499.1697" y="1476.3279" z="110.0" r="10.0"/>
+    <zone mapid="210030000" name="LF1A_SENSORYAREA_Q1012_1_206004_8_210030000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="50.0" top="130.0">
+            <point x="1455.6146" y="1516.1096"/>
+            <point x="1474.1017" y="1490.5232"/>
+            <point x="1486.175" y="1483.5889"/>
+            <point x="1497.8452" y="1481.7875"/>
+            <point x="1512.5699" y="1498.0004"/>
+            <point x="1516.2217" y="1523.7858"/>
+            <point x="1511.209" y="1539.3721"/>
+            <point x="1470.1758" y="1548.656"/>
+            <point x="1460.4115" y="1542.7893"/>
+        </points>
     </zone>
     <zone mapid="210040000" name="LF3_SENSORYAREA_Q1607D_206077_1_210040000" area_type="SPHERE" zone_type="SUB">
         <sphere x="554.712" y="1019.2897" z="140.0" r="10.0"/>
@@ -214,17 +240,39 @@
     <zone mapid="210070000" name="LF5_SENSORYAREA_Q30772_206409_1_210070000" area_type="SPHERE" zone_type="SUB">
         <sphere x="94.091064" y="1458.3162" z="493.0567" r="20.0"/>
     </zone>
-    <zone mapid="210070000" name="LF5_SENSORYAREA_Q10507_206366_2_210070000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="382.2139" y="2467.7883" z="281.4389" r="10.0"/>
+    <zone mapid="210070000" name="LF5_SENSORYAREA_Q10507_206366_2_210070000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="278.47253" top="288.47253">
+            <point x="382.53326" y="2464.0779"/>
+            <point x="394.36688" y="2478.4995"/>
+            <point x="397.38342" y="2490.842"/>
+            <point x="386.49097" y="2506.1616"/>
+            <point x="370.72571" y="2512.603"/>
+            <point x="353.16882" y="2506.2339"/>
+            <point x="346.24976" y="2494.9722"/>
+            <point x="350.47534" y="2477.8745"/>
+            <point x="364.78729" y="2464.1094"/>
+            <point x="377.02545" y="2462.4844"/>
+        </points>
     </zone>
-    <zone mapid="210070000" name="LF5_SENSORYAREA_Q10503_206364_3_210070000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="738.9865" y="1885.199" z="468.62335" r="10.0"/>
+    <zone mapid="210070000" name="LF5_SENSORYAREA_Q10503_206364_3_210070000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="459.75678" top="509.75678">
+            <point x="742.09985" y="1892.6793"/>
+            <point x="732.2923" y="1891.321"/>
+            <point x="732.90839" y="1871.7213"/>
+            <point x="759.54358" y="1871.9775"/>
+            <point x="759.45081" y="1891.7628"/>
+        </points>
     </zone>
     <zone mapid="210070000" name="F5_DIRECTPOTALMONSTER_CTRL_03_804818_4_210070000" area_type="SPHERE" zone_type="SUB">
         <sphere x="2641.1338" y="2382.9878" z="436.625" r="90.0"/>
     </zone>
-    <zone mapid="210070000" name="LF5_SENSORYAREA_Q10506_206365_5_210070000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1889.1964" y="2450.6438" z="338.66953" r="10.0"/>
+    <zone mapid="210070000" name="LF5_SENSORYAREA_Q10506_206365_5_210070000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="331.70093" top="351.70093">
+            <point x="1884.6937" y="2431.8215"/>
+            <point x="1915.7302" y="2406.9563"/>
+            <point x="1936.696" y="2438.4712"/>
+            <point x="1905.8442" y="2461.5791"/>
+        </points>
     </zone>
     <zone mapid="210070000" name="F5_DIRECTPOTALMONSTER_SET_01_804819_6_210070000" area_type="SPHERE" zone_type="SUB">
         <sphere x="388.78674" y="735.7471" z="436.625" r="90.0"/>
@@ -274,8 +322,29 @@
     <zone mapid="220020000" name="DF2_SENSORYAREA_TEST_4_206066_9_220020000" area_type="SPHERE" zone_type="SUB">
         <sphere x="234.6034" y="2380.5896" z="568.0" r="10.0"/>
     </zone>
-    <zone mapid="220020000" name="DF2_SENSORYAREA_Q2333_206057_1_220020000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="718.84" y="1148.06" z="284.0" r="10.0"/>
+    <zone mapid="220020000" name="DF2_SENSORYAREA_Q2333_206057_1_220020000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="275.0" top="305.0">
+            <point x="751.94134" y="1134.4811"/>
+            <point x="743.86914" y="1126.396"/>
+            <point x="707.396" y="1114.7783"/>
+            <point x="677.81219" y="1113.2789"/>
+            <point x="658.10303" y="1126.8998"/>
+            <point x="646.573" y="1144.2533"/>
+            <point x="632.70294" y="1156.3938"/>
+            <point x="626.79639" y="1177.8978"/>
+            <point x="632.42877" y="1192.1956"/>
+            <point x="648.02625" y="1216.4583"/>
+            <point x="667.95636" y="1228.1564"/>
+            <point x="699.72565" y="1235.9551"/>
+            <point x="716.95917" y="1226.8931"/>
+            <point x="725.80298" y="1207.5417"/>
+            <point x="736.57593" y="1200.6851"/>
+            <point x="763.28894" y="1199.5111"/>
+            <point x="773.62036" y="1193.1533"/>
+            <point x="779.58075" y="1178.8483"/>
+            <point x="776.40185" y="1160.5697"/>
+            <point x="766.02344" y="1150.4165"/>
+        </points>
     </zone>
     <zone mapid="220020000" name="DF2_SENSORYAREA_Q2037_206055_1_220020000" area_type="SPHERE" zone_type="SUB">
         <sphere x="2189.43" y="1141.64" z="165.0" r="10.0"/>
@@ -286,8 +355,17 @@
     <zone mapid="220030000" name="DF1A_SENSORYAREA_Q2021_206013_2_220030000" area_type="SPHERE" zone_type="SUB">
         <sphere x="1950.0132" y="2378.2642" z="316.3546" r="10.0"/>
     </zone>
-    <zone mapid="220030000" name="DF1A_SENSORYAREA_Q28500_206151_3_220030000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="2914.155" y="1472.1425" z="254.0" r="10.0"/>
+    <zone mapid="220030000" name="DF1A_SENSORYAREA_Q28500_206151_3_220030000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="230.0" top="270.0">
+            <point x="2931.8799" y="1454.89"/>
+            <point x="2922.4573" y="1487.8434"/>
+            <point x="2906.748" y="1482.9022"/>
+            <point x="2904.6353" y="1490.2157"/>
+            <point x="2895.3713" y="1486.9653"/>
+            <point x="2897.3218" y="1480.3019"/>
+            <point x="2884.6709" y="1475.9524"/>
+            <point x="2892.8403" y="1444.3119"/>
+        </points>
     </zone>
     <zone mapid="220030000" name="DF1A_SENSORYAREA_Q2916_206052_4_220030000" area_type="SPHERE" zone_type="SUB">
         <sphere x="2576.7583" y="2182.6306" z="285.0" r="10.0"/>
@@ -358,11 +436,25 @@
     <zone mapid="220070000" name="DF4_SENSORYAREA_Q46500_206141_1_220070000" area_type="SPHERE" zone_type="SUB">
         <sphere x="124.08" y="2402.66" z="456.0" r="10.0"/>
     </zone>
-    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20501A_206375_1_220080000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1038.0" y="2875.5" z="271.125" r="20.0"/>
+    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20501A_206375_1_220080000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="248.10001" top="348.10001">
+            <point x="1024.4399" y="2841.6846"/>
+            <point x="1100.0032" y="2871.2336"/>
+            <point x="1068.4539" y="2954.3262"/>
+            <point x="996.4892" y="2922.0706"/>
+        </points>
     </zone>
-    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20506A_206376_2_220080000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1889.9371" y="88.927124" z="244.75575" r="10.0"/>
+    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20506A_206376_2_220080000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="209.10001" top="309.10001">
+            <point x="1780.0" y="83.0"/>
+            <point x="1779.0" y="4.0"/>
+            <point x="1985.0" y="3.0"/>
+            <point x="1984.0" y="81.0"/>
+            <point x="1972.0" y="107.0"/>
+            <point x="1944.0" y="126.0"/>
+            <point x="1905.0" y="157.0"/>
+            <point x="1860.0" y="135.0"/>
+        </points>
     </zone>
     <zone mapid="220080000" name="F5_DIRECTPOTALMONSTER_SET_01_804819_3_220080000" area_type="SPHERE" zone_type="SUB">
         <sphere x="331.99066" y="2347.253" z="218.04715" r="90.0"/>
@@ -379,11 +471,29 @@
     <zone mapid="220080000" name="DF5_SENSORYAREA_Q16987_206411_7_220080000" area_type="SPHERE" zone_type="SUB">
         <sphere x="1696.996" y="541.0302" z="259.42725" r="20.0"/>
     </zone>
-    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20503A_206394_8_220080000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="2208.788" y="1147.9325" z="335.71332" r="20.0"/>
+    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20503A_206394_8_220080000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="275.47208" top="375.47208">
+            <point x="2150.021" y="1103.8779"/>
+            <point x="2189.0916" y="1078.9862"/>
+            <point x="2230.6826" y="1058.5057"/>
+            <point x="2279.4651" y="1095.9042"/>
+            <point x="2276.3979" y="1140.3771"/>
+            <point x="2203.0945" y="1199.2653"/>
+            <point x="2175.8579" y="1212.8971"/>
+            <point x="2133.9517" y="1183.9094"/>
+            <point x="2128.2803" y="1151.1406"/>
+        </points>
     </zone>
-    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20507A_206377_9_220080000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="2867.9465" y="928.47217" z="233.7193" r="20.0"/>
+    <zone mapid="220080000" name="DF5_SENSORYAREA_Q20507A_206377_9_220080000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="205.65714" top="305.65713">
+            <point x="2812.9797" y="943.66925"/>
+            <point x="2830.8982" y="912.59827"/>
+            <point x="2860.4419" y="898.42194"/>
+            <point x="2918.2441" y="915.31879"/>
+            <point x="2946.8572" y="962.16394"/>
+            <point x="2874.6614" y="1039.5037"/>
+            <point x="2810.915" y="993.71442"/>
+        </points>
     </zone>
     <zone mapid="220080000" name="DF5_SENSORYAREA_Q30722_206408_10_220080000" area_type="SPHERE" zone_type="SUB">
         <sphere x="2857.8167" y="1672.0125" z="310.39474" r="20.0"/>
@@ -454,8 +564,13 @@
     <zone mapid="300140000" name="IDAB1_SENSORYAREA_TIMER_F_206095_1_300140000" area_type="SPHERE" zone_type="SUB">
         <sphere x="528.2" y="759.52" z="200.0" r="10.0"/>
     </zone>
-    <zone mapid="300160000" name="IDTEMPLE_SENSORYAREA_Q30011_206105_1_300160000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1641.6322" y="978.6708" z="110.00001" r="10.0"/>
+    <zone mapid="300160000" name="IDTEMPLE_SENSORYAREA_Q30011_206105_1_300160000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="100.0" top="150.0">
+            <point x="1588.5" y="990.89001"/>
+            <point x="1641.3151" y="936.83881"/>
+            <point x="1680.9705" y="956.45227"/>
+            <point x="1601.2169" y="1036.2446"/>
+        </points>
     </zone>
     <zone mapid="300170000" name="BIDCT_NOSHOWNPC_281392_1_300170000" area_type="SPHERE" zone_type="SUB">
         <sphere x="1215.4128" y="626.6684" z="248.0" r="62.8"/>
