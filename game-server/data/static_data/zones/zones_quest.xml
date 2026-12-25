@@ -286,8 +286,16 @@
     <zone mapid="210070000" name="LF5_QUESTAREA_Q15031_833017_9_210070000" area_type="SPHERE" zone_type="SUB">
         <sphere x="-5.582383" y="85.335464" z="517.8478" r="50.0"/>
     </zone>
-    <zone mapid="210070000" name="LF5_SENSORYAREA_Q26987_206410_1_210070000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="2099.55" y="2282.6" z="298.01" r="20.0"/>
+    <zone mapid="210070000" name="LF5_SENSORYAREA_Q26987_206410_1_210070000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="289.64197" top="309.64197">
+            <point x="2106.6631" y="2266.6003"/>
+            <point x="2110.3899" y="2284.4167"/>
+            <point x="2100.9819" y="2291.4614"/>
+            <point x="2088.9377" y="2289.4617"/>
+            <point x="2082.4839" y="2276.1448"/>
+            <point x="2086.3472" y="2265.5552"/>
+            <point x="2095.7551" y="2261.1465"/>
+        </points>
     </zone>
     <zone mapid="220010000" name="DF1_SENSORYAREA_Q5000_SPG_206011_1_220010000" area_type="SPHERE" zone_type="SUB">
         <sphere x="574.39496" y="2797.4226" z="302.0" r="10.0"/>
