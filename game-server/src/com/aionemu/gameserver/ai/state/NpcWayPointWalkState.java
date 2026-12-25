@@ -19,8 +19,11 @@ public final class NpcWayPointWalkState extends NpcState {
 	/** Reached the walk point: continues the walk and checks for enemies around. */
 	@Override
 	public void onTargetReached(NpcAI ai) {
-		WalkManager.targetReached(ai);
+		// the aggro check comes before the next route step, so an NPC that starts a fight here does not walk on
+		if (ai.isInState(AIState.WALKING) && ai.isInSubState(AISubState.WALK_PATH))
+			ai.getOwner().updateKnownlist();
 		TargetEventHandler.checkAggro(ai);
+		WalkManager.targetReached(ai);
 	}
 
 	/** Whether the NPC reached its walk point (or talks, which ends the walk). */

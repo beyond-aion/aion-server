@@ -192,7 +192,6 @@ public class WalkManager {
 			npcAI.setReturningHome(false); // safety reset: a return flag must not outlive the walk state
 			switch (npcAI.getSubState()) {
 				case WALK_PATH:
-					npcAI.getOwner().updateKnownlist();
 					if (npcAI.getOwner().getWalkerGroup() != null) {
 						npcAI.getOwner().getWalkerGroup().targetReached(npcAI);
 					} else {

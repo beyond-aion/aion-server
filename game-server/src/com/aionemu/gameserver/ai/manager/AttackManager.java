@@ -15,6 +15,8 @@ import com.aionemu.gameserver.utils.PositionUtil;
  */
 public class AttackManager {
 
+	private static final long FIGHT_START_PAUSE_MS = 100;
+
 	public static void startAttacking(NpcAI npcAI) {
 		npcAI.cancelCombatActions();
 		if (npcAI.isLogging()) {
@@ -24,7 +26,7 @@ public class AttackManager {
 		VisibleObject target = npcAI.getOwner().getTarget();
 		if (target instanceof Creature) // may be null at this point (-> triggering then TARGET_GIVEUP)
 			EmoteManager.emoteStartAttacking(npcAI.getOwner(), (Creature) target);
-		npcAI.requestCombatAction();
+		npcAI.getWorkQueue().schedule(NpcTimer.FIGHT_START_PAUSE, System.currentTimeMillis() + FIGHT_START_PAUSE_MS, npcAI::requestCombatAction);
 		npcAI.startFightTick(); // once per fight: this runs only when the NPC enters FIGHT; a pending tick is kept
 	}
 
@@ -59,6 +61,9 @@ public class AttackManager {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, AiLogCategory.ATTACK, "AttackManager: attackTimeDelta " + npc.getGameStats().getLastAttackTimeDelta());
 		}
+
+		if (npcAI.getWorkQueue().isPending(NpcTimer.FIGHT_START_PAUSE))
+			return; // the first chase waits for the pause; its timer requests the decision
 
 		// The NPC stands still while the animation of its last skill plays: it neither chases nor switches its target then
 		if (npc.getGameStats().getAnimationEnd() > System.currentTimeMillis()) {

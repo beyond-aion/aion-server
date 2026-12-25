@@ -5,8 +5,6 @@ import com.aionemu.gameserver.ai.AiLogCategory;
 import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.NpcTimer;
-import com.aionemu.gameserver.ai.NpcWorkQueue;
 import com.aionemu.gameserver.ai.manager.AttackManager;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
@@ -19,9 +17,6 @@ import com.aionemu.gameserver.skillengine.effect.AbnormalState;
  * @author ATracer
  */
 public class AttackEventHandler {
-
-	/** The delay between the first attack of an idle or walking NPC and its start of the fight, as in the original. */
-	private static final long COMBAT_START_DELAY_MS = 100;
 
 	public static void onAttack(NpcAI npcAI, Creature creature) {
 		if (npcAI.isLogging()) {
@@ -51,37 +46,11 @@ public class AttackEventHandler {
 			return;
 		}
 		npcAI.getOwner().getGameStats().renewLastAttackedTime();
-		// the first attack of an idle or walking NPC starts its fight after a short delay, as in the original; the hate above and the damage stay immediate
-		if (npcAI.isIdleLikeState() && creature != npcAI.getOwner() && allowsFight(npcAI)) {
-			scheduleCombatStart(npcAI, creature);
-			return;
-		}
 		applyAttack(npcAI, creature, allowsFight(npcAI));
 	}
 
 	private static boolean allowsFight(NpcAI npcAI) {
 		return npcAI.getState() != AIState.FEAR && npcAI.getState() != AIState.FLEE && !npcAI.getOwner().getEffectController().isAbnormalSetOrPending(AbnormalState.FEAR);
-	}
-
-	/**
-	 * Schedules the combat start. A pending start keeps its time, so further hits within the delay schedule no further reaction.
-	 */
-	private static void scheduleCombatStart(NpcAI npcAI, Creature creature) {
-		NpcWorkQueue workQueue = npcAI.getWorkQueue();
-		if (workQueue.isPending(NpcTimer.COMBAT_START))
-			return;
-		workQueue.schedule(NpcTimer.COMBAT_START, System.currentTimeMillis() + COMBAT_START_DELAY_MS, () -> startCombatAfterDelay(npcAI, creature));
-	}
-
-	/**
-	 * Runs in the work queue when the delay is over. A NPC that died, despawned, lost its hate or changed its state meanwhile does nothing.
-	 */
-	private static void startCombatAfterDelay(NpcAI npcAI, Creature creature) {
-		Npc owner = npcAI.getOwner();
-		if (!npcAI.canThink() || !npcAI.isIdleLikeState() || !allowsFight(npcAI) || owner.isDead() || !owner.isSpawned() || creature.isDead() || !creature.isSpawned()
-			|| !owner.getAggroList().isHating(creature))
-			return;
-		applyAttack(npcAI, creature, true);
 	}
 
 	private static void applyAttack(NpcAI npcAI, Creature creature, boolean allowFight) {

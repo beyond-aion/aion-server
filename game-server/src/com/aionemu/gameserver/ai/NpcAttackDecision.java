@@ -104,6 +104,8 @@ final class NpcAttackDecision {
 			return false; // the effect's end callback requests a fresh decision after all overlapping restrictions end
 		if (workQueue().isPending(NpcTimer.RESTRICTION_RECOVERY))
 			return false; // the pause after a restriction ended; its timer requests the next decision
+		if (workQueue().isPending(NpcTimer.FIGHT_START_PAUSE))
+			return false; // the pause before the first combat action; its timer requests the next decision
 		if (ai.getSubState() != AISubState.NONE || ai.isUsingSkill() || ai.getOwner().isCasting())
 			return false;
 		if (ai.pendingGiveUp() != null) {

@@ -47,8 +47,8 @@ public enum NpcTimer {
 	FLEE_PAUSE,
 	/** The pause of a fighting NPC after it gave up a target that went out of sight: it decides again when the pause ends. A new give-up replaces it. */
 	GIVE_UP_PAUSE,
-	/** The start of the fight of an idle or walking NPC that was attacked, a short delay after the first attack, see AttackEventHandler. */
-	COMBAT_START,
+	/** The pause after an NPC entered its fight, before its first combat action (100 ms). Until it fires, neither the combat decision nor the chase runs; when it fires, the decision is requested. */
+	FIGHT_START_PAUSE,
 	/** The repeating AI tick of a fighting NPC, see FightTick in the manager package. It runs only while the NPC is in FIGHT and plans its next run itself. Every leave of FIGHT cancels it. */
 	FIGHT_TICK
 }
