@@ -476,8 +476,15 @@
     <zone mapid="220080000" name="DF5_SENSORYAREA_Q25084_206403_6_220080000" area_type="SPHERE" zone_type="SUB">
         <sphere x="1478.0" y="68.0" z="206.625" r="10.0"/>
     </zone>
-    <zone mapid="220080000" name="DF5_SENSORYAREA_Q16987_206411_7_220080000" area_type="SPHERE" zone_type="SUB">
-        <sphere x="1696.996" y="541.0302" z="259.42725" r="20.0"/>
+    <zone mapid="220080000" name="DF5_SENSORYAREA_Q16987_206411_7_220080000" area_type="POLYGON" zone_type="SUB">
+        <points bottom="200.36687" top="300.36688">
+            <point x="1648.9492" y="529.04724"/>
+            <point x="1730.3668" y="491.98978"/>
+            <point x="1743.3069" y="514.52161"/>
+            <point x="1746.2556" y="553.99274"/>
+            <point x="1718.5923" y="588.05585"/>
+            <point x="1651.3992" y="586.02405"/>
+        </points>
     </zone>
     <zone mapid="220080000" name="DF5_SENSORYAREA_Q20503A_206394_8_220080000" area_type="POLYGON" zone_type="SUB">
         <points bottom="275.47208" top="375.47208">
