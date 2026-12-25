@@ -77,8 +77,12 @@ public class _14011FragmentsInTheSky extends AbstractQuestHandler {
 							return sendQuestDialog(env, 1352);
 						}
 						return false;
-					case SETPRO2:
+					case SELECT2_1:
+						if (var != 1)
+							return false;
 						playQuestMovie(env, 24);
+						return sendQuestDialog(env, 1353);
+					case SETPRO2:
 						return defaultCloseDialog(env, 1, 2); // 2
 				}
 			}

@@ -14,6 +14,9 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
  */
 public class _28410FortressUnsecured extends AbstractQuestHandler {
 
+	private static final String DRANA_LAB_AREA = "IDF4RE_DRANA_SENSORYAREA_Q18410_206179_1_300250000";
+	private static final int IMAGE_MARBLE = 182215027;
+
 	public _28410FortressUnsecured() {
 		super(28410);
 	}
@@ -24,7 +27,7 @@ public class _28410FortressUnsecured extends AbstractQuestHandler {
 		qe.registerQuestNpc(799587).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799563).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799558).addOnTalkEvent(questId);
-		qe.registerOnEnterZone("DRANA_PRODUCTION_LAB_300250000", questId);
+		qe.registerOnEnterZone(DRANA_LAB_AREA, questId);
 	}
 
 	@Override
@@ -33,7 +36,7 @@ public class _28410FortressUnsecured extends AbstractQuestHandler {
 		if (player == null)
 			return false;
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (!zone.matches("DRANA_PRODUCTION_LAB_300250000"))
+		if (!zone.matches(DRANA_LAB_AREA))
 			return false;
 		if (qs == null || qs.getQuestVars().getQuestVars() != 1)
 			return false;
@@ -61,10 +64,8 @@ public class _28410FortressUnsecured extends AbstractQuestHandler {
 			if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 0) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (env.getDialogActionId() == SETPRO1)
-					return defaultCloseDialog(env, 0, 1);
-				else
-					return sendQuestStartDialog(env);
+				if (env.getDialogActionId() == SETPRO1)
+					return defaultCloseDialog(env, 0, 1, IMAGE_MARBLE, 1);
 			}
 		} else if (targetId == 799558) {
 			if (qs != null && qs.getStatus() == QuestStatus.REWARD) {

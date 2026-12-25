@@ -3,18 +3,19 @@ package quest.esoterrace;
 import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
  * @author Ritsu
  */
 public class _18410PursuingthePrisoners extends AbstractQuestHandler {
+
+	private static final String DRANA_LAB_AREA = "IDF4RE_DRANA_SENSORYAREA_Q18410_206179_1_300250000";
+	private static final int IMAGE_MARBLE = 182215026;
 
 	public _18410PursuingthePrisoners() {
 		super(18410);
@@ -26,7 +27,7 @@ public class _18410PursuingthePrisoners extends AbstractQuestHandler {
 		qe.registerQuestNpc(799585).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799563).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799553).addOnTalkEvent(questId);
-		qe.registerOnEnterZone("DRANA_PRODUCTION_LAB_300250000", questId);
+		qe.registerOnEnterZone(DRANA_LAB_AREA, questId);
 	}
 
 	@Override
@@ -35,7 +36,7 @@ public class _18410PursuingthePrisoners extends AbstractQuestHandler {
 		if (player == null)
 			return false;
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (!zone.matches("DRANA_PRODUCTION_LAB_300250000"))
+		if (!zone.matches(DRANA_LAB_AREA))
 			return false;
 		if (qs == null || qs.getQuestVars().getQuestVars() != 1)
 			return false;
@@ -63,20 +64,8 @@ public class _18410PursuingthePrisoners extends AbstractQuestHandler {
 			if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 0) {
 				if (env.getDialogActionId() == QUEST_SELECT)
 					return sendQuestDialog(env, 1011);
-				else if (env.getDialogActionId() == SETPRO1) {
-					qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
-					updateQuestStatus(env);
-					PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-					return true;
-				} else
-					return sendQuestStartDialog(env);
-			} else if (qs != null && qs.getStatus() == QuestStatus.REWARD) {
-				if (env.getDialogActionId() == USE_OBJECT)
-					return sendQuestDialog(env, 10002);
-				else if (env.getDialogActionId() == SELECT_QUEST_REWARD)
-					return sendQuestDialog(env, 5);
-				else
-					return sendQuestEndDialog(env);
+				if (env.getDialogActionId() == SETPRO1)
+					return defaultCloseDialog(env, 0, 1, IMAGE_MARBLE, 1);
 			}
 		} else if (targetId == 799553) {
 			if (qs != null && qs.getStatus() == QuestStatus.REWARD) {
