@@ -32,7 +32,7 @@ abstract class DaevanionCeremony extends AbstractQuestHandler {
 				int branch = env.getDialogActionId() == SETPRO4 ? 1 : 2;
 				qs.setBranch(branch);
 				changeQuestStep(env, 2, branch + 2);
-				return sendQuestSelectionDialog(env);
+				return closeDialogWindow(env);
 			case SELECT_QUEST_REWARD:
 				if (step != 3 && step != 4)
 					return false;

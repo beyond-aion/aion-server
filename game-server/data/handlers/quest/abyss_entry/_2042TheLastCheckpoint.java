@@ -97,7 +97,7 @@ public class _2042TheLastCheckpoint extends AbstractQuestHandler {
 							if (var == 8) {
 								qs.setStatus(QuestStatus.REWARD);
 								updateQuestStatus(env);
-								return sendQuestSelectionDialog(env);
+								return closeDialogWindow(env);
 							}
 							return false;
 						case FINISH_DIALOG:

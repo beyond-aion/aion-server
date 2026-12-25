@@ -97,7 +97,7 @@ public class _1044TestingFlightSkills extends AbstractQuestHandler {
 							if (var == 9) {
 								qs.setStatus(QuestStatus.REWARD);
 								updateQuestStatus(env);
-								return sendQuestSelectionDialog(env);
+								return closeDialogWindow(env);
 							}
 							return false;
 						case FINISH_DIALOG:
