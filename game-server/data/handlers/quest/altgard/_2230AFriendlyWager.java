@@ -29,6 +29,7 @@ public class _2230AFriendlyWager extends AbstractQuestHandler {
 		qe.registerQuestNpc(questStartNpcId).addOnTalkEvent(questId);
 		qe.registerOnQuestTimerEnd(questId);
 		qe.registerOnLogOut(questId);
+		qe.registerOnDie(questId);
 	}
 
 	@Override
@@ -77,6 +78,11 @@ public class _2230AFriendlyWager extends AbstractQuestHandler {
 
 	@Override
 	public boolean onLogOutEvent(QuestEnv env) {
+		return failQuest(env);
+	}
+
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
 		return failQuest(env);
 	}
 

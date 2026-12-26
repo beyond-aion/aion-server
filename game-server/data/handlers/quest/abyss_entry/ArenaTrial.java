@@ -2,11 +2,13 @@ package quest.abyss_entry;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
+import com.aionemu.gameserver.services.instance.InstanceService;
 
 public abstract class ArenaTrial extends AbstractQuestHandler {
 
@@ -127,6 +129,17 @@ public abstract class ArenaTrial extends AbstractQuestHandler {
 		if (movieId == intro && qs.getQuestVars().getQuestVars() == 5 && !QuestService.questTimerStart(env, 240))
 			onQuestTimerEndEvent(env);
 		return movieId == outro && qs.getQuestVarById(0) == 5 && qs.getQuestVarById(4) >= 10;
+	}
+
+	/** Dying fails the trial at once, the player is revived at the arena keeper and can try again. */
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
+		if (!failArena(env))
+			return false;
+		Player player = env.getPlayer();
+		if (player.isInInstance())
+			InstanceService.moveToExitPoint(player);
+		return true;
 	}
 
 	protected boolean failArena(QuestEnv env) {

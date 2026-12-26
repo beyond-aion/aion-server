@@ -46,6 +46,7 @@ public class _2947FollowingThrough extends ArenaTrial {
 		qe.registerOnQuestCompleted(questId);
 		qe.registerOnQuestTimerEnd(questId);
 		qe.registerOnEnterWorld(questId);
+		qe.registerOnDie(questId);
 		for (int npc : npcs) {
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
 		}

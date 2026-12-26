@@ -8,6 +8,7 @@ import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.world.WorldMapType;
 
 /**
  * @author Gigi
@@ -26,6 +27,7 @@ public class _30327GroupMiredSouls extends AbstractQuestHandler {
 		qe.registerQuestNpc(799521).addOnTalkEvent(questId);
 		for (int mob : mobs)
 			qe.registerQuestNpc(mob).addOnKillEvent(questId);
+		qe.registerOnEnterWorld(questId);
 	}
 
 	@Override
@@ -76,6 +78,19 @@ public class _30327GroupMiredSouls extends AbstractQuestHandler {
 			}
 		}
 		return false;
+	}
+
+	/** The second fight has to be won in the same visit as the first one. */
+	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (player.getWorldId() == WorldMapType.BESHMUNDIR_TEMPLE.getId() || qs == null || qs.getStatus() != QuestStatus.START
+			|| qs.getQuestVarById(0) != 2)
+			return false;
+		qs.setQuestVar(1);
+		updateQuestStatus(env);
+		return true;
 	}
 
 	@Override

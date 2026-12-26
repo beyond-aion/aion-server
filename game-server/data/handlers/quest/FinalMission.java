@@ -51,6 +51,7 @@ public abstract class FinalMission extends AbyssCampaign {
 		qe.registerOnLogin(questId);
 		qe.registerOnFlightPathEnd(questId);
 		qe.registerOnEnterWorld(questId);
+		qe.registerOnDie(questId);
 		for (int npc : new int[] { mentor, guide, PORTAL, LEPHAR, governor })
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
 		if (elyos)
@@ -220,6 +221,17 @@ public abstract class FinalMission extends AbyssCampaign {
 	@Override
 	public boolean onEnterWorldEvent(QuestEnv env) {
 		return env.getPlayer().getWorldId() != instance && resetInstanceProgress(env);
+	}
+
+	/** Dying ends the attempt: the player is revived at the bind point, leaving the instance resets the step. */
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (player.getWorldId() != instance || qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVars().getQuestVars() == 0)
+			return false;
+		TeleportService.moveToBindLocation(player);
+		return true;
 	}
 
 	private boolean resetInstanceProgress(QuestEnv env) {

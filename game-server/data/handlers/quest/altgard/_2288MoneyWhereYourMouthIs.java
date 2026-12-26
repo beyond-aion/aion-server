@@ -33,6 +33,7 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 		}
 		qe.registerOnQuestTimerEnd(questId);
 		qe.registerOnLogOut(questId);
+		qe.registerOnDie(questId);
 	}
 
 	@Override
@@ -119,29 +120,28 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 		return false;
 	}
 
-	// On time end if not in reward status delete the quest
 	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
-		final Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
-			return true;
-		}
-		return false;
+		return failQuest(env);
 	}
 
-	// On logout if not in reward status delete the quest
 	@Override
 	public boolean onLogOutEvent(QuestEnv env) {
+		return failQuest(env);
+	}
+
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
+		return failQuest(env);
+	}
+
+	/** Deletes the quest unless the reward is already waiting. */
+	private boolean failQuest(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
-			return true;
-		}
-		return false;
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return false;
+		QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
+		return true;
 	}
 }
