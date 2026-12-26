@@ -7,6 +7,7 @@ import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * @author Cheatkiller
@@ -23,6 +24,8 @@ public class _28212ATestOfBlood extends AbstractQuestHandler {
 		qe.registerQuestNpc(205986).addOnTalkEvent(questId);
 		qe.registerOnKillInWorld(300350000, questId);
 		qe.registerOnKillInWorld(300360000, questId);
+		qe.registerOnKillInWorld(300450000, questId);
+		qe.registerOnKillInWorld(300550000, questId);
 	}
 
 	@Override
@@ -31,6 +34,7 @@ public class _28212ATestOfBlood extends AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			giveQuestItem(env, 182212221, 1);
+			PacketSendUtility.sendMonologue(player, 1111485); // I found a suspicious item!
 			return defaultOnKillRankedEvent(env, 0, 1, true);
 		}
 		return false;
