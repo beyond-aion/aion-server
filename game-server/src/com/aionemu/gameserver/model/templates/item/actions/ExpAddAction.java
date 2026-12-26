@@ -42,15 +42,15 @@ public class ExpAddAction extends AbstractItemAction {
 			finishUse(player, parentItem);
 			return;
 		}
-		PacketSendUtility.sendPacket(player,
-			new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), castingDelay, USE_START));
+		PacketSendUtility.broadcastPacket(player,
+			new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), castingDelay, USE_START), true);
 		ItemUseObserver observer = new ItemUseObserver(player) {
 
 			@Override
 			protected void onAbort() {
 				player.getController().cancelTask(TaskId.ITEM_USE);
-				PacketSendUtility.sendPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), 0,
-					USE_CANCEL));
+				PacketSendUtility.broadcastPacket(player,
+					new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), 0, USE_CANCEL), true);
 			}
 		};
 		player.getObserveController().addObserver(observer);
@@ -62,8 +62,8 @@ public class ExpAddAction extends AbstractItemAction {
 
 	private void finishUse(Player player, Item parentItem) {
 		if (!player.getInventory().decreaseByObjectId(parentItem.getObjectId(), 1)) {
-			PacketSendUtility.sendPacket(player,
-				new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), 0, USE_FAIL));
+			PacketSendUtility.broadcastPacket(player,
+				new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), 0, USE_FAIL), true);
 			return;
 		}
 		player.startCooldown(parentItem);
@@ -71,9 +71,10 @@ public class ExpAddAction extends AbstractItemAction {
 		long exp = percent > 0 ? cd.getExpNeed() * percent / 100 : points;
 		if (exp > 0 && !cd.getNoExp()) {
 			cd.setExp(cd.getExp() + exp);
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GET_EXP2(exp));
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ADDEXP_POINT_USE(parentItem.getL10n(), exp));
 		}
-		PacketSendUtility.sendPacket(player,
-			new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), 0, exp > 0 ? USE_SUCCESS : USE_FAIL));
+		PacketSendUtility.broadcastPacket(player,
+			new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), parentItem.getObjectId(), parentItem.getItemId(), 0, exp > 0 ? USE_SUCCESS : USE_FAIL), true);
 	}
 }

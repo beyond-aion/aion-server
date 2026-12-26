@@ -114,8 +114,8 @@ public class ItemSocketService {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REMOVE_ITEM_OPTION_NO_OPTION_TO_REMOVE(item.getL10n()));
 			return;
 		}
-		ItemTemplate socketTemplate = isFusionSocket ? item.getFusionedItemTemplate() : item.getItemTemplate();
-		if (socketTemplate != null && socketTemplate.isCannotMatterOption()) {
+		// stones cannot be socketed into a restricted item, but old ones may still be removed from it, except from the fused part of a weapon
+		if (isFusionSocket && item.hasFusionedItem() && item.getFusionedItemTemplate().isCannotMatterOption()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REMOVE_ITEM_OPTION_IT_CAN_NOT_BE_GIVEN_OPTION(item.getL10n()));
 			return;
 		}

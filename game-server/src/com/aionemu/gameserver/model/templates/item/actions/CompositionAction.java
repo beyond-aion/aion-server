@@ -42,7 +42,7 @@ public class CompositionAction extends AbstractItemAction {
 	}
 
 	public boolean canCompose(Player player, Item first, Item second) {
-		if (!first.getItemTemplate().isEnchantmentStone() || !second.getItemTemplate().isEnchantmentStone())
+		if (!isCombinable(first) || !isCombinable(second))
 			return false;
 		if (first.getItemCount() < 1 || second.getItemCount() < 1)
 			return false;
@@ -56,10 +56,17 @@ public class CompositionAction extends AbstractItemAction {
 			return false;
 		}
 		if (player.getInventory().isFull()) {
-			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_WAREHOUSE_FULL_INVENTORY());
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_COMPOUND_ENCHANTSTONE_FULL_INVENTORY());
 			return false;
 		}
 		return true;
+	}
+
+	/**
+	 * Omega enchantment stones (166020xxx) are enchantment stones too, but cannot be combined.
+	 */
+	private static boolean isCombinable(Item stone) {
+		return stone.getItemTemplate().isEnchantmentStone() && stone.getItemId() < 166020000;
 	}
 
 	public void compose(Player player, Item tool, Item first, Item second) {

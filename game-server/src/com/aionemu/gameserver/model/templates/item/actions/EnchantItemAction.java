@@ -18,6 +18,7 @@ import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.EnchantService;
+import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.collections.Predicates;
@@ -83,8 +84,9 @@ public class EnchantItemAction extends AbstractItemAction {
 		boolean fusedPart = params.length > 0 && params[0] instanceof Integer targetWeapon && targetWeapon != 1;
 		ItemTemplate socketTemplate = fusedPart ? targetItem.getFusionedItemTemplate() : targetItem.getItemTemplate();
 		if (socketTemplate != null && socketTemplate.isCannotMatterOption()) {
+			boolean isSpecialStone = parentItem.getItemTemplate().getItemGroup() == ItemGroup.SPECIAL_MANASTONE;
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_OPTION_IT_CAN_NOT_BE_GIVEN_OPTION(targetItem.getItemTemplate().getL10n(),
-				parentItem.getItemTemplate().getL10n()));
+				ChatUtil.l10n(isSpecialStone ? 904309 : 904308))); // "ancient manastone" : "manastone"
 			return false;
 		}
 		return true;
@@ -104,7 +106,6 @@ public class EnchantItemAction extends AbstractItemAction {
 	private static boolean isSocketable(Item targetItem) {
 		return targetItem.getItemId() < 120_000_000;
 	}
-
 
 	@Override
 	public void act(final Player player, final Item parentItem, final Item targetItem, Object... params) {

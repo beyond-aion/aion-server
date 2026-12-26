@@ -264,27 +264,23 @@ class DuplicateStatFunction extends StatFunction {
 			offWeapon = null;
 
 		if (mainWeapon != null) {
-			StatFunction func1 = null;
-			StatFunction func2 = null;
 			List<StatFunction> functions = new ArrayList<>();
 			List<StatFunction> functions1 = mainWeapon.getItemTemplate().getModifiers();
 
-			if (functions1 != null) {
-				List<StatFunction> f1 = getFunctions(functions1, stat, mainWeapon);
-				if (!f1.isEmpty()) {
-					func1 = f1.get(0);
-					functions.addAll(f1);
-				}
-			}
+			if (functions1 != null)
+				functions.addAll(getFunctions(functions1, stat, mainWeapon));
 
 			if (mainWeapon.hasFusionedItem()) {
 				ItemTemplate template = mainWeapon.getFusionedItemTemplate();
 				List<StatFunction> functions2 = template.getModifiers();
 				if (functions2 != null) {
-					List<StatFunction> f2 = getFunctions(functions2, stat, mainWeapon);
-					if (!f2.isEmpty()) {
-						func2 = f2.get(0);
-						functions.addAll(f2);
+					// Only the better of both parts counts, and hidden PvP ratios of the fused part never do.
+					// Conditional (charge) bonuses of the main part come on top, those of the fused part have no effect.
+					List<StatFunction> fusedFunctions = getFunctions(functions2, stat, mainWeapon);
+					fusedFunctions.removeIf(f -> f.hasConditions() || f.isHiddenPvpRatio());
+					if (sumUnconditional(fusedFunctions) > sumUnconditional(functions)) {
+						functions.removeIf(f -> !f.hasConditions());
+						functions.addAll(fusedFunctions);
 					}
 				}
 			} else if (offWeapon != null) {
@@ -294,12 +290,6 @@ class DuplicateStatFunction extends StatFunction {
 				}
 			}
 
-			if (func1 != null && func2 != null) { // for fusioned weapons
-				if (Math.abs(func1.getValue()) >= Math.abs(func2.getValue()))
-					functions.remove(func2);
-				else
-					functions.remove(func1);
-			}
 			if (!functions.isEmpty()) {
 				if (getName() == StatEnum.PVP_ATTACK_RATIO) {
 					functions.forEach(f -> f.apply(stat, calculationTypes));
@@ -309,6 +299,10 @@ class DuplicateStatFunction extends StatFunction {
 				functions.clear();
 			}
 		}
+	}
+
+	private static int sumUnconditional(List<StatFunction> functions) {
+		return Math.abs(functions.stream().filter(f -> !f.hasConditions()).mapToInt(StatFunction::getValue).sum());
 	}
 
 	private List<StatFunction> getFunctions(List<StatFunction> list, Stat2 stat, Item item) {

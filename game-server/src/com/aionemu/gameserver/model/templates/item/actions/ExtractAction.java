@@ -53,7 +53,7 @@ public class ExtractAction extends AbstractItemAction {
 	}
 
 	private static boolean isExtractableItemId(int itemId) {
-		return (itemId >= 100000000 && itemId <= 102999999) || (itemId >= 110000000 && itemId <= 118999999);
+		return (itemId >= 100000000 && itemId <= 103099999) || (itemId >= 110000000 && itemId <= 115099999);
 	}
 
 	@Override

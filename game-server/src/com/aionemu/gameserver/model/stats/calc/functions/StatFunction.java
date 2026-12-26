@@ -58,6 +58,17 @@ public class StatFunction implements IStatFunction {
 	}
 
 	/**
+	 * @return true for hidden PvP attack and defence ratios, which have no effect on the fused part of a combined weapon
+	 */
+	public final boolean isHiddenPvpRatio() {
+		return hidden && switch (getName()) {
+			case PVP_ATTACK_RATIO, PVP_ATTACK_RATIO_PHYSICAL, PVP_ATTACK_RATIO_MAGICAL, PVP_DEFEND_RATIO, PVP_DEFEND_RATIO_PHYSICAL,
+				PVP_DEFEND_RATIO_MAGICAL -> true;
+			default -> false;
+		};
+	}
+
+	/**
 	 * priorities RATE 20 ADD 30 SUB 30 SET 40 RATE bonus 50 ADD bonus 60 SUB bonus 60 SET bonus 70 ABS 80 ABS debuff 90 ABS bonus 100 ABS debuff bonus
 	 * 110
 	 */

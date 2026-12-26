@@ -242,8 +242,6 @@ public abstract class Storage implements IStorage {
 	 */
 	Item delete(Item item, ItemDeleteType deleteType, Player actor) {
 		if (remove(item) != null) {
-			if (storageType == StorageType.CUBE && actor != null)
-				ItemEquipmentListener.clearInventoryBonus(actor, item);
 			item.setPersistentState(PersistentState.DELETED);
 			deletedItems.add(item);
 			setPersistentState(PersistentState.UPDATE_REQUIRED);
@@ -253,8 +251,6 @@ public abstract class Storage implements IStorage {
 				log.info("Deleted {} {} from {} (count: {}) (deletion type: {})", item.getItemId(), name, actor, item.getItemCount(), deleteType);
 			}
 			QuestEngine.getInstance().onItemRemoved(actor, item.getItemId());
-			if (storageType == StorageType.CUBE)
-				QuestService.onAcquireConditionItemChanged(actor, item);
 			return item;
 		}
 		return null;

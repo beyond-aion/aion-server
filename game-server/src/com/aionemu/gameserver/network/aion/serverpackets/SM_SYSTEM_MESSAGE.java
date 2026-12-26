@@ -26339,6 +26339,13 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 	}
 
 	/**
+	 * You cannot combine Enchantment Stones as your inventory is full.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_COMPOUND_ENCHANTSTONE_FULL_INVENTORY() {
+		return new SM_SYSTEM_MESSAGE(1401509);
+	}
+
+	/**
 	 * It is not possible to combine Enchantment Stones that are more than 20 levels apart.
 	 */
 	public static SM_SYSTEM_MESSAGE STR_MSG_COMPOUND2_ENCHANTSTONE_CANT_LEVEL() {

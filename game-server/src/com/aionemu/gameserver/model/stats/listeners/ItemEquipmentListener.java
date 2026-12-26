@@ -136,18 +136,15 @@ public class ItemEquipmentListener {
 		if (item.getItemTemplate().getBonusApply() != BonusApply.INVENTORY || item.getItemTemplate().getItemSlot() == 0)
 			return;
 		List<StatFunction> modifiers = item.getItemTemplate().getModifiers();
-		if (modifiers != null && !modifiers.isEmpty())
-			player.getGameStats().addEffect(item, modifiers);
-		RandomBonusEffect bonusStats = item.getBonusStatsEffect();
-		if (bonusStats != null)
-			bonusStats.applyEffect(player);
+		if (modifiers == null)
+			return;
+		List<StatFunction> bonuses = modifiers.stream().filter(m -> m.isBonus() && !m.hasConditions()).toList();
+		if (!bonuses.isEmpty())
+			player.getGameStats().addEffect(item, bonuses);
 	}
 
 	public static void clearInventoryBonus(Player player, Item item) {
 		player.getGameStats().endEffect(item);
-		RandomBonusEffect bonusStats = item.getBonusStatsEffect();
-		if (bonusStats != null)
-			bonusStats.endEffect(player);
 	}
 
 	private static void addWeaponStats(Item item, CreatureGameStats<?> cgs) {
@@ -164,8 +161,11 @@ public class ItemEquipmentListener {
 				ItemTemplate fusionedItemTemplate = item.getFusionedItemTemplate();
 				ItemGroup weaponType = fusionedItemTemplate.getItemGroup();
 				List<StatFunction> fusionedItemModifiers = fusionedItemTemplate.getModifiers();
-				if (fusionedItemModifiers != null)
-					modifiersToApply.addAll(extractApplicableWeaponModifiers(item, fusionedItemModifiers));
+				if (fusionedItemModifiers != null) {
+					List<StatFunction> applicableModifiers = extractApplicableWeaponModifiers(item, fusionedItemModifiers);
+					applicableModifiers.removeIf(StatFunction::isHiddenPvpRatio);
+					modifiersToApply.addAll(applicableModifiers);
+				}
 
 				// add 10% of Magic Boost and Attack
 				WeaponStats weaponStats = fusionedItemTemplate.getWeaponStats();
