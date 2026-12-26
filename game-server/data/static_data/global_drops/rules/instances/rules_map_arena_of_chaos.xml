@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<global_rules xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../global_rules.xsd">
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218783" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218784" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218785" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218786" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218787" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218788" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218789" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218790" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218791" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218793" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218809" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218810" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100">
+		<gd_maps>
+			<gd_map map_id="300350000" /><!-- Arena of Chaos -->
+			<gd_map map_id="300420000" /><!-- Chaos Training Grounds -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="218812" /><!-- treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="164000166" /><!-- Fine Crucible Coliseum Invincibility Water -->
+			<gd_item id="164000167" /><!-- Fine Crucible Coliseum Courage Water -->
+			<gd_item id="164000164" /><!-- Fine Crucible Coliseum Explosion Water -->
+			<gd_item id="164000165" /><!-- Fine Crucible Coliseum Restraint Water -->
+			<gd_item id="164000168" /><!-- Fine Crucible Coliseum Ascension Water -->
+			<gd_item id="164000169" /><!-- Fine Crucible Coliseum Recovery Water -->
+		</gd_items>
+	</gd_rule>
+</global_rules>

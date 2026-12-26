@@ -127,7 +127,7 @@
 		</spawn>
 		<!-- IDAB1_SensoryArea_Timer_A -->
 		<spawn npc_id="206087">
-			<spot x="479.589" y="567.707" z="205.124" h="109"/>
+			<spot x="479.589" y="567.707" z="202.1067" h="109"/>
 		</spawn>
 		<!-- Jeweled Abyss Crate -->
 		<spawn npc_id="700476">

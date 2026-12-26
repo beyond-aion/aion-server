@@ -42,6 +42,7 @@ public class PlayerCommonData extends CreatureTemplate {
 	private boolean online;
 	private String note;
 	private int mapId;
+	private int instanceId = 1;
 	private float x, y, z;
 	private byte heading;
 	private int questExpands = 0;
@@ -61,6 +62,7 @@ public class PlayerCommonData extends CreatureTemplate {
 	private long salvationPoint;
 	private int mentorFlagTime;
 	private int worldOwnerId;
+	private volatile long hotspotCooldownEnd;
 	private boolean isDaeva;
 	private boolean isInEditMode;
 
@@ -370,6 +372,14 @@ public class PlayerCommonData extends CreatureTemplate {
 		this.mapId = mapId;
 	}
 
+	public int getInstanceId() {
+		return instanceId;
+	}
+
+	public void setInstanceId(int instanceId) {
+		this.instanceId = instanceId;
+	}
+
 	public float getX() {
 		return x;
 	}
@@ -484,14 +494,24 @@ public class PlayerCommonData extends CreatureTemplate {
 		if (playerClass.isStartingClass())
 			return;
 
-		int maxDp = (getPlayer() == null) ? -1 : getPlayer().getGameStats().getMaxDp().getCurrent();
-		this.dp = (maxDp >= 0 && dp > maxDp) ? maxDp : dp;
-
-		if (getPlayer() != null) {
-			PacketSendUtility.broadcastPacket(getPlayer(), new SM_DP_INFO(playerObjId, this.dp), true);
-			getPlayer().getGameStats().updateStatsAndSpeedVisually();
-			PacketSendUtility.sendPacket(getPlayer(), new SM_STATUPDATE_DP(this.dp));
+		Player player = getPlayer();
+		if (player == null) {
+			this.dp = dp;
+			return;
 		}
+		int oldDp = this.dp;
+		this.dp = Math.min(dp, player.getGameStats().getMaxDp().getCurrent());
+		if (this.dp == oldDp)
+			return;
+		PacketSendUtility.sendPacket(player, new SM_STATUPDATE_DP(this.dp));
+		if (getDpLevel(this.dp) != getDpLevel(oldDp)) { // others only see the level
+			PacketSendUtility.broadcastPacket(player, new SM_DP_INFO(playerObjId, this.dp), true);
+			player.getGameStats().updateStatsAndSpeedVisually();
+		}
+	}
+
+	private static int getDpLevel(int dp) {
+		return dp < 2000 ? 0 : Math.min(dp / 1000, 4) - 1;
 	}
 
 	public int getDp() {
@@ -534,7 +554,7 @@ public class PlayerCommonData extends CreatureTemplate {
 
 	@Override
 	public BoundRadius getBoundRadius() {
-		return BoundRadius.PLAYER;
+		return BoundRadius.DEFAULT;
 	}
 
 	public void setDeathCount(int count) {
@@ -577,6 +597,14 @@ public class PlayerCommonData extends CreatureTemplate {
 
 	public long getLastTransferTime() {
 		return this.lastTransferTime;
+	}
+
+	public long getHotspotCooldownEnd() {
+		return hotspotCooldownEnd;
+	}
+
+	public void setHotspotCooldownEnd(long epochSeconds) {
+		hotspotCooldownEnd = epochSeconds;
 	}
 
 	public int getWorldOwnerId() {

@@ -85,10 +85,6 @@ public class CM_LOGIN extends AionClientPacket {
 	 */
 	private static final int FIELDS_AFTER_CREDENTIALS = 43;
 
-	public CM_LOGIN(ByteBuffer buf, LoginConnection client, int opCode) {
-		super(buf, client, opCode);
-	}
-
 	@Override
 	protected void readFields() {
 		// one RSA block, two with -loginex; the rest is the fields below and up to 7 bytes of padding

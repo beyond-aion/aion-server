@@ -17,13 +17,6 @@ public class CM_CS_AUTH_RESPONSE extends CsClientPacket {
 	private byte[] ip;
 	private int port;
 
-	/**
-	 * @param opcode
-	 */
-	public CM_CS_AUTH_RESPONSE(int opcode) {
-		super(opcode);
-	}
-
 	@Override
 	protected void readImpl() {
 		response = readC();

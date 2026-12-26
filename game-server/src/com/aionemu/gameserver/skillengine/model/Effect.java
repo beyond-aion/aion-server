@@ -9,6 +9,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.controllers.attack.AggroList;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
+import com.aionemu.gameserver.controllers.attack.ShieldDamage;
 import com.aionemu.gameserver.controllers.effect.CumulativeResistType;
 import com.aionemu.gameserver.controllers.observer.ActionObserver;
 import com.aionemu.gameserver.controllers.observer.AttackCalcObserver;
@@ -65,6 +66,16 @@ public class Effect implements StatOwner {
 	private int shieldDefense;
 	private int reflectedDamage = 0;
 	private int reflectedSkillId = 0;
+	/**
+	 * Creatures this effect has latched as doomed (see {@link com.aionemu.gameserver.model.stats.container.CreatureLifeStats#latchLethalHit}), released once the effect is applied.
+	 */
+	private List<Creature> lethalHitLatches;
+	/**
+	 * Damage redirected by the effected's shields (reflected to the attacker or taken over by a protector), calculated with this effect and dealt
+	 * when this effect hits.
+	 */
+	private List<ShieldDamage> shieldDamages;
+	private boolean applied;
 	private int protectedSkillId = 0;
 	private int protectedDamage = 0;
 	private int protectorId = 0;
@@ -121,7 +132,6 @@ public class Effect implements StatOwner {
 
 	public Effect(Skill skill, Creature effected) {
 		this(skill.getEffector(), effected, skill.getSkillTemplate(), skill.getSkillLevel(), null, null);
-		this.effectHate = skill.getHate();
 		this.skill = skill;
 		ActivationAttribute activationAttribute = skillTemplate.getActivationAttribute();
 		if (activationAttribute == ActivationAttribute.ACTIVE || activationAttribute == ActivationAttribute.CHARGE)
@@ -351,9 +361,8 @@ public class Effect implements StatOwner {
 			value += effected.getLifeStats().getCurrentHp();
 			if (value <= 0) {
 				value = 0;
-				// effected is about to die
-				if (!effected.isDead())
-					effected.getLifeStats().setKillingBlow(er.getValue());
+				if (er.isDamage())
+					latchLethalHit(effected, er.getValue());
 				effectedHp = 0;
 			} else {
 				effectedHp = Math.max(1, (int) (100f * value / effected.getLifeStats().getMaxHp()));
@@ -364,12 +373,68 @@ public class Effect implements StatOwner {
 		}
 	}
 
+	/**
+	 * Marks the effected as doomed until this effect hits, if the given damage will kill it.
+	 */
+	private void latchLethalHit(Creature effected, int damage) {
+		synchronized (reservedEffects) {
+			if (lethalHitLatches != null && lethalHitLatches.contains(effected))
+				return;
+			if (effected.getLifeStats().latchLethalHit(effector, damage)) {
+				if (lethalHitLatches == null)
+					lethalHitLatches = new ArrayList<>(1);
+				lethalHitLatches.add(effected);
+			}
+		}
+	}
+
+	private void releaseLethalHitLatches() {
+		List<Creature> latches;
+		synchronized (reservedEffects) {
+			latches = lethalHitLatches;
+			lethalHitLatches = null;
+		}
+		if (latches != null)
+			latches.forEach(creature -> creature.getLifeStats().releaseLethalHit());
+	}
+
+	public void addShieldDamage(ShieldDamage shieldDamage) {
+		synchronized (reservedEffects) {
+			if (shieldDamages == null)
+				shieldDamages = new ArrayList<>(1);
+			shieldDamages.add(shieldDamage);
+		}
+	}
+
+	/**
+	 * Deals the pending shield damage which must be dealt before the hit, or all of it.
+	 */
+	private void applyShieldDamages(boolean beforeHitOnly) {
+		List<ShieldDamage> toApply = new ArrayList<>();
+		synchronized (reservedEffects) {
+			if (shieldDamages == null)
+				return;
+			for (Iterator<ShieldDamage> iter = shieldDamages.iterator(); iter.hasNext();) {
+				ShieldDamage shieldDamage = iter.next();
+				if (!beforeHitOnly || shieldDamage.beforeHit()) {
+					toApply.add(shieldDamage);
+					iter.remove();
+				}
+			}
+		}
+		toApply.forEach(ShieldDamage::apply);
+	}
+
 	public Set<EffectReserved> getReservedEffectsToSend() {
 		Set<EffectReserved> toSend = new TreeSet<>();
 		synchronized (reservedEffects) {
 			for (EffectReserved er : reservedEffects) {
-				if (er.isSend() && er.getValue() != 0)
-					toSend.add(er);
+				if (!er.isSend() || er.getValue() == 0)
+					continue;
+				// A later resist can remove an earlier FP or MP attack from the successful effects.
+				if (er.isDamage() && (er.getType() == ResourceType.FP || er.getType() == ResourceType.MP) && !isInSuccessEffects(er.getPosition()))
+					continue;
+				toSend.add(er);
 			}
 		}
 		if (toSend.isEmpty()) // effects without a sent value (like damage over time) can still show their attack status
@@ -520,8 +585,7 @@ public class Effect implements StatOwner {
 		if (!isInSuccessEffects(1)) {
 			successEffects.clear();
 		} else {
-			if (effectHate == 0) // can be overridden from constructor with skill (from pet order)
-				effectHate = calculateHateForSuccessEffects();
+			effectHate = calculateHateForSuccessEffects();
 			if (isLaunchSubEffect()) {
 				for (EffectTemplate template : successEffects.values()) {
 					template.calculateSubEffect(this);
@@ -580,6 +644,9 @@ public class Effect implements StatOwner {
 	}
 
 	private int calculateHateForSuccessEffects() {
+		if (skillTemplate.getHostileType() == HostileType.NONE)
+			return 0;
+
 		int effectHate = 0;
 		for (EffectTemplate template : successEffects.values()) {
 			effectHate += template.calculateHate(this);
@@ -591,6 +658,44 @@ public class Effect implements StatOwner {
 	 * Apply all effect templates
 	 */
 	public void applyEffect() {
+		synchronized (reservedEffects) {
+			applied = true;
+		}
+		try {
+			applyShieldDamages(true); // reflected damage hits the attacker before the hit itself lands
+			applyEffect0();
+		} finally {
+			try {
+				applyShieldDamages(false); // protected damage, and shield damage calculated while applying (damage which is calculated at hit time)
+			} finally {
+				releaseLethalHitLatches();
+				if (subEffect != null)
+					subEffect.discardIfNotApplied();
+			}
+		}
+	}
+
+	/**
+	 * Drops the latches and the shield damage of a sub effect which was calculated with its parent effect but not launched, since it will never
+	 * hit.
+	 */
+	private void discardIfNotApplied() {
+		List<ShieldDamage> dropped;
+		synchronized (reservedEffects) {
+			if (applied)
+				return;
+			applied = true;
+			dropped = shieldDamages;
+			shieldDamages = null;
+		}
+		if (dropped != null)
+			dropped.forEach(ShieldDamage::discard);
+		releaseLethalHitLatches();
+		if (subEffect != null)
+			subEffect.discardIfNotApplied();
+	}
+
+	private void applyEffect0() {
 		if (successEffects.isEmpty()) {
 			broadcastHate();
 			return;
@@ -598,45 +703,58 @@ public class Effect implements StatOwner {
 
 		Creature effected = getEffected();
 		try {
+			// a target killed by an earlier effect skips the following ones, except those which still apply to a dead target (drains)
 			for (EffectTemplate template : successEffects.values()) {
-				if (!shouldApplyFurtherEffects(effected))
-					break;
+				if (!shouldApplyFurtherEffects(effected, template))
+					continue;
 				template.applyEffect(this);
-				if (!shouldApplyFurtherEffects(effected))
-					break;
-				template.startSubEffect(this);
+				if (shouldApplyFurtherEffects(effected))
+					template.startSubEffect(this);
 			}
 			if (applyCriticalProcEffect && subEffect != null)
 				subEffect.applyEffect();
 			if (effected != null)
 				effected.getAi().onEffectApplied(this);
+			if (!addedToController)
+				broadcastHateOnApply();
 		} catch (Exception e) {
 			throw new RuntimeException("Error applying effect of skill " + getSkillId() + " from " + effector + " to " + effected, e);
 		}
 	}
 
+	private void broadcastHateOnApply() {
+		// When the first effect delays the hit, CreatureController.onAttack broadcasts the entire skill's hate at impact.
+		if (!(effectInPos(1) instanceof DelayedSpellAttackInstantEffect))
+			broadcastHate();
+	}
+
 	public void broadcastHate() {
-		if (effectHate != 0 && tauntHate >= 0) { // don't add hate if taunt hate is < 0!
-			Creature effected = getEffected();
+		Creature effected = getEffected();
+		if (effected == null || effectHate == 0 || tauntHate < 0) // don't add hate if taunt hate is < 0!
+			return;
+		if (skillTemplate.getHostileType() == HostileType.INDIRECT) {
+			effected.getKnownList().forEachObject(visibleObject -> {
+				if (visibleObject instanceof Creature creature) {
+					AggroList al = creature.getAggroList();
+					if (al.isHating(effector) || al.isHating(effected))
+						al.addHate(effector, effectHate);
+				}
+			});
+		} else {
 			effected.getAggroList().addHate(effector, effectHate);
-			if (skillTemplate.getHostileType() == HostileType.INDIRECT) {
-				effected.getKnownList().forEachObject(visibleObject -> {
-					if (visibleObject instanceof Creature) {
-						AggroList al = ((Creature) visibleObject).getAggroList();
-						if (al.isHating(effector) || al.isHating(effected))
-							al.addHate(effector, effectHate);
-					}
-				});
-			}
-			effectHate = 0; // set to 0 to avoid external second broadcast
 		}
+		effectHate = 0; // set to 0 to avoid external second broadcast
 	}
 
 	private boolean shouldApplyFurtherEffects(Creature effected) {
+		return shouldApplyFurtherEffects(effected, null);
+	}
+
+	private boolean shouldApplyFurtherEffects(Creature effected, EffectTemplate template) {
 		if (effected != null) {
 			if (!effected.isSpawned() && !skillTemplate.isPassive()) // only allow on despawned if it's a passive skill (players get them during enterWorld)
 				return false;
-			if (effected.isDead() && !skillTemplate.hasResurrectEffect())
+			if (effected.isDead() && !skillTemplate.hasResurrectEffect() && (template == null || !template.appliesWhenEffectedIsDead()))
 				return false;
 		}
 		return true;
@@ -669,9 +787,12 @@ public class Effect implements StatOwner {
 				for (EffectTemplate template : successEffects.values())
 					template.startEffect(this);
 				addCancelOnDmgObserver();
+				// a slow can come with another effect of the skill than the abnormal state, so the speed is only looked at once all of them started
+				if (abnormals != 0 && effected instanceof Player player)
+					player.getFlyController().stopGlidingIfTooSlow();
 			}
 
-			broadcastHate();
+			broadcastHateOnApply();
 
 			if (duration == 0)
 				return;
@@ -1129,6 +1250,10 @@ public class Effect implements StatOwner {
 
 	public final void setEffectResult(EffectResult effectResult) {
 		this.effectResult = effectResult;
+	}
+
+	public boolean hasEnded() {
+		return hasEnded.get();
 	}
 
 	public boolean isEndedByTime() {

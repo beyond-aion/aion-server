@@ -1,19 +1,20 @@
 package com.aionemu.gameserver.model.gameobjects.player;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicReference;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 
 /**
- * Manages the asking of and responding to <tt>SM_QUESTION_WINDOW</tt>
+ * Manages the asking of and responding to {@link SM_QUESTION_WINDOW}. A player can only be asked one question at a time, further requests
+ * are refused until the pending one is answered or removed.
  * 
  * @author Ben
  */
 public class ResponseRequester {
 
 	private final Player player;
-	private final Map<Integer, RequestResponseHandler<? extends Creature>> activeRequests = new ConcurrentHashMap<>();
+	private final AtomicReference<Request> activeRequest = new AtomicReference<>();
 
 	public ResponseRequester(Player player) {
 		this.player = player;
@@ -24,12 +25,19 @@ public class ResponseRequester {
 	 * 
 	 * @param messageId
 	 *          id of the request message
-	 * @return true if the request was added, false otherwise
+	 * @return true if the request was added, false if the player has already been asked another question
 	 */
 	public boolean putRequest(int messageId, RequestResponseHandler<? extends Creature> handler) {
 		if (handler == null)
 			return false;
-		return activeRequests.putIfAbsent(messageId, handler) == null;
+		return activeRequest.compareAndSet(null, new Request(messageId, handler));
+	}
+
+	/**
+	 * @return true if the player has a question that is not answered yet
+	 */
+	public boolean hasRequest() {
+		return activeRequest.get() != null;
 	}
 
 	/**
@@ -40,21 +48,20 @@ public class ResponseRequester {
 	 * @return true, if there was a request that handled the response, false otherwise
 	 */
 	public boolean respond(int messageId, int responseCode) {
-		RequestResponseHandler<? extends Creature> handler = activeRequests.remove(messageId);
-		if (handler != null) {
-			handler.handle(player, responseCode);
-			return true;
-		}
-		return false;
+		Request request = take(messageId);
+		if (request == null)
+			return false;
+		request.handler().handle(player, responseCode);
+		return true;
 	}
 
 	/**
-	 * Automatically responds 0 to all requests, passing the given player as the responder
+	 * Automatically responds 0 to the pending request, passing the given player as the responder
 	 */
 	public void denyAll() {
-		for (RequestResponseHandler<? extends Creature> handler : activeRequests.values())
-			handler.handle(player, 0);
-		activeRequests.clear();
+		Request request = activeRequest.getAndSet(null);
+		if (request != null)
+			request.handler().handle(player, 0);
 	}
 
 	/**
@@ -63,6 +70,15 @@ public class ResponseRequester {
 	 * @return boolean indicating if a request was removed
 	 */
 	public boolean remove(int messageId) {
-		return activeRequests.remove(messageId) != null;
+		return take(messageId) != null;
 	}
+
+	private Request take(int messageId) {
+		Request request = activeRequest.get();
+		if (request == null || request.messageId() != messageId || !activeRequest.compareAndSet(request, null))
+			return null;
+		return request;
+	}
+
+	private record Request(int messageId, RequestResponseHandler<? extends Creature> handler) {}
 }

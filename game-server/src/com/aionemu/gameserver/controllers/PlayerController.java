@@ -3,23 +3,21 @@ package com.aionemu.gameserver.controllers;
 import static com.aionemu.gameserver.model.DialogAction.*;
 import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.GameServer;
-import com.aionemu.gameserver.ai.NpcAI;
-import com.aionemu.gameserver.ai.handler.ShoutEventHandler;
-import com.aionemu.gameserver.configs.administration.AdminConfig;
-import com.aionemu.gameserver.configs.main.*;
+import com.aionemu.gameserver.configs.main.CustomConfig;
+import com.aionemu.gameserver.configs.main.GSConfig;
+import com.aionemu.gameserver.configs.main.HTMLConfig;
+import com.aionemu.gameserver.configs.main.MembershipConfig;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.observer.StanceObserver;
 import com.aionemu.gameserver.custom.pvpmap.PvpMapService;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.instance.handlers.InstanceHandler;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.TaskId;
@@ -27,7 +25,9 @@ import com.aionemu.gameserver.model.actions.PlayerMode;
 import com.aionemu.gameserver.model.animations.ActionAnimation;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.*;
+import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.player.PrivateStore;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureVisualState;
 import com.aionemu.gameserver.model.gameobjects.state.FlyState;
@@ -51,6 +51,7 @@ import com.aionemu.gameserver.services.RecallService.CancelReason;
 import com.aionemu.gameserver.services.conquerorAndProtectorSystem.ConquerorAndProtectorService;
 import com.aionemu.gameserver.services.drop.DropService;
 import com.aionemu.gameserver.services.instance.InstanceService;
+import com.aionemu.gameserver.services.player.PlayerReviveService;
 import com.aionemu.gameserver.services.reward.StarterKitService;
 import com.aionemu.gameserver.services.summons.SummonsService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
@@ -72,6 +73,7 @@ import com.aionemu.gameserver.world.MapRegion;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldType;
 import com.aionemu.gameserver.world.geo.GeoService;
+import com.aionemu.gameserver.world.zone.DrowningService;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
 
 /**
@@ -89,6 +91,10 @@ public class PlayerController extends CreatureController<Player> {
 	private long lastAttackedMillis = 0;
 	private long lastAutoAttackMillis = 0;
 	private StanceObserver stanceObserver;
+	private volatile long deathWindowMillis;
+	private volatile long selfReviveExpiryMillis;
+	private boolean forcedDeath;
+	private final Set<House> registeredHouses = new HashSet<>();
 
 	@Override
 	public void see(VisibleObject object) {
@@ -96,6 +102,10 @@ public class PlayerController extends CreatureController<Player> {
 		if (object instanceof Creature creature) {
 			if (creature instanceof Npc npc) {
 				PacketSendUtility.sendPacket(getOwner(), new SM_NPC_INFO(npc, getOwner()));
+				if (npc.getWaypointMotion() != 0)
+					PacketSendUtility.sendPacket(getOwner(), new SM_SHOW_NPC_MOTION(npc.getObjectId(), SM_SHOW_NPC_MOTION.MotionType.MOVE, npc.getWaypointMotion()));
+				if (npc instanceof SummonedHouseNpc houseNpc)
+					sendHouseScriptsIfButler(houseNpc);
 				if (npc instanceof Kisk) {
 					if (getOwner().getRace() == ((Kisk) npc).getOwnerRace())
 						PacketSendUtility.sendPacket(getOwner(), new SM_KISK_UPDATE((Kisk) npc));
@@ -113,14 +123,42 @@ public class PlayerController extends CreatureController<Player> {
 		} else if (object instanceof Gatherable || object instanceof StaticObject) {
 			PacketSendUtility.sendPacket(getOwner(), new SM_GATHERABLE_INFO(object));
 		} else if (object instanceof Pet pet) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_PET(pet));
+			PacketSendUtility.sendPacket(getOwner(), SM_PET.spawned(pet));
 			if (pet.getMaster().isInFlyingState())
 				PacketSendUtility.sendPacket(getOwner(), new SM_PET_EMOTE(pet, PetEmote.FLY_START));
-		} else if (object instanceof House) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_HOUSE_RENDER((House) object));
+		} else if (object instanceof House house) {
+			seeHouse(house);
 		} else if (object instanceof HouseObject) {
 			PacketSendUtility.sendPacket(getOwner(), new SM_HOUSE_OBJECT((HouseObject<?>) object));
 		}
+	}
+
+	private void seeHouse(House house) {
+		synchronized (registeredHouses) {
+			if (getOwner().isSpawned() && house.isInSameInstance(getOwner()))
+				registerHouse(house);
+		}
+	}
+
+	public void registerHouse(House house) {
+		Player player = getOwner();
+		synchronized (registeredHouses) {
+			if (!registeredHouses.add(house))
+				return;
+			if (house.isStudio()) // a studio is announced with its building info, to visitors as well
+				PacketSendUtility.sendPacket(player, new SM_HOUSE_UPDATE(house));
+			else
+				PacketSendUtility.sendPacket(player, new SM_HOUSE_RENDER(house));
+		}
+	}
+
+	/**
+	 * The script list follows the butler's spawn packet, and only the butler of an owned house hands it out.
+	 */
+	private void sendHouseScriptsIfButler(SummonedHouseNpc houseNpc) {
+		House house = houseNpc.getCreator();
+		if (house.getOwnerId() != 0 && houseNpc.getNpcId() == house.getLand().getManagerNpcId())
+			house.sendScripts(getOwner());
 	}
 
 	private void sendPlayerInfoPackets(Player player) {
@@ -135,12 +173,17 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void notSee(VisibleObject object, ObjectDeleteAnimation animation) {
 		super.notSee(object, animation);
+		if (object instanceof House house) {
+			synchronized (registeredHouses) {
+				if (registeredHouses.remove(house) && getOwner().isSpawned() && !house.isStudio())
+					PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_HOUSE(house.getAddress().getId()));
+			}
+			return;
+		}
 		if (!getOwner().isSpawned()) // player is teleporting, no need to send deletion packets
 			return;
 		if (object instanceof Pet) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_PET(object.getObjectId(), animation));
-		} else if (object instanceof House) {
-			PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_HOUSE(((House) object).getAddress().getId()));
+			PacketSendUtility.sendPacket(getOwner(), SM_PET.dismissed(object.getObjectId()));
 		} else if (object instanceof HouseObject) {
 			PacketSendUtility.sendPacket(getOwner(), new SM_DELETE_HOUSE_OBJECT(object.getObjectId()));
 		} else if (object instanceof Npc && ((Npc) object).isFlag()) {
@@ -210,22 +253,15 @@ public class PlayerController extends CreatureController<Player> {
 	 */
 	public void onLeaveFlyArea() {
 		Player player = getOwner();
-		if (!player.hasAccess(AdminConfig.FREE_FLIGHT)) {
-			if (player.isInFlyingState()) {
-				if (player.isInGlidingState()) {
-					player.unsetFlyState(FlyState.FLYING);
-					player.unsetState(CreatureState.FLYING);
-					player.getLifeStats().triggerFpReduce();
-					player.getGameStats().updateStatsAndSpeedVisually();
-					PacketSendUtility.broadcastPacket(player, new SM_EMOTION(player, EmotionType.STOP_FLY), true);
-				} else {
-					player.getFlyController().endFly(true);
-					if (player.isSpawned() && !player.isInsideZoneType(ZoneType.FLY)) // not spawned means leaving by teleporter
-						AuditLogger.log(player, "left fly zone in fly state at " + player.getPosition());
-				}
-			} else if (player.isInGlidingState()) {
-				player.getLifeStats().triggerFpReduce();
-			}
+		if (player.isUsingFlightTransporterOrWindstream()) // path flight follows its own route and is not limited by flight areas
+			return;
+		player.getLifeStats().triggerFpReduce();
+		if (player.isInGlidingState()) {
+			player.getFlyController().onMove();
+		} else if (player.isInFlyingState() && !player.isInCustomState(CustomPlayerState.FREE_FLY_MODE)) {
+			player.getFlyController().endFly(true);
+			if (player.isSpawned() && !player.isInsideZoneType(ZoneType.FLY)) // not spawned means leaving by teleporter
+				AuditLogger.log(player, "left fly zone in fly state at " + player.getPosition());
 		}
 	}
 
@@ -257,6 +293,7 @@ public class PlayerController extends CreatureController<Player> {
 	@Override
 	public void onDie(Creature lastAttacker) {
 		Player player = getOwner();
+		player.getHotspot().cancel();
 		player.getController().cancelCurrentSkill(null);
 		RecallService.getInstance().cancel(player, CancelReason.CANCELLED);
 		setRebirthReviveInfo();
@@ -277,6 +314,11 @@ public class PlayerController extends CreatureController<Player> {
 				return;
 			}
 		}
+
+		deathWindowMillis = System.currentTimeMillis() + PlayerReviveService.getDeathWindowDelayMillis(player);
+		selfReviveExpiryMillis = 0; // set by the death window
+		// a delayed teleport is executed on client confirmation; death during the animation cancels it
+		cancelTask(TaskId.TELEPORT);
 
 		// Release summon
 		Summon summon = player.getSummon();
@@ -301,9 +343,39 @@ public class PlayerController extends CreatureController<Player> {
 		// Effects removed with super.onDie()
 		super.onDie(lastAttacker);
 
-		scheduleShowResurrectionOptions();
+		// retail dismisses the pet on death and does not resummon it on revival
+		Pet pet = player.getPet();
+		if (pet != null && !CustomConfig.KEEP_PET_ON_DEATH)
+			pet.getController().delete();
 
-		if (player.getPosition().getWorldMapInstance().getInstanceHandler().onDie(player, lastAttacker))
+		InstanceHandler instanceHandler = player.getWorldMapInstance().getInstanceHandler();
+		onDieInWorld(lastAttacker, master, instanceHandler);
+
+		// after the death handlers, which can revive the player or schedule a revive
+		if (forcedDeath && !instanceHandler.showResurrectionOptionsAfterForcedDeath()) {
+			PlayerReviveService.scheduleForcedDeathRevive(player);
+		} else if (player.isDead() && !hasTask(TaskId.TELEPORT)) {
+			showResurrectionOptions();
+			PlayerReviveService.scheduleResurrectionTimeout(player);
+		}
+	}
+
+	/**
+	 * A lethal fall shows no resurrection options, except in instances that ask for them: the player is revived within a second in the instance, at an
+	 * active kisk or at the bind point. A revive already scheduled on death, like the one of PvP zones, is kept.
+	 */
+	public void dieFromFall() {
+		forcedDeath = true;
+		try {
+			die(TYPE.FALL_DAMAGE, LOG.REGULAR, getOwner());
+		} finally {
+			forcedDeath = false;
+		}
+	}
+
+	private void onDieInWorld(Creature lastAttacker, Creature master, InstanceHandler instanceHandler) {
+		Player player = getOwner();
+		if (instanceHandler.onDie(player, lastAttacker))
 			return;
 
 		MapRegion mapRegion = player.getPosition().getMapRegion();
@@ -339,19 +411,31 @@ public class PlayerController extends CreatureController<Player> {
 	public void onDespawn() {
 		if (getOwner().isLooting())
 			DropService.getInstance().closeDropList(getOwner(), getOwner().getLootingNpcOid());
+		synchronized (registeredHouses) {
+			registeredHouses.clear();
+		}
 		super.onDespawn();
 	}
 
-	public void scheduleShowResurrectionOptions() {
-		ThreadPoolManager.getInstance().schedule(() -> {
-			// teleportation task can be assigned shortly after death (see PlayerReviveService#scheduleReviveAtBase)
-			if (getOwner().isDead() && !hasTask(TaskId.TELEPORT))
-				showResurrectionOptions();
-		}, 500);
+	/**
+	 * @return Milliseconds until the client shows the death window, negative once it does.
+	 */
+	public long getMillisUntilDeathWindow() {
+		return deathWindowMillis - System.currentTimeMillis();
+	}
+
+	/**
+	 * @return True if the client no longer offers the self-resurrection by a skill or an item, which it does for 5 minutes after showing them.
+	 */
+	public boolean isSelfReviveExpired() {
+		return System.currentTimeMillis() > selfReviveExpiryMillis;
 	}
 
 	public void showResurrectionOptions() {
+		if (PlayerReviveService.isLimitedToBindRevive(getOwner()))
+			PacketSendUtility.sendPacket(getOwner(), SM_SYSTEM_MESSAGE.STR_ABYSS_RESURRECT());
 		PacketSendUtility.sendPacket(getOwner(), new SM_DIE(getOwner()));
+		selfReviveExpiryMillis = Math.max(deathWindowMillis, System.currentTimeMillis()) + 5 * 60 * 1000;
 	}
 
 	private boolean isInvader(Player player) {
@@ -384,27 +468,25 @@ public class PlayerController extends CreatureController<Player> {
 
 	@Override
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
-		if (!PlayerRestrictions.canAttack(getOwner(), target))
-			return;
-
 		PlayerGameStats gameStats = getOwner().getGameStats();
-		// client allows attacking from +0.̅9 meters further away
-		float attackRange = 1 + gameStats.getAttackRange().getCurrent() / 1000f;
-		// client can send CM_ATTACK before in range (even before sending CM_MOVE). we only allow it on first hit to minimize exploit potential
-		if (!target.getAggroList().isHating(getOwner()))
-			attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
-		if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange)) {
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.TARGET_TOO_FAR_AWAY(gameStats.getAttackCounter()));
-			return;
-		}
+		if (!skipChecks) { // all of these police what the client asked for, an attack the server itself orders (like a confused player does) skips them
+			if (!PlayerRestrictions.canAttack(getOwner(), target))
+				return;
 
-		if (!GeoService.getInstance().canSee(getOwner(), target)) {
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_OBSTACLE_IN_THE_WAY(gameStats.getAttackCounter()));
-			return;
-		}
+			// client allows attacking from +0.̅9 meters further away
+			float attackRange = 1 + gameStats.getAttackRange().getCurrent() / 1000f;
+			// client can send CM_ATTACK before in range (even before sending CM_MOVE). we only allow it on first hit to minimize exploit potential
+			if (!target.getAggroList().isHating(getOwner()))
+				attackRange += PositionUtil.calculateMaxCoveredDistance(getOwner(), 100);
+			if (!PositionUtil.isInAttackRange(getOwner(), target, attackRange)) {
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.TARGET_TOO_FAR_AWAY(gameStats.getAttackCounter()));
+				return;
+			}
 
-		if (target instanceof Npc) {
-			QuestEngine.getInstance().onAttack(new QuestEnv(target, getOwner(), 0));
+			if (!GeoService.getInstance().canSee(getOwner(), target)) {
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_OBSTACLE_IN_THE_WAY(gameStats.getAttackCounter()));
+				return;
+			}
 		}
 
 		int attackSpeed = gameStats.getAttackSpeed().getCurrent();
@@ -413,7 +495,8 @@ public class PlayerController extends CreatureController<Player> {
 		// network ping..
 		if (now - lastAutoAttackMillis + 300 < attackSpeed) {
 			// hack
-			PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_WITHOUT_MESSAGE(gameStats.getAttackCounter()));
+			if (!skipChecks)
+				PacketSendUtility.sendPacket(getOwner(), SM_ATTACK_RESPONSE.STOP_WITHOUT_MESSAGE(gameStats.getAttackCounter()));
 			return;
 		}
 		lastAutoAttackMillis = now;
@@ -423,22 +506,20 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	@Override
-	public void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
-		HopType hopType) {
-		if (getOwner().isDead())
+	protected void onAttack(Creature attacker, Effect effect, TYPE type, int damage, boolean notifyAttack, LOG logId, AttackStatus attackStatus,
+		HopType hopType, Effect criticalProcEffect, boolean criticalHit) {
+		if (getOwner().isDead() || !getOwner().isSpawned())
 			return;
 
-		// avoid killing players after duel
-		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !getOwner().isEnemy(attacker))
+		// avoid killing players after duel. Asked from the attacker's side, like the attack itself, so summons use their master's position
+		if (!getOwner().equals(attacker) && attacker.getMaster() instanceof Player && !attacker.isEnemy(getOwner()))
 			return;
 
-		cancelUseItem();
-		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType);
+		// item use is cancelled by lost HP or MP (PlayerLifeStats), not by misses or hits a shield absorbed
+		super.onAttack(attacker, effect, type, damage, notifyAttack, logId, attackStatus, hopType, criticalProcEffect, criticalHit);
 
-		if (attacker instanceof Npc) {
-			ShoutEventHandler.onAttack((NpcAI) attacker.getAi(), getOwner());
+		if (attacker instanceof Npc)
 			QuestEngine.getInstance().onAttack(new QuestEnv(attacker, getOwner(), 0));
-		}
 
 		enterCombat(false);
 		getOwner().blockQuitting();
@@ -474,6 +555,18 @@ public class PlayerController extends CreatureController<Player> {
 		super.onStartMove();
 		PlayerMoveTaskManager.getInstance().addPlayer(getOwner());
 		cancelUseItem();
+		DrowningService.checkDrowning(getOwner());
+	}
+
+	/**
+	 * Called for every move packet of the client, a turn in place too.
+	 */
+	public void cancelCastOnMove() {
+		Skill castingSkill = getOwner().getCastingSkill();
+		if (castingSkill == null || !castingSkill.getSkillTemplate().isCastCanceledByMove())
+			return;
+		if (System.currentTimeMillis() - castingSkill.getCastStartTime() < Skill.MOVE_CANCEL_GRACE_MILLIS)
+			return;
 		cancelCurrentSkill(null);
 	}
 
@@ -482,14 +575,23 @@ public class PlayerController extends CreatureController<Player> {
 		super.onMove();
 		if (getOwner().isInTeam())
 			TeamMoveUpdater.getInstance().add(getOwner());
+		DrowningService.checkDrowning(getOwner());
 	}
 
+	/**
+	 * A stop forced by an effect, it ends the cast in any case.
+	 */
 	@Override
 	public void onStopMove() {
+		onStopMoveFromClient();
+		cancelCurrentSkill(null);
+	}
+
+	public void onStopMoveFromClient() {
 		super.onStopMove();
 		PlayerMoveTaskManager.getInstance().removePlayer(getOwner());
-		cancelCurrentSkill(null);
 		updateZone();
+		DrowningService.checkDrowning(getOwner());
 	}
 
 	@Override
@@ -537,11 +639,53 @@ public class PlayerController extends CreatureController<Player> {
 		getOwner().getObserveController().abortItemUseObservers(); // each observer knows its item and cancels its own task, message and animation
 	}
 
+	/**
+	 * Cancels any active player action: skill cast, item use, gathering, crafting, and bind point teleport cast.
+	 */
+	public void cancelAllActions() {
+		cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the item use, gathering or crafting and bind point teleport casts when the player's target changes, unless disabled via config.
+	 */
+	public void cancelActionsOnTargetChange() {
+		if (!CustomConfig.CANCEL_ITEM_USE_ON_TARGET_CHANGE)
+			return;
+		if (getOwner().isCastingItemSkill())
+			cancelCurrentSkill(null);
+		cancelActionsExceptSkill();
+	}
+
+	/**
+	 * Ends the spawn protection and whatever the player was busy with, except a skill cast, after he took damage or lost control over himself.
+	 */
+	public void interruptActionsExceptSkill() {
+		Player player = getOwner();
+		if (player.isProtectionActive())
+			stopProtectionActiveTask();
+		cancelActionsExceptSkill();
+		if (player.isLooting())
+			DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
+	}
+
+	private void cancelActionsExceptSkill() {
+		Player player = getOwner();
+		cancelUseItem();
+		var interactionTask = player.getInteractionTask();
+		if (interactionTask != null)
+			interactionTask.abort();
+		player.getHotspot().cancel();
+	}
+
 	@Override
 	public void onDialogSelect(int dialogActionId, int prevDialogId, Player player, int questId, int extendedRewardIndex) {
 		switch (dialogActionId) {
 			case BUY:
-				PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(getOwner().getStore(), player));
+				PrivateStore store = getOwner().getStore();
+				if (store != null && getOwner().getRace() == player.getRace())
+					PacketSendUtility.sendPacket(player, new SM_PRIVATE_STORE(store, player));
 				break;
 			case QUEST_ACCEPT_1:
 			case QUEST_ACCEPT_SIMPLE:
@@ -636,52 +780,47 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * When player arrives at destination point of flying teleport
+	 * When a flight path reaches its destination: a wind path is let go with a fall, a flight transporter is validated and landed.
 	 */
 	public void onFlyTeleportEnd() {
 		Player player = getOwner();
 		FlightPath flightPath = player.getFlightPath();
 		if (player.isUsingFlightPath(FlightPath.Type.WINDSTREAM)) {
-			player.unsetState(CreatureState.FLYING);
-			player.unsetFlyState(FlyState.FLYING);
-			player.setFlyState(FlyState.GLIDING);
-			player.setState(CreatureState.ACTIVE);
-			player.setState(CreatureState.GLIDING);
-			player.getLifeStats().triggerFpReduce();
-			player.getGameStats().updateStatsAndSpeedVisually();
-		} else if (player.isUsingFlightPath(FlightPath.Type.FLIGHT_TRANSPORTER)) {
-			FlyPathEntry path = player.getFlightPathTemplate();
-			if (path == null) {
-				log.warn("Missing flypath_location in flypath_template.xml for teleport id {}, landing of {} is not validated", flightPath.getId(), player);
-			} else {
-				if (player.getWorldId() != path.getEndWorldId()
-					|| !PositionUtil.isInRange(player, path.getEndX(), path.getEndY(), path.getEndZ(), MAX_FLIGHT_LANDING_DISTANCE)) {
-					AuditLogger.log(player, "tried to land from flight path #" + path.getId() + " " + PositionUtil.getDistance(player, path.getEndX(),
-						path.getEndY(), path.getEndZ()) + "m away from its end" + (player.getWorldId() == path.getEndWorldId() ? "" : " on another map"));
-					return;
-				}
-				// Stricter than retail, which doesn't check the flight time: a landing before the flight time is over is delayed until then, so a
-				// client can't arrive early. The client lands 5-10 ms after the path's sequence ends. Land right away to fall back to retail.
-				long remainingTime = path.getTimeInMs() - flightPath.getElapsedTime() - FLIGHT_LANDING_TIME_TOLERANCE;
-				if (remainingTime > 0) {
-					AuditLogger.log(player, "tried to land from flight path #" + path.getId() + " " + remainingTime + "ms early");
-					ThreadPoolManager.getInstance().schedule(() -> {
-						if (player.isSpawned() && player.getFlightPath() == flightPath)
-							onFlyTeleportEnd();
-					}, remainingTime);
-					return;
-				}
-			}
-			player.unsetState(CreatureState.FLYING);
-			player.setState(CreatureState.ACTIVE);
-			updateZone();
-		} else {
+			// the last point of a wind path is a fall, not a glide, but the client immediately sends a CM_MOVE glide packet and keeps the player gliding
+			player.getFlyController().leaveWindstream(false);
 			return;
 		}
+		if (!player.isUsingFlightPath(FlightPath.Type.FLIGHT_TRANSPORTER))
+			return;
+
+		FlyPathEntry path = player.getFlightPathTemplate();
+		if (path == null) {
+			log.warn("Missing flypath_location in flypath_template.xml for teleport id {}, landing of {} is not validated", flightPath.getId(), player);
+		} else {
+			if (player.getWorldId() != path.getEndWorldId()
+				|| !PositionUtil.isInRange(player, path.getEndX(), path.getEndY(), path.getEndZ(), MAX_FLIGHT_LANDING_DISTANCE)) {
+				AuditLogger.log(player, "tried to land from flight path #" + path.getId() + " " + PositionUtil.getDistance(player, path.getEndX(),
+					path.getEndY(), path.getEndZ()) + "m away from its end" + (player.getWorldId() == path.getEndWorldId() ? "" : " on another map"));
+				return;
+			}
+			// Stricter than retail, which doesn't check the flight time: a landing before the flight time is over is delayed until then, so a
+			// client can't arrive early. The client lands 5-10 ms after the path's sequence ends. Land right away to fall back to retail.
+			long remainingTime = path.getTimeInMs() - flightPath.getElapsedTime() - FLIGHT_LANDING_TIME_TOLERANCE;
+			if (remainingTime > 0) {
+				AuditLogger.log(player, "tried to land from flight path #" + path.getId() + " " + remainingTime + "ms early");
+				ThreadPoolManager.getInstance().schedule(() -> {
+					if (player.isSpawned() && player.getFlightPath() == flightPath)
+						onFlyTeleportEnd();
+				}, remainingTime);
+				return;
+			}
+		}
+		player.unsetState(CreatureState.FLYING);
+		player.setState(CreatureState.ACTIVE);
+		updateZone();
 		player.getMoveController().resetFalling();
 		player.setFlightPath(null);
-		if (flightPath.getType() == FlightPath.Type.FLIGHT_TRANSPORTER)
-			QuestEngine.getInstance().onFlightPathEnd(new QuestEnv(null, player, 0), flightPath.getId());
+		QuestEngine.getInstance().onFlightPathEnd(new QuestEnv(null, player, 0), flightPath.getId());
 	}
 
 	public void startStance(int skillId) {
@@ -749,16 +888,33 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates.
+	 * Refreshes the combat timer (see {@link #isInCombat()}) and cancels a pending summon request, which combat invalidates. An attack also blocks
+	 * bind point teleports temporarily.
 	 *
 	 * @param attacking
 	 *          True, if the player attacked someone, false if he was attacked
 	 */
 	public void enterCombat(boolean attacking) {
-		if (attacking)
+		if (attacking) {
 			lastAttackMillis = System.currentTimeMillis();
-		else
+			getOwner().getHotspot().blockUseForTenSeconds();
+		} else {
 			lastAttackedMillis = System.currentTimeMillis();
+		}
 		RecallService.getInstance().cancel(getOwner(), CancelReason.CANCELLED);
+	}
+
+	/**
+	 * Applies the skill of a fortress shield or the field of a start area in the Abyss. Death by it is handled like a lethal fall.
+	 *
+	 * @see com.aionemu.gameserver.world.geo.PassByMaterialService
+	 */
+	public void applyAbyssDefenseSkill(Runnable applySkill) {
+		forcedDeath = true;
+		try {
+			applySkill.run();
+		} finally {
+			forcedDeath = false;
+		}
 	}
 }

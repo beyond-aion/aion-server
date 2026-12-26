@@ -1,17 +1,14 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.actions.PlayerMode;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
+import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
@@ -44,10 +41,6 @@ public class CM_EMOTION extends AionClientPacket {
 	private byte heading;
 
 	private int targetObjectId;
-
-	public CM_EMOTION(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	/**
 	 * Read data
@@ -109,6 +102,11 @@ public class CM_EMOTION extends AionClientPacket {
 			return;
 		}
 
+		if (player.isUsingFlightPath(FlightPath.Type.WINDSTREAM)) {
+			if (emotionType == EmotionType.LAND || emotionType == EmotionType.LAND_FLYTELEPORT && !player.getFlyController().canLandFromWindstream())
+				return;
+		}
+
 		if (emotionType != EmotionType.SELECT_TARGET && emotionType != EmotionType.ATTACKMODE_IN_MOVE
 			&& emotionType != EmotionType.ATTACKMODE_IN_STANDING && emotionType != EmotionType.NEUTRALMODE_IN_MOVE
 			&& emotionType != EmotionType.NEUTRALMODE_IN_STANDING) {
@@ -125,17 +123,8 @@ public class CM_EMOTION extends AionClientPacket {
 			return;
 		}
 
-		if (emotionType == EmotionType.SELECT_TARGET) {
-			if (CustomConfig.CANCEL_ITEM_USE_ON_TARGET_CHANGE) {
-				player.getController().cancelUseItem();
-				if (player.isCastingItemSkill()) // selecting a target interrupts item casts, but not skill casts
-					player.getController().cancelCurrentSkill(null);
-			}
+		if (emotionType == EmotionType.SELECT_TARGET) // the target change itself comes with CM_TARGET_SELECT
 			return;
-		}
-
-		player.getController().cancelUseItem();
-		player.getController().cancelCurrentSkill(null);
 
 		// check for stance
 		if (player.getController().isUnderStance()) {
@@ -148,6 +137,9 @@ public class CM_EMOTION extends AionClientPacket {
 					return;
 			}
 		}
+
+		if (cancelsActions(emotionType))
+			player.getController().cancelAllActions();
 
 		switch (emotionType) {
 			case SIT:
@@ -176,8 +168,10 @@ public class CM_EMOTION extends AionClientPacket {
 			case FLY:
 				if (!player.getFlyController().startFly(false, false))
 					return;
+				player.getController().cancelAllActions();
 				break;
 			case LAND:
+				player.getController().cancelAllActions();
 				player.getFlyController().endFly(false);
 				break;
 			case ATTACKMODE_IN_MOVE:
@@ -191,6 +185,7 @@ public class CM_EMOTION extends AionClientPacket {
 			case WALK:
 				if (player.isFlying()) // cannot toggle walk when flying or gliding
 					return;
+				player.getController().cancelAllActions();
 				player.setState(CreatureState.WALK_MODE);
 				break;
 			case RUN:
@@ -204,6 +199,7 @@ public class CM_EMOTION extends AionClientPacket {
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_WEAPON_BOOST_NO_BOOSTER_EQUIPED());
 					return;
 				}
+				player.getController().cancelAllActions();
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_WEAPON_BOOST_BOOST_MODE_STARTED());
 				player.setState(CreatureState.POWERSHARD);
 				break;
@@ -216,6 +212,7 @@ public class CM_EMOTION extends AionClientPacket {
 					|| !player.ride.canSprint()) {
 					return;
 				}
+				player.getController().cancelAllActions();
 				player.setSprintMode(true);
 				player.getLifeStats().triggerFpReduce();
 				break;
@@ -223,6 +220,7 @@ public class CM_EMOTION extends AionClientPacket {
 				if (!player.isInPlayerMode(PlayerMode.RIDE) || !player.ride.canSprint() || !player.isInSprintMode()) {
 					return;
 				}
+				player.getController().cancelAllActions();
 				player.setSprintMode(false);
 				player.getLifeStats().triggerFpRestore();
 				break;
@@ -234,6 +232,18 @@ public class CM_EMOTION extends AionClientPacket {
 
 		if (player.isProtectionActive())
 			player.getController().stopProtectionActiveTask();
+	}
+
+	/**
+	 * @return True if the action ends casts, item uses, gathering, crafting, and bind point teleport casts. Emotes and standing up from a chair don't.
+	 *         FLY, LAND, WALK, POWERSHARD_ON, START_SPRINT, and END_SPRINT end them in their own case, once the action is allowed.
+	 */
+	private static boolean cancelsActions(EmotionType type) {
+		return switch (type) {
+			case JUMP, SIT, STAND, CHAIR_SIT, LAND_FLYTELEPORT, ATTACKMODE_IN_MOVE, NEUTRALMODE_IN_MOVE, RUN, POWERSHARD_OFF, ATTACKMODE_IN_STANDING,
+				NEUTRALMODE_IN_STANDING -> true;
+			default -> false;
+		};
 	}
 
 	private int getTargetObjectId(Player player) {

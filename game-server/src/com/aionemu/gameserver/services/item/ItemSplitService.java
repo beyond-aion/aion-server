@@ -114,7 +114,7 @@ public class ItemSplitService {
 	public static void mergeStacks(IStorage sourceStorage, IStorage destStorage, Item sourceItem, Item targetItem, long count) {
 		if (sourceItem.getItemCount() >= count) {
 			long freeCount = targetItem.getFreeCount();
-			count = count > freeCount ? freeCount : count;
+			count = Math.min(count, freeCount);
 			long leftCount = destStorage.increaseItemCount(targetItem, count,
 				sourceStorage.getStorageType() == destStorage.getStorageType() ? ItemUpdateType.INC_ITEM_MERGE : ItemUpdateType.INC_ITEM_COLLECT);
 			sourceStorage.decreaseItemCount(sourceItem, count - leftCount,

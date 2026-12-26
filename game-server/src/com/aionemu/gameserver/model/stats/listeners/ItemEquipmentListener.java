@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.model.stats.listeners;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -42,7 +41,7 @@ public class ItemEquipmentListener {
 		clearInventoryBonus(owner, item);
 		ItemTemplate itemTemplate = item.getItemTemplate();
 
-		addWeaponStats(item, owner.getGameStats());
+		addItemStats(item, owner.getGameStats());
 
 		if (itemTemplate.isItemSet())
 			recalculateItemSet(itemTemplate.getItemSet(), owner);
@@ -58,13 +57,8 @@ public class ItemEquipmentListener {
 		if (item.getBuffSkill() != 0) {
 			SkillTemplate buffSkill = DataManager.SKILL_DATA.getSkillTemplate(item.getBuffSkill());
 			SkillLearnService.learnTemporarySkill(owner, item.getBuffSkill(), 1);
-			long currTime = System.currentTimeMillis();
 			long oldCooldown = owner.getSkillCoolDown(buffSkill.getCooldownId());
-			long newCooldown;
-			if (oldCooldown - currTime > 15000) // cd active
-				newCooldown = oldCooldown;
-			else
-				newCooldown = currTime + 15000;
+			long newCooldown = Math.max(oldCooldown, System.currentTimeMillis() + 15_000L);
 			owner.setSkillCoolDown(buffSkill.getCooldownId(), newCooldown);
 			PacketSendUtility.sendPacket(owner, new SM_SKILL_COOLDOWN(buffSkill.getSkillId(), newCooldown));
 		}
@@ -143,63 +137,62 @@ public class ItemEquipmentListener {
 			player.getGameStats().addEffect(item, bonuses);
 	}
 
-	public static void clearInventoryBonus(Player player, Item item) {
+	public static void onRemovedFromInventory(Player player, Item item) {
+		clearInventoryBonus(player, item);
+		QuestService.onAcquireConditionItemChanged(player, item);
+	}
+
+	private static void clearInventoryBonus(Player player, Item item) {
 		player.getGameStats().endEffect(item);
 	}
 
-	private static void addWeaponStats(Item item, CreatureGameStats<?> cgs) {
-		ItemTemplate itemTemplate = item.getItemTemplate();
-		List<StatFunction> mainWeaponModifiers = itemTemplate.getModifiers();
-		if (mainWeaponModifiers == null)
-			mainWeaponModifiers = Collections.emptyList();
-
+	private static void addItemStats(Item item, CreatureGameStats<?> cgs) {
 		List<StatFunction> modifiersToApply;
-		if ((item.getEquipmentSlot() & ItemSlot.MAIN_OR_SUB.getSlotIdMask()) != 0) {
-			modifiersToApply = extractApplicableWeaponModifiers(item, mainWeaponModifiers);
-			if (item.hasFusionedItem()) {
-				// add all bonus modifiers according to rules
-				ItemTemplate fusionedItemTemplate = item.getFusionedItemTemplate();
-				ItemGroup weaponType = fusionedItemTemplate.getItemGroup();
-				List<StatFunction> fusionedItemModifiers = fusionedItemTemplate.getModifiers();
-				if (fusionedItemModifiers != null) {
-					List<StatFunction> applicableModifiers = extractApplicableWeaponModifiers(item, fusionedItemModifiers);
-					applicableModifiers.removeIf(StatFunction::isHiddenPvpRatio);
-					modifiersToApply.addAll(applicableModifiers);
-				}
-
-				// add 10% of Magic Boost and Attack
-				WeaponStats weaponStats = fusionedItemTemplate.getWeaponStats();
-				if (weaponStats != null) {
-					int boostMagicalSkill = (int) (0.1f * weaponStats.getBoostMagicalSkill());
-					int attack = (int) (0.1f * weaponStats.getMeanDamage());
-					if (weaponType == ItemGroup.ORB || weaponType == ItemGroup.STAFF || weaponType == ItemGroup.SPELLBOOK || weaponType == ItemGroup.GUN
-						|| weaponType == ItemGroup.CANNON || weaponType == ItemGroup.HARP || weaponType == ItemGroup.KEYBLADE) {
-						modifiersToApply.add(new StatAddFunction(StatEnum.BOOST_MAGICAL_SKILL, boostMagicalSkill, false));
-					}
-					modifiersToApply.add(new StatAddFunction(
-						item.getItemTemplate().getAttackType().isMagical() ? StatEnum.MAGICAL_ATTACK : StatEnum.PHYSICAL_ATTACK, attack, false));
-				}
-			}
-		} else {
-			modifiersToApply = mainWeaponModifiers;
-		}
-		item.setCurrentModifiers(modifiersToApply);
-		cgs.addEffect(item, modifiersToApply);
+		if ((item.getEquipmentSlot() & ItemSlot.MAIN_OR_SUB.getSlotIdMask()) != 0)
+			modifiersToApply = getWeaponModifiers(item);
+		else
+			modifiersToApply = item.getItemTemplate().getModifiers();
+		if (modifiersToApply != null)
+			cgs.addEffect(item, modifiersToApply);
 	}
 
-	private static List<StatFunction> extractApplicableWeaponModifiers(Item item, List<StatFunction> modifiers) {
-		List<StatFunction> allModifiers = new ArrayList<>();
-		for (StatFunction modifier : modifiers) {
-			switch (modifier.getName()) {
-				case ATTACK_SPEED:
-				case PVP_ATTACK_RATIO:
-				case BOOST_CASTING_TIME:
-					continue;
-				default:
-					allModifiers.add(modifier);
+	private static List<StatFunction> getWeaponModifiers(Item item) {
+		List<StatFunction> modifiersToApply = new ArrayList<>();
+		addApplicableWeaponModifiers(item.getItemTemplate().getModifiers(), modifiersToApply);
+		if (item.hasFusionedItem()) {
+			ItemTemplate fusionedItemTemplate = item.getFusionedItemTemplate();
+			List<StatFunction> fusedModifiers = new ArrayList<>();
+			addApplicableWeaponModifiers(fusionedItemTemplate.getModifiers(), fusedModifiers);
+			fusedModifiers.removeIf(StatFunction::isHiddenPvpRatio);
+			modifiersToApply.addAll(fusedModifiers);
+
+			// add 10% of Magic Boost and Attack
+			WeaponStats weaponStats = fusionedItemTemplate.getWeaponStats();
+			if (weaponStats != null) {
+				int boostMagicalSkill = (int) (0.1f * weaponStats.getBoostMagicalSkill());
+				int attack = (int) (0.1f * weaponStats.getMeanDamage());
+				ItemGroup weaponType = fusionedItemTemplate.getItemGroup();
+				if (weaponType == ItemGroup.ORB || weaponType == ItemGroup.STAFF || weaponType == ItemGroup.SPELLBOOK || weaponType == ItemGroup.GUN
+					|| weaponType == ItemGroup.CANNON || weaponType == ItemGroup.HARP || weaponType == ItemGroup.KEYBLADE) {
+					modifiersToApply.add(new StatAddFunction(StatEnum.BOOST_MAGICAL_SKILL, boostMagicalSkill, false));
+				}
+				modifiersToApply.add(new StatAddFunction(
+					item.getItemTemplate().getAttackType().isMagical() ? StatEnum.MAGICAL_ATTACK : StatEnum.PHYSICAL_ATTACK, attack, false));
 			}
 		}
-		return allModifiers;
+		return modifiersToApply;
+	}
+
+	private static void addApplicableWeaponModifiers(List<StatFunction> itemModifiers, List<StatFunction> targetModifiers) {
+		if (itemModifiers != null)
+			itemModifiers.stream().filter(ItemEquipmentListener::isApplicableWeaponModifier).forEach(targetModifiers::add);
+	}
+
+	private static boolean isApplicableWeaponModifier(StatFunction statFunction) {
+		return switch (statFunction.getName()) {
+			case ATTACK_SPEED, PVP_ATTACK_RATIO, BOOST_CASTING_TIME -> false;
+			default -> true;
+		};
 	}
 
 	private static void recalculateItemSet(ItemSetTemplate itemSetTemplate, Player player) {

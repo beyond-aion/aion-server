@@ -80,25 +80,33 @@ public class LegionMemberDAO {
 	}
 
 	public static LegionMember loadLegionMember(int playerObjId) {
+		int legionId;
+		LegionRank rank;
+		String nickname, selfIntro;
+		int challengeScore;
 		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(SELECT_LEGIONMEMBER_QUERY)) {
 			stmt.setInt(1, playerObjId);
 			ResultSet resultSet = stmt.executeQuery();
 			if (!resultSet.next())
 				return null;
-			int legionId = resultSet.getInt("legion_id");
-			Legion legion = LegionService.getInstance().getLegion(legionId);
-			if (legion == null) // disbanded by calling getLegion
-				return null;
-			LegionMember legionMember = new LegionMember(playerObjId, legion);
-			legionMember.setRank(LegionRank.valueOf(resultSet.getString("rank")));
-			legionMember.setNickname(resultSet.getString("nickname"));
-			legionMember.setSelfIntro(resultSet.getString("selfintro"));
-			legionMember.setChallengeScore(resultSet.getInt("challenge_score"));
-			return legionMember;
+			legionId = resultSet.getInt("legion_id");
+			rank = LegionRank.valueOf(resultSet.getString("rank"));
+			nickname = resultSet.getString("nickname");
+			selfIntro = resultSet.getString("selfintro");
+			challengeScore = resultSet.getInt("challenge_score");
 		} catch (SQLException e) {
 			log.error("Could not load legion member {}", playerObjId, e);
 			return null;
 		}
+		Legion legion = LegionService.getInstance().getLegion(legionId); // can load the legion, which needs its own connection
+		if (legion == null) // disbanded by calling getLegion
+			return null;
+		LegionMember legionMember = new LegionMember(playerObjId, legion);
+		legionMember.setRank(rank);
+		legionMember.setNickname(nickname);
+		legionMember.setSelfIntro(selfIntro);
+		legionMember.setChallengeScore(challengeScore);
+		return legionMember;
 	}
 
 	public static List<Integer> loadLegionMembers(int legionId) {

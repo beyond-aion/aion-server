@@ -1,68 +1,38 @@
 package com.aionemu.loginserver.network.factories;
 
-import java.nio.ByteBuffer;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
+import com.aionemu.commons.network.packet.ClientPacketFactory;
 import com.aionemu.loginserver.network.gameserver.GsClientPacket;
 import com.aionemu.loginserver.network.gameserver.GsConnection;
 import com.aionemu.loginserver.network.gameserver.GsConnection.State;
 import com.aionemu.loginserver.network.gameserver.clientpackets.*;
 
+import io.netty.buffer.ByteBuf;
+
 /**
  * @author -Nemesiss-
  */
-public class GsPacketHandlerFactory {
+public class GsPacketHandlerFactory extends ClientPacketFactory<GsConnection, GsClientPacket> {
 
-	private static final Logger log = LoggerFactory.getLogger(GsPacketHandlerFactory.class);
+	private static final GsPacketHandlerFactory INSTANCE = new GsPacketHandlerFactory();
 
-	/**
-	 * Reads one packet from given ByteBuffer
-	 * 
-	 * @param data
-	 * @param client
-	 * @return GsClientPacket object from binary data
-	 */
-	public static GsClientPacket handle(ByteBuffer data, GsConnection client) {
-		GsClientPacket msg = null;
-		State state = client.getState();
-		int id = data.get() & 0xff;
+	private GsPacketHandlerFactory() {
+		register(0, CM_GS_AUTH.class, State.CONNECTED);
+		register(1, CM_ACCOUNT_AUTH.class, State.AUTHED);
+		register(2, CM_ACCOUNT_RECONNECT_KEY.class, State.AUTHED);
+		register(3, CM_ACCOUNT_DISCONNECTED.class, State.AUTHED);
+		register(4, CM_ACCOUNT_LIST.class, State.AUTHED);
+		register(5, CM_LS_CONTROL.class, State.AUTHED);
+		register(6, CM_BAN.class, State.AUTHED);
+		register(7, CM_ACCOUNT_CONNECTION_INFO.class, State.AUTHED);
+		register(8, CM_GS_CHARACTER.class, State.AUTHED);
+		register(9, CM_MACBAN_CONTROL.class, State.AUTHED);
+		register(10, CM_HDDBAN_CONTROL.class, State.AUTHED);
+		register(11, CM_CHANGE_ALLOWED_HDD_SERIAL.class, State.AUTHED);
+		register(12, CM_GS_PONG.class, State.AUTHED);
+		register(13, CM_PTRANSFER_CONTROL.class, State.AUTHED);
+	}
 
-		switch (state) {
-			case CONNECTED:
-				msg = switch (id) {
-					case 0 -> new CM_GS_AUTH();
-					default -> null;
-				};
-				break;
-			case AUTHED:
-				msg = switch (id) {
-					case 1 -> new CM_ACCOUNT_AUTH();
-					case 2 -> new CM_ACCOUNT_RECONNECT_KEY();
-					case 3 -> new CM_ACCOUNT_DISCONNECTED();
-					case 4 -> new CM_ACCOUNT_LIST();
-					case 5 -> new CM_LS_CONTROL();
-					case 6 -> new CM_BAN();
-					case 7 -> new CM_ACCOUNT_CONNECTION_INFO();
-					case 8 -> new CM_GS_CHARACTER();
-					case 9 -> new CM_MACBAN_CONTROL();
-					case 10 -> new CM_HDDBAN_CONTROL();
-					case 11 -> new CM_CHANGE_ALLOWED_HDD_SERIAL();
-					case 12 -> new CM_GS_PONG();
-					case 13 -> new CM_PTRANSFER_CONTROL();
-					default -> null;
-				};
-				break;
-		}
-
-		if (msg == null) {
-			log.warn(String.format("Unknown packet received from Game Server: 0x%02X state=%s", id, state));
-		} else {
-			msg.setConnection(client);
-			msg.setBuffer(data);
-		}
-
-		return msg;
+	public static GsClientPacket handle(ByteBuf data, GsConnection client) {
+		return INSTANCE.createPacket(data, client);
 	}
 }

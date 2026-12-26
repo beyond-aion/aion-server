@@ -6,7 +6,6 @@ import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.templates.L10n;
 import com.aionemu.gameserver.skillengine.action.Actions;
-import com.aionemu.gameserver.skillengine.action.ItemUseAction;
 import com.aionemu.gameserver.skillengine.condition.*;
 import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
 import com.aionemu.gameserver.skillengine.effect.EffectType;
@@ -409,6 +408,19 @@ public class SkillTemplate implements L10n {
 				return ((HpCondition) c);
 			}
 		return null;
+	}
+
+	/**
+	 * @return True if moving cancels the cast of this skill. A skill without {@code move_casting allow="false"} may be cast on the move.
+	 */
+	public boolean isCastCanceledByMove() {
+		if (useconditions != null) {
+			for (Condition c : useconditions.getConditions()) {
+				if (c instanceof PlayerMovedCondition moved && !moved.isAllow())
+					return true;
+			}
+		}
+		return false;
 	}
 
 	public PlayerMovedCondition getMovedCondition() {

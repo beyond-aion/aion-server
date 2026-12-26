@@ -2,9 +2,7 @@ package com.aionemu.gameserver.model.items.storage;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.model.stats.listeners.ItemEquipmentListener;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemDeleteType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
@@ -103,16 +101,6 @@ public class PlayerStorage extends Storage {
 	@Override
 	public Item put(Item item) {
 		return put(item, actor);
-	}
-
-	@Override
-	public Item remove(Item item) {
-		Item removedItem = super.remove(item);
-		if (removedItem != null && getStorageType() == StorageType.CUBE) {
-			ItemEquipmentListener.clearInventoryBonus(actor, item);
-			QuestService.onAcquireConditionItemChanged(actor, item);
-		}
-		return removedItem;
 	}
 
 	@Override

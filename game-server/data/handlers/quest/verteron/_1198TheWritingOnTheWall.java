@@ -41,7 +41,8 @@ public class _1198TheWritingOnTheWall extends AbstractQuestHandler {
 					return closeDialogWindow(env);
 				}
 			} else if (targetId == 700009) {
-				return giveQuestItem(env, 182200559, 1);
+				giveQuestItem(env, 182200559, 1);
+				return true;
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 203098) {

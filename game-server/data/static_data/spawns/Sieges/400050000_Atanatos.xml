@@ -18,39 +18,39 @@
 				<siege_mod mod="PEACE">
 					<!-- Atanatos Abyss Equipment Merchant -->
 					<spawn npc_id="804161" respawn_time="295">
-						<spot x="1030.2015" y="1048.0337" z="1531.4342" h="85" />
+						<spot x="1030.2015" y="1048.0337" z="1530.0422" h="85" />
 					</spawn>
 					<!-- Atanatos Augmenter -->
 					<spawn npc_id="804168" respawn_time="295">
-						<spot x="1006.808" y="1006.6061" z="1531.4342" h="15" />
+						<spot x="1006.808" y="1006.6061" z="1530.0427" h="15" />
 					</spawn>
 					<!-- Atanatos Combat Crafting Merchant -->
 					<spawn npc_id="804163" respawn_time="295">
-						<spot x="1045.1748" y="1037.3763" z="1531.4342" h="75" />
+						<spot x="1045.1748" y="1037.3763" z="1530.0427" h="75" />
 					</spawn>
 					<!-- Atanatos Conditioning Officer -->
 					<spawn npc_id="804167" respawn_time="295">
-						<spot x="1010.8833" y="1003.1198" z="1531.4342" h="15" />
+						<spot x="1010.8833" y="1003.1198" z="1530.0427" h="15" />
 					</spawn>
 					<!-- Atanatos Consumables Distributor -->
 					<spawn npc_id="804158" respawn_time="295">
-						<spot x="1002.387" y="1037.0469" z="1531.4342" h="110" />
+						<spot x="1002.387" y="1037.0469" z="1530.0422" h="110" />
 					</spawn>
 					<!-- Atanatos Field Crafting Merchant -->
 					<spawn npc_id="804162" respawn_time="295">
-						<spot x="1037.1108" y="1044.2911" z="1531.4342" h="75" />
+						<spot x="1037.1108" y="1044.2911" z="1530.0427" h="75" />
 					</spawn>
 					<!-- Atanatos General Goods Merchant -->
 					<spawn npc_id="804165" respawn_time="295">
-						<spot x="1040.5275" y="1007.3849" z="1531.4342" h="42" />
+						<spot x="1040.5275" y="1007.3849" z="1530.0435" h="42" />
 					</spawn>
 					<!-- Atanatos Relics Supervisor -->
 					<spawn npc_id="804160" respawn_time="295">
-						<spot x="1017.621" y="1047.897" z="1531.4342" h="90" />
+						<spot x="1017.621" y="1047.897" z="1530.0427" h="90" />
 					</spawn>
 					<!-- Atanatos Soul Healer -->
 					<spawn npc_id="804478" respawn_time="295">
-						<spot x="1010.5079" y="1044.7275" z="1531.4342" h="110" />
+						<spot x="1010.5079" y="1044.7275" z="1530.043" h="110" />
 					</spawn>
 					<!-- Atanatos Stigma Master -->
 					<spawn npc_id="804166" respawn_time="295">
@@ -58,7 +58,7 @@
 					</spawn>
 					<!-- Atanatos Warehouse Manager -->
 					<spawn npc_id="804169" respawn_time="295">
-						<spot x="1003.2158" y="1010.6955" z="1531.4342" h="15"/>
+						<spot x="1003.2158" y="1010.6955" z="1530.043" h="15"/>
 					</spawn>
 					<!--- Chamber Gateway -->
 					<spawn npc_id="880114" respawn_time="295">

@@ -11,4 +11,215 @@
 			<gd_item id="188052579" /><!-- Dragon's Blood Mark Box -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Consumable Chest" chance="100" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053707" /><!-- Glimmering Treasure Chest of Dragon Lord Tiamat -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor" chance="100">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="112101644" /><!-- Glimmering Dragon Lord's Pauldrons -->
+			<gd_item id="112101645" /><!-- Glowing Dragon Lord's Pauldrons -->
+			<gd_item id="112301750" /><!-- Glimmering Dragon Lord's Shoulderguards -->
+			<gd_item id="112301751" /><!-- Glowing Dragon Lord's Shoulderguards -->
+			<gd_item id="112501701" /><!-- Glimmering Dragon Lord's Spaulders -->
+			<gd_item id="112501702" /><!-- Glowing Dragon Lord's Spaulders -->
+			<gd_item id="112501703" /><!-- Tempered Dragon Lord's Spaulders -->
+			<gd_item id="112601612" /><!-- Glimmering Dragon Lord's Shoulderplates -->
+			<gd_item id="112601613" /><!-- Glowing Dragon Lord's Shoulderplates -->
+			<gd_item id="113101706" /><!-- Glimmering Dragon Lord's Leggings -->
+			<gd_item id="113101707" /><!-- Glowing Dragon Lord's Leggings -->
+			<gd_item id="113301842" /><!-- Glimmering Dragon Lord's Legguards -->
+			<gd_item id="113301843" /><!-- Glowing Dragon Lord's Legguards -->
+			<gd_item id="113501780" /><!-- Glimmering Dragon Lord's Chausses -->
+			<gd_item id="113501781" /><!-- Glowing Dragon Lord's Chausses -->
+			<gd_item id="113501782" /><!-- Tempered Dragon Lord's Chausses -->
+			<gd_item id="113601613" /><!-- Glimmering Dragon Lord's Greaves -->
+			<gd_item id="113601614" /><!-- Glowing Dragon Lord's Greaves -->
+			<gd_item id="114101740" /><!-- Glimmering Dragon Lord's Shoes -->
+			<gd_item id="114101741" /><!-- Glowing Dragon Lord's Shoes -->
+			<gd_item id="114301879" /><!-- Glimmering Dragon Lord's Boots -->
+			<gd_item id="114301880" /><!-- Glowing Dragon Lord's Boots -->
+			<gd_item id="114501790" /><!-- Glimmering Dragon Lord's Brogans -->
+			<gd_item id="114501791" /><!-- Glowing Dragon Lord's Brogans -->
+			<gd_item id="114501792" /><!-- Tempered Dragon Lord's Brogans -->
+			<gd_item id="114601620" /><!-- Glimmering Dragon Lord's Sabatons -->
+			<gd_item id="114601621" /><!-- Glowing Dragon Lord's Sabatons -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor" chance="50">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110101880" /><!-- Glimmering Dragon Lord's Jacket -->
+			<gd_item id="110101881" /><!-- Glowing Dragon Lord's Jacket -->
+			<gd_item id="110301873" /><!-- Glimmering Dragon Lord's Jerkin -->
+			<gd_item id="110301874" /><!-- Glowing Dragon Lord's Jerkin -->
+			<gd_item id="110551203" /><!-- Glimmering Dragon Lord's Hauberk -->
+			<gd_item id="110551204" /><!-- Glowing Dragon Lord's Hauberk -->
+			<gd_item id="110551205" /><!-- Tempered Dragon Lord's Hauberk -->
+			<gd_item id="110601667" /><!-- Glimmering Dragon Lord's Breastplate -->
+			<gd_item id="110601668" /><!-- Glowing Dragon Lord's Breastplate -->
+			<gd_item id="111101695" /><!-- Glimmering Dragon Lord's Gloves -->
+			<gd_item id="111101696" /><!-- Glowing Dragon Lord's Gloves -->
+			<gd_item id="111301811" /><!-- Glimmering Dragon Lord's Vambraces -->
+			<gd_item id="111301812" /><!-- Glowing Dragon Lord's Vambraces -->
+			<gd_item id="111501762" /><!-- Glimmering Dragon Lord's Handguards -->
+			<gd_item id="111501763" /><!-- Glowing Dragon Lord's Handguards -->
+			<gd_item id="111501764" /><!-- Tempered Dragon Lord's Handguards -->
+			<gd_item id="111601630" /><!-- Glimmering Dragon Lord's Gauntlets -->
+			<gd_item id="111601631" /><!-- Glowing Dragon Lord's Gauntlets -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon" chance="15">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="100001797" /><!-- Glimmering Dragon Lord's Wrath -->
+			<gd_item id="100101389" /><!-- Glimmering Dragon Lord's Delight -->
+			<gd_item id="100201562" /><!-- Glimmering Dragon Lord's Murderous Intent -->
+			<gd_item id="100501355" /><!-- Glimmering Dragon Lord's Arrogance -->
+			<gd_item id="100601472" /><!-- Glimmering Dragon Lord's Distrust -->
+			<gd_item id="100901424" /><!-- Glimmering Dragon Lord's Hatred -->
+			<gd_item id="101301313" /><!-- Glimmering Dragon Lord's Greed -->
+			<gd_item id="101501404" /><!-- Glimmering Dragon Lord's Pride -->
+			<gd_item id="101701408" /><!-- Glimmering Dragon Lord's Jealousy -->
+			<gd_item id="101801266" /><!-- Glimmering Dragon Lord's Fighting Spirit -->
+			<gd_item id="101901173" /><!-- Glimmering Dragon Lord's Courage -->
+			<gd_item id="102001292" /><!-- Glimmering Dragon Lord's Shudder -->
+			<gd_item id="102101109" /><!-- Glimmering Dragon Lord's Craving -->
+			<gd_item id="115001833" /><!-- Glimmering Dragon Lord's Sigh -->
+			<gd_item id="115001834" /><!-- Glimmering Dragon Lord's Agony -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Helmet" chance="20">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125004294" /><!-- Glimmering Dragon Lord's Helm -->
+			<gd_item id="125004295" /><!-- Glimmering Dragon Lord's Chain Helm -->
+			<gd_item id="125004296" /><!-- Glowing Dragon Lord's Magic Chain Helm -->
+			<gd_item id="125004297" /><!-- Glimmering Dragon Lord's Hat -->
+			<gd_item id="125004298" /><!-- Glowing Dragon Lord's Magic Hat -->
+			<gd_item id="125004299" /><!-- Glimmering Dragon Lord's Bandana -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Wings" chance="10">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="187000156" /><!-- Tiamat's Glimmering Wings -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Prototype" chance="25">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="169405391" /><!-- Upgraded Distorted Sword of the Fierce Battle Prototype -->
+			<gd_item id="169405392" /><!-- Upgraded Distorted Mace of the Fierce Battle Prototype -->
+			<gd_item id="169405393" /><!-- Upgraded Distorted Dagger of the Fierce Battle Prototype -->
+			<gd_item id="169405394" /><!-- Upgraded Distorted Greatsword of the Fierce Battle Prototype -->
+			<gd_item id="169405395" /><!-- Upgraded Distorted Polearm of the Fierce Battle Prototype -->
+			<gd_item id="169405396" /><!-- Upgraded Distorted Staff of the Fierce Battle Prototype -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Conqueror's Mark" chance="100" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000238" min_count="60" max_count="90" /><!-- Conqueror's Mark -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Amplification Stone (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="166500002" /><!-- Amplification Stone -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Tempering Solution Chest (Shared)" chance="10" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053083" /><!-- Tempering Solution Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Empyrean Plume Chest (Shared)" chance="5" level_based_chance_reduction="true" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188053295" /><!-- Empyrean Plume Chest -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Courier Pass" chance="5">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188950019" /><!-- Special Courier Pass (Mythic/Lv. 61-65) -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Chest Drop" chance="100" member_limit="12">
+		<gd_maps>
+			<gd_map map_id="300630000" /><!-- Anguished Dragon Lord's Refuge -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="702729" /><!-- tiamat's huge treasure crate -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000409" min_count="62" /><!-- Daeva's Respite Coin -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

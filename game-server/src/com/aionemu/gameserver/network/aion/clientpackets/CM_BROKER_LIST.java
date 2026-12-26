@@ -1,11 +1,8 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.DialogAction;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.BrokerService;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 
@@ -18,10 +15,6 @@ public class CM_BROKER_LIST extends AionClientPacket {
 	private byte sortType;
 	private int page;
 	private int listMask;
-
-	public CM_BROKER_LIST(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

@@ -25,7 +25,7 @@ public class PlayerGroupInvite extends RequestResponseHandler<Player> {
 			if (group != null) {
 				PlayerGroupService.addPlayer(group, invited);
 			} else {
-				PlayerGroupService.createGroup(inviter, invited, TeamType.GROUP, 0);
+				PlayerGroupService.createGroup(inviter, invited, TeamType.GROUP);
 			}
 		}
 	}

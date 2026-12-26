@@ -1,9 +1,9 @@
 package com.aionemu.gameserver.services.transfers;
 
-import java.nio.ByteBuffer;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import org.slf4j.Logger;
 
@@ -44,17 +44,19 @@ import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldPosition;
 
+import io.netty.buffer.ByteBuf;
+
 /**
  * @author KID
  */
 public class CMT_CHARACTER_INFORMATION extends BaseClientPacket<AionConnection> {
 
-	protected CMT_CHARACTER_INFORMATION(ByteBuffer byteBuffer) {
-		super(byteBuffer, 0);
+	static {
+		register(0, CMT_CHARACTER_INFORMATION.class, Set.of());
 	}
 
-	@Override
-	public void run() {
+	protected CMT_CHARACTER_INFORMATION(ByteBuf byteBuffer) {
+		buf = byteBuffer;
 	}
 
 	@Override

@@ -36,10 +36,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 		return worldMapTemplate.getName();
 	}
 
-	public int getWaterLevel() {
-		return worldMapTemplate.getWaterLevel();
-	}
-
 	public WorldType getWorldType() {
 		return worldMapTemplate.getWorldType();
 	}
@@ -61,11 +57,7 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 	}
 
 	public int getInstanceCount() {
-		int twinCount = worldMapTemplate.getTwinCount();
-		if (twinCount == 0)
-			twinCount = 1;
-		twinCount += worldMapTemplate.getBeginnerTwinCount();
-		return twinCount;
+		return Math.max(1, worldMapTemplate.getTwinCount());
 	}
 
 	/**
@@ -88,8 +80,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 
 	/**
 	 * Remove WorldMapInstance by instanceId.
-	 * 
-	 * @param instanceId
 	 */
 	public void removeWorldMapInstance(int instanceId) {
 		// instanceId is a count, some code still uses 0 for the default instance
@@ -100,9 +90,6 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 
 	/**
 	 * Add instance to map
-	 * 
-	 * @param instanceId
-	 * @param instance
 	 */
 	public void addInstance(int instanceId, WorldMapInstance instance) {
 		// instanceId is a count, some code still uses 0 for the default instance
@@ -115,17 +102,12 @@ public class WorldMap implements Iterable<WorldMapInstance> {
 		return worldMapTemplate;
 	}
 
-	/**
-	 * @return the nextInstanceId
-	 */
 	public int getNextInstanceId() {
 		return nextInstanceId.incrementAndGet();
 	}
 
 	/**
 	 * Whether this world map is instance type
-	 * 
-	 * @return
 	 */
 	public boolean isInstanceType() {
 		return worldMapTemplate.isInstance();

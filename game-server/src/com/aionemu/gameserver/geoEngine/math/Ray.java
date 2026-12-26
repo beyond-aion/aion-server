@@ -36,7 +36,6 @@ import com.aionemu.gameserver.geoEngine.bounding.BoundingVolume;
 import com.aionemu.gameserver.geoEngine.collision.Collidable;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.collision.UnsupportedCollisionException;
-import com.aionemu.gameserver.geoEngine.utils.TempVars;
 
 /**
  * <code>Ray</code> defines a line segment which has an origin and a direction. That is, a point and an infinite ray is
@@ -46,6 +45,8 @@ import com.aionemu.gameserver.geoEngine.utils.TempVars;
  * @author Joshua Slack
  */
 public final class Ray implements Cloneable, Collidable {
+
+	private static final float FLT_EPSILON = Math.ulp(1f);
 
 	/** The ray's begining point. */
 	public Vector3f origin;
@@ -107,73 +108,9 @@ public final class Ray implements Cloneable, Collidable {
 	 *          storage vector - if null, no intersection is calc'd
 	 * @param doPlanar
 	 *          true if we are calcing planar results.
-	 * @param quad
 	 * @return true if ray intersects triangle
 	 */
 	private boolean intersects(Vector3f v0, Vector3f v1, Vector3f v2, Vector3f store, boolean doPlanar, boolean quad) {
-		TempVars vars = TempVars.get();
-		Vector3f tempVa = vars.vect1, tempVb = vars.vect2, tempVc = vars.vect3, tempVd = vars.vect4;
-
-		Vector3f diff = origin.subtract(v0, tempVa);
-		Vector3f edge1 = v1.subtract(v0, tempVb);
-		Vector3f edge2 = v2.subtract(v0, tempVc);
-		Vector3f norm = edge1.cross(edge2, tempVd);
-
-		float dirDotNorm = direction.dot(norm);
-		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
-			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
-			sign = -1f;
-			dirDotNorm = -dirDotNorm;
-		} else {
-			// ray and triangle/quad are parallel
-			vars.release();
-			return false;
-		}
-
-		float dirDotDiffxEdge2 = sign * direction.dot(diff.cross(edge2, edge2));
-		if (dirDotDiffxEdge2 >= 0.0f) {
-			float dirDotEdge1xDiff = sign * direction.dot(edge1.crossLocal(diff));
-
-			if (dirDotEdge1xDiff >= 0.0f) {
-				if (!quad ? dirDotDiffxEdge2 + dirDotEdge1xDiff <= dirDotNorm : dirDotEdge1xDiff <= dirDotNorm) {
-					float diffDotNorm = -sign * diff.dot(norm);
-					if (diffDotNorm >= 0.0f) {
-						// this method always returns
-						vars.release();
-
-						// ray intersects triangle
-						// if storage vector is null, just return true,
-						if (store == null)
-							return true;
-
-						// else fill in.
-						float inv = 1f / dirDotNorm;
-						float t = diffDotNorm * inv;
-						if (!doPlanar) {
-							store.set(origin).addLocal(direction.x * t, direction.y * t, direction.z * t);
-						} else {
-							// these weights can be used to determine
-							// interpolated values, such as texture coord.
-							// eg. texcoord s,t at intersection point:
-							// s = w0*s0 + w1*s1 + w2*s2;
-							// t = w0*t0 + w1*t1 + w2*t2;
-							float w1 = dirDotDiffxEdge2 * inv;
-							float w2 = dirDotEdge1xDiff * inv;
-							// float w0 = 1.0f - w1 - w2;
-							store.set(t, w1, w2);
-						}
-						return true;
-					}
-				}
-			}
-		}
-		vars.release();
-		return false;
-	}
-
-	public float intersects(Vector3f v0, Vector3f v1, Vector3f v2) {
 		float edge1X = v1.x - v0.x;
 		float edge1Y = v1.y - v0.y;
 		float edge1Z = v1.z - v0.z;
@@ -182,20 +119,82 @@ public final class Ray implements Cloneable, Collidable {
 		float edge2Y = v2.y - v0.y;
 		float edge2Z = v2.z - v0.z;
 
+		float normX = edge1Y * edge2Z - edge1Z * edge2Y;
+		float normY = edge1Z * edge2X - edge1X * edge2Z;
+		float normZ = edge1X * edge2Y - edge1Y * edge2X;
+
+		float dirDotNorm = direction.x * normX + direction.y * normY + direction.z * normZ;
+		float sign;
+		if (dirDotNorm > FLT_EPSILON) {
+			sign = 1f;
+		} else if (dirDotNorm < -FLT_EPSILON) {
+			sign = -1f;
+			dirDotNorm = -dirDotNorm;
+		} else {
+			return false;
+		}
+
+		float diffX = origin.x - v0.x;
+		float diffY = origin.y - v0.y;
+		float diffZ = origin.z - v0.z;
+
+		float diffEdge2X = diffY * edge2Z - diffZ * edge2Y;
+		float diffEdge2Y = diffZ * edge2X - diffX * edge2Z;
+		float diffEdge2Z = diffX * edge2Y - diffY * edge2X;
+
+		float dirDotDiffxEdge2 = sign * (direction.x * diffEdge2X + direction.y * diffEdge2Y + direction.z * diffEdge2Z);
+		if (dirDotDiffxEdge2 >= 0.0f) {
+			float edge1DiffX = edge1Y * diffZ - edge1Z * diffY;
+			float edge1DiffY = edge1Z * diffX - edge1X * diffZ;
+			float edge1DiffZ = edge1X * diffY - edge1Y * diffX;
+
+			float dirDotEdge1xDiff = sign * (direction.x * edge1DiffX + direction.y * edge1DiffY + direction.z * edge1DiffZ);
+			if (dirDotEdge1xDiff >= 0.0f) {
+				if (!quad ? dirDotDiffxEdge2 + dirDotEdge1xDiff <= dirDotNorm : dirDotEdge1xDiff <= dirDotNorm) {
+					float diffDotNorm = -sign * (diffX * normX + diffY * normY + diffZ * normZ);
+					if (diffDotNorm >= 0.0f) {
+						if (store == null)
+							return true;
+						float inv = 1f / dirDotNorm;
+						float t = diffDotNorm * inv;
+						if (!doPlanar) {
+							store.set(origin).addLocal(direction.x * t, direction.y * t, direction.z * t);
+						} else {
+							float w1 = dirDotDiffxEdge2 * inv;
+							float w2 = dirDotEdge1xDiff * inv;
+							store.set(t, w1, w2);
+						}
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	public float intersects(Vector3f v0, Vector3f v1, Vector3f v2) {
+		return intersects(v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z);
+	}
+
+	public float intersects(float v0x, float v0y, float v0z, float v1x, float v1y, float v1z, float v2x, float v2y, float v2z) {
+		float edge1X = v1x - v0x;
+		float edge1Y = v1y - v0y;
+		float edge1Z = v1z - v0z;
+
+		float edge2X = v2x - v0x;
+		float edge2Y = v2y - v0y;
+		float edge2Z = v2z - v0z;
+
 		float normX = ((edge1Y * edge2Z) - (edge1Z * edge2Y));
 		float normY = ((edge1Z * edge2X) - (edge1X * edge2Z));
 		float normZ = ((edge1X * edge2Y) - (edge1Y * edge2X));
 
 		float dirDotNorm = direction.x * normX + direction.y * normY + direction.z * normZ;
 
-		float diffX = origin.x - v0.x;
-		float diffY = origin.y - v0.y;
-		float diffZ = origin.z - v0.z;
-
 		float sign;
-		if (dirDotNorm > FastMath.FLT_EPSILON) {
+		if (dirDotNorm > FLT_EPSILON) {
 			sign = 1;
-		} else if (dirDotNorm < -FastMath.FLT_EPSILON) {
+		} else if (dirDotNorm < -FLT_EPSILON) {
 			sign = -1f;
 			dirDotNorm = -dirDotNorm;
 		} else {
@@ -203,6 +202,9 @@ public final class Ray implements Cloneable, Collidable {
 			return Float.POSITIVE_INFINITY;
 		}
 
+		float diffX = origin.x - v0x;
+		float diffY = origin.y - v0y;
+		float diffZ = origin.z - v0z;
 		float diffEdge2X = ((diffY * edge2Z) - (diffZ * edge2Y));
 		float diffEdge2Y = ((diffZ * edge2X) - (diffX * edge2Z));
 		float diffEdge2Z = ((diffX * edge2Y) - (diffY * edge2X));
@@ -221,10 +223,8 @@ public final class Ray implements Cloneable, Collidable {
 					float diffDotNorm = -sign * (diffX * normX + diffY * normY + diffZ * normZ);
 					if (diffDotNorm >= 0.0f) {
 						// ray intersects triangle
-						// fill in.
 						float inv = 1f / dirDotNorm;
-						float t = diffDotNorm * inv;
-						return t;
+						return diffDotNorm * inv;
 					}
 				}
 			}
@@ -266,21 +266,16 @@ public final class Ray implements Cloneable, Collidable {
 	}
 
 	public float distanceSquared(Vector3f point) {
-		TempVars vars = TempVars.get();
-		Vector3f tempVa = vars.vect1, tempVb = vars.vect2;
-
-		point.subtract(origin, tempVa);
-		float rayParam = direction.dot(tempVa);
+		float vx = point.x - origin.x;
+		float vy = point.y - origin.y;
+		float vz = point.z - origin.z;
+		float rayParam = direction.x * vx + direction.y * vy + direction.z * vz;
 		if (rayParam > 0) {
-			origin.add(direction.mult(rayParam, tempVb), tempVb);
-		} else {
-			tempVb.set(origin);
+			vx -= direction.x * rayParam;
+			vy -= direction.y * rayParam;
+			vz -= direction.z * rayParam;
 		}
-
-		tempVb.subtract(point, tempVa);
-		float len = tempVa.lengthSquared();
-		vars.release();
-		return len;
+		return vx * vx + vy * vy + vz * vz;
 	}
 
 	/**
@@ -306,8 +301,6 @@ public final class Ray implements Cloneable, Collidable {
 	 * <code>getLimit</code> returns the limit or the ray, aka the length. If the limit is not infinity, then this ray is
 	 * a line with length <code>
 	 * limit</code>.
-	 * 
-	 * @return
 	 */
 	public float getLimit() {
 		return limit;

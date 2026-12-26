@@ -33,105 +33,125 @@
 package com.aionemu.gameserver.geoEngine.collision;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 
 public class CollisionResults implements Iterable<CollisionResult> {
 
-	private static final double SLOPING_SURFACE_ANGLE_RAD = Math.toRadians(45); // players can't walk or stand on surfaces with >= 45° elevation angle
-	private final ArrayList<CollisionResult> results = new ArrayList<>();
+	private ArrayList<CollisionResult> results;
+	private CollisionResult closest;
 	private boolean sorted = true;
 	private final byte intentions;
 	private final int instanceId;
 	private final boolean onlyFirst;
+	private final boolean closestOnly;
 	private final IgnoreProperties ignoreProperties;
 	private boolean invalidateSlopingSurface;
+	private boolean collectSurfaceNormals;
 
 	public CollisionResults(byte intentions, int instanceId, IgnoreProperties ignoreProperties) {
-		this(intentions, instanceId, false, ignoreProperties);
+		this(intentions, instanceId, false, false, ignoreProperties);
 	}
 
 	public CollisionResults(byte intentions, int instanceId) {
-		this(intentions, instanceId, false, null);
+		this(intentions, instanceId, false, false, null);
 	}
 
 	public CollisionResults(byte intentions, int instanceId, boolean searchFirst) {
-		this(intentions, instanceId, searchFirst, null);
+		this(intentions, instanceId, searchFirst, false, null);
 	}
 
 	public CollisionResults(byte intentions, int instanceId, boolean searchFirst, IgnoreProperties ignoreProperties) {
+		this(intentions, instanceId, searchFirst, false, ignoreProperties);
+	}
+
+	private CollisionResults(byte intentions, int instanceId, boolean searchFirst, boolean closestOnly, IgnoreProperties ignoreProperties) {
 		this.intentions = intentions;
 		this.instanceId = instanceId;
 		this.onlyFirst = searchFirst;
+		this.closestOnly = closestOnly;
 		this.ignoreProperties = ignoreProperties;
 	}
 
+	public static CollisionResults closest(byte intentions, int instanceId) {
+		return closest(intentions, instanceId, null);
+	}
+
+	public static CollisionResults closest(byte intentions, int instanceId, IgnoreProperties ignoreProperties) {
+		return new CollisionResults(intentions, instanceId, false, true, ignoreProperties);
+	}
+
 	public void clear() {
-		results.clear();
+		closest = null;
+		if (results != null)
+			results.clear();
+		sorted = true;
+	}
+
+	private void sortIfNeeded() {
+		if (!sorted) {
+			results.sort(null);
+			sorted = true;
+		}
 	}
 
 	@Override
 	public Iterator<CollisionResult> iterator() {
-		if (!sorted) {
-			results.sort(null);
-			sorted = true;
-		}
-
+		if (closestOnly || onlyFirst)
+			return closest == null ? Collections.emptyIterator() : Collections.singleton(closest).iterator();
+		if (results == null || results.isEmpty())
+			return Collections.emptyIterator();
+		sortIfNeeded();
 		return results.iterator();
 	}
 
 	public void addCollision(CollisionResult result) {
-		if (Float.isNaN(result.getDistance())) {
+		if (Float.isNaN(result.getDistance()))
+			return;
+		if (closestOnly || onlyFirst) {
+			if (closest == null || (closestOnly && result.getDistance() < closest.getDistance()))
+				closest = result;
 			return;
 		}
+		if (results == null)
+			results = new ArrayList<>();
 		results.add(result);
-		if (!onlyFirst)
-			sorted = false;
+		sorted = false;
 	}
 
 	public int size() {
-		return results.size();
+		if (closestOnly || onlyFirst)
+			return closest == null ? 0 : 1;
+		return results == null ? 0 : results.size();
 	}
 
 	public CollisionResult getClosestCollision() {
-		if (size() == 0)
+		if (closestOnly || onlyFirst)
+			return closest;
+		if (results == null || results.isEmpty())
 			return null;
-
-		if (!sorted) {
-			results.sort(null);
-			sorted = true;
-		}
-
+		sortIfNeeded();
 		return results.get(0);
 	}
 
 	public CollisionResult getFarthestCollision() {
-		if (size() == 0)
+		if (closestOnly || onlyFirst)
+			return closest;
+		if (results == null || results.isEmpty())
 			return null;
-
-		if (!sorted) {
-			results.sort(null);
-			sorted = true;
-		}
-
-		return results.get(size() - 1);
+		sortIfNeeded();
+		return results.get(results.size() - 1);
 	}
 
 	public CollisionResult getCollision(int index) {
-		if (!sorted) {
-			results.sort(null);
-			sorted = true;
+		if (closestOnly || onlyFirst) {
+			if (index == 0 && closest != null)
+				return closest;
+			throw new IndexOutOfBoundsException(index);
 		}
-
-		return results.get(index);
-	}
-
-	/**
-	 * Internal use only.
-	 * 
-	 * @param index
-	 * @return
-	 */
-	public CollisionResult getCollisionDirect(int index) {
+		if (results == null)
+			throw new IndexOutOfBoundsException(index);
+		sortIfNeeded();
 		return results.get(index);
 	}
 
@@ -139,12 +159,15 @@ public class CollisionResults implements Iterable<CollisionResult> {
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
 		sb.append("CollisionResults[");
-		for (CollisionResult result : results) {
-			sb.append(result).append(", ");
+		if (closestOnly || onlyFirst) {
+			if (closest != null)
+				sb.append(closest);
+		} else if (results != null) {
+			for (CollisionResult result : results)
+				sb.append(result).append(", ");
+			if (!results.isEmpty())
+				sb.setLength(sb.length() - 2);
 		}
-		if (results.size() > 0)
-			sb.setLength(sb.length() - 2);
-
 		sb.append("]");
 		return sb.toString();
 	}
@@ -157,8 +180,12 @@ public class CollisionResults implements Iterable<CollisionResult> {
 	}
 
 	/**
-	 * @return the intention
+	 * @return True if only the closest collision needs to be kept and ray limits may be tightened as hits are found.
 	 */
+	public boolean isClosestOnly() {
+		return closestOnly;
+	}
+
 	public byte getIntentions() {
 		return intentions;
 	}
@@ -175,11 +202,18 @@ public class CollisionResults implements Iterable<CollisionResult> {
 		return invalidateSlopingSurface;
 	}
 
-	public double getSlopingSurfaceAngleRad() {
-		return SLOPING_SURFACE_ANGLE_RAD;
-	}
-
 	public void setInvalidateSlopingSurface(boolean invalidateSlopingSurface) {
 		this.invalidateSlopingSurface = invalidateSlopingSurface;
+	}
+
+	/**
+	 * @return True if each collision should carry the normal of the surface that was hit, which costs a few allocations per hit.
+	 */
+	public boolean shouldCollectSurfaceNormals() {
+		return collectSurfaceNormals;
+	}
+
+	public void setCollectSurfaceNormals(boolean collectSurfaceNormals) {
+		this.collectSurfaceNormals = collectSurfaceNormals;
 	}
 }

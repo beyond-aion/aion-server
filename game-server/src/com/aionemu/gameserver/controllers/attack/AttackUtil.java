@@ -40,7 +40,6 @@ public class AttackUtil {
 	 * 4. amplify damage by hit count<br>
 	 * @param attacker Creature attacking
 	 * @param attacked Creature being attacked
-	 * @param calculationTypes
 	 * @return {@code List<AttackResult>} containing the results for each hand
 	 */
 	public static List<AttackResult> calculatePhysAttackResult(Creature attacker, Creature attacked, Set<CalculationType> calculationTypes) {
@@ -393,6 +392,7 @@ public class AttackUtil {
 			effected.getObserveController().checkShieldStatus(Collections.singletonList(attackResult), effect, effect.getEffector());
 			effect.setReflectedDamage(attackResult.getReflectedDamage());
 			effect.setReflectedSkillId(attackResult.getReflectedSkillId());
+			attackResult.getShieldDamages().forEach(effect::addShieldDamage);
 			effect.setMpAbsorbed(attackResult.getMpAbsorbed());
 			effect.setMpShieldSkillId(attackResult.getMpShieldSkillId());
 			effect.setProtectedDamage(attackResult.getProtectedDamage());
@@ -413,7 +413,6 @@ public class AttackUtil {
 	 * 4. amplify damage by hit count<br>
 	 * @param attacker Creature attacking
 	 * @param attacked Creature being attacked
-	 * @param calculationTypes
 	 * @return {@code List<AttackResult>} containing the results for each hand
 	 */
 	public static List<AttackResult> calculateMagAttackResult(Creature attacker, Creature attacked, SkillElement element, Set<CalculationType> calculationTypes) {

@@ -281,8 +281,6 @@ public class SM_QUESTION_WINDOW extends AionServerPacket {
 	private final Object[] params;
 
 	/**
-	 * Creates a new <tt>SM_QUESTION_WINDOW</tt> packet
-	 * 
 	 * @param code
 	 *          - code The string code to display, found in client_strings.xml
 	 * @param senderObjId

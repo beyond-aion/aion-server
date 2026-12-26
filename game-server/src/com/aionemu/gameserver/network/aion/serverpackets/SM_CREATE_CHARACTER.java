@@ -40,19 +40,16 @@ public class SM_CREATE_CHARACTER extends AbstractPlayerInfoPacket {
 	/**
 	 * Newly created player.
 	 */
-	private final PlayerAccountData playerAccData;
+	private final CharacterInfo character;
 
 	/**
-	 * Constructs new <tt>SM_CREATE_CHARACTER</tt> packet
-	 * 
 	 * @param accPlData
 	 *          playerAccountData of player that was created
 	 * @param responseCode
 	 *          response code (invalid nickname, nickname is already taken, ok)
 	 */
-
 	public SM_CREATE_CHARACTER(PlayerAccountData accPlData, int responseCode) {
-		this.playerAccData = accPlData;
+		this.character = accPlData == null ? null : CharacterInfo.load(accPlData);
 		this.responseCode = responseCode;
 	}
 
@@ -63,6 +60,6 @@ public class SM_CREATE_CHARACTER extends AbstractPlayerInfoPacket {
 		if (responseCode != RESPONSE_OK)
 			return;
 
-		writePlayerInfo(playerAccData, con);
+		writePlayerInfo(character, con);
 	}
 }

@@ -83,8 +83,8 @@ public class _11117MedicationforSetzkiki extends AbstractQuestHandler {
 					return false;
 				case SETPRO2:
 					if (var == 1) {
-						if (!giveQuestItem(env, 182206793, 1))
-							qs.setQuestVarById(0, var + 1);
+						giveQuestItem(env, 182206793, 1);
+						qs.setQuestVarById(0, var + 1);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

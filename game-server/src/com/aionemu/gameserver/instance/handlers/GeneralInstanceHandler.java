@@ -279,6 +279,16 @@ public class GeneralInstanceHandler implements InstanceHandler {
 		return instance.getTemplate().isInstance() && getClass() != GeneralInstanceHandler.class || instance.getTemplate().getWorldType() == WorldType.PANESTERRA;
 	}
 
+	@Override
+	public boolean showResurrectionOptionsAfterForcedDeath() {
+		return false;
+	}
+
+	@Override
+	public int getResurrectionPointWaitMillis() {
+		return 10000;
+	}
+
 	protected boolean isRestrictedToInstance(Item item) {
 		return item.getItemTemplate().isItemRestrictedToWorld(instance.getMapId());
 	}

@@ -41,4 +41,245 @@
 			<gd_item id="185000065" /><!-- Kysis Gold Room Key -->
 		</gd_items>
 	</gd_rule>
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Ancient Icon" chance="62.5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700541" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" chance="30" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" chance="15" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="10" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" chance="7.5" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="37.5" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700541" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" chance="15" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" chance="10" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="7.5" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" chance="5" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="25" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700541" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="10" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="7.5" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="5" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="2.5" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700541" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" chance="5" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" chance="3" /><!-- Ancient Crown -->
+			<gd_item id="186000052" chance="2" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000051" chance="1" /><!-- Major Ancient Crown -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Medal" chance="80">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000030" chance="30" /><!-- Gold Medal -->
+			<gd_item id="186000031" chance="50" /><!-- Silver Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessory (Unique)" chance="10">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="121000834" /><!-- Kysis Diamond Necklace -->
+			<gd_item id="121000835" /><!-- Kysis Sapphire Necklace -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="10" restriction_race="ELYOS" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000886" /><!-- Elite Guardian Tribunus' Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="10" restriction_race="ASMODIANS" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000889" /><!-- Elite Archon Tribunus' Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon Box (Unique)" chance="10" restriction_race="ELYOS" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052430" /><!-- Guardian Tribunus' Weapon Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon Box (Unique)" chance="10" restriction_race="ASMODIANS" level_based_chance_reduction="true" member_limit="6">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="188052431" /><!-- Archon Tribunus' Weapon Box -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="10" restriction_race="ELYOS" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110100986" /><!-- Elite Guardian Tribunus' Tunic -->
+			<gd_item id="110300935" /><!-- Elite Guardian Tribunus' Jerkin -->
+			<gd_item id="110500903" /><!-- Elite Guardian Tribunus' Hauberk -->
+			<gd_item id="110600883" /><!-- Elite Guardian Tribunus' Breastplate -->
+			<gd_item id="111100881" /><!-- Elite Guardian Tribunus' Gloves -->
+			<gd_item id="111300886" /><!-- Elite Guardian Tribunus' Vambrace -->
+			<gd_item id="111500872" /><!-- Elite Guardian Tribunus' Handguards -->
+			<gd_item id="111600864" /><!-- Elite Guardian Tribunus' Gauntlets -->
+			<gd_item id="112100838" /><!-- Elite Guardian Tribunus' Pauldrons -->
+			<gd_item id="112300836" /><!-- Elite Guardian Tribunus' Shoulderguards -->
+			<gd_item id="112500823" /><!-- Elite Guardian Tribunus' Spaulders -->
+			<gd_item id="112600838" /><!-- Elite Guardian Tribunus' Shoulderplates -->
+			<gd_item id="113100894" /><!-- Elite Guardian Tribunus' Leggings -->
+			<gd_item id="113300907" /><!-- Elite Guardian Tribunus' Breeches -->
+			<gd_item id="113500877" /><!-- Elite Guardian Tribunus' Chausses -->
+			<gd_item id="113600848" /><!-- Elite Guardian Tribunus' Greaves -->
+			<gd_item id="114100920" /><!-- Elite Guardian Tribunus' Shoes -->
+			<gd_item id="114300941" /><!-- Elite Guardian Tribunus' Boots -->
+			<gd_item id="114500884" /><!-- Elite Guardian Tribunus' Brogans -->
+			<gd_item id="114600843" /><!-- Elite Guardian Tribunus' Sabatons -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="10" restriction_race="ASMODIANS" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110100989" /><!-- Elite Archon Tribunus' Tunic -->
+			<gd_item id="110300938" /><!-- Elite Archon Tribunus' Jerkin -->
+			<gd_item id="110500906" /><!-- Elite Archon Tribunus' Hauberk -->
+			<gd_item id="110600886" /><!-- Elite Archon Tribunus' Breastplate -->
+			<gd_item id="111100884" /><!-- Elite Archon Tribunus' Gloves -->
+			<gd_item id="111300889" /><!-- Elite Archon Tribunus' Vambrace -->
+			<gd_item id="111500875" /><!-- Elite Archon Tribunus' Handguards -->
+			<gd_item id="111600867" /><!-- Elite Archon Tribunus' Gauntlets -->
+			<gd_item id="112100841" /><!-- Elite Archon Tribunus' Pauldrons -->
+			<gd_item id="112300839" /><!-- Elite Archon Tribunus' Shoulderguards -->
+			<gd_item id="112500826" /><!-- Elite Archon Tribunus' Spaulders -->
+			<gd_item id="112600841" /><!-- Elite Archon Tribunus' Shoulderplates -->
+			<gd_item id="113100897" /><!-- Elite Archon Tribunus' Leggings -->
+			<gd_item id="113300910" /><!-- Elite Archon Tribunus' Breeches -->
+			<gd_item id="113500880" /><!-- Elite Archon Tribunus' Chausses -->
+			<gd_item id="113600851" /><!-- Elite Archon Tribunus' Greaves -->
+			<gd_item id="114100923" /><!-- Elite Archon Tribunus' Shoes -->
+			<gd_item id="114300944" /><!-- Elite Archon Tribunus' Boots -->
+			<gd_item id="114500887" /><!-- Elite Archon Tribunus' Brogans -->
+			<gd_item id="114600846" /><!-- Elite Archon Tribunus' Sabatons -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="6" chance="50" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="5" chance="45" /><!-- Ancient Icon -->
+			<gd_item id="186000064" max_count="4" chance="30" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" max_count="3" chance="20" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="5" chance="45" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="4" chance="40" /><!-- Ancient Seal -->
+			<gd_item id="186000060" max_count="3" chance="25" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" max_count="2" chance="15" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="95" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" max_count="4" chance="35" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" max_count="3" chance="30" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" max_count="2" chance="20" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="10" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Crown" chance="60" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300120000" /><!-- Kysis Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700542" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000054" max_count="3" chance="25" /><!-- Lesser Ancient Crown -->
+			<gd_item id="186000053" max_count="2" chance="20" /><!-- Ancient Crown -->
+			<gd_item id="186000052" chance="10" /><!-- Greater Ancient Crown -->
+			<gd_item id="186000051" chance="5" /><!-- Major Ancient Crown -->
+		</gd_items>
+	</gd_rule>
 </global_rules>

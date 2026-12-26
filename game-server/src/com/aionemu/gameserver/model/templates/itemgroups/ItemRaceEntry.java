@@ -1,15 +1,10 @@
 package com.aionemu.gameserver.model.templates.itemgroups;
 
 import jakarta.xml.bind.Unmarshaller;
-import jakarta.xml.bind.annotation.XmlAccessType;
-import jakarta.xml.bind.annotation.XmlAccessorType;
-import jakarta.xml.bind.annotation.XmlAttribute;
-import jakarta.xml.bind.annotation.XmlSeeAlso;
-import jakarta.xml.bind.annotation.XmlType;
+import jakarta.xml.bind.annotation.*;
 
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.ItemData;
-import com.aionemu.gameserver.dataholders.StaticData;
 import com.aionemu.gameserver.dataholders.loadingutils.StaticDataListener;
 import com.aionemu.gameserver.model.Chance;
 import com.aionemu.gameserver.model.Race;
@@ -18,22 +13,6 @@ import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.rewards.IdLevelReward;
 
 /**
- * <p>
- * Java class for ItemRaceEntry complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
- * <pre>
- * &lt;complexType name="ItemRaceEntry">
- *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
- *       &lt;attribute name="id" use="required" type="{http://www.w3.org/2001/XMLSchema}int" />
- *       &lt;attribute name="race" type="{}Race" />
- *     &lt;/restriction>
- *   &lt;/complexContent>
- * &lt;/complexType>
- * </pre>
- * 
  * @author Rolandas
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -48,8 +27,7 @@ public class ItemRaceEntry implements Chance {
 	private Race race = Race.PC_ALL;
 
 	void afterUnmarshal(Unmarshaller u, Object parent) {
-		StaticData staticData = StaticDataListener.get(u);
-		ItemData itemData = staticData != null ? staticData.itemData : DataManager.ITEM_DATA;
+		ItemData itemData = StaticDataListener.getItemData(u);
 		ItemTemplate itemTemplate = itemData.getItemTemplate(id);
 		if (itemTemplate == null)
 			throw new IllegalArgumentException("BonusItemGroup item ID " + id + " is invalid");

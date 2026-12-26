@@ -36,10 +36,6 @@ public class ItemActions {
 		@XmlElement(name = "optionextend", type = OptionExtendAction.class) })
 	private List<AbstractItemAction> itemActions;
 
-	/**
-	 * Gets the value of the itemActions property. Objects of the following type(s) are allowed in the list {@link SkillLearnAction }
-	 * {@link SkillUseAction }
-	 */
 	public List<AbstractItemAction> getItemActions() {
 		return itemActions == null ? Collections.emptyList() : itemActions;
 	}

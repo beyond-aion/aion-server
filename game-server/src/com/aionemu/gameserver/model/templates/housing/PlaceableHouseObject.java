@@ -1,10 +1,6 @@
 package com.aionemu.gameserver.model.templates.housing;
 
-import jakarta.xml.bind.annotation.XmlAccessType;
-import jakarta.xml.bind.annotation.XmlAccessorType;
-import jakarta.xml.bind.annotation.XmlAttribute;
-import jakarta.xml.bind.annotation.XmlSeeAlso;
-import jakarta.xml.bind.annotation.XmlType;
+import jakarta.xml.bind.annotation.*;
 
 /**
  * @author Rolandas
@@ -27,11 +23,6 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	@XmlAttribute
 	protected PlaceArea area;
 
-	/**
-	 * Gets the value of the useDays property.
-	 * 
-	 * @return null if not restricted
-	 */
 	public int getUseDays() {
 		if (useDays == null)
 			return 0;
@@ -41,7 +32,7 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	/**
 	 * Where the object is allowed to be placed on?
 	 * <p>
-	 * <tt>TODO: check if it is needed and not handled by the client</tt>
+	 * <code>TODO: check if it is needed and not handled by the client</code>
 	 * 
 	 * @return {@link LimitType.NONE} if no restriction
 	 */
@@ -54,9 +45,7 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	/**
 	 * How the object is allowed to be placed (stacks, ground, wall) ?
 	 * <p>
-	 * <tt>TODO: check if it is needed and not handled by the client</tt>
-	 * 
-	 * @return possible object is {@link PlaceLocation }
+	 * <code>TODO: check if it is needed and not handled by the client</code>
 	 */
 	public PlaceLocation getLocation() {
 		return location;
@@ -65,9 +54,7 @@ public abstract class PlaceableHouseObject extends AbstractHouseObject {
 	/**
 	 * Environment where the object is allowed to be placed (interior, exterior)
 	 * <p>
-	 * <tt>TODO: check if it is needed and not handled by the client</tt>
-	 * 
-	 * @return possible object is {@link PlaceArea }
+	 * <code>TODO: check if it is needed and not handled by the client</code>
 	 */
 	public PlaceArea getArea() {
 		return area;

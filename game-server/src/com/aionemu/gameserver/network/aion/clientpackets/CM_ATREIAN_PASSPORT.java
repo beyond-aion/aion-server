@@ -9,7 +9,6 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.AtreianPassportService;
 
 /**
@@ -18,10 +17,6 @@ import com.aionemu.gameserver.services.AtreianPassportService;
 public class CM_ATREIAN_PASSPORT extends AionClientPacket {
 
 	private Map<Integer, Set<Integer>> passports = new HashMap<>();
-
-	public CM_ATREIAN_PASSPORT(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
 
 	@Override
 	protected void readImpl() {

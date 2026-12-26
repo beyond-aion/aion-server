@@ -22,7 +22,7 @@
 		<!-- blind klaw worker -->
 		<spawn npc_id="230869" respawn_time="295">
 			<spot x="342.5241" y="646.0547" z="570.6777" h="46"/>
-			<spot x="357.1452" y="653.1332" z="569.8317" h="6"/>
+			<spot x="357.1452" y="653.1332" z="569.6464" h="6"/>
 			<spot x="362.7639" y="622.8193" z="570.9543" h="23"/>
 			<spot x="364.4486" y="534.49664" z="566.21893" h="73"/>
 			<spot x="378.647" y="510.7898" z="566.3471" h="60"/>
@@ -299,20 +299,20 @@
 			<spot x="1263.0094" y="1329.0941" z="539.09326" random_walk="1"/>
 			<spot x="1295.0972" y="1357.3469" z="539.1701" random_walk="1"/>
 			<spot x="1298.9421" y="1351.3138" z="539.1041" random_walk="1"/>
-			<spot x="1273.78" y="1282.87" z="530.89877" walker_id="268F9D86C2A21A5AC51CC9F0654A1C00267179DF"/>
-			<spot x="1248.37" y="1141.72" z="530.89877" walker_id="41AD0D56DCFB582F897817A704F85773CC0CA7B1"/>
-			<spot x="1234.89" y="1298.82" z="530.65878" walker_id="3DA56A9BBFF421AD92AC9806F5A91FD345634A17"/>
-			<spot x="1173.54" y="1259.9" z="530.40878" walker_id="E7274CBC402B1F4529D68B8D1704A73114126912"/>
-			<spot x="1194.29" y="1281.23" z="530.89877" walker_id="B29481A0DC3352B3DDA879367F01FE878011AA92"/>
-			<spot x="1207.52" y="1012.06" z="530.89877" walker_id="86FD214E1FD5FDA745415ECB146F91DB75D3E794"/>
-			<spot x="1147.92" y="1134.85" z="530.89877" walker_id="A77A23DFBD5B218C426F76B2B4F6823C61F705B1"/>
-			<spot x="1152.2" y="1124.26" z="530.89877" walker_id="9FF404452F550E8675811FFF0FFC150BD2FEB782"/>
-			<spot x="1112.88" y="1314.07" z="530.65878" h="99" walker_id="6B2FC1F1A73F42F0B39ED54325473C4E612868F2"/>
-			<spot x="1061.9" y="1236.64" z="530.89877" walker_id="350EDBF01A0585E2680EC6E8B675EF7AD812682D"/>
-			<spot x="1079.58" y="1269.86" z="530.65878" walker_id="DA56890092046491847201B5449764CEA868A018"/>
-			<spot x="1090.26" y="1178.11" z="530.89877" walker_id="C24F3257591E5914B87B4C8273F2D3C985416FCC"/>
-			<spot x="1103.09" y="1118.69" z="530.89877" walker_id="67AA81EAF58A1E070D99F5F0BEA5E5714289FBE4"/>
-			<spot x="1100.34" y="1305.01" z="530.65878" walker_id="AA5F04C3829BBCF2A1F4F7C31F289641684D743E"/>
+			<spot x="1273.78" y="1282.87" z="530.89877" walker_id="268F9D86C2A21A5AC51CC9F0654A1C00267179DF" aerial_spawn="true"/>
+			<spot x="1248.37" y="1141.72" z="530.89877" walker_id="41AD0D56DCFB582F897817A704F85773CC0CA7B1" aerial_spawn="true"/>
+			<spot x="1234.89" y="1298.82" z="530.65878" walker_id="3DA56A9BBFF421AD92AC9806F5A91FD345634A17" aerial_spawn="true"/>
+			<spot x="1173.54" y="1259.9" z="530.40878" walker_id="E7274CBC402B1F4529D68B8D1704A73114126912" aerial_spawn="true"/>
+			<spot x="1194.29" y="1281.23" z="530.89877" walker_id="B29481A0DC3352B3DDA879367F01FE878011AA92" aerial_spawn="true"/>
+			<spot x="1207.52" y="1012.06" z="530.89877" walker_id="86FD214E1FD5FDA745415ECB146F91DB75D3E794" aerial_spawn="true"/>
+			<spot x="1147.92" y="1134.85" z="530.89877" walker_id="A77A23DFBD5B218C426F76B2B4F6823C61F705B1" aerial_spawn="true"/>
+			<spot x="1152.2" y="1124.26" z="530.89877" walker_id="9FF404452F550E8675811FFF0FFC150BD2FEB782" aerial_spawn="true"/>
+			<spot x="1112.88" y="1314.07" z="530.65878" walker_id="6B2FC1F1A73F42F0B39ED54325473C4E612868F2" aerial_spawn="true"/>
+			<spot x="1061.9" y="1236.64" z="530.89877" walker_id="350EDBF01A0585E2680EC6E8B675EF7AD812682D" aerial_spawn="true"/>
+			<spot x="1079.58" y="1269.86" z="530.65878" walker_id="DA56890092046491847201B5449764CEA868A018" aerial_spawn="true"/>
+			<spot x="1090.26" y="1178.11" z="530.89877" walker_id="C24F3257591E5914B87B4C8273F2D3C985416FCC" aerial_spawn="true"/>
+			<spot x="1103.09" y="1118.69" z="530.89877" walker_id="67AA81EAF58A1E070D99F5F0BEA5E5714289FBE4" aerial_spawn="true"/>
+			<spot x="1100.34" y="1305.01" z="530.65878" walker_id="AA5F04C3829BBCF2A1F4F7C31F289641684D743E" aerial_spawn="true"/>
 		</spawn>
 		<!-- injured archer -->
 		<spawn npc_id="230951" respawn_time="295">
@@ -550,7 +550,7 @@
 		</spawn>
 		<!-- pandarunerk's delve local repair service -->
 		<spawn npc_id="209620" respawn_time="295">
-			<spot x="567.51935" y="824.71155" z="555.53595" h="30"/>
+			<spot x="567.51935" y="824.71155" z="550.8169" h="30"/>
 			<spot x="583.08929" y="715.39917" z="547.18597"/>
 			<spot x="602.95258" y="823.02344" z="595.28931" h="93"/>
 			<spot x="781.34503" y="804.50555" z="543.83307" h="100"/>
@@ -603,7 +603,7 @@
 			<spot x="491.92484" y="1133.8455" z="542.0312" random_walk="6"/>
 			<spot x="516.4246" y="1150.4983" z="542.012" random_walk="6"/>
 			<spot x="1078.8478" y="535.30664" z="552.375" random_walk="4"/>
-			<spot x="455.1581" y="518.3159" z="566.2394"/>
+			<spot x="455.1581" y="518.3159" z="566.625"/>
 		</spawn>
 		<!-- resistance infantry -->
 		<spawn npc_id="230932" respawn_time="295">

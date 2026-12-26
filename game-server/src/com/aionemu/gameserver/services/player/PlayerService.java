@@ -78,8 +78,6 @@ public class PlayerService {
 
 	/**
 	 * Stores player data into db
-	 *
-	 * @param player
 	 */
 	public static void storePlayer(Player player) {
 		PlayerDAO.storePlayer(player);
@@ -109,7 +107,8 @@ public class PlayerService {
 		PlayerCommonData pcd = playerAccountData.getPlayerCommonData();
 		Player player = new Player(playerAccountData, account);
 		int oldOwnerId = pcd.getWorldOwnerId();
-		player.setPosition(World.getInstance().createPosition(pcd.getMapId(), pcd.getX(), pcd.getY(), pcd.getZ(), pcd.getHeading(), 0));
+		int instanceId = World.getInstance().isValidTwinId(pcd.getMapId(), pcd.getInstanceId()) ? pcd.getInstanceId() : 1;
+		player.setPosition(World.getInstance().createPosition(pcd.getMapId(), pcd.getX(), pcd.getY(), pcd.getZ(), pcd.getHeading(), instanceId));
 		pcd.setWorldOwnerId(oldOwnerId);
 		LegionMember legionMember = LegionService.getInstance().getLegionMember(pcd);
 		if (legionMember != null) {
@@ -183,10 +182,6 @@ public class PlayerService {
 
 	/**
 	 * This method is used for creating new players
-	 *
-	 * @param playerAccountData
-	 * @param account
-	 * @return Player
 	 */
 	public static Player newPlayer(PlayerAccountData playerAccountData, Account account) {
 		PlayerCommonData playerCommonData = playerAccountData.getPlayerCommonData();
@@ -311,10 +306,6 @@ public class PlayerService {
 		PlayerDAO.updateDeletionTime(accData.getPlayerCommonData().getPlayerObjId(), accData.getDeletionDate());
 	}
 
-	/**
-	 * @param objectId
-	 * @param creationDate
-	 */
 	public static void storeCreationTime(int objectId, Timestamp creationDate) {
 		PlayerDAO.storeCreationTime(objectId, creationDate);
 	}

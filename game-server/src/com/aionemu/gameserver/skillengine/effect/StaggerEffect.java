@@ -35,7 +35,6 @@ public class StaggerEffect extends EffectTemplate {
 		effected.getController().cancelCurrentSkill(effect.getEffector());
 		effected.getEffectController().removeParalyzeEffects();
 		if (effected instanceof Player player) {
-			player.getFlyController().onStopGliding();
 			player.getController().onStopMove();
 		}
 		World.getInstance().updatePosition(effected, effect.getTargetX(), effect.getTargetY(), effect.getTargetZ(), effected.getHeading());
@@ -58,13 +57,9 @@ public class StaggerEffect extends EffectTemplate {
 			return;
 		if (effect.isSubEffect() && !(effect.getEffected() instanceof Player))
 			effect.setSubEffectType(SubEffectType.STAGGER);
-		final Creature effector = effect.getEffector();
-		final Creature effected = effect.getEffected();
 		// Move effected 2 meters backward as on retail
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(PositionUtil.getHeadingTowards(effector, effect.getEffected())));
-		float x1 = (float) (Math.cos(radian) * 2);
-		float y1 = (float) (Math.sin(radian) * 2);
-		Vector3f closestCollision = GeoService.getInstance().getClosestCollision(effected, effected.getX() + x1, effected.getY() + y1, effected.getZ());
+		float directionAngle = PositionUtil.convertHeadingToAngle(PositionUtil.getHeadingTowards(effect.getEffector(), effect.getEffected()));
+		Vector3f closestCollision = GeoService.getInstance().findMovementCollision(effect.getEffected(), directionAngle, 2);
 		effect.setTargetLoc(closestCollision.getX(), closestCollision.getY(), closestCollision.getZ());
 	}
 

@@ -17,6 +17,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.world.MapRegion;
+import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
@@ -31,7 +32,7 @@ public class KnownList {
 	private static final Logger log = LoggerFactory.getLogger(KnownList.class);
 
 	protected final VisibleObject owner;
-	protected final Map<Integer, KnownObject> knownObjects = new ConcurrentHashMap<>();
+	protected final Map<VisibleObject, KnownObject> knownObjects = new ConcurrentHashMap<>();
 
 	public KnownList(VisibleObject owner) {
 		this.owner = owner;
@@ -59,14 +60,14 @@ public class KnownList {
 	 * Checks if owner knows the object.
 	 */
 	public boolean knows(VisibleObject object) {
-		return knownObjects.containsKey(object.getObjectId());
+		return knownObjects.containsKey(object);
 	}
 
 	/**
 	 * Checks if owner sees the object.
 	 */
 	public boolean sees(VisibleObject object) {
-		KnownObject knownObject = knownObjects.get(object.getObjectId());
+		KnownObject knownObject = knownObjects.get(object);
 		return knownObject != null && knownObject.isVisible();
 	}
 
@@ -74,7 +75,7 @@ public class KnownList {
 		if (!isAwareOf(object))
 			return false;
 		KnownObject knownObject = new KnownObject(object);
-		if (knownObjects.putIfAbsent(object.getObjectId(), knownObject) != null)
+		if (knownObjects.putIfAbsent(object, knownObject) != null)
 			return false;
 		updateVisibility(knownObject);
 		return true;
@@ -84,7 +85,7 @@ public class KnownList {
 	 * Updates the object's cached visibility state in this list, depending on the current see state of the owner.
 	 */
 	public void updateVisibleObject(VisibleObject object) {
-		KnownObject knownObject = knownObjects.get(object.getObjectId());
+		KnownObject knownObject = knownObjects.get(object);
 		if (knownObject != null)
 			updateVisibility(knownObject);
 	}
@@ -103,7 +104,7 @@ public class KnownList {
 
 	private void updatePetVisibility(KnownObject knownObject) {
 		if (knownObject.get() instanceof Player player && player.getPet() instanceof Pet pet) {
-			KnownObject petKnownObject = knownObjects.get(pet.getObjectId());
+			KnownObject petKnownObject = knownObjects.get(pet);
 			if (petKnownObject != null)
 				updateVisibility(petKnownObject);
 		}
@@ -112,12 +113,11 @@ public class KnownList {
 	/**
 	 * Removes VisibleObject from this KnownList and deletes it.
 	 * 
-	 * @param object
 	 * @param animation
 	 *          - the disappear animation others will see
 	 */
 	private void del(VisibleObject object, ObjectDeleteAnimation animation) {
-		KnownObject knownObject = knownObjects.remove(object.getObjectId());
+		KnownObject knownObject = knownObjects.remove(object);
 		if (knownObject != null) {
 			if (knownObject.updateVisible(false))
 				notifyNotSee(object, animation);
@@ -179,7 +179,7 @@ public class KnownList {
 			});
 		}
 		for (MapRegion region : position.getMapRegion().getNeighbours()) {
-			for (VisibleObject newObject : region.getObjects().values()) {
+			for (VisibleObject newObject : region.getObjects()) {
 				if (!isAwareOf(newObject))
 					continue;
 
@@ -224,13 +224,13 @@ public class KnownList {
 	}
 
 	public VisibleObject getObject(int targetObjectId) {
-		KnownObject knownObject = knownObjects.get(targetObjectId);
-		return knownObject == null ? null : knownObject.get();
+		VisibleObject object = World.getInstance().findVisibleObject(targetObjectId);
+		return object != null && knows(object) ? object : null;
 	}
 
 	public Player getPlayer(int targetObjectId) {
-		KnownObject knownObject = knownObjects.get(targetObjectId);
-		return knownObject != null && knownObject.get() instanceof Player player ? player : null;
+		Player player = World.getInstance().getPlayer(targetObjectId);
+		return player != null && knows(player) ? player : null;
 	}
 
 	public void forEach(Consumer<? super KnownObject> action) {

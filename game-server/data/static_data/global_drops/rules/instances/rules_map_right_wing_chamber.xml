@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<global_rules xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../global_rules.xsd">
+	<!-- Chest Drops -->
+	<gd_rule rule_name="Named Medal" chance="10">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700471" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000031" /><!-- Silver Medal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Weapon (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700471" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="101700616" /><!-- Reshanta Bow -->
+			<gd_item id="100200697" /><!-- Reshanta Dagger -->
+			<gd_item id="100900587" /><!-- Reshanta Greatsword -->
+			<gd_item id="100100577" /><!-- Reshanta Mace -->
+			<gd_item id="100500598" /><!-- Reshanta Orb -->
+			<gd_item id="101300560" /><!-- Reshanta Polearm -->
+			<gd_item id="101500601" /><!-- Reshanta Staff -->
+			<gd_item id="100600632" /><!-- Reshanta Spellbook -->
+			<gd_item id="100000762" /><!-- Reshanta Sword -->
+			<gd_item id="101800572" /><!-- Reshanta Pistol -->
+			<gd_item id="101900567" /><!-- Reshanta Aethercannon -->
+			<gd_item id="102000597" /><!-- Reshanta Harp -->
+			<gd_item id="102100520" /><!-- Reshanta Cipher-Blade -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700471" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000855" /><!-- Reshanta Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Legend)" chance="20">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700471" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110100968" /><!-- Reshanta Tunic -->
+			<gd_item id="110300913" /><!-- Reshanta Jerkin -->
+			<gd_item id="110500881" /><!-- Reshanta Hauberk -->
+			<gd_item id="110600865" /><!-- Reshanta Breastplate -->
+			<gd_item id="113100872" /><!-- Reshanta Leggings -->
+			<gd_item id="113300889" /><!-- Reshanta Breeches -->
+			<gd_item id="113500855" /><!-- Reshanta Chausses -->
+			<gd_item id="113600830" /><!-- Reshanta Greaves -->
+			<gd_item id="112100819" /><!-- Reshanta Pauldrons -->
+			<gd_item id="112300813" /><!-- Reshanta Shoulderguards -->
+			<gd_item id="112500804" /><!-- Reshanta Spaulders -->
+			<gd_item id="112600815" /><!-- Reshanta Shoulderplates -->
+			<gd_item id="111100862" /><!-- Reshanta Gloves -->
+			<gd_item id="111300863" /><!-- Reshanta Vambrace -->
+			<gd_item id="111500853" /><!-- Reshanta Handguards -->
+			<gd_item id="111600841" /><!-- Reshanta Gauntlets -->
+			<gd_item id="114100897" /><!-- Reshanta Shoes -->
+			<gd_item id="114300922" /><!-- Reshanta Boots -->
+			<gd_item id="114500865" /><!-- Reshanta Brogans -->
+			<gd_item id="114600824" /><!-- Reshanta Sabatons -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700471" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="2" chance="60" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="2" chance="40" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="20" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" chance="7.5" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700471" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="5" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="2" chance="3" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="2" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" chance="1" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="700471" /><!-- ancient treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="5" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="3" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="2" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="1" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessory (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="120000861" /><!-- Guardian Squad Leader's Aquamarine Earrings -->
+			<gd_item id="121000787" /><!-- Guardian Squad Leader's Aquamarine Necklace -->
+			<gd_item id="122000907" /><!-- Guardian Squad Leader's Aquamarine Ring -->
+			<gd_item id="120000860" /><!-- Guardian Squad Leader's Topaz Earrings -->
+			<gd_item id="121000786" /><!-- Guardian Squad Leader's Topaz Necklace -->
+			<gd_item id="122000906" /><!-- Guardian Squad Leader's Topaz Ring -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000811" /><!-- Guardian Squad Leader's Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Belt (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="123000895" /><!-- Guardian Squad Leader's Leather Belt -->
+			<gd_item id="123000896" /><!-- Guardian Squad Leader's Belt -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Head (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125001891" /><!-- Guardian Squad Leader's Headband -->
+			<gd_item id="125001892" /><!-- Guardian Squad Leader's Hat -->
+			<gd_item id="125001893" /><!-- Guardian Squad Leader's Chain Helm -->
+			<gd_item id="125001894" /><!-- Guardian Squad Leader's Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110100911" /><!-- Guardian Squad Leader's Tunic -->
+			<gd_item id="110300866" /><!-- Guardian Squad Leader's Jerkin -->
+			<gd_item id="110500836" /><!-- Guardian Squad Leader's Hauberk -->
+			<gd_item id="110600821" /><!-- Guardian Squad Leader's Breastplate -->
+			<gd_item id="113100823" /><!-- Guardian Squad Leader's Leggings -->
+			<gd_item id="113300841" /><!-- Guardian Squad Leader's Breeches -->
+			<gd_item id="113500812" /><!-- Guardian Squad Leader's Chausses -->
+			<gd_item id="113600785" /><!-- Guardian Squad Leader's Greaves -->
+			<gd_item id="112100773" /><!-- Guardian Squad Leader's Pauldrons -->
+			<gd_item id="112300770" /><!-- Guardian Squad Leader's Shoulderguards -->
+			<gd_item id="112500758" /><!-- Guardian Squad Leader's Spaulders -->
+			<gd_item id="112600769" /><!-- Guardian Squad Leader's Shoulderplates -->
+			<gd_item id="111100815" /><!-- Guardian Squad Leader's Gloves -->
+			<gd_item id="111300819" /><!-- Guardian Squad Leader's Vambrace -->
+			<gd_item id="111500802" /><!-- Guardian Squad Leader's Handguards -->
+			<gd_item id="111600794" /><!-- Guardian Squad Leader's Gauntlets -->
+			<gd_item id="114100851" /><!-- Guardian Squad Leader's Shoes -->
+			<gd_item id="114300877" /><!-- Guardian Squad Leader's Boots -->
+			<gd_item id="114500823" /><!-- Guardian Squad Leader's Brogans -->
+			<gd_item id="114600780" /><!-- Guardian Squad Leader's Sabatons -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="2" chance="60" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="2" chance="40" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="20" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" chance="7.5" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="5" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="2" chance="3" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="2" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" chance="1" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701482" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="5" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="3" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="2" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="1" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Accessory (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="120000865" /><!-- Archon Squad Leader's Aquamarine Earrings -->
+			<gd_item id="121000791" /><!-- Archon Squad Leader's Aquamarine Necklace -->
+			<gd_item id="122000911" /><!-- Archon Squad Leader's Aquamarine Ring -->
+			<gd_item id="120000864" /><!-- Archon Squad Leader's Topaz Earrings -->
+			<gd_item id="121000790" /><!-- Archon Squad Leader's Topaz Necklace -->
+			<gd_item id="122000910" /><!-- Archon Squad Leader's Topaz Ring -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Shield (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="115000813" /><!-- Archon Squad Leader's Shield -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Belt (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="123000899" /><!-- Archon Squad Leader's Leather Belt -->
+			<gd_item id="123000900" /><!-- Archon Squad Leader's Belt -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Head (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="125001899" /><!-- Archon Squad Leader's Headband -->
+			<gd_item id="125001900" /><!-- Archon Squad Leader's Hat -->
+			<gd_item id="125001901" /><!-- Archon Squad Leader's Chain Helm -->
+			<gd_item id="125001902" /><!-- Archon Squad Leader's Helm -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Armor (Unique)" chance="10" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="110100913" /><!-- Archon Squad Leader's Tunic -->
+			<gd_item id="110300868" /><!-- Archon Squad Leader's Jerkin -->
+			<gd_item id="110500838" /><!-- Archon Squad Leader's Hauberk -->
+			<gd_item id="110600823" /><!-- Archon Squad Leader's Breastplate -->
+			<gd_item id="113100825" /><!-- Archon Squad Leader's Leggings -->
+			<gd_item id="113300843" /><!-- Archon Squad Leader's Breeches -->
+			<gd_item id="113500814" /><!-- Archon Squad Leader's Chausses -->
+			<gd_item id="113600787" /><!-- Archon Squad Leader's Greaves -->
+			<gd_item id="112100775" /><!-- Archon Squad Leader's Pauldrons -->
+			<gd_item id="112300772" /><!-- Archon Squad Leader's Shoulderguards -->
+			<gd_item id="112500760" /><!-- Archon Squad Leader's Spaulders -->
+			<gd_item id="112600771" /><!-- Archon Squad Leader's Shoulderplates -->
+			<gd_item id="111100817" /><!-- Archon Squad Leader's Gloves -->
+			<gd_item id="111300821" /><!-- Archon Squad Leader's Vambrace -->
+			<gd_item id="111500804" /><!-- Archon Squad Leader's Handguards -->
+			<gd_item id="111600796" /><!-- Archon Squad Leader's Gauntlets -->
+			<gd_item id="114100853" /><!-- Archon Squad Leader's Shoes -->
+			<gd_item id="114300879" /><!-- Archon Squad Leader's Boots -->
+			<gd_item id="114500825" /><!-- Archon Squad Leader's Brogans -->
+			<gd_item id="114600782" /><!-- Archon Squad Leader's Sabatons -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Icon" chance="100" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000066" max_count="2" chance="60" /><!-- Lesser Ancient Icon -->
+			<gd_item id="186000065" max_count="2" chance="40" /><!-- Ancient Icon -->
+			<gd_item id="186000064" chance="20" /><!-- Greater Ancient Icon -->
+			<gd_item id="186000063" chance="7.5" /><!-- Major Ancient Icon -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Seal" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000062" max_count="2" chance="5" /><!-- Lesser Ancient Seal -->
+			<gd_item id="186000061" max_count="2" chance="3" /><!-- Ancient Seal -->
+			<gd_item id="186000060" chance="2" /><!-- Greater Ancient Seal -->
+			<gd_item id="186000059" chance="1" /><!-- Major Ancient Seal -->
+		</gd_items>
+	</gd_rule>
+	<gd_rule rule_name="Named Ancient Goblet" chance="11" level_based_chance_reduction="true">
+		<gd_maps>
+			<gd_map map_id="300090000" /><!-- Right Wing Chamber -->
+		</gd_maps>
+		<gd_npcs>
+			<gd_npc npc_id="701487" /><!-- golden treasure box -->
+		</gd_npcs>
+		<gd_items>
+			<gd_item id="186000058" chance="5" /><!-- Lesser Ancient Goblet -->
+			<gd_item id="186000057" chance="3" /><!-- Ancient Goblet -->
+			<gd_item id="186000056" chance="2" /><!-- Greater Ancient Goblet -->
+			<gd_item id="186000055" chance="1" /><!-- Major Ancient Goblet -->
+		</gd_items>
+	</gd_rule>
+</global_rules>

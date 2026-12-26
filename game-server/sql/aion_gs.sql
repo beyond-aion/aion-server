@@ -295,6 +295,7 @@ CREATE TABLE `house_bids` (
   `player_id` int NOT NULL,
   `house_id` int NOT NULL,
   `bid` bigint NOT NULL,
+  `step` bigint NOT NULL DEFAULT '100000',
   `bid_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`player_id`,`house_id`,`bid`),
   KEY `house_id_ibfk_1` (`house_id`),
@@ -327,6 +328,19 @@ CREATE TABLE `house_scripts` (
   PRIMARY KEY (`house_id`,`script_id`),
   CONSTRAINT `houses_id_ibfk_1` FOREIGN KEY (`house_id`) REFERENCES `houses` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=COMPRESSED KEY_BLOCK_SIZE=16;
+
+-- ----------------------------
+-- Table structure for `player_studio_scripts`
+-- ----------------------------
+DROP TABLE IF EXISTS `player_studio_scripts`;
+CREATE TABLE `player_studio_scripts` (
+  `player_id` int NOT NULL,
+  `script_id` tinyint NOT NULL,
+  `script` blob NOT NULL,
+  `uncompressed_size` int NOT NULL,
+  PRIMARY KEY (`player_id`,`script_id`),
+  CONSTRAINT `player_studio_scripts_player_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Table structure for `houses`
@@ -750,17 +764,15 @@ CREATE TABLE `player_pets` (
   `player_id` int NOT NULL,
   `template_id` int NOT NULL,
   `decoration` int NOT NULL,
+  `color` int NOT NULL DEFAULT '0',
+  `face` int NOT NULL DEFAULT '0',
+  `head` int NOT NULL DEFAULT '0',
   `name` varchar(255) NOT NULL,
   `hungry_level` tinyint NOT NULL DEFAULT '0',
   `feed_progress` int NOT NULL DEFAULT '0',
   `reuse_time` bigint NOT NULL DEFAULT '0',
   `birthday` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `mood_started` bigint NOT NULL DEFAULT '0',
-  `counter` int NOT NULL DEFAULT '0',
-  `mood_cd_started` bigint NOT NULL DEFAULT '0',
-  `gift_cd_started` bigint NOT NULL DEFAULT '0',
   `dopings` varchar(80) CHARACTER SET ascii DEFAULT NULL,
-  `despawn_time` timestamp NULL DEFAULT NULL,
   `expire_time` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `player_id` (`player_id`),
@@ -918,6 +930,7 @@ CREATE TABLE `players` (
   `heading` int NOT NULL,
   `world_id` int NOT NULL,
   `world_owner` int NOT NULL DEFAULT '0',
+  `hotspot_cooldown_end` bigint NOT NULL DEFAULT '0',
   `gender` enum('MALE','FEMALE') NOT NULL,
   `race` enum('ASMODIANS','ELYOS') NOT NULL,
   `player_class` enum('WARRIOR','GLADIATOR','TEMPLAR','SCOUT','ASSASSIN','RANGER','MAGE','SORCERER','SPIRIT_MASTER','PRIEST','CLERIC','CHANTER','ENGINEER','GUNNER','ARTIST','BARD','RIDER','ALL') NOT NULL,

@@ -18,7 +18,6 @@ public class SM_GS_AUTH_RESPONSE extends GsServerPacket {
 
 	@Override
 	protected void writeImpl(GsConnection con) {
-		writeC(0);
 		writeC(response.getResponseId());
 		if (response == GsAuthResponse.AUTHED) {
 			byte[] csIp = NetworkConfig.CLIENT_CONNECT_ADDRESS.getAddress().getAddress();

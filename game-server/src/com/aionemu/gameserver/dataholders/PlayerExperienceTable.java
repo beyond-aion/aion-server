@@ -22,8 +22,7 @@ public class PlayerExperienceTable {
 	 * Returns the number of experience that player have at the beginning of given level.<br>
 	 * For example at lv 1 it's 0
 	 * 
-	 * @param level
-	 * @return count of experience. If <tt>level</tt> parameter is higher than the max level that player can gain, then IllegalArgumentException is
+	 * @return count of experience. If <code>level</code> parameter is higher than the max level that player can gain, then IllegalArgumentException is
 	 *         thrown.
 	 */
 	public long getStartExpForLevel(int level) {

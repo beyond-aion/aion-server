@@ -21,6 +21,7 @@ import com.aionemu.gameserver.model.gameobjects.player.Mailbox;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 import com.aionemu.gameserver.model.team.legion.LegionRank;
+import com.aionemu.gameserver.world.World;
 
 /**
  * Class that is responsible for storing/loading player data
@@ -44,10 +45,34 @@ public class PlayerDAO {
 		}
 	}
 
+	/**
+	 * An open world twin is stored as a world id of its own, so that the player returns to the same channel after a relog.
+	 */
+	private static int toStoredWorldId(Player player) {
+		int worldId = player.getWorldId();
+		if (!World.getInstance().isValidTwinId(worldId, player.getInstanceId()))
+			return worldId;
+		return worldId + player.getInstanceId() - 1;
+	}
+
+	/**
+	 * Splits the stored world id back into the map id and the channel. Everything else in the server only knows the map id.
+	 */
+	private static void applyStoredWorldId(PlayerCommonData cd, int storedWorldId) {
+		int channel = storedWorldId % 100;
+		cd.setMapId(storedWorldId - channel);
+		cd.setInstanceId(channel + 1);
+	}
+
 	public static void storePlayer(Player player) {
 		try (Connection con = DatabaseFactory.getConnection();
 				 PreparedStatement stmt = con.prepareStatement(
-					 "UPDATE players SET name=?, exp=?, recoverexp=?, x=?, y=?, z=?, heading=?, world_id=?, gender=?, race=?, player_class=?, quest_expands=?, npc_expands=?, item_expands=?, wh_npc_expands=?, wh_bonus_expands=?, note=?, title_id=?, bonus_title_id=?, dp=?, soul_sickness=?, mailbox_letters=?, reposte_energy=?, pvp_exp=?, mentor_flag_time=?, world_owner=? WHERE id=?")) {
+					 """
+					 UPDATE players SET name=?, exp=?, recoverexp=?, x=?, y=?, z=?, heading=?, world_id=?, gender=?, race=?, player_class=?,
+					     quest_expands=?, npc_expands=?, item_expands=?, wh_npc_expands=?, wh_bonus_expands=?, note=?, title_id=?, bonus_title_id=?,
+					     dp=?, soul_sickness=?, mailbox_letters=?, reposte_energy=?, pvp_exp=?, mentor_flag_time=?, world_owner=?, hotspot_cooldown_end=?
+					 WHERE id=?
+					 """)) {
 			PlayerCommonData pcd = player.getCommonData();
 			stmt.setString(1, pcd.getName());
 			stmt.setLong(2, pcd.getExp());
@@ -56,7 +81,7 @@ public class PlayerDAO {
 			stmt.setFloat(5, player.getY());
 			stmt.setFloat(6, player.getZ());
 			stmt.setInt(7, player.getHeading());
-			stmt.setInt(8, player.getWorldId());
+			stmt.setInt(8, toStoredWorldId(player));
 			stmt.setString(9, pcd.getGender().toString());
 			stmt.setString(10, pcd.getRace().toString());
 			stmt.setString(11, pcd.getPlayerClass().toString());
@@ -77,7 +102,8 @@ public class PlayerDAO {
 			stmt.setLong(24, pcd.getPvpExp());
 			stmt.setInt(25, pcd.getMentorFlagTime());
 			stmt.setInt(26, pcd.getWorldOwnerId());
-			stmt.setInt(27, player.getObjectId());
+			stmt.setLong(27, pcd.getHotspotCooldownEnd());
+			stmt.setInt(28, player.getObjectId());
 			stmt.execute();
 		} catch (Exception e) {
 			log.error("Error saving {}", player, e);
@@ -134,14 +160,17 @@ public class PlayerDAO {
 	}
 
 	public static PlayerCommonData loadPlayerCommonData(int playerObjId) {
+		PlayerCommonData cd = null;
+		long exp = 0;
+		boolean online = false;
 		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement("SELECT * FROM players WHERE id = ?")) {
 			stmt.setInt(1, playerObjId);
 			try (ResultSet resultSet = stmt.executeQuery()) {
 				if (resultSet.next()) {
-					PlayerCommonData cd = new PlayerCommonData(playerObjId);
+					cd = new PlayerCommonData(playerObjId);
 					cd.setName(resultSet.getString("name"));
 					cd.setPlayerClass(PlayerClass.valueOf(resultSet.getString("player_class")));
-					cd.setExp(resultSet.getLong("exp")); // set class before exp for daeva determination
+					exp = resultSet.getLong("exp");
 					cd.setRecoverableExp(resultSet.getLong("recoverexp"));
 					cd.setRace(Race.valueOf(resultSet.getString("race")));
 					cd.setGender(Gender.valueOf(resultSet.getString("gender")));
@@ -154,7 +183,7 @@ public class PlayerDAO {
 					cd.setBonusTitleId(resultSet.getInt("bonus_title_id"));
 					cd.setWhNpcExpands(resultSet.getInt("wh_npc_expands"));
 					cd.setWhBonusExpands(resultSet.getInt("wh_bonus_expands"));
-					cd.setOnline(resultSet.getBoolean("online"));
+					online = resultSet.getBoolean("online");
 					cd.setMailboxLetters(resultSet.getInt("mailbox_letters"));
 					cd.setDp(resultSet.getInt("dp"));
 					cd.setDeathCount(resultSet.getInt("soul_sickness"));
@@ -164,17 +193,24 @@ public class PlayerDAO {
 					cd.setY(resultSet.getFloat("y"));
 					cd.setZ(resultSet.getFloat("z"));
 					cd.setHeading(resultSet.getByte("heading"));
-					cd.setMapId(resultSet.getInt("world_id"));
+					applyStoredWorldId(cd, resultSet.getInt("world_id"));
 					cd.setWorldOwnerId(resultSet.getInt("world_owner"));
+					cd.setHotspotCooldownEnd(resultSet.getLong("hotspot_cooldown_end"));
 					cd.setMentorFlagTime(resultSet.getInt("mentor_flag_time"));
 					cd.setLastTransferTime(resultSet.getLong("last_transfer_time"));
-					return cd;
 				}
 			}
 		} catch (Exception e) {
 			log.error("Could not load PlayerCommonData data for player: {}", playerObjId, e);
+			return null;
 		}
-		return null;
+		if (cd != null) {
+			// loads the quests to find out if the player is a daeva, so it must not run while the connection above is in use. Otherwise, a few
+			// simultaneous logins take all connections of the pool and wait for each other until they time out
+			cd.setExp(exp);
+			cd.setOnline(online); // after the exp, since setExp only looks for the daeva status of offline players
+		}
+		return cd;
 	}
 
 	/**

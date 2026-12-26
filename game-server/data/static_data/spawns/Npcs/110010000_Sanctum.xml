@@ -159,7 +159,7 @@
 		</spawn>
 		<!-- Bellia -->
 		<spawn npc_id="203760" respawn_time="295">
-			<spot x="1397.66" y="1643.45" z="573.977"/>
+			<spot x="1397.66" y="1643.45" z="573.4517"/>
 		</spawn>
 		<!-- Benard -->
 		<spawn npc_id="800445" respawn_time="295">
@@ -187,7 +187,7 @@
 		</spawn>
 		<!-- Boreas -->
 		<spawn npc_id="203704" respawn_time="295">
-			<spot x="1856.50" y="1500.79" z="806.4265"/>
+			<spot x="1856.50" y="1500.79" z="805.5178"/>
 		</spawn>
 		<!-- Brantes -->
 		<spawn npc_id="203734" respawn_time="295">
@@ -284,7 +284,7 @@
 		</spawn>
 		<!-- Darion -->
 		<spawn npc_id="801329" respawn_time="295">
-			<spot x="1872.73" y="1481.66" z="806.4265" h="30"/>
+			<spot x="1872.73" y="1481.66" z="805.5178" h="30"/>
 		</spawn>
 		<!-- Darius -->
 		<spawn npc_id="203787" respawn_time="295">
@@ -527,7 +527,7 @@
 		</spawn>
 		<!-- Hygea -->
 		<spawn npc_id="203761" respawn_time="295">
-			<spot x="1463.75" y="1666.23" z="573.706" h="66"/>
+			<spot x="1463.75" y="1666.23" z="573.1553" h="66"/>
 		</spawn>
 		<!-- Hungry Porgus -->
 		<spawn npc_id="799735" respawn_time="295">
@@ -607,7 +607,7 @@
 		</spawn>
 		<!-- Jumentis -->
 		<spawn npc_id="203705" respawn_time="295">
-			<spot x="1856.42" y="1521.30" z="806.4265"/>
+			<spot x="1856.42" y="1521.30" z="805.5178"/>
 		</spawn>
 		<!-- Jupion -->
 		<spawn npc_id="203702" respawn_time="295">
@@ -664,7 +664,7 @@
 		<!-- Kunberunerk -->
 		<spawn npc_id="798026" respawn_time="295">
 			<temporary_spawn/>
-			<spot x="1818.54" y="2192.09" z="528.766" h="91">
+			<spot x="1818.54" y="2192.09" z="528.5117" h="91">
 				<temporary_spawn spawn_time="21.*.*" despawn_time="9.*.*"/>
 			</spot>
 			<spot x="1968" y="1768" z="576.759" h="60">
@@ -797,7 +797,7 @@
 		</spawn>
 		<!-- Macus -->
 		<spawn npc_id="203758" respawn_time="295">
-			<spot x="1427.68" y="1614.14" z="573.706" h="40"/>
+			<spot x="1427.68" y="1614.14" z="573.155" h="40"/>
 		</spawn>
 		<!-- Maenia -->
 		<spawn npc_id="203880" respawn_time="295">
@@ -1067,7 +1067,7 @@
 		</spawn>
 		<!-- Portia -->
 		<spawn npc_id="798447" respawn_time="295">
-			<spot x="1613.59" y="1531.59" z="549.84" h="15"/>
+			<spot x="1613.59" y="1531.59" z="549.5508" h="15"/>
 		</spawn>
 		<!-- Hagiaphilia -->
 		<spawn npc_id="206335" respawn_time="295">

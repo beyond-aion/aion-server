@@ -23,6 +23,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_CRAFT_UPDATE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
+import com.aionemu.gameserver.restrictions.PlayerRestrictions;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.services.item.ItemService;
@@ -141,6 +142,7 @@ public class CraftService {
 			craftingTask.setInterval(Math.max(interval, intervalCap));
 		}
 		player.blockQuitting();
+		player.getHotspot().blockUseForTenSeconds();
 		craftingTask.start();
 	}
 
@@ -165,7 +167,7 @@ public class CraftService {
 			return false;
 		}
 
-		if (player.isInPlayerMode(PlayerMode.RIDE) || player.isInAnyHide()) {
+		if (player.isInPlayerMode(PlayerMode.RIDE) || player.isInAnyHide() || PlayerRestrictions.isGlidingOrUsingFlightPath(player)) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_CAN_NOT_COMBINE_WHILE_IN_CURRENT_STANCE());
 			return false;
 		}
@@ -205,7 +207,7 @@ public class CraftService {
 				if (component.getQuantity() == 1)
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_NO_COMPONENT_ITEM_SINGLE(itemL10n));
 				else
-					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_NO_COMPONENT_ITEM_MULTIPLE(component.getQuantity(), itemL10n));
+					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMBINE_NO_COMPONENT_ITEM_MULTIPLE(itemL10n, component.getQuantity()));
 				return false;
 			}
 		}

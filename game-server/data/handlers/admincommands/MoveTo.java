@@ -28,8 +28,8 @@ public class MoveTo extends AdminCommand {
 
 	public MoveTo() {
 		super("moveto", "Moves you to any location.", """
-			<x> <y> [z] - Moves you to the specified coordinates on the current map (also supports pasted xml attributes like x="1422.7744" y="1250.0612" z="569.47").
-			<map name|ID> <x> <y> [z] - Moves you to the specified position (map names need underscores instead of spaces).
+			<x> <y> [z] [h] - Moves you to the specified coordinates on the current map (also supports pasted xml attributes like x="1422.7744" y="1250.0612" z="569.47" h="16").
+			<map name|ID> <x> <y> [z] [h] - Moves you to the specified position (map names need underscores instead of spaces).
 			<position link> - Moves you to the position of the chat link.
 			<player name> - Moves you to the player.
 			<npc name|ID> - Moves you to a spawn spot of the NPC.
@@ -50,7 +50,8 @@ public class MoveTo extends AdminCommand {
 		}
 		WorldPosition pos = params.length == 1 ? ChatUtil.getPosition(params[0]) : parseWorldPosition(admin, params);
 		if (pos != null) {
-			pos.setH(admin.getHeading());
+			if (params.length == 1)
+				pos.setH(admin.getHeading());
 			moveTo(admin, pos, "Teleported to " + worldName(pos.getMapId()) + "\nX:" + pos.getX() + " Y:" + pos.getY() + " Z:" + pos.getZ());
 			return;
 		} else if (params.length > 1 || params[0].startsWith("[pos:"))
@@ -99,8 +100,9 @@ public class MoveTo extends AdminCommand {
 			mapId = admin.getWorldId() + admin.getInstanceId() - 1;
 		}
 		Float x = null, y = null, z = null;
-		Pattern p = Pattern.compile("^((?<type>x|y|z)(=|:)\"?)?(?<coord>[0-9]+(\\.[0-9]+)?f?)\"?,?$", Pattern.CASE_INSENSITIVE);
-		int maxIndex = Math.min(params.length, coordIndex + 3);
+		Byte h = null;
+		Pattern p = Pattern.compile("^((?<type>x|y|z|h)(=|:)\"?)?(?<coord>[0-9]+(\\.[0-9]+)?f?)\"?,?$", Pattern.CASE_INSENSITIVE);
+		int maxIndex = Math.min(params.length, coordIndex + 4);
 		for (int i = coordIndex; i < maxIndex; i++) {
 			Matcher m = p.matcher(params[i]);
 			if (m.find()) {
@@ -112,11 +114,18 @@ public class MoveTo extends AdminCommand {
 					y = coord;
 				else if ("z".equalsIgnoreCase(type) || z == null && type == null)
 					z = coord;
+				else if ("h".equalsIgnoreCase(type) || h == null && type == null)
+					h = (byte) (coord % 120);
 			} else {
 				return null;
 			}
 		}
-		return x == null || y == null ? null : ChatUtil.parsedCoordsToWorldPosition(mapId, x, y, z, null);
+		if (x == null || y == null)
+			return null;
+		WorldPosition pos = ChatUtil.parsedCoordsToWorldPosition(mapId, x, y, z, null);
+		if (pos != null)
+			pos.setH(h == null ? admin.getHeading() : h);
+		return pos;
 	}
 
 	private void moveTo(Player admin, WorldPosition pos, String message) {

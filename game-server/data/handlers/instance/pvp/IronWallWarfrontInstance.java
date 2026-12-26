@@ -26,15 +26,39 @@ public class IronWallWarfrontInstance extends BasicPvpInstance {
 
 	@Override
 	protected void onStart() {
-		updateProgress(InstanceProgressionType.PREPARING);
-		instance.getPlayersInside().forEach(this::portToStartPosition); // split groups
-		tasks.add(ThreadPoolManager.getInstance().schedule(this::endPreparingAndStart, 60000));
-	}
-
-	private void endPreparingAndStart() {
 		updateProgress(InstanceProgressionType.START_PROGRESS);
 		openFirstDoors();
-		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), 2400000));
+		tasks.add(ThreadPoolManager.getInstance().schedule(() -> onStop(false), getBattleDuration()));
+	}
+
+	@Override
+	protected int getReinforceMemberPhaseDelay() {
+		return 120000;
+	}
+
+	@Override
+	protected int getBattleDuration() {
+		return 2400000;
+	}
+
+	@Override
+	protected int getKillScore() {
+		return 200;
+	}
+
+	@Override
+	protected int getScoreModStartTime() {
+		return 900000;
+	}
+
+	@Override
+	protected int getTrailingKillScore() {
+		return 250;
+	}
+
+	@Override
+	protected int getLeadingKillScore() {
+		return 100;
 	}
 
 	@Override
@@ -53,20 +77,11 @@ public class IronWallWarfrontInstance extends BasicPvpInstance {
 		} else {
 			reward.setBaseAp(instanceScore.getLoserApReward());
 			reward.setBonusAp(scorePoints / MAX_PLAYERS_PER_FACTION);
-			reward.setBaseGp(10);
+			reward.setBaseGp(20);
 			if (winningRace == Race.NONE)
 				reward.setBaseAp(instanceScore.getDrawApReward()); // Base AP are overridden in a draw case
 		}
 		distributeRewards(player, reward);
-	}
-
-	@Override
-	protected void updatePoints(Player player, Race race, String npcL10n, int points) {
-		super.updatePoints(player, race, npcL10n, points);
-
-		int diff = Math.abs(instanceScore.getAsmodiansPoints() - instanceScore.getElyosPoints());
-		if (diff >= 30000)
-			onStop(false);
 	}
 
 	@Override
@@ -144,17 +159,13 @@ public class IronWallWarfrontInstance extends BasicPvpInstance {
 	}
 
 	@Override
-	protected int getReinforceMemberPhaseDelay() {
-		return 120000;
-	}
-
-	@Override
 	public void onInstanceCreate() {
-		instanceScore = new PvpInstanceScore<>(8400, 1680, 5040); // No info found for draws, so let's guess
+		instanceScore = new PvpInstanceScore<>(12250, 2450, 2450); // instant_dungeon_battleground.xml
 		super.onInstanceCreate();
 	}
 
-	public void portToPosition(Player player, WorldMapInstance instance) {
+	@Override
+	public void portToStartPosition(Player player) {
 		boolean useAlternativePos = player.isInAlliance()
 			&& (player.getPlayerAllianceGroup().getObjectId() == 1001 || player.getPlayerAllianceGroup().getObjectId() == 1003);
 		if (player.getRace() == Race.ELYOS && raceStartPosition == 0 || player.getRace() == Race.ASMODIANS && raceStartPosition != 0) {

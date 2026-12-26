@@ -40,9 +40,7 @@ import com.aionemu.gameserver.services.item.ItemPacketService.ItemUpdateType;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.action.Action;
 import com.aionemu.gameserver.skillengine.action.Actions;
-import com.aionemu.gameserver.skillengine.condition.ChainCondition;
-import com.aionemu.gameserver.skillengine.condition.Conditions;
-import com.aionemu.gameserver.skillengine.condition.SkillChargeCondition;
+import com.aionemu.gameserver.skillengine.condition.*;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.skillengine.properties.FirstTargetAttribute;
 import com.aionemu.gameserver.skillengine.properties.Properties;
@@ -60,6 +58,11 @@ import com.aionemu.gameserver.utils.audit.AuditLogger;
 public class Skill {
 
 	private static final Logger log = LoggerFactory.getLogger(Skill.class);
+
+	/**
+	 * A player's move this soon after the cast start does not cancel the cast.
+	 */
+	public static final int MOVE_CANCEL_GRACE_MILLIS = 100;
 
 	private final List<Creature> effectedList;
 	private Creature firstTarget;
@@ -90,7 +93,6 @@ public class Skill {
 	private float castSpeedForAnimationBoostAndChargeSkills; // cast speed can boost the animation time of the current skill and the hit time of the following skill
 	private long castStartTime;
 	private boolean chainResetOnCastStart;
-	private int hate;
 
 	public enum SkillMethod {
 		CAST,
@@ -147,7 +149,7 @@ public class Skill {
 			return false;
 		}
 
-		if (!preCastCheck())
+		if (!preCastCheck(castState))
 			return false;
 
 		if (castState == CastState.CAST_START && isInvalidRecall())
@@ -259,7 +261,7 @@ public class Skill {
 			}
 		}
 
-		if (target.getLifeStats().isAboutToDie() && !isNonTargetAOE())
+		if (target.getLifeStats().isDoomed() && !isNonTargetAOE())
 			return false;
 
 		if (target.isDead() && !getSkillTemplate().hasResurrectEffect() && !isNonTargetAOE()) {
@@ -319,6 +321,8 @@ public class Skill {
 				effector.getAi().setSubStateIfNot(AISubState.CAST);
 		}
 
+		if (effector instanceof Player && (skillMethod == SkillMethod.CAST || skillMethod == SkillMethod.ITEM))
+			moveListener.ignoreMovesUntil(castStartTime + MOVE_CANCEL_GRACE_MILLIS);
 		effector.getObserveController().attach(moveListener);
 
 		if (effector instanceof Npc npc) {
@@ -704,6 +708,12 @@ public class Skill {
 			playerEffector.getController().enterCombat(true);
 			playerEffector.blockQuitting();
 		}
+		if (isHostile()) { // blocks the targets once the effects are calculated, even if they're resisted or land later
+			for (Effect effect : effects) {
+				if (effect.getEffected() instanceof Player effectedPlayer && effectedPlayer != effector)
+					effectedPlayer.getHotspot().blockUseForTenSeconds();
+			}
+		}
 
 		boolean isItemSkill = skillMethod == SkillMethod.ITEM;
 		boolean sentCastSpellResultPacket = false;
@@ -869,9 +879,14 @@ public class Skill {
 	/**
 	 * Check all conditions before starting cast
 	 */
-	private boolean preCastCheck() {
-		Conditions skillConditions = skillTemplate.getStartconditions();
-		return skillConditions == null || skillConditions.validate(this);
+	private boolean preCastCheck(CastState castState) {
+		Conditions conditions = skillTemplate.getStartconditions();
+		if (conditions == null)
+			return true;
+		Condition failedCondition = conditions.findFailedCondition(this);
+		if (castState == CastState.CAST_START && failedCondition instanceof TargetFlyingCondition && effector instanceof Player player)
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_INVALID_TARGET());
+		return failedCondition == null;
 	}
 
 	/**
@@ -900,66 +915,38 @@ public class Skill {
 		boostSkillCost = value;
 	}
 
-	/**
-	 * @return the changeMpConsumptionValue
-	 */
 	public int getBoostSkillCost() {
 		return boostSkillCost;
 	}
 
-	/**
-	 * @return the effectedList
-	 */
 	public List<Creature> getEffectedList() {
 		return effectedList;
 	}
 
-	/**
-	 * @return the effector
-	 */
 	public Creature getEffector() {
 		return effector;
 	}
 
-	/**
-	 * @return the skillLevel
-	 */
 	public int getSkillLevel() {
 		return skillLevel;
 	}
 
-	/**
-	 * @return the skillId
-	 */
 	public int getSkillId() {
 		return skillTemplate.getSkillId();
 	}
 
-	/**
-	 * @return the conditionChangeListener
-	 */
 	public StartMovingListener getMoveListener() {
 		return moveListener;
 	}
 
-	/**
-	 * @return the skillTemplate
-	 */
 	public SkillTemplate getSkillTemplate() {
 		return skillTemplate;
 	}
 
-	/**
-	 * @return the firstTarget
-	 */
 	public Creature getFirstTarget() {
 		return firstTarget;
 	}
 
-	/**
-	 * @param firstTarget
-	 *          the firstTarget to set
-	 */
 	public void setFirstTarget(Creature firstTarget) {
 		this.firstTarget = firstTarget;
 	}
@@ -971,9 +958,6 @@ public class Skill {
 		return skillTemplate.getActivationAttribute() == ActivationAttribute.PASSIVE;
 	}
 
-	/**
-	 * @return the firstTargetRangeCheck
-	 */
 	public boolean isFirstTargetRangeCheck() {
 		return firstTargetRangeCheck;
 	}
@@ -1022,10 +1006,6 @@ public class Skill {
 		return getFirstTargetAttribute() == FirstTargetAttribute.POINT;
 	}
 
-	/**
-	 * @param firstTargetRangeCheck
-	 *          the firstTargetRangeCheck to set
-	 */
 	public void setFirstTargetRangeCheck(boolean firstTargetRangeCheck) {
 		this.firstTargetRangeCheck = firstTargetRangeCheck;
 	}
@@ -1144,13 +1124,5 @@ public class Skill {
 
 	public boolean isInstantSkill() {
 		return hitTime == 0 || skillTemplate.getMotion() != null && skillTemplate.getMotion().isInstantSkill();
-	}
-
-	public int getHate() {
-		return hate;
-	}
-
-	public void setHate(int hate) {
-		this.hate = hate;
 	}
 }

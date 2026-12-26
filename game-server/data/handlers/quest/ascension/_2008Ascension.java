@@ -12,7 +12,6 @@ import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_ASCENSION_MORPH;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
@@ -160,8 +159,7 @@ public class _2008Ascension extends AbstractQuestHandler {
 						return false;
 					case SETPRO2:
 						if (var == 1) {
-							if (player.getInventory().getItemCountByItemId(182203009) == 0)
-								giveQuestItem(env, 182203009, 1);
+							giveQuestItem(env, 182203009, 1);
 							qs.setQuestVar(2);
 							updateQuestStatus(env);
 							TeleportService.teleportTo(player, 220010000, 940.74475f, 2295.5305f, 265.65674f, (byte) 46, TeleportAnimation.FADE_OUT_BEAM);
@@ -177,8 +175,7 @@ public class _2008Ascension extends AbstractQuestHandler {
 						return false;
 					case SETPRO3:
 						if (var == 2) {
-							if (player.getInventory().getItemCountByItemId(182203010) == 0)
-								giveQuestItem(env, 182203010, 1);
+							giveQuestItem(env, 182203010, 1);
 							qs.setQuestVar(3);
 							updateQuestStatus(env);
 							TeleportService.teleportTo(player, 220010000, 1111.5637f, 1719.2745f, 270.114256f, (byte) 114, TeleportAnimation.FADE_OUT_BEAM);
@@ -194,8 +191,7 @@ public class _2008Ascension extends AbstractQuestHandler {
 						return false;
 					case SETPRO4:
 						if (var == 3) {
-							if (player.getInventory().getItemCountByItemId(182203011) == 0)
-								giveQuestItem(env, 182203011, 1);
+							giveQuestItem(env, 182203011, 1);
 							qs.setQuestVar(4);
 							updateQuestStatus(env);
 							TeleportService.teleportTo(player, 220010000, 383.10248f, 1895.3093f, 327.625f, (byte) 59, TeleportAnimation.FADE_OUT_BEAM);
@@ -232,6 +228,12 @@ public class _2008Ascension extends AbstractQuestHandler {
 	}
 
 	@Override
+	public void onMovieEndEvent(QuestEnv env, int movieId) {
+		if (movieId == 152) // the morph ends with the ascension movie
+			env.getPlayer().setAscensionMorphed(false);
+	}
+
+	@Override
 	public void onLevelChangedEvent(Player player) {
 		defaultOnLevelChangedEvent(player);
 	}
@@ -258,7 +260,7 @@ public class _2008Ascension extends AbstractQuestHandler {
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			int var = qs.getQuestVars().getQuestVars();
 			if (player.getWorldId() == 320020000)
-				PacketSendUtility.sendPacket(player, new SM_ASCENSION_MORPH(1));
+				player.setAscensionMorphed(true);
 			else if (var > 4 && var != 6) // 6 is class selection, quest should not reset anymore after you killed hellion
 				changeQuestStep(env, var, 4);
 		}

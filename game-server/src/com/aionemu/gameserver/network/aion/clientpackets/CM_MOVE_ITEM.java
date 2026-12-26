@@ -1,10 +1,7 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.services.item.ItemMoveService;
 
 /**
@@ -17,10 +14,6 @@ public class CM_MOVE_ITEM extends AionClientPacket {
 	private byte destination;
 	private short slot;
 
-	public CM_MOVE_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
-
 	@Override
 	protected void readImpl() {
 		itemObjId = readD();
@@ -32,6 +25,7 @@ public class CM_MOVE_ITEM extends AionClientPacket {
 	@Override
 	protected void runImpl() {
 		Player player = getConnection().getActivePlayer();
+		player.getHotspot().cancel();
 		ItemMoveService.moveItem(player, itemObjId, source, destination, slot);
 	}
 }

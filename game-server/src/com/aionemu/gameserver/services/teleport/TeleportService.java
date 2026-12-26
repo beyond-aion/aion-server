@@ -1,10 +1,16 @@
 package com.aionemu.gameserver.services.teleport;
 
+import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.gameserver.configs.main.GeoDataConfig;
+import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
+import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.PlayerInitialData;
 import com.aionemu.gameserver.model.CreatureType;
@@ -16,6 +22,7 @@ import com.aionemu.gameserver.model.animations.ArrivalAnimation;
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.model.gameobjects.Pet;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.BindPointPosition;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -23,6 +30,7 @@ import com.aionemu.gameserver.model.gameobjects.player.RequestResponseHandler;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.siege.SiegeLocation;
+import com.aionemu.gameserver.model.templates.hotspot.HotspotTemplate;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.portal.InstanceExit;
 import com.aionemu.gameserver.model.templates.portal.PortalLoc;
@@ -45,6 +53,7 @@ import com.aionemu.gameserver.services.trade.PricesService;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
 import com.aionemu.gameserver.world.*;
 import com.aionemu.gameserver.world.geo.GeoService;
@@ -55,6 +64,8 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class TeleportService {
 
 	private static final Logger log = LoggerFactory.getLogger(TeleportService.class);
+	private static final long MIN_ANIMATION_MILLIS = 1_800;
+	private static final long CONFIRMATION_TIMEOUT_MILLIS = 4_000;
 	private static double[] eventPosAsmodians;
 	private static double[] eventPosElyos;
 
@@ -156,23 +167,46 @@ public class TeleportService {
 	}
 
 	private static void sendLoc(Player player, int worldId, int instanceId, float x, float y, float z, byte h, TeleportAnimation animation) {
-		abortPlayerActions(player);
-		player.unblockQuitting();
-		// despawn from world and send animation to others (also ends flying)
-		World.getInstance().despawn(player, animation.getDefaultObjectDeleteAnimation());
+		sendLoc(player, worldId, instanceId, x, y, z, h, animation, null);
+	}
 
-		SpawnTask spawnTask = new SpawnTask(player, worldId, instanceId, x, y, z, h, animation);
+	private static void sendLoc(Player player, int worldId, int instanceId, float x, float y, float z, byte h,
+		TeleportAnimation animation, Runnable onArrive) {
+		// a new teleport supersedes a pending one, including an instant move during another teleport's animation
+		player.getController().cancelTask(TaskId.TELEPORT);
+		player.unblockQuitting();
+		SpawnTask spawnTask = new SpawnTask(player, worldId, instanceId, x, y, z, h, animation, onArrive);
 		if (animation == TeleportAnimation.NONE) // instant teleport (don't wait for player fade-out)
 			spawnTask.run();
 		else {
-			// send teleport animation to player and trigger CM_TELEPORT_ANIMATION_DONE when the animation ended
+			// the player stays in the world until the client confirms the animation; dying in the meantime cancels the teleport
 			PacketSendUtility.sendPacket(player, new SM_TELEPORT_LOC(worldId, instanceId, x, y, z, h, animation));
 			// task will be triggered from CM_TELEPORT_ANIMATION_DONE
-			player.getController().addTask(TaskId.TELEPORT, new FutureTask<Void>(spawnTask, null));
+			// stricter than retail: prevents a client to keep the teleport in reserve and use it later, for example to leave a fight.
+			scheduleTeleport(spawnTask, CONFIRMATION_TIMEOUT_MILLIS);
 		}
 	}
 
+	/**
+	 * Moves the player 600 ms after a completed hotspot cast. Unlike retail, which moves even a player who died in the meantime, death cancels the
+	 * move. The fee and the cooldown stay spent, as on retail.
+	 */
+	static void scheduleHotspotTeleport(Player player, HotspotTemplate hotspot) {
+		player.unblockQuitting();
+		scheduleTeleport(new SpawnTask(player, hotspot.getWorldId(), player.getInstanceId(), hotspot.getX(), hotspot.getY(), hotspot.getZ(),
+			hotspot.getHeading(), TeleportAnimation.NONE, null), 600);
+	}
+
+	private static void scheduleTeleport(SpawnTask spawnTask, long delayMillis) {
+		Player player = spawnTask.player();
+		PendingTeleport teleportTask = new PendingTeleport(spawnTask);
+		player.getController().addTask(TaskId.TELEPORT, teleportTask);
+		ThreadPoolManager.getInstance().schedule(teleportTask::complete, delayMillis);
+	}
+
 	private static void abortPlayerActions(Player player) {
+		player.getHotspot().cancel();
+		player.getHotspot().clearBlock();
 		if (DuelService.getInstance().isDueling(player))
 			DuelService.getInstance().loseDuel(player);
 		if (player.hasStore())
@@ -181,14 +215,12 @@ public class TeleportService {
 		player.getController().cancelCurrentSkill(null);
 		player.setTarget(null);
 		player.unsetPlayerMode(PlayerMode.RIDE);
-		if (player.isUsingFlightTransporterOrWindstream()) {
-			player.setFlightPath(null);
+		if (player.isUsingFlightTransporterOrWindstream())
 			player.getFlyController().endFly(false);
-		}
 	}
 
 	private static void spawnOnSameMap(Player player) {
-		PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player.getPosition()));
+		PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player));
 		PacketSendUtility.sendPacket(player, new SM_PLAYER_INFO(player));
 		PacketSendUtility.sendPacket(player, new SM_STATS_INFO(player));
 		PacketSendUtility.sendPacket(player, SM_MOTION.playerMotions(player));
@@ -200,11 +232,36 @@ public class TeleportService {
 		player.setPortAnimation(ArrivalAnimation.NONE);
 	}
 
+	private static void sendWorldChange(Player player) {
+		PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player));
+		PacketSendUtility.sendPacket(player, new SM_PLAYER_SPAWN(player));
+		dismissPetOnArrival(player);
+	}
+
+	private static void movePetIfAllowed(Player player, int worldId, int instanceId, float x, float y, float z, byte heading) {
+		if (worldId != WorldMapType.LIVE_PARTY_CONCERT_HALL.getId())
+			World.getInstance().setPosition(player.getPet(), worldId, instanceId, x, y, z, heading);
+	}
+
+	private static void dismissPetOnArrival(Player player) {
+		if (player.getWorldId() != WorldMapType.LIVE_PARTY_CONCERT_HALL.getId())
+			return;
+
+		Pet pet = player.getPet();
+		if (pet != null && pet.getController().delete()) {
+			// The owner has already despawned and won't receive the visibility callback's packet.
+			PacketSendUtility.sendPacket(player, SM_PET.dismissed(pet.getObjectId()));
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_PET_CANT_SUMMON_HERE());
+		}
+	}
+
 	public static void teleportTo(Player player, WorldPosition pos) {
 		if (player.getWorldId() == pos.getMapId()) {
+			// instant move; a pending animated teleport must not fire its old destination afterwards
+			player.getController().cancelTask(TaskId.TELEPORT);
 			abortPlayerActions(player);
-			World.getInstance().setPosition(player.getPet(), pos.getMapId(), pos.getInstanceId(), pos.getX(), pos.getY(), pos.getZ(), pos.getHeading());
 			World.getInstance().setPosition(player, pos.getMapId(), pos.getInstanceId(), pos.getX(), pos.getY(), pos.getZ(), pos.getHeading());
+			movePetIfAllowed(player, pos.getMapId(), pos.getInstanceId(), pos.getX(), pos.getY(), pos.getZ(), pos.getHeading());
 			spawnOnSameMap(player);
 		} else if (player.isDead()) {
 			teleportDeadTo(player, pos.getMapId(), pos.getInstanceId(), pos.getX(), pos.getY(), pos.getZ(), pos.getHeading());
@@ -219,8 +276,8 @@ public class TeleportService {
 			InstanceService.onLeaveInstance(player);
 		}
 		World.getInstance().setPosition(player, worldId, instanceId, x, y, z, heading);
-		PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player.getPosition()));
-		PacketSendUtility.sendPacket(player, new SM_PLAYER_SPAWN(player));
+		movePetIfAllowed(player, worldId, instanceId, x, y, z, heading);
+		sendWorldChange(player);
 		player.setPortAnimation(ArrivalAnimation.LANDING);
 		PacketSendUtility.sendPacket(player, new SM_PLAYER_INFO(player));
 
@@ -409,12 +466,45 @@ public class TeleportService {
 			AuditLogger.log(player, "tried to change to invalid channel " + channel + " of map " + player.getWorldId() + " at " + player.getPosition());
 			return;
 		}
-		abortPlayerActions(player);
-		World.getInstance().setPosition(player, player.getWorldId(), channel + 1, player.getX(), player.getY(), player.getZ(), player.getHeading());
-		player.getController().startProtectionActiveTask();
-		PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player.getPosition()));
-		PacketSendUtility.sendPacket(player, new SM_PLAYER_SPAWN(player));
-		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_TELEPORT_ZONECHANNEL(channel));
+		if (!canChangeChannelNow(player, map)) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CANT_CHANGE_CHANNEL_NOW());
+			return;
+		}
+		// the cooldown counts from the end of any teleport, including the previous channel change
+		int cooldownSeconds = map.getTemplate().getChannelChangeCooldownSeconds();
+		int remainingSeconds = (int) (cooldownSeconds - player.getMillisSinceSpawn() / 1000);
+		if (remainingSeconds > 0) {
+			PacketSendUtility.sendPacket(player,
+				SM_SYSTEM_MESSAGE.STR_MSG_REMAIN_CHANGE_CHANNEL_COOLTIME(Integer.toString(cooldownSeconds), Integer.toString(remainingSeconds)));
+			return;
+		}
+		// retail sends the teleport request with the beam and only after the animation the channel message and the new world
+		sendLoc(player, player.getWorldId(), channel + 1, player.getX(), player.getY(), player.getZ(), player.getHeading(),
+			TeleportAnimation.FADE_OUT_BEAM,
+			() -> PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_TELEPORT_ZONECHANNEL(channel + 1)));
+	}
+
+	private static boolean canChangeChannelNow(Player player, WorldMap map) {
+		if (map.getInstanceCount() <= 1)
+			return false;
+		// retail does not check combat, but then a forged packet would let players escape a fight
+		if (player.getController().isInCombat())
+			return false;
+		return canRelocateOnMap(player);
+	}
+
+	static boolean canRelocateOnMap(Player player) {
+		if (player.isDead() || !player.isSpawned() || player.hasStore() || player.isTrading() || player.isLooting())
+			return false;
+		if (player.isFlying() || player.isUsingFlightTransporterOrWindstream() || player.isInPlayerMode(PlayerMode.RIDE))
+			return false;
+		if (player.isInState(CreatureState.RESTING) || player.isInState(CreatureState.CHAIR))
+			return false;
+		if ((player.getMoveController().getMovementMask() & MovementMask.VEHICLE) != 0 || player.getController().hasTask(TaskId.TELEPORT))
+			return false;
+		if (player.getInteractionTask() != null) // gathering or crafting
+			return false;
+		return GeoDataConfig.MODE != Mode.ON || !Float.isNaN(GeoService.getInstance().getZ(player, player.getZ() + 0.3f, player.getZ() - 0.3f));
 	}
 
 	public static void setEventPos(WorldPosition pos, Race race) {
@@ -464,38 +554,85 @@ public class TeleportService {
 		return true;
 	}
 
-	private static class SpawnTask implements Runnable {
+	/**
+	 * Executes a teleport that still waits for the client's confirmation.
+	 */
+	public static void executePendingTeleport(Player player) {
+		Future<?> task = player.getController().getTask(TaskId.TELEPORT);
+		if (task instanceof PendingTeleport pending && pending.spawnTask.animation() != TeleportAnimation.NONE)
+			pending.confirm();
+	}
 
-		private final Player player;
-		private final int worldId, instanceId;
-		private final float x, y, z;
-		private final byte h;
-		private final TeleportAnimation animation;
+	/**
+	 * Cancels a scheduled teleport, including a paid hotspot move or one still waiting for client confirmation.
+	 * 
+	 * @return The destination of the removed teleport, or null if none was pending, the player died, or the target instance is gone.
+	 */
+	public static WorldPosition cancelPendingTeleport(Player player) {
+		Future<?> task = player.getController().getAndRemoveTask(TaskId.TELEPORT);
+		if (task != null && !task.isDone()) {
+			task.cancel(false);
+			if (task instanceof PendingTeleport pending && pending.spawnTask.canComplete()) {
+				SpawnTask t = pending.spawnTask;
+				return World.getInstance().createPosition(t.worldId(), t.x(), t.y(), t.z(), t.h(), t.instanceId());
+			}
+		}
+		return null;
+	}
 
-		public SpawnTask(Player player, int worldId, int instanceId, float x, float y, float z, byte h, TeleportAnimation animation) {
-			this.player = player;
-			this.worldId = worldId;
-			this.instanceId = instanceId;
-			this.x = x;
-			this.y = y;
-			this.z = z;
-			this.h = h;
-			this.animation = animation;
+	private static final class PendingTeleport extends FutureTask<Void> {
+
+		private final SpawnTask spawnTask;
+		private final long earliestCompletion;
+		private final AtomicBoolean confirmed = new AtomicBoolean();
+
+		private PendingTeleport(SpawnTask spawnTask) {
+			super(spawnTask, null);
+			this.spawnTask = spawnTask;
+			earliestCompletion = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(MIN_ANIMATION_MILLIS);
+		}
+
+		private void confirm() {
+			if (isDone() || !confirmed.compareAndSet(false, true))
+				return;
+			long remaining = earliestCompletion - System.nanoTime();
+			if (remaining > 0)
+				ThreadPoolManager.getInstance().schedule(this::complete, remaining, TimeUnit.NANOSECONDS);
+			else
+				complete();
+		}
+
+		private void complete() {
+			if (spawnTask.player().getController().removeTask(TaskId.TELEPORT, this))
+				run();
+		}
+
+		@Override
+		protected void setException(Throwable t) {
+			super.setException(t);
+			log.error("Error teleporting {}", spawnTask.player, t);
+			if (!spawnTask.restoreFadedOutPlayer())
+				spawnTask.player.getClientConnection().close();
+		}
+	}
+
+	private record SpawnTask(Player player, int worldId, int instanceId, float x, float y, float z, byte h, TeleportAnimation animation,
+	                         Runnable onArrive) implements Runnable {
+
+		private boolean canComplete() {
+			return !player.isDead() && InstanceService.instanceExists(worldId, instanceId);
 		}
 
 		@Override
 		public void run() {
-			if (player.isSpawned())
+			if (!canComplete()) {
+				restoreFadedOutPlayer();
 				return;
-
-			if (animation != TeleportAnimation.NONE) { // this is a delayed teleport (triggered after animation end)
-				if (player.isDead() || !InstanceService.instanceExists(worldId, instanceId)) { // instance might be destroyed after animation end if unlucky
-					PacketSendUtility.sendPacket(player, new SM_PLAYER_INFO(player));
-					World.getInstance().spawn(player);
-					return;
-				}
-				abortPlayerActions(player);
 			}
+			abortPlayerActions(player);
+			// the player only leaves the world now (for animated teleports), so observers see the removal at the actual teleport
+			if (player.isSpawned())
+				World.getInstance().despawn(player, animation.getDefaultObjectDeleteAnimation());
 
 			int currentWorldId = player.getWorldId();
 			int currentInstance = player.getInstanceId();
@@ -504,21 +641,32 @@ public class TeleportService {
 				InstanceService.onLeaveInstance(player);
 			}
 			World.getInstance().setPosition(player, worldId, instanceId, x, y, z, h);
-			World.getInstance().setPosition(player.getPet(), worldId, instanceId, x, y, z, h);
+			movePetIfAllowed(player, worldId, instanceId, x, y, z, h);
 
 			player.setPortAnimation(animation.getDefaultArrivalAnimation());
+			if (onArrive != null)
+				onArrive.run();
 			if (currentWorldId == worldId && currentInstance == instanceId) {
 				// instant teleport when map is the same
 				spawnOnSameMap(player);
 			} else {
 				// teleport with full map reloading, player will spawn via CM_LEVEL_READY
-				PacketSendUtility.sendPacket(player, new SM_CHANNEL_INFO(player.getPosition()));
-				PacketSendUtility.sendPacket(player, new SM_PLAYER_SPAWN(player));
+				sendWorldChange(player);
 				if (DataManager.WORLD_MAPS_DATA.getTemplate(worldId).isInstance() && !WorldMapType.getWorld(worldId).isPersonal())
 					PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_INSTANCE_DUNGEON_OPENED_FOR_SELF(worldId));
 			}
 			if (player.isLegionMember() && player.getLegionMember().getWorldId() != worldId)
 				LegionService.getInstance().updateMemberInfo(player);
+		}
+
+		/**
+		 * Restores the character who has faded out from the teleport animation
+		 */
+		private boolean restoreFadedOutPlayer() {
+			if (animation == TeleportAnimation.NONE || !player.isSpawned() || player.isDead())
+				return false;
+			player.getController().onChangedPlayerAttributes();
+			return true;
 		}
 
 	}

@@ -2,16 +2,13 @@ package com.aionemu.gameserver.model.siege;
 
 import java.util.List;
 
-import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.Kisk;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeLegionReward;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeLocationTemplate;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeMercenaryZone;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.zone.ZoneInstance;
@@ -31,10 +28,6 @@ public class FortressLocation extends SiegeLocation {
 
 	public List<SiegeMercenaryZone> getSiegeMercenaryZones() {
 		return getTemplate().getSiegeMercenaryZones();
-	}
-
-	public boolean isEnemy(Creature creature) {
-		return creature.getRace().getRaceId() != getRace().getRaceId();
 	}
 
 	@Override
@@ -90,18 +83,6 @@ public class FortressLocation extends SiegeLocation {
 					break;
 			}
 		}
-	}
-
-	@Override
-	public void clearLocation() {
-		forEachCreature(creature -> {
-			if (isEnemy(creature)) {
-				if (creature instanceof Kisk kisk)
-					kisk.getController().die();
-				else if (creature instanceof Player player && !(player.isStaff() && SiegeConfig.IGNORE_STAFF_ON_LOCATION_CLEAR))
-					TeleportService.moveToBindLocation(player);
-			}
-		});
 	}
 
 	public enum SiegeBuffAction {

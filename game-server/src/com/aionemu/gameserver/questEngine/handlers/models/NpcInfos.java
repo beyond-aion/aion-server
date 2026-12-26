@@ -20,16 +20,10 @@ public class NpcInfos {
 	@XmlAttribute(name = "movie")
 	private int movie;
 
-	/**
-	 * Gets the value of the npcIds property.
-	 */
 	public List<Integer> getNpcIds() {
 		return npcIds;
 	}
 
-	/**
-	 * @return the movie
-	 */
 	public int getMovie() {
 		return movie;
 	}

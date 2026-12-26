@@ -17,10 +17,6 @@ import com.aionemu.gameserver.skillengine.effect.AbnormalState;
  */
 public class AttackEventHandler {
 
-	/**
-	 * @param npcAI
-	 * @param creature
-	 */
 	public static void onAttack(NpcAI npcAI, Creature creature) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onAttack");
@@ -42,8 +38,7 @@ public class AttackEventHandler {
 			WalkManager.stopWalking(npcAI);
 		}
 		npcAI.getOwner().getGameStats().renewLastAttackedTime();
-		boolean allowFight = npcAI.getState() != AIState.FEAR && !npcAI.getOwner().getEffectController().isAbnormalSet(AbnormalState.FEAR)
-				&& npcAI.getState() != AIState.CONFUSE && !npcAI.getOwner().getEffectController().isAbnormalSet(AbnormalState.CONFUSE);
+		boolean allowFight = npcAI.getState() != AIState.FEAR && !npcAI.getOwner().getEffectController().isAbnormalSet(AbnormalState.FEAR);
 		if (allowFight && npcAI.setStateIfNot(AIState.FIGHT)) {
 			if (npcAI.isLogging())
 				AILogger.info(npcAI, "onAttack() -> startAttacking");
@@ -55,16 +50,10 @@ public class AttackEventHandler {
 		}
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onForcedAttack(NpcAI npcAI) {
 		onAttack(npcAI, (Creature) npcAI.getOwner().getTarget());
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onAttackComplete(NpcAI npcAI) {
 		if (npcAI.isLogging()) {
 			AILogger.info(npcAI, "onAttackComplete: " + npcAI.getOwner().getGameStats().getLastAttackTimeDelta());
@@ -73,9 +62,6 @@ public class AttackEventHandler {
 		AttackManager.scheduleNextAttack(npcAI);
 	}
 
-	/**
-	 * @param npcAI
-	 */
 	public static void onFinishAttack(NpcAI npcAI) {
 		if (!npcAI.canThink()) {
 			return;

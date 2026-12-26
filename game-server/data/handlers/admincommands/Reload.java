@@ -35,7 +35,6 @@ public class Reload extends AdminCommand {
 			arcade - Reloads the Upgrade Arcade reward item list.
 			decomposables - Reloads content of item bundles.
 			items - Reloads item templates.
-			customdrops - Reloads drops for chests.
 			""");
 	}
 
@@ -77,10 +76,6 @@ public class Reload extends AdminCommand {
 		} else if (params[0].equalsIgnoreCase("config")) {
 			Config.load();
 			sendInfo(admin, "Configs successfully reloaded!");
-		} else if (params[0].equalsIgnoreCase("customdrops")) {
-			File xml = new File("./data/static_data/custom_drop/custom_drop.xml");
-			DataManager.CUSTOM_NPC_DROP = JAXBUtil.deserialize(xml, CustomDrop.class, "./data/static_data/static_data.xsd");
-			sendInfo(admin, DataManager.CUSTOM_NPC_DROP.size() + " custom drops loaded.");
 		} else if (params[0].equalsIgnoreCase("events")) {
 			List<EventTemplate> templates = new ArrayList<>();
 			Collection<File> files = XmlUtil.listFiles("./data/static_data/events/timed_events", true);
@@ -95,8 +90,9 @@ public class Reload extends AdminCommand {
 			long rewards = DataManager.UPGRADE_ARCADE_DATA.getRewards().stream().mapToLong(l -> l.getArcadeRewardItems().size()).sum();
 			sendInfo(admin, rewards + " upgrade arcade rewards loaded.");
 		} else if (params[0].equalsIgnoreCase("decomposables")) {
-			File xml = new File("./data/static_data/decomposable_items/decomposable_items.xml");
-			DataManager.DECOMPOSABLE_ITEMS_DATA = JAXBUtil.deserialize(xml, DecomposableItemsData.class, "./data/static_data/decomposable_items/decomposable_items.xsd");
+			Collection<File> files = XmlUtil.listFiles("./data/static_data/decomposable_items", true);
+			DataManager.DECOMPOSABLE_ITEMS_DATA.setData(
+				JAXBUtil.deserialize(files, DecomposableItemsData.class, "./data/static_data/decomposable_items/decomposable_items.xsd"));
 			sendInfo(admin, DataManager.DECOMPOSABLE_ITEMS_DATA.size() + " item bundles reloaded.");
 		} else
 			sendInfo(admin);

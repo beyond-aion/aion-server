@@ -1,5 +1,9 @@
 package com.aionemu.gameserver.utils;
 
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.HouseObject;
@@ -114,7 +118,6 @@ public class PositionUtil {
 	}
 
 	/**
-	 * @param clientHeading
 	 * @return Angle in degrees
 	 */
 	public static float convertHeadingToAngle(byte clientHeading) {
@@ -124,7 +127,6 @@ public class PositionUtil {
 	/**
 	 * @param float
 	 *          - angle in degrees
-	 * @return clientHeading
 	 */
 	public static byte convertAngleToHeading(float angle) {
 		return (byte) (angle / 3);
@@ -179,8 +181,6 @@ public class PositionUtil {
 	}
 
 	/**
-	 * Returns distance between two 3D points
-	 * 
 	 * @param point1
 	 *          first point
 	 * @param point2
@@ -218,6 +218,20 @@ public class PositionUtil {
 	}
 
 	/**
+	 * Calculates each distance only once, since sorting fails if objects move meanwhile.
+	 *
+	 * @return The objects in a new list, those nearest to the center first.
+	 */
+	public static <T extends VisibleObject> List<T> sortByDistance(Collection<T> objects, VisibleObject center) {
+		record ObjectDistance<T>(T object, double distance) {}
+		return objects.stream()
+			.map(object -> new ObjectDistance<>(object, getDistance(center, object)))
+			.sorted(Comparator.comparingDouble(ObjectDistance::distance))
+			.map(ObjectDistance::object)
+			.toList();
+	}
+
+	/**
 	 * @return The distance between two points (3D coordinates)
 	 */
 	public static double getDistance(float x1, float y1, float z1, float x2, float y2, float z2) {
@@ -252,6 +266,12 @@ public class PositionUtil {
 
 	public static boolean isInRange(VisibleObject obj, float x, float y, float z, float range) {
 		return isInRange(obj.getX(), obj.getY(), obj.getZ(), x, y, z, range);
+	}
+
+	public static boolean isInRange(float x1, float y1, float x2, float y2, float range) {
+		float dx = x1 - x2;
+		float dy = y1 - y2;
+		return dx * dx + dy * dy < range * range;
 	}
 
 	public static boolean isInRange(float x1, float y1, float z1, float x2, float y2, float z2, float range) {
@@ -342,8 +362,6 @@ public class PositionUtil {
 	}
 
 	/**
-	 * Returns closest point on segment to point
-	 * 
 	 * @param sx1
 	 *          segment x coord 1
 	 * @param sy1
@@ -356,7 +374,7 @@ public class PositionUtil {
 	 *          point x coord
 	 * @param py
 	 *          point y coord
-	 * @return closets point on segment to point
+	 * @return closest point on segment to point
 	 */
 	public static Point2D getClosestPointOnSegment(float sx1, float sy1, float sx2, float sy2, float px, float py) {
 		double xDelta = sx2 - sx1;

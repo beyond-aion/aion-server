@@ -10,10 +10,6 @@ import com.aionemu.gameserver.network.loginserver.LsClientPacket;
  */
 public class CM_ACCOUNT_RECONNECT_KEY extends LsClientPacket {
 
-	public CM_ACCOUNT_RECONNECT_KEY(int opCode) {
-		super(opCode);
-	}
-
 	/**
 	 * accountId of account that will be reconnecting.
 	 */

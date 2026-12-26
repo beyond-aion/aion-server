@@ -21,9 +21,6 @@ public class Location2D {
 	@XmlAttribute(name = "fly_path")
 	protected FlyPathType flyPath;
 
-	/**
-	 * @return the id
-	 */
 	public int getId() {
 		return id;
 	}

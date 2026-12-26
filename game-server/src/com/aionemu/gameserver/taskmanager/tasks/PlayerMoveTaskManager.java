@@ -1,6 +1,6 @@
 package com.aionemu.gameserver.taskmanager.tasks;
 
-import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -11,23 +11,23 @@ import com.aionemu.gameserver.taskmanager.AbstractPeriodicTaskManager;
  */
 public class PlayerMoveTaskManager extends AbstractPeriodicTaskManager {
 
-	private final Map<Integer, Creature> movingPlayers = new ConcurrentHashMap<>();
+	private final Set<Creature> movingPlayers = ConcurrentHashMap.newKeySet();
 
 	private PlayerMoveTaskManager() {
 		super(200);
 	}
 
 	public void addPlayer(Creature player) {
-		movingPlayers.put(player.getObjectId(), player);
+		movingPlayers.add(player);
 	}
 
 	public void removePlayer(Creature player) {
-		movingPlayers.remove(player.getObjectId());
+		movingPlayers.remove(player);
 	}
 
 	@Override
 	public void run() {
-		for (Creature player : movingPlayers.values()) {
+		for (Creature player : movingPlayers) {
 			if (player.isSpawned())
 				player.getMoveController().moveToDestination();
 			else

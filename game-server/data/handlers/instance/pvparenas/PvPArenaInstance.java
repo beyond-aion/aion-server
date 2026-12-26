@@ -127,6 +127,16 @@ public abstract class PvPArenaInstance extends GeneralInstanceHandler {
 	}
 
 	@Override
+	public boolean showResurrectionOptionsAfterForcedDeath() {
+		return true;
+	}
+
+	@Override
+	public int getResurrectionPointWaitMillis() {
+		return 5000;
+	}
+
+	@Override
 	public boolean onDie(Player victim, Creature lastAttacker) {
 		PvPArenaPlayerReward victimReward = getStatReward(victim);
 		PvPArenaPlayerReward winnerReward = null;

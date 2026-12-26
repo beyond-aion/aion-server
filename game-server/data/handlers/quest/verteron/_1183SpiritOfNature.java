@@ -56,9 +56,7 @@ public class _1183SpiritOfNature extends AbstractQuestHandler {
 							return sendQuestDialog(env, 1352);
 						}
 						case SETPRO1: {
-							if (player.getInventory().getItemCountByItemId(182200550) == 0)
-								if (!giveQuestItem(env, 182200550, 1))
-									return true;
+							giveQuestItem(env, 182200550, 1);
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
@@ -72,9 +70,7 @@ public class _1183SpiritOfNature extends AbstractQuestHandler {
 							return sendQuestDialog(env, 1693);
 						}
 						case SETPRO2: {
-							if (player.getInventory().getItemCountByItemId(182200565) == 0)
-								if (!giveQuestItem(env, 182200565, 1))
-									return true;
+							giveQuestItem(env, 182200565, 1);
 							qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
 							updateQuestStatus(env);
 							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));

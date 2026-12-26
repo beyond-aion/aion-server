@@ -1,12 +1,9 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Equipment;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_UPDATE_PLAYER_APPEARANCE;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
@@ -21,10 +18,6 @@ public class CM_EQUIP_ITEM extends AionClientPacket {
 	private int itemObjId;
 	private byte action;
 
-	public CM_EQUIP_ITEM(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
-
 	@Override
 	protected void readImpl() {
 		action = readC(); // 0/1/2 = equip/unequip/switch weapons
@@ -36,6 +29,7 @@ public class CM_EQUIP_ITEM extends AionClientPacket {
 	protected void runImpl() {
 		final Player activePlayer = getConnection().getActivePlayer();
 
+		activePlayer.getHotspot().cancel();
 		activePlayer.getController().cancelUseItem();
 
 		if (!PlayerRestrictions.canChangeEquip(activePlayer))

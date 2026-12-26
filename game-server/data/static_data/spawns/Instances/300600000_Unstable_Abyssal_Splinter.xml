@@ -63,7 +63,7 @@
 		</spawn>
 		<!-- Unstable Kaluva the Fourth -->
 		<spawn npc_id="219553">
-			<spot x="634.77765" y="557.0182" z="425.0" h="113" />
+			<spot x="634.77765" y="557.0182" z="423.1541" h="113" />
 		</spawn>
 		<!-- Unstable Pazuzu -->
 		<spawn npc_id="219554">
@@ -142,8 +142,8 @@
 		</spawn>
 		<!-- Teleportation Device -->
 		<spawn npc_id="283202">
-			<spot x="302.201" y="735.16" z="197.668" h="17" />
-			<spot x="334.001" y="707.736" z="197.779" h="32" />
+			<spot x="302.201" y="735.16" z="197.3694" h="17" />
+			<spot x="334.001" y="707.736" z="197.6787" h="32" />
 			<spot x="362.192" y="741.592" z="197.301" h="67" />
 		</spawn>
 	</spawn_map>

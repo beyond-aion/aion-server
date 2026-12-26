@@ -1,26 +1,30 @@
 /*
- * DB changes since a31c1df (29.09.2026)
+ * DB changes since 620fc69 (18.11.2026)
  */
 
-UPDATE `player_skills` SET `skill_level` = 1 WHERE (`skill_id` < 30000 OR `skill_id` = 40009);
+ALTER TABLE `player_pets`
+	ADD COLUMN `color` int NOT NULL DEFAULT '0' AFTER `decoration`,
+	ADD COLUMN `face` int NOT NULL DEFAULT '0' AFTER `color`,
+	ADD COLUMN `head` int NOT NULL DEFAULT '0' AFTER `face`;
+
+ALTER TABLE `player_pets`
+	DROP COLUMN `mood_started`,
+	DROP COLUMN `counter`,
+	DROP COLUMN `mood_cd_started`,
+	DROP COLUMN `gift_cd_started`,
+	DROP COLUMN `despawn_time`;
+
+CREATE TABLE IF NOT EXISTS `player_studio_scripts` (
+  `player_id` int NOT NULL,
+  `script_id` tinyint NOT NULL,
+  `script` blob NOT NULL,
+  `uncompressed_size` int NOT NULL,
+  PRIMARY KEY (`player_id`,`script_id`),
+  CONSTRAINT `player_studio_scripts_player_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `house_bids`
+	ADD COLUMN `step` bigint NOT NULL DEFAULT '100000' AFTER `bid`;
 
 ALTER TABLE `players`
-	ADD COLUMN `pvp_exp` bigint NOT NULL DEFAULT '0' AFTER `reposte_energy`;
-
-ALTER TABLE `player_recipes`
-	ADD COLUMN `production_limit` tinyint NOT NULL DEFAULT '0' AFTER `recipe_id`;
-
-ALTER TABLE `player_appearance`
-	RENAME COLUMN `jaw_height` TO `chin_height`,
-	RENAME COLUMN `chin_jut` TO `cheek_bones`;
-
-ALTER TABLE `house_scripts`
-	ADD COLUMN `script_data` blob NULL AFTER `script_id`,
-	ADD COLUMN `uncompressed_size` int NOT NULL DEFAULT '0' AFTER `script_data`;
-UPDATE `house_scripts` SET
-	`uncompressed_size` = LENGTH(CONVERT(`script` USING utf16le)),
-	`script_data` = SUBSTRING(COMPRESS(CAST(CONVERT(`script` USING utf16le) AS BINARY)), 5);
-ALTER TABLE `house_scripts`
-	DROP COLUMN `script`,
-	CHANGE COLUMN `script_data` `script` blob NOT NULL,
-	ALTER COLUMN `uncompressed_size` DROP DEFAULT;
+	ADD COLUMN `hotspot_cooldown_end` bigint NOT NULL DEFAULT '0' AFTER `world_owner`;

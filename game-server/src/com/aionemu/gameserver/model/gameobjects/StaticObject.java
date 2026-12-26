@@ -12,7 +12,12 @@ import com.aionemu.gameserver.world.WorldPosition;
 public class StaticObject extends VisibleObject {
 
 	public StaticObject(StaticObjectController controller, SpawnTemplate spawnTemplate, VisibleObjectTemplate objectTemplate) {
-		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()), true);
+		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()));
 		controller.setOwner(this);
+	}
+
+	@Override
+	public boolean isAutoReleaseObjectId() {
+		return true;
 	}
 }

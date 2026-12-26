@@ -37,9 +37,6 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute(name = "group_drop")
 	private GroupDropType groupDrop;
 
-	@XmlAttribute(name = "height")
-	private float height = 1;
-
 	@XmlElement(name = "stats")
 	private StatsTemplate statsTemplate;
 
@@ -82,10 +79,6 @@ public class NpcTemplate extends CreatureTemplate {
 	@XmlAttribute(name = "war_flag")
 	private int warFlagGroupId;
 
-	/*
-	 * @XmlAttribute(name = "item_upgrade") private int itemUpgrade;
-	 */
-
 	@XmlAttribute(name = "hpgauge")
 	private int hpGauge;
 
@@ -103,6 +96,9 @@ public class NpcTemplate extends CreatureTemplate {
 
 	@XmlAttribute
 	private boolean floatcorpse;
+
+	@XmlAttribute(name = "rotation")
+	private NpcRotation rotation = NpcRotation.ALWAYS;
 
 	@XmlElement(name = "bound_radius")
 	private BoundRadius boundRadius;
@@ -143,10 +139,6 @@ public class NpcTemplate extends CreatureTemplate {
 	@Override
 	public String getName() {
 		return name;
-	}
-
-	public float getHeight() {
-		return height;
 	}
 
 	public NpcEquippedGear getEquipment() {
@@ -234,10 +226,6 @@ public class NpcTemplate extends CreatureTemplate {
 		return warFlagGroupId;
 	}
 
-	/*
-	 * public int getItemUpgrade() { return itemUpgrade; }
-	 */
-
 	public int getHpGauge() {
 		return hpGauge;
 	}
@@ -252,8 +240,8 @@ public class NpcTemplate extends CreatureTemplate {
 
 	@Override
 	public BoundRadius getBoundRadius() {
-		// TODO all npcs should have BR in xml
-		return boundRadius != null ? boundRadius : super.getBoundRadius();
+		// A few NPCs have no bounds in the data; the client expects the default cylinder instead of a zero one.
+		return boundRadius != null ? boundRadius : BoundRadius.DEFAULT;
 	}
 
 	public NpcTemplateType getNpcTemplateType() {
@@ -277,7 +265,6 @@ public class NpcTemplate extends CreatureTemplate {
 	}
 
 	/**
-	 * @param action
 	 * @return True if the npc supports this function/action.
 	 */
 	public boolean supportsAction(int dialogActionId) {
@@ -308,9 +295,6 @@ public class NpcTemplate extends CreatureTemplate {
 		return talkInfo != null;
 	}
 
-	/**
-	 * @return the hasDialog
-	 */
 	public boolean isDialogNpc() {
 		return talkInfo != null && talkInfo.isDialogNpc();
 	}
@@ -323,11 +307,12 @@ public class NpcTemplate extends CreatureTemplate {
 		return massiveLoot;
 	}
 
-	/**
-	 * @return the floatcorpse
-	 */
 	public boolean isFloatCorpse() {
 		return floatcorpse;
+	}
+
+	public NpcRotation getRotation() {
+		return rotation;
 	}
 
 	public GroupDropType getGroupDrop() {

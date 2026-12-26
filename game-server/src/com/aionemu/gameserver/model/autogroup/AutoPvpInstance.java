@@ -42,7 +42,7 @@ public class AutoPvpInstance extends AutoInstance {
 		if (playersByRace.isEmpty()) {
 			TemporaryPlayerTeam<?> team;
 			if (getMaxPlayers(player.getRace()) <= 6)
-				team = PlayerGroupService.createGroup(player, player, TeamType.AUTO_GROUP, 0);
+				team = PlayerGroupService.createGroup(player, player, TeamType.AUTO_GROUP);
 			else
 				team = PlayerAllianceService.createAlliance(player, player, TeamType.AUTO_ALLIANCE);
 			int teamId = team.getObjectId();

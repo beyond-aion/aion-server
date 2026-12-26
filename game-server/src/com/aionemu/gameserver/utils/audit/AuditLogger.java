@@ -18,6 +18,13 @@ public class AuditLogger {
 
 	private static final Logger log = LoggerFactory.getLogger("AUDIT_LOG");
 
+	// Reporting a player must never punish the reporter.
+	public static void logPlayerReport(Player reporter, Player target) {
+		if (LoggingConfig.LOG_AUDIT)
+			log.info("{} at {} reported {} at {}", reporter, reporter.getPosition(), target, target.getPosition());
+		notifyStaff(ChatUtil.charName(reporter) + " reported " + ChatUtil.charName(target));
+	}
+
 	/**
 	 * Replaces control characters so a client cannot forge log lines
 	 */
@@ -52,9 +59,13 @@ public class AuditLogger {
 		if (LoggingConfig.LOG_AUDIT)
 			log.info("{} {}", player, message);
 
+		notifyStaff(ChatUtil.charName(player) + " " + message);
+	}
+
+	private static void notifyStaff(String message) {
 		for (Player gm : GMService.getInstance().getOnlineStaffMembers()) {
 			if (gm.hasAccess(AdminConfig.AUDIT_INFO))
-				PacketSendUtility.sendMessage(gm, ChatUtil.charName(player) + " " + message, ChatType.YELLOW);
+				PacketSendUtility.sendMessage(gm, message, ChatType.YELLOW);
 		}
 	}
 }

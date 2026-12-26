@@ -1,9 +1,5 @@
 package com.aionemu.gameserver.dataholders;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
 import jakarta.xml.bind.Unmarshaller;
@@ -12,7 +8,6 @@ import jakarta.xml.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.GameServerError;
 import com.aionemu.gameserver.dataholders.loadingutils.StaticDataListener;
 import com.aionemu.gameserver.model.templates.mail.Mails;
 
@@ -28,7 +23,7 @@ public class StaticData {
 	@XmlElement(name = "world_maps")
 	public WorldMapsData worldMapsData;
 
-	@XmlElement(name = "weather")
+	@XmlElement(name = "weather_maps")
 	public MapWeatherData mapWeatherData;
 
 	@XmlElement(name = "npc_trade_list")
@@ -75,9 +70,6 @@ public class StaticData {
 
 	@XmlElement(name = "npc_templates")
 	public NpcData npcData;
-
-	@XmlElement(name = "custom_drop")
-	public CustomDrop customNpcDrop;
 
 	@XmlElement(name = "npc_shouts")
 	public NpcShoutData npcShoutData;
@@ -311,15 +303,13 @@ public class StaticData {
 	public SignetDataTemplates signetDataTemplates;
 
 	@XmlTransient
-	private List<Future<?>> afterUnmarshalTasks;
-	@XmlTransient
 	private Future<?> validationTask;
 
 	void beforeUnmarshal(Unmarshaller unmarshaller, Object parent) {
 		unmarshaller.setListener(new StaticDataListener(this));
 	}
 
-	void afterUnmarshal(Unmarshaller unmarshaller, Object parent) {
+	public void afterUnmarshal(Unmarshaller unmarshaller, Object parent) {
 		Logger log = LoggerFactory.getLogger(StaticData.class);
 		log.info("Loaded {} maps", worldMapsData.size());
 		log.info("Loaded {} material ids", materiaData.size());
@@ -335,7 +325,6 @@ public class StaticData {
 		log.info("Loaded {} item bonus templates", itemRandomBonuses.size());
 		log.info("Loaded {} bonus item group templates and {} pet food items", itemGroupsData.bonusSize(), itemGroupsData.petFoodSize());
 		log.info("Loaded {} npc templates", npcData.size());
-		log.info("Loaded {} custom npc drops", customNpcDrop.size());
 		log.info("Loaded {} system mail templates", systemMailTemplates.size());
 		log.info("Loaded {} npc shout templates", npcShoutData.size());
 		log.info("Loaded {} pet templates and {} food flavours", petData.size(), petFeedData.size());
@@ -424,23 +413,4 @@ public class StaticData {
 		return validationTask;
 	}
 
-	public void addAfterUnmarshalTask(Future<?> task) {
-		if (afterUnmarshalTasks == null)
-			afterUnmarshalTasks = new ArrayList<>();
-		afterUnmarshalTasks.add(task);
-	}
-
-	void waitForAfterUnmarshalTasksToFinish() {
-		if (afterUnmarshalTasks == null)
-			return;
-		afterUnmarshalTasks.forEach(task -> {
-			try {
-				task.get();
-			} catch (InterruptedException | CancellationException ignored) {
-			} catch (ExecutionException e) {
-				throw e.getCause() instanceof Error ? (Error) e.getCause() : new GameServerError(e.getCause());
-			}
-		});
-		afterUnmarshalTasks = null;
-	}
 }

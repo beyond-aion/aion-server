@@ -104,4 +104,14 @@ public interface InstanceHandler {
 	boolean allowSelfReviveByItem();
 	boolean allowKiskRevive();
 	boolean allowInstanceRevive();
+
+	/**
+	 * @return True if a lethal fall or a death after an Abyss defense hit shows the resurrection options instead of triggering an automatic revive.
+	 */
+	boolean showResurrectionOptionsAfterForcedDeath();
+
+	/**
+	 * @return Milliseconds after the death window opens until it allows the revive at the resurrection point of the instance or area.
+	 */
+	int getResurrectionPointWaitMillis();
 }

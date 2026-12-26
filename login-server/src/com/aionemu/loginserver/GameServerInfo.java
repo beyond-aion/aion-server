@@ -1,7 +1,7 @@
 package com.aionemu.loginserver;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.aionemu.loginserver.model.Account;
 import com.aionemu.loginserver.network.gameserver.GsConnection;
@@ -42,7 +42,7 @@ public class GameServerInfo {
 	/**
 	 * gsConnection - if GameServer is connected to LoginServer.
 	 */
-	private GsConnection gscHandler;
+	private volatile GsConnection gscHandler; // set by the packets of the game server, read by those of the clients
 
 	/**
 	 * minimum access level to be able to connect to this game server
@@ -57,15 +57,8 @@ public class GameServerInfo {
 	/**
 	 * Map<AccId,Account> of accounts logged in on this GameServer.
 	 */
-	private final Map<Integer, Account> accountsOnGameServer = new HashMap<>();
+	private final Map<Integer, Account> accountsOnGameServer = new ConcurrentHashMap<>(); // changed by packets of game servers, which run concurrently
 
-	/**
-	 * Constructor.
-	 * 
-	 * @param id
-	 * @param ip
-	 * @param password
-	 */
 	public GameServerInfo(byte id, String ipMask, String password) {
 		this.id = id;
 		this.ipMask = ipMask;
@@ -110,8 +103,6 @@ public class GameServerInfo {
 
 	/**
 	 * Set port for this GameServer.
-	 * 
-	 * @param port
 	 */
 	public void setPort(int port) {
 		this.port = port;
@@ -138,8 +129,6 @@ public class GameServerInfo {
 
 	/**
 	 * Returns active GsConnection for this GameServer or null if this GameServer is down.
-	 * 
-	 * @return GsConnection
 	 */
 	public final GsConnection getConnection() {
 		return gscHandler;
@@ -147,8 +136,6 @@ public class GameServerInfo {
 
 	/**
 	 * Set active GsConnection.
-	 * 
-	 * @param gsConnection
 	 */
 	public final void setConnection(GsConnection gscHandler) {
 		this.gscHandler = gscHandler;
@@ -173,8 +160,6 @@ public class GameServerInfo {
 
 	/**
 	 * Set max allowed players for this GameServer.
-	 * 
-	 * @param maxPlayers
 	 */
 	public final void setMaxPlayers(int maxPlayers) {
 		this.maxPlayers = maxPlayers;
@@ -186,13 +171,13 @@ public class GameServerInfo {
 	 * @return true if GameServer is Online.
 	 */
 	public final boolean isOnline() {
+		GsConnection gscHandler = this.gscHandler;
 		return gscHandler != null && gscHandler.getState() == State.AUTHED;
 	}
 
 	/**
 	 * Check if given account is already on This GameServer
 	 * 
-	 * @param accountId
 	 * @return true if account is on this GameServer
 	 */
 	public final boolean isAccountOnGameServer(int accountId) {
@@ -202,7 +187,6 @@ public class GameServerInfo {
 	/**
 	 * Remove account from this GameServer
 	 * 
-	 * @param accountId
 	 * @return removed account.
 	 */
 	public final Account removeAccountFromGameServer(int accountId) {
@@ -211,17 +195,12 @@ public class GameServerInfo {
 
 	/**
 	 * Add account to this GameServer
-	 * 
-	 * @param acc
 	 */
 	public final void addAccountToGameServer(Account acc) {
 		accountsOnGameServer.put(acc.getId(), acc);
 	}
 
 	/**
-	 * Get Account object from account on GameServer list.
-	 * 
-	 * @param accountId
 	 * @return Account object if account is on this game server or null.
 	 */
 	public final Account getAccountFromGameServer(int accountId) {

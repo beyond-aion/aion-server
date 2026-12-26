@@ -15,10 +15,6 @@ import com.aionemu.gameserver.world.knownlist.PlayerAwareKnownList;
  */
 public class StaticObjectSpawnManager {
 
-	/**
-	 * @param spawnGroup
-	 * @param instanceIndex
-	 */
 	public static void spawnTemplate(SpawnGroup spawn, int instanceIndex) {
 		VisibleObjectTemplate objectTemplate = DataManager.ITEM_DATA.getItemTemplate(spawn.getNpcId());
 		if (objectTemplate == null)
@@ -41,11 +37,6 @@ public class StaticObjectSpawnManager {
 		}
 	}
 
-	/**
-	 * @param visibleObject
-	 * @param spawn
-	 * @param instanceIndex
-	 */
 	private static void bringIntoWorld(VisibleObject visibleObject, SpawnTemplate spawn, int instanceIndex) {
 		World world = World.getInstance();
 		world.storeObject(visibleObject);

@@ -30,66 +30,47 @@ public enum ItemSlot {
 	SUB_OFF_HAND(1L << 18),
 	PLUME(1L << 19),
 
-	// combo
-	MAIN_OR_SUB(MAIN_HAND.slotIdMask | SUB_HAND.slotIdMask, true), // 3
-	MAIN_OFF_OR_SUB_OFF(MAIN_OFF_HAND.slotIdMask | SUB_OFF_HAND.slotIdMask, true),
-	EARRING_RIGHT_OR_LEFT(EARRINGS_LEFT.slotIdMask | EARRINGS_RIGHT.slotIdMask, true), // 192
-	RING_RIGHT_OR_LEFT(RING_LEFT.slotIdMask | RING_RIGHT.slotIdMask, true), // 768
-	SHARD_RIGHT_OR_LEFT(POWER_SHARD_LEFT.slotIdMask | POWER_SHARD_RIGHT.slotIdMask, true), // 24576
-	RIGHT_HAND(MAIN_HAND.slotIdMask | MAIN_OFF_HAND.slotIdMask, true),
-	LEFT_HAND(SUB_HAND.slotIdMask | SUB_OFF_HAND.slotIdMask, true),
-	VISIBLE(MAIN_HAND.slotIdMask
-					| SUB_HAND.slotIdMask
-					| HELMET.slotIdMask
-					| TORSO.slotIdMask
-					| GLOVES.slotIdMask
-					| BOOTS.slotIdMask
-					| EARRINGS_LEFT.slotIdMask
-					| EARRINGS_RIGHT.slotIdMask
-					| NECKLACE.slotIdMask
-					| SHOULDER.slotIdMask
-					| PANTS.slotIdMask
-					| POWER_SHARD_RIGHT.slotIdMask
-					| POWER_SHARD_LEFT.slotIdMask
-					| WINGS.slotIdMask
-					| PLUME.slotIdMask,
-					true), // rings were designed to be visible (at the players thumbs), but they have no skins
-
 	// STIGMA slots
 	STIGMA1(1L << 30),
 	STIGMA2(1L << 31),
 	STIGMA3(1L << 32),
-
-	REGULAR_STIGMAS(STIGMA1.slotIdMask | STIGMA2.slotIdMask | STIGMA3.slotIdMask, true),
 	ADV_STIGMA1(1L << 33),
 	ADV_STIGMA2(1L << 34),
 	ADV_STIGMA3(1L << 35),
 
-	ADVANCED_STIGMAS(ADV_STIGMA1.slotIdMask | ADV_STIGMA2.slotIdMask | ADV_STIGMA3.slotIdMask, true),
+	// combo
+	MAIN_OR_SUB(MAIN_HAND, SUB_HAND),
+	MAIN_OFF_OR_SUB_OFF(MAIN_OFF_HAND, SUB_OFF_HAND),
+	EARRING_RIGHT_OR_LEFT(EARRINGS_LEFT, EARRINGS_RIGHT),
+	RING_RIGHT_OR_LEFT(RING_LEFT, RING_RIGHT),
+	SHARD_RIGHT_OR_LEFT(POWER_SHARD_LEFT, POWER_SHARD_RIGHT),
+	RIGHT_HAND(MAIN_HAND, MAIN_OFF_HAND),
+	LEFT_HAND(SUB_HAND, SUB_OFF_HAND),
+	VISIBLE(MAIN_OR_SUB, HELMET, TORSO, GLOVES, BOOTS, EARRING_RIGHT_OR_LEFT, NECKLACE, SHOULDER, PANTS, SHARD_RIGHT_OR_LEFT, WINGS, PLUME), // rings were designed to be visible (at the players thumbs), but they have no skins
+	REGULAR_STIGMAS(STIGMA1, STIGMA2, STIGMA3),
+	ADVANCED_STIGMAS(ADV_STIGMA1, ADV_STIGMA2, ADV_STIGMA3),
+	ALL_STIGMA(REGULAR_STIGMAS, ADVANCED_STIGMAS);
 
-	ALL_STIGMA(REGULAR_STIGMAS.slotIdMask | ADVANCED_STIGMAS.slotIdMask, true);
+	private final long slotIdMask;
+	private final boolean combo;
 
-	private long slotIdMask;
-	private boolean combo;
-
-	private ItemSlot(long mask) {
-		this(mask, false);
+	ItemSlot(long mask) {
+		slotIdMask = mask;
+		combo = false;
 	}
 
-	private ItemSlot(long mask, boolean combo) {
-		if (mask == 0)
-			throw new InstantiationError("ItemSlot mask cannot be 0");
+	ItemSlot(ItemSlot firstSlot, ItemSlot secondSlot, ItemSlot... moreSlots) {
+		long mask = firstSlot.slotIdMask | secondSlot.slotIdMask;
+		for (ItemSlot itemSlot : moreSlots)
+			mask |= itemSlot.slotIdMask;
 		this.slotIdMask = mask;
-		this.combo = combo;
+		this.combo = true;
 	}
 
 	public long getSlotIdMask() {
 		return slotIdMask;
 	}
 
-	/**
-	 * @return the combo
-	 */
 	public boolean isCombo() {
 		return combo;
 	}
@@ -133,7 +114,7 @@ public enum ItemSlot {
 			if (!itemSlot.isCombo() && (slotIdMask & itemSlot.slotIdMask) == itemSlot.slotIdMask)
 				slots.add(itemSlot);
 		}
-		return slots.toArray(new ItemSlot[slots.size()]);
+		return slots.toArray(ItemSlot[]::new);
 	}
 
 	public static ItemSlot getSlotFor(long slot) {

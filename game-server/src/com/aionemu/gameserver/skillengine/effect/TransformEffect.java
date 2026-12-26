@@ -58,7 +58,6 @@ public abstract class TransformEffect extends EffectTemplate {
 	@Override
 	public void endEffect(Effect effect) {
 		final Creature effected = effect.getEffected();
-
 		TransformEffect temp = null;
 		for (Effect tmp : effected.getEffectController().getAbnormalEffects()) {
 			for (EffectTemplate template : tmp.getEffectTemplates()) {

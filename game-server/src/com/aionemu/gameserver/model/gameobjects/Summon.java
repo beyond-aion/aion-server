@@ -22,6 +22,7 @@ import com.aionemu.gameserver.model.summons.SummonRelease;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplateType;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
+import com.aionemu.gameserver.utils.idfactory.IDFactory;
 import com.aionemu.gameserver.world.WorldPosition;
 
 /**
@@ -37,8 +38,8 @@ public class Summon extends Creature {
 	private SkillElement alwaysResistElement = SkillElement.NONE;
 	private int summonedBySkillId, liveTime;
 
-	public Summon(int objId, SummonController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate, Player master, int time) {
-		super(objId, controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()), true);
+	public Summon(SummonController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate, Player master, int time) {
+		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()));
 		controller.setOwner(this);
 		moveController = controller instanceof SiegeWeaponController ? new SiegeWeaponMoveController(this) : new SummonMoveController(this);
 		this.liveTime = time;
@@ -65,6 +66,11 @@ public class Summon extends Creature {
 					break;
 			}
 		}
+	}
+
+	@Override
+	public boolean isAutoReleaseObjectId() {
+		return true;
 	}
 
 	@Override
@@ -236,8 +242,8 @@ public class Summon extends Creature {
 		return pendingRelease != null;
 	}
 
-	public void addSkillOrder(int skillId, int skillLvl, Creature target, int hate, boolean release) {
-		skillOrders.add(new SkillOrder(skillId, skillLvl, target, hate, release));
+	public void addSkillOrder(int skillId, int skillLvl, Creature target, boolean release) {
+		skillOrders.add(new SkillOrder(skillId, skillLvl, target, release));
 	}
 
 	public SkillOrder retrieveNextSkillOrder() {

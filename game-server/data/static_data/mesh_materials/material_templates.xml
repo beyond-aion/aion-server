@@ -4,7 +4,7 @@
         <skill id="8269" level="1" target="PLAYER" frequency="3"/>
     </material>
     <material id="13">
-        <skill id="8341" level="1" target="PLAYER" frequency="3"/>
+        <skill id="8341" level="1" target="ALL" frequency="3"/>
     </material>
     <material id="14">
         <skill id="12029" level="1" target="PLAYER" frequency="1"/>
@@ -13,7 +13,7 @@
         <skill id="12039" level="1" target="PLAYER" frequency="1"/>
     </material>
     <material id="16">
-        <skill id="12054" level="1" target="PLAYER" frequency="1"/>
+        <skill id="12054" level="1" target="ALL" frequency="1"/>
     </material>
     <material id="60">
         <skill id="8302" level="1" target="PLAYER" frequency="5"/>

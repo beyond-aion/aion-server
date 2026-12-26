@@ -1,13 +1,10 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import java.util.Set;
-
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.gameobjects.player.CustomPlayerState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.AionClientPacket;
-import com.aionemu.gameserver.network.aion.AionConnection.State;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.restrictions.PlayerRestrictions;
@@ -25,38 +22,26 @@ import com.aionemu.gameserver.world.World;
  */
 public class CM_CHAT_MESSAGE_WHISPER extends AionClientPacket {
 
-	/**
-	 * To whom this message is sent
-	 */
-	private String name;
+	private static final int MAX_MESSAGE_LENGTH = 255;
 
-	/**
-	 * Message text
-	 */
+	private String receiverName;
 	private String message;
 
-	/**
-	 * Constructs new client packet instance.
-	 * 
-	 * @param opcode
-	 */
-	public CM_CHAT_MESSAGE_WHISPER(int opcode, Set<State> validStates) {
-		super(opcode, validStates);
-	}
-
-	/**
-	 * Read message
-	 */
 	@Override
 	protected void readImpl() {
-		name = readS();
+		receiverName = readS();
 		message = readS();
 	}
 
 	@Override
 	protected void runImpl() {
-		String realName = ChatUtil.getRealCharName(name);
+		String realName = ChatUtil.getRealCharName(receiverName);
 		Player sender = getConnection().getActivePlayer();
+
+		if (message.length() > MAX_MESSAGE_LENGTH) {
+			AuditLogger.log(sender, "sent whisper message with " + message.length() + " chars (the client only allows " + MAX_MESSAGE_LENGTH + ")");
+			return;
+		}
 
 		if (message.chars().anyMatch(ChatUtil::isInvalidCharacter)) {
 			AuditLogger.log(sender, "sent whisper message containing control characters: " + message);
