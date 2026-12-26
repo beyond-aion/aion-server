@@ -163,6 +163,11 @@ public class ItemSocketService {
 			return;
 		}
 
+		if (!weapon.isIdentified()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_PROC_ENCHANTED_NEED_IDENTIFY(weapon.getL10n()));
+			return;
+		}
+
 		if (!weapon.canSocketGodstone()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_PROC_NOT_PROC_GIVABLE_ITEM(weapon.getL10n()));
 			AuditLogger.log(player, "tried to insert godstone in not compatible item " + weapon.getItemId());

@@ -35,6 +35,11 @@ public class ArmsfusionService {
 			return;
 		}
 
+		if (!mainWeapon.isIdentified()) { // the second weapon does not have to be identified
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMPOUND_ERROR_NOT_IDENTIFY(mainWeapon.getL10n()));
+			return;
+		}
+
 		if (!mainWeapon.getItemTemplate().isCanFuse() || !fuseWeapon.getItemTemplate().isCanFuse()) {
 			Item item = mainWeapon.getItemTemplate().isCanFuse() ? mainWeapon : fuseWeapon;
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_COMPOUND_ERROR_NOT_AVAILABLE(item.getL10n()));

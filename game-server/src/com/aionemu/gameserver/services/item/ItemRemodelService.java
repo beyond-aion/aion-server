@@ -38,6 +38,11 @@ public class ItemRemodelService {
 			return;
 		}
 
+		if (!keepItem.isIdentified()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CHANGE_ITEM_SKIN_NEED_IDENTIFY(keepItem.getL10n()));
+			return;
+		}
+
 		if (keepItem.getItemTemplate().getUseLimits() != null && extractItem.getItemTemplate().getUseLimits() != null) {
 			Gender keepItemGender = keepItem.getItemTemplate().getUseLimits().getGenderPermitted();
 			Gender extractItemGender = extractItem.getItemTemplate().getUseLimits().getGenderPermitted();

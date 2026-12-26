@@ -35,6 +35,10 @@ public class DyeAction extends AbstractItemAction {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_ITEM_COLOR_ERROR());
 			return false;
 		}
+		if (targetItem != null && !targetItem.isIdentified()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ITEM_COLOR_CHANGE_NEED_IDENTIFY());
+			return false;
+		}
 		if (targetHouseObject != null) {
 			if (color.equals("no") && targetHouseObject.getColor() == null) {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ITEM_PAINT_ERROR_CANNOTREMOVE());

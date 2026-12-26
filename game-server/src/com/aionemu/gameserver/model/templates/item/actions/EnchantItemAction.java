@@ -58,6 +58,10 @@ public class EnchantItemAction extends AbstractItemAction {
 		if (parentItem.getItemTemplate().getItemGroup() == ItemGroup.ENCHANTMENT) {
 			if (targetItem.getItemTemplate().isNoEnchant())
 				return false;
+			if (!targetItem.isIdentified()) {
+				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_ENCHANT_ITEM_NEED_IDENTIFY(targetItem.getL10n()));
+				return false;
+			}
 			if (targetItem.getItemTemplate().getMaxEnchantLevel() == 0 && !targetItem.getItemTemplate().canExceedEnchant()) {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_OPTION_IT_CAN_NOT_BE_GIVEN_OPTION(targetItem.getItemTemplate().getL10n(),
 					parentItem.getItemTemplate().getL10n()));
@@ -79,6 +83,11 @@ public class EnchantItemAction extends AbstractItemAction {
 
 		if (!isManastone(parentItem) || !isSocketable(targetItem))
 			return false;
+
+		if (!targetItem.isIdentified()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_OPTION_NEED_IDENTIFY(targetItem.getL10n()));
+			return false;
+		}
 
 		// only the part whose sockets receive the stone counts: the main weapon or the fused one (params[0] is the target slot, 1 = main)
 		boolean fusedPart = params.length > 0 && params[0] instanceof Integer targetWeapon && targetWeapon != 1;

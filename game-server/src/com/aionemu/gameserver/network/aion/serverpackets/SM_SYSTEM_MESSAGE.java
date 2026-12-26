@@ -26087,6 +26087,55 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 	}
 
 	/**
+	 * %0 must be identified before it can be enchanted.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_ENCHANT_ITEM_NEED_IDENTIFY(String value0) {
+		return new SM_SYSTEM_MESSAGE(1401590, value0);
+	}
+
+	/**
+	 * %0 must be identified before manastones can be socketed.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_GIVE_ITEM_OPTION_NEED_IDENTIFY(String value0) {
+		return new SM_SYSTEM_MESSAGE(1401591, value0);
+	}
+
+	/**
+	 * %0 must be identified before a godstone can be socketed.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_GIVE_ITEM_PROC_ENCHANTED_NEED_IDENTIFY(String value0) {
+		return new SM_SYSTEM_MESSAGE(1401592, value0);
+	}
+
+	/**
+	 * The item must be tuned before it can be conditioned.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_ITEM_CHARGE_NEED_IDENTIFY() {
+		return new SM_SYSTEM_MESSAGE(1401593);
+	}
+
+	/**
+	 * The item must be tuned before it can be augmented.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_ITEM_CHARGE2_NEED_IDENTIFY() {
+		return new SM_SYSTEM_MESSAGE(1401594);
+	}
+
+	/**
+	 * %0 must be identified before its appearance can be changed.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_CHANGE_ITEM_SKIN_NEED_IDENTIFY(String value0) {
+		return new SM_SYSTEM_MESSAGE(1401596, value0);
+	}
+
+	/**
+	 * %0 must be identified before it can be combined.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_COMPOUND_ERROR_NOT_IDENTIFY(String value0) {
+		return new SM_SYSTEM_MESSAGE(1401597, value0);
+	}
+
+	/**
 	 * More pillagers will arrive in 5 seconds!
 	 */
 	public static SM_SYSTEM_MESSAGE STR_IDEVENT01_PHASE02() {
@@ -26112,6 +26161,13 @@ public final class SM_SYSTEM_MESSAGE extends AionServerPacket {
 	 */
 	public static SM_SYSTEM_MESSAGE STR_MSG_ITEM_IDENTIFY_SUCCEED(String itemL10n) {
 		return new SM_SYSTEM_MESSAGE(1401626, itemL10n);
+	}
+
+	/**
+	 * The item must be tuned before it can be dyed.
+	 */
+	public static SM_SYSTEM_MESSAGE STR_MSG_ITEM_COLOR_CHANGE_NEED_IDENTIFY() {
+		return new SM_SYSTEM_MESSAGE(1401630);
 	}
 
 	/**

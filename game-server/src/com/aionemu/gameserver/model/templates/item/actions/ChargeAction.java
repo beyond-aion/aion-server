@@ -42,6 +42,11 @@ public class ChargeAction extends AbstractItemAction {
 	private Collection<Item> getConditioningItems(Player player, Item parentItem, Item targetItem) {
 		int chargeWay = parentItem.getImprovement().getChargeWay();
 		if (targetItem != null) {
+			if (targetItem.getImprovement() != null && !targetItem.isIdentified()) {
+				PacketSendUtility.sendPacket(player, chargeWay == 1 ? SM_SYSTEM_MESSAGE.STR_MSG_ITEM_CHARGE_NEED_IDENTIFY()
+					: SM_SYSTEM_MESSAGE.STR_MSG_ITEM_CHARGE2_NEED_IDENTIFY());
+				return Collections.emptyList();
+			}
 			if (targetItem.getImprovement() == null || targetItem.getImprovement().getChargeWay() != chargeWay
 				|| targetItem.calculateAvailableChargeLevel(player) == 0) {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ITEM_CHARGE_FAIL_NOT_CHARGEABLE(targetItem.getL10n()));
