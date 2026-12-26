@@ -8,6 +8,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.items.RandomBonusEffect;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
@@ -26,7 +27,12 @@ public class PlayerStatFunctions {
 		FUNCTIONS.add(new MagicalAttackFunction());
 		FUNCTIONS.add(new AttackSpeedFunction());
 		FUNCTIONS.add(new BoostCastingTimeFunction());
-		FUNCTIONS.add(new PvPAttackRatioFunction());
+		FUNCTIONS.add(new CombinedWeaponPvpRatioFunction(StatEnum.PVP_ATTACK_RATIO, null));
+		FUNCTIONS.add(new CombinedWeaponPvpRatioFunction(StatEnum.PVP_ATTACK_RATIO_PHYSICAL, StatEnum.PVP_ATTACK_RATIO));
+		FUNCTIONS.add(new CombinedWeaponPvpRatioFunction(StatEnum.PVP_ATTACK_RATIO_MAGICAL, StatEnum.PVP_ATTACK_RATIO));
+		FUNCTIONS.add(new CombinedWeaponPvpRatioFunction(StatEnum.PVP_DEFEND_RATIO, null));
+		FUNCTIONS.add(new CombinedWeaponPvpRatioFunction(StatEnum.PVP_DEFEND_RATIO_PHYSICAL, StatEnum.PVP_DEFEND_RATIO));
+		FUNCTIONS.add(new CombinedWeaponPvpRatioFunction(StatEnum.PVP_DEFEND_RATIO_MAGICAL, StatEnum.PVP_DEFEND_RATIO));
 		FUNCTIONS.add(new PDefFunction());
 		FUNCTIONS.add(new MaxHpFunction());
 		FUNCTIONS.add(new MaxMpFunction());
@@ -247,10 +253,64 @@ class PvEDefendRatioFunction extends StatFunction {
 	}
 }
 
-class PvPAttackRatioFunction extends DuplicateStatFunction {
+/**
+ * Of a combined two-handed weapon, only the part with the better PvP ratio counts. Bonuses of both parts are applied like those of any other item,
+ * so this function takes out what is too much. Charge, enchantment and tempering bonuses are not compared and always count.
+ * <p>
+ * Different from retail: an idian always counts too. Retail compares it as a bonus of the main part, so it is lost if the fused part is better.
+ */
+class CombinedWeaponPvpRatioFunction extends StatFunction {
 
-	PvPAttackRatioFunction() {
-		stat = StatEnum.PVP_ATTACK_RATIO;
+	/** The ratio for both attack types, which is added to this physical or magical one. Null if this is the general ratio itself. */
+	private final StatEnum generalRatio;
+
+	CombinedWeaponPvpRatioFunction(StatEnum stat, StatEnum generalRatio) {
+		this.stat = stat;
+		this.generalRatio = generalRatio;
+	}
+
+	@Override
+	public void apply(Stat2 stat, Set<CalculationType> calculationTypes) {
+		if (!(stat.getOwner() instanceof Player player))
+			return;
+		Item weapon = player.getEquipment().getMainHandWeapon();
+		if (weapon == null || !weapon.hasFusionedItem())
+			return;
+		int main = sumMainPart(weapon, getName()), fused = sumFusedPart(weapon, getName());
+		int generalMain = generalRatio == null ? 0 : sumMainPart(weapon, generalRatio);
+		int generalFused = generalRatio == null ? 0 : sumFusedPart(weapon, generalRatio);
+		stat.addToBonus(calculateCorrection(main, fused, generalMain, generalFused));
+	}
+
+	/**
+	 * @return What to add to main + fused, so that together with the better general ratio it makes up the total of the better part.
+	 */
+	static int calculateCorrection(int main, int fused, int generalMain, int generalFused) {
+		return Math.max(generalMain + main, generalFused + fused) - Math.max(generalMain, generalFused) - main - fused;
+	}
+
+	private static int sumMainPart(Item weapon, StatEnum ratio) {
+		return sum(weapon.getItemTemplate().getModifiers(), ratio, false) + sum(weapon.getBonusStatsEffect(), ratio);
+	}
+
+	private static int sumFusedPart(Item weapon, StatEnum ratio) {
+		return sum(weapon.getFusionedItemTemplate().getModifiers(), ratio, true) + sum(weapon.getFusionedItemBonusStatsEffect(), ratio);
+	}
+
+	private static int sum(RandomBonusEffect bonusEffect, StatEnum ratio) {
+		return bonusEffect == null ? 0 : sum(bonusEffect.getStats(), ratio, false);
+	}
+
+	private static int sum(List<StatFunction> functions, StatEnum ratio, boolean skipHidden) {
+		if (functions == null)
+			return 0;
+		return functions.stream().filter(f -> f.getName() == ratio && !f.hasConditions() && !(skipHidden && f.isHidden()))
+			.mapToInt(StatFunction::getValue).sum();
+	}
+
+	@Override
+	public int getPriority() {
+		return 60;
 	}
 }
 
@@ -301,11 +361,7 @@ class DuplicateStatFunction extends StatFunction {
 					functions.remove(func1);
 			}
 			if (!functions.isEmpty()) {
-				if (getName() == StatEnum.PVP_ATTACK_RATIO) {
-					functions.forEach(f -> f.apply(stat, calculationTypes));
-				} else {
-					functions.stream().max((f1, f2) -> Integer.compare(f1.getValue(), f2.getValue())).get().apply(stat, calculationTypes);
-				}
+				functions.stream().max((f1, f2) -> Integer.compare(f1.getValue(), f2.getValue())).get().apply(stat, calculationTypes);
 				functions.clear();
 			}
 		}

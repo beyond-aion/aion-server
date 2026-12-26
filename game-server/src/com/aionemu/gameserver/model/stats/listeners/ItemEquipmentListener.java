@@ -17,6 +17,7 @@ import com.aionemu.gameserver.model.stats.calc.functions.StatAddFunction;
 import com.aionemu.gameserver.model.stats.calc.functions.StatFunction;
 import com.aionemu.gameserver.model.stats.container.CreatureGameStats;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
+import com.aionemu.gameserver.model.templates.item.BonusApply;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.model.templates.item.WeaponStats;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
@@ -25,6 +26,7 @@ import com.aionemu.gameserver.model.templates.itemset.ItemSetTemplate;
 import com.aionemu.gameserver.model.templates.itemset.PartBonus;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SKILL_COOLDOWN;
 import com.aionemu.gameserver.services.EnchantService;
+import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.SkillLearnService;
 import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -36,6 +38,7 @@ public class ItemEquipmentListener {
 
 	public static void onItemEquipment(Item item, Player owner) {
 		owner.getController().cancelUseItem();
+		clearInventoryBonus(owner, item);
 		ItemTemplate itemTemplate = item.getItemTemplate();
 
 		addItemStats(item, owner.getGameStats());
@@ -69,6 +72,7 @@ public class ItemEquipmentListener {
 		if (item.getTempering() > 0)
 			TemperingEffect.apply(owner, item);
 		owner.getGameStats().updateArmorMasteryStats(owner.getEquipment().getEquippedItems());
+		QuestService.onAcquireConditionItemChanged(owner, item);
 	}
 
 	private static void forEachBonusStats(Consumer<RandomBonusEffect> action, RandomBonusEffect... bonusStatsEffects) {
@@ -112,6 +116,34 @@ public class ItemEquipmentListener {
 		if (item.getBuffSkill() != 0)
 			SkillLearnService.removeSkill(owner, item.getBuffSkill());
 		owner.getGameStats().updateArmorMasteryStats(owner.getEquipment().getEquippedItems());
+		refreshInventoryBonus(owner, item);
+		QuestService.onAcquireConditionItemChanged(owner, item);
+	}
+
+	/**
+	 * Applies the bonus attributes of an item that grants them while it is carried in the inventory, or removes them.
+	 */
+	public static void refreshInventoryBonus(Player player, Item item) {
+		if (item.isEquipped())
+			return;
+		clearInventoryBonus(player, item);
+		if (item.getItemTemplate().getBonusApply() != BonusApply.INVENTORY || item.getItemTemplate().getItemSlot() == 0)
+			return;
+		List<StatFunction> modifiers = item.getItemTemplate().getModifiers();
+		if (modifiers == null)
+			return;
+		List<StatFunction> bonuses = modifiers.stream().filter(m -> m.isBonus() && !m.hasConditions()).toList();
+		if (!bonuses.isEmpty())
+			player.getGameStats().addEffect(item, bonuses);
+	}
+
+	public static void onRemovedFromInventory(Player player, Item item) {
+		clearInventoryBonus(player, item);
+		QuestService.onAcquireConditionItemChanged(player, item);
+	}
+
+	private static void clearInventoryBonus(Player player, Item item) {
+		player.getGameStats().endEffect(item);
 	}
 
 	private static void addItemStats(Item item, CreatureGameStats<?> cgs) {
@@ -129,7 +161,10 @@ public class ItemEquipmentListener {
 		addApplicableWeaponModifiers(item.getItemTemplate().getModifiers(), modifiersToApply);
 		if (item.hasFusionedItem()) {
 			ItemTemplate fusionedItemTemplate = item.getFusionedItemTemplate();
-			addApplicableWeaponModifiers(fusionedItemTemplate.getModifiers(), modifiersToApply);
+			List<StatFunction> fusedModifiers = new ArrayList<>();
+			addApplicableWeaponModifiers(fusionedItemTemplate.getModifiers(), fusedModifiers);
+			fusedModifiers.removeIf(StatFunction::isHiddenPvpRatio);
+			modifiersToApply.addAll(fusedModifiers);
 
 			// add 10% of Magic Boost and Attack
 			WeaponStats weaponStats = fusionedItemTemplate.getWeaponStats();
@@ -155,7 +190,7 @@ public class ItemEquipmentListener {
 
 	private static boolean isApplicableWeaponModifier(StatFunction statFunction) {
 		return switch (statFunction.getName()) {
-			case ATTACK_SPEED, PVP_ATTACK_RATIO, BOOST_CASTING_TIME -> false;
+			case ATTACK_SPEED, BOOST_CASTING_TIME -> false;
 			default -> true;
 		};
 	}

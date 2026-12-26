@@ -14,6 +14,7 @@ import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.storage.Storage;
 import com.aionemu.gameserver.model.items.storage.StorageType;
+import com.aionemu.gameserver.model.stats.listeners.ItemEquipmentListener;
 import com.aionemu.gameserver.model.trade.Exchange;
 import com.aionemu.gameserver.model.trade.ExchangeItem;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
@@ -359,6 +360,7 @@ public class ExchangeService {
 					IDFactory.getInstance().releaseId(item.getObjectId());
 				}
 				PacketSendUtility.sendPacket(player, new SM_DELETE_ITEM(itemInInventory.getObjectId()));
+				ItemEquipmentListener.onRemovedFromInventory(player, itemInInventory);
 			}
 		}
 		return player.getInventory().tryDecreaseKinah(exchange.getKinahCount());

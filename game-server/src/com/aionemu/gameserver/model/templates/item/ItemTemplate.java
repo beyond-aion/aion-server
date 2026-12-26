@@ -47,6 +47,8 @@ public class ItemTemplate extends VisibleObjectTemplate {
 	private int maxStackCount = 1;
 	@XmlAttribute(name = "item_group")
 	private ItemGroup itemGroup = ItemGroup.NONE;
+	@XmlAttribute(name = "armor_type")
+	private ItemSubType armorType;
 	@XmlAttribute(name = "pack_count")
 	private int packCount;
 	@XmlAttribute(name = "level")
@@ -137,6 +139,24 @@ public class ItemTemplate extends VisibleObjectTemplate {
 	private ExceedEnchantSkillSetType exceedEnchantSkill;
 	@XmlAttribute(name = "doping_pet_usable")
 	private boolean dopingPetUsable;
+	@XmlAttribute(name = "stigma_type")
+	private StigmaType stigmaType = StigmaType.NORMAL;
+	@XmlAttribute(name = "cannot_matter_option")
+	private boolean cannotMatterOption;
+	@XmlAttribute(name = "cannot_extraction")
+	private boolean cannotExtraction;
+	@XmlAttribute(name = "bonus_apply")
+	private BonusApply bonusApply = BonusApply.EQUIP;
+	@XmlAttribute(name = "no_loot_public")
+	private boolean noLootPublic;
+	@XmlAttribute(name = "hide_decrease_count")
+	private int hideDecreaseCount;
+	@XmlAttribute(name = "acquire_quest")
+	private boolean acquireQuest;
+	@XmlAttribute(name = "authorize_revision")
+	private int authorizeRevision;
+	@XmlAttribute(name = "drop_each_member")
+	private boolean dropEachMember;
 
 	private static final WeaponStats emptyWeaponStats = new WeaponStats();
 	private static final ItemUseLimits emptyUseLimits = new ItemUseLimits();
@@ -206,6 +226,16 @@ public class ItemTemplate extends VisibleObjectTemplate {
 
 	public ItemSubType getItemSubType() {
 		return itemGroup.getItemSubType();
+	}
+
+	/**
+	 * The generic TORSO..SHOES groups only say "any armour type fits here"; the items themselves carry the type they are
+	 * worn with in the data. Other groups name the type themselves.
+	 *
+	 * @return the armour type from the item data, or null when the item has none
+	 */
+	public ItemSubType getArmorType() {
+		return armorType;
 	}
 
 	public EquipType getEquipmentType() {
@@ -492,7 +522,7 @@ public class ItemTemplate extends VisibleObjectTemplate {
 
 	public boolean isCloth() {
 		// not sure about LT_HEAD and CL_HEAD, check in retail
-		return isArmor() && (itemGroup.getArmorType() != ArmorType.ACCESSORY && getItemGroup() != ItemGroup.BELT || itemGroup == ItemGroup.HEAD);
+		return isArmor() && (itemGroup.getArmorCategory() != ArmorType.ACCESSORY && getItemGroup() != ItemGroup.BELT || itemGroup == ItemGroup.HEAD);
 	}
 
 	public boolean isPotion() {
@@ -501,10 +531,6 @@ public class ItemTemplate extends VisibleObjectTemplate {
 
 	public Idian getIdianAction() {
 		return idianAction;
-	}
-
-	public boolean isCombinationItem() {
-		return getItemGroup() == ItemGroup.COMBINATION;
 	}
 
 	public boolean isEnchantmentStone() {
@@ -564,6 +590,54 @@ public class ItemTemplate extends VisibleObjectTemplate {
 	 */
 	public boolean isDopingPetUsable() {
 		return dopingPetUsable;
+	}
+
+	public StigmaType getStigmaType() {
+		return stigmaType;
+	}
+
+	public boolean isCannotMatterOption() {
+		return cannotMatterOption;
+	}
+
+	public boolean isCannotExtraction() {
+		return cannotExtraction;
+	}
+
+	public BonusApply getBonusApply() {
+		return bonusApply;
+	}
+
+	public boolean isNoLootPublic() {
+		return noLootPublic;
+	}
+
+	/**
+	 * @return how much one use of this item spends of the user's hide counter: 0 breaks hide, 255 never spends
+	 */
+	public int getHideDecreaseCount() {
+		return hideDecreaseCount;
+	}
+
+	/**
+	 * @return true if gaining, losing, equipping or unequipping this item can change which quests the player may start
+	 */
+	public boolean isAcquireQuest() {
+		return acquireQuest;
+	}
+
+	/**
+	 * @return correction of this item's tempering success chance, in tenths of a percent
+	 */
+	public int getAuthorizeRevision() {
+		return authorizeRevision;
+	}
+
+	/**
+	 * @return true if a group gets one drop of this item per member instead of one for all
+	 */
+	public boolean isDropEachMember() {
+		return dropEachMember;
 	}
 
 }

@@ -14,7 +14,8 @@ public class ItemActions {
 
 	@XmlElements({ @XmlElement(name = "skilllearn", type = SkillLearnAction.class), @XmlElement(name = "extract", type = ExtractAction.class),
 		@XmlElement(name = "skilluse", type = SkillUseAction.class), @XmlElement(name = "enchant", type = EnchantItemAction.class),
-		@XmlElement(name = "queststart", type = QuestStartAction.class), @XmlElement(name = "dye", type = DyeAction.class),
+		@XmlElement(name = "queststart", type = QuestStartAction.class), @XmlElement(name = "questuse", type = QuestUseAction.class),
+		@XmlElement(name = "dye", type = DyeAction.class),
 		@XmlElement(name = "craftlearn", type = CraftLearnAction.class), @XmlElement(name = "toypetspawn", type = ToyPetSpawnAction.class),
 		@XmlElement(name = "decompose", type = DecomposeAction.class), @XmlElement(name = "titleadd", type = TitleAddAction.class),
 		@XmlElement(name = "learnemotion", type = EmotionLearnAction.class), @XmlElement(name = "read", type = ReadAction.class),
@@ -28,7 +29,11 @@ public class ItemActions {
 		@XmlElement(name = "polish", type = PolishAction.class),
 		@XmlElement(name = "tuning", type = TuningAction.class), @XmlElement(name = "megaphone", type = MegaphoneAction.class),
 		@XmlElement(name = "pack", type = PackAction.class), @XmlElement(name = "tampering", type = TamperingAction.class),
-		@XmlElement(name = "multireturn", type = MultiReturnAction.class) })
+		@XmlElement(name = "multireturn", type = MultiReturnAction.class), @XmlElement(name = "composition", type = CompositionAction.class),
+		@XmlElement(name = "expadd", type = ExpAddAction.class), @XmlElement(name = "charbm", type = CharBmAction.class),
+		@XmlElement(name = "f2ppack", type = F2pPackAction.class), @XmlElement(name = "seal", type = SealAction.class),
+		@XmlElement(name = "unseal", type = UnsealAction.class), @XmlElement(name = "temperingreset", type = TemperingResetAction.class),
+		@XmlElement(name = "optionextend", type = OptionExtendAction.class) })
 	private List<AbstractItemAction> itemActions;
 
 	public List<AbstractItemAction> getItemActions() {
@@ -41,6 +46,16 @@ public class ItemActions {
 		for (AbstractItemAction action : itemActions) {
 			if (action instanceof EnchantItemAction)
 				return (EnchantItemAction) action;
+		}
+		return null;
+	}
+
+	public CompositionAction getCompositionAction() {
+		if (itemActions == null)
+			return null;
+		for (AbstractItemAction action : itemActions) {
+			if (action instanceof CompositionAction compositionAction)
+				return compositionAction;
 		}
 		return null;
 	}

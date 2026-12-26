@@ -11,6 +11,7 @@ import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.storage.IStorage;
 import com.aionemu.gameserver.model.items.storage.StorageType;
+import com.aionemu.gameserver.model.stats.listeners.ItemEquipmentListener;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
@@ -73,6 +74,8 @@ public class ItemMoveService {
 		}
 		sourceStorage.remove(item);
 		sendItemDeletePacket(player, sourceStorage.getStorageType(), item, ItemDeleteType.MOVE);
+		if (sourceStorage.getStorageType() == StorageType.CUBE)
+			ItemEquipmentListener.onRemovedFromInventory(player, item);
 		item.setEquipmentSlot(slot);
 		targetStorage.add(item);
 	}
@@ -121,6 +124,10 @@ public class ItemMoveService {
 		// correct UI update order is 1)delete items 2) add items
 		sendItemDeletePacket(player, sourceStorage.getStorageType(), sourceItem, ItemDeleteType.MOVE);
 		sendItemDeletePacket(player, replaceStorage.getStorageType(), replaceItem, ItemDeleteType.MOVE);
+		if (sourceStorage.getStorageType() == StorageType.CUBE)
+			ItemEquipmentListener.onRemovedFromInventory(player, sourceItem);
+		if (replaceStorage.getStorageType() == StorageType.CUBE)
+			ItemEquipmentListener.onRemovedFromInventory(player, replaceItem);
 		sourceStorage.add(replaceItem);
 		replaceStorage.add(sourceItem);
 	}
