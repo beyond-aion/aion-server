@@ -190,7 +190,7 @@ public class ItemEquipmentListener {
 
 	private static boolean isApplicableWeaponModifier(StatFunction statFunction) {
 		return switch (statFunction.getName()) {
-			case ATTACK_SPEED, PVP_ATTACK_RATIO, BOOST_CASTING_TIME -> false;
+			case ATTACK_SPEED, BOOST_CASTING_TIME -> false;
 			default -> true;
 		};
 	}
