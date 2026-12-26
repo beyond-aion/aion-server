@@ -9,7 +9,7 @@ import jakarta.xml.bind.annotation.XmlType;
  * Activates an account pack (Pack_1 … Pack_11, Char_Slot_8) for a number of minutes: lifts starter account restrictions and grants bonuses
  * such as AP gain, repose energy or Crucible rewards.
  * <p>
- * TODO logic: needs the pack table (bm_pack.xml of the retail server data) and starter account restrictions.
+ * TODO logic: needs a table of what each pack grants, and starter account restrictions.
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "F2pPackAction")

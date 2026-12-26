@@ -74,8 +74,8 @@ public class HideEffect extends BufEffect {
 					if (skill.getSkillMethod() == SkillMethod.ITEM)
 						return; // items are counted once, on use (see ITEMUSE below)
 					boolean isShapeChange = skill.getSkillTemplate().getEffects().hasAnyEffectType(EffectType.SHAPECHANGE);
-					// TODO logic: retail spends the skill's own hide_decrease_count here (0 = breaks), like items do; until skill templates
-					// carry it, every self buff spends 1
+					// TODO logic: spend the skill's own hide_decrease_count (0 = breaks), like items do; until skill templates carry it,
+					// every self buff spends 1
 					if (isShapeChange || !skill.isSelfBuff() || !counter.spend(1))
 						effect.endEffect();
 				}

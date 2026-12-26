@@ -7,7 +7,7 @@ import jakarta.xml.bind.annotation.XmlType;
 /**
  * Resets the tempering of an item.
  * <p>
- * TODO logic: the retail rules (which items, what is kept) are not known yet; only test items use it.
+ * TODO logic: the rules (which items, what is kept) are not known yet; only test items use it.
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "TemperingResetAction")

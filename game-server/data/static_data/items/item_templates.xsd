@@ -167,7 +167,7 @@
 		<xs:attribute name="hide_decrease_count" type="xs:int"/>
 		<xs:attribute name="authorize_revision" type="xs:int"/>
 		<xs:attribute name="drop_each_member" type="xs:boolean"/>
-		<!-- TODO logic: retail fields imported ahead of the systems that consume them -->
+		<!-- TODO logic: imported ahead of the systems that use them -->
 		<xs:attribute name="default_prohibit" type="xs:boolean"/>
 		<xs:attribute name="flavor_id" type="IntListType"/>
 		<xs:attribute name="tool_adj" type="xs:int"/>
