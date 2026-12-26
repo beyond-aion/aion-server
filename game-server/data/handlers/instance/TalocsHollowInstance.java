@@ -17,6 +17,7 @@ import com.aionemu.gameserver.model.summons.UnsummonType;
 import com.aionemu.gameserver.model.templates.flyring.FlyRingTemplate;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -76,13 +77,13 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 
 	@Override
 	public void onAggro(Npc npc) {
-		if (npc.getNpcId() == 215480 && isQueenMosquaHome.compareAndSet(true, false))
+		if (npc.getNpcId() == 215480 && npc.getCreatorId() == 0 && isQueenMosquaHome.compareAndSet(true, false))
 			instance.setDoorState(7, false);
 	}
 
 	@Override
 	public void onBackHome(Npc npc) {
-		if (npc.getNpcId() == 215480) { // queen mosqua
+		if (npc.getNpcId() == 215480 && npc.getCreatorId() == 0) { // queen mosqua
 			isQueenMosquaHome.set(true);
 			instance.setDoorState(7, true);
 		}
@@ -99,6 +100,10 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 				deleteAliveNpcs(700633);
 				break;
 			case 215480: // queen mosqua
+				// Retail uses the same death script for both queens. Keep the egg intact until the chamber fight ends.
+				// Remove this check to let Kinquid's queen trigger the chamber events too.
+				if (npc.getCreatorId() != 0)
+					break;
 				instance.setDoorState(7, true);
 				Npc insectEgg = getNpc(700738);
 				if (insectEgg != null) {
@@ -111,7 +116,7 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 						if (summon != null) {
 							if (summon.getNpcId() == 799500 || summon.getNpcId() == 799501) {
 								SummonsService.release(summon, UnsummonType.UNSPECIFIED);
-								PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(false, 0, 0, 435, true));
+								PacketSendUtility.sendPacket(player, SM_PLAY_MOVIE.cutscene(435));
 							}
 						}
 					});
@@ -125,7 +130,7 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 			case 215488: // celestius
 				Player player = npc.getAggroList().getMostPlayerDamage();
 				if (player != null)
-					PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(false, 0, 10021, 437, true));
+					PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(MovieType.CUTSCENE, 0, 10021, 437, true));
 				Npc contaminatedFragment = getNpc(700740);
 				if (contaminatedFragment != null) {
 					SpawnTemplate fragmentTemplate = contaminatedFragment.getSpawn();
@@ -154,7 +159,7 @@ public class TalocsHollowInstance extends GeneralInstanceHandler {
 	private void sendMovie(Player player, int movie) {
 		if (!movies.contains(movie)) {
 			movies.add(movie);
-			PacketSendUtility.sendPacket(player, new SM_PLAY_MOVIE(false, 0, 0, movie, true));
+			PacketSendUtility.sendPacket(player, SM_PLAY_MOVIE.cutscene(movie));
 		}
 	}
 

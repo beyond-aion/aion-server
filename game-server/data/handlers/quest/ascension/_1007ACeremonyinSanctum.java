@@ -5,13 +5,11 @@ import static com.aionemu.gameserver.model.DialogAction.*;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.teleport.TeleportService;
-import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * @author MrPoke + Dune11, vlog
@@ -61,9 +59,8 @@ public class _1007ACeremonyinSanctum extends AbstractQuestHandler {
 							if (var <= 1) {
 								qs.setQuestVar(1);
 								updateQuestStatus(env);
-								PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 0));
-								TeleportService.teleportTo(player, 110010000, 1313f, 1512f, 568f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
-								return true;
+								TeleportService.teleportTo(player, 110010000, 1312, 1512, 568.107f, (byte) 119, TeleportAnimation.FADE_OUT_BEAM);
+								return closeDialogWindow(env);
 							}
 					}
 					break;
@@ -94,27 +91,27 @@ public class _1007ACeremonyinSanctum extends AbstractQuestHandler {
 								switch (player.getPlayerClass().getStartingClass()) {
 									case WARRIOR:
 										qs.setQuestVar(10);
-										qs.setRewardGroup(0);
+										qs.chooseReward(0);
 										break;
 									case SCOUT:
 										qs.setQuestVar(20);
-										qs.setRewardGroup(1);
+										qs.chooseReward(1);
 										break;
 									case MAGE:
 										qs.setQuestVar(30);
-										qs.setRewardGroup(2);
+										qs.chooseReward(2);
 										break;
 									case PRIEST:
 										qs.setQuestVar(40);
-										qs.setRewardGroup(3);
+										qs.chooseReward(3);
 										break;
 									case ENGINEER:
 										qs.setQuestVar(50);
-										qs.setRewardGroup(4);
+										qs.chooseReward(4);
 										break;
 									case ARTIST:
 										qs.setQuestVar(60);
-										qs.setRewardGroup(5);
+										qs.chooseReward(5);
 										break;
 								}
 								qs.setStatus(QuestStatus.REWARD);

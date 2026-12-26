@@ -13,8 +13,10 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "QuestOperation")
 @XmlSeeAlso({ TakeItemOperation.class, StartQuestOperation.class, SetQuestVarOperation.class, NpcDialogOperation.class, GiveItemOperation.class,
-	SetQuestStatusOperation.class })
+	SetQuestStatusOperation.class, SpawnNpcOperation.class, AddTimerOperation.class, TeleportOperation.class,
+	PlayCutsceneOperation.class })
 public abstract class QuestOperation {
 
-	public abstract void doOperate(QuestEnv env);
+	/** @return False to stop the remaining operations of this event. */
+	public abstract boolean doOperate(QuestEnv env);
 }

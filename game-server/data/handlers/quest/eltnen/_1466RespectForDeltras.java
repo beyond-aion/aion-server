@@ -1,19 +1,15 @@
 package quest.eltnen;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
  * @author Nephis and AU quest helper Team
@@ -43,19 +39,12 @@ public class _1466RespectForDeltras extends AbstractQuestHandler {
 		if (!player.isInsideZone("EXECUTION_GROUND_OF_DELTRAS_220020000"))
 			return HandlerResult.UNKNOWN;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START)
 			return HandlerResult.UNKNOWN;
-		PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), itemObjId, id, 3000, USE_START), true);
-		ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-			@Override
-			public void run() {
-				PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), itemObjId, id, 0, USE_SUCCESS), true);
-				player.getInventory().decreaseByObjectId(itemObjId, 1);
-				qs.setStatus(QuestStatus.REWARD);
-				updateQuestStatus(env);
-			}
-		}, 3000);
+		player.getInventory().decreaseByObjectId(itemObjId, 1);
+		qs.setStatus(QuestStatus.REWARD);
+		updateQuestStatus(env);
+		playQuestMovie(env, 88);
 		return HandlerResult.SUCCESS;
 	}
 
@@ -73,16 +62,10 @@ public class _1466RespectForDeltras extends AbstractQuestHandler {
 				return sendQuestStartDialog(env, 182201385, 1);
 			}
 		} else if (targetId == 203903) {
-			if (qs != null) {
-				if (env.getDialogActionId() == QUEST_SELECT && qs.getStatus() == QuestStatus.START)
-					return sendQuestDialog(env, 2375);
-				else if (env.getDialogActionId() == SELECT_QUEST_REWARD && qs.getStatus() != QuestStatus.COMPLETE) {
-					qs.setQuestVar(2);
-					qs.setStatus(QuestStatus.REWARD);
-					updateQuestStatus(env);
-					return sendQuestEndDialog(env);
-				} else
-					return sendQuestEndDialog(env);
+			if (qs != null && qs.getStatus() == QuestStatus.REWARD) {
+				if (env.getDialogActionId() == USE_OBJECT)
+					return sendQuestDialog(env, 10002);
+				return sendQuestEndDialog(env);
 			}
 		}
 		return false;

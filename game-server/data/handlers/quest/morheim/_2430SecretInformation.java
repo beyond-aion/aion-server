@@ -91,7 +91,7 @@ public class _2430SecretInformation extends AbstractQuestHandler {
 						case SELECT_QUEST_REWARD:
 							removeQuestItem(env, 182204221, 1);
 							changeQuestStep(env, 2, 2, true);
-							qs.setRewardGroup(0);
+							qs.chooseReward(0);
 							return sendQuestEndDialog(env);
 					}
 					break;
@@ -126,7 +126,7 @@ public class _2430SecretInformation extends AbstractQuestHandler {
 							return false;
 						case SELECT_QUEST_REWARD:
 							changeQuestStep(env, 6, 6, true);
-							qs.setRewardGroup(1);
+							qs.chooseReward(1);
 							return sendQuestEndDialog(env);
 					}
 					break;
@@ -144,7 +144,7 @@ public class _2430SecretInformation extends AbstractQuestHandler {
 						case SELECT_QUEST_REWARD:
 							removeQuestItem(env, 182204222, 1);
 							changeQuestStep(env, 8, 8, true);
-							qs.setRewardGroup(2);
+							qs.chooseReward(2);
 							return sendQuestEndDialog(env);
 						case FINISH_DIALOG:
 							return sendQuestSelectionDialog(env);

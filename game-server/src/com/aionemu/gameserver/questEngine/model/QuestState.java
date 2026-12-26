@@ -11,14 +11,21 @@ import com.aionemu.gameserver.model.templates.QuestTemplate;
  */
 public class QuestState implements Persistable {
 
+	/** The flags hold a value in their low bits and the step group above it */
+	private static final int STEP_GROUP_SHIFT = 6;
+	private static final int FLAG_VALUE_MASK = (1 << STEP_GROUP_SHIFT) - 1;
+
 	private int questId;
 	private QuestVars questVars;
+	private Integer savedProgress;
 	private int questFlags;
 	private QuestStatus status;
 	private int completeCount;
+	private int completeCountAtReset;
 	private Timestamp completeTime;
 	private Timestamp nextRepeatTime;
 	private Integer reward;
+	private int branch;
 	private PersistentState persistentState;
 
 	public QuestState(int questId, QuestStatus status, int questVars, int flags, int completeCount, Timestamp nextRepeatTime, Integer reward,
@@ -44,6 +51,7 @@ public class QuestState implements Persistable {
 	}
 
 	public void setQuestVarById(int id, int var) {
+		savedProgress = null;
 		questVars.setVarById(id, var);
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
@@ -52,7 +60,25 @@ public class QuestState implements Persistable {
 		return questVars.getVarById(id);
 	}
 
+	/** Instance steps are visible to the client but must survive neither a disconnect nor a server restart. */
+	public void setTemporaryQuestVar(int var) {
+		if (savedProgress == null)
+			savedProgress = questVars.getQuestVars();
+		questVars.setVar(var);
+	}
+
+	public void setTemporaryQuestVarById(int id, int var) {
+		if (savedProgress == null)
+			savedProgress = questVars.getQuestVars();
+		questVars.setVarById(id, var);
+	}
+
+	public int getPersistentQuestVar() {
+		return savedProgress == null ? questVars.getQuestVars() : savedProgress;
+	}
+
 	public void setQuestVar(int var) {
+		savedProgress = null;
 		questVars.setVar(var);
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
@@ -61,11 +87,17 @@ public class QuestState implements Persistable {
 		return status;
 	}
 
+	public boolean isActive() {
+		return status == QuestStatus.START || status == QuestStatus.REWARD;
+	}
+
 	public void setStatus(QuestStatus status) {
 		setStatus(status, true);
 	}
 
 	public void setStatus(QuestStatus status, boolean updateCompleteCountAndTime) {
+		if (this.status != status)
+			savedProgress = null;
 		if (status == QuestStatus.COMPLETE && this.status != QuestStatus.COMPLETE && updateCompleteCountAndTime) {
 			completeTime = new Timestamp(System.currentTimeMillis());
 			completeCount++;
@@ -88,7 +120,46 @@ public class QuestState implements Persistable {
 
 	public void setCompleteCount(int completeCount) {
 		this.completeCount = completeCount;
+		completeCountAtReset = Math.min(completeCountAtReset, completeCount);
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
+	}
+
+	/**
+	 * @return How often the quest was completed since its last daily or weekly reset. For quests without a repeat time, all completions.
+	 */
+	public int getCompletionsSinceReset() {
+		return completeCount - completeCountAtReset;
+	}
+
+	/**
+	 * @return The complete count at the last daily or weekly reset of this quest, 0 for quests without a repeat time.
+	 */
+	public int getCompleteCountAtReset() {
+		return completeCountAtReset;
+	}
+
+	public void setCompleteCountAtReset(int completeCountAtReset) {
+		this.completeCountAtReset = completeCountAtReset;
+		setPersistentState(PersistentState.UPDATE_REQUIRED);
+	}
+
+	/**
+	 * Starts a new repeat period once the repeat time of a completed daily or weekly quest has come: the completions since the reset count from
+	 * zero again. Doesn't check the max repeat count, the reset happens anyway.
+	 *
+	 * @return True only when this call resets the count. The previous deadline stays in the database until the next completion.
+	 */
+	public boolean resetRepeatPeriod(QuestTemplate template) {
+		if (status != QuestStatus.COMPLETE || completeCountAtReset == completeCount)
+			return false;
+		if (template == null || !template.isTimeBased() || !isRepeatTimeReached())
+			return false;
+		setCompleteCountAtReset(completeCount);
+		return true;
+	}
+
+	private boolean isRepeatTimeReached() {
+		return nextRepeatTime == null || System.currentTimeMillis() >= nextRepeatTime.getTime();
 	}
 
 	public void setNextRepeatTime(Timestamp nextRepeatTime) {
@@ -101,6 +172,27 @@ public class QuestState implements Persistable {
 
 	public void setRewardGroup(Integer reward) {
 		this.reward = reward;
+		setPersistentState(PersistentState.UPDATE_REQUIRED);
+	}
+
+	/**
+	 * Sets the reward group the player chose and keeps the choice as the quest branch (the group + 1).
+	 */
+	public void chooseReward(int rewardGroup) {
+		setRewardGroup(rewardGroup);
+		setBranch(rewardGroup + 1);
+	}
+
+	/**
+	 * @return The choice some quests remember, such as the reward or class the player took. The client keeps it with the quest, other quests can
+	 *         check it after this one is finished. 0 if not set.
+	 */
+	public int getBranch() {
+		return branch;
+	}
+
+	public void setBranch(int branch) {
+		this.branch = branch;
 		setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
 
@@ -122,12 +214,7 @@ public class QuestState implements Persistable {
 		QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 		if (completeCount >= template.getMaxRepeatCount() && template.getMaxRepeatCount() != 255)
 			return false;
-		if (template.isTimeBased() && nextRepeatTime != null) {
-			Timestamp currentTime = new Timestamp(System.currentTimeMillis());
-			if (currentTime.before(nextRepeatTime))
-				return false;
-		}
-		return true;
+		return !template.isTimeBased() || isRepeatTimeReached();
 	}
 
 	@Override
@@ -155,11 +242,16 @@ public class QuestState implements Persistable {
 
 	/**
 	 * Possibly it is the second set of quest vars, now are named as flags
-	 * 
+	 *
 	 * @return the questFlags
 	 */
 	public int getFlags() {
 		return questFlags;
+	}
+
+	/** @return The value stored in the flag bits, without the step group above them. */
+	public int getFlagValue() {
+		return questFlags & FLAG_VALUE_MASK;
 	}
 
 	/**
@@ -174,10 +266,10 @@ public class QuestState implements Persistable {
 	}
 
 	public int getStepGroup() {
-		return questFlags >> 6;
+		return questFlags >> STEP_GROUP_SHIFT;
 	}
 
 	public void setStepGroup(int groupNumber) {
-		setFlags(groupNumber << 6);
+		setFlags(groupNumber << STEP_GROUP_SHIFT);
 	}
 }

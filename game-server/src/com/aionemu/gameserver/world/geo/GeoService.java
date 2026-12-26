@@ -8,6 +8,7 @@ import java.util.function.IntPredicate;
 
 import org.slf4j.LoggerFactory;
 
+import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -29,6 +30,7 @@ import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldPosition;
 
@@ -94,6 +96,20 @@ public class GeoService implements GameEngine {
 	 */
 	public float getWalkableZ(VisibleObject object, float zMax, float zMin) {
 		return geoMaps.get(object.getWorldId()).getZ(object.getX(), object.getY(), zMax, zMin, object.getInstanceId(), true);
+	}
+
+	public Vector3f findSpawnLocation(WorldMapInstance instance, float x, float y, float z, int scatter) {
+		GeoMap map = geoMaps.get(instance.getMapId());
+		for (int i = 0; scatter > 0 && i < 32; i++) {
+			float px = x + Rnd.nextFloat(-scatter, scatter);
+			float py = y + Rnd.nextFloat(-scatter, scatter);
+			float pz = map.getZ(px, py, z + 4, z - 4, instance.getInstanceId(), true);
+			if (Float.isNaN(pz) || Math.abs(pz - z) >= 4)
+				continue;
+			if (map.canSee(x, y, z + 1, px, py, pz + 1, instance.getInstanceId(), IgnoreProperties.ANY_RACE))
+				return new Vector3f(px, py, pz);
+		}
+		return new Vector3f(x, y, z);
 	}
 
 	public CollisionResults getCollisions(VisibleObject object, float x, float y, float z) {

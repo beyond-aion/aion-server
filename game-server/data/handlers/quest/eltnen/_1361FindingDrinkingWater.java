@@ -1,19 +1,15 @@
 package quest.eltnen;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
-import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.utils.PacketSendUtility;
-import com.aionemu.gameserver.utils.ThreadPoolManager;
 
 /**
  * @author Xitanium
@@ -43,20 +39,12 @@ public class _1361FindingDrinkingWater extends AbstractQuestHandler {
 		if (!player.isInsideItemUseZone("LF2_ITEMUSEAREA_Q1361"))
 			return HandlerResult.UNKNOWN;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 0)
 			return HandlerResult.UNKNOWN;
-		PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), itemObjId, id, 3000, USE_START), true);
-		ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-			@Override
-			public void run() {
-				PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), itemObjId, id, 0, USE_SUCCESS), true);
-				player.getInventory().decreaseByObjectId(itemObjId, 1);
-				giveQuestItem(env, 182201327, 1);
-				qs.setQuestVar(1);
-				updateQuestStatus(env);
-			}
-		}, 3000);
+		player.getInventory().decreaseByObjectId(itemObjId, 1);
+		giveQuestItem(env, 182201327, 1);
+		qs.setQuestVar(1);
+		updateQuestStatus(env);
 		return HandlerResult.SUCCESS;
 	}
 
@@ -74,19 +62,15 @@ public class _1361FindingDrinkingWater extends AbstractQuestHandler {
 				return sendQuestStartDialog(env, 182201326, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) { // Reward
-			if (env.getDialogActionId() == QUEST_SELECT)
-				return sendQuestDialog(env, 2375);
-			else if (env.getDialogActionId() == SELECT_QUEST_REWARD) {
-				qs.setQuestVar(2);
-				qs.setStatus(QuestStatus.REWARD);
-				updateQuestStatus(env);
-				return sendQuestEndDialog(env);
-			} else
-				return sendQuestEndDialog(env);
+			if (targetId != 203943) // Turiel
+				return false;
+			if (env.getDialogActionId() == USE_OBJECT || env.getDialogActionId() == QUEST_SELECT)
+				return sendQuestDialog(env, 1352);
+			return sendQuestEndDialog(env);
 		} else if (qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 1) {
 			switch (targetId) {
 				case 700173: // Water Tank
-					if (qs.getQuestVarById(0) == 1 && env.getDialogActionId() == USE_OBJECT) {
+					if (env.getDialogActionId() == USE_OBJECT && player.getInventory().getItemCountByItemId(182201327) > 0) {
 						return useQuestObject(env, 1, 1, true, 0, 0, 0, 182201327, 1); // reward
 					}
 			}

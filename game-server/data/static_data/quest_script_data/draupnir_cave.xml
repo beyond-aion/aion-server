@@ -13,7 +13,7 @@
 			2633 [SCRIPT] Destroying Balaur Weapons
 			2634 [SCRIPT] The Draupnir Redemption
 			2657 [XML] Materials for All Magic Wards
-			2677 [XML] Making a Small Flame Ward
+			2677 [SCRIPT] Making a Small Flame Ward
 			2678 [XML] Making a Huge Flame Ward
 			2679 [XML] Making a Blue Flame Ward
 			3532 [XML] Commander Bakarma
@@ -32,7 +32,6 @@
 	<item_collecting id="1690" start_npc_ids="204601"/>
 	<item_collecting id="2631" start_npc_ids="832820"/>
 	<item_collecting id="2657" start_npc_ids="204817"/>
-	<item_collecting id="2677" start_npc_ids="204817"/>
 	<item_collecting id="2678" start_npc_ids="204817"/>
 	<item_collecting id="2679" start_npc_ids="204817"/>
 

@@ -20,7 +20,8 @@ public class TakeItemOperation extends QuestOperation {
 	protected int count;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		env.getPlayer().getInventory().decreaseByItemId(itemId, count);
+		return true;
 	}
 }

@@ -27,11 +27,13 @@ public class FollowingNpcCheckTask implements Runnable {
 	public void run() {
 		final Player player = env.getPlayer();
 		Npc npc = (Npc) destinationChecker.getFollower();
-		if (player.isDead() || npc.isDead()) {
+		if (player.isDead() || npc.isDead() || !npc.isSpawned()) {
 			onFail(env);
+			return;
 		}
 		if (!PositionUtil.isInRange(player, npc, 50)) {
 			onFail(env);
+			return;
 		}
 
 		if (destinationChecker.check()) {

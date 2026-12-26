@@ -17,7 +17,7 @@ import com.aionemu.gameserver.questEngine.QuestEngine;
 @XmlType(name = "QuestScriptData")
 @XmlSeeAlso({ CraftingRewardsData.class, FountainRewardsData.class, ItemCollectingData.class, ItemOrdersData.class, KillInWorldData.class,
 	KillInZoneData.class, KillSpawnedData.class, MentorMonsterHuntData.class, MonsterHuntData.class, RelicRewardsData.class, ReportOnLevelUpData.class,
-	ReportToData.class, ReportToManyData.class, SkillUseData.class, WorkOrdersData.class, XmlQuestData.class })
+	ReportToData.class, ReportToManyData.class, RewardChoiceData.class, SkillUseData.class, WorkOrdersData.class, XmlQuestData.class })
 public abstract class XMLQuest {
 
 	@XmlAttribute(name = "id", required = true)

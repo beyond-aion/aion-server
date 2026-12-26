@@ -24,11 +24,9 @@ public class CollectItemQuestOperation extends QuestOperation {
 	protected Boolean removeItems;
 
 	@Override
-	public void doOperate(QuestEnv env) {
-		if (QuestService.collectItemCheck(env, removeItems == null ? true : false))
-			_true.operate(env);
-		else
-			_false.operate(env);
+	public boolean doOperate(QuestEnv env) {
+		QuestOperations branch = QuestService.collectItemCheck(env, removeItems == null) ? _true : _false;
+		return branch.runOperations(env);
 	}
 
 }

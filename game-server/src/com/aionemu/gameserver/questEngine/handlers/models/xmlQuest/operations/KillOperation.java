@@ -15,9 +15,10 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 public class KillOperation extends QuestOperation {
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		if (env.getVisibleObject() instanceof Npc)
 			((Npc) env.getVisibleObject()).getController().die(env.getPlayer());
+		return true;
 	}
 
 }

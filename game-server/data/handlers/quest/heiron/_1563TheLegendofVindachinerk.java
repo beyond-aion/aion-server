@@ -55,12 +55,13 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1352);
 						case SETPRO2:
-							if (player.getInventory().getItemCountByItemId(182201729) < 1) {
+							if (player.getInventory().getItemCountByItemId(182201730) < 1) {
 								return sendQuestDialog(env, 1353);
 							} else {
-								player.getInventory().decreaseByItemId(182201729, 1);
+								player.getInventory().decreaseByItemId(182201730, 1);
 								qs.setQuestVar(2);
 								qs.setStatus(QuestStatus.REWARD);
+								qs.chooseReward(0);
 								updateQuestStatus(env);
 								return sendQuestDialog(env, 5);
 							}
@@ -71,24 +72,26 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1438);
 						case SETPRO2:
-							if (player.getInventory().getItemCountByItemId(182201729) < 1) {
+							if (player.getInventory().getItemCountByItemId(182201730) < 1) {
 								return sendQuestDialog(env, 1439);
 							} else {
-								player.getInventory().decreaseByItemId(182201729, 1);
-								qs.setQuestVar(2);
+								player.getInventory().decreaseByItemId(182201730, 1);
+								qs.setQuestVar(3);
 								qs.setStatus(QuestStatus.REWARD);
+								qs.chooseReward(1);
 								updateQuestStatus(env);
 								return sendQuestDialog(env, 6);
 							}
 					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 798096)
-				qs.setRewardGroup(0);
-			else if (targetId == 279005)
-				qs.setRewardGroup(1);
-			else
+			if (targetId != 798096 && targetId != 279005)
 				return false;
+			int group = targetId == 798096 ? 0 : 1;
+			if (qs.getBranch() == 0)
+				qs.chooseReward(group); // Older saves did not record the choice until the reward window reopened.
+			else
+				qs.setRewardGroup(group);
 			return sendQuestEndDialog(env);
 		}
 		return false;
@@ -102,8 +105,11 @@ public class _1563TheLegendofVindachinerk extends AbstractQuestHandler {
 		if (id != 182201729)
 			return HandlerResult.UNKNOWN;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 0)
 			return HandlerResult.UNKNOWN;
+		// the diary counts as read once it was opened, both NPCs only take the read one
+		removeQuestItem(env, 182201729, 1);
+		giveQuestItem(env, 182201730, 1);
 		changeQuestStep(env, 0, 1);
 
 		return HandlerResult.SUCCESS;

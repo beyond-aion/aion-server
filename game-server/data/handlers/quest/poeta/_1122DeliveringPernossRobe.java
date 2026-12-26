@@ -40,54 +40,46 @@ public class _1122DeliveringPernossRobe extends AbstractQuestHandler {
 			}
 		} else if (targetId == 790001) {
 			if (qs != null && qs.getStatus() == QuestStatus.START) {
-				long itemCount;
 				switch (env.getDialogActionId()) {
 					case QUEST_SELECT:
 						return sendQuestDialog(env, 1352);
 					case SETPRO1:
-						itemCount = player.getInventory().getItemCountByItemId(182200218);
-						if (itemCount > 0) {
-							qs.setQuestVar(1);
-							qs.setRewardGroup(0);
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-							removeQuestItem(env, 182200218, 1);
-							removeQuestItem(env, 182200216, 1);
-							return sendQuestDialog(env, 1523);
-						} else
-							return sendQuestDialog(env, 1608);
-
+						return handOver(env, 182200218, 1, 1353);
 					case SETPRO2:
-						itemCount = player.getInventory().getItemCountByItemId(182200219);
-						if (itemCount > 0) {
-							qs.setQuestVar(2);
-							qs.setRewardGroup(1);
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-							removeQuestItem(env, 182200219, 1);
-							removeQuestItem(env, 182200216, 1);
-							return sendQuestDialog(env, 1438);
-						} else
-							return sendQuestDialog(env, 1608);
+						return handOver(env, 182200219, 2, 1438);
 					case SETPRO3:
-						itemCount = player.getInventory().getItemCountByItemId(182200220);
-						if (itemCount > 0) {
-							qs.setQuestVar(3);
-							qs.setRewardGroup(2);
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-							removeQuestItem(env, 182200220, 1);
-							removeQuestItem(env, 182200216, 1);
-							return sendQuestDialog(env, 1353);
-						} else
-							return sendQuestDialog(env, 1608);
+						return handOver(env, 182200220, 3, 1523);
 					default:
 						return sendQuestStartDialog(env);
 				}
 			} else if (qs != null && qs.getStatus() == QuestStatus.REWARD) {
+				if (env.getDialogActionId() == USE_OBJECT) {
+					switch (qs.getQuestVarById(0)) {
+						case 1:
+							return sendQuestDialog(env, 1353);
+						case 2:
+							return sendQuestDialog(env, 1438);
+						case 3:
+							return sendQuestDialog(env, 1523);
+					}
+				}
 				return sendQuestEndDialog(env);
 			}
 		}
 		return false;
+	}
+
+	private boolean handOver(QuestEnv env, int robeId, int choice, int page) {
+		Player player = env.getPlayer();
+		if (player.getInventory().getItemCountByItemId(robeId) == 0)
+			return sendQuestDialog(env, 1608);
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		qs.setQuestVar(choice);
+		qs.chooseReward(choice - 1);
+		qs.setStatus(QuestStatus.REWARD);
+		updateQuestStatus(env);
+		for (int itemId : new int[] { 182200216, 182200218, 182200219, 182200220 })
+			removeQuestItem(env, itemId, 1);
+		return sendQuestDialog(env, page);
 	}
 }

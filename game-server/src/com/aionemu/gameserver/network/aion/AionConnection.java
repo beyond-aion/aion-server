@@ -169,6 +169,8 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 
 	@Override
 	protected final void writePacket(AionServerPacket packet, ByteBuf buffer) {
+		if (!packet.canSend(this))
+			return;
 		if (packet.getClass() != SM_MESSAGE.class && canReceivePacketInfoInChat()) // sent after this packet, it's being written right now
 			getChannel().eventLoop().execute(() -> sendPacketInfo(packet));
 		packet.write(this, buffer);

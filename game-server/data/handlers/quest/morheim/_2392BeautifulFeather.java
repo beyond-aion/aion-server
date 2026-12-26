@@ -43,35 +43,11 @@ public class _2392BeautifulFeather extends AbstractQuestHandler {
 				if (dialogActionId == QUEST_SELECT) {
 					return sendQuestDialog(env, 1011);
 				} else if (dialogActionId == SETPRO1) {
-					if (player.getInventory().getItemCountByItemId(182204159) != 0) {
-						removeQuestItem(env, 182204159, 1);
-						changeQuestStep(env, 0, 1);
-						qs.setRewardGroup(0);
-						qs.setStatus(QuestStatus.REWARD);
-						updateQuestStatus(env);
-						return sendQuestDialog(env, 5);
-					} else
-						return sendQuestDialog(env, 1097);
+					return handOver(env, 182204159, 1);
 				} else if (dialogActionId == SETPRO2) {
-					if (player.getInventory().getItemCountByItemId(182204160) != 0) {
-						removeQuestItem(env, 182204160, 1);
-						changeQuestStep(env, 0, 2);
-						qs.setRewardGroup(1);
-						qs.setStatus(QuestStatus.REWARD);
-						updateQuestStatus(env);
-						return sendQuestDialog(env, 6);
-					} else
-						return sendQuestDialog(env, 1097);
+					return handOver(env, 182204160, 2);
 				} else if (dialogActionId == SETPRO3) {
-					if (player.getInventory().getItemCountByItemId(182204161) != 0) {
-						removeQuestItem(env, 182204161, 1);
-						changeQuestStep(env, 0, 3);
-						qs.setRewardGroup(2);
-						qs.setStatus(QuestStatus.REWARD);
-						updateQuestStatus(env);
-						return sendQuestDialog(env, 7);
-					} else
-						return sendQuestDialog(env, 1097);
+					return handOver(env, 182204161, 3);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
@@ -79,5 +55,19 @@ public class _2392BeautifulFeather extends AbstractQuestHandler {
 				return sendQuestEndDialog(env);
 		}
 		return false;
+	}
+
+	private boolean handOver(QuestEnv env, int itemId, int choice) {
+		Player player = env.getPlayer();
+		if (player.getInventory().getItemCountByItemId(itemId) == 0)
+			return sendQuestDialog(env, 1097);
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		qs.setQuestVar(choice);
+		qs.chooseReward(choice - 1);
+		qs.setStatus(QuestStatus.REWARD);
+		updateQuestStatus(env);
+		for (int questItemId : new int[] { 182204159, 182204160, 182204161 })
+			removeQuestItem(env, questItemId, 1);
+		return sendQuestDialog(env, choice + 4);
 	}
 }

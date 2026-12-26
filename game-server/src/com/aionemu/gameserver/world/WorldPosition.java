@@ -64,9 +64,12 @@ public class WorldPosition {
 	}
 
 	/**
-	 * @return The world id the client knows this map instance by: the map id plus the channel (instance id - 1), negated on personal maps.
+	 * @return The world id the client knows this map instance by: the map id plus the channel (instance id - 1), a separate dynamic
+	 *         id for instanced maps, or the negated map id plus channel on personal maps.
 	 */
 	public int getClientWorldId() {
+		if (mapRegion != null)
+			return mapRegion.getParent().getClientWorldId();
 		int worldId = mapId + getInstanceId() - 1;
 		WorldMapType worldMapType = WorldMapType.getWorld(mapId);
 		return worldMapType != null && worldMapType.isPersonal() ? -worldId : worldId;

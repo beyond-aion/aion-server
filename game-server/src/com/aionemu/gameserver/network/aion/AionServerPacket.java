@@ -382,4 +382,9 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 			writeC(rgb & 0xFF); // b
 		}
 	}
+
+	/** Called on the connection's I/O thread immediately before serialization. */
+	public boolean canSend(AionConnection con) {
+		return true;
+	}
 }

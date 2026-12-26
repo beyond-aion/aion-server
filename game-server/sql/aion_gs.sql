@@ -804,8 +804,10 @@ CREATE TABLE `player_quests` (
   `quest_vars` int unsigned NOT NULL DEFAULT '0',
   `flags` int unsigned NOT NULL DEFAULT '0',
   `complete_count` int unsigned NOT NULL DEFAULT '0',
+  `complete_count_at_reset` int unsigned NOT NULL DEFAULT '0',
   `next_repeat_time` timestamp NULL DEFAULT NULL,
   `reward` smallint DEFAULT NULL,
+  `branch` tinyint unsigned NOT NULL DEFAULT '0',
   `complete_time` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`player_id`,`quest_id`),
   CONSTRAINT `player_quests_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE

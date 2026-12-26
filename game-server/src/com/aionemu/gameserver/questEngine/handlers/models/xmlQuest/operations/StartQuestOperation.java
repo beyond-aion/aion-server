@@ -18,8 +18,8 @@ public class StartQuestOperation extends QuestOperation {
 	protected int id;
 
 	@Override
-	public void doOperate(QuestEnv env) {
+	public boolean doOperate(QuestEnv env) {
 		// TODO Auto-generated method stub
-
+		return true;
 	}
 }

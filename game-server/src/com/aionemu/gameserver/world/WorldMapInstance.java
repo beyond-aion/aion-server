@@ -3,6 +3,7 @@ package com.aionemu.gameserver.world;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -18,7 +19,9 @@ import com.aionemu.gameserver.model.team.GeneralTeam;
 import com.aionemu.gameserver.model.templates.quest.QuestNpc;
 import com.aionemu.gameserver.model.templates.world.WorldMapTemplate;
 import com.aionemu.gameserver.model.templates.zone.ZoneClassName;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.questEngine.QuestEngine;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.collections.CollectionUtil;
 import com.aionemu.gameserver.world.exceptions.DuplicateAionObjectException;
@@ -34,6 +37,7 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 
 	private static final Logger log = LoggerFactory.getLogger(WorldMapInstance.class);
 	public static final int regionSize = WorldConfig.WORLD_REGION_SIZE;
+	private static final AtomicInteger nextDynamicWorldId = new AtomicInteger(0x80000000);
 
 	private final WorldMap parent;
 	protected final Map<Integer, MapRegion> regions = new HashMap<>();
@@ -44,18 +48,38 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 	private final Set<Integer> questIds = ConcurrentHashMap.newKeySet();
 	private final InstanceHandler instanceHandler;
 	private final int instanceId; // Id of this instance (channel)
+	private final int dynamicWorldId;
 	private final int maxPlayers;
 	private WorldPosition startPos;
 	private long lastPlayerLeaveTime;
 	private GeneralTeam<?, ?> registeredTeam;
 	private Future<?> emptyInstanceTask, updateNearbyQuestsTask;
+	private long timeLimitEndMillis; // 0 while no time limit was started
+	private SM_QUEST_ACTION.TimerStyle timeLimitStyle;
 
 	public WorldMapInstance(WorldMap parent, int instanceId, int maxPlayers, Function<WorldMapInstance, InstanceHandler> instanceHandlerSupplier) {
 		this.parent = parent;
 		this.instanceHandler = instanceHandlerSupplier.apply(this);
 		this.instanceId = instanceId;
 		this.maxPlayers = maxPlayers;
+		this.dynamicWorldId = parent.isInstanceType() && !isPersonalWorld(parent.getMapId()) ? nextDynamicWorldId.getAndIncrement() : 0;
 		initMapRegions();
+	}
+
+	private static boolean isPersonalWorld(int mapId) {
+		WorldMapType worldType = WorldMapType.getWorld(mapId);
+		return worldType != null && worldType.isPersonal();
+	}
+
+	/**
+	 * @return The world id the client knows this map instance by: a separate dynamic id for instanced maps, the map id plus the
+	 *         channel for open worlds and the negated map id plus channel on personal maps.
+	 */
+	public int getClientWorldId() {
+		if (dynamicWorldId != 0)
+			return dynamicWorldId;
+		int worldId = getMapId() + instanceId - 1;
+		return isPersonalWorld(getMapId()) ? -worldId : worldId;
 	}
 
 	public int getMapId() {
@@ -246,6 +270,58 @@ public abstract class WorldMapInstance implements Iterable<VisibleObject> {
 
 	public long getLastPlayerLeaveTime() {
 		return lastPlayerLeaveTime;
+	}
+
+	/**
+	 * Shows a time limit to everyone inside. Players who enter later see the time that is left, players who leave lose the timer.
+	 */
+	public void startTimeLimit(int seconds) {
+		startTimeLimit(seconds, SM_QUEST_ACTION.TimerStyle.INSTANCE);
+	}
+
+	/**
+	 * @param style
+	 *          how the client draws the timer, see {@link SM_QUEST_ACTION.TimerStyle}
+	 */
+	public synchronized void startTimeLimit(int seconds, SM_QUEST_ACTION.TimerStyle style) {
+		timeLimitStyle = style;
+		timeLimitEndMillis = System.currentTimeMillis() + seconds * 1000L;
+		forEachPlayer(player -> PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, seconds, style)));
+	}
+
+	/**
+	 * Removes the time limit for everyone inside, e.g. when they made it in time.
+	 */
+	public synchronized void stopTimeLimit() {
+		if (timeLimitEndMillis == 0)
+			return;
+		timeLimitEndMillis = 0;
+		forEachPlayer(player -> PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, 0, timeLimitStyle)));
+	}
+
+	/**
+	 * @return The seconds left until the time limit ends, 0 if there is none.
+	 */
+	public synchronized int getTimeLimitRemainingSeconds() {
+		long end = timeLimitEndMillis;
+		return end == 0 ? 0 : (int) Math.max(0, (end - System.currentTimeMillis()) / 1000);
+	}
+
+	/**
+	 * Shows the time that is left to a player who entered.
+	 */
+	public synchronized void showTimeLimit(Player player) {
+		int remainingSeconds = getTimeLimitRemainingSeconds();
+		if (remainingSeconds > 0)
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, remainingSeconds, timeLimitStyle));
+	}
+
+	/**
+	 * Takes the timer away from a player who leaves.
+	 */
+	public synchronized void hideTimeLimit(Player player) {
+		if (timeLimitEndMillis != 0)
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.instanceTimer(instanceId, 0, timeLimitStyle));
 	}
 
 	public void setDoorState(int staticId, boolean open) {

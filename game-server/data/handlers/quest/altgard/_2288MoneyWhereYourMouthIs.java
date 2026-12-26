@@ -4,6 +4,7 @@ import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -32,6 +33,7 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 		}
 		qe.registerOnQuestTimerEnd(questId);
 		qe.registerOnLogOut(questId);
+		qe.registerOnDie(questId);
 	}
 
 	@Override
@@ -55,9 +57,11 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 			} else if (qs.getStatus() == QuestStatus.START) {
 				switch (dialogActionId) {
 					case SELECT_QUEST_REWARD:
+						if (qs.getQuestVarById(0) != 4)
+							return false;
+						QuestService.questTimerEnd(env);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
-						QuestService.questTimerEnd(env);
 						return sendQuestDialog(env, 5);
 					case QUEST_SELECT:
 						if (qs.getQuestVarById(0) == 4) {
@@ -67,8 +71,9 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 						}
 						return false;
 					case SETPRO1:
-						QuestService.questTimerStart(env, 600);
-						qs.setQuestVarById(0, 1);
+						if (qs.getQuestVarById(0) != 0 || !QuestService.questTimerStart(env, 600))
+							return closeDialogWindow(env);
+						qs.setTemporaryQuestVar(1);
 						updateQuestStatus(env);
 						return sendQuestSelectionDialog(env);
 					default:
@@ -115,29 +120,28 @@ public class _2288MoneyWhereYourMouthIs extends AbstractQuestHandler {
 		return false;
 	}
 
-	// On time end if not in reward status delete the quest
 	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
-		final Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			QuestService.abandonQuest(player, questId);
-			return true;
-		}
-		return false;
+		return failQuest(env);
 	}
 
-	// On logout if not in reward status delete the quest
 	@Override
 	public boolean onLogOutEvent(QuestEnv env) {
+		return failQuest(env);
+	}
+
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
+		return failQuest(env);
+	}
+
+	/** Deletes the quest unless the reward is already waiting. */
+	private boolean failQuest(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			QuestService.abandonQuest(player, questId);
-			return true;
-		}
-		return false;
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return false;
+		QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
+		return true;
 	}
 }

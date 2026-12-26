@@ -3,24 +3,26 @@ package quest.miragent_holy_templar;
 import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+
+import quest.LoyaltyQuest;
 
 /**
  * Quest starter: Lavirintos (203701). Collect the amulets (600) from Calydon Chasers and Calydon Shamans and take them Lavirintos. Defeat Great
  * Protectors in the Eye of Reshanta (300): Aether's Defender (251002), Fire's Defender (251021), Ancient Defender (251018), Nature's Defender
  * (251039), Light's Defender (251033), Shadow's Defender (251036). Talk with Lavirintos. Go to the Dredgion and kill a Dredgion Captains (1): Captain
- * Adhati (214823), Captain Mituna (216850). Talk with Lavirintos. Fill yourself with Divine Power and take Divine Hoat Stone (186000082) to High
+ * Adhati (214823), Captain Mituna (216850),
+ * Captain Zanata (216886). Talk with Lavirintos. Fill yourself with Divine Power and take Divine Hoat Stone (186000082) to High
  * Priest Jucleas (203752) for the final blessing ritual. Talk with Lavirintos.
  * 
  * @author vlog, bobobear
  */
-public class _3940Loyalty extends AbstractQuestHandler {
+public class _3940Loyalty extends LoyaltyQuest {
 
 	private static final int[] npcs = { 203701, 203752 };
-	private static final int[] mobs = { 251002, 251021, 251018, 251039, 251033, 251036, 214823, 216850 };
+	private static final int[] mobs = { 251002, 251021, 251018, 251039, 251033, 251036, 214823, 216850, 216886 };
 
 	public _3940Loyalty() {
 		super(3940);
@@ -83,26 +85,8 @@ public class _3940Loyalty extends AbstractQuestHandler {
 							return defaultCloseDialog(env, 4, 5); // 5
 					}
 					break;
-				case 203752: // Jucleas
-					switch (dialogActionId) {
-						case QUEST_SELECT:
-							if (var == 5) {
-								return sendQuestDialog(env, 2716);
-							}
-							return false;
-						case SELECT6_1_1:
-							if (player.getCommonData().getDp() >= 4000) {
-								return checkItemExistence(env, 5, 5, false, 186000083, 1, true, 2718, 2887, 0, 0);
-							} else {
-								return sendQuestDialog(env, 2802);
-							}
-						case SET_SUCCEED:
-							player.getCommonData().setDp(0);
-							return defaultCloseDialog(env, 5, 5, true, false); // reward
-						case FINISH_DIALOG:
-							return defaultCloseDialog(env, 5, 5);
-					}
-					break;
+				case 203752:
+					return var == 5 && onRitualDialog(env, qs, 186000083);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 203701) { // Lavirintos
@@ -133,7 +117,7 @@ public class _3940Loyalty extends AbstractQuestHandler {
 					}
 				}
 			} else if (var == 3) {
-				int[] npcids = { 214823, 216850 };
+				int[] npcids = { 214823, 216850, 216886 };
 				return defaultOnKillEvent(env, npcids, 3, 4); // 4
 			}
 		}

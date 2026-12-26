@@ -22,7 +22,7 @@ public class _2252ChasingtheLegend extends AbstractQuestHandler {
 	private final static int questStep1NpcId = 700060; // Bones of Munishan (Npc)
 	private final static int questActionItemId = 182203235; // Bones of Munishan (Item)
 	private final static int questKillNpc1Id = 210634; // Minushan's Spirit
-	private final static int questKillNpc2Id = 210635; // Minushan Drakie. To check on retail if it is spawned also 210635
+	private final static int questKillNpc2Id = 210635; // Minushan Drakie
 
 	public _2252ChasingtheLegend() {
 		super(2252);
@@ -85,8 +85,9 @@ public class _2252ChasingtheLegend extends AbstractQuestHandler {
 							int spawnTime = 3; // 3 min of spawn
 							int questSpawnedNpcId = Rnd.chance() < chance ? questKillNpc1Id : questKillNpc2Id;
 							VisibleObject npc = env.getVisibleObject();
-							Npc questMob = (Npc) spawnTemporarily(questSpawnedNpcId, npc.getWorldMapInstance(), npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), spawnTime); // Minushan's Spirit or Minushan's Drakie
-							PacketSendUtility.broadcastMessage(questMob, 1100630, 500);
+							Npc questMob = (Npc) spawnTemporarily(questSpawnedNpcId, npc.getWorldMapInstance(), npc.getX(), npc.getY(), npc.getZ(),
+								npc.getHeading(), spawnTime);
+							PacketSendUtility.broadcastMessage(questMob, questSpawnedNpcId == questKillNpc1Id ? 1100630 : 1100631, 500);
 							// TODO: set not usable icon to questStep1NpcId while mob is spawned, setting usable icon after mob is despawned
 						}
 				}
@@ -97,7 +98,7 @@ public class _2252ChasingtheLegend extends AbstractQuestHandler {
 			switch (dialogActionId) {
 				case SELECT_QUEST_REWARD:
 				case SELECTED_QUEST_NOREWARD:
-					qs.setRewardGroup(var - 1);
+					qs.chooseReward(var - 1);
 					return sendQuestEndDialog(env);
 				default:
 					return sendQuestDialog(env, 1352);

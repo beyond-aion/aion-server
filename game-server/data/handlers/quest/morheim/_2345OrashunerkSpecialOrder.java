@@ -51,16 +51,20 @@ public class _2345OrashunerkSpecialOrder extends AbstractQuestHandler {
 				} else if (dialogActionId == CHECK_USER_HAS_QUEST_ITEM) {
 					return checkQuestItems(env, 0, 1, false, 10000, 10001);
 				} else if (dialogActionId == SETPRO10) {
+					if (var != 1)
+						return false;
 					giveQuestItem(env, 182204137, 1);
 					changeQuestStep(env, 1, 10);
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);
 				} else if (dialogActionId == SETPRO20) {
+					if (var != 1)
+						return false;
 					giveQuestItem(env, 182204138, 1);
 					changeQuestStep(env, 1, 20);
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);
@@ -71,13 +75,10 @@ public class _2345OrashunerkSpecialOrder extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 204304) {
 				if (dialogActionId == USE_OBJECT) {
-					if (qs.getQuestVarById(0) == 10) {
-						removeQuestItem(env, 182204137, 1);
+					if (qs.getQuestVarById(0) == 10)
 						return sendQuestDialog(env, 1693);
-					} else if (qs.getQuestVarById(0) == 20) {
-						removeQuestItem(env, 182204138, 1);
+					else if (qs.getQuestVarById(0) == 20)
 						return sendQuestDialog(env, 2034);
-					}
 				}
 				return sendQuestEndDialog(env);
 			}

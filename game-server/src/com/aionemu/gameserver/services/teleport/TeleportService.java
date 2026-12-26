@@ -320,7 +320,7 @@ public class TeleportService {
 	public static void teleportTo(final Player player, final int worldId, final int instanceId, final float x, final float y, final float z,
 		final byte heading, TeleportAnimation animation) {
 		if (player.isDead())
-			PlayerReviveService.revive(player, 20, 20, true, 0);
+			PlayerReviveService.revive(player, 25, 25, true, 0);
 		sendLoc(player, worldId, instanceId, x, y, z, heading, animation);
 	}
 

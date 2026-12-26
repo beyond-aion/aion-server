@@ -60,7 +60,7 @@ public class _1917ALingeringMystery extends AbstractQuestHandler {
 						default -> null;
 					};
 					if (rewardGroup != null) {
-						qs.setRewardGroup(rewardGroup);
+						qs.chooseReward(rewardGroup);
 						qs.setStatus(QuestStatus.REWARD);
 						updateQuestStatus(env);
 						return sendQuestDialog(env, DialogPage.getRewardPageByIndex(qs.getRewardGroup()).id());

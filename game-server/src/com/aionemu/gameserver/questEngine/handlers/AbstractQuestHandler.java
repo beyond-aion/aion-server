@@ -3,10 +3,14 @@ package com.aionemu.gameserver.questEngine.handlers;
 import static com.aionemu.gameserver.model.DialogAction.*;
 import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
+import java.time.Duration;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Future;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
@@ -20,16 +24,18 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.QuestStateList;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
+import com.aionemu.gameserver.model.templates.item.actions.QuestUseAction;
 import com.aionemu.gameserver.model.templates.quest.*;
 import com.aionemu.gameserver.model.templates.rewards.BonusType;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.ActionType;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestActionType;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.questEngine.task.EscortNpcTimerTask;
 import com.aionemu.gameserver.questEngine.task.QuestTasks;
 import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
@@ -114,6 +120,14 @@ public abstract class AbstractQuestHandler {
 	}
 
 	/**
+	 * @return True if this quest expects the player to interact with the given npc in its current state. Handlers which can't tell answer true, so
+	 *         they keep behaving as before.
+	 */
+	public boolean isWaitingForInteractionWith(Player player, int npcId) {
+		return true;
+	}
+
+	/**
 	 * This method is called on every handler (which registered the event), after a player entered a map.
 	 */
 	public boolean onEnterWorldEvent(QuestEnv env) {
@@ -148,6 +162,9 @@ public abstract class AbstractQuestHandler {
 		return false;
 	}
 
+	public void onSpellAppliedEvent(QuestEnv env) {
+	}
+
 	public boolean onAttackEvent(QuestEnv env) {
 		return false;
 	}
@@ -172,6 +189,16 @@ public abstract class AbstractQuestHandler {
 
 	public boolean onDieEvent(QuestEnv env) {
 		return false;
+	}
+
+	/**
+	 * Runs once per login before the journal is sent. Map changes only trigger onEnterWorldEvent.
+	 */
+	public void onLoginEvent(QuestEnv env) {
+	}
+
+	/** Called after the quest was taken out of the player's journal without being completed. */
+	public void onAbandonEvent(QuestEnv env) {
 	}
 
 	public boolean onLogOutEvent(QuestEnv env) {
@@ -297,9 +324,81 @@ public abstract class AbstractQuestHandler {
 	public void updateQuestStatus(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		PacketSendUtility.sendPacket(player, new SM_QUEST_ACTION(ActionType.UPDATE, qs));
+		PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
 		if (qs.getStatus() == QuestStatus.COMPLETE || qs.getStatus() == QuestStatus.REWARD)
 			player.getController().updateNearbyQuests();
+	}
+
+	protected void forParty(QuestEnv env, int step, Consumer<QuestEnv> action) {
+		forParty(env, qs -> qs.getQuestVars().getQuestVars() == step, action);
+	}
+
+	protected void forParty(QuestEnv env, Predicate<QuestState> eligible, Consumer<QuestEnv> action) {
+		Player player = env.getPlayer();
+		var group = player.getPlayerGroup();
+		if (group == null)
+			return;
+		for (Player member : group.getOnlineMembers()) {
+			if (member == player || !QuestService.isInShareRange(player, member, 50))
+				continue;
+			QuestState qs = member.getQuestStateList().getQuestState(questId);
+			if (qs == null || qs.getStatus() != QuestStatus.START)
+				continue;
+			if (eligible.test(qs))
+				action.accept(new QuestEnv(env.getVisibleObject(), member, questId));
+		}
+	}
+
+	protected boolean shareKillProgress(QuestEnv env, int step, int nextStep, boolean reward) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVars().getQuestVars() == step)
+			changeQuestStep(env, step, nextStep, reward);
+		// The killer can trigger party credit even without an active quest.
+		forParty(env, step, peer -> changeQuestStep(peer, step, nextStep, reward));
+		return true;
+	}
+
+	protected void startEscortTimer(QuestEnv env, Npc npc, Future<?> followTask, int intervalMillis, float maxRange, int progressStep,
+		int rollbackStep, int[] warningElapsedMillis, int[] warningMessageIds) {
+		Player player = env.getPlayer();
+		if (player == null || npc == null)
+			return;
+		EscortNpcTimerTask task = new EscortNpcTimerTask(questId, player.getObjectId(), npc, followTask, intervalMillis, maxRange, progressStep,
+			rollbackStep, warningElapsedMillis, warningMessageIds);
+		npc.getController().addTask(TaskId.QUEST_ESCORT, ThreadPoolManager.getInstance().scheduleAtFixedRate(task, intervalMillis, intervalMillis));
+	}
+
+	/** Finishes the follow step and shares the success with party members within 50 m, including those still on the step before. */
+	protected boolean shareFollowSuccess(QuestEnv env, int fromStep, int nextStep, int movieId) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != nextStep)
+			return false;
+		forParty(env, state -> state.getQuestVarById(0) == fromStep || state.getQuestVarById(0) == nextStep, peer -> {
+			QuestState peerState = peer.getPlayer().getQuestStateList().getQuestState(questId);
+			if (peerState.getQuestVarById(0) == fromStep)
+				changeQuestStep(peer, fromStep, nextStep, true);
+			else
+				changeQuestStep(peer, nextStep, nextStep, true);
+			if (movieId != 0)
+				playQuestMovie(peer, movieId);
+		});
+		changeQuestStep(env, nextStep, nextStep, true);
+		if (movieId != 0)
+			playQuestMovie(env, movieId);
+		return true;
+	}
+
+	/** Rolls the follow step back without the generic give-up message, as the retail script just writes the previous step. */
+	protected boolean rollbackFollowProgress(QuestEnv env, int step, int rollbackStep) {
+		Player player = env.getPlayer();
+		QuestState qs = player == null ? null : player.getQuestStateList().getQuestState(questId);
+		if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == step) {
+			qs.setQuestVarById(0, rollbackStep);
+			updateQuestStatus(env);
+			return true;
+		}
+		return false;
 	}
 
 	public boolean changeQuestStep(QuestEnv env, int oldStep, int newStep) {
@@ -315,7 +414,7 @@ public abstract class AbstractQuestHandler {
 		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
 		if (qs != null && (varNum == -1 ? qs.getQuestVars().getQuestVars() == step : qs.getQuestVarById(varNum) == step)) {
 			if (nextStep != step) { // quest can be rolled back if nextStep < step
-				if (step > nextStep && qs.getStatus() == QuestStatus.START)
+				if (step > nextStep && !reward && qs.getStatus() == QuestStatus.START)
 					PacketSendUtility.sendPacket(env.getPlayer(),
 						SM_SYSTEM_MESSAGE.STR_QUEST_SYSTEMMSG_GIVEUP(DataManager.QUEST_DATA.getQuestById(questId).getL10n()));
 				if (varNum == -1)
@@ -378,13 +477,21 @@ public abstract class AbstractQuestHandler {
 
 	/** Send default start quest dialog and start it (give the item on start) */
 	public boolean sendQuestStartDialog(QuestEnv env, int itemId, long itemCount) {
+		return sendQuestStartDialog(env, itemId, itemCount, 0);
+	}
+
+	protected boolean sendTimedQuestStartDialog(QuestEnv env, int seconds) {
+		return sendQuestStartDialog(env, 0, 0, seconds);
+	}
+
+	private boolean sendQuestStartDialog(QuestEnv env, int itemId, long itemCount, int timerSeconds) {
 		switch (env.getDialogActionId()) {
 			case ASK_QUEST_ACCEPT:
 				return sendQuestDialog(env, 4);
 			case QUEST_ACCEPT:
 			case QUEST_ACCEPT_1:
 			case QUEST_ACCEPT_SIMPLE:
-				if (QuestService.startQuest(env)) {
+				if (timerSeconds > 0 ? QuestService.startTimedQuest(env, timerSeconds) : QuestService.startQuest(env)) {
 					if (itemId != 0 && itemCount != 0)
 						giveQuestItem(env, itemId, itemCount);
 					if (env.getDialogActionId() != QUEST_ACCEPT_SIMPLE && env.getVisibleObject() instanceof Npc)
@@ -441,10 +548,8 @@ public abstract class AbstractQuestHandler {
 							npcHasActiveQuest = true; // TODO correct way to make sure that active quest can be continued at this npc
 					}
 				}
-				boolean npcHasNewQuest = false;
 				for (Integer questId : questNpc.getOnQuestStart()) { // all quest IDs that are registered to be started at this npc
 					if (QuestService.checkStartConditions(player, questId, false)) {
-						npcHasNewQuest = true;
 						QuestTemplate template = DataManager.QUEST_DATA.getQuestById(questId);
 						for (XMLStartCondition startCondition : template.getXMLStartConditions()) {
 							List<FinishedQuestCond> finishedQuests = startCondition.getFinishedPreconditions();
@@ -461,7 +566,8 @@ public abstract class AbstractQuestHandler {
 						}
 					}
 				}
-				return npcHasActiveQuest || npcHasNewQuest ? sendQuestSelectionDialog(env) : closeDialogWindow(env);
+				// only an ongoing quest keeps the window open, quests the npc merely offers don't
+				return npcHasActiveQuest ? sendQuestSelectionDialog(env) : closeDialogWindow(env);
 			}
 		} else {
 			switch (dialogActionId) {
@@ -643,12 +749,11 @@ public abstract class AbstractQuestHandler {
 	}
 
 	public boolean playQuestMovie(QuestEnv env, int movieId) {
-		return playQuestMovie(env, movieId, false);
+		return playQuestMovie(env, movieId, MovieType.CUTSCENE);
 	}
 
-	public boolean playQuestMovie(QuestEnv env, int cutsceneId, boolean isCutsceneMovie) {
-		int targetObjectId = env.getVisibleObject() == null ? 0 : env.getVisibleObject().getObjectId();
-		PacketSendUtility.sendPacket(env.getPlayer(), new SM_PLAY_MOVIE(isCutsceneMovie, targetObjectId, env.getQuestId(), cutsceneId, true));
+	public boolean playQuestMovie(QuestEnv env, int cutsceneId, MovieType movieType) {
+		QuestMovie.play(env, cutsceneId, movieType, SM_PLAY_MOVIE.ShareMode.SELF);
 		return false;
 	}
 
@@ -801,18 +906,19 @@ public abstract class AbstractQuestHandler {
 
 	/** NPC starts following the player to the target location. Use onLostTarget and onReachTarget for further actions. */
 	public boolean defaultStartFollowEvent(QuestEnv env, Npc follower, float x, float y, float z, int step, int nextStep) {
-		final Player player = env.getPlayer();
-		if (!(env.getVisibleObject() instanceof Npc)) {
+		if (!(env.getVisibleObject() instanceof Npc))
 			return false;
-		}
+		startCoordinateFollow(env, follower, x, y, z);
+		return step == 0 && nextStep == 0 || defaultCloseDialog(env, step, nextStep);
+	}
+
+	protected Future<?> startCoordinateFollow(QuestEnv env, Npc follower, float x, float y, float z) {
+		Player player = env.getPlayer();
 		PacketSendUtility.sendPacket(player, new SM_NPC_INFO(follower, player));
 		follower.getAi().onCreatureEvent(AIEventType.FOLLOW_ME, player);
-		player.getController().addTask(TaskId.QUEST_FOLLOW, QuestTasks.newFollowingToTargetCheckTask(env, follower, x, y, z));
-		if (step == 0 && nextStep == 0) {
-			return true;
-		} else {
-			return defaultCloseDialog(env, step, nextStep);
-		}
+		Future<?> task = QuestTasks.newFollowingToTargetCheckTask(env, follower, x, y, z);
+		player.getController().addTask(TaskId.QUEST_FOLLOW, task);
+		return task;
 	}
 
 	/** NPC stops following the player. Used in both onLostTargetEvent and onReachTargetEvent. */
@@ -933,22 +1039,23 @@ public abstract class AbstractQuestHandler {
 		final int objectId = item.getObjectId();
 
 		if (qs.getQuestVarById(varNum) == step) {
+			Runnable advance = () -> {
+				removeQuestItem(env, itemId, 1);
+				if (addItemId != 0 && addItemCount != 0)
+					giveQuestItem(env, addItemId, addItemCount);
+				if (movieId != 0)
+					playQuestMovie(env, movieId);
+				changeQuestStep(env, step, nextStep, reward, varNum);
+			};
+			if (QuestUseAction.playedCastOf(item)) {
+				advance.run();
+				return true;
+			}
 			int useDelay = player.getItemUseDelay(3000);
 			PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, useDelay, USE_START), true);
-			ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-				@Override
-				public void run() {
-					PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, 0, USE_SUCCESS), true);
-					removeQuestItem(env, itemId, 1);
-
-					if (addItemId != 0 && addItemCount != 0)
-						giveQuestItem(env, addItemId, addItemCount);
-					if (movieId != 0) {
-						playQuestMovie(env, movieId);
-					}
-					changeQuestStep(env, step, nextStep, reward, varNum);
-				}
+			ThreadPoolManager.getInstance().schedule(() -> {
+				PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), objectId, itemId, 0, USE_SUCCESS), true);
+				advance.run();
 			}, useDelay);
 			return true;
 		}
@@ -995,7 +1102,7 @@ public abstract class AbstractQuestHandler {
 
 		// Check the quests, that have to be done before starting this one and other start conditions, listed in quest_data
 		for (XMLStartCondition cond : template.getXMLStartConditions()) {
-			if (!cond.check(player, false)) {
+			if (!cond.check(player)) {
 				if (qs == null && template.isMission())
 					QuestService.addOrUpdateQuest(player, questId, QuestStatus.LOCKED);
 				return false;
@@ -1061,7 +1168,7 @@ public abstract class AbstractQuestHandler {
 		// Check the quests, that have to be done before starting this one and other start conditions, listed in quest_data
 		missingRequirement = false;
 		for (XMLStartCondition cond : template.getXMLStartConditions()) {
-			if (!cond.check(player, false)) {
+			if (!cond.check(player)) {
 				if (qs != null || !template.isMission()) // fast return if its already locked or no campaign quest
 					return false;
 				else if (hasAnyPreQuestFinished(qsl, cond)) { // recursive check
@@ -1232,10 +1339,24 @@ public abstract class AbstractQuestHandler {
 		return spawnTemporarily(templateId, worldMapInstance, x, y, z, heading, 5);
 	}
 
+	protected static Npc spawnNearby(int id, VisibleObject center, int minutes) {
+		return spawnNearby(id, center.getWorldMapInstance(), center.getX(), center.getY(), center.getZ(), (byte) 0, minutes);
+	}
+
+	protected static Npc spawnNearby(int id, WorldMapInstance instance, float x, float y, float z, byte heading, int minutes) {
+		var point = GeoService.getInstance().findSpawnLocation(instance, x, y, z, 5);
+		return (Npc) spawnTemporarily(id, instance, point.getX(), point.getY(), point.getZ(), heading, minutes);
+	}
+
 	public static VisibleObject spawnTemporarily(int templateId, WorldMapInstance worldMapInstance, float x, float y, float z, byte heading, int timeInMin) {
+		return spawnTemporarily(templateId, worldMapInstance, x, y, z, heading, Duration.ofMinutes(timeInMin));
+	}
+
+	public static VisibleObject spawnTemporarily(int templateId, WorldMapInstance worldMapInstance, float x, float y, float z, byte heading,
+		Duration lifetime) {
 		VisibleObject object = spawn(templateId, worldMapInstance, x, y, z, heading);
-		if (timeInMin > 0)
-			ThreadPoolManager.getInstance().schedule(() -> object.getController().deleteIfAliveOrCancelRespawn(), 60000 * timeInMin);
+		if (object != null && lifetime.isPositive())
+			ThreadPoolManager.getInstance().schedule(() -> object.getController().deleteIfAliveOrCancelRespawn(), lifetime.toMillis());
 		return object;
 	}
 }

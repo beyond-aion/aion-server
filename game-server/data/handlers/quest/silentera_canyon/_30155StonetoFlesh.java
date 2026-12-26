@@ -40,67 +40,45 @@ public class _30155StonetoFlesh extends AbstractQuestHandler {
 				} else
 					return sendQuestStartDialog(env);
 			}
-		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			int var = qs.getQuestVarById(0);
-			if (targetId == 204304) {
-				if (var == 3)
-					return sendQuestEndDialog(env);
-			} else if (targetId == 799234) {
-				return sendQuestEndDialog(env);
-			}
-		} else if (qs.getStatus() == QuestStatus.START) {
-			int var = qs.getQuestVarById(0);
-			if (targetId == 799234) {
-				switch (dialogActionId) {
-					case QUEST_SELECT:
-						if (var == 1)
-							return sendQuestDialog(env, 1693);
-						return false;
-					case SETPRO2:
-						if (var == 1) {
-							changeQuestStep(env, 1, 2);
-							return sendQuestDialog(env, 2375);
-						}
-						return false;
-					case SELECT_QUEST_REWARD:
-						if (var == 2) {
-							removeQuestItem(env, 182209252, 1);
-							qs.setRewardGroup(0);
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-							return sendQuestDialog(env, 6);
-						}
-				}
-			} else if (targetId == 204433) {
-				switch (dialogActionId) {
-					case QUEST_SELECT:
-						if (var == 0)
-							return sendQuestDialog(env, 1352);
-						return false;
-					case SETPRO1:
-						if (var == 0)
-							return defaultCloseDialog(env, 0, 1, 182209252, 1);
-				}
-			} else if (targetId == 204304) {
-				switch (dialogActionId) {
-					case QUEST_SELECT:
-						if (var == 1)
-							return sendQuestDialog(env, 2034);
-						return false;
-					case SETPRO3:
-						if (var == 1)
-							changeQuestStep(env, 1, 3);
-						return sendQuestDialog(env, 2375);
-					case SELECT_QUEST_REWARD:
-						if (var == 3) {
-							removeQuestItem(env, 182209252, 1);
-							qs.setRewardGroup(1);
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-						}
-				}
-			}
+			return false;
 		}
-		return false;
+
+		if (targetId == 204433 && qs.getStatus() == QuestStatus.START && qs.getQuestVarById(0) == 0) {
+			if (dialogActionId == QUEST_SELECT)
+				return sendQuestDialog(env, 1352);
+			if (dialogActionId == SETPRO1)
+				return defaultCloseDialog(env, 0, 1, 182209252, 1);
+		}
+		if (targetId != 799234 && targetId != 204304)
+			return false;
+
+		boolean nep = targetId == 799234;
+		int step = nep ? 2 : 3;
+		int page = nep ? 2375 : 2716;
+		if (qs.getStatus() == QuestStatus.START) {
+			int var = qs.getQuestVarById(0);
+			if (var == 1) {
+				if (dialogActionId == QUEST_SELECT || dialogActionId == USE_OBJECT)
+					return sendQuestDialog(env, nep ? 1693 : 2034);
+				if (dialogActionId != (nep ? SETPRO2 : SETPRO3))
+					return false;
+			} else if (var != step) {
+				return false;
+			} else if (dialogActionId != SELECT_QUEST_REWARD && dialogActionId != QUEST_SELECT && dialogActionId != USE_OBJECT) {
+				return false;
+			}
+			// Older saves can still be on step 2 or 3 before entering the reward state.
+			qs.chooseReward(nep ? 0 : 1);
+			qs.setQuestVar(step);
+			qs.setStatus(QuestStatus.REWARD);
+			updateQuestStatus(env);
+			if (dialogActionId != SELECT_QUEST_REWARD)
+				return sendQuestDialog(env, page);
+		}
+		if (qs.getStatus() != QuestStatus.REWARD || qs.getBranch() != step - 1)
+			return false;
+		if (dialogActionId == USE_OBJECT || dialogActionId == QUEST_SELECT)
+			return sendQuestDialog(env, page);
+		return sendQuestEndDialog(env);
 	}
 }

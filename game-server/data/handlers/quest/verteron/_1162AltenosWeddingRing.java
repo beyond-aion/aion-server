@@ -14,6 +14,8 @@ import com.aionemu.gameserver.questEngine.model.QuestStatus;
  */
 public class _1162AltenosWeddingRing extends AbstractQuestHandler {
 
+	private static final int STEP_RING_FOUND = 1, STEP_UNDECIDED = 10; // looking at one of the two choices without handing over the ring
+
 	public _1162AltenosWeddingRing() {
 		super(1162);
 	}
@@ -47,6 +49,7 @@ public class _1162AltenosWeddingRing extends AbstractQuestHandler {
 			return false;
 
 		if (qs.getStatus() == QuestStatus.START) {
+			int step = qs.getQuestVarById(0);
 			switch (targetId) {
 				case 700005:
 					if (qs.getQuestVarById(0) == 0) {
@@ -62,44 +65,42 @@ public class _1162AltenosWeddingRing extends AbstractQuestHandler {
 					}
 					return false;
 				case 203093:
-					if (qs.getQuestVarById(0) == 1) {
+					if (step == STEP_RING_FOUND || step == STEP_UNDECIDED) {
 						switch (env.getDialogActionId()) {
 							case USE_OBJECT:
 								return sendQuestDialog(env, 2034);
 							case CHECK_USER_HAS_QUEST_ITEM:
-								qs.setRewardGroup(1);
-								return checkQuestItems(env, 1, 1, true, 6, 2375);
+								qs.chooseReward(1);
+								return checkQuestItems(env, step, 11, true, 6, 2375);
 							case SETPRO2:
+								changeQuestStep(env, step, STEP_UNDECIDED);
 								return sendQuestDialog(env, 2375);
 						}
 					}
 					return false;
 				case 203095:
-					if (qs.getQuestVarById(0) == 1) {
+					if (step == STEP_RING_FOUND || step == STEP_UNDECIDED) {
 						switch (env.getDialogActionId()) {
 							case USE_OBJECT:
 								return sendQuestDialog(env, 1352);
 							case CHECK_USER_HAS_QUEST_ITEM:
-								qs.setRewardGroup(0);
-								return checkQuestItems(env, 1, 1, true, 5, 1693);
+								qs.chooseReward(0);
+								return checkQuestItems(env, step, 1, true, 5, 1693);
 							case SETPRO2:
+								changeQuestStep(env, step, STEP_UNDECIDED);
 								return sendQuestDialog(env, 1693);
 						}
 					}
 					return false;
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 203093) {
-				if (env.getDialogActionId() == SELECT_QUEST_REWARD)
-					return sendQuestDialog(env, 6);
-				else
-					return sendQuestEndDialog(env);
-			} else if (targetId == 203095) {
-				if (env.getDialogActionId() == SELECT_QUEST_REWARD)
-					return sendQuestDialog(env, 5);
-				else
-					return sendQuestEndDialog(env);
-			}
+			if (targetId != 203093 && targetId != 203095)
+				return false;
+			int group = targetId == 203093 ? 1 : 0;
+			if (qs.getRewardGroup() == null)
+				qs.chooseReward(group); // older saves did not record who got the ring
+			if (qs.getRewardGroup() == group)
+				return sendQuestEndDialog(env);
 		}
 		return false;
 	}

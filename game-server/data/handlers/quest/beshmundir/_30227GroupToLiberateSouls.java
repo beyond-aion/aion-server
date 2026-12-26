@@ -8,7 +8,7 @@ import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.QuestService;
+import com.aionemu.gameserver.world.WorldMapType;
 
 /**
  * @author Gigi
@@ -21,14 +21,13 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 
 	@Override
 	public void register() {
-		int[] mobs = { 216586, 216590, 216733, 216734, 216735, 216736, 216737, 216738, 216245 };
+		int[] mobs = { 216586, 216590, 216164, 216245, 216733, 216734, 216735, 216736, 216737, 216738 };
 		qe.registerQuestNpc(798946).addOnQuestStart(questId);
 		qe.registerQuestNpc(798946).addOnTalkEvent(questId);
 		qe.registerQuestNpc(799521).addOnTalkEvent(questId);
-		qe.registerQuestNpc(799517).addOnTalkEvent(questId);
 		for (int mob : mobs)
 			qe.registerQuestNpc(mob).addOnKillEvent(questId);
-		qe.registerOnQuestTimerEnd(questId);
+		qe.registerOnEnterWorld(questId);
 	}
 
 	@Override
@@ -66,13 +65,6 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 							return defaultCloseDialog(env, 0, 1);
 					}
 					return false;
-				case 799517:
-					switch (dialogActionId) {
-						case SETPRO1: {
-							QuestService.questTimerStart(env, 300);
-							return true;
-						}
-					}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 798946) {
@@ -89,24 +81,17 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 		return false;
 	}
 
+	/** The second fight has to be won in the same visit as the first one. */
 	@Override
-	public boolean onQuestTimerEndEvent(QuestEnv env) {
-		final Player player = env.getPlayer();
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-
-		if (qs == null)
+		if (player.getWorldId() == WorldMapType.BESHMUNDIR_TEMPLE.getId() || qs == null || qs.getStatus() != QuestStatus.START
+			|| qs.getQuestVarById(0) != 2)
 			return false;
-
-		int var = qs.getQuestVarById(0);
-
-		if (qs.getStatus() == QuestStatus.START) {
-			if (var == 1) {
-				qs.setQuestVarById(0, 0);
-				updateQuestStatus(env);
-				return true;
-			}
-		}
-		return false;
+		qs.setQuestVar(1);
+		updateQuestStatus(env);
+		return true;
 	}
 
 	@Override
@@ -123,23 +108,15 @@ public class _30227GroupToLiberateSouls extends AbstractQuestHandler {
 			targetId = ((Npc) env.getVisibleObject()).getNpcId();
 
 		switch (targetId) {
-			case 216586:
-			case 216590:
+			case 216586, 216590:
 				if (qs.getQuestVarById(0) == 1) {
-					QuestService.questTimerEnd(env);
-					qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
+					qs.setTemporaryQuestVar(2);
 					updateQuestStatus(env);
 					playQuestMovie(env, 445);
 					return true;
 				}
 				break;
-			case 216733:
-			case 216734:
-			case 216735:
-			case 216736:
-			case 216737:
-			case 216738:
-			case 216245:
+			case 216164, 216245, 216733, 216734, 216735, 216736, 216737, 216738:
 				if (qs.getQuestVarById(0) == 2) {
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);

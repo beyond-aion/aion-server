@@ -3,7 +3,9 @@ package quest.brusthonin;
 import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.commons.utils.Rnd;
+import com.aionemu.gameserver.model.DialogPage;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -16,99 +18,96 @@ import com.aionemu.gameserver.services.item.ItemService;
  */
 public class _4074GainOrLose extends AbstractQuestHandler {
 
+	private static final int BONARUNERK = 205181;
+	private static final int DEMONS_EYE = 186000038, REWARD_COIN = 186000010, BROKEN_COIN = 182005367;
+	private static final int[] KINAH_BETS = { 1000, 5000, 25000 };
+	private static final int[][] REWARD_CHANCES = { // in percent, by number of coins (0 = Broken Coin)
+		{ 25, 20, 15, 15, 10, 10, 5 },
+		{ 5, 5, 40, 20, 20, 10 },
+		{ 0, 0, 0, 20, 40, 30, 10 } };
+
 	public _4074GainOrLose() {
 		super(4074);
 	}
 
 	@Override
 	public void register() {
-		qe.registerQuestNpc(205181).addOnQuestStart(questId);
-		qe.registerQuestNpc(205181).addOnTalkEvent(questId);
+		qe.registerQuestNpc(BONARUNERK).addOnQuestStart(questId);
+		qe.registerQuestNpc(BONARUNERK).addOnTalkEvent(questId);
 	}
 
 	@Override
 	public boolean onDialogEvent(QuestEnv env) {
+		if (env.getTargetId() != BONARUNERK)
+			return false;
 		Player player = env.getPlayer();
-		int targetId = env.getTargetId();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		int dialogActionId = env.getDialogActionId();
 
 		if (qs == null || qs.isStartable()) {
-			if (targetId == 205181) { // Bonarunerk
-				if (dialogActionId == EXCHANGE_COIN) {
-					if (QuestService.startQuest(env)) {
-						return sendQuestDialog(env, 1011);
-					} else {
-						return sendQuestSelectionDialog(env);
-					}
-				}
+			switch (dialogActionId) {
+				case EXCHANGE_COIN:
+					return QuestService.startQuest(env) ? sendQuestDialog(env, 1011) : sendQuestSelectionDialog(env);
+				case FINISH_DIALOG:
+					return sendQuestSelectionDialog(env);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
-			if (targetId == 205181) { // Bonarunerk
-				long kinahAmount = player.getInventory().getKinah();
-				long demonsEye = player.getInventory().getItemCountByItemId(186000038);
-				switch (dialogActionId) {
-					case EXCHANGE_COIN:
-						return sendQuestDialog(env, 1011);
-					case SELECT1:
-						if (kinahAmount >= 1000 && demonsEye >= 1) {
-							changeQuestStep(env, 0, 0, true);
-							qs.setRewardGroup(0);
-							return sendQuestDialog(env, 5);
-						} else {
-							return sendQuestDialog(env, 1009);
-						}
-					case SELECT2:
-						if (kinahAmount >= 5000 && demonsEye >= 1) {
-							changeQuestStep(env, 0, 0, true);
-							qs.setRewardGroup(1);
-							return sendQuestDialog(env, 6);
-						} else {
-							return sendQuestDialog(env, 1009);
-						}
-					case SELECT3:
-						if (kinahAmount >= 25000 && demonsEye >= 1) {
-							changeQuestStep(env, 0, 0, true);
-							qs.setRewardGroup(2);
-							return sendQuestDialog(env, 7);
-						} else {
-							return sendQuestDialog(env, 1009);
-						}
-					case FINISH_DIALOG:
-						return sendQuestSelectionDialog(env);
-				}
+			switch (dialogActionId) {
+				case EXCHANGE_COIN:
+					return sendQuestDialog(env, 1011);
+				case SELECT1:
+					return selectBet(env, qs, 0);
+				case SELECT2:
+					return selectBet(env, qs, 1);
+				case SELECT3:
+					return selectBet(env, qs, 2);
+				case FINISH_DIALOG:
+					return sendQuestSelectionDialog(env);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 205181) { // Bonarunerk
-				if (dialogActionId == SELECTED_QUEST_NOREWARD) {
-					if (qs.getRewardGroup() == null)
-						return false;
-					switch (qs.getRewardGroup()) {
-						case 0:
-							if (player.getInventory().tryDecreaseKinah(1000) && QuestService.finishQuest(env)) {
-								removeQuestItem(env, 186000038, 1);
-								ItemService.addItem(player, 186000010, 1);
-							}
-							break;
-						case 1:
-							if (player.getInventory().tryDecreaseKinah(5000) && QuestService.finishQuest(env)) {
-								removeQuestItem(env, 186000038, 1);
-								ItemService.addItem(player, 186000010, Rnd.get(1, 3));
-							}
-							break;
-						case 2:
-							if (player.getInventory().tryDecreaseKinah(25000) && QuestService.finishQuest(env)) {
-								removeQuestItem(env, 186000038, 1);
-								ItemService.addItem(player, 186000010, Rnd.get(1, 6));
-							}
-							break;
-					}
-					return closeDialogWindow(env);
-				} else {
-					QuestService.abandonQuest(player, questId);
-				}
+			Integer bet = qs.getRewardGroup();
+			if (dialogActionId != SELECTED_QUEST_NOREWARD || bet == null) {
+				QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
+				return false;
 			}
+			if (!canPay(player, bet))
+				return refuseBet(env);
+			if (!QuestService.finishQuest(env) || !player.getInventory().tryDecreaseKinah(KINAH_BETS[bet]) || !removeQuestItem(env, DEMONS_EYE, 1))
+				return closeDialogWindow(env);
+			addReward(player, bet);
+			return sendQuestDialog(env, 1008);
 		}
 		return false;
+	}
+
+	private boolean selectBet(QuestEnv env, QuestState qs, int bet) {
+		if (!hasDemonsEye(env.getPlayer())) // kinah is only checked when paying
+			return refuseBet(env);
+		qs.setRewardGroup(bet);
+		changeQuestStep(env, 0, 0, true);
+		return sendQuestDialog(env, DialogPage.getRewardPageByIndex(bet).id());
+	}
+
+	private void addReward(Player player, int bet) {
+		int roll = Rnd.get(1, 100), coins = 0;
+		while ((roll -= REWARD_CHANCES[bet][coins]) > 0)
+			coins++;
+		if (coins == 0)
+			ItemService.addItem(player, BROKEN_COIN, 1);
+		else
+			ItemService.addItem(player, REWARD_COIN, coins);
+	}
+
+	private boolean canPay(Player player, int bet) {
+		return player.getInventory().getKinah() >= KINAH_BETS[bet] && hasDemonsEye(player);
+	}
+
+	private boolean hasDemonsEye(Player player) {
+		return player.getInventory().getItemCountByItemId(DEMONS_EYE) >= 1;
+	}
+
+	private boolean refuseBet(QuestEnv env) {
+		QuestService.abandonQuest(env.getPlayer(), questId, AbandonReason.REMOVED_BY_QUEST);
+		return sendQuestDialog(env, 1009);
 	}
 }

@@ -4,6 +4,7 @@ import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -42,18 +43,9 @@ public class _2263ShugoPotion extends AbstractQuestHandler {
 
 		if (qs == null || qs.isStartable()) {
 			if (targetId == questStartNpcId) { // Mabrunerk
-				switch (dialogActionId) {
-					case QUEST_ACCEPT_1:
-						if (QuestService.startQuest(env)) {
-							QuestService.questTimerStart(env, 300);
-							return sendQuestDialog(env, 1003);
-						}
-						break;
-					case QUEST_SELECT:
-						return sendQuestDialog(env, 1011);
-					default:
-						return sendQuestStartDialog(env);
-				}
+				if (dialogActionId == QUEST_SELECT)
+					return sendQuestDialog(env, 1011);
+				return sendTimedQuestStartDialog(env, 300);
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
 
@@ -91,7 +83,7 @@ public class _2263ShugoPotion extends AbstractQuestHandler {
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			long malodorPollen = player.getInventory().getItemCountByItemId(questDropItemId);
 			removeQuestItem(env, questDropItemId, malodorPollen);
-			QuestService.abandonQuest(player, questId);
+			QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 			return true;
 		}
 		return false;
@@ -106,7 +98,7 @@ public class _2263ShugoPotion extends AbstractQuestHandler {
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			long malodorPollen = player.getInventory().getItemCountByItemId(questDropItemId);
 			removeQuestItem(env, questDropItemId, malodorPollen);
-			QuestService.abandonQuest(player, questId);
+			QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 			return true;
 		}
 		return false;

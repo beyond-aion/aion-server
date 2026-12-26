@@ -41,41 +41,43 @@ public class _2367APrizedPossession extends AbstractQuestHandler {
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.START) {
-			if (targetId == 204339) {
+			int var = qs.getQuestVarById(0);
+			if (targetId == 204339 && var == 0) {
 				if (dialogActionId == QUEST_SELECT) {
 					return sendQuestDialog(env, 1003);
 				} else if (dialogActionId == SELECT1_1) {
-					giveQuestItem(env, 182204147, 1);
 					return sendQuestDialog(env, 1012);
 				} else if (dialogActionId == SELECT1_2) {
-					giveQuestItem(env, 182204147, 1);
 					return sendQuestDialog(env, 1097);
 				} else if (dialogActionId == SETPRO10) {
-					changeQuestStep(env, 0, 10);
-					qs.setRewardGroup(0);
-					qs.setStatus(QuestStatus.REWARD);
-					updateQuestStatus(env);
-					return closeDialogWindow(env);
+					return defaultCloseDialog(env, 0, 10, 182204147, 1);
 				} else if (dialogActionId == SETPRO20) {
-					changeQuestStep(env, 0, 20);
-					qs.setRewardGroup(1);
-					qs.setStatus(QuestStatus.REWARD);
-					updateQuestStatus(env);
-					return closeDialogWindow(env);
+					return defaultCloseDialog(env, 0, 20, 182204147, 1);
 				}
+			} else if (targetId == 798080 && var == 10) {
+				if (dialogActionId == QUEST_SELECT)
+					return sendQuestDialog(env, 1352);
+				else if (dialogActionId == SELECT_QUEST_REWARD)
+					return handOver(env, 0);
+			} else if (targetId == 798079 && var == 20) {
+				if (dialogActionId == QUEST_SELECT)
+					return sendQuestDialog(env, 1693);
+				else if (dialogActionId == SELECT_QUEST_REWARD)
+					return handOver(env, 1);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 798079) {
-				if (dialogActionId == USE_OBJECT) {
-					return sendQuestDialog(env, 1352);
-				}
-			} else if (targetId == 798080) {
-				if (dialogActionId == USE_OBJECT) {
-					return sendQuestDialog(env, 1693);
-				}
-			}
-			return sendQuestEndDialog(env);
+			if (targetId == 798080 && qs.getQuestVarById(0) == 10 || targetId == 798079 && qs.getQuestVarById(0) == 20)
+				return sendQuestEndDialog(env);
 		}
 		return false;
+	}
+
+	private boolean handOver(QuestEnv env, int rewardGroup) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		removeQuestItem(env, 182204147, 1);
+		qs.chooseReward(rewardGroup);
+		qs.setStatus(QuestStatus.REWARD);
+		updateQuestStatus(env);
+		return sendQuestEndDialog(env);
 	}
 }

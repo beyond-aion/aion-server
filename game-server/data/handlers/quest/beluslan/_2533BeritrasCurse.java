@@ -11,6 +11,7 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
+import com.aionemu.gameserver.world.WorldMapType;
 
 /**
  * @author Ritsu
@@ -27,6 +28,8 @@ public class _2533BeritrasCurse extends AbstractQuestHandler {
 		qe.registerQuestNpc(204801).addOnTalkEvent(questId);
 		qe.registerQuestItem(182204425, questId);// Empty Durable Potion Bottle
 		qe.registerOnQuestTimerEnd(questId);
+		qe.registerOnDie(questId);
+		qe.registerOnEnterWorld(questId);
 	}
 
 	@Override
@@ -36,7 +39,8 @@ public class _2533BeritrasCurse extends AbstractQuestHandler {
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
 		if (qs != null && qs.getStatus() == QuestStatus.START) {
 			if (player.isInsideZone("BERITRAS_WEAPON_220040000")) {
-				QuestService.questTimerStart(env, 300);
+				if (qs.getQuestVarById(0) != 0 || !QuestService.questTimerStart(env, 300))
+					return HandlerResult.FAILED;
 				return HandlerResult.fromBoolean(useQuestItem(env, item, 0, 1, false, 182204426, 1, 0));
 			}
 		}
@@ -63,15 +67,13 @@ public class _2533BeritrasCurse extends AbstractQuestHandler {
 			if (targetId == 204801) {
 				switch (dialogActionId) {
 					case QUEST_SELECT:
-						if (var == 1) {
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-							return sendQuestDialog(env, 1352);
-						}
-						return false;
+						return var == 1 && sendQuestDialog(env, 1352);
 					case SELECT_QUEST_REWARD:
+						if (var != 1)
+							return false;
 						QuestService.questTimerEnd(env);
-						return sendQuestDialog(env, 5);
+						removeQuestItem(env, 182204426, 1);
+						return defaultCloseDialog(env, 1, 1, true, true);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
@@ -84,13 +86,32 @@ public class _2533BeritrasCurse extends AbstractQuestHandler {
 
 	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
+		return spoilPotion(env);
+	}
+
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
+		return spoilPotion(env);
+	}
+
+	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
 		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			removeQuestItem(env, 182204426, 1);
-			QuestService.abandonQuest(player, questId);
-			return true;
-		}
-		return false;
+		// the timer doesn't survive a logout, teleports within Beluslan are fine
+		if (player.getWorldId() == WorldMapType.BELUSLAN.getId() && player.getController().getQuestTimers().isRunning(questId))
+			return false;
+		return spoilPotion(env);
+	}
+
+	private boolean spoilPotion(QuestEnv env) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || qs.getQuestVarById(0) != 1)
+			return false;
+		QuestService.questTimerEnd(env);
+		qs.setQuestVar(0);
+		updateQuestStatus(env);
+		removeQuestItem(env, 182204426, 1);
+		giveQuestItem(env, 182204425, 1);
+		return true;
 	}
 }

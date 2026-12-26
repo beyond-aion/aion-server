@@ -50,13 +50,13 @@ public class _2411EarthSpiritWaterSpirit extends AbstractQuestHandler {
 					return sendQuestDialog(env, 1097);
 				} else if (dialogActionId == SETPRO10) {
 					changeQuestStep(env, 0, 1);
-					qs.setRewardGroup(0);
+					qs.chooseReward(0);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);
 				} else if (dialogActionId == SETPRO20) {
 					changeQuestStep(env, 0, 2);
-					qs.setRewardGroup(1);
+					qs.chooseReward(1);
 					qs.setStatus(QuestStatus.REWARD);
 					updateQuestStatus(env);
 					return closeDialogWindow(env);

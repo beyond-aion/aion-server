@@ -58,7 +58,7 @@
 			51007 [XML] [Event/Daily] Save Solorius!
 			51008 [SCRIPT] [Event/Daily] Non-Helping Hands
 			51009 [SCRIPT] [Event/Daily] The Gift of Charity
-			51010 [TODO] [Event] Bitter or Sweet?
+			51010 [XML] [Event] Bitter or Sweet?
 			51011 [TODO] [Event/Daily] Cranky Grankers
 			51012 [TODO] [Event/Daily] Cranky Grankers
 			51013 [TODO] [Event/Daily] Relationship Manuals
@@ -80,8 +80,8 @@
 			51029 [TODO] [Event/Daily] Alchemist's Experiment
 			51030 [TODO] [Event/Repeat] Alchemist's Trade
 			80271 [XML] [Event/Daily] Scrumptious Snacks
-			80304 [TODO] [Event] Bitter or Sweet?
-			80305 [TODO] [Event] Bitter or Sweet?
+			80304 [XML] [Event] Bitter or Sweet?
+			80305 [XML] [Event] Bitter or Sweet?
 			80306 [TODO] [Event/Daily] Cutie-Wootie Choco Wuv
 			80307 [TODO] [Event/Daily] Chocolate, Extra Bitter
 			80308 [TODO] [Event/Daily] Candypocalypse
@@ -133,4 +133,7 @@
 	<item_order id="28833" end_npc_id="830656"/>
 	<item_order id="28835" end_npc_id="830656"/>
 	<item_order id="28837" end_npc_id="830656"/>
+	<reward_choice id="51010" start_npc_id="831043" first_npc_id="831044" second_npc_id="831045"/>
+	<reward_choice id="80304" start_npc_id="831393" first_npc_id="831396" second_npc_id="831397"/>
+	<reward_choice id="80305" start_npc_id="831391" first_npc_id="831399" second_npc_id="831401"/>
 </quest_scripts>

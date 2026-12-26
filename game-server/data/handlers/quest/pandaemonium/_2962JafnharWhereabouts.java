@@ -2,6 +2,7 @@ package quest.pandaemonium;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.model.DialogPage;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -65,11 +66,9 @@ public class _2962JafnharWhereabouts extends AbstractQuestHandler {
 				} else if (dialogActionId == SELECT3_2) {
 					return sendQuestDialog(env, 1779);
 				} else if (dialogActionId == SETPRO3) {
-					qs.setRewardGroup(0);
-					return defaultCloseDialog(env, 2, 2, true, true);
+					return openReward(env, qs, 0);
 				} else if (dialogActionId == SETPRO4) {
-					qs.setRewardGroup(1);
-					return defaultCloseDialog(env, 2, 2, true, true);
+					return openReward(env, qs, 1);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
@@ -77,5 +76,13 @@ public class _2962JafnharWhereabouts extends AbstractQuestHandler {
 				return sendQuestEndDialog(env);
 		}
 		return false;
+	}
+
+	private boolean openReward(QuestEnv env, QuestState qs, int rewardIndex) {
+		if (qs.getQuestVarById(0) != 2)
+			return false;
+		qs.chooseReward(rewardIndex);
+		changeQuestStep(env, 2, 2, true);
+		return sendQuestDialog(env, DialogPage.getRewardPageByIndex(rewardIndex).id());
 	}
 }

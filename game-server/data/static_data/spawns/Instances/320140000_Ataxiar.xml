@@ -156,9 +156,5 @@
 		<spawn npc_id="205020">
 			<spot x="90.16936" y="192.595" z="231.22652" h="82"/>
 		</spawn>
-		<!-- Lephar -->
-		<spawn npc_id="205118">
-			<spot x="200" y="251" z="202.6924"/>
-		</spawn>
 	</spawn_map>
 </spawns>

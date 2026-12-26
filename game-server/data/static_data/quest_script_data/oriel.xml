@@ -59,7 +59,7 @@
 			50007 [XML] [Event/Daily] Cranky Grankers
 			50008 [SCRIPT] [Event/Daily] Solorius Shugo Slackers!
 			50009 [SCRIPT] [Event/Daily] 'Tis The Season...
-			50010 [TODO] [Event] Lover or Loner?
+			50010 [XML] [Event] Lover or Loner?
 			50011 [UNUSED] [Event/Daily] Cranky Grankers
 			50012 [UNUSED] [Event/Daily] Cranky Grankers
 			50013 [UNUSED] [Event/Daily] Relationship Manuals
@@ -81,8 +81,8 @@
 			50029 [TODO] [Event/Daily] Cranky Grankers
 			50030 [TODO] Event/Daily] Relationship Manuals
 			80269 [XML] Event/Daily] Tasty Treats
-			80298 [TODO] Event] Lover or Loner?
-			80299 [TODO] Event] Lover or Loner?
+			80298 [XML] [Event] Lover or Loner?
+			80299 [XML] [Event] Lover or Loner?
 			80300 [TODO] Event/Daily] Sweetie Choco Wuv-ums
 			80301 [TODO] Event/Daily] Extra-Bitter Chocolate
 			80302 [TODO] Event/Daily] Candygeddon
@@ -136,4 +136,7 @@
 	<item_order id="18833" end_npc_id="830655"/>
 	<item_order id="18835" end_npc_id="830655"/>
 	<item_order id="18837" end_npc_id="830655"/>
+	<reward_choice id="50010" start_npc_id="831040" first_npc_id="831041" second_npc_id="831042"/>
+	<reward_choice id="80298" start_npc_id="831392" first_npc_id="831394" second_npc_id="831395"/>
+	<reward_choice id="80299" start_npc_id="831390" first_npc_id="831398" second_npc_id="831400"/>
 </quest_scripts>

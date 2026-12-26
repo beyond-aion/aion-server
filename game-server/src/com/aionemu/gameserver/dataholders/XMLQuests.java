@@ -18,6 +18,7 @@ import com.aionemu.gameserver.questEngine.handlers.models.*;
 public class XMLQuests {
 
 	@XmlElements({ @XmlElement(name = "report_to", type = ReportToData.class), @XmlElement(name = "monster_hunt", type = MonsterHuntData.class),
+		@XmlElement(name = "reward_choice", type = RewardChoiceData.class),
 		@XmlElement(name = "xml_quest", type = XmlQuestData.class), @XmlElement(name = "item_collecting", type = ItemCollectingData.class),
 		@XmlElement(name = "relic_rewards", type = RelicRewardsData.class), @XmlElement(name = "crafting_rewards", type = CraftingRewardsData.class),
 		@XmlElement(name = "report_to_many", type = ReportToManyData.class), @XmlElement(name = "kill_in_world", type = KillInWorldData.class),

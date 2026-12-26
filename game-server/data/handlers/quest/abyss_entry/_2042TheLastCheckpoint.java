@@ -8,6 +8,7 @@ import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.services.QuestService;
+import com.aionemu.gameserver.skillengine.SkillEngine;
 
 /**
  * Talk with Aegir (204301). Talk with Yornduf (204319). Go through all the rings within the time limit. Talk with Yornduf. Report back to Aegir.
@@ -34,7 +35,7 @@ public class _2042TheLastCheckpoint extends AbstractQuestHandler {
 		}
 		qe.registerOnQuestTimerEnd(questId);
 		qe.registerOnDie(questId);
-		qe.registerOnEnterWorld(questId);
+		qe.registerOnLogin(questId);
 	}
 
 	@Override
@@ -76,25 +77,27 @@ public class _2042TheLastCheckpoint extends AbstractQuestHandler {
 							}
 							return false;
 						case SELECT2_1_1:
-							if (var == 1 || var == 10) {
+							if (var == 1) {
 								playQuestMovie(env, 89);
 								return sendQuestDialog(env, 1354);
 							}
 							return false;
 						case SETPRO2:
-							if (var == 1) {
-								QuestService.questTimerStart(env, 70);
-								return defaultCloseDialog(env, 1, 2); // 2
-							} else if (var == 9) {
-								QuestService.questTimerStart(env, 70);
-								return defaultCloseDialog(env, 9, 2); // 2
+							if (var == 9) {
+								qs.setQuestVarById(0, 1);
+								updateQuestStatus(env);
+								return sendQuestDialog(env, 1353);
 							}
-							return false;
+							if (var != 1)
+								return false;
+							if (!QuestService.questTimerStart(env, 70))
+								return closeDialogWindow(env);
+							return defaultCloseDialog(env, 1, 2);
 						case SET_SUCCEED:
 							if (var == 8) {
 								qs.setStatus(QuestStatus.REWARD);
 								updateQuestStatus(env);
-								return sendQuestSelectionDialog(env);
+								return closeDialogWindow(env);
 							}
 							return false;
 						case FINISH_DIALOG:
@@ -106,6 +109,8 @@ public class _2042TheLastCheckpoint extends AbstractQuestHandler {
 				if (dialogActionId == USE_OBJECT) {
 					return sendQuestDialog(env, 10002);
 				} else {
+					if (dialogActionId == SELECT_QUEST_REWARD)
+						playQuestMovie(env, 90);
 					return sendQuestEndDialog(env);
 				}
 			}
@@ -117,30 +122,17 @@ public class _2042TheLastCheckpoint extends AbstractQuestHandler {
 	public boolean onPassFlyingRingEvent(QuestEnv env, String flyingRing) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			if (rings[0].equals(flyingRing)) {
-				changeQuestStep(env, 2, 3); // 3
-				return true;
-			} else if (rings[1].equals(flyingRing)) {
-				changeQuestStep(env, 3, 4); // 4
-				return true;
-			} else if (rings[2].equals(flyingRing)) {
-				changeQuestStep(env, 4, 5); // 5
-				return true;
-			} else if (rings[3].equals(flyingRing)) {
-				changeQuestStep(env, 5, 6); // 6
-				return true;
-			} else if (rings[4].equals(flyingRing)) {
-				changeQuestStep(env, 6, 7); // 7
-				return true;
-			} else if (rings[5].equals(flyingRing)) {
-				changeQuestStep(env, 7, 8); // 8
-				if (qs.getQuestVarById(0) == 8)
-					QuestService.questTimerEnd(env);
-				return true;
-			}
-		}
-		return false;
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return false;
+		int ring = qs.getQuestVarById(0) - 2;
+		if (ring < 0 || ring >= rings.length || !rings[ring].equals(flyingRing))
+			return false;
+		boolean isLastRing = ring == rings.length - 1;
+		changeQuestStep(env, ring + 2, isLastRing ? 8 : ring + 3);
+		SkillEngine.getInstance().applyEffectDirectly(265, player, player); // Wings of Aether
+		if (isLastRing)
+			QuestService.questTimerEnd(env);
+		return true;
 	}
 
 	@Override
@@ -159,14 +151,23 @@ public class _2042TheLastCheckpoint extends AbstractQuestHandler {
 
 	@Override
 	public boolean onDieEvent(QuestEnv env) {
-		QuestService.questTimerEnd(env);
-		return onQuestTimerEndEvent(env);
+		return restartTest(env);
 	}
 
 	@Override
-	public boolean onEnterWorldEvent(QuestEnv env) {
+	public void onLoginEvent(QuestEnv env) {
+		restartTest(env);
+	}
+
+	private boolean restartTest(QuestEnv env) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return false;
+		int var = qs.getQuestVarById(0);
+		if (var < 2 || var == 8)
+			return false;
 		QuestService.questTimerEnd(env);
-		return onQuestTimerEndEvent(env);
+		return changeQuestStep(env, var, 1);
 	}
 
 	@Override

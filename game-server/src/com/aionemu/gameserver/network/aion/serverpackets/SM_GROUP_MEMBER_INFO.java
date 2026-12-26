@@ -74,7 +74,7 @@ public class SM_GROUP_MEMBER_INFO extends AionServerPacket {
 
 		writeD(0);// unk 3.5
 		writeD(wp.getMapId());
-		writeD(wp.getMapId() + wp.getInstanceId() - 1);
+		writeD(wp.getClientWorldId());
 		writeF(wp.getX());
 		writeF(wp.getY());
 		writeF(wp.getZ());

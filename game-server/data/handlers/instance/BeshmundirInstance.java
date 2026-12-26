@@ -13,6 +13,8 @@ import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.questEngine.model.QuestState;
+import com.aionemu.gameserver.questEngine.model.QuestStatus;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.world.WorldMapInstance;
 
@@ -41,6 +43,17 @@ public class BeshmundirInstance extends GeneralInstanceHandler {
 	}
 
 	@Override
+	public void onLeaveInstance(Player player) {
+		super.onLeaveInstance(player);
+		int questId = player.getRace() == Race.ELYOS ? 30227 : 30327;
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs != null && qs.getStatus() == QuestStatus.START && qs.getQuestVars().getQuestVars() == 2) {
+			qs.setQuestVar(1);
+			PacketSendUtility.sendPacket(player, SM_QUEST_ACTION.update(qs));
+		}
+	}
+
+	@Override
 	public float getExpMultiplier() {
 		return 3f;
 	}
@@ -63,11 +76,11 @@ public class BeshmundirInstance extends GeneralInstanceHandler {
 			case 216586: // Temadaro (Difficult)
 			case 216590: // Temadaro (Normal)
 				spawnMacunbello(npc.getNpcId() == 216586);
-				sendPacket(new SM_QUEST_ACTION(0, 0));
+				instance.stopTimeLimit();
 				instance.setDoorState(467, true);
 				break;
 			case 799342:
-				sendPacket(new SM_PLAY_MOVIE(false, 0, 0, 447, true));
+				sendPacket(SM_PLAY_MOVIE.cutscene(447));
 				break;
 			case 216157:
 			case 216238:

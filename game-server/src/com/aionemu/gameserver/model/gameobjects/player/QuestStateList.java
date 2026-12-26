@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Persistable.PersistentState;
-import com.aionemu.gameserver.model.templates.quest.QuestCategory;
+import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
 
@@ -81,17 +81,16 @@ public class QuestStateList {
 	}
 
 	/**
-	 * @return All normal (light blue) quests, that are currently active.
+	 * @return All currently active quests of a category which counts towards the basic quest limit.
 	 */
-	public List<QuestState> getNormalQuests() {
+	public List<QuestState> getQuestsCountingTowardsLimit() {
 		List<QuestState> questList = new ArrayList<>();
 		for (QuestState qs : getAllQuestState()) {
-			QuestCategory qc = DataManager.QUEST_DATA.getQuestById(qs.getQuestId()).getCategory();
-			QuestStatus s = qs.getStatus();
-
-			if (qc == QuestCategory.QUEST && s != QuestStatus.COMPLETE && s != QuestStatus.LOCKED) {
+			if (!qs.isActive())
+				continue;
+			QuestTemplate template = DataManager.QUEST_DATA.getQuestById(qs.getQuestId());
+			if (template != null && template.getCategory().countsTowardsQuestLimit())
 				questList.add(qs);
-			}
 		}
 		return questList;
 	}

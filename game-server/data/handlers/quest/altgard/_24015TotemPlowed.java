@@ -33,7 +33,7 @@ public class _24015TotemPlowed extends AbstractQuestHandler {
 	public boolean onKillEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null) {
+		if (qs == null || qs.getStatus() != QuestStatus.START) {
 			return false;
 		}
 		int var = qs.getQuestVarById(0);
@@ -64,6 +64,8 @@ public class _24015TotemPlowed extends AbstractQuestHandler {
 		if (qs.getStatus() == QuestStatus.START) {
 			switch (targetId) {
 				case 203669: // Taora
+					if (qs.getQuestVarById(0) != 0)
+						return false;
 					switch (dialogActionId) {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1011);
@@ -71,8 +73,6 @@ public class _24015TotemPlowed extends AbstractQuestHandler {
 							playQuestMovie(env, 218);
 							qs.setQuestVarById(0, 1);
 							updateQuestStatus(env);
-							return sendQuestDialog(env, 1013);
-						case SETPRO1:
 							return closeDialogWindow(env);
 					}
 			}
@@ -95,7 +95,7 @@ public class _24015TotemPlowed extends AbstractQuestHandler {
 		if (player == null)
 			return false;
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START)
 			return false;
 		if (qs.getQuestVarById(0) == 1) {
 			qs.setQuestVarById(0, 2);

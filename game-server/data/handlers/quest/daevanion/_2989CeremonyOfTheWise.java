@@ -6,7 +6,6 @@ import com.aionemu.gameserver.model.PlayerClass;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DIALOG_WINDOW;
-import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
@@ -15,7 +14,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 /**
  * @author Rhys2002
  */
-public class _2989CeremonyOfTheWise extends AbstractQuestHandler {
+public class _2989CeremonyOfTheWise extends DaevanionCeremony {
 
 	public _2989CeremonyOfTheWise() {
 		super(2989);
@@ -57,6 +56,8 @@ public class _2989CeremonyOfTheWise extends AbstractQuestHandler {
 		int var = qs.getQuestVarById(0);
 
 		if (qs.getStatus() == QuestStatus.START) {
+			if (targetId != 204146 && var != 0)
+				return false;
 			PlayerClass playerClass = player.getCommonData().getPlayerClass();
 			switch (targetId) {
 				case 204056:// Traufnir
@@ -144,54 +145,7 @@ public class _2989CeremonyOfTheWise extends AbstractQuestHandler {
 					}
 					return false;
 				case 204146:
-					switch (env.getDialogActionId()) {
-						case QUEST_SELECT:
-							if (var == 1)
-								return sendQuestDialog(env, 2716);
-							else if (var == 2)
-								return sendQuestDialog(env, 3057);
-							else if (var == 3) {
-								if (player.getCommonData().getDp() < 4000)
-									return sendQuestDialog(env, 3484);
-								else
-									return sendQuestDialog(env, 3398);
-							} else if (var == 4) {
-								if (player.getCommonData().getDp() < 4000)
-									return sendQuestDialog(env, 3825);
-								else
-									return sendQuestDialog(env, 3739);
-							}
-							return false;
-						case SELECT_QUEST_REWARD:
-							if (var == 3) {
-								playQuestMovie(env, 137);
-								player.getCommonData().setDp(0);
-								qs.setStatus(QuestStatus.REWARD);
-								updateQuestStatus(env);
-								return sendQuestDialog(env, 5);
-							} else if (var == 4) {
-								playQuestMovie(env, 137);
-								player.getCommonData().setDp(0);
-								qs.setStatus(QuestStatus.REWARD);
-								updateQuestStatus(env);
-								return sendQuestDialog(env, 5);
-							} else
-								return this.sendQuestEndDialog(env);
-						case SETPRO2:
-							qs.setQuestVarById(0, var + 1);
-							updateQuestStatus(env);
-							return sendQuestDialog(env, 3057);
-						case SETPRO4:
-							qs.setQuestVarById(0, 3);
-							updateQuestStatus(env);
-							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-							return true;
-						case SETPRO5:
-							qs.setQuestVarById(0, 4);
-							updateQuestStatus(env);
-							PacketSendUtility.sendPacket(player, new SM_DIALOG_WINDOW(env.getVisibleObject().getObjectId(), 10));
-							return true;
-					}
+					return onCeremonyDialog(env, qs, 137);
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 204146)

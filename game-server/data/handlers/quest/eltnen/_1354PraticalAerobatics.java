@@ -4,8 +4,6 @@ import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.LOG;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_ATTACK_STATUS.TYPE;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
@@ -22,6 +20,8 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 	private String[] rings = { "ERACUS_TEMPLE_210020000_1", "ERACUS_TEMPLE_210020000_4", "ERACUS_TEMPLE_210020000_3", "ERACUS_TEMPLE_210020000_6",
 		"ERACUS_TEMPLE_210020000_5", "ERACUS_TEMPLE_210020000_2", "ERACUS_TEMPLE_210020000_7" };
 
+	private static final int STEP_FINISHED = 8;
+
 	public _1354PraticalAerobatics() {
 		super(1354);
 	}
@@ -31,6 +31,8 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 		qe.registerQuestNpc(203983).addOnQuestStart(questId);
 		qe.registerQuestNpc(203983).addOnTalkEvent(questId);
 		qe.registerOnQuestTimerEnd(questId);
+		qe.registerOnDie(questId);
+		qe.registerOnLogin(questId);
 		for (String ring : rings) {
 			qe.registerOnPassFlyingRings(ring, questId);
 		}
@@ -40,30 +42,47 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 	public boolean onPassFlyingRingEvent(QuestEnv env, String flyingRing) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int questVar = qs.getQuestVarById(0);
-			if (questVar > 0 && questVar <= rings.length && rings[questVar - 1].equals(flyingRing)) {
-				if (questVar == rings.length) {
-					changeQuestStep(env, questVar, questVar + 1, true);
-					QuestService.questTimerEnd(env);
-				} else {
-					changeQuestStep(env, questVar, questVar + 1);
-				}
-			}
-			applyFlightRingEffect(env);
-			return true;
-		}
-		return false;
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return false;
+		int step = qs.getQuestVarById(0);
+		if (step < 1 || step > rings.length || !rings[step - 1].equals(flyingRing))
+			return false;
+		changeQuestStep(env, step, step + 1);
+		SkillEngine.getInstance().applyEffectDirectly(260, player, player); // Wings of Aether
+		if (step == rings.length)
+			QuestService.questTimerEnd(env);
+		return true;
+	}
+
+	@Override
+	public boolean onDieEvent(QuestEnv env) {
+		return restartRace(env);
+	}
+
+	@Override
+	public void onLoginEvent(QuestEnv env) {
+		restartRace(env);
+	}
+
+	private boolean restartRace(QuestEnv env) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START)
+			return false;
+		int step = qs.getQuestVarById(0);
+		if (step == 0)
+			return false;
+		QuestService.questTimerEnd(env);
+		return changeQuestStep(env, step, 0);
 	}
 
 	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
 		Player player = env.getPlayer();
 		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs == null)
+		if (qs == null || qs.getStatus() != QuestStatus.START)
 			return false;
 
-		qs.setQuestVarById(0, 0);
+		qs.setQuestVarById(0, 10);
 		updateQuestStatus(env);
 		return true;
 	}
@@ -93,30 +112,33 @@ public class _1354PraticalAerobatics extends AbstractQuestHandler {
 							return sendQuestDialog(env, 1003);
 						else if (var0 == 1)
 							return sendQuestDialog(env, 2717);
-						else if (var0 == 8)
+						else if (var0 == STEP_FINISHED)
 							return sendQuestDialog(env, 2375);
+						else if (var0 == 10)
+							return sendQuestDialog(env, 2716);
 						return false;
 					case SETPRO1:
-						if (qs.getQuestVarById(0) == 0) {
-							QuestService.questTimerStart(env, 120);
-							return defaultCloseDialog(env, 0, 1);
-						}
-						return false;
+						if (var0 != 0)
+							return false;
+						if (!QuestService.questTimerStart(env, 120))
+							return closeDialogWindow(env);
+						return defaultCloseDialog(env, 0, 1);
+					case SETPRO2:
+						if (var0 != 10)
+							return false;
+						qs.setQuestVarById(0, 0);
+						updateQuestStatus(env);
+						return closeDialogWindow(env);
 					case SELECT_QUEST_REWARD:
-						return sendQuestEndDialog(env);
+						return defaultCloseDialog(env, STEP_FINISHED, STEP_FINISHED, true, true);
+					case FINISH_DIALOG:
+						return closeDialogWindow(env);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 203983)
-				return sendQuestEndDialog(env);
+				return dialogActionId == USE_OBJECT ? sendQuestDialog(env, 2375) : sendQuestEndDialog(env);
 		}
 		return false;
 	}
-
-	private void applyFlightRingEffect(QuestEnv env) {
-		Player player = env.getPlayer();
-		player.getLifeStats().increaseFp(TYPE.FP_RINGS, 7, 0, LOG.REGULAR);
-		SkillEngine.getInstance().applyEffectDirectly(1856, player, player);
-	}
-
 }

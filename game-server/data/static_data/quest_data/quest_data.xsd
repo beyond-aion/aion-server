@@ -167,6 +167,7 @@
 	<xs:complexType name="FinishedQuest">
 		<xs:attribute name="quest_id" type="xs:int"/>
 		<xs:attribute name="reward" type="xs:int"/>
+		<xs:attribute name="branch" type="xs:unsignedByte"/>
 	</xs:complexType>
 	<xs:simpleType name="QuestCategory">
 		<xs:restriction base="xs:string">

@@ -2,11 +2,14 @@ package quest.altgard;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
+import com.aionemu.gameserver.questEngine.handlers.QuestMovie;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
  * @author Mr. Poke, Gigi, vlog
@@ -23,7 +26,7 @@ public class _2223AMythicalMonster extends AbstractQuestHandler {
 		qe.registerQuestNpc(203616).addOnTalkEvent(questId);
 		qe.registerQuestNpc(203620).addOnTalkEvent(questId);
 		qe.registerQuestNpc(700134).addOnTalkEvent(questId);
-		qe.registerQuestNpc(211621).addOnKillEvent(questId);
+		qe.registerQuestNpc(211621).addOnCreditedKillEvent(questId);
 	}
 
 	@Override
@@ -49,15 +52,15 @@ public class _2223AMythicalMonster extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							if (var == 0) {
 								return sendQuestDialog(env, 1352);
-							} else if (var == 1) {
-								if (player.getInventory().getItemCountByItemId(182203217) == 1) {
-									return sendQuestDialog(env, 1694);
-								} else {
-									giveQuestItem(env, 182203217, 1);
-									return sendQuestDialog(env, 1779);
-								}
 							}
-							return false;
+							return var == 1 && sendQuestDialog(env, 1693);
+						case SELECT3_1:
+							if (var != 1)
+								return false;
+							if (player.getInventory().getItemCountByItemId(182203217) > 0)
+								return sendQuestDialog(env, 1694);
+							giveQuestItem(env, 182203217, 1);
+							return sendQuestDialog(env, 1779);
 						case SETPRO1:
 							return defaultCloseDialog(env, 0, 1, 182203217, 1, 0, 0); // 1
 						case FINISH_DIALOG:
@@ -65,12 +68,7 @@ public class _2223AMythicalMonster extends AbstractQuestHandler {
 					}
 					break;
 				case 700134: // Old Incense Burner
-					if (env.getDialogActionId() == USE_OBJECT) {
-						if (player.getInventory().getItemCountByItemId(182203217) == 1) {
-							return useQuestObject(env, 1, 1, false, 0, 0, 0, 182203217, 1, 67, true); // movie + die
-						}
-					}
-					break;
+					return var == 1 && dialogActionId == USE_OBJECT && useBurner(env);
 				case 203616: // Gefion
 					switch (dialogActionId) {
 						case QUEST_SELECT:
@@ -85,9 +83,13 @@ public class _2223AMythicalMonster extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
 			if (targetId == 203616) { // Gefion
 				switch (dialogActionId) {
+					case QUEST_SELECT:
 					case USE_OBJECT:
 						return sendQuestDialog(env, 2375);
 					case SELECT_QUEST_REWARD:
+						long count = player.getInventory().getItemCountByItemId(182203217);
+						if (count > 0)
+							removeQuestItem(env, 182203217, count);
 						return sendQuestDialog(env, 5);
 					default: {
 						return sendQuestEndDialog(env);
@@ -98,14 +100,23 @@ public class _2223AMythicalMonster extends AbstractQuestHandler {
 		return false;
 	}
 
-	@Override
-	public boolean onKillEvent(QuestEnv env) {
-		return defaultOnKillEvent(env, 211621, 1, true); // reward
+	private boolean useBurner(QuestEnv env) {
+		Npc burner = (Npc) env.getVisibleObject();
+		synchronized (burner) {
+			if (burner.getController().hasActiveQuestSummon())
+				return false;
+			if (!removeQuestItem(env, 182203217, 1)) {
+				PacketSendUtility.sendMonologue(env.getPlayer(), 1100645);
+				return true;
+			}
+			QuestMovie.playGroupFirst(env, 67);
+			burner.getController().setQuestSummon(spawnNearby(211621, burner.getWorldMapInstance(), 1549, 888, 248, (byte) 60, 3));
+			return true;
+		}
 	}
 
 	@Override
-	public void onMovieEndEvent(QuestEnv env, int movieId) {
-		if (movieId == 67)
-			spawnForFiveMinutes(211621, env.getPlayer().getWorldMapInstance(), (float) 1547.1047, (float) 894.2969, (float) 248.019, (byte) 85);
+	public boolean onKillEvent(QuestEnv env) {
+		return shareKillProgress(env, 1, 1, true);
 	}
 }

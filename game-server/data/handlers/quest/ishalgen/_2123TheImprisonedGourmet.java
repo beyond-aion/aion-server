@@ -48,38 +48,11 @@ public class _2123TheImprisonedGourmet extends AbstractQuestHandler {
 						case QUEST_SELECT:
 							return sendQuestDialog(env, 1352);
 						case SETPRO1:
-							if (player.getInventory().getItemCountByItemId(182203121) >= 1) {
-								qs.setQuestVar(5); // 5
-								qs.setRewardGroup(0);
-								qs.setStatus(QuestStatus.REWARD); // rewatd
-								updateQuestStatus(env);
-								removeQuestItem(env, 182203121, 1);
-								return sendQuestDialog(env, 5);
-							} else {
-								return sendQuestDialog(env, 1693);
-							}
+							return handOver(env, 182203121, 1);
 						case SETPRO2:
-							if (player.getInventory().getItemCountByItemId(182203122) >= 1) {
-								qs.setQuestVar(6); // 6
-								qs.setRewardGroup(1);
-								qs.setStatus(QuestStatus.REWARD); // rewatd
-								updateQuestStatus(env);
-								removeQuestItem(env, 182203122, 1);
-								return sendQuestDialog(env, 6);
-							} else {
-								return sendQuestDialog(env, 1693);
-							}
+							return handOver(env, 182203122, 2);
 						case SETPRO3:
-							if (player.getInventory().getItemCountByItemId(182203123) >= 1) {
-								qs.setQuestVar(7); // 7
-								qs.setRewardGroup(2);
-								qs.setStatus(QuestStatus.REWARD); // rewatd
-								updateQuestStatus(env);
-								removeQuestItem(env, 182203123, 1);
-								return sendQuestDialog(env, 7);
-							} else {
-								return sendQuestDialog(env, 1693);
-							}
+							return handOver(env, 182203123, 3);
 						case FINISH_DIALOG:
 							return sendQuestSelectionDialog(env);
 					}
@@ -93,5 +66,19 @@ public class _2123TheImprisonedGourmet extends AbstractQuestHandler {
 			}
 		}
 		return false;
+	}
+
+	private boolean handOver(QuestEnv env, int itemId, int choice) {
+		Player player = env.getPlayer();
+		if (player.getInventory().getItemCountByItemId(itemId) == 0)
+			return sendQuestDialog(env, 1693);
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		qs.setQuestVar(choice);
+		qs.chooseReward(choice - 1);
+		qs.setStatus(QuestStatus.REWARD);
+		updateQuestStatus(env);
+		for (int questItemId : new int[] { 182203121, 182203122, 182203123 })
+			removeQuestItem(env, questItemId, 1);
+		return sendQuestDialog(env, choice + 4);
 	}
 }

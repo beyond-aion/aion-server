@@ -3,18 +3,20 @@ package quest.beluslan;
 import static com.aionemu.gameserver.model.DialogAction.*;
 import static com.aionemu.gameserver.model.items.ItemUseAnimation.*;
 
+import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.serverpackets.SM_ITEM_USAGE_ANIMATION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_QUEST_ACTION.AbandonReason;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
-import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.WorldMapInstance;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -38,6 +40,7 @@ public class _4200ASuspiciousCall extends AbstractQuestHandler {
 	public void register() {
 		qe.registerQuestNpc(204839).addOnQuestStart(questId); // Uikinerk
 		qe.registerQuestItem(182209097, questId); // Teleport Scroll
+		qe.registerOnEnterWorld(questId);
 		for (int npc_id : npc_ids)
 			qe.registerQuestNpc(npc_id).addOnTalkEvent(questId);
 	}
@@ -84,8 +87,10 @@ public class _4200ASuspiciousCall extends AbstractQuestHandler {
 						Npc haorunerksCorpse = steelRake.getNpc(798333);
 						spawn(798332, steelRake, haorunerksCorpse.getX(), haorunerksCorpse.getY(), haorunerksCorpse.getZ(), (byte) 30);
 						haorunerksCorpse.getController().delete();
-						TeleportService.teleportTo(player, steelRake, 403.55f, 508.11f, 885.77f);
-						return defaultCloseDialog(env, 0, 1);
+						TeleportService.teleportTo(player, steelRake, 403.55f, 508.11f, 885.77f, player.getHeading(), TeleportAnimation.FADE_OUT_BEAM);
+						qs.setTemporaryQuestVar(1);
+						updateQuestStatus(env);
+						return defaultCloseDialog(env, 1, 1);
 				}
 			} else if (targetId == 798332 && var == 1) { // Haorunerk
 				switch (env.getDialogActionId()) {
@@ -95,7 +100,9 @@ public class _4200ASuspiciousCall extends AbstractQuestHandler {
 						playQuestMovie(env, 431);
 						break;
 					case SETPRO2:
-						return defaultCloseDialog(env, 1, 2);
+						qs.setTemporaryQuestVar(2);
+						updateQuestStatus(env);
+						return defaultCloseDialog(env, 2, 2);
 				}
 			} else if (targetId == 700522 && var == 2) { // Haorunerks Bag, loc: 401.24 503.19 885.76 119
 				ThreadPoolManager.getInstance().schedule(new Runnable() {
@@ -122,28 +129,36 @@ public class _4200ASuspiciousCall extends AbstractQuestHandler {
 	public HandlerResult onItemUseEvent(final QuestEnv env, Item item) {
 		final Player player = env.getPlayer();
 		final int id = item.getItemTemplate().getTemplateId();
-		final int itemObjId = item.getObjectId();
 		final QuestState qs = player.getQuestStateList().getQuestState(questId);
 
 		if (id != 182209097 || qs == null)
 			return HandlerResult.UNKNOWN;
 
-		if (qs.getQuestVarById(0) != 2)
+		if (qs.getStatus() != QuestStatus.START || qs.getQuestVars().getQuestVars() != 2)
 			return HandlerResult.FAILED;
 
-		PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), itemObjId, id, 3000, USE_START), true);
-		ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-			@Override
-			public void run() {
-				PacketSendUtility.broadcastPacket(player, new SM_ITEM_USAGE_ANIMATION(player.getObjectId(), itemObjId, id, 0, USE_SUCCESS), true);
-				removeQuestItem(env, 182209097, 1);
-				// teleport location(BlackCloudIsland): 400010000 3419.16 2445.43 2766.54 57
-				TeleportService.teleportTo(player, 400010000, 3419.16f, 2445.43f, 2766.54f, (byte) 57);
-				qs.setQuestVarById(0, qs.getQuestVarById(0) + 1);
-				updateQuestStatus(env);
-			}
-		}, 3000);
+		removeQuestItem(env, 182209097, 1);
+		qs.setQuestVar(3);
+		updateQuestStatus(env);
+		SkillEngine.getInstance().applyEffectDirectly(18600, player, player); // Haorunerk's Protection
+		TeleportService.teleportTo(player, 400010000, 3409, 2415, 2763.6907f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
 		return HandlerResult.SUCCESS;
+	}
+
+	@Override
+	public void onAbandonEvent(QuestEnv env) {
+		if (env.getPlayer().getWorldId() == WorldMapType.STEEL_RAKE.getId())
+			InstanceService.moveToExitPoint(env.getPlayer());
+	}
+
+	@Override
+	public boolean onEnterWorldEvent(QuestEnv env) {
+		Player player = env.getPlayer();
+		QuestState qs = player.getQuestStateList().getQuestState(questId);
+		if (qs == null || qs.getStatus() != QuestStatus.START || player.getWorldId() == WorldMapType.STEEL_RAKE.getId())
+			return false;
+		// only the teleport scroll leads out of the ship with the quest going on
+		int var = qs.getQuestVarById(0);
+		return (var == 1 || var == 2) && QuestService.abandonQuest(player, questId, AbandonReason.REMOVED_BY_QUEST);
 	}
 }

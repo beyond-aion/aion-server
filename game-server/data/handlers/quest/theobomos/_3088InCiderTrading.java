@@ -45,14 +45,14 @@ public class _3088InCiderTrading extends AbstractQuestHandler {
 		} else if (qs.getStatus() == QuestStatus.START) {
 			if (targetId == 798202) {
 				if (dialogActionId == QUEST_SELECT) {
-					if (qs.getQuestVarById(0) == 0) {
-						if (qs.getRewardGroup() == null)
+					switch (qs.getQuestVarById(0)) {
+						case 0:
 							return sendQuestDialog(env, 1011);
-						else if (qs.getRewardGroup() == 0)
+						case 1:
 							return sendQuestDialog(env, 1352);
-						else if (qs.getRewardGroup() == 1)
+						case 3:
 							return sendQuestDialog(env, 2034);
-						else if (qs.getRewardGroup() == 2)
+						case 7:
 							return sendQuestDialog(env, 3398);
 					}
 				} else if (dialogActionId == SELECT1_1) {
@@ -73,23 +73,17 @@ public class _3088InCiderTrading extends AbstractQuestHandler {
 				} else if (dialogActionId == SELECT1) {
 					return sendQuestDialog(env, 1011);
 				} else if (dialogActionId == SETPRO1) {
-					qs.setRewardGroup(0);
-					player.getInventory().decreaseByItemId(160003020, 1);
-					return sendQuestDialog(env, 1352);
+					return payCider(env, 1, 1, 0, 1352);
 				} else if (dialogActionId == SETPRO2) {
-					return defaultCloseDialog(env, 0, 2, workItems.get(0).getItemId(), workItems.get(0).getCount());
+					return defaultCloseDialog(env, 1, 2, workItems.get(0).getItemId(), workItems.get(0).getCount());
 				} else if (dialogActionId == SETPRO3) {
-					qs.setRewardGroup(1);
-					player.getInventory().decreaseByItemId(160003020, 10);
-					return sendQuestDialog(env, 2034);
+					return payCider(env, 10, 3, 1, 2034);
 				} else if (dialogActionId == SETPRO4) {
-					return defaultCloseDialog(env, 0, 4);
+					return defaultCloseDialog(env, 3, 4);
 				} else if (dialogActionId == SETPRO7) {
-					qs.setRewardGroup(2);
-					player.getInventory().decreaseByItemId(160003020, 100);
-					return sendQuestDialog(env, 3398);
+					return payCider(env, 100, 7, 2, 3398);
 				} else if (dialogActionId == SETPRO8) {
-					return defaultCloseDialog(env, 0, 8);
+					return defaultCloseDialog(env, 7, 8);
 				}
 			}
 			if (targetId == 798201) {
@@ -127,12 +121,10 @@ public class _3088InCiderTrading extends AbstractQuestHandler {
 			if (targetId == 798166) {
 				if (dialogActionId == QUEST_SELECT) {
 					if (qs.getQuestVarById(0) == 8) {
-						if (player.getInventory().getItemCountByItemId(182208064) >= 1)
-							return sendQuestDialog(env, 3739);
+						return sendQuestDialog(env, 3739);
 					}
 				} else if (dialogActionId == SELECT_QUEST_REWARD) {
-					player.getInventory().decreaseByItemId(182208064, 1);
-					return defaultCloseDialog(env, 8, 8, true, true);
+					return checkQuestItems(env, 8, 8, true, 7, 3825);
 				}
 			}
 		} else if (qs.getStatus() == QuestStatus.REWARD) {
@@ -142,5 +134,16 @@ public class _3088InCiderTrading extends AbstractQuestHandler {
 			}
 		}
 		return false;
+	}
+
+	private boolean payCider(QuestEnv env, int count, int nextStep, int rewardGroup, int page) {
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		if (qs.getQuestVarById(0) != 0)
+			return false;
+		if (!checkItemExistence(env, 160003020, count, true))
+			return sendQuestDialog(env, 1267);
+		qs.chooseReward(rewardGroup);
+		changeQuestStep(env, 0, nextStep);
+		return sendQuestDialog(env, page);
 	}
 }

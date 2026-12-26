@@ -2,11 +2,12 @@ package quest.inggison;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import java.time.Duration;
+
 import com.aionemu.gameserver.model.animations.TeleportAnimation;
-import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_PLAY_MOVIE.MovieType;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
-import com.aionemu.gameserver.questEngine.handlers.HandlerResult;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
@@ -75,7 +76,7 @@ public class _10031ARiskfortheObelisk extends AbstractQuestHandler {
 						}
 						break;
 					case SETPRO2:
-						return defaultCloseDialog(env, var, var + 1); // 2
+						return defaultCloseDialog(env, 1, 2, 182215615, 1); // 2
 				}
 			} else if (targetId == 798408) { // Sibylle
 				switch (dialogActionId) {
@@ -98,7 +99,7 @@ public class _10031ARiskfortheObelisk extends AbstractQuestHandler {
 						}
 						break;
 					case SETPRO5:
-						return defaultCloseDialog(env, var, var + 1); // 5
+						return defaultCloseDialog(env, 4, 5, 0, 0, 182215615, 1); // 5
 				}
 			} else if (targetId == 799052) { // Steropes
 				switch (dialogActionId) {
@@ -108,7 +109,7 @@ public class _10031ARiskfortheObelisk extends AbstractQuestHandler {
 						}
 						break;
 					case SELECT6_1:
-						playQuestMovie(env, 30, true);
+						playQuestMovie(env, 30, MovieType.MOVIE);
 						return sendQuestDialog(env, 2717);
 					case SETPRO6:
 						return defaultCloseDialog(env, var, var + 1); // 6
@@ -142,7 +143,7 @@ public class _10031ARiskfortheObelisk extends AbstractQuestHandler {
 					case USE_OBJECT:
 						if (var == 8) {
 							removeQuestItem(env, 182215617, 1); // Obelisk
-							spawnTemporarily(700600, player.getWorldMapInstance(), 2192, 368, 431, (byte) 90, 1); // Enhanced Obelisk
+							spawnTemporarily(700600, player.getWorldMapInstance(), 2192, 368, 431, (byte) 90, Duration.ofSeconds(30)); // Enhanced Obelisk
 							qs.setQuestVar(9); // 9
 							updateQuestStatus(env);
 							return true;
@@ -184,22 +185,6 @@ public class _10031ARiskfortheObelisk extends AbstractQuestHandler {
 			}
 		}
 		return false;
-	}
-
-	@Override
-	public HandlerResult onItemUseEvent(final QuestEnv env, Item item) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var = qs.getQuestVarById(0);
-			if (var == 9) {
-				if (player.isInsideZone("DF4_ITEMUSEAREA_Q20031_220070000")) {
-					playQuestMovie(env, 566);
-					return HandlerResult.fromBoolean(useQuestItem(env, item, 9, 10, false)); // 10
-				}
-			}
-		}
-		return HandlerResult.FAILED;
 	}
 
 	@Override

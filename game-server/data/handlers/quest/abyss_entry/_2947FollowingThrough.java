@@ -2,12 +2,13 @@ package quest.abyss_entry;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
-import com.aionemu.gameserver.services.QuestService;
+import com.aionemu.gameserver.services.instance.InstanceService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 
 /**
@@ -25,14 +26,14 @@ import com.aionemu.gameserver.services.teleport.TeleportService;
  * -- Choice 0 --<br>
  * Talk with Garm (204089).<br>
  * Defeat Spirit of Underground Arena in the Triniel Underground Arena(10):<br>
- * Warrior Spirit (213583, 290048, 211987, 290047, 290050, 211986, 290049),<br>
- * Mage Spirit (213584, 211982).<br>
+ * Warrior Spirit (213583),<br>
+ * Mage Spirit (213584).<br>
  * You succeeded! Talk with Garm.<br>
  * You failed! Talk with Garm again.<br>
  * 
  * @author Hellboy, aion4Free, Gigi, vlog
  */
-public class _2947FollowingThrough extends AbstractQuestHandler {
+public class _2947FollowingThrough extends ArenaTrial {
 
 	public _2947FollowingThrough() {
 		super(2947);
@@ -41,10 +42,11 @@ public class _2947FollowingThrough extends AbstractQuestHandler {
 	@Override
 	public void register() {
 		int[] npcs = { 204053, 204301, 204089, 700268 };
-		int[] mobs = { 212396, 212611, 212408, 213583, 290048, 211987, 290047, 290050, 211986, 290049, 213584, 211982 };
+		int[] mobs = { 212396, 212397, 212611, 212612, 212408, 212409, 213583, 213584 };
 		qe.registerOnQuestCompleted(questId);
 		qe.registerOnQuestTimerEnd(questId);
 		qe.registerOnEnterWorld(questId);
+		qe.registerOnDie(questId);
 		for (int npc : npcs) {
 			qe.registerQuestNpc(npc).addOnTalkEvent(questId);
 		}
@@ -74,6 +76,8 @@ public class _2947FollowingThrough extends AbstractQuestHandler {
 								return sendQuestDialog(env, 1019);
 							}
 							return false;
+						case SETPRO11:
+							return qs.getQuestVars().getQuestVars() == 0 && defaultCloseDialog(env, 0, 1);
 						case SETPRO12:
 							if (var == 0) {
 								return defaultCloseDialog(env, 0, 4); // 4
@@ -88,159 +92,57 @@ public class _2947FollowingThrough extends AbstractQuestHandler {
 					}
 					break;
 				case 204301: // Aegir
-					switch (dialogActionId) {
-						case USE_OBJECT:
-							if (var == 7) {
-								return sendQuestDialog(env, 3739);
-							}
-							return false;
-						case SELECT_QUEST_REWARD:
-							updateQuestStatus(env);
-							return sendQuestDialog(env, 6);
-					}
-					break;
+					return reportTrial(env, qs);
 				case 204089: // Garm
-					switch (dialogActionId) {
-						case USE_OBJECT:
-							if (var == 6) {
-								return sendQuestDialog(env, 1779);
-							}
-							return false;
-						case QUEST_SELECT:
-							if (var == 4) {
-								return sendQuestDialog(env, 1693);
-							} else if (qs.getQuestVarById(4) == 10) {
-								return sendQuestDialog(env, 2034);
-							}
-							return false;
-						case SETPRO3:
-							if (var == 4 || var == 6)
-								return defaultCloseDialog(env, var, 5); // 5
-							return false;
-						case SETPRO4:
-							qs.setQuestVarById(0, 7);
-							qs.setStatus(QuestStatus.REWARD);
-							updateQuestStatus(env);
-							return defaultCloseDialog(env, 7, 7); // 7
-					}
-					break;
+					return arenaDialog(env, qs);
 				case 700268: // Statue of Urgasch
 					if (var == 9 && dialogActionId == USE_OBJECT) {
 						return true; // loot
 					}
 			}
-		} else if (qs.getStatus() == QuestStatus.REWARD) {
-			if (targetId == 204301) { // Aegir
-				if (env.getDialogActionId() == USE_OBJECT)
-					return sendQuestDialog(env, 3739);
-				else {
-					qs.setRewardGroup(1); // not variable anymore (previously you had 3 choices how to finish the quest), so always reward group 1
-					return sendQuestEndDialog(env);
-				}
-			}
-		}
+		} else if (qs.getStatus() == QuestStatus.REWARD && targetId == 204301)
+			return reportTrial(env, qs);
 		return false;
+	}
+
+	@Override
+	protected void enterArena(QuestEnv env) {
+		Player player = env.getPlayer();
+		var entrance = DataManager.PORTAL_LOC_DATA.getPortalLoc(3200900);
+		var arena = InstanceService.getNextAvailableInstance(entrance.getWorldId(), player);
+		TeleportService.teleportTo(player, arena, entrance.getX(), entrance.getY(), entrance.getZ(), entrance.getH(), TeleportAnimation.FADE_OUT_BEAM);
 	}
 
 	@Override
 	public boolean onKillEvent(QuestEnv env) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var = qs.getQuestVarById(0);
-			if (var == 2) {
-				int var1 = qs.getQuestVarById(1);
-				int var2 = qs.getQuestVarById(2);
-				int var3 = qs.getQuestVarById(3);
-				switch (env.getTargetId()) {
-					case 212396: // Guzzling Kurin
-						if (var2 == 3 && var3 == 3) {
-							qs.setQuestVar(3); // 3
-							updateQuestStatus(env);
-							playQuestMovie(env, 168);
-							return true;
-						}
-						changeQuestStep(env, var1, var1 + 1, false, 1); // 1: 1 - 3
-						return true;
-					case 212611: // Klaw Scouter
-						if (var1 == 3 && var3 == 3) {
-							qs.setQuestVar(3); // 3
-							updateQuestStatus(env);
-							playQuestMovie(env, 168);
-							return true;
-						}
-						changeQuestStep(env, var2, var2 + 1, false, 2); // 2: 1 - 3
-						return true;
-					case 212408: // Dark Lake Spirit
-						if (var1 == 3 && var2 == 3) {
-							qs.setQuestVar(3); // 3
-							updateQuestStatus(env);
-							return true;
-						}
-						changeQuestStep(env, var3, var3 + 1, false, 3); // 3: 1 - 3
-				}
-			} else if (var == 5) {
-				int var4 = qs.getQuestVarById(4);
-				int[] mobs = { 213583, 290048, 211987, 290047, 290050, 211986, 290049, 213584, 211982 };
-				if (var4 < 9) {
-					return defaultOnKillEvent(env, mobs, 0, 9, 4); // 4: 1 - 9
-				} else if (var4 == 9) {
-					defaultOnKillEvent(env, mobs, 9, 10, 4); // 4: 10
-					QuestService.questTimerEnd(env);
-					playQuestMovie(env, 168);
-					return true;
-				}
-			}
-		}
-		return false;
+		QuestState qs = env.getPlayer().getQuestStateList().getQuestState(questId);
+		return switch (env.getTargetId()) {
+			case 212396, 212397 -> recordHuntKill(env, qs, 1);
+			case 212611, 212612 -> recordHuntKill(env, qs, 2);
+			case 212408, 212409 -> recordHuntKill(env, qs, 3);
+			case 213583, 213584 -> recordArenaKill(env, qs, 168);
+			default -> false;
+		};
 	}
 
 	@Override
 	public boolean onQuestTimerEndEvent(QuestEnv env) {
+		if (!failArena(env))
+			return false;
 		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var4 = qs.getQuestVarById(4);
-			if (var4 != 10) {
-				qs.setQuestVar(6);
-				updateQuestStatus(env);
-				TeleportService.teleportTo(player, 120010000, 1006.1f, 1526, 222.2f, (byte) 90);
-				return true;
-			}
-		}
-		return false;
+		TeleportService.teleportTo(player, 120010000, 1006.1f, 1526, 222.2f, (byte) 90, TeleportAnimation.FADE_OUT_BEAM);
+		return true;
 	}
 
 	@Override
 	public boolean onEnterWorldEvent(QuestEnv env) {
-		Player player = env.getPlayer();
-		QuestState qs = player.getQuestStateList().getQuestState(questId);
-		if (qs != null && qs.getStatus() == QuestStatus.START) {
-			int var = qs.getQuestVarById(0);
-			int var4 = qs.getQuestVars().getVarById(4);
-			if (var == 5 && var4 != 10) {
-				if (player.getWorldId() != 320090000) {
-					QuestService.questTimerEnd(env);
-					qs.setQuestVar(6);
-					updateQuestStatus(env);
-					return true;
-				} else {
-					playQuestMovie(env, 167);
-					QuestService.questTimerStart(env, 240);
-					return true;
-				}
-			}
-		}
-		return false;
+		return startArena(env, 320090000, 167);
 	}
 
 	@Override
 	public void onMovieEndEvent(QuestEnv env, int movieId) {
-		if (movieId == 168) {
+		if (handleArenaMovie(env, 320090000, movieId, 167, 168))
 			TeleportService.teleportTo(env.getPlayer(), 120010000, 1006.1f, 1526, 222.2f, (byte) 90);
-		} else if (movieId == 167) {
-			QuestService.questTimerStart(env, 240);
-		}
 	}
 
 	@Override

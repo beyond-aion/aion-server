@@ -5,5 +5,9 @@
 		<spawn npc_id="204432">
 			<spot x="272.829" y="176.814" z="204.347"/>
 		</spawn>
+		<!-- Dimension Exit -->
+		<spawn npc_id="700185">
+			<spot x="275.68" y="162.62" z="205.35"/>
+		</spawn>
 	</spawn_map>
 </spawns>
