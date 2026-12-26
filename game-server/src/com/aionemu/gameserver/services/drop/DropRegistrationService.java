@@ -90,7 +90,7 @@ public class DropRegistrationService {
 				droppedItems, groupMembers, winnerObj);
 		}
 
-		dropForEachMember(npcObjId, droppedItems, questDropsStart, questDropsEnd, groupMembers, allowedLooters);
+		dropForEachMember(droppedItems, questDropsStart, questDropsEnd, groupMembers);
 
 		npc.getPosition().getWorldMapInstance().getInstanceHandler().onDropRegistered(npc, winnerObj);
 		npc.getAi().onGeneralEvent(AIEventType.DROP_REGISTERED);
@@ -114,31 +114,30 @@ public class DropRegistrationService {
 
 	/**
 	 * Items flagged drop_each_member drop once per group member instead of once for the whole group; each copy is only visible to its
-	 * member. Quest drops decide this themselves (see {@link QuestService#getQuestDrop}).
+	 * member, who may loot it as soon as the corpse is open to them: at once or after the looter closed it. Quest drops decide this
+	 * themselves (see {@link QuestService#getQuestDrop}), and so do rules that hand out items to several members.
 	 */
-	private void dropForEachMember(int npcObjId, Set<DropItem> droppedItems, int questDropsStart, int questDropsEnd, Collection<Player> groupMembers,
-		List<Player> allowedLooters) {
+	private void dropForEachMember(Set<DropItem> droppedItems, int questDropsStart, int questDropsEnd, Collection<Player> groupMembers) {
 		if (groupMembers == null || groupMembers.size() < 2)
 			return;
-		DropNpc dropNpc = dropRegistrationMap.get(npcObjId);
 		int index = droppedItems.stream().mapToInt(DropItem::getIndex).max().orElse(0) + 1;
 		for (DropItem dropItem : new ArrayList<>(droppedItems)) {
 			boolean isQuestDrop = dropItem.getIndex() >= questDropsStart && dropItem.getIndex() < questDropsEnd;
-			if (isQuestDrop || !dropItem.getPlayerObjIds().isEmpty())
+			if (isQuestDrop || dropItem.isDistributeItem())
 				continue;
 			if (!DataManager.ITEM_DATA.getItemTemplate(dropItem.getDropTemplate().getItemId()).isDropEachMember())
 				continue;
 			droppedItems.remove(dropItem);
 			for (Player member : groupMembers) {
 				DropItem copy = new DropItem(dropItem.getDropTemplate());
+				copy.setNpcObj(dropItem.getNpcObj());
 				copy.setCount(dropItem.getCount());
 				copy.setIndex(index++);
 				copy.setPlayerObjId(member.getObjectId());
+				copy.setMemberCopy(true);
+				copy.setWinningPlayer(member);
+				copy.isDistributeItem(true); // no rolling, and it is never handed out to someone else
 				droppedItems.add(copy);
-				if (dropNpc != null)
-					dropNpc.setAllowedLooter(member);
-				if (!allowedLooters.contains(member))
-					allowedLooters.add(member);
 			}
 		}
 	}

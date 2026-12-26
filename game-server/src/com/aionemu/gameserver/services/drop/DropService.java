@@ -200,8 +200,16 @@ public class DropService {
 							dropNpc.setAllowedLooter(member);
 					}
 					for (DropItem dropItem : dropItems) {
-						if (!dropItem.getDropTemplate().isEachMember())
+						if (dropItem.getDropTemplate().isEachMember() || dropItem.isMemberCopy())
+							continue;
+						if (dropItem.isNoLootPublic()) { // stays hidden from players outside the group
+							for (Player member : dropNpc.getInRangePlayers()) {
+								if (member != null)
+									dropItem.setPlayerObjId(member.getObjectId());
+							}
+						} else {
 							dropItem.getPlayerObjIds().clear();
+						}
 					}
 				}
 			}
@@ -364,8 +372,9 @@ public class DropService {
 			return;
 
 		// fix exploit
-		if (!requestedItem.isDistributeItem() && !dropNpc.isAllowedToLoot(player)) {
-			return;
+		if (!requestedItem.isDistributeItem() || requestedItem.isMemberCopy()) {
+			if (!dropNpc.isAllowedToLoot(player) || !requestedItem.canViewDropItem(player.getObjectId()))
+				return;
 		}
 
 		int itemId = requestedItem.getDropTemplate().getItemId();

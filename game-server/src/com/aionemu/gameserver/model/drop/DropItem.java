@@ -19,6 +19,7 @@ public class DropItem {
 	private long count = 0;
 	private final Drop dropTemplate;
 	private List<Integer> playerObjIds;
+	private boolean isMemberCopy = false;
 	private boolean isFreeForAll = false;
 	private long highestValue = 0;
 	private Player winningPlayer = null;
@@ -73,6 +74,17 @@ public class DropItem {
 		if (playerObjIds.isEmpty())
 			return !isNoLootPublic();
 		return playerObjIds.contains(objId);
+	}
+
+	/**
+	 * @return True if every group member got an own copy of this item, so it never becomes visible to the others.
+	 */
+	public boolean isMemberCopy() {
+		return isMemberCopy;
+	}
+
+	public void setMemberCopy(boolean isMemberCopy) {
+		this.isMemberCopy = isMemberCopy;
 	}
 
 	public boolean isNoLootPublic() {
