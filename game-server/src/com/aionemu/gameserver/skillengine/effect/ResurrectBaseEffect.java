@@ -27,6 +27,6 @@ public class ResurrectBaseEffect extends ResurrectEffect {
 	public void endEffect(Effect effect) {
 		Creature effected = effect.getEffected();
 		if (effected.isDead() && effected instanceof Player player && !player.isDueling(effect.getEffector()))
-			PlayerReviveService.scheduleResurrectBaseRevive(player, skillId);
+			PlayerReviveService.scheduleResurrectBaseRevive(player);
 	}
 }
