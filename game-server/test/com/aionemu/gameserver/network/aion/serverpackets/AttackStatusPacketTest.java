@@ -15,7 +15,7 @@ import io.netty.buffer.Unpooled;
 class AttackStatusPacketTest {
 
 	@Test
-	void flightPointDamageIsNegativeAndRingRecoveryIsPositive() {
+	void damageIsNegativeAndRingRecoveryIsPositive() {
 		Creature target = new Creature(123, null, null, new NpcTemplate(), null) {
 
 			@Override
@@ -36,12 +36,14 @@ class AttackStatusPacketTest {
 			}
 		});
 
-		assertFlightPointChange(target, TYPE.FP_DAMAGE_INSTANT, 24, -7);
-		assertFlightPointChange(target, TYPE.DELAYED_FP_DAMAGE, 28, -7);
-		assertFlightPointChange(target, TYPE.FP_RINGS, 24, 7);
+		assertChange(target, TYPE.DAMAGE, 7, -7);
+		assertChange(target, TYPE.PROVOKED_HIT, 7, -7);
+		assertChange(target, TYPE.FP_DAMAGE_INSTANT, 24, -7);
+		assertChange(target, TYPE.DELAYED_FP_DAMAGE, 28, -7);
+		assertChange(target, TYPE.FP_RINGS, 24, 7);
 	}
 
-	private static void assertFlightPointChange(Creature target, TYPE type, int expectedType, int expectedValue) {
+	private static void assertChange(Creature target, TYPE type, int expectedType, int expectedValue) {
 		SM_ATTACK_STATUS packet = new SM_ATTACK_STATUS(target, type, 0, 7);
 		ByteBuf buffer = Unpooled.buffer(21);
 		try {

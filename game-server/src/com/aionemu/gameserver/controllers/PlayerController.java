@@ -659,14 +659,14 @@ public class PlayerController extends CreatureController<Player> {
 	}
 
 	/**
-	 * Ends the spawn protection and whatever the player was busy with, except a skill cast, after he took damage or lost control over himself.
+	 * Damage and crowd control interrupt the same actions except for looting. Skill casts have their own interruption rules.
 	 */
-	public void interruptActionsExceptSkill() {
+	public void interruptActionsExceptSkill(boolean interruptLoot) {
 		Player player = getOwner();
 		if (player.isProtectionActive())
 			stopProtectionActiveTask();
 		cancelActionsExceptSkill();
-		if (player.isLooting())
+		if (interruptLoot && player.isLooting())
 			DropService.getInstance().closeDropList(player, player.getLootingNpcOid());
 	}
 

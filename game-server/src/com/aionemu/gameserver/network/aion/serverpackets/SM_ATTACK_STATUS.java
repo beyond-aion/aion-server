@@ -33,7 +33,8 @@ public class SM_ATTACK_STATUS extends AionServerPacket {
 		USED_HP(4), // when skill uses hp as cost parameter
 		REGULAR(5),
 		ABSORBED_HP(6),
-		DAMAGE(7),
+		DAMAGE(7), // periodic damage and ProcAtkInstant
+		PROVOKED_HIT(7), // direct hits use the same display code but interrupt looting
 		HP(7),
 		PROTECTDMG(8),
 		DELAYDAMAGE(10),
@@ -108,8 +109,8 @@ public class SM_ATTACK_STATUS extends AionServerPacket {
 		this.type = type;
 		this.skillId = skillId;
 		this.value = switch (type) {
-			case DAMAGE, DELAYDAMAGE, FALL_DAMAGE, FP_DAMAGE, FP_DAMAGE_INSTANT, DELAYED_FP_DAMAGE, MAGICCOUNTERATK, DISPELBUFFCOUNTERATK, USED_HP,
-				DROWNING, USED_MP, DAMAGE_MP -> -value;
+			case DAMAGE, PROVOKED_HIT, DELAYDAMAGE, FALL_DAMAGE, FP_DAMAGE, FP_DAMAGE_INSTANT, DELAYED_FP_DAMAGE, MAGICCOUNTERATK, DISPELBUFFCOUNTERATK,
+				USED_HP, DROWNING, USED_MP, DAMAGE_MP -> -value;
 			default -> value;
 		};
 		this.hpOrMpPercentage = switch (type) {
