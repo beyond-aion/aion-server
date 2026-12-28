@@ -1,17 +1,13 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import java.util.List;
-
 import com.aionemu.gameserver.configs.main.SecurityConfig;
 import com.aionemu.gameserver.dao.MailDAO;
 import com.aionemu.gameserver.dao.PlayerSettingsDAO;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.account.CharacterBanInfo;
 import com.aionemu.gameserver.model.account.PlayerAccountData;
-import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerAppearance;
 import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
-import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.team.legion.LegionMember;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
@@ -158,26 +154,6 @@ public abstract class AbstractPlayerInfoPacket extends AionServerPacket {
 		writeD(cbi == null ? 0 : (int) cbi.getStart()); // startPunishDate
 		writeD(cbi == null ? 0 : (int) cbi.getEnd()); // endPunishDate
 		writeS(cbi == null ? "" : cbi.getReason());
-	}
-
-	@SuppressWarnings("lossy-conversions")
-	protected void writeEquippedItems(List<Item> items) {
-		int mask = 0;
-		for (Item item : items) {
-			mask |= item.getEquipmentSlot();
-			// remove sub hand mask bits (sub hand is present on TwoHandeds by default and would produce display bugs)
-			if (ItemSlot.isTwoHandedWeapon(item.getEquipmentSlot()))
-				mask &= ~ItemSlot.SUB_HAND.getSlotIdMask();
-		}
-
-		writeD(mask);
-		for (Item item : items) {
-			writeD(item.getItemSkinTemplate().getTemplateId());
-			writeD(item.getGodStoneId());
-			writeDyeInfo(item.getItemColor());
-			writeH(item.getItemEnchantParam());
-			writeH(0); // 4.7
-		}
 	}
 
 	private CharacterBanInfo getCharBanInfo(PlayerAccountData playerAccountData, AionConnection con) {

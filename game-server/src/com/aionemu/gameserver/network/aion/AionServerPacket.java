@@ -1,6 +1,10 @@
 package com.aionemu.gameserver.network.aion;
 
+import java.util.List;
+
 import com.aionemu.commons.network.packet.BaseServerPacket;
+import com.aionemu.gameserver.model.gameobjects.Item;
+import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.network.Crypt;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 
@@ -363,6 +367,26 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 			for (int i = 0; i < fixedLength; i++)
 				buf.writeShortLE(i < text.length() ? text.charAt(i) : 0);
 			buf.writeShortLE(0);
+		}
+	}
+
+	@SuppressWarnings("lossy-conversions")
+	protected final void writeEquippedItems(List<Item> items) {
+		int mask = 0;
+		for (Item item : items) {
+			mask |= item.getEquipmentSlot();
+			// remove sub hand mask bits (sub hand is present on TwoHandeds by default and would produce display bugs)
+			if (ItemSlot.isTwoHandedWeapon(item.getEquipmentSlot()))
+				mask &= ~ItemSlot.SUB_HAND.getSlotIdMask();
+		}
+
+		writeD(mask);
+		for (Item item : items) {
+			writeD(item.getItemSkinTemplate().getTemplateId());
+			writeD(item.getGodStoneId());
+			writeDyeInfo(item.getItemColor());
+			writeH(item.getItemEnchantParam());
+			writeH(0); // 4.7
 		}
 	}
 

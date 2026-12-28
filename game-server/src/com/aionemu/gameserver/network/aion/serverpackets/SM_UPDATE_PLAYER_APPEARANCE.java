@@ -3,12 +3,12 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.Item;
-import com.aionemu.gameserver.network.aion.AionConnection;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Avol, ATracer, Neon
  */
-public class SM_UPDATE_PLAYER_APPEARANCE extends AbstractPlayerInfoPacket {
+public class SM_UPDATE_PLAYER_APPEARANCE extends SharedServerPacket {
 
 	private int playerId;
 	private List<Item> items;
@@ -19,7 +19,7 @@ public class SM_UPDATE_PLAYER_APPEARANCE extends AbstractPlayerInfoPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerId);
 		writeEquippedItems(items);
 	}
