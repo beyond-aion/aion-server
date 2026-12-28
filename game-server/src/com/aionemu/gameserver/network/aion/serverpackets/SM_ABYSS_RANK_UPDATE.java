@@ -1,14 +1,13 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Nemiroff Date: 17.02.2010
  */
 // TODO Rename
-public class SM_ABYSS_RANK_UPDATE extends AionServerPacket {
+public class SM_ABYSS_RANK_UPDATE extends SharedServerPacket {
 
 	private final Player player;
 	private final int action;
@@ -19,7 +18,7 @@ public class SM_ABYSS_RANK_UPDATE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(action);
 		writeD(player.getObjectId());
 		switch (action) {

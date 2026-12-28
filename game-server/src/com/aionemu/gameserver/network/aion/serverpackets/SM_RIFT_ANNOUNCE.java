@@ -3,13 +3,12 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import java.util.Map;
 
 import com.aionemu.gameserver.controllers.RVController;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Sweetkr, -Enomine-
  */
-public class SM_RIFT_ANNOUNCE extends AionServerPacket {
+public class SM_RIFT_ANNOUNCE extends SharedServerPacket {
 
 	private int actionId;
 	private RVController rift;
@@ -39,7 +38,7 @@ public class SM_RIFT_ANNOUNCE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		switch (actionId) {
 			case 0: // announce
 				writeH(1 + (rifts.values().size() * 4)); // following byte length

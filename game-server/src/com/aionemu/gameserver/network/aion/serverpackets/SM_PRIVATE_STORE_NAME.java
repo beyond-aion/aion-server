@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Simple
  */
-public class SM_PRIVATE_STORE_NAME extends AionServerPacket {
+public class SM_PRIVATE_STORE_NAME extends SharedServerPacket {
 
 	/** Private store Information **/
 	private int playerObjId;
@@ -19,7 +18,7 @@ public class SM_PRIVATE_STORE_NAME extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjId);
 		writeS(name);
 	}

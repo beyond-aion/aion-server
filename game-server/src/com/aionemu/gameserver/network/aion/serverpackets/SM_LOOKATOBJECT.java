@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author alexa026
  */
-public class SM_LOOKATOBJECT extends AionServerPacket {
+public class SM_LOOKATOBJECT extends SharedServerPacket {
 
 	private VisibleObject visibleObject;
 	private int targetObjectId;
@@ -20,7 +19,7 @@ public class SM_LOOKATOBJECT extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(visibleObject.getObjectId());
 		writeD(targetObjectId);
 		writeC(heading);

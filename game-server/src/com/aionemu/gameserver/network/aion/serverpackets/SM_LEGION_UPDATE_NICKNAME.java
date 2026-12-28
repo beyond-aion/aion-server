@@ -1,12 +1,11 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Simple
  */
-public class SM_LEGION_UPDATE_NICKNAME extends AionServerPacket {
+public class SM_LEGION_UPDATE_NICKNAME extends SharedServerPacket {
 
 	private int playerObjId;
 	private String newNickname;
@@ -17,7 +16,7 @@ public class SM_LEGION_UPDATE_NICKNAME extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjId);
 		writeS(newNickname);
 	}

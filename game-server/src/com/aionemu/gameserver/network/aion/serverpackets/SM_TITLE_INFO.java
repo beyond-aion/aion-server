@@ -5,13 +5,12 @@ import java.util.List;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.title.Title;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author cura, xTz, -Enomine-
  */
-public class SM_TITLE_INFO extends AionServerPacket {
+public class SM_TITLE_INFO extends SharedServerPacket {
 
 	// snapshot of the owner's titles, since the list is written on an I/O thread and may be changed by then
 	private List<Title> titles;
@@ -53,7 +52,7 @@ public class SM_TITLE_INFO extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(action);
 		switch (action) {
 			case 0:

@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.ClientBroadcastType;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author xTz
  */
-public class SM_GROUP_DATA_EXCHANGE extends AionServerPacket {
+public class SM_GROUP_DATA_EXCHANGE extends SharedServerPacket {
 
 	private final ClientBroadcastType broadcastType;
 	private final byte teamTag;
@@ -28,7 +27,7 @@ public class SM_GROUP_DATA_EXCHANGE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(broadcastType.getId());
 		if (broadcastType == ClientBroadcastType.TEAM)
 			writeC(teamTag);

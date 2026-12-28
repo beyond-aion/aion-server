@@ -3,14 +3,13 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.templates.QuestTemplate;
 import com.aionemu.gameserver.model.templates.quest.QuestExtraCategory;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.questEngine.model.QuestState;
 
 /**
  * @author VladimirZ
  */
-public class SM_QUEST_ACTION extends AionServerPacket {
+public class SM_QUEST_ACTION extends SharedServerPacket {
 
 	private ActionType actionType;
 	private int questId;
@@ -62,7 +61,7 @@ public class SM_QUEST_ACTION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		QuestTemplate questTemplate = DataManager.QUEST_DATA.getQuestById(questId);
 		if (questTemplate != null && questTemplate.getExtraCategory() != QuestExtraCategory.NONE)
 			return;

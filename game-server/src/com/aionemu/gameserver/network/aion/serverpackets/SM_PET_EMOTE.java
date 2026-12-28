@@ -2,13 +2,12 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Pet;
 import com.aionemu.gameserver.model.gameobjects.PetEmote;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author ATracer, Neon
  */
-public class SM_PET_EMOTE extends AionServerPacket {
+public class SM_PET_EMOTE extends SharedServerPacket {
 
 	private Pet pet;
 	private PetEmote emote;
@@ -25,7 +24,7 @@ public class SM_PET_EMOTE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(pet.getObjectId());
 		writeC(emote.getEmoteId());
 		switch (emote) {

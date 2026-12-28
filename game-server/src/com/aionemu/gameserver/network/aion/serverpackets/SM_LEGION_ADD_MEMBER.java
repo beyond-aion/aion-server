@@ -2,13 +2,12 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.configs.network.NetworkConfig;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Simple
  */
-public class SM_LEGION_ADD_MEMBER extends AionServerPacket {
+public class SM_LEGION_ADD_MEMBER extends SharedServerPacket {
 
 	private Player player;
 	private boolean isMember;
@@ -23,7 +22,7 @@ public class SM_LEGION_ADD_MEMBER extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(player.getObjectId());
 		writeS(player.getName());
 		writeC(player.getLegionMember().getRank().getRankId());

@@ -2,13 +2,12 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.assemblednpc.AssembledNpc;
 import com.aionemu.gameserver.model.assemblednpc.AssembledNpcPart;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author xTz
  */
-public class SM_NPC_ASSEMBLER extends AionServerPacket {
+public class SM_NPC_ASSEMBLER extends SharedServerPacket {
 
 	private AssembledNpc assembledNpc;
 	private int routeId;
@@ -23,7 +22,7 @@ public class SM_NPC_ASSEMBLER extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		if (assembledNpc != null) {
 			writeD(assembledNpc.getAssembledParts().size()); // size
 			for (AssembledNpcPart npc : assembledNpc.getAssembledParts()) {

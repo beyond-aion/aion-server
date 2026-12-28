@@ -8,13 +8,12 @@ import com.aionemu.gameserver.model.gameobjects.findGroup.GroupApplication;
 import com.aionemu.gameserver.model.gameobjects.findGroup.GroupRecruitment;
 import com.aionemu.gameserver.model.gameobjects.findGroup.ServerWideGroup;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author cura, MrPoke
  */
-public class SM_FIND_GROUP extends AionServerPacket {
+public class SM_FIND_GROUP extends SharedServerPacket {
 
 	private int action;
 	private List<? extends FindGroupEntry> entries;
@@ -60,7 +59,7 @@ public class SM_FIND_GROUP extends AionServerPacket {
 
 	@SuppressWarnings("unchecked")
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(action);
 		switch (action) {
 			case 0 -> showRecruitments((List<GroupRecruitment>) entries, (int) (System.currentTimeMillis() / 1000));

@@ -8,13 +8,12 @@ import java.util.Map;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.motion.Motion;
 import com.aionemu.gameserver.model.gameobjects.player.motion.MotionType;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author MrPoke
  */
-public class SM_MOTION extends AionServerPacket {
+public class SM_MOTION extends SharedServerPacket {
 
 	private enum Action {
 		LIST(1),
@@ -91,7 +90,7 @@ public class SM_MOTION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(action.id);
 		switch (action) {
 			case LIST -> {

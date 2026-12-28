@@ -2,15 +2,14 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * Messages from this packet are displayed in a separate chat window which is only visible if the client is started with the -megaphone argument.
  * 
  * @author Artur, Neon
  */
-public class SM_MEGAPHONE extends AionServerPacket {
+public class SM_MEGAPHONE extends SharedServerPacket {
 
 	private FactionLabel senderFaction;
 	private String senderName;
@@ -29,7 +28,7 @@ public class SM_MEGAPHONE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeS(senderName);
 		writeS(message);
 		writeD(itemId); // used by the client to determine message color

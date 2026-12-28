@@ -1,7 +1,6 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.services.GameTimeService;
 
 /**
@@ -9,10 +8,10 @@ import com.aionemu.gameserver.services.GameTimeService;
  * 
  * @author Ben
  */
-public class SM_GAME_TIME extends AionServerPacket {
+public class SM_GAME_TIME extends SharedServerPacket {
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(GameTimeService.getInstance().getGameTime().getTime()); // Minutes since 1/1/00 00:00:00
 	}
 }

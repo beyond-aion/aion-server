@@ -2,15 +2,14 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.legion.Legion;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * Tells the game client about character or legion name changes. It will then rename in all places like friend list, legion, group, housing npcs, etc.
  * 
  * @author Rhys2002
  */
-public class SM_RENAME extends AionServerPacket {
+public class SM_RENAME extends SharedServerPacket {
 
 	private final boolean isLegion;
 	private final int playerOrLegionId;
@@ -33,7 +32,7 @@ public class SM_RENAME extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(isLegion ? 1 : 0);
 		writeD(0); // error code 3: name in use, 4: invalid name, 6: legion name in use, 7: invalid legion name, 8: legion holds keep, 9: legion disbanding
 		writeD(playerOrLegionId);

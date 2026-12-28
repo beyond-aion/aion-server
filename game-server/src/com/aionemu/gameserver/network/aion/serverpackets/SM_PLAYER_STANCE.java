@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author prix
  */
-public class SM_PLAYER_STANCE extends AionServerPacket {
+public class SM_PLAYER_STANCE extends SharedServerPacket {
 
 	private Player player;
 	private int state;
@@ -19,7 +18,7 @@ public class SM_PLAYER_STANCE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(player.getObjectId());
 		writeC(state);
 	}
