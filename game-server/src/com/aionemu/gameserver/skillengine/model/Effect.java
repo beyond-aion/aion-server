@@ -119,6 +119,7 @@ public class Effect implements StatOwner {
 	 */
 	private int power;
 
+	private boolean dodgedOrResisted;
 	private EffectResult effectResult = EffectResult.NORMAL;
 
 	private boolean endedByTime = false;
@@ -562,6 +563,13 @@ public class Effect implements StatOwner {
 		return forceType != null;
 	}
 
+	/**
+	 * Marks that the target defended against at least one effect, even if others still hit.
+	 */
+	public void setDodgedOrResisted() {
+		dodgedOrResisted = true;
+	}
+
 	public boolean isPhysicalEffect() {
 		EffectTemplate mainEffectTemplate = skillTemplate.getEffectTemplate(1);
 		return mainEffectTemplate != null && mainEffectTemplate.getElement() == SkillElement.NONE;
@@ -621,6 +629,9 @@ public class Effect implements StatOwner {
 				setSpellStatus(SpellStatus.NONE);
 				effectResult = EffectResult.RESIST;
 			}
+			// The window must match the status the client receives. A miss can also have other reasons, such as unmet effect conditions.
+			if (dodgedOrResisted && effected instanceof Player player)
+				player.getCounterSkillWindows().open(getAttackStatus());
 		}
 
 		// set spellstatus for sm_castspell_end packet

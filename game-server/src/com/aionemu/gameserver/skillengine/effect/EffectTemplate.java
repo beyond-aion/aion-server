@@ -9,7 +9,6 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.CustomConfig;
 import com.aionemu.gameserver.controllers.attack.AttackResult;
-import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.effect.CumulativeResistType;
 import com.aionemu.gameserver.controllers.observer.OneTimeBoostSkillAttack;
 import com.aionemu.gameserver.dataholders.DataManager;
@@ -295,9 +294,7 @@ public abstract class EffectTemplate {
 		if (checkEffectResistRate(effect, statEnum) && (isNoResist() || checkDodgeOrResistRate(effect)))
 			return false;
 
-		// Record the defense here. Effect initialization also reports misses for unrelated failures such as conflicting stances.
-		if (effect.getEffected() instanceof Player player)
-			player.getCounterSkillWindows().open(element == SkillElement.NONE ? AttackStatus.DODGE : AttackStatus.RESIST);
+		effect.setDodgedOrResisted();
 		return true;
 	}
 
