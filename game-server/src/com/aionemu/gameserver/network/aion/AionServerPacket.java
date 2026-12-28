@@ -354,13 +354,17 @@ public abstract class AionServerPacket extends BaseServerPacket<AionConnection> 
 		return this.buf;
 	}
 
+	protected final void writeS(String text, int fixedLength) {
+		writeFixedString(buf, text, fixedLength);
+	}
+
 	/**
 	 * Write string to buffer with a fixed length. Characters exceeding fixedLength will be truncated. Missing ones will be zero-padded.
 	 * The number of written bytes to the buffer is fixedLength * 2 + 2. The additional two bytes are the terminating (zero) char which the client
 	 * always requires. One could actually populate that last char normally and it would be displayed on client side, but then following data may get
 	 * corrupted.
 	 */
-	protected final void writeS(String text, int fixedLength) {
+	public static void writeFixedString(ByteBuf buf, String text, int fixedLength) {
 		if (text == null || text.isEmpty()) {
 			buf.writeZero(byteLengthForFixedString(fixedLength));
 		} else {

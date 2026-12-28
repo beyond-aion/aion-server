@@ -9,13 +9,12 @@ import com.aionemu.gameserver.model.templates.pet.PetDopingBag;
 import com.aionemu.gameserver.model.templates.pet.PetFunction;
 import com.aionemu.gameserver.model.templates.pet.PetFunctionType;
 import com.aionemu.gameserver.model.templates.pet.PetTemplate;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author M@xx, xTz, Rolandas
  */
-public class SM_PET extends AionServerPacket {
+public class SM_PET extends SharedServerPacket {
 
 	public static final int MAX_ENTRIES_PER_PAGE = 50;
 	public static final int ADOPTION_SUCCESS = 0;
@@ -244,7 +243,7 @@ public class SM_PET extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeH(action.getActionId());
 		switch (action) {
 			case LOAD_PETS: // load list on login, several pages if the player owns many pets
