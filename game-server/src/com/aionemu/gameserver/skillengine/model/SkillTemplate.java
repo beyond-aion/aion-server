@@ -1,9 +1,13 @@
 package com.aionemu.gameserver.skillengine.model;
 
+import java.util.Set;
+
 import jakarta.xml.bind.annotation.*;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.dataholders.loadingutils.adapters.CounterSkillAdapter;
 import com.aionemu.gameserver.model.templates.L10n;
 import com.aionemu.gameserver.skillengine.action.Actions;
 import com.aionemu.gameserver.skillengine.condition.*;
@@ -101,7 +105,8 @@ public class SkillTemplate implements L10n {
 	@XmlAttribute(name = "conflict_id")
 	private int conflictId;
 	@XmlAttribute(name = "counter_skill")
-	private AttackStatus counterSkill = null;
+	@XmlJavaTypeAdapter(CounterSkillAdapter.class)
+	private Set<AttackStatus> counterStatuses = Set.of();
 	@XmlAttribute(name = "noremoveatdie")
 	private boolean noRemoveOnDie = false;
 	@XmlAttribute(name = "no_save_on_logout")
@@ -346,8 +351,8 @@ public class SkillTemplate implements L10n {
 		return isGroundSkill;
 	}
 
-	public AttackStatus getCounterSkill() {
-		return counterSkill;
+	public Set<AttackStatus> getCounterStatuses() {
+		return counterStatuses;
 	}
 
 	public int getAmmoSpeed() {

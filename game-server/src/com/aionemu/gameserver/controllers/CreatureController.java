@@ -352,8 +352,6 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			if (criticalProcEffect != null && (criticalProcEffect.getEffectResult() == EffectResult.DODGE || criticalProcEffect.getEffectResult() == EffectResult.RESIST))
 				criticalProcEffect = null;
 		}
-		if (firstAttackStatus.isCounterSkill() && target instanceof Player player)
-			player.setLastCounterSkill(firstAttackStatus);
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(),
 			new SM_ATTACK(getOwner(), target, getOwner().getGameStats().getAttackCounter(), time, attackTypeAnimation, attackHandAnimation, attackResult, criticalProcEffect),
 			AIEventType.CREATURE_NEEDS_HELP);

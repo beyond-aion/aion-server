@@ -157,13 +157,8 @@ public class Skill {
 
 		// check for counter skill
 		if (effector instanceof Player player) {
-			if (skillTemplate.getCounterSkill() != null) {
-				long time = player.getLastCounterSkill(skillTemplate.getCounterSkill());
-				if ((time + 5000) < System.currentTimeMillis()) {
-					log.debug("chain skill failed, too late");
-					return false;
-				}
-			}
+			if (!player.getCounterSkillWindows().allows(skillTemplate.getCounterStatuses()))
+				return false;
 
 			if (skillMethod == SkillMethod.ITEM && baseCastDuration > 0 && player.getMoveController().isInMove()) {
 				PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_ITEM_CANCELED());
@@ -822,13 +817,6 @@ public class Skill {
 			PacketSendUtility.broadcastPacketAndReceive(effector,
 				new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(), firstTarget.getObjectId(), itemObjectId, itemTemplate.getTemplateId(), 0, USE_SUCCESS));
 		} else if (targetType == 0 || targetType == 1 || targetType == 3) {
-			for (Effect effect : effects) {
-				if (effect.getEffected() instanceof Player player) {
-					AttackStatus status = effect.getEffectResult() == EffectResult.RESIST ? AttackStatus.RESIST : effect.getAttackStatus();
-					if (status.isCounterSkill())
-						player.setLastCounterSkill(status);
-				}
-			}
 			AIEventType et = skillTemplate.getSubType() == SkillSubType.ATTACK ? AIEventType.CREATURE_NEEDS_HELP : null;
 			// Both object target types use 0 in the result. Only ground targets carry coordinates.
 			int resultTargetType = targetType == 1 ? 1 : 0;
