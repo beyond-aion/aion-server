@@ -87,6 +87,7 @@ public class CM_SUMMON_MOVE extends AionClientPacket {
 			smc.vehicleY = vehicleY;
 			smc.vehicleZ = vehicleZ;
 		}
+		m.updateLastMove(); // first, so that the move task doesn't add the time since its last step to the new position
 		World.getInstance().updatePosition(summonOrMercenary, x, y, z, heading);
 		if (summonOrMercenary.isDead() || !summonOrMercenary.isSpawned())
 			return;

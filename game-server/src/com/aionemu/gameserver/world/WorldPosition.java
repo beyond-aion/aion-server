@@ -1,5 +1,7 @@
 package com.aionemu.gameserver.world;
 
+import com.aionemu.gameserver.model.gameobjects.VisibleObject;
+
 /**
  * Position of object in the world.
  * 
@@ -10,6 +12,10 @@ public class WorldPosition {
 	private final int mapId;
 	private MapRegion mapRegion;
 	private float x, y, z;
+	/**
+	 * Counts everything that moves the object or takes it out of the world, so a move calculated from an earlier position can tell that it is outdated.
+	 */
+	private int version;
 
 	/**
 	 * Value from 0 to 120 (120==0 actually)
@@ -84,11 +90,55 @@ public class WorldPosition {
 		return mapRegion.getParent();
 	}
 
-	void setMapRegion(MapRegion r) {
-		mapRegion = r;
+	/**
+	 * Registers the object in the region of its current coordinates. Threads moving it at the same time could otherwise leave it registered in the
+	 * regions of both, or bring it back into the region of a position it has already left.
+	 *
+	 * @return The region the object is in now, or null if it has left this position.
+	 */
+	synchronized MapRegion updateMapRegion(VisibleObject object) {
+		if (!object.isSpawned() || object.getPosition() != this)
+			return null;
+		MapRegion newRegion = mapRegion.getParent().getRegion(x, y, z);
+		if (newRegion != null && newRegion != mapRegion) {
+			mapRegion.remove(object);
+			newRegion.add(object);
+			mapRegion = newRegion;
+		}
+		return mapRegion;
 	}
 
-	public void setXYZH(Float newX, Float newY, Float newZ, Byte newHeading) {
+	/**
+	 * Takes the object out of the world, moves calculated before have no effect anymore.
+	 *
+	 * @return The region the object was in
+	 */
+	synchronized MapRegion leaveMapRegion(VisibleObject object) {
+		version++;
+		object.setIsSpawned(false);
+		if (mapRegion != null)
+			mapRegion.remove(object);
+		return mapRegion;
+	}
+
+	public synchronized int getVersion() {
+		return version;
+	}
+
+	/**
+	 * Sets the position unless something else has moved the object since {@link #getVersion()} returned the given version.
+	 *
+	 * @return False if the position was left as it is.
+	 */
+	synchronized boolean setXYZH(float newX, float newY, float newZ, byte newHeading, int expectedVersion) {
+		if (version != expectedVersion)
+			return false;
+		setXYZH(newX, newY, newZ, newHeading);
+		return true;
+	}
+
+	public synchronized void setXYZH(Float newX, Float newY, Float newZ, Byte newHeading) {
+		version++;
 		if (newX != null)
 			x = newX;
 		if (newY != null)
@@ -99,7 +149,8 @@ public class WorldPosition {
 			heading = newHeading;
 	}
 
-	public void setZ(float z) {
+	public synchronized void setZ(float z) {
+		version++;
 		this.z = z;
 	}
 
