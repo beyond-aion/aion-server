@@ -4,11 +4,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import com.aionemu.gameserver.model.siege.ArtifactLocation;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.services.SiegeService;
 
-public class SM_ABYSS_ARTIFACT_INFO3 extends AionServerPacket {
+public class SM_ABYSS_ARTIFACT_INFO3 extends SharedServerPacket {
 
 	private Collection<ArtifactLocation> locations;
 
@@ -22,7 +21,7 @@ public class SM_ABYSS_ARTIFACT_INFO3 extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeH(locations.size());
 		for (ArtifactLocation artifact : locations) {
 			writeD(artifact.getLocationId() * 10 + 1);
