@@ -81,7 +81,21 @@ public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends E
 				return;
 			}
 		}
-		channel.writeAndFlush(packet, channel.voidPromise());
+		if (prepare(packet))
+			channel.writeAndFlush(packet, channel.voidPromise());
+	}
+
+	/**
+	 * @return False if the packet can't be sent. The error is only logged, since it must not affect what the packet informs about.
+	 */
+	static boolean prepare(BaseServerPacket<?> packet) {
+		try {
+			packet.prepare();
+			return true;
+		} catch (Exception e) {
+			log.error("Could not prepare {}", packet, e);
+			return false;
+		}
 	}
 
 	/**

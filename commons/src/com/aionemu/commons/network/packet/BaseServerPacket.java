@@ -53,6 +53,12 @@ public abstract class BaseServerPacket<C> extends BasePacket {
 	}
 
 	/**
+	 * Called on the thread that sends the packet, before it is queued for the I/O threads. Can be called multiple times, by several threads.
+	 */
+	public void prepare() {
+	}
+
+	/**
 	 * Write this packet data for given connection to the end of the buffer, including its size header and opcode. The same packet instance can be
 	 * sent to several connections, whose I/O threads may differ, so it is written by one thread at a time.
 	 */

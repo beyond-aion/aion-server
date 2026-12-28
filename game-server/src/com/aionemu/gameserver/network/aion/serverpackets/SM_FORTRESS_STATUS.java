@@ -17,18 +17,15 @@ public class SM_FORTRESS_STATUS extends SharedServerPacket {
 
 		writeC(1);
 		writeD(SiegeService.getInstance().getSecondsUntilNextFortressState());
-		// Global rates and per-world values must belong to the same recalculation.
-		synchronized (inf) {
-			writeF(inf.getElyosInfluenceRate());
-			writeF(inf.getAsmodianInfluenceRate());
-			writeF(inf.getBalaurInfluenceRate());
-			writeH(inf.getInfluenceRelevantWorldIds().size());
-			for (int worldId : inf.getInfluenceRelevantWorldIds()) {
-				writeD(worldId);
-				writeF(inf.getInfluence(worldId, SiegeRace.ELYOS));
-				writeF(inf.getInfluence(worldId, SiegeRace.ASMODIANS));
-				writeF(inf.getInfluence(worldId, SiegeRace.BALAUR));
-			}
+		writeF(inf.getElyosInfluenceRate());
+		writeF(inf.getAsmodianInfluenceRate());
+		writeF(inf.getBalaurInfluenceRate());
+		writeH(inf.getInfluenceRelevantWorldIds().size());
+		for (int worldId : inf.getInfluenceRelevantWorldIds()) {
+			writeD(worldId);
+			writeF(inf.getInfluence(worldId, SiegeRace.ELYOS));
+			writeF(inf.getInfluence(worldId, SiegeRace.ASMODIANS));
+			writeF(inf.getInfluence(worldId, SiegeRace.BALAUR));
 		}
 		writeH(fortresses.size());
 		for (FortressLocation fortress : fortresses.values()) {

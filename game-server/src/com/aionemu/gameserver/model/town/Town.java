@@ -28,6 +28,12 @@ import com.aionemu.gameserver.world.geo.GeoService;
  */
 public class Town implements Persistable, L10n {
 
+	/**
+	 * Level and the time it was reached, which always belong together.
+	 */
+	public record Snapshot(int id, int level, int levelUpEpochSeconds) {
+	}
+
 	private int id;
 	private int level;
 	private int points;
@@ -71,6 +77,10 @@ public class Town implements Persistable, L10n {
 
 	public int getLevel() {
 		return level;
+	}
+
+	public synchronized Snapshot snapshot() {
+		return new Snapshot(id, level, (int) (levelUpDate.getTime() / 1000));
 	}
 
 	public int getPoints() {

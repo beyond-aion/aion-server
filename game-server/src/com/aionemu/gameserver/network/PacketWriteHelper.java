@@ -80,6 +80,22 @@ public abstract class PacketWriteHelper {
 	}
 
 	/**
+	 * Write string to buffer with a fixed length. Characters exceeding fixedLength will be truncated. Missing ones will be zero-padded.
+	 * The number of written bytes to the buffer is fixedLength * 2 + 2. The additional two bytes are the terminating (zero) char which the client
+	 * always requires. One could actually populate that last char normally and it would be displayed on client side, but then following data may get
+	 * corrupted.
+	 */
+	public static void writeFixedString(ByteBuf buf, String text, int fixedLength) {
+		if (text == null || text.isEmpty()) {
+			buf.writeZero((fixedLength + 1) * 2);
+		} else {
+			for (int i = 0; i < fixedLength; i++)
+				buf.writeShortLE(i < text.length() ? text.charAt(i) : 0);
+			buf.writeShortLE(0);
+		}
+	}
+
+	/**
 	 * Write byte array to buffer.
 	 */
 	protected static void writeB(ByteBuf buf, byte[] data) {

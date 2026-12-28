@@ -8,7 +8,6 @@ import com.aionemu.gameserver.model.team.legion.LegionEmblem;
 import com.aionemu.gameserver.model.team.legion.LegionMember;
 import com.aionemu.gameserver.model.templates.housing.PartType;
 import com.aionemu.gameserver.network.PacketWriteHelper;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.services.LegionService;
 
 import io.netty.buffer.ByteBuf;
@@ -46,13 +45,13 @@ public final class HouseInfoWriter extends PacketWriteHelper {
 		writeC(buf, house.getHouseOwnerStates());
 		writeC(buf, house.getDoorState().getId());
 
-		AionServerPacket.writeFixedString(buf, ownerName, CHARNAME_MAX_LENGTH);
+		writeFixedString(buf, ownerName, CHARNAME_MAX_LENGTH);
 
 		writeD(buf, legionMember == null ? 0 : legionMember.getLegion().getLegionId());
 
 		writeC(buf, house.isShowOwnerName() ? 1 : 0);
 		// The client can display longer strings, but then decor won't show.
-		AionServerPacket.writeFixedString(buf, house.getSignNotice(), SIGN_NOTICE_MAX_LENGTH);
+		writeFixedString(buf, house.getSignNotice(), SIGN_NOTICE_MAX_LENGTH);
 
 		for (PartType partType : PartType.values()) {
 			for (int roomNo = 0; roomNo < partType.getRooms(); roomNo++) {

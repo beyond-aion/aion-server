@@ -13,8 +13,9 @@ public abstract class SharedServerPacket extends AionServerPacket {
 	private volatile byte[] data;
 
 	/**
-	 * Captures the packet on the sending thread before any receiver can queue it.
+	 * Writes the packet, unless it was written already, so later changes of the game state can't affect it.
 	 */
+	@Override
 	public final void prepare() {
 		if (data == null)
 			encode();

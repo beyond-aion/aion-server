@@ -593,7 +593,7 @@ public class SiegeService {
 	}
 
 	public void broadcastUpdate(SiegeLocation loc) {
-		Influence.getInstance().recalculateInfluence();
+		Influence.recalculate();
 		SM_SIEGE_LOCATION_INFO pkt1 = new SM_SIEGE_LOCATION_INFO(loc);
 		SM_INFLUENCE_RATIO pkt2 = new SM_INFLUENCE_RATIO();
 		World.getInstance().forEachPlayer(player -> {

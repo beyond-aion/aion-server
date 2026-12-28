@@ -14,6 +14,13 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
  */
 public class TransformModel {
 
+	/**
+	 * One complete form, even if another thread applies a new one.
+	 */
+	public record Snapshot(int modelId, TransformType type, int panelId, boolean cantUseSkills, boolean cantMove, boolean cantRecall, boolean cantJump,
+		boolean cantAttack, boolean cantUseItems, boolean cantFly) {
+	}
+
 	private Creature owner;
 
 	private int modelId;
@@ -65,6 +72,10 @@ public class TransformModel {
 		// the client does not close the wings on its own when a form forbids flight, so the form ends the flight for it
 		if (this.cantFly && owner instanceof Player player)
 			player.getFlyController().forceEndFlight();
+	}
+
+	public synchronized Snapshot snapshot() {
+		return new Snapshot(getModelId(), transformType, panelId, cantUseSkills, cantMove, cantRecall, cantJump, cantAttack, cantUseItems, cantFly);
 	}
 
 	public void updateVisually() {

@@ -40,10 +40,17 @@ public class NettyConnectionTest {
 
 		private final int bodySize;
 		private final boolean fail;
+		private Runnable onPrepare = () -> {
+		};
 
 		TestServerPacket(int bodySize, boolean fail) {
 			this.bodySize = bodySize;
 			this.fail = fail;
+		}
+
+		@Override
+		public void prepare() {
+			onPrepare.run();
 		}
 
 		@Override
@@ -525,6 +532,37 @@ public class NettyConnectionTest {
 		broadcast.send();
 		connection.sendPacket(new TestServerPacket(3, false));
 		assertEquals(List.of(1, 2, 3), sentPackets().stream().map(p -> p.length).toList());
+	}
+
+	@Test
+	public void preparesPacketsBeforeQueueingThem() {
+		List<Integer> packetsSentBefore = new ArrayList<>();
+		TestServerPacket packet = new TestServerPacket(1, false);
+		packet.onPrepare = () -> packetsSentBefore.add(sentPackets().size());
+		connection.sendPacket(packet);
+		assertEquals(List.of(0), packetsSentBefore);
+		assertEquals(1, sentPackets().size());
+		PacketBroadcast<TestServerPacket> broadcast = new PacketBroadcast<>(packet);
+		broadcast.send();
+		assertEquals(1, packetsSentBefore.size()); // there is no receiver yet
+		broadcast.add(connection);
+		broadcast.send();
+		assertEquals(List.of(0, 0), packetsSentBefore.subList(0, 2));
+		assertEquals(1, sentPackets().size());
+	}
+
+	@Test
+	public void dropsPacketsThatCannotBePrepared() {
+		TestServerPacket packet = new TestServerPacket(1, false);
+		packet.onPrepare = () -> {
+			throw new IllegalStateException("test");
+		};
+		connection.sendPacket(packet);
+		PacketBroadcast<TestServerPacket> broadcast = new PacketBroadcast<>(packet);
+		broadcast.add(connection);
+		broadcast.send();
+		connection.sendPacket(new TestServerPacket(2, false));
+		assertEquals(List.of(2), sentPackets().stream().map(p -> p.length).toList());
 	}
 
 	@Test

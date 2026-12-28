@@ -2,9 +2,6 @@ package com.aionemu.gameserver.utils;
 
 import java.util.function.Predicate;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.aionemu.commons.network.netty.PacketBroadcast;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.model.ChatType;
@@ -15,7 +12,6 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.legion.Legion;
 import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
-import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.world.World;
@@ -29,8 +25,6 @@ import com.aionemu.gameserver.world.zone.ZoneInstance;
  * @author Luno, Neon
  */
 public class PacketSendUtility {
-
-	private static final Logger log = LoggerFactory.getLogger(PacketSendUtility.class);
 
 	public static void sendMessage(Player player, String msg) {
 		sendPacket(player, new SM_MESSAGE(0, null, msg, ChatType.GOLDEN_YELLOW));
@@ -81,7 +75,7 @@ public class PacketSendUtility {
 	 */
 	public static void sendPacket(Player player, AionServerPacket packet) {
 		AionConnection connection = player.getClientConnection();
-		if (connection != null && prepare(packet))
+		if (connection != null)
 			connection.sendPacket(packet);
 	}
 
@@ -140,7 +134,7 @@ public class PacketSendUtility {
 			if (filter == null || filter.test(player))
 				addReceiver(broadcast, player);
 		});
-		send(broadcast, packet);
+		broadcast.send();
 	}
 
 	private static PacketBroadcast<AionServerPacket> createBroadcast(VisibleObject object, AionServerPacket packet, boolean toSelf) {
@@ -154,23 +148,6 @@ public class PacketSendUtility {
 		AionConnection connection = player.getClientConnection();
 		if (connection != null)
 			broadcast.add(connection);
-	}
-
-	private static void send(PacketBroadcast<AionServerPacket> broadcast, AionServerPacket packet) {
-		if (!broadcast.isEmpty() && prepare(packet))
-			broadcast.send();
-	}
-
-	private static boolean prepare(AionServerPacket packet) {
-		if (packet instanceof SharedServerPacket sharedPacket) {
-			try {
-				sharedPacket.prepare();
-			} catch (Exception e) {
-				log.error("Could not write {}", packet, e);
-				return false;
-			}
-		}
-		return true;
 	}
 
 	/**
@@ -229,7 +206,7 @@ public class PacketSendUtility {
 	public static void broadcastToSightedPlayers(VisibleObject object, AionServerPacket packet, boolean toSelf) {
 		PacketBroadcast<AionServerPacket> broadcast = createBroadcast(object, packet, toSelf);
 		object.getKnownList().forEachSightedPlayer(player -> addReceiver(broadcast, player));
-		send(broadcast, packet);
+		broadcast.send();
 	}
 
 	/**

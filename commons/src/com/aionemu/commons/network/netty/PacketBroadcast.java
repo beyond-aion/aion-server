@@ -42,6 +42,8 @@ public class PacketBroadcast<P extends BaseServerPacket<?>> {
 	 * Sends the packet to all added connections, unless they are being closed.
 	 */
 	public void send() {
+		if (isEmpty() || !NettyConnection.prepare(packet))
+			return;
 		for (Receivers<P> receivers : receiversByEventLoop) {
 			if (receivers.eventLoop.inEventLoop()) {
 				receivers.run();
