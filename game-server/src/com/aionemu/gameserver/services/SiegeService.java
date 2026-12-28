@@ -24,6 +24,7 @@ import com.aionemu.gameserver.model.templates.siegelocation.DoorRepairStone;
 import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.services.cron.CronExpressions;
 import com.aionemu.gameserver.services.cron.CronService;
@@ -165,14 +166,17 @@ public class SiegeService {
 		CronService.getInstance().schedule(() -> {
 			updateNextStateUpdateTime();
 			updateFortressNextState();
+
+			List<SharedServerPacket> packets = new ArrayList<>(2 * fortresses.size() + 1);
+			for (FortressLocation fortress : fortresses.values())
+				packets.add(new SM_FORTRESS_INFO(fortress.getLocationId(), false));
+			packets.add(new SM_FORTRESS_STATUS());
+			for (FortressLocation fortress : fortresses.values())
+				packets.add(new SM_FORTRESS_INFO(fortress.getLocationId(), true));
+
 			World.getInstance().forEachPlayer(player -> {
-				for (FortressLocation fortress : getFortresses().values())
-					PacketSendUtility.sendPacket(player, new SM_FORTRESS_INFO(fortress.getLocationId(), false));
-
-				PacketSendUtility.sendPacket(player, new SM_FORTRESS_STATUS());
-
-				for (FortressLocation fortress : getFortresses().values())
-					PacketSendUtility.sendPacket(player, new SM_FORTRESS_INFO(fortress.getLocationId(), true));
+				for (SharedServerPacket packet : packets)
+					PacketSendUtility.sendPacket(player, packet);
 			});
 		}, SIEGE_LOCATION_STATUS_BROADCAST_SCHEDULE);
 		log.debug("Broadcasting Siege Location status based on expression: {}", SIEGE_LOCATION_STATUS_BROADCAST_SCHEDULE);
