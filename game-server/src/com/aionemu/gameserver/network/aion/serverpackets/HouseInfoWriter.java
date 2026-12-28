@@ -64,10 +64,10 @@ public final class HouseInfoWriter extends PacketWriteHelper {
 		writeD(buf, 0);
 		writeC(buf, 0); // show legion flags near house door: 0 = none, 1 = left, 2 = right (1+2 = both)
 		// Emblem and color
-		if (legionMember == null || legionMember.getLegion().getLegionEmblem() == null) {
+		LegionEmblem emblem = legionMember == null ? null : legionMember.getLegion().getLegionEmblem();
+		if (emblem == null) {
 			buf.writeZero(6);
 		} else {
-			LegionEmblem emblem = legionMember.getLegion().getLegionEmblem();
 			writeC(buf, emblem.getEmblemId());
 			writeC(buf, emblem.getEmblemType().getValue());
 			writeC(buf, emblem.getColor_a());

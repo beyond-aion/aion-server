@@ -26,7 +26,7 @@ public class SM_HOUSE_SCRIPTS extends SharedServerPacket {
 
 	public SM_HOUSE_SCRIPTS(int houseAddress, List<PlayerScript> scripts) {
 		this.houseAddress = houseAddress;
-		this.scripts = scripts;
+		this.scripts = List.copyOf(scripts);
 	}
 
 	@Override

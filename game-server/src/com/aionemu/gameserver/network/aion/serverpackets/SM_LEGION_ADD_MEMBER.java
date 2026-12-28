@@ -2,6 +2,7 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.configs.network.NetworkConfig;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.team.legion.LegionRank;
 import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
@@ -9,13 +10,23 @@ import com.aionemu.gameserver.network.aion.SharedServerPacket;
  */
 public class SM_LEGION_ADD_MEMBER extends SharedServerPacket {
 
-	private Player player;
-	private boolean isMember;
-	private int msgId;
-	private String text;
+	private final int playerId;
+	private final String name;
+	private final int rankId;
+	private final int classId;
+	private final int level;
+	private final int mapId;
+	private final boolean isMember;
+	private final int msgId;
+	private final String text;
 
-	public SM_LEGION_ADD_MEMBER(Player player, boolean isMember, int msgId, String text) {
-		this.player = player;
+	public SM_LEGION_ADD_MEMBER(Player player, LegionRank rank, boolean isMember, int msgId, String text) {
+		playerId = player.getObjectId();
+		name = player.getName();
+		rankId = rank.getRankId();
+		classId = player.getCommonData().getPlayerClass().getClassId();
+		level = player.getLevel();
+		mapId = player.getPosition().getMapId();
 		this.isMember = isMember;
 		this.msgId = msgId;
 		this.text = text;
@@ -23,13 +34,13 @@ public class SM_LEGION_ADD_MEMBER extends SharedServerPacket {
 
 	@Override
 	protected void writeImpl() {
-		writeD(player.getObjectId());
-		writeS(player.getName());
-		writeC(player.getLegionMember().getRank().getRankId());
+		writeD(playerId);
+		writeS(name);
+		writeC(rankId);
 		writeC(isMember ? 0x01 : 0x00);// is New Member?
-		writeC(player.getCommonData().getPlayerClass().getClassId());
-		writeC(player.getLevel());
-		writeD(player.getPosition().getMapId());
+		writeC(classId);
+		writeC(level);
+		writeD(mapId);
 		writeD(NetworkConfig.GAMESERVER_ID); // TODO: add to account model?
 		writeD(msgId);
 		writeS(text);

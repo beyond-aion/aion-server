@@ -10,8 +10,10 @@ import com.aionemu.gameserver.services.GameTimeService;
  */
 public class SM_GAME_TIME extends SharedServerPacket {
 
+	private final int minutes = GameTimeService.getInstance().getGameTime().getTime();
+
 	@Override
 	protected void writeImpl() {
-		writeD(GameTimeService.getInstance().getGameTime().getTime()); // Minutes since 1/1/00 00:00:00
+		writeD(minutes);
 	}
 }

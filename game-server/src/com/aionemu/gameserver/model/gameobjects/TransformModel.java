@@ -46,29 +46,19 @@ public class TransformModel {
 	 * Function that activates transform
 	 */
 	public void apply(int modelId, TransformType type, int panelId, boolean cantUseSkills, boolean cantMove, boolean cantRecall, boolean cantJump, boolean cantAttack, boolean cantUseItems, boolean cantFly) {
-		int originalModelId = owner.getObjectTemplate().getTemplateId();
-		if (modelId == 0 || modelId == originalModelId) { // reset
-			this.modelId = originalModelId;
-			this.transformType = originalType;
-			this.panelId = 0;
-			this.cantUseSkills = false;
-			this.cantMove = false;
-			this.cantRecall = false;
-			this.cantJump = false;
-			this.cantAttack = false;
-			this.cantUseItems = false;
-			this.cantFly = false;
-		} else { // set new
-			this.modelId = modelId;
-			this.transformType = type;
-			this.panelId = panelId;
-			this.cantUseSkills = cantUseSkills;
-			this.cantMove = cantMove;
-			this.cantRecall = cantRecall;
-			this.cantJump = cantJump;
-			this.cantAttack = cantAttack;
-			this.cantUseItems = cantUseItems;
-			this.cantFly = cantFly;
+		synchronized (this) {
+			int originalModelId = owner.getObjectTemplate().getTemplateId();
+			boolean reset = modelId == 0 || modelId == originalModelId;
+			this.modelId = reset ? originalModelId : modelId;
+			this.transformType = reset ? originalType : type;
+			this.panelId = reset ? 0 : panelId;
+			this.cantUseSkills = !reset && cantUseSkills;
+			this.cantMove = !reset && cantMove;
+			this.cantRecall = !reset && cantRecall;
+			this.cantJump = !reset && cantJump;
+			this.cantAttack = !reset && cantAttack;
+			this.cantUseItems = !reset && cantUseItems;
+			this.cantFly = !reset && cantFly;
 		}
 
 		this.updateVisually();
@@ -118,7 +108,7 @@ public class TransformModel {
 	 * @param eventModelId
 	 *          the eventModelId to set
 	 */
-	public void setEventModelId(int eventModelId) {
+	public synchronized void setEventModelId(int eventModelId) {
 		this.eventModelId = eventModelId;
 	}
 

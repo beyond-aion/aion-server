@@ -10,18 +10,24 @@ import com.aionemu.gameserver.network.aion.SharedServerPacket;
  */
 public class SM_POSITION extends SharedServerPacket {
 
-	private final VisibleObject object;
+	private final int objectId;
+	private final float x, y, z;
+	private final byte heading;
 
 	public SM_POSITION(VisibleObject object) {
-		this.object = object;
+		objectId = object.getObjectId();
+		x = object.getX();
+		y = object.getY();
+		z = object.getZ();
+		heading = object.getHeading();
 	}
 
 	@Override
 	protected void writeImpl() {
-		writeD(object.getObjectId());
-		writeF(object.getX());
-		writeF(object.getY());
-		writeF(object.getZ());
-		writeC(object.getHeading());
+		writeD(objectId);
+		writeF(x);
+		writeF(y);
+		writeF(z);
+		writeC(heading);
 	}
 }

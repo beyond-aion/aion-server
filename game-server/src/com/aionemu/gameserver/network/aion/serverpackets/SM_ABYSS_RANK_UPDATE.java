@@ -9,31 +9,26 @@ import com.aionemu.gameserver.network.aion.SharedServerPacket;
 // TODO Rename
 public class SM_ABYSS_RANK_UPDATE extends SharedServerPacket {
 
-	private final Player player;
+	private final int playerId;
 	private final int action;
+	private final int value;
 
 	public SM_ABYSS_RANK_UPDATE(int action, Player player) {
 		this.action = action;
-		this.player = player;
+		playerId = player.getObjectId();
+		value = switch (action) {
+			case 0 -> player.getAbyssRank().getRank().getId();
+			case 1 -> player.getCurrentTeamId();
+			case 2 -> player.isMentor() ? 1 : 0;
+			default -> 0;
+		};
 	}
 
 	@Override
 	protected void writeImpl() {
 		writeC(action);
-		writeD(player.getObjectId());
-		switch (action) {
-			case 0: // Abyss rank change
-				writeD(player.getAbyssRank().getRank().getId());
-				break;
-			case 1: // Team objectId
-				writeD(player.getCurrentTeamId());
-				break;
-			case 2: // Mentor status change
-				if (player.isMentor())
-					writeD(1);
-				else
-					writeD(0);
-		}
+		writeD(playerId);
+		if (action >= 0 && action <= 2)
+			writeD(value);
 	}
-
 }

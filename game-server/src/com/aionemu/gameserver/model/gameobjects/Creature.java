@@ -51,7 +51,7 @@ public abstract class Creature extends VisibleObject {
 	private Skill castingSkill;
 	private Map<Integer, Long> skillCoolDowns;
 	private ObserveController observeController;
-	private TransformModel transformModel;
+	private volatile TransformModel transformModel;
 	private final AggroList aggroList;
 	private final byte[] zoneTypes = new byte[ZoneType.values().length];
 	private int skillNumber;
@@ -297,9 +297,15 @@ public abstract class Creature extends VisibleObject {
 	}
 
 	public TransformModel getTransformModel() {
-		if (transformModel == null)
-			transformModel = new TransformModel(this);
-		return transformModel;
+		TransformModel model = transformModel;
+		if (model == null) {
+			synchronized (this) {
+				if (transformModel == null)
+					transformModel = new TransformModel(this);
+				model = transformModel;
+			}
+		}
+		return model;
 	}
 
 	public void endTransformation() {

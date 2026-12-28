@@ -33,7 +33,7 @@ public class Influence {
 		return instance;
 	}
 
-	public void recalculateInfluence() {
+	public synchronized void recalculateInfluence() {
 		influencesByWorld = calculateFortressWorldInfluences();
 		globalInfluences = calculateGlobalInfluences(influencesByWorld);
 		elyosInfluenceRate = getInfluence(SiegeRace.ELYOS) / 100f;

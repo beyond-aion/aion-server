@@ -16,14 +16,14 @@ public class SM_GROUP_DATA_EXCHANGE extends SharedServerPacket {
 	public SM_GROUP_DATA_EXCHANGE(byte teamTag, byte[] payload) {
 		this.broadcastType = ClientBroadcastType.TEAM;
 		this.teamTag = teamTag;
-		this.payload = payload;
+		this.payload = payload.clone();
 	}
 
 	// All house broadcasts use HOUSE on the receiving client.
 	public SM_GROUP_DATA_EXCHANGE(byte[] payload) {
 		this.broadcastType = ClientBroadcastType.HOUSE;
 		this.teamTag = 0;
-		this.payload = payload;
+		this.payload = payload.clone();
 	}
 
 	@Override
