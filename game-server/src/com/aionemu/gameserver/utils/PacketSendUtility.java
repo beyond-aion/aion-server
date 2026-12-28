@@ -80,8 +80,9 @@ public class PacketSendUtility {
 	 * Sends a packet to the given player
 	 */
 	public static void sendPacket(Player player, AionServerPacket packet) {
-		if (player.isOnline())
-			player.getClientConnection().sendPacket(packet);
+		AionConnection connection = player.getClientConnection();
+		if (connection != null && prepare(packet))
+			connection.sendPacket(packet);
 	}
 
 	/**
@@ -156,17 +157,20 @@ public class PacketSendUtility {
 	}
 
 	private static void send(PacketBroadcast<AionServerPacket> broadcast, AionServerPacket packet) {
-		if (broadcast.isEmpty())
-			return;
-		if (packet instanceof SharedServerPacket sharedPacket) { // write it before the I/O threads need it, or all of them would wait for one
+		if (!broadcast.isEmpty() && prepare(packet))
+			broadcast.send();
+	}
+
+	private static boolean prepare(AionServerPacket packet) {
+		if (packet instanceof SharedServerPacket sharedPacket) {
 			try {
-				sharedPacket.getData();
-			} catch (Exception e) { // must not affect what the packet informs about
+				sharedPacket.prepare();
+			} catch (Exception e) {
 				log.error("Could not write {}", packet, e);
-				return;
+				return false;
 			}
 		}
-		broadcast.send();
+		return true;
 	}
 
 	/**

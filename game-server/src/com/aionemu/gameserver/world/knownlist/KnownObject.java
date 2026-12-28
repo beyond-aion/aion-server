@@ -7,7 +7,7 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 public class KnownObject {
 
 	private final VisibleObject object;
-	private boolean visible;
+	private volatile boolean visible;
 	private volatile boolean removed;
 	private volatile KnownObject counterpart;
 

@@ -13,26 +13,29 @@ public abstract class SharedServerPacket extends AionServerPacket {
 	private volatile byte[] data;
 
 	/**
-	 * Writes the packet, unless it was written already. Without calling this, the first I/O thread that sends the packet does it.
+	 * Captures the packet on the sending thread before any receiver can queue it.
 	 */
-	public final byte[] getData() {
-		byte[] data = this.data;
-		if (data == null) {
-			synchronized (this) {
-				data = this.data;
-				if (data == null) {
-					ByteBuf buffer = Unpooled.buffer();
-					super.write(null, buffer);
-					this.data = data = ByteBufUtil.getBytes(buffer);
-				}
-			}
+	public final void prepare() {
+		if (data == null)
+			encode();
+	}
+
+	private synchronized void encode() {
+		if (data != null)
+			return;
+		ByteBuf buffer = Unpooled.buffer();
+		try {
+			super.write(null, buffer);
+			data = ByteBufUtil.getBytes(buffer);
+		} finally {
+			buffer.release();
 		}
-		return data;
 	}
 
 	@Override
 	public final void write(AionConnection con, ByteBuf buffer) {
-		buffer.writeBytes(getData());
+		prepare();
+		buffer.writeBytes(data);
 	}
 
 	@Override
