@@ -821,20 +821,20 @@ public class Skill {
 		if (itemTemplate != null && !itemTemplate.isCombatActivated()) {
 			PacketSendUtility.broadcastPacketAndReceive(effector,
 				new SM_ITEM_USAGE_ANIMATION(effector.getObjectId(), firstTarget.getObjectId(), itemObjectId, itemTemplate.getTemplateId(), 0, USE_SUCCESS));
-		} else {
-			AIEventType et = skillTemplate.getSubType() == SkillSubType.ATTACK ? AIEventType.CREATURE_NEEDS_HELP : null;
-			switch (targetType) {
-				case 0: // PlayerObjectId as Target
-				case 3: // Target not in sight?
-					PacketSendUtility.broadcastPacketAndReceive(effector, new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus), et);
-					sentCastSpellPacket = true;
-					break;
-				case 1: // XYZ as Target
-					PacketSendUtility.broadcastPacketAndReceive(effector,
-						new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus, targetType), et);
-					sentCastSpellPacket = true;
-					break;
+		} else if (targetType == 0 || targetType == 1 || targetType == 3) {
+			for (Effect effect : effects) {
+				if (effect.getEffected() instanceof Player player) {
+					AttackStatus status = effect.getEffectResult() == EffectResult.RESIST ? AttackStatus.RESIST : effect.getAttackStatus();
+					if (status.isCounterSkill())
+						player.setLastCounterSkill(status);
+				}
 			}
+			AIEventType et = skillTemplate.getSubType() == SkillSubType.ATTACK ? AIEventType.CREATURE_NEEDS_HELP : null;
+			// Both object target types use 0 in the result. Only ground targets carry coordinates.
+			int resultTargetType = targetType == 1 ? 1 : 0;
+			PacketSendUtility.broadcastPacketAndReceive(effector,
+				new SM_CASTSPELL_RESULT(this, effects, hitTime, chainSuccess, dashStatus, resultTargetType), et);
+			sentCastSpellPacket = true;
 		}
 		if (skillMethod == SkillMethod.ITEM && effector instanceof Player player)
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_USE_ITEM(getItemTemplate().getL10n()));

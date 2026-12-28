@@ -86,11 +86,6 @@ public class SM_ATTACK extends SharedServerPacket {
 				}
 				break;
 		}
-		// setting counter skill from packet to have the best synchronization of time with client
-		if (target instanceof Player) {
-			if (attackList.get(0).getAttackStatus().isCounterSkill())
-				((Player) target).setLastCounterSkill(attackList.get(0).getAttackStatus());
-		}
 
 		writeH(0);
 		if (criticalProcEffect != null) {

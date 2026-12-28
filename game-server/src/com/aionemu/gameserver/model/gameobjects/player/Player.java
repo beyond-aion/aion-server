@@ -152,7 +152,7 @@ public class Player extends Creature {
 	private long hitTimeBoostExpireTimeMillis;
 	private float hitTimeBoostCastSpeed;
 	private ChainSkills chainSkills;
-	private final Map<AttackStatus, Long> lastCounterSkill = new HashMap<>();
+	private final Map<AttackStatus, Long> lastCounterSkill = new ConcurrentHashMap<>();
 
 	private long prisonEndTimeMillis = 0;
 	private long gatherRestrictionMillis;
@@ -1171,10 +1171,7 @@ public class Player extends Creature {
 	}
 
 	public long getLastCounterSkill(AttackStatus status) {
-		if (lastCounterSkill.get(status) == null)
-			return 0;
-
-		return lastCounterSkill.get(status);
+		return lastCounterSkill.getOrDefault(status, 0L);
 	}
 
 	/**
