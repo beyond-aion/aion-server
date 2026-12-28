@@ -2,6 +2,7 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.TransformModel;
+import com.aionemu.gameserver.model.templates.BoundRadius;
 import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
@@ -9,20 +10,25 @@ import com.aionemu.gameserver.network.aion.SharedServerPacket;
  */
 public class SM_TRANSFORM extends SharedServerPacket {
 
-	private final Creature creature;
+	private final int objectId;
+	private final int state;
+	private final BoundRadius boundRadius;
+	private final TransformModel.Snapshot form;
 
 	public SM_TRANSFORM(Creature creature) {
-		this.creature = creature;
+		objectId = creature.getObjectId();
+		state = creature.getState();
+		boundRadius = creature.getObjectTemplate().getBoundRadius();
+		form = creature.getTransformModel().snapshot();
 	}
 
 	@Override
 	protected void writeImpl() {
-		writeD(creature.getObjectId());
-		TransformModel.Snapshot form = creature.getTransformModel().snapshot();
+		writeD(objectId);
 		writeD(form.modelId());
-		writeH(creature.getState());
-		writeF(creature.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-		writeF(creature.getObjectTemplate().getBoundRadius().getUpper());
+		writeH(state);
+		writeF(boundRadius.getMaxOfFrontAndSide());
+		writeF(boundRadius.getUpper());
 		writeC(form.cantUseSkills() ? 1 : 0);
 		writeD(form.type().getId());
 		writeC(form.cantFly() ? 1 : 0);

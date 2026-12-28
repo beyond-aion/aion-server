@@ -8,19 +8,20 @@ import com.aionemu.gameserver.network.aion.SharedServerPacket;
  */
 public class SM_LOOKATOBJECT extends SharedServerPacket {
 
-	private VisibleObject visibleObject;
-	private int targetObjectId;
-	private int heading;
+	private final int objectId;
+	private final int targetObjectId;
+	private final int heading;
 
 	public SM_LOOKATOBJECT(VisibleObject visibleObject) {
-		this.visibleObject = visibleObject;
-		this.targetObjectId = visibleObject.getTarget() == null ? 0 : visibleObject.getTarget().getObjectId();
-		this.heading = visibleObject.getHeading();
+		objectId = visibleObject.getObjectId();
+		VisibleObject target = visibleObject.getTarget();
+		targetObjectId = target == null ? 0 : target.getObjectId();
+		heading = visibleObject.getHeading();
 	}
 
 	@Override
 	protected void writeImpl() {
-		writeD(visibleObject.getObjectId());
+		writeD(objectId);
 		writeD(targetObjectId);
 		writeC(heading);
 	}

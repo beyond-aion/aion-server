@@ -8,18 +8,18 @@ import com.aionemu.gameserver.network.aion.SharedServerPacket;
  */
 public class SM_MANTRA_EFFECT extends SharedServerPacket {
 
-	private Creature effector;
-	private int subEffectId;
+	private final int effectorId;
+	private final int subEffectId;
 
 	public SM_MANTRA_EFFECT(Creature effector, int subEffectId) {
-		this.effector = effector;
+		effectorId = effector.getObjectId();
 		this.subEffectId = subEffectId;
 	}
 
 	@Override
 	protected void writeImpl() {
 		writeD(0x00);// unk
-		writeD(effector.getObjectId());
+		writeD(effectorId);
 		writeH(subEffectId);
 	}
 }
