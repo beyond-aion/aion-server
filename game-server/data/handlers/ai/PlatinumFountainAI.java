@@ -21,9 +21,9 @@ public class PlatinumFountainAI extends ActionItemNpcAI {
 	protected void handleDialogStart(Player player) {
 		if (player.getInventory().getItemCountByItemId(186000030) > 0) {
 			super.handleDialogStart(player);
-			PacketSendUtility.sendMessage(player, "Du forderst dein Gl�ck heraus und wirfst eine Goldmedaille in den Brunnen!");
+			PacketSendUtility.sendMessage(player, "Test your luck and toss a gold coin into the well!");
 		} else
-			PacketSendUtility.sendMessage(player, "Du hast leider keine Goldmedaillen bei dir, die du in den Brunnen werfen k�nntest.");
+			PacketSendUtility.sendMessage(player, "You do not have any Gold Medals to toss into the Fountain.");
 	}
 
 	@Override
@@ -33,10 +33,10 @@ public class PlatinumFountainAI extends ActionItemNpcAI {
 
 		if (Rnd.chance() < 10) {
 			ItemService.addItem(player, 186000096, 1);
-			PacketSendUtility.sendMessage(player, "Du hattest Gl�ck! Eine Medaille aus reinem Platin springt dir entgegen!");
+			PacketSendUtility.sendMessage(player, "Lucky you! A pure Platinum Medal has popped out of the fountain just for you!");
 		} else {
 			ItemService.addItem(player, 182005205, 1);
-			PacketSendUtility.sendMessage(player, "Du findest leider nur eine alte, verrostete Medaille. Vielleicht hast du beim n�chsten Mal mehr Gl�ck!");
+			PacketSendUtility.sendMessage(player, "Unfortunately, you only found an old, rusty medal. Better luck next time!");
 		}
 	}
 }
