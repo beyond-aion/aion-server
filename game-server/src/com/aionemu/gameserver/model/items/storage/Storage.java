@@ -18,9 +18,11 @@ import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Letter;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemId;
+import com.aionemu.gameserver.model.stats.listeners.ItemEquipmentListener;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
 import com.aionemu.gameserver.questEngine.QuestEngine;
 import com.aionemu.gameserver.questEngine.model.QuestStatus;
+import com.aionemu.gameserver.services.QuestService;
 import com.aionemu.gameserver.services.item.ItemFactory;
 import com.aionemu.gameserver.services.item.ItemPacketService;
 import com.aionemu.gameserver.services.item.ItemPacketService.ItemAddType;
@@ -232,8 +234,11 @@ public abstract class Storage implements IStorage {
 	private void onAdded(Item item, ItemAddType addType, Player actor) {
 		if (actor != null) {
 			ItemPacketService.sendStorageUpdatePacket(actor, storageType, item, addType);
-			if (storageType == StorageType.CUBE)
+			if (storageType == StorageType.CUBE) {
 				QuestEngine.getInstance().onItemGet(actor, item.getItemId());
+				ItemEquipmentListener.refreshInventoryBonus(actor, item);
+				QuestService.onAcquireConditionItemChanged(actor, item);
+			}
 		}
 	}
 
@@ -253,6 +258,8 @@ public abstract class Storage implements IStorage {
 			setPersistentState(PersistentState.UPDATE_REQUIRED);
 		}
 		ItemPacketService.sendItemUpdatePacket(actor, storageType, item, ItemUpdateType.EQUIP_UNEQUIP);
+		if (storageType == StorageType.CUBE)
+			ItemEquipmentListener.refreshInventoryBonus(actor, item);
 		return item;
 	}
 
@@ -301,6 +308,8 @@ public abstract class Storage implements IStorage {
 			log.info("Deleted {} {} from {} (count: {}) (deletion type: {})", item.getItemId(), name, actor, item.getItemCount(), deleteType);
 		}
 		QuestEngine.getInstance().onItemRemoved(actor, item.getItemId());
+		if (storageType == StorageType.CUBE && actor != null)
+			ItemEquipmentListener.onRemovedFromInventory(actor, item);
 	}
 
 	private void onMovedOut(Item item, Player actor, ItemDeleteType deleteType) {
@@ -311,6 +320,8 @@ public abstract class Storage implements IStorage {
 				deleteType);
 		}
 		QuestEngine.getInstance().onItemRemoved(actor, item.getItemId());
+		if (storageType == StorageType.CUBE && actor != null)
+			ItemEquipmentListener.onRemovedFromInventory(actor, item);
 	}
 
 	public record ShopSale(Item item, long count, long reward) {}

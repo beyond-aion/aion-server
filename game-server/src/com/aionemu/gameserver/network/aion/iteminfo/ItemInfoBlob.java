@@ -73,7 +73,7 @@ public class ItemInfoBlob extends PacketWriteHelper {
 			} else if (itemTemplate.getItemGroup() == ItemGroup.PLUME) {
 				blob.addBlobEntry(ItemBlobType.PLUME_INFO);
 			} else if (itemTemplate.isArmor()) {
-				if (itemTemplate.getItemGroup().getArmorType() == ArmorType.ACCESSORY)
+				if (itemTemplate.getItemGroup().getArmorCategory() == ArmorType.ACCESSORY)
 					blob.addBlobEntry(ItemBlobType.SLOTS_ACCESSORY); // power shards, helmets, earrings, rings, belts
 				else
 					blob.addBlobEntry(ItemBlobType.SLOTS_ARMOR);
@@ -96,7 +96,7 @@ public class ItemInfoBlob extends PacketWriteHelper {
 			List<StatFunction> allModifiers = itemTemplate.getModifiers();
 			if (allModifiers != null) {
 				for (IStatFunction modifier : allModifiers) {
-					if (modifier.isBonus() && !modifier.hasConditions()) {
+					if (modifier.isBonus() && !modifier.isHidden() && !modifier.hasConditions()) {
 						blob.addBonusBlobEntry(modifier);
 					}
 				}

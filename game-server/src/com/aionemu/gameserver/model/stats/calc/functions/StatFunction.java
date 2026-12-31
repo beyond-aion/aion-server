@@ -22,6 +22,8 @@ public class StatFunction implements IStatFunction {
 	@XmlAttribute
 	private boolean bonus;
 	@XmlAttribute
+	private boolean hidden;
+	@XmlAttribute
 	protected int value;
 	@XmlElement(name = "conditions")
 	private Conditions conditions;
@@ -48,6 +50,22 @@ public class StatFunction implements IStatFunction {
 	@Override
 	public final boolean isBonus() {
 		return bonus;
+	}
+
+	@Override
+	public final boolean isHidden() {
+		return hidden;
+	}
+
+	/**
+	 * @return true for hidden PvP attack and defence ratios, which have no effect on the fused part of a combined weapon
+	 */
+	public final boolean isHiddenPvpRatio() {
+		return hidden && switch (getName()) {
+			case PVP_ATTACK_RATIO, PVP_ATTACK_RATIO_PHYSICAL, PVP_ATTACK_RATIO_MAGICAL, PVP_DEFEND_RATIO, PVP_DEFEND_RATIO_PHYSICAL,
+				PVP_DEFEND_RATIO_MAGICAL -> true;
+			default -> false;
+		};
 	}
 
 	/**

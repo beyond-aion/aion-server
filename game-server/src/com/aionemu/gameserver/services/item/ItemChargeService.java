@@ -90,6 +90,12 @@ public class ItemChargeService {
 		if (improvement == null)
 			return false;
 
+		if (!item.isIdentified()) {
+			PacketSendUtility.sendPacket(player, improvement.getChargeWay() == 1 ? SM_SYSTEM_MESSAGE.STR_MSG_ITEM_CHARGE_NEED_IDENTIFY()
+				: SM_SYSTEM_MESSAGE.STR_MSG_ITEM_CHARGE2_NEED_IDENTIFY());
+			return false;
+		}
+
 		int level = ignoreRankRequirement ? maxLevel : calculateMaxChargeLevelBasedOnRank(player, item, maxLevel);
 		if (level <= 0)
 			return false;

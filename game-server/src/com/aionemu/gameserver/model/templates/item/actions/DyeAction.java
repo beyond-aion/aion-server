@@ -26,13 +26,17 @@ public class DyeAction extends AbstractItemAction {
 	@XmlAttribute(name = "color")
 	protected String color;
 	@XmlAttribute
-	private Integer minutes;
+	private int minutes;
 
 	@Override
 	public boolean canAct(Player player, Item parentItem, Item targetItem, Object... params) {
 		HouseObject<?> targetHouseObject = (HouseObject<?>) params[0];
 		if (targetHouseObject == null && targetItem == null) { // nothing to dye
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_ITEM_COLOR_ERROR());
+			return false;
+		}
+		if (targetItem != null && !targetItem.isIdentified()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_MSG_ITEM_COLOR_CHANGE_NEED_IDENTIFY());
 			return false;
 		}
 		if (targetHouseObject != null) {
@@ -63,7 +67,7 @@ public class DyeAction extends AbstractItemAction {
 		if (!player.getInventory().decreaseByObjectId(parentItem.getObjectId(), 1))
 			return;
 		targetItem.setItemColor(getColor());
-		if (minutes != null)
+		if (minutes > 0)
 			targetItem.setColorExpireTime((int) (System.currentTimeMillis() / 1000 + minutes * 60));
 		else
 			targetItem.setColorExpireTime(0);
@@ -94,7 +98,7 @@ public class DyeAction extends AbstractItemAction {
 		if (!player.getInventory().decreaseByObjectId(dyeItem.getObjectId(), 1))
 			return;
 		houseObject.setColor(getColor());
-		houseObject.setColorExpireEnd(minutes == null ? 0 : (int) (System.currentTimeMillis() / 1000 + minutes * 60));
+		houseObject.setColorExpireEnd(minutes > 0 ? (int) (System.currentTimeMillis() / 1000 + minutes * 60) : 0);
 		float x = houseObject.getX();
 		float y = houseObject.getY();
 		float z = houseObject.getZ();

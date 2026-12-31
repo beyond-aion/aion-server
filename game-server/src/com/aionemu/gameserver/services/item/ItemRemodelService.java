@@ -38,6 +38,11 @@ public class ItemRemodelService {
 			return;
 		}
 
+		if (!keepItem.isIdentified()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_CHANGE_ITEM_SKIN_NEED_IDENTIFY(keepItem.getL10n()));
+			return;
+		}
+
 		if (keepItem.getItemTemplate().getUseLimits() != null && extractItem.getItemTemplate().getUseLimits() != null) {
 			Gender keepItemGender = keepItem.getItemTemplate().getUseLimits().getGenderPermitted();
 			Gender extractItemGender = extractItem.getItemTemplate().getUseLimits().getGenderPermitted();
@@ -117,6 +122,8 @@ public class ItemRemodelService {
 
 		// REMODEL ITEM
 		keepItem.setItemSkinTemplate(skin);
+		// TODO: the remodeled appearance never expires. The skin's minutes (cash_available_minute) are not
+		// applied because Item has no persisted skin expiry; add one and clear the skin when it runs out.
 
 		// Transfer Dye
 		keepItem.setItemColor(extractItem.getItemColor());

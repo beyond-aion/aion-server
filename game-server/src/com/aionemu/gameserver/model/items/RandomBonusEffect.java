@@ -25,6 +25,10 @@ public class RandomBonusEffect implements StatOwner {
 		return statBonusId;
 	}
 
+	public List<StatFunction> getStats() {
+		return stats;
+	}
+
 	public void applyEffect(Player player) {
 		player.getGameStats().addEffect(this, stats);
 	}

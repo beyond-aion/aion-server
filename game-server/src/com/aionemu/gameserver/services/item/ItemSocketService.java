@@ -114,6 +114,11 @@ public class ItemSocketService {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REMOVE_ITEM_OPTION_NO_OPTION_TO_REMOVE(item.getL10n()));
 			return;
 		}
+		// stones cannot be socketed into a restricted item, but old ones may still be removed from it, except from the fused part of a weapon
+		if (isFusionSocket && item.hasFusionedItem() && item.getFusionedItemTemplate().isCannotMatterOption()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REMOVE_ITEM_OPTION_IT_CAN_NOT_BE_GIVEN_OPTION(item.getL10n()));
+			return;
+		}
 
 		Set<ManaStone> itemStones = isFusionSocket ? item.getFusionStones() : item.getItemStones();
 		ManaStone manaStoneToRemove = itemStones.stream().filter(ms -> ms.getSlot() == slotNum).findFirst().orElse(null);
@@ -155,6 +160,11 @@ public class ItemSocketService {
 	public static void socketGodstone(Player player, Item weapon, int stoneId) {
 		if (weapon == null) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_PROC_NO_TARGET_ITEM());
+			return;
+		}
+
+		if (!weapon.isIdentified()) {
+			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_GIVE_ITEM_PROC_ENCHANTED_NEED_IDENTIFY(weapon.getL10n()));
 			return;
 		}
 
