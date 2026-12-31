@@ -357,11 +357,6 @@ public class GeoMap extends Node {
 		return collideWith(r, results) != 0;
 	}
 
-	public boolean canSee(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, IgnoreProperties ignoreProperties) {
-		return PositionUtil.isInRange(x, y, z, targetX, targetY, targetZ, 80)
-			&& !hasCollision(x, y, z, targetX, targetY, targetZ, instanceId, CollisionIntention.CANT_SEE_COLLISIONS.getId(), ignoreProperties);
-	}
-
 	/**
 	 * Checks the view from top to top and from center to center, so low cover does not block it. The result is the same in both directions, otherwise
 	 * one side could attack the other without being attacked back.

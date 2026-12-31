@@ -160,12 +160,6 @@ public class GeoService implements GameEngine {
 			ignoreProperties);
 	}
 
-	public boolean canSeeDirect(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
-		float zOffset = getSeeCheckOffset(object);
-		return geoMaps.get(object.getWorldId()).canSee(object.getX(), object.getY(), object.getZ() + zOffset, targetX, targetY, targetZ + zOffset,
-			object.getInstanceId(), ignoreProperties);
-	}
-
 	public float getSeeCheckOffset(VisibleObject object) {
 		float height = object.getObjectTemplate().getBoundRadius().getUpper();
 		if (object instanceof Player p && p.isTransformed() && p.getTransformModel().cantMove()) {

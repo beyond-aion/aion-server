@@ -16,7 +16,6 @@ import com.aionemu.gameserver.configs.main.AIConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -485,7 +484,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		for (int i = 0; i < lastSteps.size() - 1; i++) {
 			Point3D step = lastSteps.get(i);
 			if (PositionUtil.isInRange(owner, step.getX(), step.getY(), step.getZ(), BACK_STEP_DISTANCE)
-				&& GeoService.getInstance().canSeeDirect(owner, step.getX(), step.getY(), step.getZ(), IgnoreProperties.ANY_RACE)) {
+				&& hasDirectPath(step.getX(), step.getY(), step.getZ())) {
 				if (owner.getAi().isLogging())
 					AILogger.moveinfo(owner, "prune " + (lastSteps.size() - i - 1) + " back step(s) to: X=" + step.getX() + " Y=" + step.getY() + " Z=" + step.getZ());
 				lastSteps.subList(i + 1, lastSteps.size()).clear();
@@ -497,7 +496,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 	public synchronized void returnToLastStepOrSpawn() {
 		SpawnTemplate spawn = owner.getSpawn();
-		if (lastSteps == null || lastSteps.isEmpty() || GeoService.getInstance().canSeeDirect(owner, spawn.getX(), spawn.getY(), spawn.getZ(), IgnoreProperties.ANY_RACE)) {
+		if (lastSteps == null || lastSteps.isEmpty() || hasDirectPath(spawn.getX(), spawn.getY(), spawn.getZ())) {
 			targetDestX = spawn.getX();
 			targetDestY = spawn.getY();
 			targetDestZ = spawn.getZ();
@@ -516,6 +515,12 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			lastSteps.removeLast();
 		}
 		moveToPoint(targetDestX, targetDestY, targetDestZ);
+	}
+
+	private boolean hasDirectPath(float targetX, float targetY, float targetZ) {
+		float zOffset = GeoService.getInstance().getSeeCheckOffset(owner);
+		return !GeoService.getInstance().isSegmentBlocked(owner, owner.getX(), owner.getY(), owner.getZ() + zOffset, targetX, targetY, targetZ + zOffset,
+			0);
 	}
 
 	public synchronized void clearBackSteps() {
