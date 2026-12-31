@@ -451442,7 +451442,7 @@
 		<stats maxHp="121" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
 	</npc_template>
-	<npc_template npc_id="702656" level="1" name="balaur spy crystal" name_id="371748" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="IDSTATION_MONSTER" type="GENERAL" ai="general" srange="20" arange="20" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="702656" level="1" name="balaur spy crystal" name_id="371748" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="IDSTATION_MONSTER" type="GENERAL" ai="balaur_spy_crystal" srange="20" arange="20" attack_speed="2000" hpgauge="3">
 		<stats maxHp="6" />
 		<bound_radius front="1.25" side="1.25" upper="2" />
 	</npc_template>

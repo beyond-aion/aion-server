@@ -1,6 +1,5 @@
 package com.aionemu.gameserver.skillengine.properties;
 
-import java.util.Comparator;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -26,8 +25,7 @@ public class MaxCountProperty {
 				if (result.getFirstTarget() == null)
 					return false;
 
-				Set<Creature> nearestCreatures = result.getTargets().stream()
-					.sorted(Comparator.comparingDouble(c -> PositionUtil.getDistance(result.getFirstTarget(), c)))
+				Set<Creature> nearestCreatures = PositionUtil.sortByDistance(result.getTargets(), result.getFirstTarget()).stream()
 					.limit(maxCount)
 					.collect(Collectors.toSet());
 

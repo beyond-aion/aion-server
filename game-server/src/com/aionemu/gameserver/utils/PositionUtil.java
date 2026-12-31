@@ -1,5 +1,9 @@
 package com.aionemu.gameserver.utils;
 
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.HouseObject;
@@ -211,6 +215,20 @@ public class PositionUtil {
 				distance = 0;
 		}
 		return distance;
+	}
+
+	/**
+	 * Calculates each distance only once, since sorting fails if objects move meanwhile.
+	 *
+	 * @return The objects in a new list, those nearest to the center first.
+	 */
+	public static <T extends VisibleObject> List<T> sortByDistance(Collection<T> objects, VisibleObject center) {
+		record ObjectDistance<T>(T object, double distance) {}
+		return objects.stream()
+			.map(object -> new ObjectDistance<>(object, getDistance(center, object)))
+			.sorted(Comparator.comparingDouble(ObjectDistance::distance))
+			.map(ObjectDistance::object)
+			.toList();
 	}
 
 	/**
