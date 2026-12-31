@@ -357,9 +357,18 @@ public class GeoMap extends Node {
 		return collideWith(r, results) != 0;
 	}
 
-	public boolean canSee(float x, float y, float z, float targetX, float targetY, float targetZ, int instanceId, IgnoreProperties ignoreProperties) {
-		return PositionUtil.isInRange(x, y, z, targetX, targetY, targetZ, 80)
-			&& !hasCollision(x, y, z, targetX, targetY, targetZ, instanceId, CollisionIntention.CANT_SEE_COLLISIONS.getId(), ignoreProperties);
+	/**
+	 * Checks the view from top to top and from center to center, so low cover does not block it. The result is the same in both directions, otherwise
+	 * one side could attack the other without being attacked back.
+	 *
+	 * @return True if at least one of both lines is unobstructed.
+	 */
+	public boolean canSee(Body a, Body b, int instanceId, IgnoreProperties ignoreProperties) {
+		if (!PositionUtil.isInRange(a.x, a.y, a.z, b.x, b.y, b.z, 80))
+			return false;
+		byte intentions = CollisionIntention.CANT_SEE_COLLISIONS.getId();
+		return !hasCollision(a.x, a.y, a.topZ(), b.x, b.y, b.topZ(), instanceId, intentions, ignoreProperties)
+			|| !hasCollision(a.x, a.y, a.centerZ(), b.x, b.y, b.centerZ(), instanceId, intentions, ignoreProperties);
 	}
 
 	/**
@@ -810,5 +819,20 @@ public class GeoMap extends Node {
 			else if (child instanceof Node node)
 				getGeometries(node.getChildren()).forEach(consumer);
 		});
+	}
+
+	/**
+	 * @param z
+	 *          bottom of the body
+	 */
+	public record Body(float x, float y, float z, float height) {
+
+		private float topZ() {
+			return z + height;
+		}
+
+		private float centerZ() {
+			return z + height / 2;
+		}
 	}
 }
