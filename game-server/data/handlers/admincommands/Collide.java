@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResult;
 import com.aionemu.gameserver.geoEngine.collision.CollisionResults;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DEBUG_PUT_BEACON;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_RENDER_PATH;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -53,14 +55,14 @@ public class Collide extends AdminCommand {
 
 		float targetX = target.getX();
 		float targetY = target.getY();
-		float targetZ = target.getZ();
-		float targetSeeCheckOffset = GeoService.getInstance().getSeeCheckOffset(target);
+		float targetCheckZ = target.getZ() + getZCheckOffset(target);
+		float adminCheckZ = admin.getZ() + getZCheckOffset(admin);
 
 		StringBuilder msg = new StringBuilder();
 		List<Vector3f> vertices = new ArrayList<>();
-		vertices.add(new Vector3f(admin.getX(), admin.getY(), admin.getZ() + GeoService.getInstance().getSeeCheckOffset(admin)));
+		vertices.add(new Vector3f(admin.getX(), admin.getY(), adminCheckZ));
 
-		CollisionResults results = GeoService.getInstance().getCollisions(admin, targetX, targetY, targetZ + targetSeeCheckOffset);
+		CollisionResults results = GeoService.getInstance().getCollisions(admin, adminCheckZ, targetX, targetY, targetCheckZ);
 		msg.append(GeoService.getInstance().canSee(admin, target) ? "Your target is in sight.\n" : "Your target is not in sight.\n");
 		if (results.size() == 0) {
 			msg.append("No collisions found between you and your target.");
@@ -73,7 +75,7 @@ public class Collide extends AdminCommand {
 				msg.append('\n').append(formatCollision(admin, result));
 			}
 		}
-		vertices.add(new Vector3f(targetX, targetY, targetZ + targetSeeCheckOffset));
+		vertices.add(new Vector3f(targetX, targetY, targetCheckZ));
 
 		checkGround(admin, target, msg);
 		PacketSendUtility.sendPacket(admin, new SM_RENDER_PATH(vertices));
@@ -109,7 +111,7 @@ public class Collide extends AdminCommand {
 		checkGround(admin, target, sb);
 		float centerX = target.getX();
 		float centerY = target.getY();
-		float startZ = target.getZ() + GeoService.getInstance().getSeeCheckOffset(target) * 2;
+		float startZ = target.getZ() + target.getObjectTemplate().getBoundRadius().getUpper() + 1f;
 		float r = radius == null ? target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide() + 2f : radius;
 		float radiusSq = r * r;
 		int range = (int) r;
@@ -139,5 +141,15 @@ public class Collide extends AdminCommand {
 		double distance = PositionUtil.getDistance(admin, pt.x, pt.y, pt.z);
 		String mesh = result.getGeometry() == null ? "terrain" : result.getGeometry().getName();
 		return String.format(Locale.ROOT, "(%.2f, %.2f, %.2f) %.1fm: %s", pt.x, pt.y, pt.z, distance, mesh);
+	}
+
+	private static float getZCheckOffset(VisibleObject object) {
+		float height = object.getObjectTemplate().getBoundRadius().getUpper();
+		if (object instanceof Player p && p.isTransformed() && p.getTransformModel().cantMove()) {
+			NpcTemplate t = DataManager.NPC_DATA.getNpcTemplate(p.getTransformModel().getModelId());
+			if (t != null)
+				return t.getBoundRadius().getUpper();
+		}
+		return height > 2.5f ? height / 2 : 1.25f;
 	}
 }

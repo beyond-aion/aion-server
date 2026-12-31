@@ -518,9 +518,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 	}
 
 	private boolean hasDirectPath(float targetX, float targetY, float targetZ) {
-		float zOffset = GeoService.getInstance().getSeeCheckOffset(owner);
-		return !GeoService.getInstance().isSegmentBlocked(owner, owner.getX(), owner.getY(), owner.getZ() + zOffset, targetX, targetY, targetZ + zOffset,
-			0);
+		return !GeoService.getInstance().isSegmentBlocked(owner, owner.getX(), owner.getY(), owner.getZ() + 1f, targetX, targetY, targetZ + 1f, 0);
 	}
 
 	public synchronized void clearBackSteps() {

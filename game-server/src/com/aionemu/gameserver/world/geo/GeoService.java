@@ -98,11 +98,6 @@ public class GeoService implements GameEngine {
 		return geoMaps.get(object.getWorldId()).getZ(object.getX(), object.getY(), zMax, zMin, object.getInstanceId(), true);
 	}
 
-	public CollisionResults getCollisions(VisibleObject object, float x, float y, float z) {
-		return geoMaps.get(object.getWorldId()).getCollisions(object.getX(), object.getY(), object.getZ() + getSeeCheckOffset(object), x, y, z,
-			object.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), null);
-	}
-
 	public CollisionResults getCollisions(VisibleObject object, float objectZ, float x, float y, float z) {
 		return geoMaps.get(object.getWorldId()).getCollisions(object.getX(), object.getY(), objectZ, x, y, z, object.getInstanceId(),
 			CollisionIntention.DEFAULT_COLLISIONS.getId(), null);
@@ -158,16 +153,6 @@ public class GeoService implements GameEngine {
 		GeoMap.Body body = createBody(object, object.getX(), object.getY());
 		return geoMaps.get(object.getWorldId()).canSee(body, new GeoMap.Body(targetX, targetY, targetZ, body.height()), object.getInstanceId(),
 			ignoreProperties);
-	}
-
-	public float getSeeCheckOffset(VisibleObject object) {
-		float height = object.getObjectTemplate().getBoundRadius().getUpper();
-		if (object instanceof Player p && p.isTransformed() && p.getTransformModel().cantMove()) {
-			NpcTemplate t = DataManager.NPC_DATA.getNpcTemplate(p.getTransformModel().getModelId());
-			if (t != null)
-				return t.getBoundRadius().getUpper();
-		}
-		return height > 2.5f ? height / 2 : 1.25f;
 	}
 
 	public Vector3f getClosestCollision(Creature object, float x, float y, float z) {
