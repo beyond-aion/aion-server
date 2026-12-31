@@ -673,4 +673,9 @@ public abstract class PvPArenaInstance extends GeneralInstanceHandler {
 	}
 
 	protected record BaseRewards(int ap, int gp, int crucibleInsignia, int courageInsignia) {}
+
+	@Override
+	public boolean allowRewardsForDeadPlayers() {
+		return true;
+	}
 }

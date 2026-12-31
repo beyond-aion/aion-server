@@ -100,6 +100,11 @@ public interface InstanceHandler {
 
 	float getApMultiplier();
 
+	/**
+	 * @return True if dead players also get AP, DP and GP for the NPCs killed in this instance. They never get XP.
+	 */
+	boolean allowRewardsForDeadPlayers();
+
 	boolean allowSelfReviveBySkill();
 	boolean allowSelfReviveByItem();
 	boolean allowKiskRevive();

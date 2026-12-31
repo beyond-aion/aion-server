@@ -18,7 +18,9 @@ import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.items.ItemId;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
+import com.aionemu.gameserver.model.team.alliance.PlayerAlliance;
 import com.aionemu.gameserver.model.team.common.legacy.LootGroupRules;
+import com.aionemu.gameserver.model.team.league.League;
 import com.aionemu.gameserver.model.templates.globaldrops.*;
 import com.aionemu.gameserver.model.templates.housing.HouseType;
 import com.aionemu.gameserver.model.templates.item.ItemTemplate;
@@ -113,9 +115,14 @@ public class DropRegistrationService {
 		var lootingTeam = player.getCurrentTeam();
 		if (lootingTeam != null) {
 			LootGroupRules lootGroupRules = lootingTeam.getLootGroupRules();
+			League league = lootingTeam instanceof PlayerAlliance alliance ? alliance.getLeague() : null;
 
 			switch (lootGroupRules.getLootRule()) {
 				case ROUNDROBIN:
+					if (league != null) { // leagues don't take turns
+						allowedLooters.addAll(groupMembers);
+						break;
+					}
 					int size = groupMembers.size();
 					if (size > lootGroupRules.getNrRoundRobin())
 						lootGroupRules.setNrRoundRobin(lootGroupRules.getNrRoundRobin() + 1);
@@ -136,7 +143,11 @@ public class DropRegistrationService {
 					allowedLooters.addAll(groupMembers);
 					break;
 				case LEADER:
-					Player leader = player.isInGroup() ? player.getPlayerGroup().getLeaderObject() : player.getPlayerAlliance().getLeaderObject();
+					Player leader = league != null ? league.getCaptain() : lootingTeam.getLeaderObject();
+					if (leader.isMentor()) {
+						allowedLooters.addAll(groupMembers);
+						break;
+					}
 					allowedLooters.add(leader);
 					looter = leader;
 					break;
@@ -206,8 +217,7 @@ public class DropRegistrationService {
 
 		if (killer.getCommonData().getCurrentReposeEnergy() > 0) // EoR 5% Boost drop rate
 			boostDropRate += 5;
-		if (killer.getCommonData().getCurrentSalvationPercent() > 0) // EoS 5% Boost drop rate
-			boostDropRate += 5;
+		boostDropRate += killer.getCommonData().getSalvationDropBonus();
 		if (killer.getActiveHouse() != null && killer.getActiveHouse().getHouseType() == HouseType.PALACE) // Deed to Palace 5% Boost drop rate
 			boostDropRate += 5;
 

@@ -30,8 +30,6 @@ import com.aionemu.gameserver.model.templates.siegelocation.SiegeLegionReward;
 import com.aionemu.gameserver.model.templates.siegelocation.SiegeMercenaryZone;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
-import com.aionemu.gameserver.questEngine.QuestEngine;
-import com.aionemu.gameserver.questEngine.model.QuestEnv;
 import com.aionemu.gameserver.services.LegionService;
 import com.aionemu.gameserver.services.SiegeService;
 import com.aionemu.gameserver.services.abyss.GloryPointsService;
@@ -179,7 +177,7 @@ public class FortressSiege extends Siege<FortressLocation> {
 		if (isBossKilled()) {
 			getSiegeLocation().forEachPlayer(p -> {
 				if (SiegeRace.getByRace(p.getRace()) == getSiegeLocation().getRace())
-					QuestEngine.getInstance().onKill(new QuestEnv(getBoss(), p, 0));
+					getBoss().getController().creditKill(p);
 			});
 		}
 	}

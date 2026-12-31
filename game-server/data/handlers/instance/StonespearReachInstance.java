@@ -936,4 +936,9 @@ public class StonespearReachInstance extends GeneralInstanceHandler {
 			}
 		}, 120000));
 	}
+
+	@Override
+	public boolean allowRewardsForDeadPlayers() {
+		return true;
+	}
 }

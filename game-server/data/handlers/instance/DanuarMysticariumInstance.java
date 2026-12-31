@@ -104,4 +104,9 @@ public class DanuarMysticariumInstance extends GeneralInstanceHandler {
 	public void leaveInstance(Player player) {
 		TeleportService.moveToInstanceExit(player, mapId, player.getRace());
 	}
+
+	@Override
+	public boolean allowRewardsForDeadPlayers() {
+		return true;
+	}
 }

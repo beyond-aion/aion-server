@@ -78,7 +78,7 @@ public class KaluvaSpawnAI extends NpcAI {
 	@Override
 	public boolean ask(AIQuestion question) {
 		return switch (question) {
-			case REWARD_LOOT, REWARD_AP -> false;
+			case REWARD_LOOT -> false;
 			default -> super.ask(question);
 		};
 	}
