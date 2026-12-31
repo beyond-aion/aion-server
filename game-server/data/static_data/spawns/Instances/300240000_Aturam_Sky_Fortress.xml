@@ -37,13 +37,13 @@
 		</spawn>
 		<!-- Balaur Spy Crystal -->
 		<spawn npc_id="702656">
-			<spot x="542.527" y="89.004" z="614.014" static_id="28" />
-			<spot x="591.022" y="188.963" z="612.929" static_id="276" />
-			<spot x="604.116" y="84.038" z="614.044" static_id="87" />
-			<spot x="604.250" y="26.612" z="614.081" static_id="88" />
-			<spot x="732.911" y="146.308" z="608.519" static_id="89" />
-			<spot x="750.360" y="33.395" z="608.838" static_id="60" />
-			<spot x="759.677" y="96.845" z="612.931" static_id="364" />
+			<spot x="542.527" y="89.004" z="617.29" static_id="28" />
+			<spot x="591.022" y="188.963" z="616.22" static_id="276" />
+			<spot x="604.116" y="84.038" z="617.26" static_id="87" />
+			<spot x="604.250" y="26.612" z="617.26" static_id="88" />
+			<spot x="732.911" y="146.308" z="611.61" static_id="89" />
+			<spot x="750.360" y="33.395" z="612.3" static_id="60" />
+			<spot x="759.677" y="96.845" z="616.13" static_id="364" />
 		</spawn>
 		<!-- Barrier Controler -->
 		<spawn npc_id="701043">
