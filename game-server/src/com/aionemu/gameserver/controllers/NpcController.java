@@ -7,12 +7,15 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
+import com.aionemu.gameserver.controllers.attack.AttackRateBalance;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.DamageInfo;
 import com.aionemu.gameserver.controllers.attack.TeamDamageList;
 import com.aionemu.gameserver.custom.pvpmap.PvpMapHandler;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.instance.handlers.InstanceHandler;
+import com.aionemu.gameserver.model.animations.AttackAnimation;
+import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.drop.DropItem;
 import com.aionemu.gameserver.model.gameobjects.*;
@@ -42,6 +45,7 @@ import com.aionemu.gameserver.taskmanager.tasks.MoveTaskManager;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
+import com.aionemu.gameserver.utils.audit.MotionAudit;
 import com.aionemu.gameserver.utils.stats.StatFunctions;
 import com.aionemu.gameserver.world.World;
 import com.aionemu.gameserver.world.geo.GeoService;
@@ -54,6 +58,27 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class NpcController extends CreatureController<Npc> {
 
 	private static final Logger log = LoggerFactory.getLogger(NpcController.class);
+
+	/** Rate of the auto attacks a client announces for the mercenary it controls, null for all other NPCs */
+	private AttackRateBalance clientRateBalance;
+
+	/**
+	 * Only the auto attacks of a mercenary come from a client, those of all other NPCs are ordered by their AI and skip the checks.
+	 */
+	@Override
+	public void attackTarget(Creature target, int time, AttackTypeAnimation typeAnimation, AttackAnimation animation, boolean skipChecks) {
+		if (!skipChecks && getOwner().getCreator() instanceof Player master) {
+			if (target.isDeadOrDoomed() || !master.isEnemy(target)) // the mercenary may attack what its master may
+				return;
+			if (clientRateBalance == null)
+				clientRateBalance = new AttackRateBalance();
+			long interval = clientRateBalance.takeInterval(System.currentTimeMillis());
+			if (!checkClientAttackRate(clientRateBalance, interval, master, time))
+				return;
+			MotionAudit.recordSummonAttack(master, interval, time, time, true);
+		}
+		super.attackTarget(target, time, typeAnimation, animation, skipChecks);
+	}
 
 	@Override
 	public void see(VisibleObject object) {
@@ -314,11 +339,11 @@ public class NpcController extends CreatureController<Npc> {
 	}
 
 	@Override
-	public boolean useSkill(int skillId, int skillLevel) {
+	public boolean useSkill(int skillId, int skillLevel, Integer clientHitTime) {
 		SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillId);
 		if (!getOwner().isSkillDisabled(skillTemplate)) {
 			getOwner().getGameStats().renewLastSkillTime();
-			return super.useSkill(skillId, skillLevel);
+			return super.useSkill(skillId, skillLevel, clientHitTime);
 		}
 		return false;
 	}

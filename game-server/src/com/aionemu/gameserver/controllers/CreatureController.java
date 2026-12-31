@@ -13,6 +13,7 @@ import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.AISubState;
 import com.aionemu.gameserver.ai.NpcAI;
 import com.aionemu.gameserver.ai.event.AIEventType;
+import com.aionemu.gameserver.controllers.attack.AttackRateBalance;
 import com.aionemu.gameserver.controllers.attack.AttackResult;
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.controllers.attack.AttackUtil;
@@ -20,7 +21,7 @@ import com.aionemu.gameserver.controllers.attack.ShieldDamage;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.TaskId;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
+import com.aionemu.gameserver.model.animations.AttackAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.animations.ObjectDeleteAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -49,6 +50,7 @@ import com.aionemu.gameserver.taskmanager.tasks.MovementNotifyTask;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
+import com.aionemu.gameserver.utils.audit.MotionAudit;
 import com.aionemu.gameserver.utils.stats.CalculationType;
 import com.aionemu.gameserver.world.geo.MaterialSkillUsage;
 import com.aionemu.gameserver.world.geo.SurfaceMaterialService;
@@ -308,7 +310,36 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	public void onDialogRequest(Player player) {
 	}
 
+	/**
+	 * Checks the rate of the auto attacks a client announces for a summon or mercenary it controls. One that comes too fast is to be dropped without
+	 * a response, since the client keeps the attack going on its own.
+	 *
+	 * @return True if the auto attack may go through
+	 */
+	protected boolean checkClientAttackRate(AttackRateBalance rateBalance, long interval, Player master, int clientHitTime) {
+		// Stricter than retail: the retail server keeps a balance of 500 ms (reset every 60 s, capped at 700) that lateness fills and early attacks
+		// drain, while AttackRateBalance starts at none and banks at most half an interval of lateness.
+		int attackSpeed = getOwner().getGameStats().getAttackSpeed().getCurrent();
+		if (rateBalance.tryAccept(interval, attackSpeed))
+			return true;
+		MotionAudit.recordSummonAttack(master, interval, clientHitTime, 0, false);
+		MotionAudit.log(master, "attacked with " + getOwner().getName() + " after " + interval + " ms at " + attackSpeed + " ms attack speed, "
+			+ rateBalance.getCheckedHeadStartMillis() + " ms ahead in total");
+		return false;
+	}
+
 	public void attackTarget(Creature target, int time, boolean skipChecks) {
+		attackTarget(target, time, null, null, skipChecks);
+	}
+
+	/**
+	 * @param typeAnimation
+	 *          The attack of its template the client used for a creature it controls, or null to pick it here
+	 * @param animation
+	 *          The attack animation the hit time belongs to: the one the client played for its player or a creature it controls, or the one an
+	 *          NPC chose with its hit time. Null to pick it here.
+	 */
+	public void attackTarget(Creature target, int time, AttackTypeAnimation typeAnimation, AttackAnimation animation, boolean skipChecks) {
 		boolean addAttackObservers = true;
 		if (!skipChecks
 			&& (target == null || getOwner().isDeadOrDoomed() || !getOwner().canAttack() || !getOwner().isSpawned())) {
@@ -320,7 +351,7 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			player.blockQuitting();
 
 		// Calculate and apply damage
-		AttackHandAnimation attackHandAnimation = AttackHandAnimation.MAIN_HAND;
+		AttackAnimation attackAnimation = AttackAnimation.ANIMATION_0;
 		AttackTypeAnimation attackTypeAnimation = AttackTypeAnimation.MELEE;
 		List<AttackResult> attackResult;
 
@@ -331,12 +362,17 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 			attackResult = AttackUtil.calculatePhysAttackResult(getOwner(), target, calculationTypes);
 		else {
 			attackResult = AttackUtil.calculateMagAttackResult(getOwner(), target, getOwner().getAttackType().getMagicalElement(), calculationTypes);
-			attackHandAnimation = AttackHandAnimation.OFF_HAND;
+			attackAnimation = AttackAnimation.ANIMATION_1;
 		}
 		if (getOwner() instanceof Npc) {
-			attackHandAnimation = getOwner().getAi().modifyAttackHandAnimation(attackHandAnimation);
+			if (animation == null)
+				attackAnimation = getOwner().getAi().modifyAttackAnimation(attackAnimation);
 			attackTypeAnimation = getOwner().getAi().getAttackTypeAnimation(target);
 		}
+		if (typeAnimation != null)
+			attackTypeAnimation = typeAnimation;
+		if (animation != null)
+			attackAnimation = animation;
 
 		int damage = 0;
 		for (AttackResult result : attackResult) {
@@ -347,13 +383,13 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 
 		AttackStatus firstAttackStatus = AttackStatus.getBaseStatus(attackResult.getFirst().getAttackStatus());
 		Effect criticalProcEffect = null;
-		if (getOwner() instanceof Player player && firstAttackStatus == AttackStatus.CRITICAL && Rnd.chance() < 10) {
-			criticalProcEffect = SkillEngine.getInstance().createCriticalProcEffect(player, target, 0);
+		if (getOwner() instanceof Player player && firstAttackStatus == AttackStatus.CRITICAL && Rnd.chance() < SkillEngine.CRITICAL_PROC_CHANCE) {
+			criticalProcEffect = SkillEngine.getInstance().createCriticalProcEffect(player, target);
 			if (criticalProcEffect != null && (criticalProcEffect.getEffectResult() == EffectResult.DODGE || criticalProcEffect.getEffectResult() == EffectResult.RESIST))
 				criticalProcEffect = null;
 		}
 		PacketSendUtility.broadcastPacketAndReceive(getOwner(),
-			new SM_ATTACK(getOwner(), target, getOwner().getGameStats().getAttackCounter(), time, attackTypeAnimation, attackHandAnimation, attackResult, criticalProcEffect),
+			new SM_ATTACK(getOwner(), target, getOwner().getGameStats().getAttackCounter(), time, attackTypeAnimation, attackAnimation, attackResult, criticalProcEffect),
 			AIEventType.CREATURE_NEEDS_HELP);
 
 		getOwner().getGameStats().increaseAttackCounter();
@@ -482,11 +518,22 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	/**
 	 * @return true if successful usage
 	 */
-	public boolean useSkill(int skillId, int skillLevel) {
+	public final boolean useSkill(int skillId, int skillLevel) {
+		return useSkill(skillId, skillLevel, null);
+	}
+
+	/**
+	 * @param clientHitTime
+	 *          Hit time the client reported for a creature it controls, or null if the server determines it
+	 * @return true if successful usage
+	 */
+	public boolean useSkill(int skillId, int skillLevel, Integer clientHitTime) {
 		try {
 			Creature creature = getOwner();
 			Skill skill = SkillEngine.getInstance().getSkill(creature, skillId, skillLevel, creature.getTarget());
 			if (skill != null) {
+				if (clientHitTime != null)
+					skill.setClientHitTime(clientHitTime);
 				return skill.useSkill();
 			}
 		} catch (Exception ex) {
@@ -498,9 +545,17 @@ public abstract class CreatureController<T extends Creature> extends VisibleObje
 	public boolean useChargeSkill(Skill startSkill, long chargeTimeMillis) {
 		SkillChargeCondition chargeCondition = startSkill.getSkillTemplate().getSkillChargeCondition();
 		ChargeSkillEntry chargeSkill = chargeCondition == null ? null : DataManager.SKILL_CHARGE_DATA.getChargedSkillEntry(chargeCondition.getValue());
-		if (chargeSkill == null || chargeTimeMillis < chargeSkill.getMinTime() * startSkill.getCastSpeedForAnimationBoostAndChargeSkills()) {
+		if (chargeSkill == null) {
 			if (getOwner() instanceof Player player)
-				AuditLogger.log(player, "tried to use charge skill " + startSkill.getSkillId() + " after " + chargeTimeMillis);
+				AuditLogger.log(player, "used charge skill " + startSkill.getSkillId() + ", which has no charge data");
+			return false;
+		}
+		int minChargeMillis = Math.round(chargeSkill.getMinTime() * startSkill.getCastSpeedForAnimationBoostAndChargeSkills());
+		if (chargeTimeMillis < minChargeMillis) {
+			if (getOwner() instanceof Player player) // network jitter moves the measured charge time either way, so an early release is only audited
+				MotionAudit.log(player, "released charge skill " + startSkill.getSkillId() + " after " + chargeTimeMillis + " ms, needs "
+					+ minChargeMillis + " ms (" + chargeSkill.getMinTime() + " ms at cast speed " + startSkill.getCastSpeedForAnimationBoostAndChargeSkills()
+					+ ")");
 			return false;
 		}
 		try {

@@ -16,6 +16,7 @@ import com.aionemu.gameserver.skillengine.effect.EffectType;
 import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
+import com.aionemu.gameserver.utils.audit.MotionAudit;
 import com.aionemu.gameserver.world.World;
 
 /**
@@ -165,9 +166,11 @@ public class CM_MOVE extends AionClientPacket {
 			return;
 		if (player.isProtectionActive() && (player.getX() != x || player.getY() != y || player.getZ() > z + 0.5f))
 			player.getController().stopProtectionActiveTask();
-		if (jumping)
+		if (jumping) {
+			if (!m.isJumping())
+				MotionAudit.recordJump(player);
 			m.onJumpStarted(x, y, z, vectorX, vectorY, vectorZ);
-		else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
+		} else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
 			m.onJumpEnded();
 		World.getInstance().updatePosition(player, x, y, z, heading);
 		if (player.isDead() || !player.isSpawned())
@@ -190,6 +193,8 @@ public class CM_MOVE extends AionClientPacket {
 				m.updateFalling(z);
 			}
 		} else {
+			if ((oldMask & MovementMask.FALL) == MovementMask.FALL)
+				MotionAudit.recordLanding(player);
 			m.stopFalling(z, !speedChangeStop);
 		}
 	}

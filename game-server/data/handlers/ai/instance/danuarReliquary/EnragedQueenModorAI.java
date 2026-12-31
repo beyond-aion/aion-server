@@ -10,7 +10,6 @@ import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.ai.HpPhases;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_FORCED_MOVE;
@@ -50,11 +49,6 @@ public class EnragedQueenModorAI extends AggressiveNpcAI implements HpPhases.Pha
 		if (isCrazedModor()) {
 			monsterIds = new int[] {856493, 856494, 856495, 856496, 856497, 856498};
 		}
-	}
-
-	@Override
-	public AttackHandAnimation modifyAttackHandAnimation(AttackHandAnimation attackHandAnimation) {
-		return Rnd.get(AttackHandAnimation.values());
 	}
 
 	@Override

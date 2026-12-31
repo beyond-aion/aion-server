@@ -2,6 +2,7 @@ package com.aionemu.gameserver.network.aion;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledFuture;
@@ -69,6 +70,8 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 	private volatile long lastClientMessageTime;
 	private volatile long lastPingTime;
 	private volatile int pingFailCount;
+	/** Skills whose checksum mismatch this client already got an audit entry for */
+	private final Set<Integer> skillChecksumMismatches = ConcurrentHashMap.newKeySet();
 
 	private String macAddress;
 	private String hddSerial;
@@ -273,6 +276,13 @@ public class AionConnection extends NettyConnection<AionServerPacket, AionConnec
 
 	public void setLastPingTime(long time) {
 		lastPingTime = time;
+	}
+
+	/**
+	 * @return True the first time this client sends a wrong checksum for the skill
+	 */
+	public boolean isFirstSkillChecksumMismatch(int skillId) {
+		return skillChecksumMismatches.add(skillId);
 	}
 
 	public int increaseAndGetPingFailCount() {

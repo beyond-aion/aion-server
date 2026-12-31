@@ -1,10 +1,8 @@
 package ai.instance.eternalBastion;
 
-import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.AIName;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.controllers.attack.AggroTarget;
-import com.aionemu.gameserver.model.animations.AttackHandAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
@@ -40,11 +38,6 @@ public class EternalBastionDragonAI extends EternalBastionAggressiveNpcAI {
 	@Override
 	public ItemAttackType modifyAttackType(ItemAttackType type) {
 		return dist > 6 ? ItemAttackType.MAGICAL_EARTH : ItemAttackType.PHYSICAL;
-	}
-
-	@Override
-	public AttackHandAnimation modifyAttackHandAnimation(AttackHandAnimation attackHandAnimation) {
-		return Rnd.get(AttackHandAnimation.values());
 	}
 
 	@Override

@@ -32,6 +32,7 @@ public class SummonsService {
 			return null;
 		}
 		Summon summon = VisibleObjectSpawner.spawnSummon(master, npcId, skillId, time);
+		summon.setSkillLevel(skillLevel);
 		master.setSummon(summon);
 		PacketSendUtility.sendPacket(master, new SM_SUMMON_PANEL(summon));
 		PacketSendUtility.broadcastPacket(summon, new SM_EMOTION(summon, EmotionType.CHANGE_SPEED));

@@ -35,6 +35,7 @@
 		<xs:attribute name="attack_range" type="xs:int"/>
 		<xs:attribute name="hit_count" type="xs:int"/>
 		<xs:attribute name="reduce_max" type="xs:int"/>
+		<xs:attribute name="ammo_speed" type="xs:int"/>
 	</xs:complexType>
 	<xs:complexType name="TradeinList">
 		<xs:sequence minOccurs="0" maxOccurs="unbounded">

@@ -37,6 +37,8 @@ public class Summon extends Creature {
 	private SummonRelease pendingRelease;
 	private SkillElement alwaysResistElement = SkillElement.NONE;
 	private int summonedBySkillId, liveTime;
+	/** Level of the summoning skill, which all skills of the summon are cast at */
+	private int skillLevel = 1;
 
 	public Summon(SummonController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate, Player master, int time) {
 		super(IDFactory.getInstance().nextId(), controller, spawnTemplate, objectTemplate, new WorldPosition(spawnTemplate.getWorldId()));
@@ -91,6 +93,17 @@ public class Summon extends Creature {
 	@Override
 	public byte getLevel() {
 		return getObjectTemplate().getLevel();
+	}
+
+	/**
+	 * @return The level the summon casts its skills at: that of the skill that summoned it, from 1 to 10
+	 */
+	public int getSkillLevel() {
+		return skillLevel;
+	}
+
+	public void setSkillLevel(int summoningSkillLevel) {
+		skillLevel = Math.clamp(summoningSkillLevel, 1, 10);
 	}
 
 	@Override

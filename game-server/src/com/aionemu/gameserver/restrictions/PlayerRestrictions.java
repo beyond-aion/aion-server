@@ -77,10 +77,6 @@ public class PlayerRestrictions {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_CANT_CAST(ActionState.PERSONAL_SHOP.getL10n()));
 			return false;
 		}
-		// item casts are interruptible (PlayerController cancels them), skill casts are not
-		if (player.isCasting() && player.getCastingSkill().getItemTemplate() == null)
-			return false;
-
 		if (!player.canAttack() && !template.hasEvadeEffect()) {
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_SKILL_CAN_NOT_ATTACK_WHILE_IN_ABNORMAL_STATE());
 			return false;
