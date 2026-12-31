@@ -485,7 +485,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		for (int i = 0; i < lastSteps.size() - 1; i++) {
 			Point3D step = lastSteps.get(i);
 			if (PositionUtil.isInRange(owner, step.getX(), step.getY(), step.getZ(), BACK_STEP_DISTANCE)
-				&& GeoService.getInstance().canSee(owner, step.getX(), step.getY(), step.getZ(), IgnoreProperties.ANY_RACE)) {
+				&& GeoService.getInstance().canSeeDirect(owner, step.getX(), step.getY(), step.getZ(), IgnoreProperties.ANY_RACE)) {
 				if (owner.getAi().isLogging())
 					AILogger.moveinfo(owner, "prune " + (lastSteps.size() - i - 1) + " back step(s) to: X=" + step.getX() + " Y=" + step.getY() + " Z=" + step.getZ());
 				lastSteps.subList(i + 1, lastSteps.size()).clear();
@@ -497,7 +497,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 	public synchronized void returnToLastStepOrSpawn() {
 		SpawnTemplate spawn = owner.getSpawn();
-		if (lastSteps == null || lastSteps.isEmpty() || GeoService.getInstance().canSee(owner, spawn.getX(), spawn.getY(), spawn.getZ(), IgnoreProperties.ANY_RACE)) {
+		if (lastSteps == null || lastSteps.isEmpty() || GeoService.getInstance().canSeeDirect(owner, spawn.getX(), spawn.getY(), spawn.getZ(), IgnoreProperties.ANY_RACE)) {
 			targetDestX = spawn.getX();
 			targetDestY = spawn.getY();
 			targetDestZ = spawn.getZ();

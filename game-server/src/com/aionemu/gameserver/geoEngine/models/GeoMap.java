@@ -369,8 +369,11 @@ public class GeoMap extends Node {
 	 * @return True if at least one of both lines is unobstructed.
 	 */
 	public boolean canSee(Body a, Body b, int instanceId, IgnoreProperties ignoreProperties) {
-		return canSee(a.x, a.y, a.topZ(), b.x, b.y, b.topZ(), instanceId, ignoreProperties)
-			|| canSee(a.x, a.y, a.centerZ(), b.x, b.y, b.centerZ(), instanceId, ignoreProperties);
+		if (!PositionUtil.isInRange(a.x, a.y, a.z, b.x, b.y, b.z, 80))
+			return false;
+		byte intentions = CollisionIntention.CANT_SEE_COLLISIONS.getId();
+		return !hasCollision(a.x, a.y, a.topZ(), b.x, b.y, b.topZ(), instanceId, intentions, ignoreProperties)
+			|| !hasCollision(a.x, a.y, a.centerZ(), b.x, b.y, b.centerZ(), instanceId, intentions, ignoreProperties);
 	}
 
 	/**

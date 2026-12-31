@@ -155,6 +155,12 @@ public class GeoService implements GameEngine {
 	}
 
 	public boolean canSee(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
+		GeoMap.Body body = createBody(object, object.getX(), object.getY());
+		return geoMaps.get(object.getWorldId()).canSee(body, new GeoMap.Body(targetX, targetY, targetZ, body.height()), object.getInstanceId(),
+			ignoreProperties);
+	}
+
+	public boolean canSeeDirect(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
 		float zOffset = getSeeCheckOffset(object);
 		return geoMaps.get(object.getWorldId()).canSee(object.getX(), object.getY(), object.getZ() + zOffset, targetX, targetY, targetZ + zOffset,
 			object.getInstanceId(), ignoreProperties);
