@@ -85,7 +85,7 @@ public class GeoMap extends Node {
 			return;
 		attachChildren(pendingChildren);
 		pendingChildren = null;
-		objectGrid = new ObjectGrid(children);
+		objectGrid = children.length == 0 ? null : new ObjectGrid(children);
 	}
 
 	@Override
