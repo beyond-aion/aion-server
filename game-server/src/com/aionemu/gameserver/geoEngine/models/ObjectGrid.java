@@ -24,9 +24,11 @@ final class ObjectGrid {
 	private final float minX, minY;
 	private final int sizeX, sizeY;
 	private final int[] cellStarts; // index of the first entry in cellObjects per cell, followed by the total count
-	private final int[] cellObjects;
+	private final short[] cellObjects;
 
 	ObjectGrid(Spatial[] objects) {
+		if (objects.length > 0x10000)
+			throw new IllegalArgumentException("Too many objects for 16-bit cell indices: " + objects.length);
 		this.objects = objects;
 		objectBounds = new float[objects.length * 6];
 		objectIntentions = new byte[objects.length];
@@ -56,21 +58,27 @@ final class ObjectGrid {
 		sizeX = toCell(max.x - minX) + 1;
 		sizeY = toCell(max.y - minY) + 1;
 
-		cellStarts = new int[sizeX * sizeY + 1];
+		int numCells = sizeX * sizeY;
+		cellStarts = new int[numCells + 1];
 		for (int i = 0; i < objects.length; i++) {
-			for (int x = firstCellX(i); x <= lastCellX(i); x++) {
-				for (int y = firstCellY(i); y <= lastCellY(i); y++)
-					cellStarts[x * sizeY + y + 1]++;
+			int x0 = firstCellX(i), x1 = lastCellX(i), y0 = firstCellY(i), y1 = lastCellY(i);
+			for (int x = x0; x <= x1; x++) {
+				for (int y = y0; y <= y1; y++)
+					cellStarts[x * sizeY + y]++;
 			}
 		}
-		for (int cell = 0; cell < sizeX * sizeY; cell++)
-			cellStarts[cell + 1] += cellStarts[cell];
-		cellObjects = new int[cellStarts[sizeX * sizeY]];
-		int[] nextEntries = cellStarts.clone();
-		for (int i = 0; i < objects.length; i++) {
-			for (int x = firstCellX(i); x <= lastCellX(i); x++) {
-				for (int y = firstCellY(i); y <= lastCellY(i); y++)
-					cellObjects[nextEntries[x * sizeY + y]++] = i;
+		int sum = 0;
+		for (int cell = 0; cell < numCells; cell++) {
+			sum += cellStarts[cell];
+			cellStarts[cell] = sum;
+		}
+		cellStarts[numCells] = sum;
+		cellObjects = new short[sum];
+		for (int i = objects.length - 1; i >= 0; i--) {
+			int x0 = firstCellX(i), x1 = lastCellX(i), y0 = firstCellY(i), y1 = lastCellY(i);
+			for (int x = x0; x <= x1; x++) {
+				for (int y = y0; y <= y1; y++)
+					cellObjects[--cellStarts[x * sizeY + y]] = (short) i;
 			}
 		}
 	}
@@ -124,7 +132,9 @@ final class ObjectGrid {
 		double distanceX = CELL_SIZE / Math.abs(dx), distanceY = CELL_SIZE / Math.abs(dy);
 		int previousX = -1, previousY = -1, total = 0;
 		while (true) {
-			total += collideWithCell(x, y, previousX, previousY, ray, results);
+			int cell = x * sizeY + y;
+			if (cellStarts[cell] < cellStarts[cell + 1])
+				total += collideWithCell(cell, previousX, previousY, ray, results);
 			if (total > 0 && results.isOnlyFirst() || x == endX && y == endY || Math.min(nextX, nextY) > ray.getLimit())
 				return total;
 			previousX = x;
@@ -139,7 +149,7 @@ final class ObjectGrid {
 		}
 	}
 
-	private int collideWithCell(int x, int y, int previousX, int previousY, Ray ray, CollisionResults results) {
+	private int collideWithCell(int cell, int previousX, int previousY, Ray ray, CollisionResults results) {
 		float limit = ray.getLimit();
 		float ox = ray.origin.x, oy = ray.origin.y, oz = ray.origin.z;
 		float dx = ray.direction.x, dy = ray.direction.y, dz = ray.direction.z;
@@ -148,10 +158,9 @@ final class ObjectGrid {
 		float invDz = Math.abs(dz) < Float.MIN_NORMAL ? 0f : 1f / dz;
 		float[] bounds = objectBounds;
 		byte req = results.getIntentions();
-		int cell = x * sizeY + y;
 		int total = 0;
 		for (int entry = cellStarts[cell], lastEntry = cellStarts[cell + 1]; entry < lastEntry; entry++) {
-			int i = cellObjects[entry];
+			int i = cellObjects[entry] & 0xFFFF;
 			if ((objectIntentions[i] & req) == 0)
 				continue;
 			int off = i * 6;
@@ -199,7 +208,7 @@ final class ObjectGrid {
 					tMax = t2;
 			}
 			// objects cover a rectangle of cells and rays never turn back, so checked objects of earlier cells are always in the previous one too
-			if (previousX >= firstCellX(i) && previousX <= lastCellX(i) && previousY >= firstCellY(i) && previousY <= lastCellY(i))
+			if (previousX >= 0 && previousX >= firstCellX(i) && previousX <= lastCellX(i) && previousY >= firstCellY(i) && previousY <= lastCellY(i))
 				continue;
 			int hits = objects[i] instanceof Geometry geometry
 				? geometry.collideWithClipped(ray, tMin, tMax, results)
