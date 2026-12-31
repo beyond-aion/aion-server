@@ -117,7 +117,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		// only apply to movement requested by the client. The speed penalty for moving sideways or backwards applies immediately.
 		float currentSpeed = StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), owner.getGameStats().getMovementSpeedFloat());
 		long nowMillis = System.currentTimeMillis();
-		long msElapsed = nowMillis - lastMoveUpdate;
+		long msElapsed = Math.max(0, nowMillis - lastMoveUpdate); // a packet may have updated it after nowMillis was taken
 		float futureXYDistPassed = Math.min(currentSpeed * msElapsed / 1000f, dist);
 		float futureZDistPassed = isJumping() ? Math.min(2 * msElapsed / 1000f, dist) : futureXYDistPassed;
 

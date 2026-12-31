@@ -122,6 +122,8 @@ class WorldPositionTest {
 			thread.join(30_000);
 		if (error.get() != null)
 			fail(error.get());
+		for (Thread thread : threads)
+			assertFalse(thread.isAlive(), "Threads are stuck");
 	}
 
 	private static Thread thread(Runnable action, CyclicBarrier start, CyclicBarrier end, AtomicReference<Throwable> error) {
