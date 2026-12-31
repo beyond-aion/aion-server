@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Sweetkr
  */
-public class SM_FORCED_MOVE extends AionServerPacket {
+public class SM_FORCED_MOVE extends SharedServerPacket {
 
 	private Creature creature;
 	private int objectId;
@@ -28,7 +27,7 @@ public class SM_FORCED_MOVE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(creature.getObjectId());
 		writeD(objectId);// targets objectId
 		writeC(16); // unk

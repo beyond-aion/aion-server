@@ -195,7 +195,6 @@ public class ArtifactAI extends NpcAI {
 		private Player player;
 		private SkillTemplate skill;
 		private int runCount = 1;
-		private SM_ABYSS_ARTIFACT_INFO3 pkt;
 		private SM_SYSTEM_MESSAGE message;
 
 		/**
@@ -206,7 +205,6 @@ public class ArtifactAI extends NpcAI {
 			this.artifact = artifact;
 			this.player = activator;
 			this.skill = skill;
-			this.pkt = new SM_ABYSS_ARTIFACT_INFO3(artifact.getLocationId());
 			this.message = STR_ARTIFACT_FIRE(activator.getRace().getL10n(), player.getName(), skill.getL10n());
 		}
 
@@ -218,23 +216,19 @@ public class ArtifactAI extends NpcAI {
 			final boolean start = (runCount == 1);
 			final boolean end = (runCount == artifact.getTemplate().getRepeatCount());
 			runCount++;
-			if (start) {
+			if (start)
 				artifact.setStatus(ArtifactStatus.ACTIVATED);
-			}
-			getOwner().getPosition().getWorldMapInstance().forEachPlayer(new Consumer<Player>() {
-
-				@Override
-				public void accept(Player player) {
+			if (start || end) {
+				SM_ABYSS_ARTIFACT_INFO3 artifactInfo = new SM_ABYSS_ARTIFACT_INFO3(artifact.getLocationId());
+				getOwner().getPosition().getWorldMapInstance().forEachPlayer(player -> {
 					if (start) {
 						PacketSendUtility.sendPacket(player, message);
-						PacketSendUtility.sendPacket(player, pkt);
+						PacketSendUtility.sendPacket(player, artifactInfo);
 					}
-					if (end) {
-						PacketSendUtility.sendPacket(player, pkt);
-					}
-				}
-
-			});
+					if (end)
+						PacketSendUtility.sendPacket(player, artifactInfo);
+				});
+			}
 			boolean pc = skill.getProperties().getTargetSpecies() == TargetSpeciesAttribute.PC;
 			artifact.forEachCreature(creature -> {
 				if (creature.getMaster() instanceof Player || (creature instanceof SiegeNpc && !pc)) {

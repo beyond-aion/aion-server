@@ -481,6 +481,9 @@ public class AttackUtil {
 			StatFunctions.checkIsBlockedHit(attacker, attacked, accMod);
 			StatFunctions.checkIsParriedHit(attacker, attacked, accMod);
 		}
+		if (status.isCounterSkill() && attacked instanceof Player player)
+			player.getCounterSkillWindows().open(status);
+
 		if (StatFunctions.checkIsPhysicalCriticalHit(attacker, attacked, isMainHand, criticalProb, isSkill)) {
 			status = switch (status) {
 				case BLOCK -> AttackStatus.CRITICAL_BLOCK;
@@ -498,8 +501,11 @@ public class AttackUtil {
 	 */
 	public static AttackStatus calculateMagicalStatus(Creature attacker, Creature attacked, int criticalProb, boolean isSkill) {
 		if (!isSkill) {
-			if (Rnd.get(1, 1000) <= StatFunctions.calculateMagicalResistRate(attacker, attacked, 0, SkillElement.NONE))
+			if (Rnd.get(1, 1000) <= StatFunctions.calculateMagicalResistRate(attacker, attacked, 0, SkillElement.NONE)) {
+				if (attacked instanceof Player player)
+					player.getCounterSkillWindows().open(AttackStatus.RESIST);
 				return AttackStatus.RESIST;
+			}
 		}
 
 		if (StatFunctions.calculateMagicalCriticalRate(attacker, attacked, criticalProb)) {

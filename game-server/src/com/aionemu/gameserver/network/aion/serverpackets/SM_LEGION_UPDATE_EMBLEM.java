@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.team.legion.LegionEmblem;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Simple, cura, Neon
  */
-public class SM_LEGION_UPDATE_EMBLEM extends AionServerPacket {
+public class SM_LEGION_UPDATE_EMBLEM extends SharedServerPacket {
 
 	private int legionId;
 	private byte emblemId;
@@ -28,7 +27,7 @@ public class SM_LEGION_UPDATE_EMBLEM extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(legionId);
 		writeC(emblemId);
 		writeC(emblemType);

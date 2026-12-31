@@ -1,12 +1,11 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Mr. Poke
  */
-public class SM_CRAFT_ANIMATION extends AionServerPacket {
+public class SM_CRAFT_ANIMATION extends SharedServerPacket {
 
 	private int playerObjId;
 	private int targetObjectId;
@@ -21,7 +20,7 @@ public class SM_CRAFT_ANIMATION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjId);
 		writeD(targetObjectId);
 		writeH(skillId);

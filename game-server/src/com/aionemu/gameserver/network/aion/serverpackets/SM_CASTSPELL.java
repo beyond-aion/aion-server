@@ -1,15 +1,14 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * This packet show casting spell animation.
  * 
  * @author alexa026, rhys2002
  */
-public class SM_CASTSPELL extends AionServerPacket {
+public class SM_CASTSPELL extends SharedServerPacket {
 
 	private final Creature effector;
 	private final int spellId;
@@ -43,7 +42,7 @@ public class SM_CASTSPELL extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(effector.getObjectId());
 		writeH(spellId);
 		writeC(level);

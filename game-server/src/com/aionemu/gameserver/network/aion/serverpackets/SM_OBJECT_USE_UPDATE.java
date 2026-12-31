@@ -5,13 +5,12 @@ import com.aionemu.gameserver.model.gameobjects.PostboxObject;
 import com.aionemu.gameserver.model.gameobjects.StorageObject;
 import com.aionemu.gameserver.model.gameobjects.UseableItemObject;
 import com.aionemu.gameserver.model.templates.housing.UseItemAction;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Rolandas
  */
-public class SM_OBJECT_USE_UPDATE extends AionServerPacket {
+public class SM_OBJECT_USE_UPDATE extends SharedServerPacket {
 
 	private int usingPlayerId;
 	private int ownerPlayerId;
@@ -29,7 +28,7 @@ public class SM_OBJECT_USE_UPDATE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(object.getObjectTemplate().getTypeId());
 		if (object instanceof PostboxObject || object instanceof StorageObject) {
 			writeD(usingPlayerId);

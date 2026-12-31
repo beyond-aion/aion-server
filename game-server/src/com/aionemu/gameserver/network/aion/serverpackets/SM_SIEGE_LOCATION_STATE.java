@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.siege.SiegeLocation;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Source
  */
-public class SM_SIEGE_LOCATION_STATE extends AionServerPacket {
+public class SM_SIEGE_LOCATION_STATE extends SharedServerPacket {
 
 	private int locationId;
 	private int state;
@@ -23,7 +22,7 @@ public class SM_SIEGE_LOCATION_STATE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(locationId);
 		writeC(state);
 	}

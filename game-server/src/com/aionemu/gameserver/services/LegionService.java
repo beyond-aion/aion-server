@@ -459,7 +459,10 @@ public class LegionService {
 	 */
 	private void updateMembersOfDisbandLegion(Legion legion, int unixTime) {
 		for (Player onlineLegionMember : legion.getOnlinePlayers()) {
-			PacketSendUtility.sendPacket(onlineLegionMember, new SM_LEGION_UPDATE_MEMBER(onlineLegionMember, 1300303, unixTime + ""));
+			LegionMember member = onlineLegionMember.getLegionMember();
+			if (member == null || member.getLegion() != legion)
+				continue;
+			PacketSendUtility.sendPacket(onlineLegionMember, new SM_LEGION_UPDATE_MEMBER(member, 1300303, unixTime + ""));
 			PacketSendUtility.sendPacket(onlineLegionMember, new SM_LEGION_EDIT(0x06, unixTime));
 		}
 	}
@@ -469,7 +472,10 @@ public class LegionService {
 	 */
 	private void updateMembersOfRecreateLegion(Legion legion) {
 		for (Player onlineLegionMember : legion.getOnlinePlayers()) {
-			PacketSendUtility.sendPacket(onlineLegionMember, new SM_LEGION_UPDATE_MEMBER(onlineLegionMember, 1300307, ""));
+			LegionMember member = onlineLegionMember.getLegionMember();
+			if (member == null || member.getLegion() != legion)
+				continue;
+			PacketSendUtility.sendPacket(onlineLegionMember, new SM_LEGION_UPDATE_MEMBER(member, 1300307, ""));
 			PacketSendUtility.sendPacket(onlineLegionMember, new SM_LEGION_EDIT(0x07));
 		}
 	}
@@ -545,8 +551,10 @@ public class LegionService {
 	 */
 	public void updateMemberInfo(Player player) {
 		LegionMember legionMember = player.getLegionMember();
+		if (legionMember == null)
+			return;
 		legionMember.setPlayerData(player);
-		PacketSendUtility.broadcastToLegion(player.getLegion(), new SM_LEGION_UPDATE_MEMBER(legionMember));
+		PacketSendUtility.broadcastToLegion(legionMember.getLegion(), new SM_LEGION_UPDATE_MEMBER(legionMember));
 	}
 
 	/**
@@ -669,11 +677,12 @@ public class LegionService {
 
 	private void addLegionMember(Legion legion, Player player, LegionRank rank) {
 		// Set legion member of player and save in the database
-		player.setLegionMember(new LegionMember(player.getObjectId(), legion));
-		player.getLegionMember().setPlayerData(player);
-		player.getLegionMember().setRank(rank);
-		LegionMemberDAO.saveNewLegionMember(player.getLegionMember());
-		legionMemberById.put(player.getObjectId(), player.getLegionMember());
+		LegionMember member = new LegionMember(player.getObjectId(), legion);
+		member.setPlayerData(player);
+		member.setRank(rank);
+		player.setLegionMember(member);
+		LegionMemberDAO.saveNewLegionMember(member);
+		legionMemberById.put(player.getObjectId(), member);
 
 		// Send the new legion member the required legion packets
 		PacketSendUtility.sendPacket(player, new SM_LEGION_INFO(legion));
@@ -681,7 +690,7 @@ public class LegionService {
 		updateLegionMemberList(player, false, player.getObjectId());
 
 		// Send legion member info to the members
-		PacketSendUtility.broadcastToLegion(legion, new SM_LEGION_ADD_MEMBER(player, false, 1300260, player.getName()));
+		PacketSendUtility.broadcastToLegion(legion, new SM_LEGION_ADD_MEMBER(player, rank, false, 1300260, player.getName()));
 		// Send legion emblem information
 		LegionEmblem legionEmblem = legion.getLegionEmblem();
 		PacketSendUtility.broadcastPacket(player, new SM_LEGION_UPDATE_EMBLEM(legion.getLegionId(), legionEmblem), true);
@@ -691,7 +700,7 @@ public class LegionService {
 
 		// Update legion member's appearance in game
 		PacketSendUtility.broadcastPacket(player,
-			new SM_LEGION_UPDATE_TITLE(player.getObjectId(), legion.getLegionId(), legion.getName(), player.getLegionMember().getRank()), true);
+			new SM_LEGION_UPDATE_TITLE(player.getObjectId(), legion.getLegionId(), legion.getName(), rank), true);
 		legion.addBonus();
 	}
 
@@ -741,7 +750,10 @@ public class LegionService {
 	}
 
 	public void onLogin(Player activePlayer) {
-		Legion legion = activePlayer.getLegion();
+		LegionMember member = activePlayer.getLegionMember();
+		if (member == null)
+			return;
+		Legion legion = member.getLegion();
 
 		// Tell all legion members player has come online
 		LegionService.getInstance().updateMemberInfo(activePlayer);
@@ -750,7 +762,7 @@ public class LegionService {
 		PacketSendUtility.broadcastToLegion(legion, SM_SYSTEM_MESSAGE.STR_MSG_NOTIFY_LOGIN_GUILD(activePlayer.getName()), activePlayer.getObjectId());
 
 		// Send member add to player
-		PacketSendUtility.broadcastToLegion(legion, new SM_LEGION_ADD_MEMBER(activePlayer, true, 0, ""));
+		PacketSendUtility.broadcastToLegion(legion, new SM_LEGION_ADD_MEMBER(activePlayer, member.getRank(), true, 0, ""));
 
 		// Send legion info packets
 		PacketSendUtility.sendPacket(activePlayer, new SM_LEGION_INFO(legion));

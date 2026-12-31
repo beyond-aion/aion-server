@@ -4,15 +4,14 @@ import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * Emotion packet
  * 
  * @author SoulKeeper, -Enomine-
  */
-public class SM_EMOTION extends AionServerPacket {
+public class SM_EMOTION extends SharedServerPacket {
 
 	/**
 	 * Object id of emotion sender
@@ -90,7 +89,7 @@ public class SM_EMOTION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(senderObjectId);
 		writeC(emotionType.getTypeId());
 		writeH(state);

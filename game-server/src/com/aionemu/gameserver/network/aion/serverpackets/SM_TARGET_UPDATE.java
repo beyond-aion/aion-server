@@ -1,23 +1,26 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
+import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Sweetkr
  */
-public class SM_TARGET_UPDATE extends AionServerPacket {
+public class SM_TARGET_UPDATE extends SharedServerPacket {
 
-	private Player player;
+	private final int playerId;
+	private final int targetId;
 
 	public SM_TARGET_UPDATE(Player player) {
-		this.player = player;
+		playerId = player.getObjectId();
+		VisibleObject target = player.getTarget();
+		targetId = target == null ? 0 : target.getObjectId();
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
-		writeD(player.getObjectId());
-		writeD(player.getTarget() == null ? 0 : player.getTarget().getObjectId());
+	protected void writeImpl() {
+		writeD(playerId);
+		writeD(targetId);
 	}
 }

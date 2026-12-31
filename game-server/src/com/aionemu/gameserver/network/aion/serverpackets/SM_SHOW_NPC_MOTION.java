@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * Controls waypoint-driven animations for an NPC (resetting active motion, playing a one-shot waypoint action, playing a timed rest animation, or
  * overriding the movement animation along a route).
  */
-public class SM_SHOW_NPC_MOTION extends AionServerPacket {
+public class SM_SHOW_NPC_MOTION extends SharedServerPacket {
 
 	public enum MotionType {
 		/** Clears any active waypoint motion (e.g. when entering combat). */
@@ -50,7 +49,7 @@ public class SM_SHOW_NPC_MOTION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(npcObjectId);
 		writeC(motionType.getId());
 		writeD(motion);

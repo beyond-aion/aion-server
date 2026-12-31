@@ -2,6 +2,7 @@ package com.aionemu.gameserver.utils;
 
 import java.util.function.Predicate;
 
+import com.aionemu.commons.network.netty.PacketBroadcast;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -9,6 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.legion.Legion;
+import com.aionemu.gameserver.network.aion.AionConnection;
 import com.aionemu.gameserver.network.aion.AionServerPacket;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MESSAGE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
@@ -72,8 +74,9 @@ public class PacketSendUtility {
 	 * Sends a packet to the given player
 	 */
 	public static void sendPacket(Player player, AionServerPacket packet) {
-		if (player.isOnline())
-			player.getClientConnection().sendPacket(packet);
+		AionConnection connection = player.getClientConnection();
+		if (connection != null)
+			connection.sendPacket(packet);
 	}
 
 	/**
@@ -85,53 +88,34 @@ public class PacketSendUtility {
 	 *          true if packet should also be sent to this player
 	 */
 	public static void broadcastPacket(Player player, AionServerPacket packet, boolean toSelf) {
-		if (toSelf)
-			sendPacket(player, packet);
-
-		broadcastPacket(player, packet);
+		broadcastPacket(player, packet, toSelf, null);
 	}
 
 	/**
 	 * Broadcasts a packet to all players that the given object knows.
 	 */
 	public static void broadcastPacket(VisibleObject object, AionServerPacket packet) {
-		object.getKnownList().forEachPlayer(player -> sendPacket(player, packet));
+		broadcastPacket(object, packet, false, null);
 	}
 
 	/**
 	 * Broadcasts a packet to all players that the given object knows and which match the filter.
 	 */
 	public static void broadcastPacket(VisibleObject object, AionServerPacket packet, Predicate<Player> filter) {
-		object.getKnownList().forEachPlayer(player -> {
-			if (filter.test(player))
-				sendPacket(player, packet);
-		});
+		broadcastPacket(object, packet, false, filter);
 	}
 
 	/**
 	 * Broadcasts a packet to all players, that the given object knows and the object itself, if it's a player.
 	 */
 	public static void broadcastPacketAndReceive(VisibleObject visibleObject, AionServerPacket packet) {
-		if (visibleObject instanceof Player player)
-			sendPacket(player, packet);
-
-		broadcastPacket(visibleObject, packet);
+		broadcastPacket(visibleObject, packet, true, null);
 	}
 
 	public static void broadcastPacketAndReceive(Creature creature, AionServerPacket packet, AIEventType et) {
-		if (creature instanceof Player player)
-			sendPacket(player, packet);
-
-		broadcastPacketAndAIEvent(creature, packet, et);
-	}
-
-	public static void broadcastPacketAndAIEvent(Creature creature, AionServerPacket packet, AIEventType et) {
-		creature.getKnownList().forEachObject(object -> {
-			if (object instanceof Player player)
-				sendPacket(player, packet);
-			else if (et != null && object instanceof Npc npc)
-				npc.getAi().onCreatureEvent(et, creature);
-		});
+		broadcastPacket(creature, packet, true, null);
+		if (et != null)
+			creature.getKnownList().forEachNpc(npc -> npc.getAi().onCreatureEvent(et, creature));
 	}
 
 	/**
@@ -142,16 +126,28 @@ public class PacketSendUtility {
 	 * @param toSelf
 	 *          true if packet should also be sent to this player
 	 * @param filter
-	 *          filter determining who should be messaged
+	 *          filter determining who should be messaged, or null for all players
 	 */
 	public static void broadcastPacket(VisibleObject object, AionServerPacket packet, boolean toSelf, Predicate<Player> filter) {
-		if (toSelf && object instanceof Player player)
-			sendPacket(player, packet);
-
+		PacketBroadcast<AionServerPacket> broadcast = createBroadcast(object, packet, toSelf);
 		object.getKnownList().forEachPlayer(player -> {
-			if (filter.test(player))
-				sendPacket(player, packet);
+			if (filter == null || filter.test(player))
+				addReceiver(broadcast, player);
 		});
+		broadcast.send();
+	}
+
+	private static PacketBroadcast<AionServerPacket> createBroadcast(VisibleObject object, AionServerPacket packet, boolean toSelf) {
+		PacketBroadcast<AionServerPacket> broadcast = new PacketBroadcast<>(packet);
+		if (toSelf && object instanceof Player player)
+			addReceiver(broadcast, player);
+		return broadcast;
+	}
+
+	private static void addReceiver(PacketBroadcast<AionServerPacket> broadcast, Player player) {
+		AionConnection connection = player.getClientConnection();
+		if (connection != null)
+			broadcast.add(connection);
 	}
 
 	/**
@@ -208,7 +204,9 @@ public class PacketSendUtility {
 	 * Broadcasts a packet to all players who can see the specified object.
 	 */
 	public static void broadcastToSightedPlayers(VisibleObject object, AionServerPacket packet, boolean toSelf) {
-		broadcastPacket(object, packet, toSelf, other -> other.getKnownList().sees(object));
+		PacketBroadcast<AionServerPacket> broadcast = createBroadcast(object, packet, toSelf);
+		object.getKnownList().forEachSightedPlayer(player -> addReceiver(broadcast, player));
+		broadcast.send();
 	}
 
 	/**

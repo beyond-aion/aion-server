@@ -1,26 +1,32 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.configs.network.NetworkConfig;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.team.legion.LegionMember;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Simple
  */
-public class SM_LEGION_UPDATE_MEMBER extends AionServerPacket {
+public class SM_LEGION_UPDATE_MEMBER extends SharedServerPacket {
 
-	private final LegionMember legionMember;
+	private final int playerId;
+	private final int rankId;
+	private final int classId;
+	private final int level;
+	private final int worldId;
+	private final boolean online;
+	private final int lastOnline;
 	private final int msgId;
 	private final String text;
 
-	public SM_LEGION_UPDATE_MEMBER(Player player, int msgId, String text) {
-		this(player.getLegionMember(), msgId, text);
-	}
-
 	public SM_LEGION_UPDATE_MEMBER(LegionMember legionMember, int msgId, String text) {
-		this.legionMember = legionMember;
+		playerId = legionMember.getObjectId();
+		rankId = legionMember.getRank().getRankId();
+		classId = legionMember.getPlayerClass().getClassId();
+		level = legionMember.getLevel();
+		worldId = legionMember.getWorldId();
+		online = legionMember.isOnline();
+		lastOnline = online ? 0 : legionMember.getLastOnlineEpochSeconds();
 		this.msgId = msgId;
 		this.text = text;
 	}
@@ -30,14 +36,14 @@ public class SM_LEGION_UPDATE_MEMBER extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
-		writeD(legionMember.getObjectId());
-		writeC(legionMember.getRank().getRankId());
-		writeC(legionMember.getPlayerClass().getClassId());
-		writeC(legionMember.getLevel());
-		writeD(legionMember.getWorldId());
-		writeC(legionMember.isOnline() ? 1 : 0);
-		writeD(legionMember.isOnline() ? 0 : legionMember.getLastOnlineEpochSeconds());
+	protected void writeImpl() {
+		writeD(playerId);
+		writeC(rankId);
+		writeC(classId);
+		writeC(level);
+		writeD(worldId);
+		writeC(online ? 1 : 0);
+		writeD(lastOnline);
 		writeD(NetworkConfig.GAMESERVER_ID); // TODO: add to account model?
 		writeD(msgId);
 		writeS(text);

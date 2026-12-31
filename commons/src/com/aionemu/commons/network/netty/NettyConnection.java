@@ -81,7 +81,21 @@ public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends E
 				return;
 			}
 		}
-		channel.writeAndFlush(packet, channel.voidPromise());
+		if (prepare(packet))
+			channel.writeAndFlush(packet, channel.voidPromise());
+	}
+
+	/**
+	 * @return False if the packet can't be sent. The error is only logged, since it must not affect what the packet informs about.
+	 */
+	static boolean prepare(BaseServerPacket<?> packet) {
+		try {
+			packet.prepare();
+			return true;
+		} catch (Exception e) {
+			log.error("Could not prepare {}", packet, e);
+			return false;
+		}
 	}
 
 	/**
@@ -140,14 +154,11 @@ public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends E
 	}
 
 	/**
-	 * Writes the packet on an I/O thread. The same packet instance can be sent to several connections, whose I/O threads may differ, so it is
-	 * written by one thread at a time.
+	 * Writes the packet on an I/O thread.
 	 */
 	@SuppressWarnings("unchecked")
 	final void encode(BaseServerPacket<?> packet, ByteBuf out) {
-		synchronized (packet) {
-			writePacket((P) packet, out);
-		}
+		writePacket((P) packet, out);
 	}
 
 	/**
@@ -241,6 +252,16 @@ public abstract class NettyConnection<P extends BaseServerPacket<?>, S extends E
 	@SuppressWarnings("unchecked")
 	protected void writePacket(P packet, ByteBuf buffer) {
 		((BaseServerPacket<NettyConnection<?, ?>>) packet).write(this, buffer);
+	}
+
+	/**
+	 * Encrypts the packet at the end of the buffer on an I/O thread, if the protocol is encrypted. The encryption may append data to the packet, but
+	 * must update the size header then.
+	 *
+	 * @param start
+	 *          Index of the packet's size header. Everything before belongs to other packets.
+	 */
+	protected void encrypt(ByteBuf buffer, int start) {
 	}
 
 	/**

@@ -3,14 +3,10 @@ package com.aionemu.gameserver.network.aion.serverpackets;
 import java.util.List;
 import java.util.Set;
 
-import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.EffectReserved;
-import com.aionemu.gameserver.skillengine.model.EffectResult;
 import com.aionemu.gameserver.skillengine.model.Skill;
 
 /**
@@ -18,20 +14,20 @@ import com.aionemu.gameserver.skillengine.model.Skill;
  * 
  * @author alexa026, Sweetkr
  */
-public class SM_CASTSPELL_RESULT extends AionServerPacket {
+public class SM_CASTSPELL_RESULT extends SharedServerPacket {
 
-	private Creature effector;
+	private final Creature effector;
 	private final int effectorHpPercentage; // calculated once instead of for each receiver, since this applies all max HP modifiers
-	private Creature target;
-	private Skill skill;
-	private int cooldown;
-	private int hitTime;
-	private List<Effect> effects;
-	private int dashStatus;
-	private int targetType;
-	private boolean chainSuccess;
+	private final Creature target;
+	private final Skill skill;
+	private final int cooldown;
+	private final int hitTime;
+	private final List<Effect> effects;
+	private final int dashStatus;
+	private final int targetType;
+	private final boolean chainSuccess;
 
-	public SM_CASTSPELL_RESULT(Skill skill, List<Effect> effects, int hitTime, boolean chainSuccess, int dashStatus) {
+	public SM_CASTSPELL_RESULT(Skill skill, List<Effect> effects, int hitTime, boolean chainSuccess, int dashStatus, int targetType) {
 		this.skill = skill;
 		this.effector = skill.getEffector();
 		this.effectorHpPercentage = effector.getLifeStats().getHpPercentage();
@@ -39,18 +35,13 @@ public class SM_CASTSPELL_RESULT extends AionServerPacket {
 		this.effects = effects;
 		this.cooldown = skill.getCooldown();
 		this.chainSuccess = chainSuccess;
-		this.targetType = 0;
+		this.targetType = targetType;
 		this.hitTime = hitTime;
 		this.dashStatus = dashStatus;
 	}
 
-	public SM_CASTSPELL_RESULT(Skill skill, List<Effect> effects, int hitTime, boolean chainSuccess, int dashStatus, int targetType) {
-		this(skill, effects, hitTime, chainSuccess, dashStatus);
-		this.targetType = targetType;
-	}
-
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(effector.getObjectId());
 		writeC(targetType);
 		switch (targetType) {
@@ -174,15 +165,6 @@ public class SM_CASTSPELL_RESULT extends AionServerPacket {
 				writeC(er.getType().getValue());// HP - 0 , MP - 1, FP - 2, DP - 3?
 				writeD(er.getValueToSend());
 				writeC(er.getAttackStatus().getId());
-				boolean isCounter = effect.getAttackStatus().isCounterSkill();
-				if (effect.getEffectResult() == EffectResult.RESIST)
-					isCounter = true;
-				// setting counter skill from packet to have the best synchronization of time with client
-				if (effect.getEffected() instanceof Player) {
-					if (isCounter)
-						((Player) effect.getEffected()).setLastCounterSkill(effect.getEffectResult() == EffectResult.RESIST ? AttackStatus.RESIST : effect
-							.getAttackStatus());
-				}
 
 				/**
 				 * shield Type: 1: reflector 2: normal shield 8: protect effect (ex. skillId: 417 Bodyguard) 16: mp shield TODO find out 4

@@ -10,6 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.player.PlayerCommonData;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.templates.cp.CPType;
 import com.aionemu.gameserver.network.aion.AionConnection;
+import com.aionemu.gameserver.network.aion.iteminfo.EquippedItemsWriter;
 import com.aionemu.gameserver.services.conquerorAndProtectorSystem.CPInfo;
 import com.aionemu.gameserver.services.conquerorAndProtectorSystem.ConquerorAndProtectorService;
 
@@ -91,7 +92,7 @@ public class SM_PLAYER_INFO extends AbstractPlayerInfoPacket {
 		writeH(pcd.getDp());
 		writeC(0x00);// unk (0x00)
 
-		writeEquippedItems(player.getEquipment().getEquippedForAppearance());
+		new EquippedItemsWriter(player.getEquipment().getEquippedForAppearance()).writeMe(buf);
 
 		writeD(playerAppearance.getSkinRGB());
 		writeD(playerAppearance.getHairRGB());

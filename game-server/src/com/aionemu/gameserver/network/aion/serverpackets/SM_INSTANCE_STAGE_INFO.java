@@ -1,12 +1,11 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author xTz
  */
-public class SM_INSTANCE_STAGE_INFO extends AionServerPacket {
+public class SM_INSTANCE_STAGE_INFO extends SharedServerPacket {
 
 	private int type;
 	private int event;
@@ -19,7 +18,7 @@ public class SM_INSTANCE_STAGE_INFO extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(type);
 		writeD(0);
 		writeH(event);

@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author alexa026, ATracer, kecimis
  */
-public class SM_ATTACK_STATUS extends AionServerPacket {
+public class SM_ATTACK_STATUS extends SharedServerPacket {
 
 	private static final int CRITICAL_DISPLAY_CODE = 12;
 
@@ -133,7 +132,7 @@ public class SM_ATTACK_STATUS extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(objectId);
 		writeD(value);
 		writeC(type.getValue());

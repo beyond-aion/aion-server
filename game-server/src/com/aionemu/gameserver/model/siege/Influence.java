@@ -18,22 +18,15 @@ import com.aionemu.gameserver.services.SiegeService;
  */
 public class Influence {
 
-	private static final Influence instance = new Influence();
-	private Map<Integer, Map<SiegeRace, Integer>> influencesByWorld;
-	private Map<SiegeRace, Integer> globalInfluences;
-	private float elyosInfluenceRate;
-	private float asmoInfluenceRate;
-	private float balaurInfluenceRate;
+	private static volatile Influence instance = new Influence();
+
+	private final Map<Integer, Map<SiegeRace, Integer>> influencesByWorld;
+	private final Map<SiegeRace, Integer> globalInfluences;
+	private final float elyosInfluenceRate;
+	private final float asmoInfluenceRate;
+	private final float balaurInfluenceRate;
 
 	private Influence() {
-		recalculateInfluence();
-	}
-
-	public static Influence getInstance() {
-		return instance;
-	}
-
-	public void recalculateInfluence() {
 		influencesByWorld = calculateFortressWorldInfluences();
 		globalInfluences = calculateGlobalInfluences(influencesByWorld);
 		elyosInfluenceRate = getInfluence(SiegeRace.ELYOS) / 100f;
@@ -41,7 +34,18 @@ public class Influence {
 		balaurInfluenceRate = getInfluence(SiegeRace.BALAUR) / 100f;
 	}
 
-	private Map<Integer, Map<SiegeRace, Integer>> calculateFortressWorldInfluences() {
+	/**
+	 * @return The result of the last calculation. It never changes, so all its values belong together.
+	 */
+	public static Influence getInstance() {
+		return instance;
+	}
+
+	public static synchronized void recalculate() {
+		instance = new Influence();
+	}
+
+	private static Map<Integer, Map<SiegeRace, Integer>> calculateFortressWorldInfluences() {
 		Map<Integer, Map<SiegeRace, Integer>> fortressWorldInfluences = new LinkedHashMap<>();
 		for (SiegeLocation sLoc : SiegeService.getInstance().getSiegeLocations().values()) {
 			int influence = sLoc.getInfluenceValue();
@@ -57,7 +61,7 @@ public class Influence {
 		return fortressWorldInfluences;
 	}
 
-	private Map<SiegeRace, Integer> calculateGlobalInfluences(Map<Integer, Map<SiegeRace, Integer>> influencesByWorld) {
+	private static Map<SiegeRace, Integer> calculateGlobalInfluences(Map<Integer, Map<SiegeRace, Integer>> influencesByWorld) {
 		if (influencesByWorld.isEmpty())
 			return Collections.emptyMap();
 		return influencesByWorld.values().stream().flatMap(e -> e.entrySet().stream())

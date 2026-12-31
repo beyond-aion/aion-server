@@ -37,12 +37,14 @@ public class AionPipelineTest {
 	private EmbeddedChannel channel;
 	private AionConnection connection;
 	private long serverKey, clientKey;
+	private ByteBuf received = Unpooled.EMPTY_BUFFER;
 
 	@BeforeAll
 	public static void initConfig() {
 		NetworkConfig.PACKET_PROCESSOR_MAX_PENDING_PACKETS_PER_CONNECTION = 500;
 		NetworkConfig.MAX_PENDING_SEND_KILOBYTES = 4096;
 		NetworkConfig.MAX_SEND_STALL_SECONDS = 60;
+		NetworkConfig.SEND_INTERVAL_MILLIS = 1;
 		NetworkConfig.CLIENT_AUTH_TIMEOUT_SECONDS = 60;
 	}
 
@@ -75,6 +77,7 @@ public class AionPipelineTest {
 
 	@AfterEach
 	public void close() {
+		received.release();
 		channel.finishAndReleaseAll();
 	}
 
@@ -82,18 +85,18 @@ public class AionPipelineTest {
 	 * @return The opcode and body of the next server packet, decrypted.
 	 */
 	private ServerPacket readServerPacket() {
-		channel.advanceTimeBy(1, TimeUnit.MILLISECONDS); // packets sent in quick succession are sent together
-		channel.runPendingTasks();
-		channel.runScheduledPendingTasks();
-		ByteBuf out;
-		while ((out = channel.readOutbound()) != null && !out.isReadable()) // a dropped packet leaves an empty write
-			out.release();
-		assertNotNull(out, "no packet was sent");
-		int size = out.readUnsignedShortLE();
-		assertEquals(size - 2, out.readableBytes());
-		byte[] data = new byte[size - 2];
-		out.readBytes(data);
-		out.release();
+		while (!received.isReadable()) { // a dropped packet can leave an empty write
+			received.release();
+			channel.advanceTimeBy(1, TimeUnit.MILLISECONDS); // packets sent in quick succession are sent together
+			channel.runPendingTasks();
+			channel.runScheduledPendingTasks();
+			received = channel.readOutbound();
+			if (received == null)
+				received = Unpooled.EMPTY_BUFFER;
+			assertNotSame(Unpooled.EMPTY_BUFFER, received, "no packet was sent");
+		}
+		byte[] data = new byte[received.readUnsignedShortLE() - 2];
+		received.readBytes(data);
 		byte prev = 0;
 		for (int i = 0; i < data.length; i++) {
 			byte cipher = data[i];
@@ -192,6 +195,57 @@ public class AionPipelineTest {
 		connection.sendPacket(new TestPacket(3, false));
 		assertEquals(3, readServerPacket().body().readableBytes());
 		assertTrue(channel.isOpen());
+	}
+
+	/**
+	 * Its body is a number that grows with every {@link #writeImpl()}.
+	 */
+	private static class SharedTestPacket extends SharedServerPacket {
+
+		static {
+			register(996, SharedTestPacket.class);
+		}
+
+		private int writes;
+
+		@Override
+		protected void writeImpl() {
+			writeD(++writes);
+		}
+	}
+
+	@Test
+	public void encryptsEachPacketOfOneBufferSeparately() {
+		readServerPacketsOfSize(20, 8, 1, 0, 200, 13);
+		readServerPacketsOfSize(7, 64);
+	}
+
+	private void readServerPacketsOfSize(int... bodySizes) {
+		connection.sendPacket(new TestPacket(5, false)); // sent immediately, the following ones together a millisecond later
+		for (int size : bodySizes) {
+			connection.sendPacket(new TestPacket(size, false));
+			connection.sendPacket(new TestPacket(size, true));
+		}
+		assertEquals(5, readServerPacket().body().readableBytes());
+		for (int size : bodySizes) {
+			ServerPacket packet = readServerPacket();
+			assertEquals(999, packet.opcode());
+			assertArrayEquals(new byte[size], ByteBufUtil.getBytes(packet.body()));
+		}
+		assertFalse(received.isReadable());
+	}
+
+	@Test
+	public void writesSharedPacketsOnlyOnce() {
+		SharedTestPacket packet = new SharedTestPacket();
+		for (int i = 0; i < 3; i++)
+			connection.sendPacket(packet);
+		for (int i = 0; i < 3; i++) {
+			ServerPacket received = readServerPacket();
+			assertEquals(996, received.opcode());
+			assertEquals(1, received.body().readIntLE());
+			assertFalse(received.body().isReadable());
+		}
 	}
 
 	@Test

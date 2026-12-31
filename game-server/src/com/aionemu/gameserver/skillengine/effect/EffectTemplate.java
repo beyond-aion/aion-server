@@ -289,11 +289,13 @@ public abstract class EffectTemplate {
 	}
 
 	protected boolean isDodgedOrResisted(Effect effect, StatEnum statEnum) {
-		if (effect.isSubEffect()) {
-			return !checkEffectResistRate(effect, statEnum) || (!isNoResist() && !checkDodgeOrResistRate(effect));
-		} else {
-			return !isNoResist() && (!checkEffectResistRate(effect, statEnum) || !checkDodgeOrResistRate(effect));
-		}
+		if (isNoResist() && !effect.isSubEffect())
+			return false;
+		if (checkEffectResistRate(effect, statEnum) && (isNoResist() || checkDodgeOrResistRate(effect)))
+			return false;
+
+		effect.setDodgedOrResisted();
+		return true;
 	}
 
 	/**

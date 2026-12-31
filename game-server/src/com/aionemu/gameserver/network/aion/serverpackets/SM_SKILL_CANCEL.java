@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Sweetkr
  */
-public class SM_SKILL_CANCEL extends AionServerPacket {
+public class SM_SKILL_CANCEL extends SharedServerPacket {
 
 	private Creature creature;
 	private int skillId;
@@ -18,7 +17,7 @@ public class SM_SKILL_CANCEL extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(creature.getObjectId());
 		writeH(skillId);
 	}

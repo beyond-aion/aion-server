@@ -5,14 +5,13 @@ import java.util.Map;
 import com.aionemu.gameserver.model.siege.FortressLocation;
 import com.aionemu.gameserver.model.siege.Influence;
 import com.aionemu.gameserver.model.siege.SiegeRace;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.services.SiegeService;
 
-public class SM_FORTRESS_STATUS extends AionServerPacket {
+public class SM_FORTRESS_STATUS extends SharedServerPacket {
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		Map<Integer, FortressLocation> fortresses = SiegeService.getInstance().getFortresses();
 		Influence inf = Influence.getInstance();
 

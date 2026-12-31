@@ -1,14 +1,13 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.team.legion.Legion;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.services.abyss.AbyssRankingCache;
 
 /**
  * @author Simple
  */
-public class SM_LEGION_EDIT extends AionServerPacket {
+public class SM_LEGION_EDIT extends SharedServerPacket {
 
 	private int type;
 	private Legion legion;
@@ -36,7 +35,7 @@ public class SM_LEGION_EDIT extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeC(type);
 		switch (type) {
 			case 0x00: // Change Legion Level

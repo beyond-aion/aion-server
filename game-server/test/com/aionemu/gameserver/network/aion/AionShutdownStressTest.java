@@ -41,6 +41,7 @@ public class AionShutdownStressTest {
 		NetworkConfig.PACKET_PROCESSOR_MAX_PENDING_PACKETS_PER_CONNECTION = 500;
 		NetworkConfig.MAX_PENDING_SEND_KILOBYTES = Integer.getInteger("shutdown.max_pending_kb", 4096);
 		NetworkConfig.MAX_SEND_STALL_SECONDS = 60;
+		NetworkConfig.SEND_INTERVAL_MILLIS = 1;
 		NetworkConfig.CLIENT_AUTH_TIMEOUT_SECONDS = 0;
 	}
 

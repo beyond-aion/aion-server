@@ -5,8 +5,7 @@ import static com.aionemu.gameserver.network.aion.serverpackets.AbstractPlayerIn
 import java.util.Collection;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.services.conquerorAndProtectorSystem.CPInfo;
 import com.aionemu.gameserver.services.conquerorAndProtectorSystem.ConquerorAndProtectorService;
 
@@ -15,7 +14,7 @@ import com.aionemu.gameserver.services.conquerorAndProtectorSystem.ConquerorAndP
  * 
  * @author Source, xTz
  */
-public class SM_CONQUEROR_PROTECTOR extends AionServerPacket {
+public class SM_CONQUEROR_PROTECTOR extends SharedServerPacket {
 
 	private int type;
 	private int buffLvl;
@@ -45,7 +44,7 @@ public class SM_CONQUEROR_PROTECTOR extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(type);
 		writeD(0x01);
 		writeD(0x01);

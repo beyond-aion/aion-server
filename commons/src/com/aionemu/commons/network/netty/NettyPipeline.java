@@ -23,17 +23,17 @@ public class NettyPipeline {
 	 *          Larger packets close the connection.
 	 * @param maxSentPacketSize
 	 *          Larger packets are logged and dropped.
-	 * @param cryptHandler
-	 *          Handler that decrypts received packets (without their size header) and encrypts sent packets (with it, so it can update the size), or
-	 *          null if the data is not encrypted.
+	 * @param decryptHandler
+	 *          Handler that decrypts received packets (without their size header), or null if the data is not encrypted. For sent packets, see
+	 *          {@link NettyConnection#encrypt}.
 	 */
 	public static void init(Channel channel, NettyConnection<?, ?> connection, int maxReceivedPacketSize, int maxSentPacketSize,
-		ChannelHandler cryptHandler) {
+		ChannelHandler decryptHandler) {
 		channel.attr(CONNECTION).set(connection);
 		ChannelPipeline pipeline = channel.pipeline();
 		pipeline.addLast("frameDecoder", new FrameDecoder(maxReceivedPacketSize));
-		if (cryptHandler != null)
-			pipeline.addLast("crypt", cryptHandler);
+		if (decryptHandler != null)
+			pipeline.addLast("decrypt", decryptHandler);
 		pipeline.addLast("packetEncoder", new PacketEncoder(connection, maxSentPacketSize));
 		pipeline.addLast("connectionHandler", new ConnectionHandler(connection));
 	}

@@ -7,14 +7,13 @@ import com.aionemu.gameserver.model.animations.AttackHandAnimation;
 import com.aionemu.gameserver.model.animations.AttackTypeAnimation;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.skillengine.model.Effect;
 
 /**
  * @author -Nemesiss-, Sweetkr
  */
-public class SM_ATTACK extends AionServerPacket {
+public class SM_ATTACK extends SharedServerPacket {
 
 	private int attackno;
 	private int time;
@@ -45,7 +44,7 @@ public class SM_ATTACK extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(attacker.getObjectId());
 		writeC(attackno);
 		writeH(time);
@@ -86,11 +85,6 @@ public class SM_ATTACK extends AionServerPacket {
 					writeH(0);
 				}
 				break;
-		}
-		// setting counter skill from packet to have the best synchronization of time with client
-		if (target instanceof Player) {
-			if (attackList.get(0).getAttackStatus().isCounterSkill())
-				((Player) target).setLastCounterSkill(attackList.get(0).getAttackStatus());
 		}
 
 		writeH(0);

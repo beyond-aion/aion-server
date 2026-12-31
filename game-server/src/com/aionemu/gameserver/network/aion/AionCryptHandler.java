@@ -6,16 +6,13 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.gameserver.network.Crypt;
 
 import io.netty.buffer.ByteBuf;
-import io.netty.channel.ChannelDuplexHandler;
 import io.netty.channel.ChannelHandlerContext;
-import io.netty.channel.ChannelPromise;
-import io.netty.util.ReferenceCountUtil;
+import io.netty.channel.ChannelInboundHandlerAdapter;
 
 /**
- * Decrypts the packets of an Aion game client and encrypts the packets sent to it. Runs on the I/O thread of the channel only, so the
- * encryption state needs no synchronization.
+ * Decrypts the packets of an Aion game client. Runs on the I/O thread of the channel only, so the encryption state needs no synchronization.
  */
-class AionCryptHandler extends ChannelDuplexHandler {
+class AionCryptHandler extends ChannelInboundHandlerAdapter {
 
 	private static final Logger log = LoggerFactory.getLogger(AionCryptHandler.class);
 	private static final int MAX_CORRUPT_PACKETS_BEFORE_DISCONNECT = 3;
@@ -68,19 +65,5 @@ class AionCryptHandler extends ChannelDuplexHandler {
 		}
 		decryptedAny = true;
 		ctx.fireChannelRead(frame);
-	}
-
-	@Override
-	public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) {
-		if (msg instanceof ByteBuf packet && packet.readableBytes() > 2) {
-			try {
-				crypt.encrypt(packet, packet.readerIndex() + 2); // everything after the size header
-			} catch (RuntimeException e) {
-				ReferenceCountUtil.release(packet);
-				promise.setFailure(e);
-				return;
-			}
-		}
-		ctx.write(msg, promise);
 	}
 }

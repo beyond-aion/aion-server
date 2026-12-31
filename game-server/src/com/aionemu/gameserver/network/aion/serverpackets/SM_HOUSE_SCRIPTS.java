@@ -5,13 +5,12 @@ import java.util.List;
 import java.util.function.Function;
 
 import com.aionemu.gameserver.model.house.PlayerScript;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Rolandas, Neon, Sykra
  */
-public class SM_HOUSE_SCRIPTS extends AionServerPacket {
+public class SM_HOUSE_SCRIPTS extends SharedServerPacket {
 
 	public static final int STATIC_BODY_SIZE = 6;
 	private static final byte[] SCRIPT_PADDING = { -51, -51, -51, -51, -51, -51, -51, -51 }; // values seem to not matter, but length does
@@ -27,11 +26,11 @@ public class SM_HOUSE_SCRIPTS extends AionServerPacket {
 
 	public SM_HOUSE_SCRIPTS(int houseAddress, List<PlayerScript> scripts) {
 		this.houseAddress = houseAddress;
-		this.scripts = scripts;
+		this.scripts = List.copyOf(scripts);
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(houseAddress);
 		writeH(scripts.size());
 		for (PlayerScript script : scripts) {

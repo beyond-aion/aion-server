@@ -38,6 +38,10 @@ public class LoginConnection extends NettyConnection<AionServerPacket, LoginConn
 
 	private static final int MAX_PACKET_SIZE = 8192 * 2;
 	/**
+	 * The checksum and the padding to whole Blowfish blocks that the encryption appends at most.
+	 */
+	private static final int MAX_ENCRYPTION_OVERHEAD = 16;
+	/**
 	 * Time a client that chose a game server has to log in there after leaving the login server. Afterwards its session key is no longer accepted.
 	 */
 	static volatile long joinTimeoutMillis = 60_000;
@@ -86,8 +90,16 @@ public class LoginConnection extends NettyConnection<AionServerPacket, LoginConn
 	public static void initChannel(Channel channel, Executor packetExecutor) {
 		LoginConnection connection = new LoginConnection(channel, packetExecutor);
 		// the encryption appends to the packet after its size was checked
-		NettyPipeline.init(channel, connection, MAX_PACKET_SIZE, MAX_PACKET_SIZE - LoginCryptHandler.MAX_ENCRYPTION_OVERHEAD,
+		NettyPipeline.init(channel, connection, MAX_PACKET_SIZE, MAX_PACKET_SIZE - MAX_ENCRYPTION_OVERHEAD,
 			new LoginCryptHandler(connection, connection.cryptEngine));
+	}
+
+	@Override
+	protected final void encrypt(ByteBuf buffer, int start) {
+		buffer.ensureWritable(MAX_ENCRYPTION_OVERHEAD);
+		int size = cryptEngine.encrypt(buffer, start + 2, buffer.writerIndex() - start - 2) + 2;
+		buffer.writerIndex(start + size);
+		buffer.setShortLE(start, size);
 	}
 
 	/**

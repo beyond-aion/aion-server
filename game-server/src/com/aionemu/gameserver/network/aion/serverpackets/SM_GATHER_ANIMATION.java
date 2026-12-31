@@ -1,12 +1,11 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author orz, Yeats
  */
-public class SM_GATHER_ANIMATION extends AionServerPacket {
+public class SM_GATHER_ANIMATION extends SharedServerPacket {
 
 	private int playerObjId;
 	private int gatherableObjId;
@@ -21,7 +20,7 @@ public class SM_GATHER_ANIMATION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjId);
 		writeD(gatherableObjId);
 		writeH(skillId);

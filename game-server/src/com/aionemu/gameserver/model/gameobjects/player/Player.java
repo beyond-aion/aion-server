@@ -10,7 +10,7 @@ import com.aionemu.gameserver.configs.main.SecurityConfig;
 import com.aionemu.gameserver.controllers.FlyController;
 import com.aionemu.gameserver.controllers.PlayerController;
 import com.aionemu.gameserver.controllers.attack.AggroList;
-import com.aionemu.gameserver.controllers.attack.AttackStatus;
+import com.aionemu.gameserver.controllers.attack.CounterSkillWindows;
 import com.aionemu.gameserver.controllers.attack.PlayerAggroList;
 import com.aionemu.gameserver.controllers.effect.PlayerEffectController;
 import com.aionemu.gameserver.controllers.movement.PlayerMoveController;
@@ -152,7 +152,7 @@ public class Player extends Creature {
 	private long hitTimeBoostExpireTimeMillis;
 	private float hitTimeBoostCastSpeed;
 	private ChainSkills chainSkills;
-	private final Map<AttackStatus, Long> lastCounterSkill = new HashMap<>();
+	private final CounterSkillWindows counterSkillWindows = new CounterSkillWindows();
 
 	private long prisonEndTimeMillis = 0;
 	private long gatherRestrictionMillis;
@@ -1157,24 +1157,8 @@ public class Player extends Creature {
 		return chainSkills;
 	}
 
-	public void setLastCounterSkill(AttackStatus status) {
-		AttackStatus result = AttackStatus.getBaseStatus(status);
-
-		switch (result) {
-			case DODGE:
-			case PARRY:
-			case BLOCK:
-			case RESIST:
-				lastCounterSkill.put(result, System.currentTimeMillis());
-				break;
-		}
-	}
-
-	public long getLastCounterSkill(AttackStatus status) {
-		if (lastCounterSkill.get(status) == null)
-			return 0;
-
-		return lastCounterSkill.get(status);
+	public CounterSkillWindows getCounterSkillWindows() {
+		return counterSkillWindows;
 	}
 
 	/**

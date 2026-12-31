@@ -1,9 +1,8 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
-public class SM_FORTRESS_INFO extends AionServerPacket {
+public class SM_FORTRESS_INFO extends SharedServerPacket {
 
 	private int locationId;
 	private boolean teleportStatus;
@@ -14,7 +13,7 @@ public class SM_FORTRESS_INFO extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(locationId);
 		writeC(teleportStatus ? 1 : 0);
 	}

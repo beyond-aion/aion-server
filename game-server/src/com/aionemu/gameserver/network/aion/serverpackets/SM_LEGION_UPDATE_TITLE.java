@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.team.legion.LegionRank;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author sweetkr
  */
-public class SM_LEGION_UPDATE_TITLE extends AionServerPacket {
+public class SM_LEGION_UPDATE_TITLE extends SharedServerPacket {
 
 	private final int playerObjectId;
 	private final int legionId;
@@ -22,7 +21,7 @@ public class SM_LEGION_UPDATE_TITLE extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjectId);
 		writeD(legionId);
 		writeS(legionName);

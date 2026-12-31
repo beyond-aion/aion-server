@@ -1,6 +1,6 @@
 package com.aionemu.gameserver.network.aion.clientpackets;
 
-import static com.aionemu.gameserver.network.aion.serverpackets.AbstractHouseInfoPacket.SIGN_NOTICE_MAX_LENGTH;
+import static com.aionemu.gameserver.network.aion.serverpackets.HouseInfoWriter.SIGN_NOTICE_MAX_LENGTH;
 
 import org.slf4j.LoggerFactory;
 

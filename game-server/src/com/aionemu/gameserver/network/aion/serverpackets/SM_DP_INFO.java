@@ -1,12 +1,11 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Sweetkr
  */
-public class SM_DP_INFO extends AionServerPacket {
+public class SM_DP_INFO extends SharedServerPacket {
 
 	private int playerObjectId;
 	private int currentDp;
@@ -17,7 +16,7 @@ public class SM_DP_INFO extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(playerObjectId);
 		writeH(currentDp);
 	}

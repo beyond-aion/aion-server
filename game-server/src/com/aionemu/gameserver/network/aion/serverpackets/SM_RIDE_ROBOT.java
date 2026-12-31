@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.gameobjects.player.Player;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author Cheatkiller
  */
-public class SM_RIDE_ROBOT extends AionServerPacket {
+public class SM_RIDE_ROBOT extends SharedServerPacket {
 
 	private int robotId;
 	private int objectId;
@@ -22,7 +21,7 @@ public class SM_RIDE_ROBOT extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(objectId);
 		writeD(robotId);
 	}

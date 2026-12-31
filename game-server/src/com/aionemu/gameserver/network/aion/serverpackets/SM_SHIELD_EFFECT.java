@@ -1,36 +1,40 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
-import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 import com.aionemu.gameserver.model.siege.SiegeLocation;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 import com.aionemu.gameserver.services.SiegeService;
 
 /**
  * @author xTz, Source
  */
-public class SM_SHIELD_EFFECT extends AionServerPacket {
+public class SM_SHIELD_EFFECT extends SharedServerPacket {
 
-	private Collection<SiegeLocation> locations;
+	private record Shield(int locationId, int active) {
 
-	public SM_SHIELD_EFFECT(Collection<SiegeLocation> locations) {
-		this.locations = locations;
-	}
-
-	public SM_SHIELD_EFFECT(int location) {
-		this.locations = new ArrayList<>();
-		this.locations.add(SiegeService.getInstance().getSiegeLocation(location));
-	}
-
-	@Override
-	protected void writeImpl(AionConnection con) {
-		writeH(locations.size());
-		for (SiegeLocation loc : locations) {
-			writeD(loc.getLocationId());
-			writeC(loc.isUnderShield() ? 1 : 0);
+		Shield(SiegeLocation location) {
+			this(location.getLocationId(), location.isUnderShield() ? 1 : 0);
 		}
 	}
 
+	private final List<Shield> locations;
+
+	public SM_SHIELD_EFFECT(Collection<SiegeLocation> locations) {
+		this.locations = locations.stream().map(Shield::new).toList();
+	}
+
+	public SM_SHIELD_EFFECT(int locationId) {
+		locations = List.of(new Shield(SiegeService.getInstance().getSiegeLocation(locationId)));
+	}
+
+	@Override
+	protected void writeImpl() {
+		writeH(locations.size());
+		for (Shield location : locations) {
+			writeD(location.locationId());
+			writeC(location.active());
+		}
+	}
 }

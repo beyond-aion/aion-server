@@ -1,40 +1,35 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
+import java.util.List;
+
 import com.aionemu.gameserver.model.assemblednpc.AssembledNpc;
 import com.aionemu.gameserver.model.assemblednpc.AssembledNpcPart;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author xTz
  */
-public class SM_NPC_ASSEMBLER extends AionServerPacket {
+public class SM_NPC_ASSEMBLER extends SharedServerPacket {
 
-	private AssembledNpc assembledNpc;
-	private int routeId;
-	private long timeOnMap;
+	private final List<AssembledNpcPart> parts;
+	private final int routeId;
+	private final long timeOnMap;
 
 	public SM_NPC_ASSEMBLER(AssembledNpc assembledNpc) {
-		this.assembledNpc = assembledNpc;
-		if (assembledNpc != null) {
-			this.routeId = assembledNpc.getRouteId();
-			timeOnMap = assembledNpc.getTimeOnMap();
-		}
+		parts = assembledNpc == null ? List.of() : List.copyOf(assembledNpc.getAssembledParts());
+		routeId = assembledNpc == null ? 0 : assembledNpc.getRouteId();
+		timeOnMap = assembledNpc == null ? 0 : assembledNpc.getTimeOnMap();
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
-		if (assembledNpc != null) {
-			writeD(assembledNpc.getAssembledParts().size()); // size
-			for (AssembledNpcPart npc : assembledNpc.getAssembledParts()) {
-				writeD(routeId); // routeId
-				writeD(npc.getObject()); // objectId
-				writeD(npc.getNpcId()); // npc Id
-				writeD(npc.getStaticId()); // static Id
-				writeQ(timeOnMap); // time
-			}
-		} else {
-			writeD(0);
+	protected void writeImpl() {
+		writeD(parts.size());
+		for (AssembledNpcPart part : parts) {
+			writeD(routeId);
+			writeD(part.getObject());
+			writeD(part.getNpcId());
+			writeD(part.getStaticId());
+			writeQ(timeOnMap);
 		}
 	}
 }

@@ -1,13 +1,12 @@
 package com.aionemu.gameserver.network.aion.serverpackets;
 
 import com.aionemu.gameserver.model.animations.ActionAnimation;
-import com.aionemu.gameserver.network.aion.AionConnection;
-import com.aionemu.gameserver.network.aion.AionServerPacket;
+import com.aionemu.gameserver.network.aion.SharedServerPacket;
 
 /**
  * @author ATracer
  */
-public class SM_ACTION_ANIMATION extends AionServerPacket {
+public class SM_ACTION_ANIMATION extends SharedServerPacket {
 
 	private int targetObjectId;
 	private ActionAnimation actionAnimation;
@@ -24,7 +23,7 @@ public class SM_ACTION_ANIMATION extends AionServerPacket {
 	}
 
 	@Override
-	protected void writeImpl(AionConnection con) {
+	protected void writeImpl() {
 		writeD(targetObjectId);
 		writeH(actionAnimation.getId());
 		writeD(levelOrObjectId);
