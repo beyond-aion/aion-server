@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <absolute_stats>
-    <stats_set id="1">
+    <stats_set id="1" attack_type="PHYSICAL">
         <modifiers>
             <abs name="POWER" value="1"/>
             <abs name="HEALTH" value="2"/>
@@ -60,6 +60,7 @@
             <abs name="SPEED" value="411100"/>
             <abs name="FLY_SPEED" value="412100"/>
             <abs name="ATTACK_RANGE" value="413200"/>
+            <abs name="ATTACK_GAP" value="200"/>
             <abs name="ATTACK_SPEED" value="415"/>
             <abs name="BOOST_CASTING_TIME" value="500"/>
             <abs name="POISON_RESISTANCE" value="511"/>
@@ -110,7 +111,7 @@
             <abs name="NOFLY_RESISTANCE_PENETRATION" value="633"/>
         </modifiers>
     </stats_set>
-    <stats_set id="2">
+    <stats_set id="2" attack_type="MAGICAL_WIND">
         <modifiers>
             <abs name="POWER" value="21"/>
             <abs name="HEALTH" value="22"/>
@@ -170,6 +171,7 @@
             <abs name="SPEED" value="511200"/>
             <abs name="FLY_SPEED" value="512200"/>
             <abs name="ATTACK_RANGE" value="513200"/>
+            <abs name="ATTACK_GAP" value="300"/>
             <abs name="ATTACK_SPEED" value="515"/>
             <abs name="BOOST_CASTING_TIME" value="1500"/>
             <abs name="POISON_RESISTANCE" value="711"/>
@@ -296,35 +298,35 @@
             <abs name="MAXHP" value="1000"/>
         </modifiers>
     </stats_set>
-    <stats_set id="11">
+    <stats_set id="11" attack_type="PHYSICAL">
         <modifiers>
             <abs name="MIN_DAMAGES" value="1000"/>
             <abs name="MAX_DAMAGES" value="1000"/>
             <abs name="HIT_COUNT" value="1"/>
         </modifiers>
     </stats_set>
-    <stats_set id="12">
+    <stats_set id="12" attack_type="PHYSICAL">
         <modifiers>
             <abs name="MIN_DAMAGES" value="2000"/>
             <abs name="MAX_DAMAGES" value="5000"/>
             <abs name="HIT_COUNT" value="1"/>
         </modifiers>
     </stats_set>
-    <stats_set id="13">
+    <stats_set id="13" attack_type="MAGICAL_WIND">
         <modifiers>
             <abs name="MIN_DAMAGES" value="1000"/>
             <abs name="MAX_DAMAGES" value="1000"/>
             <abs name="HIT_COUNT" value="1"/>
         </modifiers>
     </stats_set>
-    <stats_set id="14">
+    <stats_set id="14" attack_type="MAGICAL_WIND">
         <modifiers>
             <abs name="MIN_DAMAGES" value="2000"/>
             <abs name="MAX_DAMAGES" value="5000"/>
             <abs name="HIT_COUNT" value="1"/>
         </modifiers>
     </stats_set>
-    <stats_set id="15">
+    <stats_set id="15" attack_type="PHYSICAL">
         <modifiers>
             <abs name="POWER" value="500"/>
             <abs name="KNOWLEDGE" value="500"/>
@@ -333,7 +335,7 @@
             <abs name="HIT_COUNT" value="1"/>
         </modifiers>
     </stats_set>
-    <stats_set id="16">
+    <stats_set id="16" attack_type="PHYSICAL">
         <modifiers>
             <abs name="MIN_DAMAGES" value="1000"/>
             <abs name="MAX_DAMAGES" value="1000"/>
@@ -356,7 +358,7 @@
             <abs name="ATTACK_SPEED" value="5000"/>
         </modifiers>
     </stats_set>
-    <stats_set id="19">
+    <stats_set id="19" attack_type="MAGICAL_WIND">
         <modifiers>
             <abs name="MIN_DAMAGES" value="1000"/>
             <abs name="MAX_DAMAGES" value="1000"/>
@@ -370,7 +372,7 @@
             <abs name="FLY_SPEED" value="40000"/>
         </modifiers>
     </stats_set>
-    <stats_set id="20">
+    <stats_set id="20" attack_type="PHYSICAL">
         <modifiers>
             <abs name="MIN_DAMAGES" value="1000"/>
             <abs name="MAX_DAMAGES" value="3000"/>
@@ -443,7 +445,7 @@
             <abs name="NOFLY_RESISTANCE_PENETRATION" value="500"/>
         </modifiers>
     </stats_set>
-    <stats_set id="22">
+    <stats_set id="22" attack_type="PHYSICAL">
         <modifiers>
             <abs name="MAXHP" value="200000"/>
             <abs name="MAXHP" value="100000" bonus="true"/>
@@ -468,11 +470,12 @@
             <abs name="SPEED" value="50000"/>
             <abs name="FLY_SPEED" value="50000"/>
             <abs name="ATTACK_RANGE" value="30000"/>
+            <abs name="ATTACK_GAP" value="5000"/>
             <abs name="ATTACK_SPEED" value="200"/>
             <abs name="BOOST_CASTING_TIME" value="1000"/>
         </modifiers>
     </stats_set>
-    <stats_set id="23">
+    <stats_set id="23" attack_type="PHYSICAL">
         <modifiers>
             <abs name="MAXHP" value="200"/>
             <abs name="MAXMP" value="200"/>
@@ -487,7 +490,7 @@
             <abs name="ATTACK_SPEED" value="1000"/>
         </modifiers>
     </stats_set>
-    <stats_set id="24">
+    <stats_set id="24" attack_type="MAGICAL_WIND">
         <modifiers>
             <abs name="MAXHP" value="100000"/>
             <abs name="MAXHP" value="50000" bonus="true"/>
@@ -515,6 +518,7 @@
             <abs name="SPEED" value="0"/>
             <abs name="FLY_SPEED" value="0"/>
             <abs name="ATTACK_RANGE" value="50000"/>
+            <abs name="ATTACK_GAP" value="5000"/>
             <abs name="ATTACK_SPEED" value="200"/>
             <abs name="BOOST_CASTING_TIME" value="1000"/>
         </modifiers>
@@ -579,11 +583,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="30">
@@ -610,11 +614,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="31">
@@ -642,11 +646,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="32">
@@ -678,11 +682,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="33">
@@ -711,11 +715,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="34">
@@ -742,11 +746,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="35">
@@ -774,11 +778,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="36">
@@ -823,11 +827,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="37">
@@ -872,11 +876,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="38">
@@ -921,11 +925,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="39">
@@ -970,11 +974,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="40">
@@ -1020,11 +1024,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="41">
@@ -1073,11 +1077,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="42">
@@ -1122,11 +1126,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="43">
@@ -1172,11 +1176,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="44">
@@ -1221,11 +1225,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="45">
@@ -1270,11 +1274,11 @@
             <abs name="SNARE_RESISTANCE" value="9999"/>
             <abs name="SLOW_RESISTANCE" value="9999"/>
             <abs name="SPIN_RESISTANCE" value="9999"/>
+            <abs name="ROOT_RESISTANCE" value="9999"/>
             <abs name="BIND_RESISTANCE" value="9999"/>
             <abs name="DEFORM_RESISTANCE" value="9999"/>
             <abs name="PULLED_RESISTANCE" value="9999"/>
             <abs name="NOFLY_RESISTANCE" value="9999"/>
-            <abs name="ROOT_RESISTANCE" value="9999"/>
         </modifiers>
     </stats_set>
     <stats_set id="46">
@@ -1297,6 +1301,7 @@
             <abs name="MAGICAL_CRITICAL" value="0"/>
             <abs name="MAGICAL_ACCURACY" value="4000"/>
             <abs name="SPEED" value="8000"/>
+            <abs name="PROC_REDUCE_RATE" value="1000"/>
         </modifiers>
     </stats_set>
     <stats_set id="47">
@@ -1319,6 +1324,7 @@
             <abs name="MAGICAL_CRITICAL" value="0"/>
             <abs name="MAGICAL_ACCURACY" value="4000"/>
             <abs name="SPEED" value="10000"/>
+            <abs name="PROC_REDUCE_RATE" value="1000"/>
         </modifiers>
     </stats_set>
 </absolute_stats>

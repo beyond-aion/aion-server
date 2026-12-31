@@ -12,10 +12,10 @@ import com.aionemu.gameserver.model.gameobjects.*;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.items.ItemSlot;
 import com.aionemu.gameserver.model.items.NpcEquippedGear;
+import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.item.ItemAttackType;
 import com.aionemu.gameserver.model.templates.item.enums.ItemGroup;
-import com.aionemu.gameserver.model.templates.item.enums.ItemSubType;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.skillengine.effect.*;
 import com.aionemu.gameserver.skillengine.effect.modifier.ActionModifier;
@@ -32,12 +32,15 @@ import com.aionemu.gameserver.utils.stats.StatFunctions;
  */
 public class AttackUtil {
 
+	private static final float ABSOLUTE_WEAPON_DAMAGE_CRITICAL_MULTIPLIER = 1.7f;
+	private static final int MAX_HITS_PER_ATTACK = 16;
+
 	/**
 	 * This method calculates the physical attack status and damage in the following order: <br>
 	 * 1. calculate status<br>
 	 * 2. calculate main & off hand damage<br>
 	 * 3. apply stat modifiers<br>
-	 * 4. amplify damage by hit count<br>
+	 * 4. resolve shields, then add any additional hits<br>
 	 * @param attacker Creature attacking
 	 * @param attacked Creature being attacked
 	 * @return {@code List<AttackResult>} containing the results for each hand
@@ -46,31 +49,20 @@ public class AttackUtil {
 		AttackStatus attackStatus = calculatePhysicalStatus(attacker, attacked, true, 0, 100, false, false);
 		List<AttackResult> attackResultList = StatFunctions.calculateAttackDamage(attacker, SkillElement.NONE, attackStatus, calculationTypes);
 		adjustDamageByStatModifiers(attacker, attacked, attackStatus, attackResultList, SkillElement.NONE);
-		amplifyDamageByAdditionalHitCount(attacker, attackStatus, attackResultList);
-		modifyDamageByNpcAi(attacker, attacked, attackResultList);
-		attacked.getObserveController().checkShieldStatus(attackResultList, null, attacker);
+		finishAutoAttack(attacker, attacked, attackResultList);
 		return attackResultList;
 	}
 
 	public static void adjustDamageByStatModifiers(Creature attacker, Creature attacked, AttackStatus status, List<AttackResult> attackResultList, SkillElement element) {
 		float mainMultiplier = 1;
 		float offMultiplier = 1;
-		int reduceMax = Integer.MAX_VALUE;
-		float reduceRatio = 0;
+		boolean blocked = false;
 		switch (AttackStatus.getBaseStatus(status)) {
 			case DODGE:
 			case RESIST:
 				return;
 			case BLOCK:
-				if (attacked instanceof Player p) {
-					Item shield = p.getEquipment().getEquippedShield();
-					if (shield != null) {
-						reduceMax = shield.getItemTemplate().getWeaponStats().getReduceMax();
-						reduceRatio = attacked.getGameStats().getReverseStat(StatEnum.DAMAGE_REDUCE, 100).getCurrent() / 100f;
-					}
-				} else {
-					reduceRatio = 10; // NPCs reduce damage by min. 10%. TODO: Implement blocking for npcs without shield + check ratio for different npcs
-				}
+				blocked = true; // TODO: Implement blocking for npcs without shield (min. 10%) + check ratio for different npcs
 				break;
 			case PARRY:
 				mainMultiplier *= 0.6f;
@@ -80,7 +72,11 @@ public class AttackUtil {
 
 		if (status.isCritical()) {
 			mainMultiplier = 1.5f;
-			if (element == SkillElement.NONE) {
+			boolean absoluteDamage = hasAbsoluteWeaponDamage(attacker);
+			if (absoluteDamage) {
+				mainMultiplier = ABSOLUTE_WEAPON_DAMAGE_CRITICAL_MULTIPLIER;
+				offMultiplier = ABSOLUTE_WEAPON_DAMAGE_CRITICAL_MULTIPLIER;
+			} else if (element == SkillElement.NONE) {
 				ItemGroup mainHandGroup = getWeaponGroup(attacker, true);
 				if (mainHandGroup != null) {
 					mainMultiplier = getWeaponMultiplier(mainHandGroup);
@@ -89,16 +85,14 @@ public class AttackUtil {
 						offMultiplier = getWeaponMultiplier(offHandGroup);
 					}
 				}
-			}
+			} else if (attacker instanceof Player)
+				offMultiplier = mainMultiplier;
 			if (attacked instanceof Player) {
-				int fortitude;
-				if (element == SkillElement.NONE) { // if stat != null ? why
-					fortitude = attacked.getGameStats().getStat(StatEnum.PHYSICAL_CRITICAL_DAMAGE_REDUCE, 0).getCurrent();
-				} else {
-					fortitude = attacked.getGameStats().getStat(StatEnum.MAGICAL_CRITICAL_DAMAGE_REDUCE, 0).getCurrent();
-				}
-				mainMultiplier = (mainMultiplier - fortitude / 1000f);
-				offMultiplier = (offMultiplier + fortitude / 1000f);
+				StatEnum fortitude = element == SkillElement.NONE ? StatEnum.PHYSICAL_CRITICAL_DAMAGE_REDUCE : StatEnum.MAGICAL_CRITICAL_DAMAGE_REDUCE;
+				float reduction = attacked.getGameStats().getStat(fortitude, 0).getCurrent() / 1000f;
+				mainMultiplier = Math.max(1f, mainMultiplier - reduction);
+				// Ordinary physical off-hand criticals gain damage from the target's strike fortitude.
+				offMultiplier = Math.max(1f, offMultiplier + (element == SkillElement.NONE && !absoluteDamage ? reduction : -reduction));
 			}
 		}
 
@@ -115,13 +109,8 @@ public class AttackUtil {
 			float damage = attackResultList.get(i).getDamage() - (defense / 10);
 			damage *= damageMultiplier;
 			damage = StatFunctions.adjustStatByMovementModifier(attacker, attackStat, damage);
-			if (reduceRatio > 0) {
-				float dmgToReduce = damage - (damage * reduceRatio);
-				if (dmgToReduce > reduceMax) {
-					dmgToReduce = reduceMax;
-				}
-				damage -= dmgToReduce;
-			}
+			if (blocked)
+				damage = calculateBlockedDamage(attacked, damage);
 			damage = StatFunctions.adjustDamageByPvpOrPveModifiers(attacker, attacked, damage, 0, false, element);
 			if (damage < 1) {
 				damage = 1;
@@ -130,35 +119,31 @@ public class AttackUtil {
 		}
 	}
 
-	private static int[] calculateAdditionalHitCount(Creature attacker, AttackStatus status, List<AttackResult> attackList) {
-		int[] hitCount = new int[2];
-		if (attacker instanceof Player p && (status != AttackStatus.DODGE && status != AttackStatus.RESIST)) {
-			Item mainHandWeapon = p.getEquipment().getMainHandWeapon();
-			if (mainHandWeapon != null) {
-				hitCount[0] = Rnd.get(0, mainHandWeapon.getItemTemplate().getWeaponStats().getHitCount()) - 1;
-				if (attackList.size() > 1) {
-					Item offHandWeapon = p.getEquipment().getOffHandWeapon();
-					if (offHandWeapon != null && offHandWeapon.getItemTemplate().getItemSubType() != ItemSubType.SHIELD) {
-						hitCount[1] = Rnd.get(0, offHandWeapon.getItemTemplate().getWeaponStats().getHitCount() - 1);
-					}
-				}
-			}
+	private static void finishAutoAttack(Creature attacker, Creature attacked, List<AttackResult> attackList) {
+		int firstHitCount = attackList.size();
+		int mainDamage = firstHitCount == 0 ? 0 : attackList.getFirst().getDamage();
+		int offDamage = firstHitCount < 2 ? 0 : attackList.get(1).getDamage();
+		modifyDamageByNpcAi(attacker, attacked, attackList);
+		attacked.getObserveController().checkShieldStatus(attackList, null, attacker);
+		if (!(attacker instanceof Player player) || firstHitCount == 0 || attackList.getFirst().getDamage() < 9
+			|| firstHitCount > 1 && attackList.get(1).getDamage() < 9)
+			return;
 
+		int mainHits = rollAdditionalHits(player.getGameStats().getHitCount().getCurrent());
+		int offHits = firstHitCount < 2 ? 0 : rollAdditionalHits(player.getGameStats().getOffHandHitCount().getCurrent());
+		// The first hits determine eligibility after shields, but the follow-up damage uses the amounts before absorption.
+		for (int i = 0; i < Math.max(mainHits, offHits) && attackList.size() < MAX_HITS_PER_ATTACK; i++) {
+			if (i < mainHits)
+				attackList.add(new AttackResult(Math.max(1, mainDamage / 10), AttackStatus.NORMALHIT, attackList.getFirst().getHitType()));
+			if (i < offHits && attackList.size() < MAX_HITS_PER_ATTACK)
+				attackList.add(new AttackResult(Math.max(1, offDamage / 10), AttackStatus.OFFHAND_NORMALHIT, attackList.get(1).getHitType()));
 		}
-		return hitCount;
+		if (attackList.size() > firstHitCount)
+			modifyDamageByNpcAi(attacker, attacked, attackList.subList(firstHitCount, attackList.size()));
 	}
 
-	private static void amplifyDamageByAdditionalHitCount(Creature attacker, AttackStatus status, List<AttackResult> attackList) {
-		int[] hitCount = calculateAdditionalHitCount(attacker, status, attackList);
-		for (int i = 0; i < hitCount[0] + hitCount[1]; i++) {
-			if (i < hitCount[0]) { // amplify main hand damage
-				if (attackList.get(0).getDamage() >= 10)
-					attackList.add(new AttackResult((int) (attackList.get(0).getDamage() * 0.1), AttackStatus.NORMALHIT, attackList.get(0).getHitType()));
-			} else { // amplify off hand damage
-				if (attackList.get(1).getDamage() >= 10)
-					attackList.add(new AttackResult((int)(attackList.get(1).getDamage() * 0.1), AttackStatus.OFFHAND_NORMALHIT, attackList.get(1).getHitType()));
-			}
-		}
+	private static int rollAdditionalHits(int hitCount) {
+		return hitCount > 1 ? Rnd.get(1, hitCount) - 1 : 0;
 	}
 
 	private static void modifyDamageByNpcAi(Creature attacker, Creature attacked, List<AttackResult> attackStatus) {
@@ -174,9 +159,17 @@ public class AttackUtil {
 		}
 	}
 
+	/**
+	 * An absolute stat set replaces the blocked percentage as well as the limit of the shield. Retail multiplies the damage by that percentage without
+	 * dividing it by 100, so there a set always blocks its full limit.
+	 */
 	private static float calculateBlockedDamage(Creature attacked, float damage) {
-		int reduceStat = attacked.getGameStats().getReverseStat(StatEnum.DAMAGE_REDUCE, 100).getCurrent();
-		float reduceVal = damage - (damage * reduceStat / 100);
+		Stat2 reduceStat = attacked.getGameStats().getReverseStat(StatEnum.DAMAGE_REDUCE, 100);
+		if (reduceStat.isAbsolute()) {
+			Stat2 limit = attacked.getGameStats().getStat(StatEnum.DAMAGE_REDUCE_MAX, Integer.MAX_VALUE);
+			return damage - Math.min(damage * reduceStat.getCurrent() / 100, limit.getCurrent());
+		}
+		float reduceVal = damage - (damage * reduceStat.getCurrent() / 100);
 		if (attacked instanceof Player) {
 			Item shield = ((Player) attacked).getEquipment().getEquippedShield();
 			if (shield != null) {
@@ -188,24 +181,27 @@ public class AttackUtil {
 		return damage - reduceVal;
 	}
 
-	private static float calculateWeaponCritical(SkillElement element, Creature attacked, float damage, ItemGroup group, int critAddDmg, StatEnum stat, boolean isMain) {
-		float coeficient = 1.5f;
-		if (element == SkillElement.NONE && group != null) {
-			coeficient = getWeaponMultiplier(group);
+	private static float calculateWeaponCritical(SkillElement element, Creature attacker, Creature attacked, float damage, int critAddDmg,
+		StatEnum fortitude) {
+		float coefficient = 1.5f;
+		if (element == SkillElement.NONE) {
+			ItemGroup group = getWeaponGroup(attacker, true);
+			if (hasAbsoluteWeaponDamage(attacker))
+				coefficient = ABSOLUTE_WEAPON_DAMAGE_CRITICAL_MULTIPLIER;
+			else if (group != null)
+				coefficient = getWeaponMultiplier(group);
 		}
 
-		if (stat != null && attacked instanceof Player) { // Strike Fortitude lowers the crit multiplier
-			switch (stat) {
-				case PHYSICAL_CRITICAL_DAMAGE_REDUCE, MAGICAL_CRITICAL_DAMAGE_REDUCE -> {
-					int fortitude = attacked.getGameStats().getStat(stat, 0).getCurrent();
-					coeficient = isMain ? (coeficient - fortitude / 1000f) : (coeficient + fortitude / 1000f);
-				}
-			}
-		}
+		if (attacked instanceof Player)
+			coefficient -= attacked.getGameStats().getStat(fortitude, 0).getCurrent() / 1000f;
 
 		// add critical add dmg
-		coeficient += critAddDmg / 100f;
-		return damage * coeficient;
+		coefficient += critAddDmg / 100f;
+		return damage * Math.max(1f, coefficient);
+	}
+
+	private static boolean hasAbsoluteWeaponDamage(Creature attacker) {
+		return attacker instanceof Player player && player.getGameStats().hasAbsoluteWeaponDamage();
 	}
 
 	private static float getWeaponMultiplier(ItemGroup group) {
@@ -244,7 +240,16 @@ public class AttackUtil {
 		if (effector instanceof Player p && p.getEquipment().isDualWeaponEquipped())
 			calculationTypes.add(CalculationType.DUAL_WIELD);
 		if (!useTemplateDmg) {
-			if (effector instanceof SummonedObject && !(effector instanceof Servant)) {
+			OptionalInt absoluteDamage = element == SkillElement.NONE && effector instanceof Player player
+				? player.getGameStats().rollAbsoluteWeaponDamage() : OptionalInt.empty();
+			if (absoluteDamage.isPresent()) {
+				baseAttack = absoluteDamage.getAsInt();
+				if (effect.getSkillType() == SkillType.MAGICAL)
+					ht = HitType.MAHIT;
+				AttackStatus baseStatus = AttackStatus.getBaseStatus(status);
+				if (baseStatus != AttackStatus.DODGE && baseStatus != AttackStatus.RESIST)
+					damage = baseAttack;
+			} else if (effector instanceof SummonedObject && !(effector instanceof Servant)) {
 				ht = effect.getSkillType() == SkillType.MAGICAL ? HitType.MAHIT : HitType.PHHIT;
 				baseAttack = effector.getGameStats().getMainHandPAttack(calculationTypes).getBase();
 				weaponAttack = StatFunctions.calculateAttackDamage(effect.getEffector(), SkillElement.NONE, status, calculationTypes);
@@ -320,7 +325,7 @@ public class AttackUtil {
 		if (status.isCritical() && !useTemplateDmg) {
 			int critAddDmg = template.calculateCritAddDmg(effect);
 			StatEnum stat = element == SkillElement.NONE ? StatEnum.PHYSICAL_CRITICAL_DAMAGE_REDUCE : StatEnum.MAGICAL_CRITICAL_DAMAGE_REDUCE;
-			damage = calculateWeaponCritical(element, effected, damage, getWeaponGroup(effector, true), critAddDmg, stat, true);
+			damage = calculateWeaponCritical(element, effector, effected, damage, critAddDmg, stat);
 		}
 
 		if (isPhysical) {
@@ -410,7 +415,7 @@ public class AttackUtil {
 	 * 1. calculate status<br>
 	 * 2. calculate main & off hand damage<br>
 	 * 3. apply stat modifiers<br>
-	 * 4. amplify damage by hit count<br>
+	 * 4. resolve shields, then add any additional hits<br>
 	 * @param attacker Creature attacking
 	 * @param attacked Creature being attacked
 	 * @return {@code List<AttackResult>} containing the results for each hand
@@ -419,9 +424,7 @@ public class AttackUtil {
 		AttackStatus attackStatus = calculateMagicalStatus(attacker, attacked, 100, false);
 		List<AttackResult> attackResultList = StatFunctions.calculateAttackDamage(attacker, element, attackStatus, calculationTypes);
 		adjustDamageByStatModifiers(attacker, attacked, attackStatus, attackResultList, element);
-		amplifyDamageByAdditionalHitCount(attacker, attackStatus, attackResultList);
-		modifyDamageByNpcAi(attacker, attacked, attackResultList);
-		attacked.getObserveController().checkShieldStatus(attackResultList, null, attacker);
+		finishAutoAttack(attacker, attacked, attackResultList);
 		return attackResultList;
 	}
 
@@ -438,8 +441,8 @@ public class AttackUtil {
 			AttackStatus status = effect.isMagicalCritical(template.getPosition()) ? AttackStatus.CRITICAL : AttackStatus.NORMALHIT;
 			if (status == AttackStatus.CRITICAL) {
 				int critAddDmg = template.calculateCritAddDmg(effect);
-				damage = calculateWeaponCritical(template.getElement(), effected, damage, getWeaponGroup(effector, true), critAddDmg,
-					StatEnum.MAGICAL_CRITICAL_DAMAGE_REDUCE, true);
+				damage = calculateWeaponCritical(template.getElement(), effector, effected, damage, critAddDmg,
+					StatEnum.MAGICAL_CRITICAL_DAMAGE_REDUCE);
 			}
 			damage = StatFunctions.adjustDamageByPvpOrPveModifiers(effector, effected, damage, effect.getPvpDamage(), false, template.getElement());
 		}
