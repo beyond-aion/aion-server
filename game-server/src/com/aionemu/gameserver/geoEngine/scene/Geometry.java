@@ -126,16 +126,6 @@ public non-sealed class Geometry extends Spatial {
 		return box;
 	}
 
-	public float getWorldCenterX() {
-		BoundingBox modelBound = (BoundingBox) getModelBound();
-		return m00 * modelBound.getCenterX() + m01 * modelBound.getCenterY() + m02 * modelBound.getCenterZ() + m03;
-	}
-
-	public float getWorldCenterY() {
-		BoundingBox modelBound = (BoundingBox) getModelBound();
-		return m10 * modelBound.getCenterX() + m11 * modelBound.getCenterY() + m12 * modelBound.getCenterZ() + m13;
-	}
-
 	public Vector3f transformPoint(Vector3f vec, Vector3f store) {
 		float vx = vec.x, vy = vec.y, vz = vec.z;
 		store.x = m00 * vx + m01 * vy + m02 * vz + m03;

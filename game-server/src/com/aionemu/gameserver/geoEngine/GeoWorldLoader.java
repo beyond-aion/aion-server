@@ -427,28 +427,29 @@ public class GeoWorldLoader {
 					byte level = geo.get();
 					Node node = model;
 					if (node != null) {
-						Spatial target;
 						if (type > 0) {
 							DespawnableNode despawnableNode = isShield(node) ? new ShieldNode() : createDespawnableNode(type, id, level);
 							despawnableNode.copyFrom(node);
-							target = despawnableNode;
-						} else {
-							target = (node.getQuantity() == 1 ? node.getChild(0) : node).clone();
-						}
-						Spatial attached = attachToMapAndRegisterMaterialMeshes(map, target, matrix3f, loc, scale);
-						if (attached instanceof TownObjectNode townEntity) {
-							// replicate client logic: find .cgfs for higher town levels or reuse current one
-							for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
-								String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
-								Node townModel = models.get(townEntityName);
-								if (townModel == null) {
-									townEntity.addLevel(townLevel);
-								} else {
-									TownObjectNode townNode = new TownObjectNode(townEntity.getTownId(), (byte) townLevel);
-									townNode.copyFrom(townModel);
-									townEntity = (TownObjectNode) attachToMapAndRegisterMaterialMeshes(map, townNode, matrix3f, loc, scale);
+							attachToMapAndRegisterMaterialMeshes(map, despawnableNode, matrix3f, loc, scale, 0);
+							if (despawnableNode instanceof TownObjectNode townEntity) {
+								// replicate client logic: find .cgfs for higher town levels or reuse current one
+								for (int townLevel = level + 1; townLevel <= 5; townLevel++) {
+									String townEntityName = name.replace("_01.cgf", "_0" + townLevel + ".cgf");
+									Node townModel = models.get(townEntityName);
+									if (townModel == null) {
+										townEntity.addLevel(townLevel);
+									} else {
+										TownObjectNode townNode = new TownObjectNode(townEntity.getTownId(), (byte) townLevel);
+										townNode.copyFrom(townModel);
+										attachToMapAndRegisterMaterialMeshes(map, townNode, matrix3f, loc, scale, 0);
+										townEntity = townNode;
+									}
 								}
 							}
+						} else {
+							int childCount = node.getQuantity();
+							for (int i = 0; i < childCount; i++)
+								attachToMapAndRegisterMaterialMeshes(map, node.getChild(i).clone(), matrix3f, loc, scale, childCount == 1 ? 0 : i + 1);
 						}
 					} else if (GeoDataConfig.MODE != Mode.MATERIALS_ONLY) {
 						missingMeshes.add(name);
@@ -484,12 +485,11 @@ public class GeoWorldLoader {
 		return false;
 	}
 
-	private static Spatial attachToMapAndRegisterMaterialMeshes(GeoMap map, Spatial target, Matrix3f matrix3f, Vector3f loc, Vector3f scale) {
+	private static void attachToMapAndRegisterMaterialMeshes(GeoMap map, Spatial target, Matrix3f matrix3f, Vector3f loc, Vector3f scale, int childNumber) {
 		target.setTransform(matrix3f, loc, scale);
 		target.updateModelBound();
 		map.attachChild(target);
-		registerMaterialMeshes(target, map.getMapId(), 0);
-		return target;
+		registerMaterialMeshes(target, map.getMapId(), childNumber);
 	}
 
 	private static void registerMaterialMeshes(Spatial spatial, int worldId, int childNumber) {

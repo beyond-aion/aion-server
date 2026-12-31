@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
+import java.util.Random;
 
 import org.junit.jupiter.api.Test;
 
@@ -140,11 +141,11 @@ class GeoCollisionTest {
 	}
 
 	@Test
-	void attachChildAfterUpdateModelBoundReusesExistingChunkNode() {
+	void objectsCanBeAttachedAfterUpdateModelBound() {
 		GeoMap map = new GeoMap(1);
 		Geometry first = createWall("first", 10f, 0f, 10f, 1);
 		Geometry second = createWall("second", 20f, 0f, 10f, 1);
-		Geometry otherChunk = createWall("other_chunk", 300f, 0f, 10f, 1);
+		Geometry distant = createWall("distant", 300f, 0f, 10f, 1);
 
 		map.attachChild(first);
 		map.updateModelBound();
@@ -153,9 +154,9 @@ class GeoCollisionTest {
 		assertEquals(1, map.getEntityCount());
 
 		map.attachChild(second);
-		map.attachChild(otherChunk);
+		map.attachChild(distant);
 		map.updateModelBound();
-		assertEquals(2, map.getQuantity());
+		assertEquals(3, map.getQuantity());
 		assertEquals(3, map.getEntityCount());
 		assertTrue(map.hasCollision(0f, 5f, 5f, 15f, 5f, 5f, 1, CollisionIntention.PHYSICAL.getId(), null));
 		assertTrue(map.hasCollision(15f, 5f, 5f, 25f, 5f, 5f, 1, CollisionIntention.PHYSICAL.getId(), null));
@@ -163,7 +164,7 @@ class GeoCollisionTest {
 	}
 
 	@Test
-	void chunkFlatBoundsTightensLimitAndHandlesSubnormalRayDirection() {
+	void objectGridTightensLimitAndHandlesSubnormalRayDirection() {
 		GeoMap map = new GeoMap(1);
 		Geometry nearWall = createWall("near", 10f, 0f, 10f, 1);
 		int[] farCalls = { 0 };
@@ -184,7 +185,7 @@ class GeoCollisionTest {
 		map.updateModelBound();
 		map.indexMeshMaterials();
 
-		// Closest-only hit on nearWall (distance 10) must tighten ChunkNode's limit and skip farSpy (x=30)
+		// Closest-only hit on nearWall (distance 10) must tighten the limit and skip farSpy (x=30)
 		Ray ray = new Ray(new Vector3f(0f, 5f, 5f), new Vector3f(1f, 0f, 0f));
 		ray.setLimit(50f);
 		CollisionResults closest = CollisionResults.closest(CollisionIntention.PHYSICAL.getId(), 1);
@@ -197,6 +198,59 @@ class GeoCollisionTest {
 		subnormalRay.setLimit(20f);
 		map.collideWith(subnormalRay, CollisionResults.closest(CollisionIntention.PHYSICAL.getId(), 1));
 		assertEquals(1, farCalls[0]);
+	}
+
+	@Test
+	void objectGridFindsTheSameCollisionsAsCheckingEachObject() {
+		Random random = new Random(1);
+		Geometry[] walls = new Geometry[200];
+		GeoMap map = new GeoMap(1);
+		for (int i = 0; i < walls.length; i++) {
+			walls[i] = createWall("wall" + i, 0f, 0f, 1f, 1);
+			double angle = random.nextDouble() * Math.PI * 2;
+			float cos = (float) Math.cos(angle), sin = (float) Math.sin(angle);
+			// some walls are longer than multiple grid cells, some are on negative coordinates
+			Vector3f scale = new Vector3f(1f, i % 10 == 0 ? 200f : 1f + random.nextFloat() * 30f, 5f + random.nextFloat() * 20f);
+			Vector3f location = new Vector3f(random.nextFloat() * 400f - 50f, random.nextFloat() * 300f - 50f, random.nextFloat() * 10f);
+			walls[i].setTransform(new Matrix3f(cos, -sin, 0f, sin, cos, 0f, 0f, 0f, 1f), location, scale);
+			map.attachChild(walls[i]);
+		}
+		map.updateModelBound();
+
+		byte intentions = CollisionIntention.PHYSICAL.getId();
+		int raysWithCollisions = 0;
+		for (int i = 0; i < 20000; i++) {
+			// whole numbers also produce rays along and exactly on cell borders
+			Vector3f origin = new Vector3f(random.nextInt(600) - 150f, random.nextInt(500) - 150f, random.nextInt(30));
+			Vector3f target = switch (i % 4) {
+				case 0 -> new Vector3f(origin.x, random.nextInt(500) - 150f, origin.z);
+				case 1 -> new Vector3f(random.nextInt(600) - 150f, origin.y, origin.z);
+				default -> new Vector3f(random.nextInt(600) - 150f, random.nextInt(500) - 150f, random.nextInt(30));
+			};
+			float distance = origin.distance(target);
+			if (distance == 0f)
+				continue;
+			Vector3f direction = target.subtract(origin).divideLocal(distance);
+			float limit = i % 5 == 0 ? Float.POSITIVE_INFINITY : distance;
+			CollisionResults expected = new CollisionResults(intentions, 1);
+			for (Geometry wall : walls)
+				wall.collideWith(createRay(origin, direction, limit), expected);
+			CollisionResults all = new CollisionResults(intentions, 1);
+			CollisionResults closest = CollisionResults.closest(intentions, 1);
+			CollisionResults first = new CollisionResults(intentions, 1, true);
+			assertEquals(expected.size(), map.collideWith(createRay(origin, direction, limit), all), "from " + origin + " to " + target);
+			map.collideWith(createRay(origin, direction, limit), closest);
+			map.collideWith(createRay(origin, direction, limit), first);
+			assertEquals(expected.size() > 0, closest.size() > 0);
+			assertEquals(expected.size() > 0, first.size() > 0);
+			for (int j = 0; j < expected.size(); j++)
+				assertEquals(expected.getCollision(j).getDistance(), all.getCollision(j).getDistance());
+			if (expected.size() > 0) {
+				raysWithCollisions++;
+				assertEquals(expected.getClosestCollision().getDistance(), closest.getClosestCollision().getDistance());
+			}
+		}
+		assertTrue(raysWithCollisions > 5000);
 	}
 
 	@Test
@@ -255,6 +309,12 @@ class GeoCollisionTest {
 		CollisionResults res = CollisionResults.closest(CollisionIntention.PHYSICAL.getId(), 1);
 		assertEquals(1, clone.collideWith(ray, res));
 		assertEquals(35f, res.getClosestCollision().getDistance(), 1e-4f);
+	}
+
+	private static Ray createRay(Vector3f origin, Vector3f direction, float limit) {
+		Ray ray = new Ray(origin, direction);
+		ray.setLimit(limit);
+		return ray;
 	}
 
 	private static Geometry createWall(String name, float x, float minYZ, float maxYZ, int gridCells) {
