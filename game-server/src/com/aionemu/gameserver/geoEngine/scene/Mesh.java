@@ -90,17 +90,15 @@ public class Mesh {
 	}
 
 	public synchronized void createCollisionData() {
-		if (collisionTree != null || getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
+		if (collisionTree != null || getTriangleCount() <= BIHTree.MIN_TRIS_FOR_TREE)
 			return;
-		BIHTree tree = new BIHTree(this);
-		tree.construct();
-		collisionTree = tree;
+		collisionTree = BIHTree.construct(this);
 	}
 
 	public int collideWith(Ray ray, Geometry geometry, float sceneMin, float sceneMax, CollisionResults results) {
 		BIHTree tree = collisionTree;
 		if (tree == null) {
-			if (getTriangleCount() <= BIHTree.MAX_TRIS_PER_NODE)
+			if (getTriangleCount() <= BIHTree.MIN_TRIS_FOR_TREE)
 				return BIHTree.collideLeaf(this, ray, geometry, results);
 			createCollisionData();
 			tree = collisionTree;
