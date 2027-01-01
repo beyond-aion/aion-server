@@ -4,7 +4,6 @@ import java.util.Comparator;
 import java.util.concurrent.Future;
 
 import com.aionemu.gameserver.ai.AIName;
-import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.controllers.attack.AggroInfo;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -36,13 +35,5 @@ public class DragonBeritraAI extends AggressiveNoLootNpcAI {
 			.forEach(ai -> spawn(855450, ai.getAttacker().getX(), ai.getAttacker().getY(), ai.getAttacker().getZ(), (byte) 0));
 		// STR_CHAT_IDSeal_Vritra_Human_Gossip_09
 		PacketSendUtility.broadcastMessage(getOwner(), 1501276);
-	}
-
-	@Override
-	public boolean ask(AIQuestion question) {
-		return switch (question) {
-			case CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKED, CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKING -> true;
-			default -> super.ask(question);
-		};
 	}
 }

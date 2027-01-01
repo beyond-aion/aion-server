@@ -8,7 +8,6 @@ import java.util.function.IntPredicate;
 
 import org.slf4j.LoggerFactory;
 
-import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.geoEngine.GeoWorldLoader;
@@ -30,7 +29,6 @@ import com.aionemu.gameserver.model.house.HouseDoorState;
 import com.aionemu.gameserver.model.templates.BoundRadius;
 import com.aionemu.gameserver.model.templates.npc.AbyssNpcType;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
-import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
 import com.aionemu.gameserver.world.WorldPosition;
 
@@ -107,20 +105,6 @@ public class GeoService implements GameEngine {
 	 * @return True if object has unobstructed view on its target.
 	 */
 	public boolean canSee(VisibleObject object, VisibleObject target) {
-		float x = object.getX();
-		float y = object.getY();
-		float targetX = target.getX();
-		float targetY = target.getY();
-		if (object instanceof Npc npc && npc.getAi().ask(AIQuestion.CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKING)) {
-			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(object, target));
-			x += (float) (Math.cos(rad) * object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-			y += (float) (Math.sin(rad) * object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-		}
-		if (target instanceof Npc npc && npc.getAi().ask(AIQuestion.CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKED)) {
-			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(target, object));
-			targetX += (float) (Math.cos(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-			targetY += (float) (Math.sin(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-		}
 		Race race = null;
 		int staticId = 0;
 		if (target.getSpawn() != null) {
@@ -132,11 +116,10 @@ public class GeoService implements GameEngine {
 			race = creature.getRace();
 		}
 		IgnoreProperties ignoreProperties = IgnoreProperties.of(race, staticId);
-		return geoMaps.get(object.getWorldId()).canSee(createBody(object, x, y), createBody(target, targetX, targetY), object.getInstanceId(),
-			ignoreProperties);
+		return geoMaps.get(object.getWorldId()).canSee(createBody(object), createBody(target), object.getInstanceId(), ignoreProperties);
 	}
 
-	private GeoMap.Body createBody(VisibleObject object, float x, float y) {
+	private GeoMap.Body createBody(VisibleObject object) {
 		BoundRadius boundRadius = object.getObjectTemplate().getBoundRadius();
 		if (object instanceof Player p && p.isTransformed() && p.getTransformModel().cantMove()) {
 			NpcTemplate t = DataManager.NPC_DATA.getNpcTemplate(p.getTransformModel().getModelId());
@@ -146,11 +129,11 @@ public class GeoService implements GameEngine {
 		float height = boundRadius.getUpper();
 		if (object instanceof Npc npc && npc.getAbyssNpcType() == AbyssNpcType.DOOR)
 			height /= 2; // otherwise the top of fortress gates would be visible over walls
-		return new GeoMap.Body(x, y, object.getZ(), Math.max(height, 2));
+		return new GeoMap.Body(object.getX(), object.getY(), object.getZ(), Math.max(height, 2));
 	}
 
 	public boolean canSee(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
-		GeoMap.Body body = createBody(object, object.getX(), object.getY());
+		GeoMap.Body body = createBody(object);
 		return geoMaps.get(object.getWorldId()).canSee(body, new GeoMap.Body(targetX, targetY, targetZ, body.height()), object.getInstanceId(),
 			ignoreProperties);
 	}
