@@ -144,14 +144,23 @@ public class GeoMap extends Node {
 	 *         no surface.
 	 */
 	public float getGroundZ(float x, float y, float z, int instanceId) {
-		float terrainZ = terrain == null ? Float.NaN : terrain.getZ(x, y);
-		float belowZ = getNearestSurfaceZ(x, y, z, false, MAX_SURFACE_DISTANCE, terrainZ, instanceId);
+		return getGroundZ(x, y, z, instanceId, false);
+	}
+
+	/**
+	 * Same as {@link #getGroundZ(float, float, float, int)}, but if ignoreSlopingSurface is true, surfaces that are too steep to stand on (>45°) don't
+	 * count as ground.
+	 */
+	public float getGroundZ(float x, float y, float z, int instanceId, boolean ignoreSlopingSurface) {
+		float terrainZ = terrain == null ? Float.NaN : terrain.getZ(x, y, ignoreSlopingSurface);
+		float belowZ = getNearestSurfaceZ(x, y, z, false, MAX_SURFACE_DISTANCE, terrainZ, instanceId, ignoreSlopingSurface);
 		float maxDistanceAbove = Float.isNaN(belowZ) ? MAX_SURFACE_DISTANCE : Math.min(z - belowZ, SURFACE_ABOVE_TOLERANCE);
-		float aboveZ = getNearestSurfaceZ(x, y, z, true, maxDistanceAbove, terrainZ, instanceId);
+		float aboveZ = getNearestSurfaceZ(x, y, z, true, maxDistanceAbove, terrainZ, instanceId, ignoreSlopingSurface);
 		return Float.isNaN(aboveZ) ? belowZ : aboveZ;
 	}
 
-	private float getNearestSurfaceZ(float x, float y, float z, boolean above, float maxDistance, float terrainZ, int instanceId) {
+	private float getNearestSurfaceZ(float x, float y, float z, boolean above, float maxDistance, float terrainZ, int instanceId,
+		boolean ignoreSlopingSurface) {
 		float nearestZ = Float.NaN;
 		float terrainDistance = above ? terrainZ - z : z - terrainZ;
 		if (terrainDistance >= 0 && terrainDistance <= maxDistance) {
@@ -159,6 +168,7 @@ public class GeoMap extends Node {
 			maxDistance = terrainDistance;
 		}
 		CollisionResults results = CollisionResults.closest(CollisionIntention.PHYSICAL.getId(), instanceId);
+		results.setIgnoreSlopingSurface(ignoreSlopingSurface);
 		Ray ray = new Ray(new Vector3f(x, y, z), above ? UP : DOWN);
 		ray.setLimit(maxDistance);
 		collideWith(ray, results);

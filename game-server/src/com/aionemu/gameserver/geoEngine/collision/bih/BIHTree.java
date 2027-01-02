@@ -556,7 +556,7 @@ public class BIHTree {
 				continue;
 			Vector3f contactPoint = new Vector3f(worldRay.direction).multLocal(t).addLocal(worldRay.origin);
 			Vector3f planeNormal = null;
-			if (results.shouldCollectSurfaceNormals() || results.shouldInvalidateSlopingSurface()) {
+			if (results.shouldCollectSurfaceNormals() || results.shouldInvalidateSlopingSurface() || results.shouldIgnoreSlopingSurface()) {
 				if (localSpace) {
 					geometry.transformPoint(v1, v1);
 					geometry.transformPoint(v2, v2);
@@ -567,8 +567,12 @@ public class BIHTree {
 				float nx = e1y * e2z - e1z * e2y;
 				float ny = e1z * e2x - e1x * e2z;
 				float nz = e1x * e2y - e1y * e2x;
-				if (results.shouldInvalidateSlopingSurface() && nz * nz < nx * nx + ny * ny)
-					contactPoint.setZ(Float.NaN);
+				if (nz * nz < nx * nx + ny * ny) {
+					if (results.shouldIgnoreSlopingSurface())
+						continue;
+					if (results.shouldInvalidateSlopingSurface())
+						contactPoint.setZ(Float.NaN);
+				}
 				if (results.shouldCollectSurfaceNormals()) {
 					planeNormal = new Vector3f(nx, ny, nz).normalizeLocal();
 					if (planeNormal.z < 0)

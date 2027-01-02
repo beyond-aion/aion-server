@@ -32,8 +32,13 @@ class GeoMapGroundZTest {
 
 	/** A horizontal 10 x 10 m square at the given height, spanning x and y from 0 to 10. */
 	private static Geometry floor(float z) {
+		return slope(z, z);
+	}
+
+	/** Same as {@link #floor(float)}, but rising from startZ at x 0 to endZ at x 10. */
+	private static Geometry slope(float startZ, float endZ) {
 		Mesh mesh = new Mesh();
-		mesh.setVertices(FloatBuffer.wrap(new float[] { 0, 0, z, 10, 0, z, 0, 10, z, 10, 10, z }));
+		mesh.setVertices(FloatBuffer.wrap(new float[] { 0, 0, startZ, 10, 0, endZ, 0, 10, startZ, 10, 10, endZ }));
 		mesh.setIndices(ShortBuffer.wrap(new short[] { 0, 1, 2, 1, 3, 2 }));
 		mesh.setCollisionIntentions(CollisionIntention.PHYSICAL.getId());
 		Geometry geometry = new Geometry("floor", mesh);
@@ -71,6 +76,36 @@ class GeoMapGroundZTest {
 		GeoMap map = mapWithFloors(10, 10.08f);
 		assertEquals(10, map.getGroundZ(5, 5, 10.03f, 1), DELTA); // 3 cm above the lower one, 5 cm below the upper one
 		assertEquals(10.08f, map.getGroundZ(5, 5, 10.06f, 1), DELTA); // 6 cm above the lower one, 2 cm below the upper one
+	}
+
+	@Test
+	void testSteepSurfaceIsIgnored() {
+		GeoMap map = mapWithFloors(10);
+		map.attachChild(slope(10, 21)); // 47.7°
+		map.updateModelBound();
+		assertEquals(15.5f, map.getGroundZ(5, 5, 16, 1), DELTA);
+		assertEquals(10, map.getGroundZ(5, 5, 16, 1, true), DELTA);
+	}
+
+	@Test
+	void testWalkableSlopeIsNotIgnored() {
+		GeoMap map = mapWithFloors(10);
+		map.attachChild(slope(10, 19)); // 42°
+		map.updateModelBound();
+		assertEquals(14.5f, map.getGroundZ(5, 5, 16, 1, true), DELTA);
+	}
+
+	@Test
+	void testSteepTerrainIsIgnored() {
+		short[] heightmap = new short[64]; // rises by 2.5 m per 2 m along the first axis
+		for (int i = 0; i < heightmap.length; i++)
+			heightmap[i] = (short) (i / 8 * 80);
+		Terrain terrain = new Terrain();
+		terrain.setHeightmap(heightmap, 8, 8);
+		GeoMap map = new GeoMap(1);
+		map.setTerrain(terrain);
+		assertEquals(6.25f, map.getGroundZ(5, 5, 20, 1), DELTA);
+		assertEquals(Float.NaN, map.getGroundZ(5, 5, 20, 1, true));
 	}
 
 	@Test

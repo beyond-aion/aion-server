@@ -223,7 +223,7 @@ public class GeoService implements GameEngine {
 	private Vector3f findGround(Creature creature, Vector3f from, Vector3f direction, float distance, float maxZ) {
 		float x = from.getX() + direction.getX() * distance;
 		float y = from.getY() + direction.getY() * distance;
-		float z = getGroundZ(creature.getWorldId(), x, y, maxZ, creature.getInstanceId());
+		float z = geoMaps.get(creature.getWorldId()).getGroundZ(x, y, maxZ, creature.getInstanceId(), true);
 		return Float.isNaN(z) ? null : new Vector3f(x, y, z);
 	}
 
