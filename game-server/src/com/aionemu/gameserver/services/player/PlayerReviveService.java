@@ -107,14 +107,10 @@ public class PlayerReviveService {
 	}
 
 	public static void bindRevive(Player player) {
-		bindRevive(player, 0);
-	}
-
-	public static void bindRevive(Player player, int skillId) {
 		if (player.isInCustomState(CustomPlayerState.EVENT_MODE))
-			revive(player, 100, 100, false, skillId);
+			revive(player, 100, 100, false, 0);
 		else
-			revive(player, 25, 25, true, skillId);
+			revive(player, 25, 25, true, 0);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		player.getGameStats().updateStatsAndSpeedVisually();
 		if (player.isInPrison()) {
@@ -141,17 +137,13 @@ public class PlayerReviveService {
 	}
 
 	public static void kiskOrBindRevive(Player player) {
-		kiskOrBindRevive(player, 0);
-	}
-
-	public static void kiskOrBindRevive(Player player, int skillId) {
 		Kisk kisk = getAllowedKiskForRevive(player);
 		if (kisk == null) {
-			bindRevive(player, skillId);
+			bindRevive(player);
 			return;
 		}
 		kisk.resurrectionUsed();
-		revive(player, 30, 30, false, skillId);
+		revive(player, 30, 30, false, 0);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		player.getGameStats().updateStatsAndSpeedVisually();
 		player.unsetResPosState();
@@ -168,12 +160,8 @@ public class PlayerReviveService {
 	}
 
 	public static void instanceRevive(Player player) {
-		instanceRevive(player, 0);
-	}
-
-	public static void instanceRevive(Player player, int skillId) {
 		if (player.isInCustomState(CustomPlayerState.EVENT_MODE)) {
-			revive(player, 100, 100, false, skillId);
+			revive(player, 100, 100, false, 0);
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 			player.getGameStats().updateStatsAndSpeedVisually();
 			TeleportService.teleportToEvent(player);
@@ -184,10 +172,10 @@ public class PlayerReviveService {
 		WorldMap map = World.getInstance().getWorldMap(player.getWorldId());
 		WorldPosition startPos = player.getPosition().getWorldMapInstance().getStartPos();
 		if (map == null || !map.isInstanceType() || startPos == null) {
-			bindRevive(player, skillId);
+			bindRevive(player);
 			return;
 		}
-		revive(player, 25, 25, true, skillId);
+		revive(player, 25, 25, true, 0);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		player.getGameStats().updateStatsAndSpeedVisually();
 		PacketSendUtility.sendPacket(player, new SM_PLAYER_INFO(player));
@@ -325,15 +313,16 @@ public class PlayerReviveService {
 	 */
 	public static void scheduleForcedDeathRevive(Player player) {
 		if (player.isDead())
-			scheduleRevive(player, Rnd.get(1, 1000), () -> reviveAtBase(player, 0, true), false);
+			scheduleRevive(player, Rnd.get(1, 1000), () -> reviveAtBase(player, true), false);
 	}
 
 	/**
 	 * Schedules the revive of a player who died under a resurrect base effect, like the one of Chain of Suffering: on the fifth tick of a per second
-	 * timer, without the resurrection options, at the instance's resurrection point or else at the bind point.
+	 * timer, without the resurrection options, at the instance's resurrection point, else at an active kisk or else at the bind point. The
+	 * skill set for the effect isn't used: the bind and instance points apply the usual soul sickness, a kisk none.
 	 */
-	public static void scheduleResurrectBaseRevive(Player player, int skillId) {
-		scheduleRevive(player, Rnd.get(4001, 5000), () -> reviveAtBase(player, skillId, false), true);
+	public static void scheduleResurrectBaseRevive(Player player) {
+		scheduleRevive(player, Rnd.get(4001, 5000), () -> reviveAtBase(player, true), true);
 	}
 
 	/**
@@ -344,7 +333,7 @@ public class PlayerReviveService {
 		PlayerController controller = player.getController();
 		controller.addTask(TaskId.RESURRECTION_TIMEOUT, ThreadPoolManager.getInstance().schedule(() -> {
 			if (player.isDead() && !controller.hasScheduledTask(TaskId.TELEPORT))
-				reviveAtBase(player, 0, false);
+				reviveAtBase(player, false);
 		}, RESURRECTION_TIMEOUT_MILLIS));
 	}
 
@@ -370,12 +359,12 @@ public class PlayerReviveService {
 	 * Revives the player at the place the death window would offer first: the instance's resurrection point, else an active kisk if allowed, else the
 	 * bind point. See {@link #isLimitedToBindRevive} for an exception.
 	 */
-	private static void reviveAtBase(Player player, int skillId, boolean allowKisk) {
+	private static void reviveAtBase(Player player, boolean allowKisk) {
 		if (player.getWorldMapInstance().getInstanceHandler().allowInstanceRevive())
-			instanceRevive(player, skillId);
+			instanceRevive(player);
 		else if (allowKisk && !isLimitedToBindRevive(player))
-			kiskOrBindRevive(player, skillId);
+			kiskOrBindRevive(player);
 		else
-			bindRevive(player, skillId);
+			bindRevive(player);
 	}
 }
