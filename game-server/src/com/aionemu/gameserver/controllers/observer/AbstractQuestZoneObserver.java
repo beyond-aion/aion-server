@@ -38,14 +38,12 @@ public abstract class AbstractQuestZoneObserver extends ActionObserver {
 				public void run() {
 					try {
 						Vector3f currentPos = new Vector3f(player.getX(), player.getY(), player.getZ());
-						Vector3f center = new Vector3f(observedZone.getSphere().getX(), observedZone.getSphere().getY(), observedZone.getSphere().getZ());
 						float distance = startPos.distance(currentPos);
-						float distanceFromCenter = center.distance(currentPos);
 						if (oldPos.distance(currentPos) > 1) {
 							stepCount++;
 							oldPos = currentPos;
 						}
-						onMoved(distance, distanceFromCenter, stepCount, System.currentTimeMillis() - startTime);
+						onMoved(distance, stepCount, System.currentTimeMillis() - startTime);
 					} finally {
 						isRunning.set(false);
 					}
@@ -54,5 +52,5 @@ public abstract class AbstractQuestZoneObserver extends ActionObserver {
 		}
 	}
 
-	public abstract void onMoved(float distanceScouted, float distanceToCenter, int steps, long timeSpent);
+	public abstract void onMoved(float distanceScouted, int steps, long timeSpent);
 }

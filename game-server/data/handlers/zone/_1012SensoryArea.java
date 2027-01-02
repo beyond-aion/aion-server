@@ -29,7 +29,7 @@ public class _1012SensoryArea extends QuestZoneHandler {
 		return new AbstractQuestZoneObserver(player, zoneTemplate) {
 
 			@Override
-			public void onMoved(float distanceScouted, float distanceToCenter, int steps, long timeSpent) {
+			public void onMoved(float distanceScouted, int steps, long timeSpent) {
 				// Another way to do the same is like this:
 				//
 				// QuestEngine.getInstance().onEnterZone(new QuestEnv(null, player, questId), observedZone.getName());

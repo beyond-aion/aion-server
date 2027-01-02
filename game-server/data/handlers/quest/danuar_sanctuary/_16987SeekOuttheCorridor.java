@@ -24,7 +24,7 @@ public class _16987SeekOuttheCorridor extends AbstractQuestHandler {
 	public void register() {
 		qe.registerQuestNpc(npcId).addOnQuestStart(questId);
 		qe.registerQuestNpc(npcId).addOnTalkEvent(questId);
-		qe.registerOnEnterZone("DANUAR_SANCTUARY_INVESTIGATION_AREA_220080000", questId);
+		qe.registerOnEnterZone("DF5_SENSORYAREA_Q16987_206411_7_220080000", questId);
 	}
 
 	@Override
