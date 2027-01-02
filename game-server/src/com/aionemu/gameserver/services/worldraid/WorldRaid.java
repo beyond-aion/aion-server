@@ -57,69 +57,84 @@ public class WorldRaid {
 			onWorldRaidFinish();
 	}
 
-	private void onWorldRaidStart() {
-		if (preparationTask != null)
-			preparationTask.cancel(false);
+	private synchronized void onWorldRaidStart() {
+		cancelPreparationTask();
 		preparationTask = ThreadPoolManager.getInstance().scheduleAtFixedRate(new Runnable() {
 
 			private int progress = 0;
 
 			@Override
 			public void run() {
-
-				switch (progress++) {
-					case 0:
-						spawnAndInitMapFlag();
-						broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_01());
-						break;
-					case 10: // 10 minutes
-						spawnAndInitVortex();
-						broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_02());
-						break;
-					case 25: // 25 minutes
-						spawnAndInitMarkerSpots();
-						broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_03());
-						break;
-					case 29: // 29 minutes
-						if (!EventsConfig.WORLDRAID_ENABLE_SPAWNMSG)
+				synchronized (WorldRaid.this) {
+					if (isFinished())
+						return;
+					switch (progress++) {
+						case 0:
+							spawnAndInitMapFlag();
+							broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_01());
 							break;
-						if (useSpecialSpawnMsg)
-							broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_INVADE_VRITRA_SPECIAL());
-						else
-							broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_INVADE_VRITRA());
-						break;
-					case 30: // 30 minutes
-						preparationTask.cancel(false);
-						preparationTask = null;
-						despawnNpcs(vortex);
-						spawnAndInitRandomBoss();
-						broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_04());
-						scheduleBossDespawn();
-						break;
+						case 10: // 10 minutes
+							spawnAndInitVortex();
+							broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_02());
+							break;
+						case 25: // 25 minutes
+							spawnAndInitMarkerSpots();
+							broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_03());
+							break;
+						case 29: // 29 minutes
+							if (!EventsConfig.WORLDRAID_ENABLE_SPAWNMSG)
+								break;
+							if (useSpecialSpawnMsg)
+								broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_INVADE_VRITRA_SPECIAL());
+							else
+								broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_INVADE_VRITRA());
+							break;
+						case 30: // 30 minutes
+							cancelPreparationTask();
+							despawnNpcs(vortex);
+							vortex = null;
+							spawnAndInitRandomBoss();
+							broadcastMessage(SM_SYSTEM_MESSAGE.STR_MSG_WORLDRAID_MESSAGE_04());
+							scheduleBossDespawn();
+							break;
+					}
 				}
 			}
 		}, 0, 60000);
 	}
 
-	private void onWorldRaidFinish() {
+	private synchronized void onWorldRaidFinish() {
+		cancelPreparationTask();
+		cancelStopRaidTask();
 		despawnNpcs(flag, vortex, boss);
 		despawnNpcs(locationMarkers);
+		flag = vortex = boss = null;
+		locationMarkers.clear();
 	}
 
 	private void scheduleBossDespawn() {
 		stopRaidTask = ThreadPoolManager.getInstance().schedule(() -> WorldRaidService.getInstance().stopRaid(getLocationId()), 1, TimeUnit.HOURS);
 	}
 
+	private void cancelPreparationTask() {
+		if (preparationTask != null) {
+			preparationTask.cancel(false);
+			preparationTask = null;
+		}
+	}
+
 	private void cancelStopRaidTask() {
-		if (stopRaidTask != null && !stopRaidTask.isCancelled()) {
+		if (stopRaidTask != null) {
 			stopRaidTask.cancel(false);
 			stopRaidTask = null;
 		}
 	}
 
 	private void despawnNpcs(Npc... npcs) {
-		for (Npc npc : npcs)
-			npc.getController().deleteIfAliveOrCancelRespawn();
+		for (Npc npc : npcs) {
+			if (npc != null)
+				npc.getController().deleteIfAliveOrCancelRespawn();
+		}
 	}
 
 	private void despawnNpcs(List<Npc> npcs) {
@@ -146,7 +161,6 @@ public class WorldRaid {
 				return;
 			if (randomBossTemplate.getDeathMsgId() != null) // STR_MSG_WORLDRAID_MESSAGE_DIE_01-06
 				broadcastMessage(new SM_SYSTEM_MESSAGE(randomBossTemplate.getDeathMsgId()), true);
-			cancelStopRaidTask();
 			WorldRaidService.getInstance().stopRaid(getLocationId());
 		}));
 	}
