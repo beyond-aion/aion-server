@@ -10,6 +10,7 @@ import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
+import com.aionemu.gameserver.services.TribeRelationService;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 
 /**
@@ -24,6 +25,9 @@ public class AttackEventHandler {
 		if (creature == null || creature.isDead()) {
 			return;
 		}
+		Npc owner = npcAI.getOwner();
+		if (owner.getMaster() == owner && TribeRelationService.isFriendlyOrSupportTo(owner, creature.getMaster()))
+			return;
 		// TODO lock or better switch
 		if (npcAI.isInState(AIState.RETURNING)) {
 			npcAI.getOwner().getMoveController().abortMove();

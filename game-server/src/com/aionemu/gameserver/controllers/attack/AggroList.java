@@ -8,9 +8,11 @@ import java.util.stream.Stream;
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Creature;
+import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.SummonedObject;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.services.TribeRelationService;
 import com.aionemu.gameserver.skillengine.effect.AbnormalState;
 import com.aionemu.gameserver.skillengine.model.HopType;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -47,12 +49,13 @@ public class AggroList {
 		} else if (hateReductionTask == null) {
 			startHateReductionTask();
 		}
+		boolean ignoreHate = shouldIgnoreHate(attacker);
 		int hate = 0;
-		if (hopType == HopType.DAMAGE && damage > 0 && (notifyAttack || fromSkill)) {
+		if (!ignoreHate && hopType == HopType.DAMAGE && damage > 0 && (notifyAttack || fromSkill)) {
 			// damage caused by auto attacks and skills with HopType.DAMAGE is multiplied by 10 (+2 for skill hits) and added as hate
 			hate = StatFunctions.calculateHate(attacker, fromSkill ? damage * 10 + 2 : damage * 10);
 		}
-		addDamageAndHate(attacker, damage, hate);
+		addDamageAndHate(attacker, damage, hate, !ignoreHate);
 	}
 
 	/**
@@ -61,19 +64,24 @@ public class AggroList {
 	public void addHate(Creature creature, int hate) {
 		if (shouldAddHateToMaster(creature))
 			creature = creature.getMaster();
-		if (!isAware(creature))
+		if (!isAware(creature) || shouldIgnoreHate(creature))
 			return;
 		if (hate < 0 && !aggroList.containsKey(creature.getObjectId()))
 			return;
-		addDamageAndHate(creature, 0, hate);
+		addDamageAndHate(creature, 0, hate, true);
 	}
 
-	private void addDamageAndHate(Creature creature, int damage, int hate) {
+	private boolean shouldIgnoreHate(Creature attacker) {
+		return owner instanceof Npc && owner.getMaster() == owner && TribeRelationService.isFriendlyOrSupportTo(owner, attacker.getMaster());
+	}
+
+	private void addDamageAndHate(Creature creature, int damage, int hate, boolean notifyHate) {
 		AggroInfo ai = aggroList.computeIfAbsent(creature.getObjectId(), _ -> new AggroInfo(creature));
 		boolean isNewInAggroList = ai.getHate() == 0;
 		ai.addDamage(damage);
 		ai.addHate(hate);
-		owner.getController().onAddHate(creature, isNewInAggroList);
+		if (notifyHate)
+			owner.getController().onAddHate(creature, isNewInAggroList);
 	}
 
 	private boolean shouldAddHateToMaster(Creature creature) {
