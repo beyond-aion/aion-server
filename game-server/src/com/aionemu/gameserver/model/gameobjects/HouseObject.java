@@ -196,10 +196,6 @@ public abstract class HouseObject<T extends PlaceableHouseObject> extends Visibl
 		return getObjectTemplate().getQuality();
 	}
 
-	public float getTalkingDistance() {
-		return getObjectTemplate().getTalkingDistance();
-	}
-
 	public HousingCategory getCategory() {
 		return getObjectTemplate().getCategory();
 	}

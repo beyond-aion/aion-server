@@ -62,7 +62,7 @@ public class HouseGateAI extends NpcAI {
 		if (player.getWorldMapInstance().getTemplate().hasAttribute(ZoneAttributes.NO_RETURN_BATTLE))
 			requestId = SM_QUESTION_WINDOW.STR_HOUSE_GATE_ACCEPT_MOVE_DONT_RETURN;
 
-		AIActions.addRequest(this, player, requestId, 9, new AIRequest() {
+		AIActions.addRequest(this, player, requestId, new AIRequest() {
 
 			private boolean decided = false;
 

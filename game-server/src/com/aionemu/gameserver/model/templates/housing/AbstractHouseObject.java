@@ -40,8 +40,9 @@ public abstract class AbstractHouseObject extends VisibleObjectTemplate {
 		return id;
 	}
 
-	public float getTalkingDistance() {
-		return talkingDistance;
+	@Override
+	public int getTalkDistance() {
+		return (int) talkingDistance;
 	}
 
 	public ItemQuality getQuality() {

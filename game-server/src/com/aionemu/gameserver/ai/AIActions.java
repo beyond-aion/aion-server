@@ -11,6 +11,7 @@ import com.aionemu.gameserver.network.aion.serverpackets.SM_QUESTION_WINDOW;
 import com.aionemu.gameserver.services.RespawnService;
 import com.aionemu.gameserver.services.drop.DropRegistrationService;
 import com.aionemu.gameserver.utils.PacketSendUtility;
+import com.aionemu.gameserver.utils.PositionUtil;
 
 /**
  * Here will be placed some common AI actions. These methods have access to AI's owner
@@ -72,10 +73,12 @@ public class AIActions {
 	}
 
 	/**
-	 * Add RequestResponseHandler to player, valid within 5 meters around the AI owner (client will auto decline when walking out of range).
+	 * Add RequestResponseHandler to player, valid within the AI owner's talk distance + 6m buffer (client will auto decline when walking out of range).
 	 */
 	public static void addRequest(AbstractAI<? extends Creature> ai, Player player, int requestId, AIRequest request, Object... requestParams) {
-		addRequest(ai, player, requestId, 5, request, requestParams);
+		int range = ai.getOwner().getObjectTemplate().getTalkDistance();
+		range += 6; // retail adds a 6m buffer for most NPCs, so walking slightly past the template talk distance doesn't close the window
+		addRequest(ai, player, requestId, range, request, requestParams);
 	}
 
 	/**
@@ -106,6 +109,10 @@ public class AIActions {
 			public void acceptRequest(Creature requester, Player responder) {
 				if (observer != null)
 					responder.getObserveController().removeObserver(observer);
+				if (responder.isDead() || rangeOrCooldownSeconds > 0 && !PositionUtil.isInTalkRange(responder, requester, rangeOrCooldownSeconds)) {
+					request.denyRequest(requester, responder);
+					return;
+				}
 				request.acceptRequest(requester, responder, requestId);
 			}
 		});

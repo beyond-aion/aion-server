@@ -1485,6 +1485,7 @@
 			<item>125000648</item>
 		</equipment>
 		<bound_radius front="0.375" side="0.525" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203022" level="1" name="male 120%" name_id="350002" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1501,6 +1502,7 @@
 			<item>125000649</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203023" level="1" name="male 70%" name_id="350003" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1517,6 +1519,7 @@
 			<item>125000650</item>
 		</equipment>
 		<bound_radius front="0.175" side="0.245" upper="1.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203024" level="1" name="male 50%" name_id="350004" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1533,6 +1536,7 @@
 			<item>125000651</item>
 		</equipment>
 		<bound_radius front="0.125" side="0.175" upper="1" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203025" level="1" name="male 150%" name_id="350001" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1549,6 +1553,7 @@
 			<item>125000652</item>
 		</equipment>
 		<bound_radius front="0.375" side="0.525" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203026" level="1" name="male 120%" name_id="350002" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1565,6 +1570,7 @@
 			<item>125000653</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203027" level="1" name="male 70%" name_id="350003" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1581,6 +1587,7 @@
 			<item>125000654</item>
 		</equipment>
 		<bound_radius front="0.175" side="0.245" upper="1.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203028" level="1" name="male 50%" name_id="350004" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1597,6 +1604,7 @@
 			<item>125000655</item>
 		</equipment>
 		<bound_radius front="0.125" side="0.175" upper="1" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203029" level="1" name="female 150%" name_id="350005" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1613,6 +1621,7 @@
 			<item>125000656</item>
 		</equipment>
 		<bound_radius front="0.375" side="0.525" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203030" level="1" name="female 120%" name_id="350006" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1629,6 +1638,7 @@
 			<item>125000657</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203031" level="1" name="female 70%" name_id="350007" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1645,6 +1655,7 @@
 			<item>125000658</item>
 		</equipment>
 		<bound_radius front="0.175" side="0.245" upper="1.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203032" level="1" name="female 50%" name_id="350008" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1660,6 +1671,7 @@
 			<item>125000634</item>
 		</equipment>
 		<bound_radius front="0.125" side="0.175" upper="1" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203033" level="1" name="female 150%" name_id="350005" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1675,6 +1687,7 @@
 			<item>125000635</item>
 		</equipment>
 		<bound_radius front="0.375" side="0.525" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203034" level="1" name="female 120%" name_id="350006" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1690,6 +1703,7 @@
 			<item>125000636</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203035" level="1" name="female 70%" name_id="350007" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1705,6 +1719,7 @@
 			<item>125000637</item>
 		</equipment>
 		<bound_radius front="0.175" side="0.245" upper="1.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203036" level="1" name="female 50%" name_id="350008" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1720,6 +1735,7 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.125" side="0.175" upper="1" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203037" level="1" name="male 110%" name_id="350009" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1736,6 +1752,7 @@
 			<item>125000639</item>
 		</equipment>
 		<bound_radius front="0.275" side="0.385" upper="2.2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203038" level="1" name="male 90%" name_id="350010" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1751,6 +1768,7 @@
 			<item>125000640</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203039" level="1" name="male 110%" name_id="350009" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1765,6 +1783,7 @@
 			<item>114500326</item>
 		</equipment>
 		<bound_radius front="0.275" side="0.385" upper="2.2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203040" level="1" name="male 90%" name_id="350010" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1779,6 +1798,7 @@
 			<item>114500326</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203041" level="1" name="female 110%" name_id="350011" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1793,6 +1813,7 @@
 			<item>114300303</item>
 		</equipment>
 		<bound_radius front="0.275" side="0.385" upper="2.2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203042" level="1" name="female 90%" name_id="350012" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1807,6 +1828,7 @@
 			<item>114300303</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203043" level="1" name="female 110%" name_id="350011" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1821,6 +1843,7 @@
 			<item>114100297</item>
 		</equipment>
 		<bound_radius front="0.275" side="0.385" upper="2.2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203044" level="1" name="female 90%" name_id="350012" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="MONSTER" ai="general" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="5110">
@@ -1835,6 +1858,7 @@
 			<item>114100297</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="203049" level="20" name="elpas" name_id="351000" title_id="350496" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -2257,7 +2281,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203078" level="20" name="fredge" name_id="351108" title_id="350500" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="1" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -2273,7 +2296,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203079" level="10" name="melponeh" name_id="351013" title_id="350470" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
@@ -2772,7 +2794,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203114" level="20" name="despoina" name_id="351110" title_id="350300" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GUARD" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -2789,7 +2810,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203115" level="20" name="pamis" name_id="351111" title_id="350300" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GUARD" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -2806,7 +2826,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203116" level="20" name="mesarion" name_id="351112" title_id="350300" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GUARD" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -2823,7 +2842,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203117" level="20" name="ursuras" name_id="351130" title_id="350300" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GUARD" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -2840,7 +2858,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203118" level="20" name="efrosini" name_id="351131" title_id="350300" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GUARD" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -2857,7 +2874,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203119" level="20" name="antheia" name_id="351134" title_id="350300" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GUARD" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -3209,7 +3225,6 @@
 			<item>114300005</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203143" level="5" name="serin" name_id="351080" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="polorserin" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
@@ -3221,7 +3236,6 @@
 			<item>114000001</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203144" level="5" name="alto" name_id="351114" title_id="350482" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
@@ -3741,7 +3755,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203182" level="20" name="levius" name_id="351116" title_id="350301" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -3758,7 +3771,6 @@
 			<item>125000638</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203183" level="27" name="khidia" name_id="351083" title_id="350331" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="4622">
@@ -3802,28 +3814,24 @@
 			<speeds walk="0.694" group_walk="0.694" run="4.2" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.7" side="0.595" upper="1.26" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203187" level="10" name="shroomba" name_id="351119" title_id="350450" group_drop="FUNGY" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="3" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
 			<speeds walk="0.694" group_walk="0.694" run="4.2" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.7" side="0.595" upper="1.26" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203188" level="10" name="shroomer" name_id="351120" title_id="350450" group_drop="FUNGY" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="3" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
 			<speeds walk="0.694" group_walk="0.694" run="4.2" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.7" side="0.595" upper="1.26" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203189" level="17" name="stony the stone fist" name_id="351088" title_id="350449" group_drop="SOULEDSTONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="3" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2522">
 			<speeds walk="4.2" group_walk="4.2" run="4.2" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="1.4097999" side="0.5068" upper="1.96" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203190" level="17" name="gaione" name_id="351081" title_id="350452" group_drop="TOG" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="3" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2522">
@@ -6610,7 +6618,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203506" level="5" name="ulgorn raider" name_id="352218" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="ROBBERALDER_ASPRIGG_DF1" type="ABYSS_GUARD" ai="aggressive" srange="10" sangle="355" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="11131">
@@ -6625,7 +6632,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203507" level="10" name="galar" name_id="352102" title_id="350471" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
@@ -7459,7 +7465,6 @@
 			<item>114300298</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203567" level="20" name="gauf" name_id="352202" title_id="350307" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -7475,7 +7480,6 @@
 			<item>114300298</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203568" level="20" name="faimakk" name_id="352197" title_id="350307" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -7491,7 +7495,6 @@
 			<item>114300298</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203569" level="20" name="milei" name_id="352253" title_id="350307" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -7507,7 +7510,6 @@
 			<item>114300298</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203570" level="20" name="asketill" name_id="352254" title_id="350307" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -7523,7 +7525,6 @@
 			<item>114300298</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203571" level="20" name="halstein" name_id="352255" title_id="350307" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -7539,7 +7540,6 @@
 			<item>114300298</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203572" level="20" name="borender" name_id="352249" title_id="350307" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="7" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -7731,7 +7731,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203585" level="1" name="captured skurv" name_id="352227" group_drop="RATMANGATHERERM" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2100" hpgauge="3">
 		<stats maxHp="1465">
@@ -8430,7 +8429,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203637" level="5" name="sramia" name_id="352151" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
@@ -8444,7 +8442,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203638" level="15" name="captured mosbear" name_id="352234" group_drop="MOSBEAR" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
@@ -8917,7 +8914,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203675" level="10" name="laborer" name_id="352219" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
@@ -8932,7 +8928,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203676" level="10" name="laborer" name_id="352219" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
@@ -8947,7 +8942,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203677" level="10" name="laborer" name_id="352219" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
@@ -8962,7 +8956,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203678" level="40" name="latunin" name_id="352241" title_id="350420" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
@@ -9868,7 +9861,6 @@
 			<item>114300005</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203746" level="5" name="kris" name_id="351238" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="10" sangle="300" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
@@ -9880,7 +9872,6 @@
 			<item>114000001</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203747" level="5" name="jordan" name_id="351239" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="10" sangle="300" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
@@ -9892,7 +9883,6 @@
 			<item>114000001</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="203748" level="40" name="alynsia" name_id="351240" title_id="350460" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="10" sangle="300" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
@@ -16222,7 +16212,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204189" level="5" name="lasesbini" name_id="352429" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
@@ -16236,7 +16225,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204190" level="40" name="lindhelm" name_id="352430" title_id="350454" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
@@ -16321,7 +16309,6 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204196" level="10" name="teska" name_id="352436" title_id="350474" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" attack_speed="2000" hpgauge="3">
 		<stats maxHp="1392">
@@ -18878,7 +18865,6 @@
 			<item>100000010</item>
 		</equipment>
 		<bound_radius front="0.62399995" side="0.492" upper="1.68" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204390" level="38" name="bubu kong" name_id="353106" title_id="350624" group_drop="RATMANWARRIORM" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="8" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="9813">
@@ -19102,7 +19088,6 @@
 			<item>114600306</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204410" level="33" name="sacred chalice protector" name_id="353133" group_drop="UNDEADDARK_FI" rank="DISCIPLINED" rating="NORMAL" race="UNDEAD" tribe="AGGRESSIVESINGLEMONSTER" type="MONSTER" ai="aggressive" srange="10" sangle="270" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="7332">
@@ -19418,14 +19403,12 @@
 			<speeds walk="1" group_walk="1.08" run="7" run_fight="5" group_run_fight="7" />
 		</stats>
 		<bound_radius front="0.33149996" side="1.0200001" upper="0.765" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204440" level="1" name="vep" name_id="353194" title_id="370091" group_drop="ZAIF" rank="SEASONED" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="ABYSS_GUARD" ai="aggressive" srange="8" arange="2" attack_speed="2000" hpgauge="12" cancel_level="30">
 		<stats maxHp="4208">
 			<speeds walk="1" group_walk="1.08" run="7" run_fight="5" group_run_fight="7" />
 		</stats>
 		<bound_radius front="0.33149996" side="1.0200001" upper="0.765" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204441" level="1" name="silver mane fighter" name_id="353195" group_drop="LYCANF" rank="EXPERT" rating="NORMAL" race="LYCAN" tribe="PROTECTGUARD_DARK" type="ABYSS_GUARD" ai="aggressive" srange="20" sangle="270" arange="2" attack_speed="2000" hpgauge="5" cancel_level="80">
 		<stats maxHp="14047">
@@ -21072,14 +21055,12 @@
 			<speeds walk="0.522" group_walk="0.522" run="7" run_fight="6" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.7225" side="0.4" upper="1.9" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204621" level="1" name="bollvig" name_id="352033" title_id="350629" group_drop="VAMPIRE" rank="EXPERT" rating="LEGENDARY" race="ASMODIANS" tribe="GENERAL" type="GENERAL" ai="general" srange="3" sangle="300" arange="2" attack_speed="2760" hpgauge="26" cancel_level="0">
 		<stats maxHp="1545608">
 			<speeds walk="1.86" group_walk="1.86" run="7.5" run_fight="5.5" group_run_fight="7.5" />
 		</stats>
 		<bound_radius front="1.375" side="0.475" upper="2.18" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204622" level="41" name="ladon" name_id="353107" title_id="350630" group_drop="ZOMBIE" rank="DISCIPLINED" rating="NORMAL" race="UNDEAD" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="general" srange="10" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9883">
@@ -21093,7 +21074,6 @@
 			<speeds walk="1.457" group_walk="1.457" run="6" run_fight="6" group_run_fight="6" />
 		</stats>
 		<bound_radius front="0.35" side="0.35" upper="1.8" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204624" level="41" name="released soul" name_id="353108" group_drop="UNDEADLIGHT_WI" rank="DISCIPLINED" rating="NORMAL" race="UNDEAD" tribe="GENERAL" type="GENERAL" ai="general" srange="10" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9883">
@@ -21103,7 +21083,6 @@
 			<item>100600008</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.3" upper="1.7" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="204625" level="41" name="kacias" name_id="353109" title_id="350631" group_drop="LICH" rank="DISCIPLINED" rating="NORMAL" race="UNDEAD" tribe="GENERAL" type="GENERAL" ai="general" srange="10" sangle="270" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9876">
@@ -29465,7 +29444,6 @@
 			<item>125003062</item>
 		</equipment>
 		<bound_radius front="0.3125" side="0.4375" upper="2.5" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205597" level="1" name="reian citizen" name_id="355360" title_id="355430" group_drop="LIGHT" rank="EXPERT" rating="HERO" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2040" hpgauge="20" cancel_level="0">
 		<stats maxHp="312304">
@@ -29476,7 +29454,6 @@
 			<item>125003062</item>
 		</equipment>
 		<bound_radius front="0.3125" side="0.4375" upper="2.5" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205598" level="1" name="reian refugee" name_id="355361" title_id="355431" group_drop="LIGHT" rank="EXPERT" rating="HERO" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2040" hpgauge="20" cancel_level="0">
 		<stats maxHp="312304">
@@ -29489,7 +29466,6 @@
 			<item>125003062</item>
 		</equipment>
 		<bound_radius front="0.3125" side="0.4375" upper="2.5" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205599" level="1" name="reian refugee" name_id="355362" title_id="355431" group_drop="LIGHT" rank="EXPERT" rating="HERO" race="ELYOS" tribe="USEALL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2040" hpgauge="20" cancel_level="0">
 		<stats maxHp="312304">
@@ -29500,7 +29476,6 @@
 			<item>125003062</item>
 		</equipment>
 		<bound_radius front="0.3125" side="0.4375" upper="2.5" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="205600" level="55" name="gainark" name_id="355363" title_id="370233" group_drop="DARK" rank="EXPERT" rating="HERO" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="30" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="343534">
@@ -49224,6 +49199,7 @@
 			<item>114100301</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="209474" level="1" name="gastak" name_id="462669" title_id="370072" group_drop="LIGHT" rank="VETERAN" rating="HERO" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="ABYSS_GUARD" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="21" cancel_level="0">
 		<stats maxHp="1514556" msup="207">
@@ -88012,6 +87988,7 @@
 			<speeds walk="1.86" group_walk="1.86" run="7.5" run_fight="14" group_run_fight="7.5" />
 		</stats>
 		<bound_radius front="2.0625" side="0.7125" upper="3.27" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="214584" level="50" name="ranger agueria" name_id="318063" group_drop="TRICORN" rank="EXPERT" rating="NORMAL" race="MAGICALMONSTER" tribe="AGGRESSIVESUPPORTMONSTER" ai="aggressive" srange="8" sangle="240" arange="2" attack_speed="2142" hpgauge="5" cancel_level="80">
 		<stats maxHp="15706">
@@ -88513,6 +88490,7 @@
 			<speeds walk="2.709" group_walk="2.709" run="6" run_fight="14" group_run_fight="6" />
 		</stats>
 		<bound_radius front="3.66" side="2.6279998" upper="5.325" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="214663" level="50" name="torch spirit iprita" name_id="318162" group_drop="ELEMENTALFIRE4" rank="DISCIPLINED" rating="ELITE" race="ELEMENTAL" tribe="AGGRESSIVESUPPORTMONSTER" ai="aggressive" srange="12" sangle="240" arange="2" attack_speed="2100" hpgauge="11" floatcorpse="true" cancel_level="40">
 		<stats maxHp="121843">
@@ -95072,14 +95050,17 @@
 	<npc_template npc_id="215413" level="45" name="krotan barracks artifact" name_id="319091" group_drop="NONE" rank="EXPERT" rating="HERO" race="BEAST" tribe="MONSTER" ai="noaction" srange="8" sangle="240" attack_speed="2100" hpgauge="20" cancel_level="0" rotation="COMBAT_ONLY">
 		<stats maxHp="56230" />
 		<bound_radius front="0.8" side="0.8" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="215414" level="45" name="kysis barracks artifact" name_id="319092" group_drop="NONE" rank="EXPERT" rating="HERO" race="BEAST" tribe="MONSTER" ai="noaction" srange="8" sangle="270" attack_speed="2100" hpgauge="20" cancel_level="0" rotation="COMBAT_ONLY">
 		<stats maxHp="56230" />
 		<bound_radius front="0.8" side="0.8" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="215415" level="45" name="miren barracks artifact" name_id="319093" group_drop="NONE" rank="EXPERT" rating="HERO" race="BEAST" tribe="MONSTER" ai="noaction" srange="8" sangle="270" attack_speed="2100" hpgauge="20" cancel_level="0" rotation="COMBAT_ONLY">
 		<stats maxHp="56230" />
 		<bound_radius front="0.8" side="0.8" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="215416" level="41" name="kobold worker" name_id="319094" group_drop="BROWNIEM" rank="EXPERT" rating="NORMAL" race="BROWNIE" tribe="SHULACK" ai="aggressive" srange="8" sangle="240" arange="2" attack_speed="2100" hpgauge="5" cancel_level="80">
 		<stats maxHp="31290">
@@ -104466,7 +104447,6 @@
 			<item>100000015</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="216529" level="52" name="protective malekor" name_id="321750" group_drop="MALEKOR" rank="DISCIPLINED" rating="NORMAL" race="CONSTRUCT" tribe="SHULACK_DECK" ai="aggressive" srange="7" sangle="240" arange="16" attack_speed="2645" hpgauge="3">
 		<stats maxHp="10229">
@@ -105180,6 +105160,7 @@
 			<item>125200004</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="216623" level="53" name="bowmaster kemar" name_id="321957" title_id="370233" group_drop="DARK" rank="SEASONED" rating="NORMAL" race="UNDEAD" tribe="AGGRESSIVESUPPORTMONSTER" ai="aggressive" srange="8" sangle="240" arange="20" attack_speed="2260" hpgauge="4" cancel_level="90">
 		<stats maxHp="16990">
@@ -105194,6 +105175,7 @@
 			<item>125200004</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="216624" level="51" name="pinebeak" name_id="321958" group_drop="OWLLAUFIGHTER" rank="SEASONED" rating="NORMAL" race="BEAST" tribe="AGGRESSIVESINGLEMONSTER" ai="aggressive" srange="8" arange="2" attack_speed="2100" hpgauge="4" cancel_level="90">
 		<stats maxHp="19529">
@@ -109609,6 +109591,7 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.35" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="217114" level="38" name="scared captive" name_id="322844" group_drop="HUMAN" rank="NOVICE" rating="NORMAL" race="DEMIHUMANOID" tribe="HOSTILEONLYMONSTER" type="MONSTER" ai="general" srange="14" arange="2" attack_speed="2100" hpgauge="2">
 		<stats maxHp="4907">
@@ -109622,6 +109605,7 @@
 			<item>114100294</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.3" upper="1.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="217115" level="38" name="torture tog" name_id="322845" group_drop="TOG" rank="DISCIPLINED" rating="NORMAL" race="BEAST" tribe="AGGRESSIVESUPPORTMONSTER" ai="aggressive" srange="8" sangle="270" arange="2" attack_speed="2142" hpgauge="3">
 		<stats maxHp="7010">
@@ -113607,6 +113591,7 @@
 			<speeds walk="1.86" group_walk="1.86" run="7.5" run_fight="10" group_run_fight="7.5" />
 		</stats>
 		<bound_radius front="2.8875" side="0.9975" upper="4.578" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="217592" level="55" name="rm-138c" name_id="323544" group_drop="TESTRESULT_M" rank="VETERAN" rating="HERO" race="UNDEAD" tribe="LEHPAR" ai="aggressive" srange="50" sangle="240" arange="2" attack_speed="1900" hpgauge="21" floatcorpse="true" cancel_level="0">
 		<stats maxHp="943060">
@@ -122656,14 +122641,17 @@
 	<npc_template npc_id="218803" level="1" name="ridable shulack weapon" name_id="325640" group_drop="SHULACKANTISKYCANNON" rank="NOVICE" rating="ELITE" race="CONSTRUCT" tribe="USEALL" ai="useitem" srange="20" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="54783" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="218804" level="1" name="ridable shulack weapon" name_id="325640" group_drop="SHULACKANTISKYCANNON" rank="NOVICE" rating="ELITE" race="CONSTRUCT" tribe="USEALL" ai="useitem" srange="20" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="72801" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="218805" level="1" name="ridable shulack weapon" name_id="325640" group_drop="SHULACKANTISKYCANNON" rank="NOVICE" rating="ELITE" race="CONSTRUCT" tribe="USEALL" ai="useitem" srange="20" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="92835" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="218806" level="50" name="casus manor matron" name_id="325662" title_id="372153" group_drop="VAMPIRE" rank="SEASONED" rating="NORMAL" race="DEMIHUMANOID" tribe="AGGRESSIVESUPPORTMONSTER" ai="aggressive" srange="8" sangle="240" arange="2" attack_speed="1900" hpgauge="4" cancel_level="90">
 		<stats maxHp="5013">
@@ -135734,6 +135722,7 @@
 	<npc_template npc_id="230124" level="65" name="sealbreaker turret" name_id="327176" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" race="CONSTRUCT" tribe="USEALL" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691" />
 		<bound_radius front="1.5" side="1.25" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="230125" level="61" name="ophidan high spiritmaster" name_id="327329" group_drop="FANATIC" rank="SEASONED" rating="NORMAL" race="DEMIHUMANOID" tribe="FANATIC" type="MONSTER" ai="aggressive" srange="10" arange="2" attack_speed="2300" hpgauge="4" floatcorpse="true" cancel_level="90">
 		<stats maxHp="23024">
@@ -139454,6 +139443,7 @@
 	<npc_template npc_id="230638" level="63" name="akakakak gun" name_id="343076" group_drop="SHULACKANTISKYCANNON" rank="NOVICE" rating="ELITE" race="CONSTRUCT" tribe="MONSTER" type="MONSTER" ai="noaction" srange="20" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="54783" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="230639" level="63" name="kidnapped krall" name_id="343077" group_drop="KRALLWARRIOR" rank="DISCIPLINED" rating="NORMAL" race="KRALL" tribe="MONSTER" type="MONSTER" ai="aggressive" srange="7" sangle="240" arange="2" attack_speed="2100" cast_speed="875" hpgauge="3">
 		<stats maxHp="14698">
@@ -140107,6 +140097,7 @@
 	<npc_template npc_id="230713" level="64" name="akakakak cannon" name_id="343151" group_drop="SHULACKANTISKYCANNON" rank="NOVICE" rating="ELITE" race="CONSTRUCT" tribe="MONSTER" type="MONSTER" ai="noaction" srange="20" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="54783" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="230714" level="64" name="kidnapped krall" name_id="343152" group_drop="KRALLWARRIOR" rank="EXPERT" rating="NORMAL" race="KRALL" tribe="MONSTER" type="MONSTER" ai="aggressive" srange="7" sangle="240" arange="2" attack_speed="2100" cast_speed="750" hpgauge="5" cancel_level="80">
 		<stats maxHp="19677">
@@ -142667,10 +142658,12 @@
 	<npc_template npc_id="231016" level="64" name="big badaboom" name_id="328276" group_drop="SHULACKANTISKYCANNON" rank="EXPERT" rating="ELITE" race="CONSTRUCT" tribe="SHULACK_SLAVE" type="MONSTER" ai="big_badaboom" srange="60" attack_speed="2000" hpgauge="13" cancel_level="20">
 		<stats maxHp="172684" msup="481" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="231017" level="64" name="bigger badaboom" name_id="328277" group_drop="SHULACKANTISKYCANNON" rank="EXPERT" rating="ELITE" race="CONSTRUCT" tribe="SHULACK_SLAVE" type="MONSTER" ai="big_badaboom" srange="60" attack_speed="2000" hpgauge="13" cancel_level="20">
 		<stats maxHp="172684" msup="481" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="231018" level="64" name="walking talking bomb" name_id="328278" group_drop="SHULACKBOMB" rank="EXPERT" rating="NORMAL" race="MAGICALMONSTER" tribe="SHULACK_SLAVE" type="MONSTER" ai="walkingtalkingbomb" srange="20" attack_speed="2507" hpgauge="5" cancel_level="80">
 		<stats maxHp="51993">
@@ -143014,6 +143007,7 @@
 	<npc_template npc_id="231058" level="65" name="beritran supply box" name_id="343557" group_drop="TREASUREBOX1" rank="DISCIPLINED" rating="NORMAL" race="DRAKAN" tribe="MONSTER" type="MONSTER" ai="onedmg_passive" srange="10" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="10" />
 		<bound_radius front="0.7" side="0.7" upper="0.64" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="231059" level="65" name="acidic laupede" name_id="328873" group_drop="CENTIPEDE" rank="DISCIPLINED" rating="NORMAL" race="BEAST" tribe="AGGRESSIVESINGLEMONSTER" type="MONSTER" ai="aggressive" srange="8" sangle="240" arange="2" attack_speed="1938" cast_speed="800" hpgauge="3">
 		<stats maxHp="11219">
@@ -168039,6 +168033,7 @@
 	<npc_template npc_id="233287" level="1" name="kamar defense cannon" name_id="330149" group_drop="SHULACKANTISKYCANNON" rank="NOVICE" rating="JUNK" race="CONSTRUCT" tribe="USEALL" ai="noaction" srange="20" hpgauge="0">
 		<stats maxHp="145" />
 		<bound_radius front="3.6" side="2.95" upper="4.7" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="233288" level="65" name="hyperion defense sniper" name_id="330152" title_id="463531" group_drop="DRAKANSCOUT" rank="SEASONED" rating="ELITE" race="DRAKAN" tribe="IDRUNEWP_VRITRA" type="MONSTER" ai="aggressive" srange="25" sangle="240" arange="15" attack_speed="2260" hpgauge="12" cancel_level="30">
 		<stats maxHp="124019" msup="151">
@@ -170471,10 +170466,12 @@
 	<npc_template npc_id="233539" level="1" name="reserve aetheric cannon" name_id="330359" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" race="CONSTRUCT" tribe="USEALL" type="MONSTER" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
 		<bound_radius front="3" side="2.5" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="233540" level="1" name="reserve field gun" name_id="330360" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" race="CONSTRUCT" tribe="USEALL" type="MONSTER" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
 		<bound_radius front="2.65" side="3.75" upper="4.2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="233541" level="65" name="pashid watcher" name_id="332300" group_drop="DRAKANSCOUT" rank="DISCIPLINED" rating="NORMAL" race="DRAKAN" tribe="VRITRASUPPORT" type="MONSTER" ai="aggressive" srange="7" sangle="240" arange="2" attack_speed="1900" hpgauge="3">
 		<stats maxHp="19634">
@@ -176460,10 +176457,12 @@
 	<npc_template npc_id="234184" level="1" name="elyos lightbringer" name_id="331018" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="GENERAL" ai="aggressive" attack_speed="2100" hpgauge="13" cancel_level="20">
 		<stats maxHp="136" msup="621" />
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="234185" level="1" name="asmodian shadecaster" name_id="331019" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" race="ASMODIANS" tribe="PROTECTGUARD_DARK" type="GENERAL" ai="aggressive" attack_speed="2100" hpgauge="13" cancel_level="20">
 		<stats maxHp="128" msup="621" />
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="234186" level="65" name="sheban intelligence unit ridgeblade" name_id="331020" title_id="346451" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="NORMAL" race="DRAKAN" tribe="IDFORTRESS_VRITRA" type="MONSTER" ai="aggressive_no_loot" srange="10" arange="2" attack_speed="2100" hpgauge="5" cancel_level="80">
 		<stats maxHp="54781">
@@ -193057,6 +193056,7 @@
 			<speeds walk="1.86" group_walk="1.86" run="7.5" run_fight="14" group_run_fight="7.5" />
 		</stats>
 		<bound_radius front="2.0625" side="0.7125" upper="3.27" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="236015" level="62" name="trained rippleworm" name_id="334127" title_id="349940" group_drop="MILLIPEDE" rank="DISCIPLINED" rating="NORMAL" race="BEAST" tribe="AGGRESSIVESINGLEMONSTER" type="MONSTER" ai="aggressive" srange="8" arange="2" attack_speed="2310" cast_speed="850" hpgauge="3">
 		<stats maxHp="22617">
@@ -196833,6 +196833,7 @@
 			<item>100200887</item>
 		</equipment>
 		<bound_radius front="1.375" side="1.75" upper="4.5625" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="236491" level="65" name="zalandar greenheart" name_id="321630" title_id="314405" group_drop="DRAKANFIGHTER" rank="SEASONED" rating="ELITE" race="DRAKAN" tribe="XDRAKAN" type="MONSTER" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="12" cancel_level="30">
 		<stats maxHp="147" msup="151">
@@ -200206,26 +200207,32 @@
 	<npc_template npc_id="250167" level="1" name="fortress gate" name_id="306048" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="ELITE" race="PC_LIGHT_CASTLE_DOOR" tribe="GENERAL" ai="fortressgate" srange="10" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="92669" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="250168" level="1" name="fortress gate" name_id="306049" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="ELITE" race="PC_DARK_CASTLE_DOOR" tribe="GENERAL_DARK" ai="fortressgate" srange="10" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="92669" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="250169" level="1" name="fortress gate" name_id="306050" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="ELITE" race="DRAGON_CASTLE_DOOR" tribe="GENERAL_DRAGON" ai="fortressgate" srange="10" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="92669" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="250170" level="1" name="gate stone" name_id="306051" group_drop="AB_GATECONTROL" rank="EXPERT" rating="NORMAL" race="ELYOS" tribe="GENERAL" ai="useitem" srange="10" attack_speed="2100" hpgauge="5" cancel_level="80">
 		<stats maxHp="5176" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="250171" level="1" name="gate stone" name_id="306052" group_drop="AB_GATECONTROL" rank="EXPERT" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" ai="useitem" srange="10" attack_speed="2100" hpgauge="5" cancel_level="80">
 		<stats maxHp="8814" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="250172" level="1" name="gate stone" name_id="306053" group_drop="AB_GATECONTROL" rank="EXPERT" rating="NORMAL" race="DRAGON" tribe="GENERAL_DRAGON" ai="useitem" srange="10" attack_speed="2100" hpgauge="5" cancel_level="80">
 		<stats maxHp="13274" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="250173" level="1" name="carrier drop balaur level 1" name_id="307792" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" abyss_type="RAID" ai="aggressive" srange="10" sangle="270" arange="2" attack_speed="2100" cast_speed="100" hpgauge="14" cancel_level="20">
 		<stats maxHp="5832">
@@ -217905,6 +217912,7 @@
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="253623" level="28" name="captured elyos prisoner" name_id="302019" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" ai="following" srange="10" sangle="270" arange="4" attack_speed="2100" hpgauge="3">
 		<stats maxHp="4768">
@@ -217926,12 +217934,14 @@
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="253625" level="27" name="recon unit prisoner" name_id="302021" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" ai="general" srange="10" sangle="270" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="4472">
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="253626" level="28" name="captured asmodian prisoner" name_id="302022" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" ai="following" srange="10" sangle="270" arange="4" attack_speed="2100" hpgauge="3">
 		<stats maxHp="4768">
@@ -217953,6 +217963,7 @@
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="253628" level="27" name="ab1_1141_graveknight_27_an" name_id="302024" group_drop="GRAVEKNIGHT" rank="DISCIPLINED" rating="NORMAL" race="UNDEAD" tribe="AGGRESSIVESINGLEMONSTER" ai="aggressive" srange="10" sangle="270" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="4702">
@@ -222060,6 +222071,7 @@
 	<npc_template npc_id="256694" level="27" name="nochsana fortress gate" name_id="318277" group_drop="AB_CASTLEDOOR" rank="EXPERT" rating="HERO" race="DRAGON_CASTLE_DOOR" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="52909" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="256695" level="65" name="veteran assassin" name_id="346819" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="F4GUARD_LIGHT" type="ABYSS_GUARD" abyss_type="GUARD" ai="aggressive" srange="10" arange="2" attack_speed="1900" hpgauge="14" cancel_level="20">
 		<stats maxHp="372662" msup="817">
@@ -243128,7 +243140,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.3375" side="0.4725" upper="2.7" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="260208" level="65" name="field generator" name_id="301591" title_id="314331" group_drop="DARK" rank="EXPERT" rating="NORMAL" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" abyss_type="SHIELDNPC_ON" ai="siege_shieldnpc" srange="10" arange="37" attack_speed="2000" hpgauge="5" cancel_level="80">
 		<stats maxHp="35144">
@@ -257008,7 +257019,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="263209" level="40" name="field generator" name_id="301657" title_id="314323" group_drop="DARK" rank="EXPERT" rating="NORMAL" race="BARRIER" tribe="GENERAL_DARK" type="ABYSS_GUARD" abyss_type="SHIELDNPC_ON" ai="siege_shieldnpc" srange="15" arange="37" attack_speed="2300" hpgauge="5" cancel_level="20">
 		<stats maxHp="8860">
@@ -260615,7 +260625,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="263509" level="40" name="field generator" name_id="301768" title_id="314324" group_drop="DARK" rank="EXPERT" rating="NORMAL" race="BARRIER" tribe="GENERAL_DARK" type="ABYSS_GUARD" abyss_type="SHIELDNPC_ON" ai="siege_shieldnpc" srange="15" arange="37" attack_speed="2300" hpgauge="5" cancel_level="20">
 		<stats maxHp="8860">
@@ -267736,7 +267745,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="264709" level="40" name="field generator" name_id="301969" title_id="314325" group_drop="DARK" rank="EXPERT" rating="NORMAL" race="BARRIER" tribe="GENERAL_DARK" type="ABYSS_GUARD" abyss_type="SHIELDNPC_ON" ai="siege_shieldnpc" srange="15" arange="37" attack_speed="2300" hpgauge="5" cancel_level="20">
 		<stats maxHp="10189">
@@ -277213,7 +277221,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="266509" level="50" name="field generator" name_id="302172" title_id="314326" group_drop="DARK" rank="EXPERT" rating="ELITE" race="BARRIER" tribe="GENERAL_DARK" type="ABYSS_GUARD" abyss_type="SHIELDNPC_ON" ai="siege_shieldnpc" srange="15" arange="37" attack_speed="2000" hpgauge="13" cancel_level="20">
 		<stats maxHp="63837">
@@ -303396,7 +303403,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="271009" level="50" name="field generator" name_id="304666" title_id="314327" group_drop="DARK" rank="EXPERT" rating="ELITE" race="BARRIER" tribe="GENERAL_DARK" type="ABYSS_GUARD" abyss_type="SHIELDNPC_ON" ai="siege_shieldnpc" srange="15" arange="37" attack_speed="2000" hpgauge="13" cancel_level="20">
 		<stats maxHp="79796">
@@ -327741,6 +327747,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277070" level="1" name="asmodian chief 01" name_id="326434" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327756,6 +327763,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277071" level="1" name="balaur chief 01" name_id="326435" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327780,6 +327788,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277073" level="1" name="asmodian chief 02" name_id="326437" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327795,6 +327804,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277074" level="1" name="balaur chief 02" name_id="326438" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327819,6 +327829,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277076" level="1" name="asmodian chief 03" name_id="326440" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327834,6 +327845,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277077" level="1" name="balaur chief 03" name_id="326441" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327858,6 +327870,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277079" level="1" name="asmodian chief 04" name_id="326443" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327873,6 +327886,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277080" level="1" name="balaur chief 04" name_id="326444" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327897,6 +327911,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277082" level="1" name="asmodian chief 05" name_id="326446" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327912,6 +327927,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277083" level="1" name="balaur chief 05" name_id="326447" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327936,6 +327952,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277085" level="1" name="asmodian chief 06" name_id="326449" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327951,6 +327968,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277086" level="1" name="balaur chief 06" name_id="326450" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327975,6 +327993,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277088" level="1" name="asmodian chief 07" name_id="326452" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -327990,6 +328009,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277089" level="1" name="balaur chief 07" name_id="326453" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328014,6 +328034,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277091" level="1" name="asmodian chief 08" name_id="326455" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328029,6 +328050,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277092" level="1" name="balaur chief 08" name_id="326456" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328053,6 +328075,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277094" level="1" name="asmodian chief 09" name_id="326458" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328068,6 +328091,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277095" level="1" name="balaur chief 09" name_id="326459" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328092,6 +328116,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277097" level="1" name="asmodian chief 10" name_id="326461" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328107,6 +328132,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277098" level="1" name="balaur chief 10" name_id="326462" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328131,6 +328157,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277100" level="1" name="asmodian chief 11" name_id="326464" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328146,6 +328173,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277101" level="1" name="balaur chief 11" name_id="326465" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328170,6 +328198,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277103" level="1" name="asmodian chief 12" name_id="326467" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328185,6 +328214,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277104" level="1" name="balaur chief 12" name_id="326468" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328209,6 +328239,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277106" level="1" name="asmodian chief 13" name_id="326470" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328224,6 +328255,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277107" level="1" name="balaur chief 13" name_id="326471" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328248,6 +328280,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277109" level="1" name="asmodian chief 14" name_id="326473" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328263,6 +328296,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277110" level="1" name="balaur chief 14" name_id="326474" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328287,6 +328321,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277112" level="1" name="asmodian chief 15" name_id="326476" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328302,6 +328337,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277113" level="1" name="balaur chief 15" name_id="326477" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328326,6 +328362,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277115" level="1" name="asmodian chief 16" name_id="326479" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328341,6 +328378,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277116" level="1" name="balaur chief 16" name_id="326480" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328365,6 +328403,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277118" level="1" name="asmodian chief 17" name_id="326482" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328380,6 +328419,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277119" level="1" name="balaur chief 17" name_id="326483" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328404,6 +328444,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277121" level="1" name="asmodian chief 18" name_id="326485" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328419,6 +328460,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277122" level="1" name="balaur chief 18" name_id="326486" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328443,6 +328485,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277124" level="1" name="asmodian chief 19" name_id="326488" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="ABYSS_GUARD" ai="simple_abyssguard" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328458,6 +328501,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277125" level="1" name="balaur chief 19" name_id="326489" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="ABYSS_GUARD" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328672,6 +328716,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277146" level="1" name="occupied area 02_elyos advance unit chief" name_id="327212" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328686,6 +328731,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277147" level="1" name="occupied area 03_elyos advance unit chief" name_id="327213" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328700,6 +328746,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277148" level="1" name="occupied area 04_elyos advance unit chief" name_id="327214" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328714,6 +328761,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277149" level="1" name="occupied area 05_elyos advance unit chief" name_id="327215" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328728,6 +328776,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277150" level="1" name="occupied area 06_elyos advance unit chief" name_id="327216" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328742,6 +328791,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277151" level="1" name="occupied area 07_elyos advance unit chief" name_id="327217" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328756,6 +328806,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277152" level="1" name="occupied area 08_elyos advance unit chief" name_id="327218" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328770,6 +328821,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277153" level="1" name="occupied area 09_elyos advance unit chief" name_id="327219" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328784,6 +328836,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277154" level="1" name="occupied area 10_elyos advance unit chief" name_id="327220" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328798,6 +328851,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277155" level="1" name="occupied area 11_elyos advance unit chief" name_id="327221" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328812,6 +328866,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277156" level="1" name="occupied area 12_elyos advance unit chief" name_id="327222" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328826,6 +328881,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277157" level="1" name="occupied area 13_elyos advance unit chief" name_id="327223" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328840,6 +328896,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277158" level="1" name="occupied area 14_elyos advance unit chief" name_id="327224" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328854,6 +328911,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277159" level="1" name="occupied area 15_elyos advance unit chief" name_id="327225" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328868,6 +328926,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277160" level="1" name="occupied area 16_elyos advance unit chief" name_id="327226" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328882,6 +328941,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277161" level="1" name="occupied area 17_elyos advance unit chief" name_id="327227" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328896,6 +328956,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277162" level="1" name="occupied area 18_elyos advance unit chief" name_id="327228" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328910,6 +328971,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277163" level="1" name="occupied area 19_elyos advance unit chief" name_id="327229" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="GUARD" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328924,6 +328986,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277164" level="1" name="occupied area 01_asmodian advance unit chief" name_id="327230" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328939,6 +329002,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277165" level="1" name="occupied area 02_asmodian advance unit chief" name_id="327231" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328954,6 +329018,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277166" level="1" name="occupied area 03_asmodian advance unit chief" name_id="327232" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328969,6 +329034,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277167" level="1" name="occupied area 04_asmodian advance unit chief" name_id="327233" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328984,6 +329050,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277168" level="1" name="occupied area 05_asmodian advance unit chief" name_id="327234" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -328999,6 +329066,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277169" level="1" name="occupied area 06_asmodian advance unit chief" name_id="327235" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329014,6 +329082,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277170" level="1" name="occupied area 07_asmodian advance unit chief" name_id="327236" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329029,6 +329098,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277171" level="1" name="occupied area 08_asmodian advance unit chief" name_id="327237" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329044,6 +329114,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277172" level="1" name="occupied area 09_asmodian advance unit chief" name_id="327238" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329059,6 +329130,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277173" level="1" name="occupied area 10_asmodian advance unit chief" name_id="327239" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329074,6 +329146,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277174" level="1" name="occupied area 11_asmodian advance unit chief" name_id="327240" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329089,6 +329162,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277175" level="1" name="occupied area 12_asmodian advance unit chief" name_id="327241" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329104,6 +329178,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277176" level="1" name="occupied area 13_asmodian advance unit chief" name_id="327242" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329119,6 +329194,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277177" level="1" name="occupied area 14_asmodian advance unit chief" name_id="327243" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329134,6 +329210,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277178" level="1" name="occupied area 15_asmodian advance unit chief" name_id="327244" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329149,6 +329226,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277179" level="1" name="occupied area 16_asmodian advance unit chief" name_id="327245" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329164,6 +329242,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277180" level="1" name="occupied area 17_asmodian advance unit chief" name_id="327246" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329179,6 +329258,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277181" level="1" name="occupied area 18_asmodian advance unit chief" name_id="327247" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329194,6 +329274,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277182" level="1" name="occupied area 19_asmodian advance unit chief" name_id="327248" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="GENERAL" ai="aggressive" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329209,6 +329290,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277183" level="1" name=" " name_id="350000" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="general" srange="10" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691" />
@@ -329227,6 +329309,7 @@
 			<item>114101065</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277185" level="1" name="asmodian flag test npc" name_id="327727" group_drop="DARK" rank="VETERAN" rating="ELITE" race="ASMODIANS" tribe="GUARD_DARK" type="FLAG" ai="flag" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -329242,6 +329325,7 @@
 			<item>114301086</item>
 		</equipment>
 		<bound_radius front="0.225" side="0.315" upper="1.62" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="277186" level="1" name="balaur flag test npc" name_id="327728" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" race="DRAKAN" tribe="GUARD_DRAGON" type="FLAG" ai="flag" srange="15" sangle="140" arange="4" attack_speed="2000" hpgauge="14" cancel_level="20">
 		<stats maxHp="188890" msup="207">
@@ -341333,14 +341417,12 @@
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="279012" level="40" name="jominerk" name_id="313593" title_id="315058" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9426">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="279013" level="40" name="sierinererk" name_id="313613" title_id="315068" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="9419">
@@ -343074,7 +343156,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="279156" level="65" name="elyos gate repairing device" name_id="344824" title_id="346357" group_drop="NONE" rank="DISCIPLINED" rating="ELITE" race="ELYOS" tribe="GENERAL" type="ABYSS_GUARD" abyss_type="DOORREPAIR" ai="siege_gaterepair" srange="10" attack_speed="2000" hpgauge="11" cancel_level="40">
 		<stats maxHp="134485" />
@@ -344328,7 +344409,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="279254" level="65" name="elyos fortress gate  reinforcer" name_id="344922" title_id="346357" group_drop="NONE" rank="DISCIPLINED" rating="ELITE" race="ELYOS" tribe="GENERAL" type="ABYSS_GUARD" abyss_type="DOORREPAIR" ai="siege_gaterepair" srange="10" attack_speed="2000" hpgauge="11" cancel_level="40">
 		<stats maxHp="134485" />
@@ -345582,7 +345662,6 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="279352" level="65" name="elyos fortress gate reinforcer" name_id="345020" title_id="346357" group_drop="NONE" rank="DISCIPLINED" rating="ELITE" race="ELYOS" tribe="GENERAL" type="ABYSS_GUARD" abyss_type="DOORREPAIR" ai="siege_gaterepair" srange="10" attack_speed="2000" hpgauge="11" cancel_level="40">
 		<stats maxHp="134485" />
@@ -364878,6 +364957,7 @@
 			<item>100000015</item>
 		</equipment>
 		<bound_radius front="0.35" side="0.35" upper="1.87" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="281774" level="55" name="macunbello" name_id="320532" group_drop="LICH" rank="VETERAN" rating="HERO" tribe="AGGRESSIVESUPPORTMONSTER" ai="aggressive" srange="16" sangle="240" arange="37" attack_speed="2530" hpgauge="21" cancel_level="0">
 		<stats maxHp="875467">
@@ -370746,6 +370826,7 @@
 			<item>163000003</item>
 		</equipment>
 		<bound_radius front="0.275" side="0.385" upper="1.98" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="282604" level="60" name="inhibitor sikar" name_id="324759" title_id="314425" group_drop="DRAKANRIDER" rank="NOVICE" rating="ELITE" tribe="IDYUN_XDRAKAN" type="MONSTER" ai="aggressive" srange="80" arange="2" attack_speed="2260" hpgauge="10" cancel_level="50">
 		<stats maxHp="46115">
@@ -373660,6 +373741,7 @@
 	<npc_template npc_id="283091" level="1" name="prison door" name_id="326415" group_drop="KRALLWARRIOR" rank="DISCIPLINED" rating="NORMAL" tribe="XDRAKAN" type="MONSTER" ai="general" srange="40" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691" />
 		<bound_radius front="1.35" side="0.7" upper="2.05" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="283092" level="60" name="drana reactor" name_id="326416" group_drop="FXMON" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="MONSTER" ai="general" srange="40" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691" />
@@ -378576,6 +378658,7 @@
 	<npc_template npc_id="284032" level="65" name="sealbreaker turret" name_id="327176" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" tribe="IDF5_R2_CANNON" type="GENERAL" ai="general" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="5912" />
 		<bound_radius front="2.65" side="3.75" upper="4.2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284033" level="65" name="test apparatus storage" name_id="327177" group_drop="TREASUREBOX1" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" type="MONSTER" ai="aggressive" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="5830" />
@@ -380599,24 +380682,28 @@
 			<speeds walk="5" group_walk="5" run="5" run_fight="5" group_run_fight="5" />
 		</stats>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284326" level="65" name="siege tower" name_id="327278" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="VRITRA" type="MONSTER" ai="general" srange="70" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="489332" msup="957">
 			<speeds walk="5" group_walk="5" run="5" run_fight="5" group_run_fight="5" />
 		</stats>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284327" level="65" name="siege tower" name_id="327278" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="VRITRA" type="MONSTER" ai="general" srange="70" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="489332" msup="957">
 			<speeds walk="5" group_walk="5" run="5" run_fight="5" group_run_fight="5" />
 		</stats>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284328" level="65" name="siege tower" name_id="327278" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="VRITRA" type="MONSTER" ai="general" srange="70" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="489332" msup="957">
 			<speeds walk="5" group_walk="5" run="5" run_fight="5" group_run_fight="5" />
 		</stats>
 		<bound_radius front="0.225" side="0.315" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284329" level="65" name="assault pod" name_id="327276" group_drop="TRANSPORT" rank="VETERAN" rating="ELITE" tribe="VRITRA" type="MONSTER" ai="aggressive" srange="70" attack_speed="2415" hpgauge="14" cancel_level="20">
 		<stats maxHp="246945" msup="817" />
@@ -383806,6 +383893,7 @@
 	<npc_template npc_id="284785" level="1" name="supplies" name_id="330253" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL_DARK" type="MONSTER" ai="general" srange="5" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="202046" msup="817" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284786" level="1" name="elyos assassin" name_id="330254" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" tribe="IDF5_TD_WAR_LIGHT" type="MONSTER" ai="aggressive" srange="10" arange="2" attack_speed="1900" hpgauge="11" cancel_level="40">
 		<stats maxHp="97670">
@@ -384006,12 +384094,14 @@
 	<npc_template npc_id="284799" level="1" name="supplies" name_id="330276" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL" type="MONSTER" ai="general" srange="5" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="202046" msup="817" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284800" level="1" name="pashid reserve chariot" name_id="330277" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="MONSTER" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116">
 			<speeds walk="5" group_walk="5" run="5" run_fight="5" group_run_fight="5" />
 		</stats>
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284801" level="1" name="pashid reserve battering ram" name_id="330278" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116">
@@ -384033,6 +384123,7 @@
 	<npc_template npc_id="284804" level="1" name="pashid reserve snare gun" name_id="330281" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="MONSTER" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
 		<bound_radius front="2.5" side="3" upper="4.5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="284805" level="1" name="pashid reserve flamethrower" name_id="330282" group_drop="SIEGEWEAPON" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
@@ -403525,6 +403616,7 @@
 	<npc_template npc_id="287198" level="1" name="krall monster assignment" name_id="344604" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" ai="aggressive" srange="8" sangle="270" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26021" />
 		<bound_radius front="0.6" side="1.5" upper="2.05" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="287199" level="1" name="corrupt ophidan combatant" name_id="327417" group_drop="HUMAN" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" ai="aggressive" srange="10" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
@@ -403565,6 +403657,7 @@
 	<npc_template npc_id="287202" level="1" name="count assignment 1" name_id="344606" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="SPAKY" ai="aggressive" srange="8" sangle="240" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26021" />
 		<bound_radius front="0.6" side="1.5" upper="2.05" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="287203" level="1" name="count assignment 2" name_id="344607" group_drop="RATMANGATHERERM" rank="DISCIPLINED" rating="NORMAL" tribe="SPAKY" ai="aggressive" srange="6" sangle="240" arange="2" attack_speed="2100" hpgauge="3">
 		<stats maxHp="26021">
@@ -403771,6 +403864,7 @@
 			<item>100000779</item>
 		</equipment>
 		<bound_radius front="1.3" side="0.52" upper="2.431" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="287230" level="1" name="abyss points" name_id="330642" group_drop="SHULACKFIGHTER" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" type="MONSTER" ai="general" srange="15" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
@@ -403781,6 +403875,7 @@
 			<item>115000869</item>
 		</equipment>
 		<bound_radius front="1.3" side="0.52" upper="2.431" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="287231" level="1" name="money" name_id="330643" group_drop="SHULACKFIGHTER" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" type="MONSTER" ai="general" srange="15" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
@@ -403790,6 +403885,7 @@
 			<item>100000779</item>
 		</equipment>
 		<bound_radius front="1.3" side="0.52" upper="2.431" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="287232" level="1" name="exp" name_id="330644" group_drop="SHULACKFIGHTER" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" type="MONSTER" ai="general" srange="15" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691">
@@ -403800,6 +403896,7 @@
 			<item>115000869</item>
 		</equipment>
 		<bound_radius front="1.3" side="0.52" upper="2.431" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="287233" level="1" name="text box available while hiding." name_id="330645" group_drop="TREASUREBOX1" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="general" srange="15" attack_speed="2100" hpgauge="3">
 		<stats maxHp="148" />
@@ -405403,6 +405500,7 @@
 	<npc_template npc_id="290162" level="1" name="nochsana fortress gate" name_id="318277" group_drop="AB_CASTLEDOOR" rank="EXPERT" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="35453" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="290163" level="26" name="nochsana reservist" name_id="318408" title_id="314348" group_drop="LIZARDMANFIGHTER" rank="EXPERT" rating="NORMAL" tribe="BROWNIE" ai="aggressive" srange="10" arange="4" attack_speed="2100" hpgauge="5" cancel_level="80">
 		<stats maxHp="10559">
@@ -406481,6 +406579,7 @@
 	<npc_template npc_id="294615" level="1" name="rift" name_id="350802" group_drop="NONE" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="useitem" srange="10" attack_speed="2100" hpgauge="22" cancel_level="0">
 		<stats maxHp="48667" />
 		<bound_radius front="0.175" side="0.245" upper="1.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="294616" level="3" name="bab1_guard_el_fighter_an_3" name_id="308337" group_drop="LIGHT" rank="SEASONED" rating="NORMAL" tribe="GUARD" ai="aggressive" srange="10" arange="4" attack_speed="2100" hpgauge="4" cancel_level="90">
 		<stats maxHp="11782">
@@ -411453,14 +411552,17 @@
 	<npc_template npc_id="295056" level="10" name="(e): soul destruction" name_id="305585" group_drop="NONE" rank="NOVICE" rating="ELITE" tribe="GENERAL" ai="artifact" srange="10" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="2828" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295057" level="1" name="(a): soul destruction" name_id="305586" group_drop="NONE" rank="NOVICE" rating="ELITE" tribe="GENERAL_DARK" ai="artifact" srange="10" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="2882" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295058" level="1" name="(b): soul destruction" name_id="305587" group_drop="NONE" rank="NOVICE" rating="ELITE" tribe="GENERAL_DRAGON" ai="artifact" srange="10" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="2828" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295059" level="1" name="aetheric renewal artifact core" name_id="301566" group_drop="ARTIFACT_LIGHT_CORE" rank="NOVICE" rating="ELITE" tribe="GENERAL" ai="noaction" sangle="0" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="2800" />
@@ -411477,50 +411579,62 @@
 	<npc_template npc_id="295062" level="1" name="gate stone" name_id="302404" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL" ai="siege_gaterepair" srange="10" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="79844" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295063" level="1" name="gate stone" name_id="302405" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL_DARK" ai="siege_gaterepair" srange="10" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="101262" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295064" level="1" name="gate stone" name_id="302406" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL_DRAGON" ai="siege_gaterepair" srange="10" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="101262" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295065" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="5572800" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295066" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="6372000" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295067" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295068" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295069" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295070" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295071" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295072" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295073" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295074" level="50" name="ice sheet" name_id="312150" group_drop="NONE" rank="EXPERT" rating="NORMAL" tribe="GUARD" ai="aggressive" srange="10" attack_speed="2000" hpgauge="5" cancel_level="80">
 		<stats maxHp="1130" />
@@ -411696,14 +411810,17 @@
 	<npc_template npc_id="295089" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="10" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="5572800" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295090" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="10" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="6372000" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295091" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="10" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="295092" level="40" name="dredgion elite fighter" name_id="312164" group_drop="NONE" rank="MASTER" rating="HERO" tribe="NONE" ai="general" srange="10" attack_speed="2100" hpgauge="22" cancel_level="0">
 		<stats maxHp="1217409" />
@@ -423795,50 +423912,62 @@
 	<npc_template npc_id="296163" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="5572800" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296164" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="6372000" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296165" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296166" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296167" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296168" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296169" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296170" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296171" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296172" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296173" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296174" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296175" level="50" name="bab1_aethericfield_el_ae" name_id="312161" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" tribe="GENERAL" ai="general" srange="15" arange="37" attack_speed="2300" hpgauge="11" cancel_level="40">
 		<stats maxHp="5049">
@@ -423882,50 +424011,62 @@
 	<npc_template npc_id="296178" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="5572800" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296179" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="6372000" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296180" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296181" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296182" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296183" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296184" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296185" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296186" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296187" level="50" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296188" level="50" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296189" level="50" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="MASTER" rating="HERO" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2000" hpgauge="22" cancel_level="0">
 		<stats maxHp="3823200" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296190" level="50" name="bab1_aethericfield_el_ae" name_id="312161" group_drop="LIGHT" rank="DISCIPLINED" rating="ELITE" tribe="GENERAL" ai="general" srange="15" arange="37" attack_speed="2000" hpgauge="11" cancel_level="40">
 		<stats maxHp="5017">
@@ -425742,6 +425883,7 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296341" level="50" name="galen" name_id="305640" group_drop="DARK" rank="DISCIPLINED" rating="ELITE" tribe="GENERAL_DARK" ai="general" srange="15" arange="4" attack_speed="2300" hpgauge="11" cancel_level="40">
 		<stats maxHp="94504">
@@ -425756,6 +425898,7 @@
 			<item>125000006</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296342" level="1" name="bab1_warpinfiltratordrakan_h1" name_id="317217" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="ELITE" tribe="GUARD_DRAGON" ai="aggressive" srange="15" arange="4" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="5889">
@@ -432558,14 +432701,17 @@
 	<npc_template npc_id="296907" level="55" name="veille's aetheric concentrator" name_id="322351" title_id="325575" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="5511" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296908" level="55" name="veille's aetheric concentrator" name_id="322351" title_id="325576" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="5511" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296909" level="55" name="veille's aetheric concentrator" name_id="322351" title_id="325577" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="5511" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296910" level="55" name="aether concentrator" name_id="325802" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="general" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="5529" msup="957" />
@@ -432582,14 +432728,17 @@
 	<npc_template npc_id="296913" level="55" name="mastarius' aether concentrator" name_id="322352" title_id="325575" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="1679421" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296914" level="55" name="mastarius' aether concentrator" name_id="322352" title_id="325576" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="2099276" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296915" level="55" name="mastarius' aether concentrator" name_id="322352" title_id="325577" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="1679421" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296916" level="55" name="aether concentrator" name_id="325802" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="5529" msup="957" />
@@ -432630,10 +432779,12 @@
 	<npc_template npc_id="296925" level="1" name="veille's aetheric concentrator" name_id="322351" title_id="325578" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296926" level="1" name="mastarius' aether concentrator" name_id="322352" title_id="325578" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296927" level="55" name="destroyed tower core" name_id="321849" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="5529" msup="957" />
@@ -432686,34 +432837,42 @@
 	<npc_template npc_id="296939" level="1" name="veille's aetheric concentrator" name_id="322351" title_id="325575" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296940" level="1" name="veille's aetheric concentrator" name_id="322351" title_id="325576" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296941" level="1" name="veille's aetheric concentrator" name_id="322351" title_id="325577" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296942" level="1" name="veille's aetheric concentrator" name_id="322351" title_id="325578" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296943" level="1" name="mastarius' aether concentrator" name_id="322352" title_id="325575" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296944" level="1" name="mastarius' aether concentrator" name_id="322352" title_id="325576" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296945" level="1" name="mastarius' aether concentrator" name_id="322352" title_id="325577" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296946" level="1" name="mastarius' aether concentrator" name_id="322352" title_id="325578" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL_DARK" ai="quest_use_item" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="321913" msup="957" />
 		<bound_radius front="1" side="1" upper="0.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="296947" level="55" name="destroyed tower core" name_id="321849" group_drop="NONE" rank="EXPERT" rating="HERO" tribe="GENERAL" ai="general" srange="5" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="5547" msup="957" />
@@ -433886,10 +434045,12 @@
 	<npc_template npc_id="297038" level="1" name="jamanok inn field gun" name_id="462666" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="PROTECTGUARD_LIGHT" ai="aggressive" sangle="0" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="4291925" msup="207" />
 		<bound_radius front="3" side="2.5" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297039" level="1" name="baltasar hill field gun" name_id="462667" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="PROTECTGUARD_DARK" ai="aggressive" sangle="0" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="4291925" msup="207" />
 		<bound_radius front="3" side="2.5" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297040" level="1" name="jamanok protectorate gladiator" name_id="462677" group_drop="LIGHT" rank="NOVICE" rating="ELITE" tribe="PROTECTGUARD_LIGHT" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="10" cancel_level="50">
 		<stats maxHp="72883">
@@ -435381,38 +435542,47 @@
 	<npc_template npc_id="297206" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="146" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297207" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="114" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297208" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="114" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297209" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="114" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297210" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="106" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297211" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="124" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297212" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="124" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297213" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="116" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297214" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="134" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297215" level="1" name="field activation stone" name_id="321558" group_drop="NONE" rank="EXPERT" rating="NORMAL" tribe="GENERAL" ai="noaction" srange="15" arange="37" attack_speed="2000" hpgauge="5" cancel_level="80">
 		<stats maxHp="134" />
@@ -435429,14 +435599,17 @@
 	<npc_template npc_id="297218" level="1" name="gate stone" name_id="302404" group_drop="NONE" rank="DISCIPLINED" rating="ELITE" tribe="GENERAL" ai="general" srange="10" attack_speed="2000" hpgauge="11" cancel_level="40">
 		<stats maxHp="143" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297219" level="1" name="gate stone" name_id="302405" group_drop="NONE" rank="DISCIPLINED" rating="ELITE" tribe="GENERAL_DARK" ai="general" srange="10" attack_speed="2000" hpgauge="11" cancel_level="40">
 		<stats maxHp="143" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297220" level="1" name="gate stone" name_id="302406" group_drop="NONE" rank="DISCIPLINED" rating="ELITE" tribe="GENERAL_DRAGON" ai="general" srange="10" attack_speed="2000" hpgauge="11" cancel_level="40">
 		<stats maxHp="111" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297221" level="65" name="ldf5_disputed bind point _beritra_guard_fighter_charge_fe" name_id="326652" title_id="342690" group_drop="DRAKANFIGHTER" rank="DISCIPLINED" rating="ELITE" tribe="GUARD_DRAGON" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="11" cancel_level="40">
 		<stats maxHp="111">
@@ -435595,14 +435768,17 @@
 	<npc_template npc_id="297236" level="1" name="teleportation tower" name_id="322236" title_id="314389" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL" ai="general" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="126" msup="817" />
 		<bound_radius front="0.375" side="0.525" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297237" level="1" name="teleportation tower" name_id="322237" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL_DARK" ai="general" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="118" msup="817" />
 		<bound_radius front="0.375" side="0.525" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297238" level="1" name="teleportation tower" name_id="322238" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL_DRAGON" ai="general" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="118" msup="817" />
 		<bound_radius front="0.375" side="0.525" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297239" level="1" name="chaos rage artifact core" name_id="319965" group_drop="ARTIFACT_LIGHT_CORE" rank="NOVICE" rating="ELITE" tribe="GENERAL" ai="noaction" attack_speed="2000" hpgauge="10" cancel_level="50">
 		<stats maxHp="118" />
@@ -435619,10 +435795,12 @@
 	<npc_template npc_id="297242" level="1" name="teleport device" name_id="463324" title_id="463459" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL_DARK" ai="general" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="128" msup="817" />
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297243" level="1" name="teleport device" name_id="463324" title_id="463459" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL" ai="general" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="146" msup="817" />
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297244" level="1" name="teleport device" name_id="463324" group_drop="DRAKANMAGEF" rank="VETERAN" rating="ELITE" tribe="GUARD_DRAGON" ai="noaction" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="146" msup="817">
@@ -435636,10 +435814,12 @@
 	<npc_template npc_id="297245" level="1" name="elyos cannon" name_id="331025" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="PROTECTGUARD_LIGHT" ai="aggressive" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="114" msup="207" />
 		<bound_radius front="3" side="2.5" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297246" level="1" name="asmodian cannon" name_id="331026" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="PROTECTGUARD_DARK" ai="aggressive" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="114" msup="207" />
 		<bound_radius front="3" side="2.5" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297247" level="1" name="dredgion commander" name_id="330402" group_drop="DRAKANFIGHTER" rank="VETERAN" rating="LEGENDARY" tribe="GUARD_DRAGON" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="106" msup="1335">
@@ -435992,46 +436172,57 @@
 	<npc_template npc_id="297273" level="1" name="teleport device" name_id="463324" title_id="463459" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL_DARK" ai="general" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="118" msup="817" />
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297274" level="1" name="teleport device" name_id="463324" title_id="463459" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="GENERAL" ai="general" srange="10" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="118" msup="817" />
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297275" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="118" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297276" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="136" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297277" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="128" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297278" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="128" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297279" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="146" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297280" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="114" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297281" level="127" name="(e): panesterra artifact" name_id="331036" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" ai="general" srange="10" attack_speed="2100" hpgauge="3">
 		<stats maxHp="114" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297282" level="127" name="(a): panesterra artifact" name_id="331037" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="10" attack_speed="2100" hpgauge="3">
 		<stats maxHp="114" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297283" level="127" name="(b): panesterra artifact" name_id="331038" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DRAGON" ai="general" srange="10" attack_speed="2100" hpgauge="3">
 		<stats maxHp="106" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297284" level="1" name="chaos rage artifact core" name_id="319965" group_drop="ARTIFACT_LIGHT_CORE" rank="NOVICE" rating="ELITE" tribe="GENERAL" ai="noaction" attack_speed="2000" hpgauge="10" cancel_level="50">
 		<stats maxHp="106" />
@@ -436048,6 +436239,7 @@
 	<npc_template npc_id="297287" level="1" name="beritra siege engine" name_id="331041" group_drop="SIEGEWEAPON" rank="EXPERT" rating="HERO" tribe="GENERAL_DRAGON" ai="general" attack_speed="2415" hpgauge="20" cancel_level="0">
 		<stats maxHp="115" msup="207" />
 		<bound_radius front="3" side="2.5" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297288" level="1" name="bldf5_fortguard_beritra_gladiator_an" name_id="331405" title_id="342690" group_drop="DRAKANFIGHTER" rank="DISCIPLINED" rating="ELITE" tribe="GUARD_DRAGON" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="11" cancel_level="40">
 		<stats maxHp="115">
@@ -436277,18 +436469,22 @@
 	<npc_template npc_id="297310" level="65" name="ahserion reserve chariot controller" name_id="331520" group_drop="NONE" rank="VETERAN" rating="HERO" race="CONSTRUCT" tribe="GAB1_SUB_NONAGGRESSIVE_DRAKAN" ai="ahserion_tank_controller" srange="20" attack_speed="2415" hpgauge="21" cancel_level="0">
 		<stats maxHp="5600000" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297311" level="65" name="ahserion reserve chariot controller" name_id="331521" group_drop="NONE" rank="VETERAN" rating="HERO" race="CONSTRUCT" tribe="GAB1_SUB_NONAGGRESSIVE_DRAKAN" ai="ahserion_tank_controller" srange="20" attack_speed="2415" hpgauge="21" cancel_level="0">
 		<stats maxHp="5600000" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297312" level="65" name="ahserion reserve ignus engine controller" name_id="331522" group_drop="NONE" rank="VETERAN" rating="HERO" race="CONSTRUCT" tribe="GAB1_SUB_NONAGGRESSIVE_DRAKAN" ai="ahserion_tank_controller" srange="20" attack_speed="2415" hpgauge="21" cancel_level="0">
 		<stats maxHp="5600000" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297313" level="65" name="ahserion reserve ignus engine controller" name_id="331523" group_drop="NONE" rank="VETERAN" rating="HERO" race="CONSTRUCT" tribe="GAB1_SUB_NONAGGRESSIVE_DRAKAN" ai="ahserion_tank_controller" srange="20" attack_speed="2415" hpgauge="21" cancel_level="0">
 		<stats maxHp="5600000" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297314" level="65" name="belus chariot controller" name_id="331524" group_drop="NONE" rank="VETERAN" rating="HERO" race="CONSTRUCT" tribe="GAB1_SUB_DEST_69" ai="ahserion_tank_controller" srange="20" attack_speed="2415" hpgauge="21" cancel_level="0">
 		<stats maxHp="5600000" msup="1335" />
@@ -436357,22 +436553,27 @@
 	<npc_template npc_id="297330" level="1" name="ahserion legion chariot" name_id="331540" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="USEALL" ai="noaction" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="143" msup="621" />
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297331" level="1" name="belus chariot" name_id="331541" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_69" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="111" msup="621" />
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297332" level="1" name="aspida chariot" name_id="331542" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_70" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="111" msup="621" />
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297333" level="1" name="atanatos chariot" name_id="331543" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_71" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="103" msup="621" />
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297334" level="1" name="disillon chariot" name_id="331544" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_72" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="103" msup="621" />
 		<bound_radius front="4" side="4.9" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297335" level="65" name="siege_fighter_01 tribe_el" name_id="331661" group_drop="LIGHT" rank="EXPERT" rating="NORMAL" tribe="GAB1_01_POINT_02" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="5" cancel_level="90">
 		<stats maxHp="42965">
@@ -436634,14 +436835,17 @@
 	<npc_template npc_id="297354" level="1" name="fortress gate" name_id="302401" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="113" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297355" level="1" name="fortress gate" name_id="302402" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DARK" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="113" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297356" level="1" name="fortress gate" name_id="302403" group_drop="AB_CASTLEDOOR" rank="VETERAN" rating="LEGENDARY" tribe="GENERAL_DRAGON" ai="fortressgate" srange="15" attack_speed="2415" hpgauge="27" cancel_level="0">
 		<stats maxHp="105" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297357" level="65" name="vitrea_safety_beritra_guard_fighter_chase_fn" name_id="331883" title_id="342690" group_drop="DRAKANFIGHTER" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_01_POINT_01" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="3" cancel_level="90">
 		<stats maxHp="42965">
@@ -437868,6 +438072,7 @@
 			<item>125002644</item>
 		</equipment>
 		<bound_radius front="0.49" side="0.49" upper="2.59" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297453" level="65" name="vitrea_artifactbaseguard_bal_chief_65ae" name_id="332229" title_id="342690" group_drop="DRAKANFIGHTER" rank="EXPERT" rating="HERO" tribe="GAB1_MONSTER" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="624544" msup="957">
@@ -438103,18 +438308,22 @@
 	<npc_template npc_id="297472" level="1" name="belus chariot" name_id="331541" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_69" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="115" msup="621" />
 		<bound_radius front="3.2" side="3.92" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297473" level="1" name="aspida chariot" name_id="331542" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_70" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="132" msup="621" />
 		<bound_radius front="3.2" side="3.92" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297474" level="1" name="atanatos chariot" name_id="331543" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_71" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="132" msup="621" />
 		<bound_radius front="3.2" side="3.92" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297475" level="1" name="disillon chariot" name_id="331544" group_drop="SIEGEWEAPON" rank="EXPERT" rating="ELITE" tribe="GAB1_SUB_DEST_72" ai="general" srange="10" attack_speed="2180" hpgauge="13" cancel_level="20">
 		<stats maxHp="100" msup="621" />
 		<bound_radius front="3.2" side="3.92" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297476" level="65" name="ldf5_disputed bind point _beritra_guard_fighter_charge_fe" name_id="326652" title_id="342690" group_drop="DRAKANFIGHTER" rank="DISCIPLINED" rating="ELITE" tribe="GUARD_DRAGON" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="11" cancel_level="40">
 		<stats maxHp="100">
@@ -438324,6 +438533,7 @@
 			<item>125100155</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297490" level="65" name="vitrea_fortguard_asmo_templar_65ae" name_id="332259" group_drop="DARK" rank="VETERAN" rating="ELITE" tribe="GAB1_01_POINT_01" ai="aggressive" srange="10" arange="2" attack_speed="2100" hpgauge="14" cancel_level="20">
 		<stats maxHp="331900" msup="817">
@@ -438876,26 +439086,32 @@
 	<npc_template npc_id="297534" level="65" name=" " name_id="350000" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="PROTECTGUARD_LIGHT" ai="aggressive" srange="50" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="186331" msup="817" />
 		<bound_radius front="0.5" side="0.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297535" level="1" name=" " name_id="350000" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="PROTECTGUARD_LIGHT" ai="aggressive" srange="50" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="135" msup="817" />
 		<bound_radius front="0.5" side="0.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297536" level="1" name=" " name_id="350000" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="PROTECTGUARD_LIGHT" ai="aggressive" srange="50" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="127" msup="817" />
 		<bound_radius front="0.5" side="0.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297537" level="65" name=" " name_id="350000" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="PROTECTGUARD_DARK" ai="aggressive" srange="50" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="186331" msup="817" />
 		<bound_radius front="0.5" side="0.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297538" level="65" name=" " name_id="350000" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="PROTECTGUARD_DARK" ai="aggressive" srange="50" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="186331" msup="817" />
 		<bound_radius front="0.5" side="0.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297539" level="1" name=" " name_id="350000" group_drop="NONE" rank="VETERAN" rating="ELITE" tribe="PROTECTGUARD_DARK" ai="aggressive" srange="50" attack_speed="2300" hpgauge="14" cancel_level="20">
 		<stats maxHp="113" msup="817" />
 		<bound_radius front="0.5" side="0.5" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297540" level="65" name="dredgion commander" name_id="329840" group_drop="DRAKANSCOUT" rank="VETERAN" rating="LEGENDARY" tribe="GUARD_DRAGON" ai="aggressive" srange="15" arange="4" attack_speed="2100" hpgauge="27" cancel_level="0">
 		<stats maxHp="5004" msup="1335">
@@ -439000,14 +439216,17 @@
 	<npc_template npc_id="297551" level="1" name="castle gate" name_id="331302" group_drop="NONE" rank="VETERAN" rating="LEGENDARY" tribe="TELEPORTOR_LI" ai="general" srange="15" attack_speed="2300" hpgauge="27" cancel_level="0">
 		<stats maxHp="142" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297552" level="1" name="castle gate" name_id="331303" group_drop="NONE" rank="VETERAN" rating="LEGENDARY" tribe="TELEPORTOR_DA" ai="general" srange="15" attack_speed="2300" hpgauge="27" cancel_level="0">
 		<stats maxHp="110" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297553" level="1" name="castle gate" name_id="331304" group_drop="NONE" rank="VETERAN" rating="LEGENDARY" tribe="LDF5B_DOOR_DR" ai="general" srange="15" attack_speed="2300" hpgauge="27" cancel_level="0">
 		<stats maxHp="102" msup="1335" />
 		<bound_radius front="2.3" side="2.3" upper="12" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297554" level="1" name="outer gate" name_id="331988" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="LDF5B_DOOR_LI" ai="noaction" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="102" msup="1335" />
@@ -439024,50 +439243,62 @@
 	<npc_template npc_id="297557" level="1" name="elyos gate" name_id="333086" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="138" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297558" level="1" name="elyos gate" name_id="333086" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="138" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297559" level="1" name="elyos gate" name_id="333086" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="129" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297560" level="1" name="elyos gate" name_id="333086" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="129" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297561" level="1" name="asmodian gate" name_id="333087" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="129" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297562" level="1" name="asmodian gate" name_id="333087" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="147" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297563" level="1" name="asmodian gate" name_id="333087" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="139" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297564" level="1" name="asmodian gate" name_id="333087" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="139" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297565" level="1" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GUARD_DRAGON" ai="noaction" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="107" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297566" level="1" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GUARD_DRAGON" ai="noaction" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="125" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297567" level="1" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GUARD_DRAGON" ai="noaction" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="125" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297568" level="1" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" tribe="GUARD_DRAGON" ai="noaction" srange="5" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="125" msup="1335" />
 		<bound_radius front="2.5" side="2.5" upper="5" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297569" level="55" name="destroyed tower core" name_id="321849" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="5517" />
@@ -439378,18 +439609,22 @@
 	<npc_template npc_id="297591" level="1" name="asmodian castle gate destroyer" name_id="333718" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="146" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297592" level="1" name="asmodian castle gate destroyer" name_id="333718" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="133" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297593" level="1" name="asmodian castle gate destroyer" name_id="333718" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="143" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297594" level="1" name="asmodian castle gate destroyer" name_id="333718" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="140" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297595" level="1" name="castle gate destroyer" name_id="333612" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="AB1_DOORKILLER" ai="aggressive" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="122" />
@@ -439398,18 +439633,22 @@
 	<npc_template npc_id="297596" level="1" name="elyos castle gate destroyer" name_id="333719" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="114" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297597" level="1" name="elyos castle gate destroyer" name_id="333719" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="140" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297598" level="1" name="elyos castle gate destroyer" name_id="333719" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="124" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297599" level="1" name="elyos castle gate destroyer" name_id="333719" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GENERAL_DARK" ai="general" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="148" />
 		<bound_radius front="1.125" side="0.9" upper="3" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="297600" level="1" name="castle gate destroyer" name_id="333612" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="AB1_DOORKILLER" ai="aggressive" srange="5" attack_speed="2000" hpgauge="3">
 		<stats maxHp="145" />
@@ -444377,10 +444616,12 @@
 	<npc_template npc_id="701033" level="1" name="balaur armament box" name_id="371849" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="IDSTATION_MONSTER" type="MONSTER" ai="chest" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="701034" level="1" name="balaur armament box" name_id="371849" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="IDSTATION_MONSTER" type="MONSTER" ai="chest" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="23691" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="701035" level="60" name="fallen reian craftsman" name_id="371824" title_id="370439" group_drop="LIGHT" rank="EXPERT" rating="HERO" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="fallen_reian" sangle="0" attack_speed="2100" hpgauge="20" cancel_level="0">
 		<stats maxHp="3871652">
@@ -449315,6 +449556,7 @@
 	<npc_template npc_id="702042" level="1" name="supply box" name_id="360075" title_id="372436" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="IDF5_U1_WAR_01_REWARD" type="GENERAL" ai="onedmg_passive" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="10" />
 		<bound_radius front="0.15" side="0.21" upper="1.2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702043" level="65" name="supply box" name_id="360076" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="chest" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
@@ -450143,18 +450385,22 @@
 	<npc_template npc_id="702322" level="1" name="resurrection controller - no. 1 -" name_id="373252" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="139" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702323" level="1" name="resurrection controller - no. 2 -" name_id="373253" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="139" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702324" level="1" name="resurrection controller - no. 3 -" name_id="373254" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="131" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702325" level="1" name="resurrection controller - no. 4 -" name_id="373255" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_DARK" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="131" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702326" level="65" name="faction balance npc" name_id="360043" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
@@ -451441,14 +451687,17 @@
 	<npc_template npc_id="702655" level="1" name=" " name_id="350000" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="121" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702656" level="1" name="balaur spy crystal" name_id="371748" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="IDSTATION_MONSTER" type="GENERAL" ai="general" srange="20" arange="20" attack_speed="2000" hpgauge="3">
 		<stats maxHp="6" />
 		<bound_radius front="1.25" side="1.25" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702657" level="1" name=" " name_id="350000" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="MONSTER" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="145" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="702658" level="1" name="abbey box" name_id="465775" group_drop="TREASUREBOX2" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="general" attack_speed="2000" hpgauge="3">
 		<stats maxHp="110" />
@@ -453944,18 +454193,22 @@
 	<npc_template npc_id="730361" level="1" name="drained sphere of mirage" name_id="371730" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="NONE" type="GENERAL" ai="useitem" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="730362" level="1" name="drained sphere of mirage" name_id="371731" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="NONE" type="GENERAL" ai="useitem" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="133" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="730363" level="1" name="drained sphere of mirage" name_id="371732" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="NONE" type="GENERAL" ai="useitem" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="128" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="730364" level="1" name="drained sphere of mirage" name_id="371733" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="NONE" type="GENERAL" ai="useitem" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="730365" level="1" name="unstable abyssal splinter entrance" name_id="372606" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_LIGHT" type="GENERAL" ai="portal_dialog" sangle="0" attack_speed="2000" hpgauge="3">
 		<stats maxHp="172" />
@@ -457220,10 +457473,12 @@
 	<npc_template npc_id="731015" level="65" name="belus gate exit" name_id="464832" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731016" level="65" name="belus gate exit" name_id="464833" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="general" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731017" level="65" name="aspida gate" name_id="464834" title_id="464850" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
@@ -457238,10 +457493,12 @@
 	<npc_template npc_id="731019" level="65" name="aspida gate exit" name_id="464836" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731020" level="65" name="aspida gate exit" name_id="464837" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731021" level="65" name="atanatos gate" name_id="464838" title_id="464854" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
@@ -457256,10 +457513,12 @@
 	<npc_template npc_id="731023" level="65" name="atanatos gate exit" name_id="464840" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731024" level="65" name="atanatos gate exit" name_id="464841" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731025" level="65" name="disillon gate" name_id="464842" title_id="464858" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
@@ -457274,10 +457533,12 @@
 	<npc_template npc_id="731027" level="65" name="disillon gate exit" name_id="464844" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731028" level="65" name="disillon gate exit" name_id="464845" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_TURRET" type="GENERAL" ai="portal" srange="20" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
 		<bound_radius front="0.075" side="0.105" upper="0.6" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="731029" level="65" name="mirage dance" name_id="465272" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="GAB1_01_POINT_02" type="GENERAL" ai="general" srange="20" attack_speed="2000" hpgauge="3">
 		<stats maxHp="28386" />
@@ -459184,7 +459445,7 @@
 	<npc_template npc_id="731464" level="65" name="inggison portal" name_id="373270" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="portal_dialog" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
 		<bound_radius front="0.25" side="0.35" upper="2" />
-		<talk_info distance="10" delay="3" is_dialog="true" can_talk_invisible="false" />
+		<talk_info distance="5" delay="3" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="731465" level="65" name="gelkmaros portal" name_id="373271" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="FIELD_OBJECT_ALL" type="GENERAL" ai="portal_dialog" attack_speed="2000" hpgauge="3">
 		<stats maxHp="26116" />
@@ -461604,14 +461865,12 @@
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="798006" level="15" name="shugo porter" name_id="351124" title_id="350473" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="798007" level="9" name="minalinerk" name_id="351126" title_id="350377" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2100" hpgauge="3">
 		<stats maxHp="2568">
@@ -462294,7 +462553,6 @@
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="798105" level="15" name="luimerk" name_id="352283" title_id="350621" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2256">
@@ -463333,7 +463591,6 @@
 			<speeds walk="1.5" group_walk="1.5" run="4.23" run_fight="4.23" group_run_fight="4.23" />
 		</stats>
 		<bound_radius front="0.595" side="0.3774" upper="1.16875" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="798206" level="50" name="josnack" name_id="354051" title_id="370075" group_drop="LIGHT" rank="SEASONED" rating="ELITE" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="10" arange="2" attack_speed="2100" hpgauge="12" cancel_level="30" rotation="COMBAT_ONLY">
 		<stats maxHp="94526">
@@ -473204,7 +473461,6 @@
 			<item>100200859</item>
 		</equipment>
 		<bound_radius front="0.25" side="0.35" upper="1.8" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="799582" level="55" name="brenon" name_id="354997" title_id="370247" group_drop="LIGHT" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="18756">
@@ -473384,7 +473640,6 @@
 			<item>114601115</item>
 		</equipment>
 		<bound_radius front="0.3" side="0.42" upper="2.16" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="799594" level="1" name="inokin" name_id="354662" title_id="370385" group_drop="SHULACKFIGHTER" rank="DISCIPLINED" rating="NORMAL" race="BROWNIE" tribe="USEALL" type="GENERAL" ai="general" srange="20" arange="20" attack_speed="2000" hpgauge="3">
 		<stats maxHp="18756">
@@ -482801,7 +483056,6 @@
 			<item>125003009</item>
 		</equipment>
 		<bound_radius front="0.325" side="0.455" upper="2.34" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="800341" level="60" name="kahrun" name_id="355342" title_id="370392" group_drop="LIGHT" rank="VETERAN" rating="LEGENDARY" race="BROWNIE" tribe="KAHRUN" type="GENERAL" ai="general" srange="15" arange="2" attack_speed="2300" hpgauge="27" cancel_level="0">
 		<stats maxHp="10340535">
@@ -544718,7 +544972,6 @@
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.2" side="0.28" upper="1.6" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="831092" level="1" name="romustion" name_id="462691" title_id="462695" group_drop="DARK" rank="DISCIPLINED" rating="NORMAL" race="ASMODIANS" tribe="GENERAL_DARK" type="GENERAL" ai="general" srange="20" sangle="300" arange="2" attack_speed="2000" hpgauge="3">
 		<stats maxHp="2961">
@@ -544738,7 +544991,6 @@
 			<speeds walk="1.5" group_walk="1.5" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
 		<bound_radius front="0.2" side="0.28" upper="1.6" />
-		<talk_info is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
 	<npc_template npc_id="831094" level="1" name="shugo transformation device" name_id="462985" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="USEALL" type="GENERAL" ai="general" srange="90" attack_speed="2000" hpgauge="3">
 		<stats maxHp="124" />
@@ -569976,6 +570228,7 @@
 	<npc_template npc_id="856103" level="65" name="rift wing" name_id="334216" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" tribe="IDF5_U3_OBJ" ai="aggressive" srange="7" arange="2" attack_speed="2000" cast_speed="750" hpgauge="3">
 		<stats maxHp="137" />
 		<bound_radius front="0.5" side="0.7" upper="4" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="856104" level="65" name="rift wing hunter" name_id="334217" title_id="344521" group_drop="DRAKANBEASTRIDER" rank="DISCIPLINED" rating="NORMAL" tribe="IDF5_U3_VRITRA_01" ai="aggressive" srange="10" arange="3" attack_speed="2100" hpgauge="3">
 		<stats maxHp="106">
@@ -588132,26 +588385,32 @@
 	<npc_template npc_id="881575" level="65" name="elyos gate" name_id="333086" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_LIGHT_CASTLE_DOOR" tribe="GENERAL" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="881576" level="65" name="asmodian gate" name_id="333087" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_DARK_CASTLE_DOOR" tribe="GENERAL_DARK" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="881577" level="65" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="GUARD_DRAGON" type="ABYSS_GUARD" abyss_type="DOOR" ai="noaction" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="881578" level="65" name="elyos gate" name_id="333086" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_LIGHT_CASTLE_DOOR" tribe="GENERAL" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="881579" level="65" name="asmodian gate" name_id="333087" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="PC_DARK_CASTLE_DOOR" tribe="GENERAL_DARK" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="881580" level="65" name="balaur gate" name_id="333088" group_drop="NONE" rank="NOVICE" rating="NORMAL" race="DRAGON_CASTLE_DOOR" tribe="GUARD_DRAGON" type="ABYSS_GUARD" abyss_type="DOOR" ai="fortressgate" srange="15" attack_speed="2300" hpgauge="25" cancel_level="0">
 		<stats maxHp="44128117" msup="1335" />
 		<bound_radius front="5" side="5" upper="10" />
+		<talk_info />
 	</npc_template>
 	<npc_template npc_id="881581" level="1" name="garrison elite archer" name_id="331102" title_id="331353" group_drop="LIGHT" rank="VETERAN" rating="ELITE" race="ELYOS" tribe="PROTECTGUARD_LIGHT" type="ABYSS_GUARD" abyss_type="GUARD" ai="aggressive" srange="25" arange="37" attack_speed="2260" hpgauge="14" cancel_level="20">
 		<stats maxHp="116" msup="817" />

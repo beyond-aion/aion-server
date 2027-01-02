@@ -6,7 +6,6 @@ import java.util.List;
 
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.HouseObject;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -323,14 +322,12 @@ public class PositionUtil {
 		return offset;
 	}
 
-	public static boolean isInTalkRange(Creature creature, Npc npc) {
-		float range = npc.getObjectTemplate().getTalkDistance() + 1;
-		return isInRange(npc, creature, range, false);
+	public static boolean isInTalkRange(Creature creature, VisibleObject object) {
+		return object.getObjectTemplate() != null && isInTalkRange(creature, object, object.getObjectTemplate().getTalkDistance());
 	}
 
-	public static boolean isInTalkRange(Creature creature, HouseObject<?> houseObject) {
-		float range = houseObject.getObjectTemplate().getTalkingDistance() + 1;
-		return isInRange(houseObject, creature, range, false);
+	public static boolean isInTalkRange(Creature creature, VisibleObject object, float talkRange) {
+		return talkRange > 0 && isInRange(object, creature, talkRange + 0.01f, false);
 	}
 
 	/**

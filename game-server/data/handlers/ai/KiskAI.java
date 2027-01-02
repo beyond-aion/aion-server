@@ -54,7 +54,7 @@ public class KiskAI extends NpcAI {
 		}
 
 		if (getOwner().canBind(player)) {
-			AIActions.addRequest(this, player, SM_QUESTION_WINDOW.STR_ASK_REGISTER_BINDSTONE, new AIRequest() {
+			AIActions.addRequest(this, player, SM_QUESTION_WINDOW.STR_ASK_REGISTER_BINDSTONE, getObjectTemplate().getTalkDistance(), new AIRequest() {
 
 				private boolean decisionTaken = false;
 

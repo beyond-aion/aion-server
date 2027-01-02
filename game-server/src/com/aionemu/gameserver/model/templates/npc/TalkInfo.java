@@ -15,7 +15,7 @@ import jakarta.xml.bind.annotation.XmlType;
 public class TalkInfo {
 
 	@XmlAttribute(name = "distance")
-	private int talkDistance = 2;
+	private int talkDistance = 3;
 
 	@XmlAttribute(name = "delay")
 	private int talkDelay;

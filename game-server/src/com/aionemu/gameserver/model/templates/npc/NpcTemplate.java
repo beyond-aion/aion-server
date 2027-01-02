@@ -252,8 +252,9 @@ public class NpcTemplate extends CreatureTemplate {
 		return abyssNpcType != null ? abyssNpcType : AbyssNpcType.NONE;
 	}
 
+	@Override
 	public final int getTalkDistance() {
-		return talkInfo == null ? 2 : talkInfo.getDistance();
+		return talkInfo == null ? 0 : talkInfo.getDistance();
 	}
 
 	public int getTalkDelay() {

@@ -11,7 +11,7 @@ public abstract class DialogObserver extends ActionObserver {
 
 	protected final Player responder;
 	protected final Creature requester;
-	private int maxDistance;
+	private final int maxDistance;
 
 	public DialogObserver(Creature requester, Player responder, int maxDistance) {
 		super(ObserverType.MOVE);
@@ -22,7 +22,7 @@ public abstract class DialogObserver extends ActionObserver {
 
 	@Override
 	public void moved() {
-		if (!PositionUtil.isInRange(responder, requester, maxDistance))
+		if (!PositionUtil.isInTalkRange(responder, requester, maxDistance))
 			tooFar();
 	}
 
