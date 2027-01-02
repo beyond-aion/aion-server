@@ -39,7 +39,7 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 			sendHpPacketUpdate();
 			sendGroupPacketUpdate();
 			if (newHp < previousHp)
-				interruptOnDamage(type);
+				interruptOnDamage(type, newHp == 0);
 			if (previousHp == 0 || newHp < previousHp)
 				triggerRestoreTask();
 			if (previousHp == 0)
@@ -55,7 +55,7 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 			sendMpPacketUpdate();
 			sendGroupPacketUpdate();
 			if (newMp < previousMp) {
-				interruptOnDamage(type);
+				interruptOnDamage(type, false);
 				triggerRestoreTask();
 			}
 		}
@@ -65,12 +65,16 @@ public class PlayerLifeStats extends CreatureLifeStats<Player> {
 	 * Ends spawn protection and cancels active player actions on HP/MP loss from any damage source (excludes skill costs). Damage other than drowning
 	 * or a fall also temporarily blocks bind point teleports.
 	 */
-	private void interruptOnDamage(TYPE type) {
+	private void interruptOnDamage(TYPE type, boolean lethal) {
 		if (type == TYPE.HP || type == TYPE.HEAL_MP || type == TYPE.USED_HP || type == TYPE.USED_MP)
 			return;
-		owner.getController().interruptActionsExceptSkill();
+		owner.getController().interruptActionsExceptSkill(damageInterruptsLoot(type, lethal));
 		if (type != TYPE.DROWNING && type != TYPE.FALL_DAMAGE)
 			owner.getHotspot().blockUseForTenSeconds();
+	}
+
+	static boolean damageInterruptsLoot(TYPE type, boolean lethal) {
+		return type != TYPE.DAMAGE || lethal;
 	}
 
 	private void sendGroupPacketUpdate() {

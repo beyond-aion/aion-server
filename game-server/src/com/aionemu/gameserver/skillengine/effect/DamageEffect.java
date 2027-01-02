@@ -28,7 +28,7 @@ public abstract class DamageEffect extends EffectTemplate {
 	@Override
 	public void applyEffect(Effect effect) {
 		if (effect.getSkillTemplate().getActivationAttribute() == ActivationAttribute.PROVOKED) {
-			onAttack(effect, TYPE.DAMAGE, LOG.PROCATKINSTANT);
+			onAttack(effect, TYPE.PROVOKED_HIT, LOG.PROCATKINSTANT);
 		} else {
 			onAttack(effect, TYPE.REGULAR, LOG.REGULAR);
 			effect.getEffector().getObserveController().notifyAttackObservers(effect.getEffected(), effect.getSkillId());
