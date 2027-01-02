@@ -176,7 +176,7 @@ public class Player extends Creature {
 
 	private long lastMsgTime = 0;
 	private int floodMsgCount = 0;
-	private final RequestThrottle searchThrottle = new RequestThrottle(3000);
+	private final RequestThrottle searchThrottle = new RequestThrottle(500);
 
 	private int lootingNpcOid;
 	private RebirthEffect rebirthEffect;
