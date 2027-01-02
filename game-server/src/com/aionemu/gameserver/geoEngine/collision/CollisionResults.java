@@ -47,6 +47,7 @@ public class CollisionResults implements Iterable<CollisionResult> {
 	private final boolean closestOnly;
 	private final IgnoreProperties ignoreProperties;
 	private boolean invalidateSlopingSurface;
+	private boolean ignoreSlopingSurface;
 	private boolean collectSurfaceNormals;
 
 	public CollisionResults(byte intentions, int instanceId, IgnoreProperties ignoreProperties) {
@@ -204,6 +205,17 @@ public class CollisionResults implements Iterable<CollisionResult> {
 
 	public void setInvalidateSlopingSurface(boolean invalidateSlopingSurface) {
 		this.invalidateSlopingSurface = invalidateSlopingSurface;
+	}
+
+	/**
+	 * @return True if surfaces which are too steep to stand on should not be hit at all, so the ray goes on to the next surface.
+	 */
+	public boolean shouldIgnoreSlopingSurface() {
+		return ignoreSlopingSurface;
+	}
+
+	public void setIgnoreSlopingSurface(boolean ignoreSlopingSurface) {
+		this.ignoreSlopingSurface = ignoreSlopingSurface;
 	}
 
 	/**

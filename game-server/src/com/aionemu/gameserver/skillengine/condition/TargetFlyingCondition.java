@@ -5,6 +5,7 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlType;
 
+import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.FlyingRestriction;
 import com.aionemu.gameserver.skillengine.model.Skill;
@@ -21,32 +22,22 @@ public class TargetFlyingCondition extends Condition {
 
 	@Override
 	public boolean validate(Skill env) {
-		if (env.getFirstTarget() == null)
-			return false;
-
-		switch (restriction) {
-			case FLY:
-				return env.getFirstTarget().isFlying();
-			case GROUND:
-				return !env.getFirstTarget().isFlying();
-		}
-
-		return true;
+		return isAllowedTarget(env.getFirstTarget());
 	}
 
 	@Override
 	public boolean validate(Effect effect) {
-		if (effect.getEffected() == null)
+		return isAllowedTarget(effect.getEffected());
+	}
+
+	public boolean isAllowedTarget(Creature target) {
+		if (target == null)
 			return false;
-
-		switch (restriction) {
-			case FLY:
-				return effect.getEffected().isFlying();
-			case GROUND:
-				return !effect.getEffected().isFlying();
-		}
-
-		return true;
+		return switch (restriction) {
+			case ALL -> true;
+			case FLY -> target.isFlying();
+			case GROUND -> !target.isFlying();
+		};
 	}
 
 }

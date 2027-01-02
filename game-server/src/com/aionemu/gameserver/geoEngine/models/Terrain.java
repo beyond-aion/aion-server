@@ -337,6 +337,13 @@ public class Terrain {
 	 * @see #collideCell(int, int, Ray, CollisionResults)
 	 */
 	public float getZ(float x, float y) {
+		return getZ(x, y, false);
+	}
+
+	/**
+	 * Same as {@link #getZ(float, float)}, but if ignoreSlopingSurface is true, there's also no terrain where it's too steep to stand on (>45°).
+	 */
+	public float getZ(float x, float y, boolean ignoreSlopingSurface) {
 		float gridX = x / HEIGHTMAP_UNIT_SIZE, gridY = y / HEIGHTMAP_UNIT_SIZE;
 		int xIndexNorth = (int) Math.floor(gridX);
 		int yIndexWest = (int) Math.floor(gridY);
@@ -351,9 +358,13 @@ public class Terrain {
 		float z3 = heightmap.getZ(xIndexNorth + 1, yIndexWest);
 		if (fx + fy <= 1f) {
 			float z1 = heightmap.getZ(xIndexNorth, yIndexWest);
+			if (ignoreSlopingSurface && isTooSteep(z1, z2, z3))
+				return Float.NaN;
 			return Math.fma(fy, z2 - z1, Math.fma(fx, z3 - z1, z1));
 		}
 		float z4 = heightmap.getZ(xIndexNorth + 1, yIndexWest + 1);
+		if (ignoreSlopingSurface && isTooSteep(z4, z2, z3))
+			return Float.NaN;
 		return Math.fma(1f - fy, z3 - z4, Math.fma(1f - fx, z2 - z4, z4));
 	}
 

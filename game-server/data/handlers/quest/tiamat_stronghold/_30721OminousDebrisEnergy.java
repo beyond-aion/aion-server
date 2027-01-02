@@ -115,11 +115,7 @@ public class _30721OminousDebrisEnergy extends AbstractQuestHandler {
 
 	private void rndSpawnInRange(Player player, float distance) {
 		WorldPosition p = player.getPosition();
-		double angleRadians = Math.toRadians(Rnd.nextFloat(360f));
-		float x = p.getX() + (float) (Math.cos(angleRadians) * distance);
-		float y = p.getY() + (float) (Math.sin(angleRadians) * distance);
-
-		Vector3f pos = GeoService.getInstance().getClosestCollision(player, x, y, p.getZ());
+		Vector3f pos = GeoService.getInstance().findRandomPlace(player, distance, distance);
 		SpawnTemplate template = SpawnEngine.newSingleTimeSpawn(p.getMapId(), ATTACKER_NPC_ID, pos.getX(), pos.getY(), pos.getZ(), (byte) 0);
 
 		Npc npc = (Npc) SpawnEngine.spawnObject(template, p.getInstanceId());

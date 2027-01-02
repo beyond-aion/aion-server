@@ -2,6 +2,7 @@ package quest.ishalgen;
 
 import static com.aionemu.gameserver.model.DialogAction.*;
 
+import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.questEngine.handlers.AbstractQuestHandler;
 import com.aionemu.gameserver.questEngine.model.QuestEnv;
@@ -127,7 +128,7 @@ public class _2007WheresRaeThisTime extends AbstractQuestHandler {
 								qs.setStatus(QuestStatus.REWARD);
 								updateQuestStatus(env);
 								closeDialogWindow(env);
-								TeleportService.teleportToNpc(player, 203516);
+								TeleportService.teleportTo(player, 220010000, 590, 2452, 278.375f, (byte) 85, TeleportAnimation.FADE_OUT_BEAM);
 								return true;
 							}
 					}

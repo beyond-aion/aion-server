@@ -2,7 +2,6 @@ package com.aionemu.gameserver.ai;
 
 import java.util.Objects;
 
-import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.ai.event.AIEventLog;
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.ai.handler.FreezeEventHandler;
@@ -407,16 +406,12 @@ public abstract class AbstractAI<T extends Creature> implements AI {
 	}
 
 	protected final VisibleObject rndSpawnInRange(int npcId, float distance) {
-		double angleRadians = Math.toRadians(Rnd.nextFloat(360f));
-		WorldPosition p = getPosition();
-		float x = p.getX() + (float) (Math.cos(angleRadians) * distance);
-		float y = p.getY() + (float) (Math.sin(angleRadians) * distance);
-		Vector3f pos = GeoService.getInstance().getClosestCollision(owner, x, y, p.getZ());
-		return spawn(npcId, pos.getX(), pos.getY(), pos.getZ(), p.getHeading());
+		return rndSpawnInRange(npcId, distance, distance);
 	}
 
 	protected final VisibleObject rndSpawnInRange(int npcId, float minDistance, float maxDistance) {
-		return rndSpawnInRange(npcId, Rnd.nextFloat(minDistance, maxDistance));
+		Vector3f pos = GeoService.getInstance().findRandomPlace(owner, minDistance, maxDistance);
+		return spawn(npcId, pos.getX(), pos.getY(), pos.getZ(), getPosition().getHeading());
 	}
 
 	@Override

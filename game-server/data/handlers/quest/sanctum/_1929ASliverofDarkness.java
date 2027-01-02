@@ -3,6 +3,7 @@ package quest.sanctum;
 import static com.aionemu.gameserver.model.DialogAction.*;
 
 import com.aionemu.gameserver.model.EmotionType;
+import com.aionemu.gameserver.model.animations.TeleportAnimation;
 import com.aionemu.gameserver.model.gameobjects.Item;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -77,7 +78,7 @@ public class _1929ASliverofDarkness extends AbstractQuestHandler {
 							return false;
 						case SETPRO2:
 							if (defaultCloseDialog(env, 1, 2)) { // 2
-								TeleportService.teleportToNpc(player, 203164);
+								TeleportService.teleportTo(player, 210030000, 2313, 1796, 195.264f, (byte) 15, TeleportAnimation.FADE_OUT_BEAM);
 								return true;
 							}
 					}
@@ -101,7 +102,7 @@ public class _1929ASliverofDarkness extends AbstractQuestHandler {
 							return false;
 						case SETPRO7:
 							if (defaultCloseDialog(env, 8, 9)) { // 9
-								TeleportService.teleportToNpc(player, 203701);
+								TeleportService.teleportTo(player, 110010000, 1875, 1514, 812.675f, (byte) 0, TeleportAnimation.FADE_OUT_BEAM);
 								return true;
 							}
 					}

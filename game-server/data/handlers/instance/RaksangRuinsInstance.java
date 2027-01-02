@@ -265,10 +265,7 @@ public class RaksangRuinsInstance extends GeneralInstanceHandler {
 	}
 
 	private void rndSpawnInRange(Player player, int npcId, int distance) {
-		double angleRadians = Math.toRadians(Rnd.nextFloat(360f));
-		float x = player.getX() + (float) (Math.cos(angleRadians) * distance);
-		float y = player.getY() + (float) (Math.sin(angleRadians) * distance);
-		Vector3f pos = GeoService.getInstance().getClosestCollision(player, x, y, player.getZ());
+		Vector3f pos = GeoService.getInstance().findRandomPlace(player, distance, distance);
 		byte headingTowardsPlayer = PositionUtil.getHeadingTowards(pos.getX(), pos.getY(), player.getX(), player.getY());
 		spawn(npcId, pos.getX(), pos.getY(), pos.getZ(), headingTowardsPlayer);
 	}

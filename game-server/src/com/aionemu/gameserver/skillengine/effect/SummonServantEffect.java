@@ -7,8 +7,6 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlType;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
-import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
-import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -35,11 +33,11 @@ public class SummonServantEffect extends SummonEffect {
 	@Override
 	public void applyEffect(Effect effect) {
 		Creature effector = effect.getEffector();
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(effect.getEffector().getHeading()));
-		float x = effector.getX() + (float) (Math.cos(radian) * 2);
-		float y = effector.getY() + (float) (Math.sin(radian) * 2);
-		Vector3f pos = GeoService.getInstance().getClosestCollision(effector, x, y, effector.getZ(), true, CollisionIntention.DEFAULT_COLLISIONS.getId(),
-			IgnoreProperties.of(effector.getRace()));
+		Creature effected = effect.getEffected();
+		float angle = PositionUtil.convertHeadingToAngle(effector.getHeading());
+		if (effected != null && !PositionUtil.isInRange(effector.getX(), effector.getY(), effected.getX(), effected.getY(), 0.05f))
+			angle = PositionUtil.calculateAngleFrom(effector, effected);
+		Vector3f pos = GeoService.getInstance().findPlaceInDirection(effector, angle, 3);
 		Servant servant = spawnServant(effect, time, NpcObjectType.SERVANT, pos.getX(), pos.getY(), pos.getZ());
 		servant.getAi().onCreatureEvent(AIEventType.ATTACK, effect.getEffected());
 	}

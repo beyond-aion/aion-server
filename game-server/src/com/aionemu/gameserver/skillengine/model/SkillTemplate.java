@@ -4,6 +4,7 @@ import jakarta.xml.bind.annotation.*;
 
 import com.aionemu.gameserver.controllers.attack.AttackStatus;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.templates.L10n;
 import com.aionemu.gameserver.skillengine.action.Actions;
 import com.aionemu.gameserver.skillengine.condition.*;
@@ -94,8 +95,6 @@ public class SkillTemplate implements L10n {
 	private boolean stance;
 	@XmlAttribute(name = "avatar")
 	private boolean isDeityAvatar;
-	@XmlAttribute(name = "ground")
-	private boolean isGroundSkill;// TODO remove!
 	@XmlAttribute(name = "ammospeed")
 	private int ammoSpeed;
 	@XmlAttribute(name = "conflict_id")
@@ -342,10 +341,6 @@ public class SkillTemplate implements L10n {
 		return isDeityAvatar;
 	}
 
-	public boolean isGroundSkill() {
-		return isGroundSkill;
-	}
-
 	public AttackStatus getCounterSkill() {
 		return counterSkill;
 	}
@@ -429,6 +424,19 @@ public class SkillTemplate implements L10n {
 				return ((PlayerMovedCondition) c);
 			}
 		return null;
+	}
+
+	/**
+	 * @return False if the skill can only affect flying or only grounded targets and the given one is not.
+	 */
+	public boolean isAllowedTargetFlyState(Creature target) {
+		if (startconditions != null) {
+			for (Condition condition : startconditions.getConditions()) {
+				if (condition instanceof TargetFlyingCondition targetFlying && !targetFlying.isAllowedTarget(target))
+					return false;
+			}
+		}
+		return true;
 	}
 
 	public Conditions getEndConditions() {

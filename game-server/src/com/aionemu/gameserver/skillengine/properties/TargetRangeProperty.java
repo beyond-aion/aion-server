@@ -102,6 +102,8 @@ public class TargetRangeProperty {
 			if (creature.isDead())
 				return false;
 		}
+		if (!skillTemplate.isAllowedTargetFlyState(creature))
+			return false;
 
 		return creature.equals(firstTarget) ? skillEffector.canTarget(creature) : skillEffector.canAffect(creature);
 	}
@@ -135,17 +137,8 @@ public class TargetRangeProperty {
 	}
 
 	private static boolean checkGeo(VisibleObject object, Creature firstTarget, SkillTemplate skillTemplate) {
-		// If creature is at least 2 meters above the terrain, ground skill cannot be applied
-		if (GeoDataConfig.MODE == Mode.ON) {
-			if (skillTemplate.isGroundSkill()) {
-				float geoZ = GeoService.getInstance().getZ(object, object.getZ() + 2, object.getZ() - 2);
-				if (Float.isNaN(geoZ))
-					return false;
-			}
-			if (skillTemplate.getProperties().getFirstTarget() != FirstTargetAttribute.POINT && !GeoService.getInstance().canSee(firstTarget, object))
-				return false;
-		}
-		return true;
+		return GeoDataConfig.MODE != Mode.ON || skillTemplate.getProperties().getFirstTarget() == FirstTargetAttribute.POINT
+			|| GeoService.getInstance().canSee(firstTarget, object);
 	}
 
 	private static void tryAddSummon(Summon summon, Properties.ValidationResult result, SkillTemplate skillTemplate, List<Creature> effectedList) {

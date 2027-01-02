@@ -1,5 +1,6 @@
 package com.aionemu.gameserver.services.teleport;
 
+import java.util.Comparator;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
@@ -13,6 +14,7 @@ import com.aionemu.gameserver.configs.main.GeoDataConfig.Mode;
 import com.aionemu.gameserver.controllers.movement.MovementMask;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.dataholders.PlayerInitialData;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.CreatureType;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
@@ -337,35 +339,59 @@ public class TeleportService {
 			teleportTo(player, WorldMapType.DF_PRISON.getId(), 275, 239, 49);
 	}
 
+	/**
+	 * Teleports the player to the nearest living npc with the given ID on his map. If there's none, he's teleported to its nearest spawn spot, or to
+	 * another map where it spawns.
+	 * <p>
+	 * Differs from retail, which teleports exactly onto the first created npc with that ID, no matter on which map it is.
+	 */
 	public static void teleportToNpc(Player player, int npcId) {
-		SpawnSearchResult searchResult = DataManager.SPAWNS_DATA.getFirstSpawnByNpcId(player.getWorldId(), npcId);
+		WorldMapInstance instance = player.getPosition().getWorldMapInstance();
+		Npc npc = findNearestLivingNpc(instance, npcId, player.getX(), player.getY(), player.getZ());
+		if (npc != null) {
+			teleportInFrontOf(player, instance, npcId, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading());
+			return;
+		}
 
+		SpawnSearchResult searchResult = DataManager.SPAWNS_DATA.getNearestSpawnByNpcId(player, npcId, player.getWorldId());
 		if (searchResult == null) {
 			log.warn("No npc spawn found for : {}", npcId);
 			return;
 		}
 
 		SpawnSpotTemplate spot = searchResult.getSpot();
+		if (player.getWorldId() != searchResult.getWorldId()) {
+			if (World.getInstance().getWorldMap(searchResult.getWorldId()).isInstanceType())
+				instance = InstanceService.getOrRegisterInstance(searchResult.getWorldId(), player);
+			else
+				instance = World.getInstance().getWorldMap(searchResult.getWorldId()).getMainWorldMapInstance();
+			npc = findNearestLivingNpc(instance, npcId, spot.getX(), spot.getY(), spot.getZ());
+			if (npc != null) {
+				teleportInFrontOf(player, instance, npcId, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading());
+				return;
+			}
+		}
+		teleportInFrontOf(player, instance, npcId, spot.getX(), spot.getY(), spot.getZ(), spot.getHeading());
+	}
+
+	private static Npc findNearestLivingNpc(WorldMapInstance instance, int npcId, float x, float y, float z) {
+		return instance.getNpcs(npcId).stream()
+			.filter(npc -> npc.isSpawned() && !npc.isDead())
+			.min(Comparator.comparingDouble(npc -> PositionUtil.getDistance(npc, x, y, z)))
+			.orElse(null);
+	}
+
+	/**
+	 * Teleports the player 1m in front of the npc, or next to it if something is in the way.
+	 */
+	private static void teleportInFrontOf(Player player, WorldMapInstance instance, int npcId, float x, float y, float z, byte npcHeading) {
 		NpcTemplate npcTemplate = DataManager.NPC_DATA.getNpcTemplate(npcId);
 		float npcRadius = npcTemplate == null ? 1 : npcTemplate.getBoundRadius().getFront(); // StaticObject has no npcTemplate since it's no npc
-		WorldMapInstance instance;
-		if (player.getWorldId() == searchResult.getWorldId())
-			instance = player.getPosition().getWorldMapInstance();
-		else if (World.getInstance().getWorldMap(searchResult.getWorldId()).isInstanceType())
-			instance = InstanceService.getOrRegisterInstance(searchResult.getWorldId(), player);
-		else
-			instance = World.getInstance().getWorldMap(searchResult.getWorldId()).getMainWorldMapInstance();
-
-		// calculate position 1m in front of the npc
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(spot.getHeading()));
-		float x = spot.getX() + (float) Math.cos(radian) * (1f + npcRadius);
-		float y = spot.getY() + (float) Math.sin(radian) * (1f + npcRadius);
-		float z = GeoService.getInstance().getZ(searchResult.getWorldId(), x, y, spot.getZ(), instance.getInstanceId());
-		if (Float.isNaN(z)) // no collision found or geo disabled
-			z = spot.getZ() + 0.5f;
-		byte heading = (byte) ((spot.getHeading() & 0xFF) >= 60 ? spot.getHeading() - 60 : spot.getHeading() + 60); // look towards npc
-
-		teleportTo(player, instance, x, y, z, heading, TeleportAnimation.NONE);
+		float distance = 1 + npcRadius;
+		Vector3f pos = GeoService.getInstance().findPlaceNextToObject(instance.getMapId(), instance.getInstanceId(), x, y, z,
+			PositionUtil.convertHeadingToAngle(npcHeading), distance, distance + 2);
+		byte heading = PositionUtil.getHeadingTowards(pos.getX(), pos.getY(), x, y);
+		teleportTo(player, instance, pos.getX(), pos.getY(), pos.getZ(), heading, TeleportAnimation.NONE);
 	}
 
 	/**

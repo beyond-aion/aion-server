@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 
 import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.dataholders.DataManager;
+import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.*;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Item;
@@ -1208,16 +1209,16 @@ public abstract class AbstractQuestHandler {
 	}
 
 	private static VisibleObject spawnInFront(int templateId, WorldPosition referencePosition, Byte heading, float distance, int timeInMin) {
+		float angle = PositionUtil.convertHeadingToAngle(referencePosition.getHeading());
+		if (distance < 0) { // behind instead of in front
+			angle += 180;
+			distance = -distance;
+		}
+		Vector3f pos = GeoService.getInstance().findReachablePlace(referencePosition.getMapId(), referencePosition.getInstanceId(),
+			referencePosition.getX(), referencePosition.getY(), referencePosition.getZ(), angle, distance, distance + 2);
 		if (heading == null) // make the spawn face towards referencePosition
-			heading = (byte) (referencePosition.getHeading() < 60 ? referencePosition.getHeading() + 60 : referencePosition.getHeading() - 60);
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(referencePosition.getHeading()));
-		float x = referencePosition.getX() + (float) (Math.cos(radian) * distance);
-		float y = referencePosition.getY() + (float) (Math.sin(radian) * distance);
-		float z = referencePosition.getZ();
-		float geoZ = GeoService.getInstance().getZ(referencePosition.getMapId(), x, y, z + 2, z - 1, referencePosition.getInstanceId());
-		if (!Float.isNaN(geoZ))
-			z = geoZ;
-		return spawnTemporarily(templateId, referencePosition.getWorldMapInstance(), x, y, z, heading, timeInMin);
+			heading = PositionUtil.getHeadingTowards(pos.getX(), pos.getY(), referencePosition.getX(), referencePosition.getY());
+		return spawnTemporarily(templateId, referencePosition.getWorldMapInstance(), pos.getX(), pos.getY(), pos.getZ(), heading, timeInMin);
 	}
 
 	public static VisibleObject spawnForFiveMinutes(int templateId, WorldPosition position) {
