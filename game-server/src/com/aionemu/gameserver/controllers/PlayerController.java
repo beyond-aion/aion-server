@@ -58,6 +58,7 @@ import com.aionemu.gameserver.skillengine.SkillEngine;
 import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
 import com.aionemu.gameserver.skillengine.effect.RebirthEffect;
 import com.aionemu.gameserver.skillengine.model.Effect;
+import com.aionemu.gameserver.skillengine.model.Effect.ForceType;
 import com.aionemu.gameserver.skillengine.model.HopType;
 import com.aionemu.gameserver.skillengine.model.Skill;
 import com.aionemu.gameserver.skillengine.model.Skill.SkillMethod;
@@ -866,8 +867,9 @@ public class PlayerController extends CreatureController<Player> {
 			}
 
 			if (skillId == 0)
-				skillId = 8291;
-			SkillEngine.getInstance().getSkill(player, skillId, deathCount, player).useSkill();
+				skillId = 8299;
+			// applied directly, since 8299 targets enemies and so could not be cast on oneself
+			SkillEngine.getInstance().applyEffectDirectly(skillId, deathCount, player, player, null, ForceType.DEFAULT);
 		}
 	}
 

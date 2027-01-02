@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.controllers.PlayerController;
+import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Gender;
 import com.aionemu.gameserver.model.TaskId;
@@ -20,12 +21,17 @@ import com.aionemu.gameserver.model.team.common.legacy.GroupEvent;
 import com.aionemu.gameserver.model.team.common.legacy.PlayerAllianceEvent;
 import com.aionemu.gameserver.model.team.group.PlayerGroupService;
 import com.aionemu.gameserver.model.templates.item.ItemUseLimits;
+import com.aionemu.gameserver.model.templates.item.actions.ItemActions;
+import com.aionemu.gameserver.model.templates.item.actions.SkillUseAction;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.panesterra.PanesterraService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.services.vortex.DimensionalVortex;
+import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
+import com.aionemu.gameserver.skillengine.effect.ResurrectEffect;
 import com.aionemu.gameserver.skillengine.model.Effect;
+import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -233,7 +239,7 @@ public class PlayerReviveService {
 			return;
 		}
 		// Tombstone Self-Rez retail verified 15%
-		revive(player, 15, 15, true, player.getResurrectionSkill());
+		revive(player, 15, 15, true, getSoulSicknessSkillId(item));
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		// if player was flying before res, start flying
 		if (player.getIsFlyingBeforeDeath()) {
@@ -247,6 +253,21 @@ public class PlayerReviveService {
 		player.unsetResPosState();
 		player.setIsFlyingBeforeDeath(false);
 
+	}
+
+	private static int getSoulSicknessSkillId(Item resurrectionStone) {
+		ItemActions actions = resurrectionStone.getItemTemplate().getActions();
+		SkillUseAction skillUseAction = actions == null ? null : actions.getSkillUseAction();
+		if (skillUseAction == null)
+			return 0;
+		SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillUseAction.getSkillId());
+		if (skillTemplate == null || skillTemplate.getEffects() == null)
+			return 0;
+		for (EffectTemplate effect : skillTemplate.getEffects().getEffects()) {
+			if (effect instanceof ResurrectEffect resurrectEffect)
+				return resurrectEffect.getSkillId();
+		}
+		return 0;
 	}
 
 	/**
