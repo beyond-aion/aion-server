@@ -169,6 +169,7 @@ public class CM_MOVE extends AionClientPacket {
 			m.onJumpStarted(x, y, z, vectorX, vectorY, vectorZ);
 		else if ((type & MovementMask.FALL) == 0) // he is back on the ground or doing something else
 			m.onJumpEnded();
+		m.updateLastMove(); // first, so that the move task doesn't add the time since its last step to the new position
 		World.getInstance().updatePosition(player, x, y, z, heading);
 		if (player.isDead() || !player.isSpawned())
 			return;

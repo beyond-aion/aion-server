@@ -186,14 +186,30 @@ public class World {
 			log.warn("Can't update position of despawned object: {}", object, new Throwable());
 			return;
 		}
+		updatePosition(object, object.getPosition(), null, newX, newY, newZ, newHeading, updateKnownList);
+	}
 
-		WorldPosition position = object.getPosition();
+	/**
+	 * Like {@link #updatePosition(VisibleObject, float, float, float, byte, boolean)}, but only if nothing else has moved or despawned the object since
+	 * its position had the given version.
+	 *
+	 * @return False if the object was left where it is.
+	 */
+	public boolean updatePositionIfUnchanged(VisibleObject object, WorldPosition position, int version, float newX, float newY, float newZ,
+		byte newHeading, boolean updateKnownList) {
+		if (!object.isSpawned() || object.getPosition() != position)
+			return false;
+		return updatePosition(object, position, version, newX, newY, newZ, newHeading, updateKnownList);
+	}
+
+	private boolean updatePosition(VisibleObject object, WorldPosition position, Integer expectedVersion, float newX, float newY, float newZ,
+		byte newHeading, boolean updateKnownList) {
 		MapRegion oldRegion = position.getMapRegion();
 		if (oldRegion == null) {
 			if (object instanceof Player player) // the player will be sent to their bind point in PlayerLeaveWorldService
 				player.getClientConnection().close(SM_SYSTEM_MESSAGE.STR_KICK_CHARACTER());
 			log.warn("Old MapRegion was null when trying to update position of {}", object, new Throwable());
-			return;
+			return false;
 		}
 
 		MapRegion newRegion = oldRegion.getParent().getRegion(newX, newY, newZ);
@@ -204,26 +220,35 @@ public class World {
 				creature.getMoveController().abortMove();
 			if (object instanceof Player player)
 				player.getClientConnection().close(SM_SYSTEM_MESSAGE.STR_KICK_CHARACTER());
-			return;
+			return false;
 		}
 
 		float oldX = position.getX(), oldY = position.getY(), oldZ = position.getZ();
-		position.setXYZH(newX, newY, newZ, newHeading);
+		if (expectedVersion == null)
+			position.setXYZH(newX, newY, newZ, newHeading);
+		else if (!position.setXYZH(newX, newY, newZ, newHeading, expectedVersion))
+			return false;
 
+		oldRegion = position.getMapRegion(); // again, since another thread may have moved it to a different region meanwhile
 		if (newRegion != oldRegion) {
 			if (object instanceof Creature creature) {
 				oldRegion.revalidateZones(creature);
 				newRegion.revalidateZones(creature);
 			}
-			oldRegion.remove(object);
-			newRegion.add(object);
-			position.setMapRegion(newRegion);
+			MapRegion currentRegion = position.updateMapRegion(object);
+			// another thread moved or despawned it meanwhile, so it must not stay in the zones entered or left above
+			if (currentRegion != newRegion && object instanceof Creature creature) {
+				newRegion.revalidateZones(creature);
+				if (currentRegion != null)
+					currentRegion.revalidateZones(creature);
+			}
 		}
 
 		if (updateKnownList)
 			object.updateKnownlist();
 		if (object instanceof Creature creature)
 			PassByMaterialService.onMove(creature, oldX, oldY, oldZ);
+		return true;
 	}
 
 	/**
@@ -305,11 +330,9 @@ public class World {
 		try {
 			object.getController().onDespawn();
 		} finally {
-			MapRegion oldMapRegion = position.getMapRegion();
-			object.setIsSpawned(false);
+			MapRegion oldMapRegion = position.leaveMapRegion(object);
 			if (oldMapRegion != null) { // can be null if an instance gets deleted?
 				oldMapRegion.getParent().removeObject(object);
-				oldMapRegion.remove(object);
 				if (object instanceof Creature creature)
 					oldMapRegion.revalidateZones(creature);
 			}

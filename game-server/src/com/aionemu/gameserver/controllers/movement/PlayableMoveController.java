@@ -8,6 +8,7 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.stats.StatFunctions;
 import com.aionemu.gameserver.world.World;
+import com.aionemu.gameserver.world.WorldPosition;
 import com.aionemu.gameserver.world.geo.GeoService;
 
 /**
@@ -92,6 +93,10 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 			sendForcedMovePacket();
 		}
 
+		// must be read before the destination: move packets and effects set his position last, so a step from an outdated position is noticed below
+		WorldPosition position = owner.getPosition();
+		int positionVersion = position.getVersion();
+
 		// abortMove() clears the destination to 0, 0, 0 before it unregisters him, and a tick of the move task already running in another thread would
 		// otherwise walk him towards the corner of the map, straight through the ground: at the end of a fear this put players hundreds of meters away
 		float destX = targetDestX;
@@ -100,9 +105,9 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		if (destX == 0 && destY == 0 && destZ == 0)
 			return;
 
-		float x = owner.getX();
-		float y = owner.getY();
-		float z = owner.getZ();
+		float x = position.getX();
+		float y = position.getY();
+		float z = position.getZ();
 
 		float dist = (float) PositionUtil.getDistance(x, y, z, destX, destY, destZ);
 		if (dist < ARRIVAL_DISTANCE)
@@ -111,7 +116,8 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		// server side controlled movement (fear, confuse) is not affected by the activation and deactivation delays of movement modifiers, since those
 		// only apply to movement requested by the client. The speed penalty for moving sideways or backwards applies immediately.
 		float currentSpeed = StatFunctions.adjustSpeedByMovementModifier(calculateMovementDirection(), owner.getGameStats().getMovementSpeedFloat());
-		long msElapsed = System.currentTimeMillis() - lastMoveUpdate;
+		long nowMillis = System.currentTimeMillis();
+		long msElapsed = Math.max(0, nowMillis - lastMoveUpdate); // a packet may have updated it after nowMillis was taken
 		float futureXYDistPassed = Math.min(currentSpeed * msElapsed / 1000f, dist);
 		float futureZDistPassed = isJumping() ? Math.min(2 * msElapsed / 1000f, dist) : futureXYDistPassed;
 
@@ -127,10 +133,11 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 		 * if ((movementMask & MovementMask.MOUSE) == 0) { targetDestX = newX + vectorX; targetDestY = newY + vectorY; targetDestZ = newZ + vectorZ; }
 		 */
 
-		World.getInstance().updatePosition(owner, newX, newY, newZ, heading, false);
+		if (!World.getInstance().updatePositionIfUnchanged(owner, position, positionVersion, newX, newY, newZ, heading, false))
+			return;
 		if (isControlled()) // the client does not report where the server takes him, so nothing else would notice that he entered water or left a zone
 			owner.getController().updateZone();
-		updateLastMove();
+		lastMoveUpdate = nowMillis;
 	}
 
 	/**
