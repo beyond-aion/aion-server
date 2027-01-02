@@ -18,7 +18,7 @@
 		</spawn>
 		<!-- Silver Blade Rotan -->
 		<spawn npc_id="212844">
-			<spot x="226.526" y="182.06592" z="109.94931" h="8" walker_id="3201000001"/>
+			<spot x="226.526" y="182.06592" z="109.94931" h="8" route="3201000001"/>
 		</spawn>
 		<!-- Aetheric Mugolem -->
 		<spawn npc_id="212803">
@@ -98,11 +98,11 @@
 			<spot x="389.38" y="128.19" z="117.14834" h="67"/>
 			<spot x="396.674" y="223.19" z="120.072" h="60"/>
 			<spot x="396.749" y="265.805" z="110.844" h="80"/>
-			<spot x="400.07" y="128.92" z="117.19401" h="116" walker_id="AF645203C6188530BDE0C40890BA2716A65399F2" walker_index="1"/>
+			<spot x="400.07" y="128.92" z="117.19401" h="116" route="DF2_C5Dg_MPath_GargoyleD_36_3" walker_index="1"/>
 			<spot x="402.062" y="72.6587" z="117.194" h="23"/>
 			<spot x="415.608" y="125.782" z="117.184" h="66"/>
-			<!-- <spot x="415.83" y="96.99" z="117.19401" h="49" walker_id="EADED42A31E42203280AC3F229C52AA0F5B36BC0"/> -->
-			<!-- <spot x="415.83" y="96.99" z="117.19401" h="49" walker_id="EADED42A31E42203280AC3F229C52AA0F5B36BC0"/> -->
+			<!-- <spot x="415.83" y="96.99" z="117.19401" h="49" route="EADED42A31E42203280AC3F229C52AA0F5B36BC0"/> -->
+			<!-- <spot x="415.83" y="96.99" z="117.19401" h="49" route="EADED42A31E42203280AC3F229C52AA0F5B36BC0"/> -->
 			<spot x="426.727" y="105.618" z="117.194" h="50"/>
 		</spawn>
 		<!-- Fire Temple Exit -->
@@ -175,25 +175,25 @@
 		</spawn>
 		<!-- Lurker Gargoyle -->
 		<spawn npc_id="212788">
-			<spot x="204.01" y="178.68" z="109.13182" h="106" walker_id="9622C81F3ACCDBE590B914553B0829713EC9A381"/>
+			<spot x="204.01" y="178.68" z="109.13182" h="106" route="DF2_C5Dg_MPath_GargoyleDF2_34_1"/>
 			<spot x="207.175" y="174.391" z="109.686" h="30"/>
 			<spot x="263.598" y="195.171" z="118.995" h="56"/>
 			<spot x="269.551" y="216.292" z="118.716" h="83"/>
 			<spot x="272.402" y="240.127" z="120.101"/>
 			<spot x="285.55" y="212.27" z="119.63933" h="35"/>
-			<spot x="302.72" y="182.95" z="118.07573" h="66" walker_id="8968177709E9B7E8FC155044C909507DB5A0DCEB"/>
-			<spot x="313.43" y="225.04" z="119.2945" h="110" walker_id="22936B9CA564C67C1EE2E6C4FFB1BD1FBAB80F64"/>
+			<spot x="302.72" y="182.95" z="118.07573" h="66" route="DF2_C5Dg_MPath_GargoyleDF2_34_5"/>
+			<spot x="313.43" y="225.04" z="119.2945" h="110" route="DF2_C5Dg_MPath_GargoyleDF2_34_6"/>
 		</spawn>
 		<!-- Lurker Gargoyle -->
 		<spawn npc_id="212801">
-			<spot x="277.39" y="89.26" z="129.13657" h="36" walker_id="29898B89EB44CE8AC6658C39543CC5BAAC02CAA1"/>
+			<spot x="277.39" y="89.26" z="129.13657" h="36" route="DF2_C5Dg_MPath_GargoyleD_36_1"/>
 			<spot x="281.09" y="167.423" z="119.073" h="15"/>
 			<spot x="303.092" y="234.224" z="118.525" h="90"/>
 			<spot x="321.475" y="115.138" z="126.542" h="70"/>
-			<spot x="356.15" y="250.0" z="114.953156" h="91" walker_id="6F44E3CB785FA9168927D3377BE6DBD1962A3053"/>
-			<spot x="363.03" y="245.02" z="115.41982" h="45" walker_id="EC0249C19F300AA061AA235541BC0A3B871617B8"/>
-			<spot x="369.71" y="287.14" z="109.95304" h="68" walker_id="AF46522474DE5E2C14EC3266CC86930D0BE72684"/>
-			<spot x="382.73" y="199.15" z="114.39791" h="58" walker_id="D9114677F1EDB0EFAAE04DA2DBEB724616E419EE"/>
+			<spot x="356.15" y="250.0" z="114.953156" h="91" route="DF2_C5Dg_MPath_GargoyleDF2_35_3"/>
+			<spot x="363.03" y="245.02" z="115.41982" h="45" route="DF2_C5Dg_MPath_GargoyleDF2_35_6"/>
+			<spot x="369.71" y="287.14" z="109.95304" h="68" route="DF2_C5Dg_MPath_GargoyleDF2_35_4"/>
+			<spot x="382.73" y="199.15" z="114.39791" h="58" route="DF2_C5Dg_MPath_GargoyleDF2_35_7"/>
 		</spawn>
 		<!-- Lurking Bloodfist -->
 		<spawn npc_id="214096">
@@ -205,7 +205,7 @@
 		</spawn>
 		<!-- Merciless Fire Spirit -->
 		<spawn npc_id="212783">
-			<spot x="152.53" y="363.53" z="145.09843" h="84" walker_id="187B5FB382CCD714857CBB9EB179132D50E46984"/>
+			<spot x="152.53" y="363.53" z="145.09843" h="84" route="DF2_C5Dg_MPath_ElementalFire2D_33_3"/>
 			<spot x="155.901" y="359.04" z="145.053" h="97"/>
 			<spot x="172.044" y="370.787" z="144.66" h="55"/>
 			<spot x="188.313" y="382.858" z="144.342" h="43"/>
@@ -217,20 +217,20 @@
 		<spawn npc_id="212789">
 			<spot x="120.62" y="201.224" z="99.7"/>
 			<spot x="140.278" y="193.078" z="102.717"/>
-			<spot x="142.45" y="183.29" z="102.2244" h="91" walker_id="9C71CFFDA293AFAD0EAFD316669814834221B70B"/>
+			<spot x="142.45" y="183.29" z="102.2244" h="91" route="DF2_C5Dg_MPath_SouledstoneDReD_33_2"/>
 			<spot x="154.091" y="170.459" z="103.24" h="43"/>
 			<spot x="178.485" y="225.723" z="110.75" h="100"/>
 			<spot x="188.88" y="207.315" z="109.679" h="15"/>
-			<spot x="205.98" y="232.2" z="114.01814" h="14" walker_id="E5B8425CF077885BBEA8760544CF070C9428BF55"/>
+			<spot x="205.98" y="232.2" z="114.01814" h="14" route="DF2_C5Dg_MPath_SouledstoneD_33_1"/>
 		</spawn>
 		<!-- Power Kalgolem -->
 		<spawn npc_id="212790">
 			<spot x="126.089" y="267.711" z="123.432"/>
 			<spot x="129.402" y="174.601" z="99.7135" h="15"/>
-			<spot x="132.26" y="273.75" z="122.33775" h="8" walker_id="C0EF4A6DFD54E25B8B75D3487A6BBB1DC6275B4C"/>
-			<spot x="144.17" y="291.05" z="123.21577" h="15" walker_id="B5ABC3F6598F7F261F76CCC87552A266FE20DDA9"/>
-			<spot x="149.03" y="231.31" z="112.70212" h="77" walker_id="47EEF0EF924FA3BD4268E7967A2B2541A52CB96A"/>
-			<spot x="150.81" y="280.61" z="123.071434" h="28" walker_id="07BA709F961A2F95ABB499F9003808519A1B13D5" walker_index="1"/>
+			<spot x="132.26" y="273.75" z="122.33775" h="8" route="DF2_C5Dg_MPath_SouledstoneDReD_34_2"/>
+			<spot x="144.17" y="291.05" z="123.21577" h="15" route="DF2_C5Dg_MPath_SouledstoneDReD_34_3"/>
+			<spot x="149.03" y="231.31" z="112.70212" h="77" route="DF2_C5Dg_MPath_SouledstoneDReD_34_1"/>
+			<spot x="150.81" y="280.61" z="123.071434" h="28" route="DF2_C5Dg_MPath_SouledstoneDReD_34_4" walker_index="1"/>
 			<spot x="157.145" y="172.704" z="104.071" h="60"/>
 		</spawn>
 		<!-- Red Gem Kalgolem -->
@@ -281,7 +281,7 @@
 			<spot x="268.559" y="311.644" z="127.802"/>
 			<spot x="270.895" y="418.431" z="132.24" h="90"/>
 			<spot x="272.558" y="356.871" z="134.896" h="100"/>
-			<spot x="279.55" y="388.74" z="133.47476" h="29" walker_id="B470F59D5A518E74E9CB7B0B31D30B1E5173892E"/>
+			<spot x="279.55" y="388.74" z="133.47476" h="29" route="DF2_C5Dg_MPath_ShadowstalkerFiD_34_1"/>
 			<spot x="295.594" y="388.036" z="134.234" h="30"/>
 			<spot x="295.939" y="415.395" z="133.049" h="83"/>
 			<spot x="317.517" y="404.182" z="133.336" h="60"/>
@@ -289,14 +289,14 @@
 		</spawn>
 		<!-- Vindictive Obscura -->
 		<spawn npc_id="212795">
-			<spot x="272.85" y="313.56" z="128.19846" h="15" walker_id="FAED7EC82A0A064C145CE8FF26361DA9F8AEB4E4"/>
+			<spot x="272.85" y="313.56" z="128.19846" h="15" route="DF2_C5Dg_MPath_ShadowstalkerFiD_33_1"/>
 			<spot x="294.275" y="269.561" z="127.655" h="60"/>
-			<spot x="297.24" y="311.64" z="130.11157" h="29" walker_id="9D105497061B1CDBFFEF705809C6E28BD7675822"/>
+			<spot x="297.24" y="311.64" z="130.11157" h="29" route="DF2_C5Dg_MPath_ShadowstalkerFiD_33_2"/>
 			<spot x="301.138" y="348.048" z="133.842" h="80"/>
 			<spot x="315.285" y="325.985" z="133.005" h="60"/>
 			<spot x="327.287" y="372.926" z="141.767" h="80"/>
 			<spot x="333.424" y="348.945" z="143.232" h="50"/>
-			<spot x="338.0" y="327.76" z="136.3422" h="50" walker_id="18467BC3DEC56C62E544025E8BB7DCD9E92B94E3"/>
+			<spot x="338.0" y="327.76" z="136.3422" h="50" route="DF2_C5Dg_MPath_ShadowstalkerFiD_33_4"/>
 		</spawn>
 	</spawn_map>
 </spawns>

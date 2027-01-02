@@ -95,7 +95,7 @@
 		</spawn>
 		<!-- Sauro Supply Base Drone -->
 		<spawn npc_id="230843">
-			<spot x="497.55" y="488.23" z="182.35551" h="60" walker_id="1257DA3BCA1845C22F71D62758DC9A7B730E0457"/>
+			<spot x="497.55" y="488.23" z="182.35551" h="60" route="NPCPath_IDVritra_Base_EvilEye_Alert_65_Ae_2"/>
 		</spawn>
 		<!-- Sauro Supply Base Researcher -->
 		<spawn npc_id="230845">
@@ -106,10 +106,10 @@
 		</spawn>
 		<!-- Sheban Legion Ambusher -->
 		<spawn npc_id="230792">
-			<spot x="218.39" y="429.29" z="158.79059" h="90" walker_id="81A571ECA5C22C6BCC7E3F40B881DAF1B6C9983B"/>
+			<spot x="218.39" y="429.29" z="158.79059" h="90" route="NPCPathIDVritra_Base_Design1"/>
 			<spot x="293.88" y="337.73" z="159.37" h="90"/>
 			<spot x="286.09" y="337.79" z="159.37" h="90"/>
-			<spot x="659.46" y="245.96" z="190.875" h="90" walker_id="65CDB06A7A9CA1D6938F1A91238AA969FB2A214C"/>
+			<spot x="659.46" y="245.96" z="190.875" h="90" route="NPCPathPathFind3"/>
 		</spawn>
 		<!-- Sheban Legion Ambusher -->
 		<spawn npc_id="230793">
@@ -124,14 +124,14 @@
 			<spot x="890.2" y="899.6" z="411.46" h="105" random_walk="4"/>
 		</spawn>
 		<!--<spawn npc_id="233286">
-		<spot x="254.9" y="429.12" z="159.32857" h="1" walker_id="F2F5D3F7AA068E5072942CA9053C8203640002E4"/>
-		<spot x="254.9" y="429.12" z="159.32857" h="1" walker_id="F2F5D3F7AA068E5072942CA9053C8203640002E4"/>
-		<spot x="254.9" y="429.12" z="159.32857" h="1" walker_id="F2F5D3F7AA068E5072942CA9053C8203640002E4"/>
+		<spot x="254.9" y="429.12" z="159.32857" h="1" route="NPCPath_IDVritra_Base_Vri_As_SN_Sum2_65_An"/>
+		<spot x="254.9" y="429.12" z="159.32857" h="1" route="NPCPath_IDVritra_Base_Vri_As_SN_Sum2_65_An"/>
+		<spot x="254.9" y="429.12" z="159.32857" h="1" route="NPCPath_IDVritra_Base_Vri_As_SN_Sum2_65_An"/>
 		</spawn> -->
 		<!-- Sheban Legion Ambusher -->
 		<spawn npc_id="233277">
 			<spot x="289.88" y="429.61" z="158.954"/>
-			<spot x="479.37" y="429.74" z="182.1956" h="60" walker_id="8414C1A26D8F01E857D420CFEEA8927A47200FFF"/>
+			<spot x="479.37" y="429.74" z="182.1956" h="60" route="NPCPathB_Sector2"/>
 			<spot x="480.07785" y="435.25272" z="184.16982" h="30"/>
 		</spawn>
 		<!-- Sheban Legion Assaulter -->
@@ -139,10 +139,10 @@
 			<spot x="301.05884" y="387.60233" z="159.24852" h="30"/>
 			<spot x="622.71265" y="334.80887" z="204.16"/>
 			<spot x="624.70306" y="357.2386" z="202.78787"/>
-			<spot x="628.05" y="299.89" z="200.38022" h="90" walker_id="8B1F68592074C17F46A2741D9DB669FA625F9350"/>
-			<spot x="630.22" y="453.4" z="202.60855" h="90" walker_id="A16D729A9689377CE14917D08E04866268AB71D3"/>
-			<spot x="639.91" y="355.83" z="202.89104" h="90" walker_id="AC05D88765D559C54D289A0B0E0104E1DA03DE53"/>
-			<spot x="651.36" y="299.74" z="200.38713" h="90" walker_id="7079A5F73AB255CBD4E1D0C14351F8BC6CB2F9C3"/>
+			<spot x="628.05" y="299.89" z="200.38022" h="90" route="NPCPathIDVritra_Base_Design_4.1"/>
+			<spot x="630.22" y="453.4" z="202.60855" h="90" route="NPCPath_IDVritra_Base_Drakan_Fi_65_Ae2_13"/>
+			<spot x="639.91" y="355.83" z="202.89104" h="90" route="NPCPathA_Sector1"/>
+			<spot x="651.36" y="299.74" z="200.38713" h="90" route="NPCPathIDVritra_Base_Design_4.2"/>
 			<spot x="656.5485" y="334.82687" z="204.16" h="60"/>
 			<spot x="656.7276" y="386.75317" z="204.15465" h="60"/>
 		</spawn>
@@ -156,8 +156,8 @@
 		<!-- Sheban Legion Beastrider -->
 		<spawn npc_id="230810">
 			<spot x="297.97946" y="292.20779" z="159.2888"/>
-			<spot x="639.53" y="424.01" z="202.77643" h="90" walker_id="2AB13A621C1D1BD47E9B295BBCB88DC582C55000"/>
-			<spot x="654.37" y="372.96" z="204.14606" h="1" walker_id="BDD2D0EDED18E059EEFE673351BF4B1741841DD9"/>
+			<spot x="639.53" y="424.01" z="202.77643" h="90" route="NPCPath_IDVritra_Base_Drakan_Ri_65_Ae2_7"/>
+			<spot x="654.37" y="372.96" z="204.14606" h="1" route="NPCPath_IDVritra_Base_Drakan_Ri_65_Ae2_6"/>
 		</spawn>
 		<!-- Sheban Legion Drummer -->
 		<spawn npc_id="230820">
@@ -170,21 +170,21 @@
 		<spawn npc_id="230826">
 			<spot x="442.99243" y="448.43665" z="182.09772" h="30"/>
 			<spot x="443.38834" y="450.95374" z="182.37857" h="82"/>
-			<spot x="453.11" y="464.24" z="182.0713" h="82" walker_id="6297C57FA88B164B4AE6100CD27350BE82C36D5A"/>
+			<spot x="453.11" y="464.24" z="182.0713" h="82" route="NPCPathPathFind7"/>
 			<spot x="494.67883" y="405.60382" z="182.1411" h="30"/>
 			<spot x="495.07474" y="408.12091" z="182.1411" h="82"/>
 			<spot x="495.36176" y="514.1958" z="181.82288" h="30"/>
 			<spot x="495.75766" y="516.71289" z="181.66089" h="82"/>
-			<spot x="514.97" y="504.53" z="181.9925" h="82" walker_id="F65D48AED139919120F61B5F85BE3828D216675A"/>
+			<spot x="514.97" y="504.53" z="181.9925" h="82" route="NPCPathPathFind6"/>
 			<spot x="605.75055" y="460.0632" z="191.2776" h="40"/>
 			<spot x="608.29865" y="461.4866" z="191.2776" h="40"/>
 		</spawn>
 		<!-- Sheban Legion Gunner -->
 		<spawn npc_id="230814">
 			<spot x="278.71542" y="363.07172" z="159.24051" h="30"/>
-			<spot x="580.53" y="486.62" z="191.18074" h="93" walker_id="A02A1C52B3179D3F17DCC65424A1B7F8CB773442"/>
+			<spot x="580.53" y="486.62" z="191.18074" h="93" route="NPCPathIDVritra_Base_Design_4.3"/>
 			<spot x="338.29773" y="295.50653" z="159.47446"/>
-			<spot x="633.78" y="492.84" z="202.5307" h="30" walker_id="8C0C4A9EDAF819ED332F578C7AECC91A38A98785"/>
+			<spot x="633.78" y="492.84" z="202.5307" h="30" route="NPCPathPathFind5"/>
 			<spot x="573.90027" y="485.8027" z="191.82411"/>
 			<spot x="582.139" y="456.90952" z="191.74516" h="90"/>
 			<spot x="605.1631" y="486.8443" z="191.0386" h="90"/>

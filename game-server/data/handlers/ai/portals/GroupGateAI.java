@@ -21,8 +21,6 @@ import com.aionemu.gameserver.utils.PacketSendUtility;
 @AIName("groupgate")
 public class GroupGateAI extends NpcAI {
 
-	private static final int CANCEL_DIALOG_METERS = 9;
-
 	public GroupGateAI(Npc owner) {
 		super(owner);
 	}
@@ -39,7 +37,7 @@ public class GroupGateAI extends NpcAI {
 			return;
 		}
 
-		AIActions.addRequest(this, player, SM_QUESTION_WINDOW.STR_ASK_GROUP_GATE_DO_YOU_ACCEPT_MOVE, CANCEL_DIALOG_METERS, new AIRequest() {
+		AIActions.addRequest(this, player, SM_QUESTION_WINDOW.STR_ASK_GROUP_GATE_DO_YOU_ACCEPT_MOVE, new AIRequest() {
 
 			private boolean decisionTaken = false;
 

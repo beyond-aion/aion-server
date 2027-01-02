@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="utf-8"?>
+<spawns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../spawns.xsd">
+	<spawn_map map_id="300100000">
+		<!-- Amabille -->
+		<spawn npc_id="798334">
+			<spot x="480.554" y="438.386" z="887.706" h="30"/>
+		</spawn>
+		<!-- Brass-Eye Grogget -->
+		<spawn npc_id="215081">
+			<spot x="427.45" y="509.88" z="1075.3801" h="60" route="IDShip_mobpath_ShulackCaptainNmd_46_Ah"/>
+		</spawn>
+		<!-- Bronze Teeth Mosbear -->
+		<spawn npc_id="215052">
+			<spot x="391.72" y="434.174" z="891.701" h="75"/>
+		</spawn>
+		<!-- Calydon Dark Shaman -->
+		<spawn npc_id="215405">
+			<spot x="524.89" y="503.253" z="1023.2" h="50"/>
+			<spot x="526.256" y="516.044" z="1023.21" h="77"/>
+			<spot x="528.039" y="510.738" z="1023.198" h="60"/>
+			<spot x="529.656" y="505.17" z="1023.2" h="57"/>
+		</spawn>
+		<!-- Calydon Mystic -->
+		<spawn npc_id="215410">
+			<spot x="298.829" y="527.603" z="900.37" h="72"/>
+			<spot x="329.251" y="518.595" z="894.431" h="93"/>
+			<spot x="536.945" y="445.354" z="1021.27" h="117"/>
+			<spot x="556.981" y="579.201" z="1021.27" h="77"/>
+			<spot x="624.768" y="531.256" z="1031.07" h="90"/>
+		</spawn>
+		<!-- Calydon Sellsword -->
+		<spawn npc_id="215404">
+			<spot x="523.824" y="517.494" z="1023.21" h="80"/>
+			<spot x="524.242" y="510.002" z="1023.2" h="60"/>
+			<spot x="527.773" y="503.974" z="1023.2" h="48"/>
+			<spot x="530.199" y="509.808" z="1023.22" h="60"/>
+		</spawn>
+		<!-- Calydon Sentry -->
+		<spawn npc_id="215033">
+			<spot x="456.652" y="455.743" z="1032.96" h="108"/>
+		</spawn>
+		<!-- Calydon Sentry -->
+		<spawn npc_id="215032">
+			<spot x="364.52" y="526.03" z="899.9866" h="60" route="NPCPathIDShulackShip_NPC36"/>
+		</spawn>
+		<!-- Calydon Sentry -->
+		<spawn npc_id="215408">
+			<spot x="500.513" y="473.346" z="1033.16" h="12"/>
+			<spot x="502.608" y="539.423" z="1033.16" h="67"/>
+			<spot x="521.611" y="548.91" z="1021.83" h="30"/>
+			<spot x="524.047" y="447.418" z="1021.29" h="108"/>
+			<spot x="583.043" y="507.453" z="1023.2" h="30"/>
+			<spot x="625.5" y="528.158" z="1031.07" h="45"/>
+			<spot x="720.06" y="526.23" z="1013.12" h="75"/>
+		</spawn>
+		<!-- Captain's Cabin Teleport Device -->
+		<spawn npc_id="730197">
+			<spot x="406.9" y="496.21" z="1071.9"/>
+		</spawn>
+		<!-- Chief Gunner Koakoa -->
+		<spawn npc_id="215070">
+			<spot x="755.777" y="509.02" z="1012.3" h="60" route="IDShip_Mobpath_ShulackRaAtilleryChKnmd_45_Ah"/>
+		</spawn>
+		<!-- Cockroach -->
+		<spawn npc_id="214714">
+			<spot x="638.11" y="452.9" z="1028.1859" route="NPCPathIDShulackShip_NPC119"/>
+			<spot x="665.158" y="452.335" z="1018.03"/>
+			<spot x="677.68" y="454.72" z="1017.1569" route="NPCPathIDShulackShip_NPC120"/>
+			<spot x="677.68" y="454.72" z="1017.1569" route="NPCPathIDShulackShip_NPC120"/>
+		</spawn>
+		<!-- Drana Generator Chamber Access Door -->
+		<spawn npc_id="730202">
+			<spot x="657.111" y="509.11" z="872.948" static_id="10"/>
+		</spawn>
+		<!-- Elevator Lever -->
+		<spawn npc_id="701456">
+			<spot x="282.31824" y="451.33514" z="902.62274" static_id="35"/>
+		</spawn>
+		<!-- Engineer Lahulahu -->
+		<spawn npc_id="215080">
+			<spot x="695.76" y="508.37" z="867.3649" h="60" route="IDShulackShip_1F_Engineer_MobPath"/>
+		</spawn>
+		<!-- Escape Anchor -->
+		<spawn npc_id="730198">
+			<spot x="235.491" y="496.842" z="948.67" h="32" static_id="68"/>
+		</spawn>
+		<!-- Escape Exit -->
+		<spawn npc_id="700525">
+			<spot x="505.82" y="432.098" z="887.28" h="59" static_id="9"/>
+		</spawn>
+		<!-- Firelord Kadomch -->
+		<spawn npc_id="215072">
+			<spot x="435.348" y="530.322" z="946.658" h="45"/>
+		</spawn>
+		<!-- Flame Wing Griffon -->
+		<spawn npc_id="215051">
+			<spot x="406.172" y="434.693" z="891.693" h="90"/>
+		</spawn>
+		<!-- Freed Genie -->
+		<spawn npc_id="215073">
+			<spot x="314.98" y="572.7" z="900.98566" h="60" route="NPCPathIDShulackShip_NPC76"/>
+		</spawn>
+		<!-- Genie's Incense Burner -->
+		<spawn npc_id="700557">
+			<spot x="319.395" y="569.52" z="900.986"/>
+		</spawn>
+		<!-- Guard Tog -->
+		<spawn npc_id="215028">
+			<spot x="253.914" y="483.907" z="900.544"/>
+			<spot x="352.702" y="475.722" z="897.166" h="60"/>
+			<spot x="358.121" y="518.744" z="894.431" h="90"/>
+			<spot x="459.473" y="572.02" z="887.416" h="90"/>
+			<spot x="464.104" y="571.932" z="887.416" h="90"/>
+			<spot x="465.692" y="477.624" z="1033.22" h="108"/>
+			<spot x="485.19" y="489.87" z="1033.1794" h="119" route="NPCPathIDShulackShip_NPC137"/>
+			<spot x="486.44" y="526.31" z="1033.1794" h="89" route="NPCPathIDShulackShip_NPC136"/>
+			<spot x="511.689" y="459.301" z="885.478" h="60"/>
+			<spot x="591.28" y="489.69" z="1023.541" h="64" route="NPCPathIDShulackShip_NPC55"/>
+			<spot x="601.54" y="527.58" z="1023.4209" h="64" route="NPCPathIDShulackShip_NPC127"/>
+			<spot x="604.616" y="493.056" z="879.779" h="30"/>
+			<spot x="630.715" y="488.983" z="1031.13" h="90"/>
+		</spawn>
+		<!-- Haorunerk's Corpse -->
+		<spawn npc_id="798333">
+			<spot x="406.312" y="499.564" z="885.76"/>
+		</spawn>
+		<!-- Haorunerk's Bag -->
+		<spawn npc_id="700522">
+			<spot x="401.239" y="503.193" z="885.76" h="119"/>
+		</spawn>
+		<!-- IDShip_SensoryArea_Entrance_02 -->
+		<spawn npc_id="206100">
+			<spot x="409.454" y="509.677" z="885.7603"/>
+		</spawn>
+		<!-- IDShip_SensoryArea_Q3211 -->
+		<spawn npc_id="206098">
+			<spot x="384.996" y="524.758" z="1072.1211" h="60"/>
+		</spawn>
+		<!-- IDShulackShip_SensoryArea_Q3212A -->
+		<spawn npc_id="206093">
+			<spot x="444.754" y="459.265" z="887.7061" h="60"/>
+		</spawn>
+		<!-- IDShulackShip_SensoryArea_Q3212B -->
+		<spawn npc_id="206094">
+			<spot x="481.527" y="459.039" z="887.7061" h="60"/>
+		</spawn>
+		<!-- Kaneron Agent -->
+		<spawn npc_id="215041">
+			<spot x="511.599" y="486.338" z="886.408" h="30"/>
+			<spot x="515.225" y="493.46" z="885.76" h="15"/>
+			<spot x="517.678" y="485.832" z="886.398" h="83"/>
+		</spawn>
+		<!-- Kobold Peon -->
+		<spawn npc_id="215022">
+			<spot x="343.781" y="444.469" z="894.566" h="45"/>
+			<spot x="343.86" y="447.305" z="894.566" h="77"/>
+			<spot x="406.204" y="432.241" z="891.693" h="30"/>
+		</spawn>
+		<!-- Kobold Peon -->
+		<spawn npc_id="215021">
+			<spot x="260.024" y="513.562" z="900.37" h="90"/>
+			<spot x="297.81" y="475.316" z="900.37" h="110"/>
+			<spot x="314.98" y="572.7" z="900.98566" h="60" route="NPCPathIDShulackShip_NPC76"/>
+			<spot x="482.939" y="557.22" z="886.018" h="75"/>
+			<spot x="485.06" y="554.175" z="886.018" h="60"/>
+			<spot x="490.333" y="462.764" z="1033.31"/>
+			<spot x="490.979" y="554.187" z="1033.2019"/>
+			<spot x="496.036" y="462.7" z="1033.32"/>
+			<spot x="532.87" y="547.379" z="1021.83"/>
+			<spot x="534.631" y="472.223" z="1021.82" h="55"/>
+			<spot x="539.338" y="547.46" z="1021.83" h="55"/>
+			<spot x="539.468" y="542.159" z="1021.83" h="90"/>
+			<spot x="540.087" y="467.004" z="1021.83" h="90"/>
+			<spot x="559.333" y="461.616" z="1022.02"/>
+			<spot x="566.018" y="508.546" z="1023.2"/>
+			<spot x="569.188" y="558.088" z="1022.01"/>
+			<spot x="570.141" y="455.367" z="1022.01"/>
+			<spot x="579.988" y="499.37" z="1023.2"/>
+			<spot x="580.399" y="518.589" z="1023.2"/>
+			<spot x="591.488" y="463.81" z="1021.8" h="12"/>
+			<spot x="595.031" y="447.761" z="1021.27"/>
+			<spot x="595.754" y="470.55" z="869.792"/>
+			<spot x="597.146" y="448.803" z="1021.27" h="57"/>
+			<spot x="604.208" y="470.577" z="869.792" h="60"/>
+			<spot x="605.891" y="538.936" z="869.791" h="30"/>
+			<spot x="608.776" y="509.411" z="1023.21"/>
+			<spot x="609.029" y="541.909" z="869.791" h="90"/>
+			<spot x="611.604" y="538.712" z="869.791" h="30"/>
+			<spot x="720.702" y="492.727" z="1013.12" h="63"/>
+			<spot x="720.725" y="490.953" z="1013.12" h="57"/>
+		</spawn>
+		<!-- Krall Elite Prison Guard -->
+		<spawn npc_id="215048">
+			<spot x="347.927" y="490.948" z="894.431" h="23"/>
+			<spot x="365.344" y="474.876" z="894.764" h="45"/>
+			<spot x="378.816" y="503.795" z="894.792" h="82"/>
+			<spot x="407.213" y="547.211" z="885.478"/>
+			<spot x="420.023" y="509.81" z="886.019"/>
+			<spot x="424.25" y="544.15" z="885.4783" h="30" route="NPCPathIDShulackShip_NPC45"/>
+			<spot x="426.06" y="487.02" z="885.47845" h="30" route="NPCPathIDShulackShip_NPC44"/>
+			<spot x="429.77" y="557.442" z="886.018" h="98"/>
+			<spot x="441.779" y="455.709" z="887.706" h="30"/>
+			<spot x="442.966" y="555.536" z="886.018" h="105"/>
+			<spot x="445.285" y="553.852" z="886.018" h="60"/>
+			<spot x="446.278" y="455.722" z="887.706" h="30"/>
+			<spot x="458.713" y="483.418" z="877.947" h="90"/>
+			<spot x="458.909" y="551.239" z="887.424" h="90"/>
+			<spot x="464.406" y="483.478" z="877.963" h="90"/>
+			<spot x="464.856" y="551.187" z="887.424" h="90"/>
+			<spot x="477.33" y="455.691" z="887.706" h="30"/>
+			<spot x="481.671" y="455.715" z="887.706" h="30"/>
+			<spot x="496.99" y="530.36" z="885.4783" h="30" route="NPCPathIDShulackShip_NPC47"/>
+			<spot x="503.14" y="468.21" z="885.4783" h="30" route="NPCPathIDShulackShip_NPC48"/>
+			<spot x="510.875" y="456.912" z="885.478" h="60"/>
+			<spot x="515.28" y="543.44" z="885.478" h="48"/>
+			<spot x="550.052" y="479.136" z="882.068" h="57"/>
+			<spot x="572.154" y="578.802" z="882.068" h="90"/>
+			<spot x="572.255" y="442.423" z="882.068" h="115"/>
+			<spot x="572.635" y="478.052" z="882.068" h="90"/>
+			<spot x="573.071" y="540.912" z="882.068" h="50"/>
+			<spot x="575.728" y="565.92" z="882.068" h="57"/>
+			<spot x="575.947" y="530.236" z="869.727"/>
+			<spot x="582.116" y="479.974" z="869.792"/>
+			<spot x="582.789" y="524.884" z="869.727" h="30"/>
+			<spot x="589.973" y="471.639" z="869.782" h="30"/>
+			<spot x="598.12" y="545.018" z="869.791" h="90"/>
+			<spot x="612.098" y="475.348" z="869.792" h="45"/>
+		</spawn>
+		<!-- Large Gun Deck Entrance -->
+		<spawn npc_id="730203">
+			<spot x="722.564" y="508.877" z="1012.93" h="31" static_id="88"/>
+		</spawn>
+		<!-- Large Gun Deck Exit -->
+		<spawn npc_id="730204">
+			<spot x="724.042" y="508.901" z="1012.83" h="31" static_id="89"/>
+		</spawn>
+		<!-- Largimark the Smoker -->
+		<spawn npc_id="215067">
+			<spot x="520.7363" y="470.72635" z="1021.8276" h="119"/>
+		</spawn>
+		<!-- Main Deck Mobile Cannon -->
+		<spawn npc_id="700548">
+			<spot x="578.51" y="531.803" z="1023.42" h="6"/>
+		</spawn>
+		<!-- Nasuri -->
+		<spawn npc_id="798335">
+			<spot x="419.327" y="531.353" z="885.76"/>
+		</spawn>
+		<!-- Old Book -->
+		<spawn npc_id="730195">
+			<spot x="696.922" y="506.838" z="939.6072" h="15"/>
+		</spawn>
+		<!-- Parten -->
+		<spawn npc_id="798336">
+			<spot x="504.299" y="523.84" z="885.76" h="60"/>
+		</spawn>
+		<!-- Pirate Ship Anchor -->
+		<spawn npc_id="730209">
+			<spot x="727.459" y="463.354" z="867.666" h="22" aerial_spawn="true"/>
+		</spawn>
+		<!-- Pirate Ship Treasure Box -->
+		<spawn npc_id="700554">
+			<spot x="720.41" y="511.637" z="939.76" h="90"/>
+			<spot x="721.762" y="491.831" z="939.607" h="32"/>
+			<spot x="736.647" y="493.738" z="941.478" h="45"/>
+			<spot x="739.513" y="506.143" z="941.478" h="77"/>
+		</spawn>
+		<!-- Prison Door -->
+		<spawn npc_id="700550">
+			<spot x="420.5508" y="527.7413" z="886.1454" static_id="18"/>
+			<spot x="420.6391" y="492.3311" z="886.1454" static_id="17"/>
+			<spot x="444.1760" y="454.3152" z="888.0911" static_id="11"/>
+			<spot x="503.2861" y="491.8665" z="886.1453" static_id="15"/>
+			<spot x="503.1329" y="527.4506" z="886.1453" static_id="14"/>
+		</spawn>
+		<!-- Prison Door -->
+		<spawn npc_id="730208">
+			<spot x="479.4789" y="454.3800" z="888.0911" h="30" static_id="1"/>
+		</spawn>
+		<!-- Rabinerk -->
+		<spawn npc_id="798331">
+			<spot x="705.18" y="466.3" z="1015.1851" h="90"/>
+		</spawn>
+		<!-- Shining Box -->
+		<spawn npc_id="700509">
+			<spot x="429.283" y="530.438" z="1075.38" h="90"/>
+		</spawn>
+		<!-- Shugo Minion -->
+		<spawn npc_id="215418">
+			<spot x="280.34" y="504.6" z="899.9443" h="90" route="NPCPathIDShulackShip_NPC77" walker_index="1"/>
+			<spot x="281.68" y="506.11" z="900.01917" h="90" route="NPCPathIDShulackShip_NPC79"/>
+		</spawn>
+		<!-- Shugo Minion -->
+		<spawn npc_id="215419">
+			<spot x="376.4" y="495.52" z="894.792" h="90" route="NPCPathIDShulackShip_NPC85" walker_index="1"/>
+			<spot x="379.22" y="495.97" z="894.792" h="90" route="NPCPathIDShulackShip_NPC84"/>
+		</spawn>
+		<!-- Shugo Minion -->
+		<spawn npc_id="214966">
+			<spot x="572.76" y="576.58" z="882.0682" h="60" route="NPCPathIDShulackShip_NPC110"/>
+			<spot x="592.33" y="536.08" z="869.79144" h="75" route="NPCPathIDShulackShip_NPC111"/>
+			<spot x="594.95" y="533.85" z="869.79144" h="67" route="NPCPathIDShulackShip_NPC112" walker_index="1"/>
+			<spot x="603.01" y="479.99" z="869.7917" h="60" route="NPCPathIDShulackShip_NPC108"/>
+			<spot x="603.78" y="477.76" z="869.7917" h="60" route="NPCPathIDShulackShip_NPC109" walker_index="1"/>
+		</spawn>
+		<!-- Shugo Minion -->
+		<spawn npc_id="214965">
+			<spot x="559.25" y="467.44" z="882.0684" h="72" route="NPCPathIDShulackShip_NPC90"/>
+			<spot x="560.2" y="465.39" z="882.0684" h="67" route="NPCPathIDShulackShip_NPC89" walker_index="1"/>
+			<spot x="574.514" y="441.119" z="882.068" h="48"/>
+			<spot x="574.601" y="442.989" z="882.068" h="67"/>
+		</spawn>
+		<!-- Shugo Minion -->
+		<spawn npc_id="215435">
+			<spot x="556.209" y="556.299" z="882.068" h="93"/>
+			<spot x="557.78" y="557.654" z="882.068" h="90"/>
+			<spot x="559.229" y="556.378" z="882.068" h="87"/>
+			<spot x="563.11" y="543.19" z="882.0682" h="60" route="NPCPathIDShulackShip_NPC93" walker_index="1"/>
+			<spot x="563.12" y="544.71" z="882.0682" h="60" route="NPCPathIDShulackShip_NPC94"/>
+		</spawn>
+		<!-- Sidrunerk -->
+		<spawn npc_id="798337">
+			<spot x="445.575" y="441.818" z="887.706" h="30"/>
+		</spawn>
+		<!-- Silk Hair Arachna -->
+		<spawn npc_id="215053">
+			<spot x="363.929" y="449.139" z="892.451" h="8"/>
+			<spot x="366.198" y="447.012" z="892.05" h="30"/>
+			<spot x="373.495" y="440.918" z="891.732" h="60"/>
+		</spawn>
+		<!-- Skurv Rake Hunter -->
+		<spawn npc_id="215026">
+			<spot x="551.32" y="448.47" z="1022.02423" h="119" route="NPCPathIDShulackShip_NPC56"/>
+			<spot x="566.295" y="440.85" z="1021.27" h="100"/>
+			<spot x="606.507" y="493.529" z="879.774" h="30"/>
+			<spot x="671.598" y="529.337" z="1022.59" h="45"/>
+			<spot x="690.945" y="467.344" z="1022.67" h="30"/>
+		</spawn>
+		<!-- Skurv Rake Warrior -->
+		<spawn npc_id="215024">
+			<spot x="248.452" y="523.713" z="900.544" h="30"/>
+			<spot x="269.875" y="490.342" z="900.37" h="25"/>
+			<spot x="343.589" y="517.913" z="894.431" h="38"/>
+			<spot x="523.571" y="550.226" z="1021.83" h="60"/>
+			<spot x="524.039" y="445.37" z="1021.28" h="8"/>
+			<spot x="551.32" y="448.47" z="1022.02423" h="119" route="NPCPathIDShulackShip_NPC56"/>
+			<spot x="551.32" y="448.47" z="1022.02423" h="119" route="NPCPathIDShulackShip_NPC56"/>
+			<spot x="566.1" y="566.95" z="1022.01996" h="60" route="NPCPathIDShulackShip_NPC103"/>
+			<spot x="566.1" y="566.95" z="1022.01996" h="60" route="NPCPathIDShulackShip_NPC103"/>
+			<spot x="566.1" y="566.95" z="1022.01996" h="60" route="NPCPathIDShulackShip_NPC103"/>
+			<spot x="567.903" y="440.848" z="1021.27" h="80"/>
+			<spot x="602.737" y="493.35" z="879.776" h="30"/>
+			<spot x="672.122" y="530.607" z="1022.59" h="60"/>
+			<spot x="688.174" y="466.48" z="1022.67" h="47"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281109">
+			<spot x="688.168" y="482.262" z="867.7981"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281108">
+			<spot x="704.338" y="486.975" z="867.7981"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281111">
+			<spot x="661.379" y="509.586" z="867.7981"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281110">
+			<spot x="671.043" y="488.819" z="867.7979"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281113">
+			<spot x="688.363" y="536.82" z="867.7979"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281112">
+			<spot x="669.51" y="528.695" z="867.7976"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281114">
+			<spot x="707.265" y="529.433" z="867.7979"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281323">
+			<spot x="701.688" y="508.989" z="867.637"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281322">
+			<spot x="716.048" y="507.126" z="867.7979"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281326">
+			<spot x="689.137" y="522.365" z="867.6382"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281325">
+			<spot x="675.688" y="509.442" z="867.637"/>
+		</spawn>
+		<!-- Steam Effusion Nozzle -->
+		<spawn npc_id="281324">
+			<spot x="689.335" y="495.924" z="867.6372"/>
+		</spawn>
+		<!-- Steel Rake Dark Mage -->
+		<spawn npc_id="214999">
+			<spot x="380.867" y="472.661" z="894.764" h="57"/>
+			<spot x="539.145" y="445.18" z="1021.27" h="57"/>
+			<spot x="588.11" y="477.677" z="1021.8" h="60"/>
+			<spot x="603.46" y="524.03" z="879.776"/>
+			<spot x="623.161" y="529.352" z="1031.07" h="2"/>
+			<spot x="692.136" y="524.564" z="1022.59" h="12"/>
+			<spot x="704.036" y="526.653" z="1013.12" h="12"/>
+		</spawn>
+		<!-- Steel Rake Dark Mage -->
+		<spawn npc_id="214998">
+			<spot x="454.877" y="560.878" z="1032.92" h="117"/>
+		</spawn>
+		<!-- Steel Rake Dark Mage -->
+		<spawn npc_id="214995">
+			<spot x="299.282" y="492.281" z="900.37" h="70"/>
+			<spot x="540.725" y="566.955" z="882.068" h="98"/>
+			<spot x="604.219" y="567.554" z="1021.34" h="50"/>
+			<spot x="680.63" y="552.757" z="1022.37" h="85"/>
+		</spawn>
+		<!-- Steel Rake Dark Mage -->
+		<spawn npc_id="214994">
+			<spot x="480.352" y="556.564" z="1033.18" h="60"/>
+			<spot x="581.315" y="574.673" z="1021.27" h="30"/>
+			<spot x="666.933" y="546.163" z="1022.81" h="60"/>
+		</spawn>
+		<!-- Steel Rake Gunner -->
+		<spawn npc_id="215403">
+			<spot x="518.307" y="506.836" z="1023.7"/>
+			<spot x="518.351" y="511.479" z="1023.7"/>
+			<spot x="523.82" y="506.19" z="1023.2" h="47"/>
+			<spot x="526.053" y="512.445" z="1023.2" h="70"/>
+			<spot x="526.333" y="501.099" z="1023.21" h="47"/>
+			<spot x="526.406" y="508" z="1023.2" h="60"/>
+		</spawn>
+		<!-- Steel Rake Marine -->
+		<spawn npc_id="214937">
+			<spot x="253.907" y="482.03" z="900.544"/>
+			<spot x="274.306" y="534.145" z="901.058" h="90"/>
+			<spot x="278.995" y="534.191" z="901.058" h="90"/>
+			<spot x="356.64" y="550.72" z="901.14935" h="43" route="NPCPathIDShulackShip_NPC35"/>
+			<spot x="451.31" y="544.55" z="1072.0844" h="111" route="NPCPathIDShulackShip_NPC150"/>
+			<spot x="451.31" y="544.55" z="1072.0844" h="111" route="NPCPathIDShulackShip_NPC150"/>
+			<spot x="458.267" y="465.748" z="882.031" h="12"/>
+			<spot x="479.81" y="479.57" z="1033.1947" route="NPCPathIDShulackShip_NPC134"/>
+			<spot x="480.69" y="543.78" z="1033.1794" route="NPCPathIDShulackShip_NPC135"/>
+			<spot x="569.11" y="504.95" z="1023.2017" route="NPCPathIDShulackShip_NPC128"/>
+			<spot x="615.727" y="468.101" z="1031.06" h="55"/>
+			<spot x="616.693" y="511.982" z="879.774" h="60"/>
+			<spot x="616.841" y="473.884" z="1031.07" h="55"/>
+			<spot x="616.891" y="507.474" z="879.774" h="60"/>
+			<spot x="636.373" y="470.536" z="1031.04" h="60"/>
+			<spot x="636.461" y="474.114" z="1031.04" h="60"/>
+			<spot x="660.734" y="495.368" z="1022.97"/>
+			<spot x="688.88" y="484.77" z="1022.6727" h="90" route="NPCPathIDShulackShip_NPC61"/>
+			<spot x="720.171" y="508.938" z="1012.9" h="60"/>
+		</spawn>
+		<!-- Steel Rake Marine -->
+		<spawn npc_id="214938">
+			<spot x="328.775" y="504.573" z="894.431"/>
+		</spawn>
+		<!-- Steel Rake Marine -->
+		<spawn npc_id="214943">
+			<spot x="246.745" y="524.987" z="900.544"/>
+			<spot x="427.75" y="468.254" z="885.479" h="60"/>
+			<spot x="512.626" y="544.547" z="885.478" h="8"/>
+			<spot x="567.181" y="439.689" z="1021.27" h="30"/>
+			<spot x="592.957" y="569.159" z="1021.33" h="45"/>
+		</spawn>
+		<!-- Steel Rake Marine -->
+		<spawn npc_id="214944">
+			<spot x="351.866" y="473.67" z="897.166" h="60"/>
+		</spawn>
+		<!-- Steel Rake Mate -->
+		<spawn npc_id="215402">
+			<spot x="523.42" y="500.382" z="1023.21" h="45"/>
+			<spot x="523.879" y="514.12" z="1023.2" h="75"/>
+			<spot x="528.697" y="513.436" z="1023.2" h="67"/>
+			<spot x="528.871" y="507.596" z="1023.2" h="57"/>
+		</spawn>
+		<!-- Steel Rake Mate -->
+		<spawn npc_id="214967">
+			<spot x="366.091" y="449.987" z="892.031" h="80"/>
+			<spot x="390.167" y="432.527" z="891.704" h="30"/>
+		</spawn>
+		<!-- Steel Rake Mate -->
+		<spawn npc_id="214968">
+			<spot x="518.963" y="509.127" z="1023.47"/>
+		</spawn>
+		<!-- Steel Rake Dark Mage -->
+		<spawn npc_id="214993">
+			<spot x="493.82" y="487.98" z="1033.1742" h="88" route="NPCPathIDShulackShip_NPC146"/>
+		</spawn>
+		<!-- Steel Rake Pirate -->
+		<spawn npc_id="214921">
+			<spot x="298.755" y="494.364" z="900.37" h="60"/>
+			<spot x="328.741" y="502.573" z="894.431"/>
+			<spot x="330.398" y="469.886" z="897.166" h="30"/>
+			<spot x="485.19" y="489.87" z="1033.1794" h="119" route="NPCPathIDShulackShip_NPC137"/>
+			<spot x="486.44" y="526.31" z="1033.1794" h="89" route="NPCPathIDShulackShip_NPC136"/>
+			<spot x="493.005" y="510.16" z="886.019" h="60"/>
+			<spot x="565.21" y="566.32" z="1022.0215" h="1" route="NPCPathIDShulackShip_NPC105"/>
+			<spot x="568.34" y="463.58" z="882.0684" h="30" route="NPCPathIDShulackShip_NPC91"/>
+			<spot x="569.39" y="518.61" z="1023.20166" route="NPCPathIDShulackShip_NPC129"/>
+			<spot x="572.17" y="473.39" z="1022.01013" h="23" route="NPCPathIDShulackShip_NPC98"/>
+			<spot x="593.31" y="531.82" z="882.2182" h="60" route="NPCPathIDShulackShip_NPC113"/>
+			<spot x="615.01" y="545.87" z="1031.0427" h="63" route="NPCPathIDShulackShip_NPC145"/>
+			<spot x="654.859" y="511.504" z="875.294" h="60"/>
+			<spot x="654.885" y="507.132" z="875.294" h="60"/>
+			<spot x="681.42" y="509.23" z="1022.92957" h="60" route="NPCPathIDShulackShip_NPC106"/>
+			<spot x="741.497" y="508.863" z="1011.69"/>
+		</spawn>
+		<!-- Steel Rake Pirate -->
+		<spawn npc_id="214922">
+			<spot x="342.089" y="445.984" z="894.566"/>
+			<spot x="356.547" y="518.47" z="894.431" h="90"/>
+			<spot x="493.739" y="457.497" z="1033.18" h="30"/>
+			<spot x="536.542" y="550.442" z="1021.81" h="90"/>
+			<spot x="540.128" y="472.1" z="1021.83" h="75"/>
+		</spawn>
+		<!-- Steel Rake Pirate -->
+		<spawn npc_id="214924">
+			<spot x="253.563" y="503.948" z="900.544"/>
+			<spot x="416.727" y="480.496" z="885.479" h="90"/>
+			<spot x="506.015" y="436.098" z="885.184" h="30"/>
+			<spot x="678.177" y="551.961" z="1022.37" h="118"/>
+			<spot x="693.435" y="525.999" z="1022.59" h="73"/>
+			<spot x="705.784" y="511.376" z="1012.9" h="30"/>
+		</spawn>
+		<!-- Steel Rake Pirate -->
+		<spawn npc_id="214926">
+			<spot x="615.273" y="439.175" z="1031.04" h="82"/>
+		</spawn>
+		<!-- Steel Rake Pirate -->
+		<spawn npc_id="214927">
+			<spot x="330.086" y="526.911" z="899.987"/>
+			<spot x="500.404" y="536.901" z="1033.16" h="30"/>
+			<spot x="555.673" y="577.268" z="1021.27" h="30"/>
+			<spot x="557.704" y="552.142" z="882.068" h="30"/>
+			<spot x="605.937" y="523.856" z="879.775" h="60"/>
+			<spot x="670.595" y="530.574" z="1022.59" h="112"/>
+		</spawn>
+		<!-- Steel Rake Priest -->
+		<spawn npc_id="215015">
+			<spot x="329.233" y="516.491" z="894.431" h="32"/>
+			<spot x="425.888" y="468.293" z="885.479"/>
+			<spot x="474.146" y="464.035" z="1033.31" h="87"/>
+			<spot x="502.749" y="474.697" z="1033.16" h="70"/>
+			<spot x="521.595" y="551.604" z="1021.83" h="87"/>
+			<spot x="526.08" y="445.968" z="1021.28" h="55"/>
+			<spot x="588.115" y="554.362" z="1021.8" h="105"/>
+			<spot x="612.43" y="457.623" z="1021.8" h="87"/>
+			<spot x="718.444" y="524.637" z="1013.12" h="15"/>
+		</spawn>
+		<!-- Steel Rake Priest -->
+		<spawn npc_id="215010">
+			<spot x="457.845" y="561.147" z="1032.95" h="55"/>
+		</spawn>
+		<!-- Steel Rake Priest -->
+		<spawn npc_id="215011">
+			<spot x="299.059" y="509.682" z="900.37" h="60"/>
+			<spot x="493.063" y="507.985" z="886.019" h="60"/>
+			<spot x="557.868" y="438.069" z="882.068" h="60"/>
+			<spot x="604.904" y="569.13" z="1021.32" h="53"/>
+			<spot x="669.543" y="488.836" z="1022.67" h="30"/>
+			<spot x="703.676" y="516.27" z="1012.9" h="105"/>
+		</spawn>
+		<!-- Steel Rake Priest -->
+		<spawn npc_id="215009">
+			<spot x="541.958" y="568.338" z="882.068" h="117"/>
+		</spawn>
+		<!-- Steel Rake Raider -->
+		<spawn npc_id="214961">
+			<spot x="391.036" y="547.913" z="1072.08" h="8"/>
+			<spot x="392.042" y="544.911" z="1072.08" h="8"/>
+			<spot x="492.093" y="529.651" z="1033.17" h="90"/>
+			<spot x="499.889" y="486.267" z="1033.18" h="30"/>
+			<spot x="557.219" y="484.536" z="1023.43" h="90"/>
+			<spot x="557.809" y="531.693" z="1023.43" h="30"/>
+			<spot x="573.04" y="531.554" z="1023.42" h="30"/>
+			<spot x="574.554" y="528.196" z="1023.43" h="90"/>
+			<spot x="575.974" y="484.348" z="1023.42" h="90"/>
+			<spot x="667.803" y="473.991" z="1022.67"/>
+			<spot x="667.914" y="470.6" z="1022.67"/>
+		</spawn>
+		<!-- Steel Rake Sailor -->
+		<spawn npc_id="214913">
+			<spot x="270.752" y="517.027" z="900.37" h="90"/>
+			<spot x="386.626" y="530.017" z="899.46" h="60"/>
+			<spot x="503.983" y="434.265" z="885.184" h="30"/>
+			<spot x="508.017" y="434.264" z="885.184" h="30"/>
+			<spot x="604.59" y="513.98" z="880.0536" h="60" route="NPCPathIDShulackShip_NPC54"/>
+			<spot x="692.755" y="510.622" z="1022.93" h="90"/>
+			<spot x="725.641" y="512.331" z="1012.68"/>
+			<spot x="725.725" y="505.676" z="1012.68"/>
+		</spawn>
+		<!-- Steel Rake Sailor -->
+		<spawn npc_id="214914">
+			<spot x="598.199" y="447.196" z="1021.27" h="55"/>
+		</spawn>
+		<!-- Steel Rake Sailor -->
+		<spawn npc_id="214915">
+			<spot x="523.534" y="572.575" z="1021.28"/>
+			<spot x="540.041" y="572.904" z="1021.28" h="50"/>
+			<spot x="578.102" y="441.277" z="1021.27"/>
+		</spawn>
+		<!-- Steel Rake Sailor -->
+		<spawn npc_id="214916">
+			<spot x="467.558" y="479.542" z="1033.2" h="108"/>
+			<spot x="478.271" y="556.588" z="1033.18"/>
+			<spot x="537.919" y="571.829" z="1021.28" h="30"/>
+			<spot x="579.359" y="575.056" z="1021.27" h="25"/>
+			<spot x="594.478" y="446.258" z="1021.27" h="17"/>
+			<spot x="602.279" y="567.461" z="1021.35" h="27"/>
+			<spot x="660.381" y="497.611" z="1022.96"/>
+			<spot x="664.216" y="548.832" z="1022.81" h="88"/>
+			<spot x="689.677" y="467.34" z="1022.67" h="43"/>
+		</spawn>
+		<!-- Steel Rake Sailor -->
+		<spawn npc_id="214919">
+			<spot x="296.284" y="527.81" z="900.37"/>
+			<spot x="378.904" y="472.987" z="894.764"/>
+			<spot x="473.962" y="461.831" z="1033.29" h="30"/>
+			<spot x="554.682" y="579.357" z="1021.27" h="90"/>
+			<spot x="584.665" y="508.837" z="1023.2" h="60"/>
+			<spot x="586.308" y="477.678" z="1021.8"/>
+			<spot x="611.827" y="455.911" z="1021.8" h="20"/>
+			<spot x="664.202" y="543.747" z="1022.81" h="33"/>
+			<spot x="692.653" y="507.808" z="1022.93" h="30"/>
+		</spawn>
+		<!-- Steel Rake Scout -->
+		<spawn npc_id="214954">
+			<spot x="331.992" y="469.595" z="897.166" h="30"/>
+			<spot x="361.071" y="477.788" z="894.764"/>
+			<spot x="547.88" y="479.811" z="882.068" h="117"/>
+			<spot x="573.725" y="566.155" z="882.068" h="117"/>
+			<spot x="664.793" y="510.267" z="1022.93" h="105"/>
+			<spot x="684.382" y="528.716" z="1022.59" h="63"/>
+			<spot x="718.265" y="491.867" z="1013.12" h="3"/>
+		</spawn>
+		<!-- Steel Rake Scout -->
+		<spawn npc_id="214955">
+			<spot x="578.021" y="576.902" z="1021.27"/>
+			<spot x="680.052" y="548.031" z="1022.37" h="23"/>
+		</spawn>
+		<!-- Steel Rake Scout -->
+		<spawn npc_id="214953">
+			<spot x="299.028" y="511.388" z="900.37" h="60"/>
+			<spot x="320.656" y="556.744" z="901.713" h="37"/>
+			<spot x="365.231" y="490.306" z="894.431" h="60"/>
+			<spot x="383.86" y="500.99" z="894.792" h="32" route="NPCPathIDShulackShip_NPC87"/>
+			<spot x="493.82" y="487.98" z="1033.1742" h="88" route="NPCPathIDShulackShip_NPC146"/>
+			<spot x="499.165" y="558.118" z="1033.2" h="52"/>
+			<spot x="525.723" y="571.258" z="1021.29" h="30"/>
+			<spot x="542.77" y="490.26" z="882.16376" h="30" route="NPCPathIDShulackShip_NPC50"/>
+			<spot x="550.676" y="440.849" z="1021.27" h="52"/>
+			<spot x="590.657" y="515.477" z="879.774"/>
+			<spot x="590.724" y="504.431" z="879.774"/>
+			<spot x="620.79" y="470.82" z="1031.0497" h="60" route="NPCPathIDShulackShip_NPC102"/>
+			<spot x="705.42" y="528.318" z="1013.12" h="77"/>
+		</spawn>
+		<!-- Steel Rake Scout -->
+		<spawn npc_id="214958">
+			<spot x="617.015" y="574.269" z="1031.05" h="77"/>
+		</spawn>
+		<!-- Steel Rake Scout -->
+		<spawn npc_id="214959">
+			<spot x="270.701" y="515.602" z="900.37" h="30"/>
+			<spot x="331.67" y="525.645" z="899.987" h="47"/>
+			<spot x="342.236" y="518.813" z="894.431" h="118"/>
+			<spot x="409.384" y="545.549" z="885.478" h="45"/>
+			<spot x="409.384" y="548.871" z="885.478" h="75"/>
+			<spot x="497.48" y="558.778" z="1033.2" h="117"/>
+			<spot x="499.187" y="552.176" z="885.478" h="17"/>
+			<spot x="500.12" y="539.602" z="1033.16" h="97"/>
+			<spot x="548.991" y="441.393" z="1021.27" h="115"/>
+			<spot x="582.975" y="510.111" z="1023.2" h="87"/>
+		</spawn>
+		<!-- Steel Rake Sniper -->
+		<spawn npc_id="214982">
+			<spot x="455.51" y="562.76" z="1032.89" h="117"/>
+			<spot x="618.998" y="573.078" z="1031.05" h="90"/>
+		</spawn>
+		<!-- Steel Rake Sniper -->
+		<spawn npc_id="214983">
+			<spot x="556.104" y="437.708" z="882.068" h="7"/>
+			<spot x="589.625" y="553.047" z="1021.8" h="45"/>
+		</spawn>
+		<!-- Steel Rake Sniper -->
+		<spawn npc_id="214977">
+			<spot x="288.36" y="504.32" z="899.9443" h="60" route="NPCPathIDShulackShip_NPC53"/>
+			<spot x="334.048" y="483.844" z="894.431" h="17"/>
+			<spot x="360.91" y="515.94" z="894.4312" h="60" route="NPCPathIDShulackShip_NPC83"/>
+			<spot x="383.86" y="500.99" z="894.792" h="32" route="NPCPathIDShulackShip_NPC87"/>
+			<spot x="427.378" y="556.63" z="886.018" h="90"/>
+			<spot x="470.03" y="458.94" z="887.706" h="60" route="NPCPathIDShulackShip_NPC49"/>
+			<spot x="489.824" y="530.242" z="1033.18" h="90"/>
+			<spot x="497.928" y="486.28" z="1033.18" h="30"/>
+			<spot x="500.161" y="553.851" z="885.478" h="78"/>
+			<spot x="533.057" y="445.161" z="882.133" h="60"/>
+			<spot x="533.072" y="440.425" z="882.132" h="60"/>
+			<spot x="535.07" y="490.08" z="1023.44257" h="60" route="NPCPathIDShulackShip_NPC99"/>
+			<spot x="536.74" y="526.88" z="1023.43414" h="60" route="NPCPathIDShulackShip_NPC100" walker_index="1"/>
+			<spot x="562.26" y="442.2" z="1021.27325" h="60" route="NPCPathIDShulackShip_NPC97" walker_index="1"/>
+			<spot x="565.21" y="566.32" z="1022.0215" h="1" route="NPCPathIDShulackShip_NPC105"/>
+			<spot x="572.17" y="473.39" z="1022.01013" h="23" route="NPCPathIDShulackShip_NPC98"/>
+			<spot x="580.05" y="441.97" z="1021.27" h="90"/>
+			<spot x="590.731" y="569.323" z="1021.32" h="22"/>
+			<spot x="591.28" y="489.69" z="1023.541" h="64" route="NPCPathIDShulackShip_NPC55"/>
+			<spot x="594.32" y="504.52" z="879.78204" h="90" route="NPCPathIDShulackShip_NPC92"/>
+			<spot x="601.54" y="527.58" z="1023.4209" h="64" route="NPCPathIDShulackShip_NPC127"/>
+			<spot x="615.47" y="548.269" z="1031.05" h="63"/>
+			<spot x="616.36" y="544.2" z="1031.05" h="65"/>
+			<spot x="628.552" y="488.695" z="1031.15" h="90"/>
+			<spot x="739.815" y="506.261" z="1011.69"/>
+			<spot x="739.869" y="511.428" z="1011.69"/>
+		</spawn>
+		<!-- Steel Rake Sniper -->
+		<spawn npc_id="214978">
+			<spot x="458.714" y="457.949" z="1032.99" h="75"/>
+		</spawn>
+		<!-- Steel Rake Sniper -->
+		<spawn npc_id="214979">
+			<spot x="558.682" y="495.902" z="882.199" h="102"/>
+			<spot x="681.67" y="527.189" z="1022.59" h="30"/>
+		</spawn>
+		<!-- Steering House Door -->
+		<spawn npc_id="730205">
+			<spot x="389.745" y="545.895" z="1072.09" h="66" static_id="92"/>
+		</spawn>
+		<!-- Stigma Amplifier -->
+		<spawn npc_id="281180">
+			<spot x="403.184" y="510.165" z="1076.36" aerial_spawn="true"/>
+		</spawn>
+		<!-- Sturdy Bubukin -->
+		<spawn npc_id="215401">
+			<spot x="355.16" y="506.43" z="894.4312" h="60" route="NPCPathIDShulackShip_NPC40"/>
+		</spawn>
+		<!-- Suspicious Cannon -->
+		<spawn npc_id="730207">
+			<spot x="683.736" y="551.292" z="1022.37" h="4" static_id="67"/>
+		</spawn>
+		<!-- Technician Binukin -->
+		<spawn npc_id="215066">
+			<spot x="545.26" y="548.89" z="882.0682" h="90" route="NPCPathIDShulackShip_NPC52"/>
+		</spawn>
+		<!-- The Brig Entrance -->
+		<spawn npc_id="730200">
+			<spot x="461.898" y="487.228" z="877.713" static_id="30"/>
+		</spawn>
+		<!-- The Brig Exit -->
+		<spawn npc_id="730201">
+			<spot x="461.898" y="488.349" z="877.682" static_id="82"/>
+		</spawn>
+		<!-- Timid Alakin -->
+		<spawn npc_id="215058">
+			<spot x="461.22" y="537.51" z="886.01807" h="60" route="NPCPathIDShulackShip_NPC46"/>
+		</spawn>
+		<!-- Treasure Box -->
+		<spawn npc_id="215421">
+			<spot x="450.945" y="515.008" z="877.618" h="45"/>
+			<spot x="451.161" y="575.938" z="887.41" h="30"/>
+			<spot x="471.095" y="576.663" z="887.46" h="30"/>
+			<spot x="472.588" y="514.175" z="877.618" h="60"/>
+		</spawn>
+		<!-- Warden Tantaka -->
+		<spawn npc_id="215056">
+			<spot x="461.756" y="570.704" z="887.417" h="90"/>
+		</spawn>
+		<!-- Zerkin the One-eyed -->
+		<spawn npc_id="215411">
+			<spot x="716.91" y="504.28" z="1012.8969" h="90" route="NPCPathIDShulackShip_NPC62"/>
+		</spawn>
+	</spawn_map>
+</spawns>

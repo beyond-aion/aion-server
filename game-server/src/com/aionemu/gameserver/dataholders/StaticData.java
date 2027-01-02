@@ -254,9 +254,6 @@ public class StaticData {
 	@XmlElement(name = "skill_charge")
 	public SkillChargeData skillChargeData;
 
-	@XmlElement(name = "walker_versions")
-	public WalkerVersionsData walkerVersionsData;
-
 	@XmlElement(name = "tempering_templates")
 	public TemperingData temperingData;
 
@@ -342,7 +339,6 @@ public class StaticData {
 		log.info("Loaded {} gatherable entries", gatherableData.size());
 		log.info("Loaded {} title entries", titleData.size());
 		log.info("Loaded {} walker routes", walkerData.size());
-		log.info("Loaded {} walker group variants", walkerVersionsData.size());
 		log.info("Loaded {} zone entries", zoneData.size());
 		log.info("Loaded {} goodslist entries", goodsListData.size());
 		log.info("Loaded {} tribe relation entries", tribeRelationsData.size());

@@ -72,7 +72,7 @@ public class CaptainXastaAI extends AggressiveNpcAI {
 				} else {
 					canThink = false;
 					EmoteManager.emoteStopAttacking(getOwner());
-					getSpawnTemplate().setWalkerId("B186C8F43FF13FDD50FA9483B7D8C2BEABAE7F5C");
+					getSpawnTemplate().setWalkerId("Path_IDYun_Nmd_3Named_60_Ah");
 					WalkManager.startWalking(ai);
 					startRun(getOwner());
 					spawnHelpers(ai);

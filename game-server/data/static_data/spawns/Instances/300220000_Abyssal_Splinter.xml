@@ -58,7 +58,7 @@
 		</spawn>
 		<!-- Enos Grappler -->
 		<spawn npc_id="216944" respawn_time="295">
-			<spot x="534.35" y="666.26" z="426.174" h="118" walker_id="A13125A1C9E947E8E257E47D0E4B283792C51DCF" />
+			<spot x="534.35" y="666.26" z="426.174" h="118" route="Path_11" />
 		</spawn>
 		<!-- Enos Watcher -->
 		<spawn npc_id="216945">
@@ -72,18 +72,18 @@
 		</spawn>
 		<!-- Flash Lapilimo -->
 		<spawn npc_id="216947" respawn_time="295">
-			<spot x="756.64" y="648.51" z="445.75342" h="2" walker_id="4F937FA787F5BC71F67B8A8152BC13AE7D63E15D" />
-			<spot x="796.89" y="617.22" z="455.28043" h="67" walker_id="2285FAA1A584706883E4869C3DD5D021D106F674" />
-			<spot x="808.18" y="647.51" z="454.8155" h="106" walker_id="195B74A903ECAFCC55F50AFB58F17B1DBC0A07DA" />
+			<spot x="756.64" y="648.51" z="449.93" h="2" route="Path_9" aerial_spawn="true" />
+			<spot x="796.89" y="617.22" z="458.566" h="67" route="Path_6" aerial_spawn="true" />
+			<spot x="808.18" y="647.51" z="457.46" h="106" route="Path_8" aerial_spawn="true" />
 		</spawn>
 		<!-- Flash Lapilimo -->
 		<spawn npc_id="216958" respawn_time="295">
-			<spot x="780.35" y="651.83" z="449.6864" h="26" walker_id="24B3765F75E127A680AB761E52988FE8464FE723" />
+			<spot x="780.35" y="651.83" z="454.7567" h="26" route="Path_7" aerial_spawn="true" />
 		</spawn>
 		<!-- Flash Lapilimo -->
 		<spawn npc_id="216959" respawn_time="295">
-			<spot x="707.61" y="619.79" z="430.36194" h="23" walker_id="2F03BD9F46C82E447442476F3C6DDFC08252B816" />
-			<spot x="756.76" y="600.93" z="462.77676" h="89" walker_id="F7EFF7C6F9DBB93A5523E7029389FAE4A602D80D" />
+			<spot x="707.61" y="619.79" z="438.46" h="23" route="Path_10" aerial_spawn="true" />
+			<spot x="756.76" y="600.93" z="466.6443" h="89" route="Path_5" aerial_spawn="true" />
 		</spawn>
 		<!-- Holy Orkanimum -->
 		<spawn npc_id="216953">
@@ -103,13 +103,13 @@
 		</spawn>
 		<!-- Noble Lapilima -->
 		<spawn npc_id="216946" respawn_time="295">
-			<spot x="737.5" y="645.28" z="439.23276" h="72" walker_id="C3C4E358C346EA0C647E71384C67F9B905240DEC" />
-			<spot x="790.75" y="656.64" z="452.78162" h="68" walker_id="3AE40F96FE1301994C6BB291D8B658F3440C50B2" />
+			<spot x="737.5" y="645.28" z="439.23276" h="72" route="Path_4" />
+			<spot x="790.75" y="656.64" z="452.78162" h="68" route="Path_3" />
 		</spawn>
 		<!-- Noble Lapilima -->
 		<spawn npc_id="216957" respawn_time="295">
-			<spot x="762.52" y="605.41" z="461.67227" h="16" walker_id="B24B50292211760AC12BFB8A569350D07AD0C147" />
-			<spot x="807.04" y="630.01" z="454.5897" h="90" walker_id="692608956D57FF2AB5AC6B0CBC0A3D29E3F04A83" />
+			<spot x="762.52" y="605.41" z="461.67227" h="16" route="Path_1" />
+			<spot x="807.04" y="630.01" z="454.5897" h="90" route="Path_2" />
 		</spawn>
 		<!-- Pazuzu -->
 		<spawn npc_id="216951">

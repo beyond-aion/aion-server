@@ -146,57 +146,57 @@
 		<!-- Ashikar Bloodbinder -->
 		<spawn npc_id="214747">
 			<spot x="215.005" y="251.385" z="101.841" h="107"/>
-			<spot x="220.11" y="292.41" z="103.14016" h="50" walker_id="A3B7347D0843ECFCA6800B6931A2B8EDCA2CA922"/>
+			<spot x="220.11" y="292.41" z="103.14016" h="50" route="P_MobPath_RightCiel_LizardPr_35_Ae"/>
 			<spot x="243.912" y="168.877" z="101.841" h="3"/>
-			<spot x="282.48" y="243.96" z="102.33299" h="60" walker_id="059171C1856CDAA9C82CF45E6AC95D2DC4426190"/>
+			<spot x="282.48" y="243.96" z="102.33299" h="60" route="P_MobPath_RightCiel_LizardPr_35_Ae_2"/>
 			<spot x="283.169" y="168.792" z="101.841" h="7"/>
 			<spot x="289.884" y="187.756" z="102.333" h="103"/>
 			<spot x="305.575" y="330.917" z="103.138" h="99"/>
-			<spot x="323.9" y="205.91" z="101.84086" h="34" walker_id="B67A9AA843BBBA62685005D8ED5A211D129AF706"/>
+			<spot x="323.9" y="205.91" z="101.84086" h="34" route="P_MobPath_RightCiel_LizardPr_35_Ae_3"/>
 		</spawn>
 		<!-- Ashikar Clutch -->
 		<spawn npc_id="214751">
-			<spot x="176.95" y="195.8" z="103.13905" h="7" walker_id="AAF0DBBC5289F3395032C8FCBFF31C6401A100E2"/>
+			<spot x="176.95" y="195.8" z="103.13905" h="7" route="P_MobPath_RightCiel_NagaFighter_35_Ae_4"/>
 			<spot x="220.465" y="218.788" z="102.333" h="20"/>
 			<spot x="225.514" y="127.802" z="103.138" h="53"/>
-			<spot x="260.76" y="194.8" z="102.33298" h="15" walker_id="4009B2BC08DD5E23DD9FC9BBB2B8E1DF3EA7D409"/>
-			<spot x="264.15" y="242.27" z="102.33307" h="29" walker_id="C5C8B73D1D95170FFB6B55EFF926109BAEE5A501"/>
+			<spot x="260.76" y="194.8" z="102.33298" h="15" route="P_MobPath_RightCiel_NagaFighter_35_Ae"/>
+			<spot x="264.15" y="242.27" z="102.33307" h="29" route="P_MobPath_RightCiel_NagaFighter_35_Ae_2"/>
 			<spot x="301.344" y="126.233" z="103.138" h="92"/>
 			<spot x="306.458" y="217.354" z="102.333" h="71"/>
-			<spot x="341.28" y="173.9" z="103.13905" h="72" walker_id="3C02E65874C315213342269B2E707C3AAD4BA6F7"/>
+			<spot x="341.28" y="173.9" z="103.13905" h="72" route="P_MobPath_RightCiel_NagaFighter_35_Ae_3"/>
 			<spot x="366.095" y="214.843" z="103.138" h="62"/>
 		</spawn>
 		<!-- Ashikar Guard -->
 		<spawn npc_id="214748">
-			<spot x="226.97" y="143.08" z="103.13988" h="15" walker_id="EE71ED9BF533EF90A499674C1DC42D48AFD61F28"/>
+			<spot x="226.97" y="143.08" z="103.13988" h="15" route="P_MobPath_RightCiel_LizardFiArmor_35_Ae_2"/>
 			<spot x="233.119" y="249.515" z="102.333" h="24"/>
-			<spot x="259.28" y="126.81" z="103.1395" h="38" walker_id="EBE5E0146CA8343907AC78987D17F7D5CD886A83"/>
+			<spot x="259.28" y="126.81" z="103.1395" h="38" route="P_MobPath_RightCiel_LizardFiArmor_35_Ae"/>
 			<spot x="262.457" y="222.401" z="102.333" h="94"/>
 			<spot x="262.459" y="214.085" z="102.333" h="58"/>
 			<spot x="294.715" y="248.32" z="102.333" h="68"/>
 			<spot x="295.061" y="191.218" z="102.333" h="117"/>
-			<spot x="298.93" y="142.7" z="103.13991" h="8" walker_id="711474874EBBFA0D026A6B55AED34DDA930C3EA2"/>
+			<spot x="298.93" y="142.7" z="103.13991" h="8" route="P_MobPath_RightCiel_LizardFiArmor_35_Ae_3"/>
 		</spawn>
 		<!-- Ashikar Manbane -->
 		<spawn npc_id="214746">
-			<spot x="186.06" y="263.76" z="103.13889" h="76" walker_id="BB1B2F78C863B5A7942B23148AF2D53F848CD4A1"/>
+			<spot x="186.06" y="263.76" z="103.13889" h="76" route="P_MobPath_RightCiel_LizardRa_35_Ae_5"/>
 			<spot x="190.451" y="217.524" z="101.841" h="92"/>
 			<spot x="203.774" y="317.963" z="103.138" h="74"/>
 			<spot x="206.444" y="218.214" z="101.841" h="113"/>
-			<spot x="239.71" y="238.68" z="102.33294" h="61" walker_id="BCFB0B14A247A490CC975BE06CC91632EA0D46CB"/>
-			<spot x="250.49" y="278.25" z="101.840836" h="117" walker_id="311627491BD8C0707FDE22F70912E9C8E5E14A24"/>
+			<spot x="239.71" y="238.68" z="102.33294" h="61" route="P_MobPath_RightCiel_LizardRa_35_Ae_2"/>
+			<spot x="250.49" y="278.25" z="101.840836" h="117" route="P_MobPath_RightCiel_LizardRa_35_Ae_4"/>
 			<spot x="265.257" y="301.164" z="103.3936" h="120"/>
-			<spot x="281.85" y="207.6" z="102.33298" h="109" walker_id="2A9342E7B72D50A9D7BCCFF3BCC7033976B30E43"/>
+			<spot x="281.85" y="207.6" z="102.33298" h="109" route="P_MobPath_RightCiel_LizardRa_35_Ae_3"/>
 			<spot x="313.168" y="165.948" z="101.845" h="37"/>
 			<spot x="314.374" y="167.179" z="101.841" h="27"/>
 			<spot x="321.683" y="217.09" z="101.841" h="79"/>
-			<spot x="343.2" y="239.6" z="103.13997" h="88" walker_id="63E2859DA9FA50C91D9139B555EA871DFADCE581"/>
+			<spot x="343.2" y="239.6" z="103.13997" h="88" route="P_MobPath_RightCiel_LizardRa_35_Ae"/>
 		</spawn>
 		<!-- Ashikar Priest -->
 		<spawn npc_id="214750">
 			<spot x="190.56" y="148.007" z="103.138" h="89"/>
 			<spot x="232.438" y="187.777" z="102.333" h="78"/>
-			<spot x="237.35" y="220.28" z="102.33295" h="93" walker_id="60C88DE9D86452DFEB80CBFD419128E30253A044"/>
+			<spot x="237.35" y="220.28" z="102.33295" h="93" route="P_MobPath_RightCiel_NagaPriest_35_Ae"/>
 			<spot x="262.856" y="115.676" z="103.138" h="120"/>
 			<spot x="263.102" y="174.179" z="102.333" h="49"/>
 		</spawn>
@@ -205,34 +205,34 @@
 			<spot x="161.302" y="220.342" z="103.138" h="25"/>
 			<spot x="260.661" y="115.303" z="103.138" h="22"/>
 			<spot x="264.192" y="261.264" z="102.333" h="45"/>
-			<spot x="289.42" y="216.24" z="102.33298" h="36" walker_id="D9C8877775DC3F91A7D1EA497F364E727E467256"/>
+			<spot x="289.42" y="216.24" z="102.33298" h="36" route="P_MobPath_RightCiel_NagaMage_35_Ae"/>
 			<spot x="334.539" y="143.685" z="103.138" h="26"/>
 		</spawn>
 		<!-- Ashikar Swordlord -->
 		<spawn npc_id="214744">
-			<spot x="201.94" y="213.49" z="101.84086" h="4" walker_id="E66C7FFC6BB18C151691AC4D61AC492CD130ACB4"/>
+			<spot x="201.94" y="213.49" z="101.84086" h="4" route="P_MobPath_RightCiel_LizardFi_35_Ae_3"/>
 			<spot x="224.01" y="262.854" z="101.841" h="28"/>
-			<spot x="244.78" y="193.59" z="102.33297" h="88" walker_id="5B3B5D05B71AC28264ED2075514097745E34CF8F"/>
+			<spot x="244.78" y="193.59" z="102.33297" h="88" route="P_MobPath_RightCiel_LizardFi_35_Ae_2"/>
 			<spot x="261.338" y="147.859" z="101.841" h="11"/>
 			<spot x="262.581" y="301.146" z="103.141" h="16"/>
 			<spot x="263.845" y="147.858" z="101.841" h="40"/>
 			<spot x="303.452" y="260.926" z="101.841" h="12"/>
-			<spot x="305.29" y="292.43" z="103.13953" h="20" walker_id="D35F62B49BE88F460E776EBA0F9C54290210BFBF"/>
+			<spot x="305.29" y="292.43" z="103.13953" h="20" route="P_MobPath_RightCiel_LizardFi_35_Ae"/>
 			<spot x="321.86" y="249.231" z="101.841" h="72"/>
 		</spawn>
 		<!-- Ashikar Trooper -->
 		<spawn npc_id="214745">
-			<spot x="183.58" y="240.95" z="103.139824" h="17" walker_id="DB65B4C89740E9FD0834A2B52ED540A7A9213DE8"/>
+			<spot x="183.58" y="240.95" z="103.139824" h="17" route="P_MobPath_RightCiel_LizardAs_35_Ae"/>
 			<spot x="203.109" y="316.099" z="103.138" h="18"/>
 			<spot x="213.207" y="167.739" z="101.841" h="22"/>
 			<spot x="214.432" y="166.514" z="101.841" h="57"/>
-			<spot x="242.345" y="230.151" z="102.333" h="41" walker_id="6DC4E15DB5187626970F42E96BE7C8AE82428411"/>
+			<spot x="242.345" y="230.151" z="102.333" h="41" route="P_MobPath_RightCiel_LizardAs_35_Ae_3"/>
 			<spot x="263.16" y="277.219" z="101.842" h="97"/>
 			<spot x="265.557" y="277.212" z="101.841" h="22"/>
-			<spot x="277.07" y="278.39" z="101.840935" h="8" walker_id="16ADC55162AE3A472246ED2F593BAC452C7D4D80"/>
-			<spot x="287.44" y="198.52" z="102.33297" h="66" walker_id="1A222B5C88A49C625738EFD0B626A8A6DB3E0CFE"/>
+			<spot x="277.07" y="278.39" z="101.840935" h="8" route="P_MobPath_RightCiel_LizardAs_35_Ae_4"/>
+			<spot x="287.44" y="198.52" z="102.33297" h="66" route="P_MobPath_RightCiel_LizardAs_35_Ae_2"/>
 			<spot x="336.729" y="217.208" z="101.841" h="74"/>
-			<spot x="340.49" y="262.51" z="103.13907" h="17" walker_id="B5D7979F9DAC82782C397BF530D80B7FA829EC41"/>
+			<spot x="340.49" y="262.51" z="103.13907" h="17" route="P_MobPath_RightCiel_LizardAs_35_Ae_5"/>
 		</spawn>
 		<!-- IDAB1_SensoryArea_Timer_D -->
 		<spawn npc_id="206090">

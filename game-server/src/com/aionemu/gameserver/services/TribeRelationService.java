@@ -196,4 +196,9 @@ public class TribeRelationService {
 	public static boolean canHelpCreature(Creature creature, Creature creatureAskingForSupport) {
 		return DataManager.TRIBE_RELATIONS_DATA.canSupport(creature.getTribe(), creatureAskingForSupport.getTribe());
 	}
+
+	public static boolean isFriendlyOrSupportTo(Creature creature, Creature target) {
+		return DataManager.TRIBE_RELATIONS_DATA.isFriendlyTo(creature.getTribe(), target.getTribe())
+			|| DataManager.TRIBE_RELATIONS_DATA.canSupport(creature.getTribe(), target.getTribe());
+	}
 }

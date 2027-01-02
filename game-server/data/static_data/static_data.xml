@@ -142,7 +142,6 @@
 	<import file="town_spawns" singleRootTag="true" />
 	<import file="tribe/tribe_relations.xml" />
 	<import file="vortex/dimensional_vortex.xml" />
-	<import file="walker_versions.xml" />
 	<import file="weather_table.xml" />
 	<import file="windstreams/windstreams.xml" />
 	<import file="world_maps.xml" />

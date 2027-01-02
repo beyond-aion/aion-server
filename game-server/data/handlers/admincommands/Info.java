@@ -137,8 +137,7 @@ public class Info extends AdminCommand {
 					sendInfo(admin, "\tRouteId: " + npc.getSpawn().getWalkerId());
 					if (npc.getWalkerGroup() != null) {
 						ClusteredNpc snpc = npc.getWalkerGroup().getClusterData(npc);
-						sendInfo(admin, "\tWalkerGroupType: " + npc.getWalkerGroup().getWalkType() + ", XDelta: " + snpc.getXDelta() + ", YDelta: "
-							+ snpc.getYDelta() + ", Index: " + snpc.getWalkerIndex());
+						sendInfo(admin, "\tXDelta: " + snpc.getXDelta() + ", YDelta: " + snpc.getYDelta() + ", Index: " + snpc.getWalkerIndex());
 					}
 				} else if (npc.isRandomWalker()) {
 					sendInfo(admin, "\tRandomWalkRange: " + npc.getSpawn().getRandomWalkRange() + "m");

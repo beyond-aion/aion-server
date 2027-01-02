@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import com.aionemu.commons.utils.Rnd;
 import com.aionemu.gameserver.configs.administration.AdminConfig;
 import com.aionemu.gameserver.controllers.PlayerController;
+import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Gender;
 import com.aionemu.gameserver.model.TaskId;
@@ -20,12 +21,17 @@ import com.aionemu.gameserver.model.team.common.legacy.GroupEvent;
 import com.aionemu.gameserver.model.team.common.legacy.PlayerAllianceEvent;
 import com.aionemu.gameserver.model.team.group.PlayerGroupService;
 import com.aionemu.gameserver.model.templates.item.ItemUseLimits;
+import com.aionemu.gameserver.model.templates.item.actions.ItemActions;
+import com.aionemu.gameserver.model.templates.item.actions.SkillUseAction;
 import com.aionemu.gameserver.network.aion.serverpackets.*;
 import com.aionemu.gameserver.services.VortexService;
 import com.aionemu.gameserver.services.panesterra.PanesterraService;
 import com.aionemu.gameserver.services.teleport.TeleportService;
 import com.aionemu.gameserver.services.vortex.DimensionalVortex;
+import com.aionemu.gameserver.skillengine.effect.EffectTemplate;
+import com.aionemu.gameserver.skillengine.effect.ResurrectEffect;
 import com.aionemu.gameserver.skillengine.model.Effect;
+import com.aionemu.gameserver.skillengine.model.SkillTemplate;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.utils.audit.AuditLogger;
@@ -107,14 +113,10 @@ public class PlayerReviveService {
 	}
 
 	public static void bindRevive(Player player) {
-		bindRevive(player, 0);
-	}
-
-	public static void bindRevive(Player player, int skillId) {
 		if (player.isInCustomState(CustomPlayerState.EVENT_MODE))
-			revive(player, 100, 100, false, skillId);
+			revive(player, 100, 100, false, 0);
 		else
-			revive(player, 25, 25, true, skillId);
+			revive(player, 25, 25, true, 0);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		player.getGameStats().updateStatsAndSpeedVisually();
 		if (player.isInPrison()) {
@@ -141,17 +143,13 @@ public class PlayerReviveService {
 	}
 
 	public static void kiskOrBindRevive(Player player) {
-		kiskOrBindRevive(player, 0);
-	}
-
-	public static void kiskOrBindRevive(Player player, int skillId) {
 		Kisk kisk = getAllowedKiskForRevive(player);
 		if (kisk == null) {
-			bindRevive(player, skillId);
+			bindRevive(player);
 			return;
 		}
 		kisk.resurrectionUsed();
-		revive(player, 30, 30, false, skillId);
+		revive(player, 30, 30, false, 0);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		player.getGameStats().updateStatsAndSpeedVisually();
 		player.unsetResPosState();
@@ -168,12 +166,8 @@ public class PlayerReviveService {
 	}
 
 	public static void instanceRevive(Player player) {
-		instanceRevive(player, 0);
-	}
-
-	public static void instanceRevive(Player player, int skillId) {
 		if (player.isInCustomState(CustomPlayerState.EVENT_MODE)) {
-			revive(player, 100, 100, false, skillId);
+			revive(player, 100, 100, false, 0);
 			PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 			player.getGameStats().updateStatsAndSpeedVisually();
 			TeleportService.teleportToEvent(player);
@@ -184,10 +178,10 @@ public class PlayerReviveService {
 		WorldMap map = World.getInstance().getWorldMap(player.getWorldId());
 		WorldPosition startPos = player.getPosition().getWorldMapInstance().getStartPos();
 		if (map == null || !map.isInstanceType() || startPos == null) {
-			bindRevive(player, skillId);
+			bindRevive(player);
 			return;
 		}
-		revive(player, 25, 25, true, skillId);
+		revive(player, 25, 25, true, 0);
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		player.getGameStats().updateStatsAndSpeedVisually();
 		PacketSendUtility.sendPacket(player, new SM_PLAYER_INFO(player));
@@ -245,7 +239,7 @@ public class PlayerReviveService {
 			return;
 		}
 		// Tombstone Self-Rez retail verified 15%
-		revive(player, 15, 15, true, player.getResurrectionSkill());
+		revive(player, 15, 15, true, getSoulSicknessSkillId(item));
 		PacketSendUtility.sendPacket(player, SM_SYSTEM_MESSAGE.STR_REBIRTH_MASSAGE_ME());
 		// if player was flying before res, start flying
 		if (player.getIsFlyingBeforeDeath()) {
@@ -259,6 +253,21 @@ public class PlayerReviveService {
 		player.unsetResPosState();
 		player.setIsFlyingBeforeDeath(false);
 
+	}
+
+	private static int getSoulSicknessSkillId(Item resurrectionStone) {
+		ItemActions actions = resurrectionStone.getItemTemplate().getActions();
+		SkillUseAction skillUseAction = actions == null ? null : actions.getSkillUseAction();
+		if (skillUseAction == null)
+			return 0;
+		SkillTemplate skillTemplate = DataManager.SKILL_DATA.getSkillTemplate(skillUseAction.getSkillId());
+		if (skillTemplate == null || skillTemplate.getEffects() == null)
+			return 0;
+		for (EffectTemplate effect : skillTemplate.getEffects().getEffects()) {
+			if (effect instanceof ResurrectEffect resurrectEffect)
+				return resurrectEffect.getSkillId();
+		}
+		return 0;
 	}
 
 	/**
@@ -325,15 +334,16 @@ public class PlayerReviveService {
 	 */
 	public static void scheduleForcedDeathRevive(Player player) {
 		if (player.isDead())
-			scheduleRevive(player, Rnd.get(1, 1000), () -> reviveAtBase(player, 0, true), false);
+			scheduleRevive(player, Rnd.get(1, 1000), () -> reviveAtBase(player, true), false);
 	}
 
 	/**
 	 * Schedules the revive of a player who died under a resurrect base effect, like the one of Chain of Suffering: on the fifth tick of a per second
-	 * timer, without the resurrection options, at the instance's resurrection point or else at the bind point.
+	 * timer, without the resurrection options, at the instance's resurrection point, else at an active kisk or else at the bind point. The
+	 * skill set for the effect isn't used: the bind and instance points apply the usual soul sickness, a kisk none.
 	 */
-	public static void scheduleResurrectBaseRevive(Player player, int skillId) {
-		scheduleRevive(player, Rnd.get(4001, 5000), () -> reviveAtBase(player, skillId, false), true);
+	public static void scheduleResurrectBaseRevive(Player player) {
+		scheduleRevive(player, Rnd.get(4001, 5000), () -> reviveAtBase(player, true), true);
 	}
 
 	/**
@@ -344,7 +354,7 @@ public class PlayerReviveService {
 		PlayerController controller = player.getController();
 		controller.addTask(TaskId.RESURRECTION_TIMEOUT, ThreadPoolManager.getInstance().schedule(() -> {
 			if (player.isDead() && !controller.hasScheduledTask(TaskId.TELEPORT))
-				reviveAtBase(player, 0, false);
+				reviveAtBase(player, false);
 		}, RESURRECTION_TIMEOUT_MILLIS));
 	}
 
@@ -370,12 +380,12 @@ public class PlayerReviveService {
 	 * Revives the player at the place the death window would offer first: the instance's resurrection point, else an active kisk if allowed, else the
 	 * bind point. See {@link #isLimitedToBindRevive} for an exception.
 	 */
-	private static void reviveAtBase(Player player, int skillId, boolean allowKisk) {
+	private static void reviveAtBase(Player player, boolean allowKisk) {
 		if (player.getWorldMapInstance().getInstanceHandler().allowInstanceRevive())
-			instanceRevive(player, skillId);
+			instanceRevive(player);
 		else if (allowKisk && !isLimitedToBindRevive(player))
-			kiskOrBindRevive(player, skillId);
+			kiskOrBindRevive(player);
 		else
-			bindRevive(player, skillId);
+			bindRevive(player);
 	}
 }

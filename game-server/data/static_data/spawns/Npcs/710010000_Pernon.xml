@@ -7,7 +7,7 @@
 		</spawn>
 		<!-- Aarel -->
 		<spawn npc_id="830464" respawn_time="295">
-			<spot x="2721.63" y="2157.98" z="342.27313" h="7" walker_id="BC24ADBA7EEFB0F86CF7CB76CEFA99765CEA4396"/>
+			<spot x="2721.63" y="2157.98" z="342.27313" h="7" route="NPC_Aarel_NP"/>
 		</spawn>
 		<!-- Adem -->
 		<spawn npc_id="830760" respawn_time="295">
@@ -25,7 +25,7 @@
 			<spot x="722.44806" y="2095.3364" z="164.4165" random_walk="8"/>
 			<spot x="1613.0619" y="311.92545" z="79.44548" random_walk="8"/>
 			<spot x="2196.8706" y="2036.8414" z="238.625" random_walk="8"/>
-			<spot x="2441.24" y="435.53" z="97.22187" h="63" walker_id="59885CA7116EA964C1BBC30D0B7F6E1412AAF5BA" walker_index="1"/>
+			<spot x="2441.24" y="435.53" z="97.22187" h="63" route="MOB_Housing_df_brax_party_np13" walker_index="1"/>
 			<spot x="2728.8018" y="281.5719" z="76.5" random_walk="8"/>
 		</spawn>
 		<!-- Agiella -->
@@ -47,7 +47,7 @@
 			<spot x="655.3265" y="412.0773" z="196.0" random_walk="8"/>
 			<spot x="658.70325" y="410.45148" z="196.0" random_walk="8"/>
 			<spot x="662.7053" y="415.20395" z="196.0" random_walk="8"/>
-			<spot x="1381.42" y="2548.85" z="222.875" h="0" walker_id="33345923EFF87080FB0DD7E0B7640BEDD6A38ECC"/>
+			<spot x="1381.42" y="2548.85" z="222.875" h="0" route="MOB_Housing_df_hiiv_np28"/>
 			<spot x="764.42017" y="1931.8516" z="157.98932" random_walk="8"/>
 			<spot x="772.9968" y="1938.5138" z="158.18617" random_walk="8"/>
 			<spot x="783.69836" y="1971.2662" z="157.875" random_walk="8"/>
@@ -70,17 +70,17 @@
 			<spot x="1301.9558" y="2750.8162" z="223.25"/>
 			<spot x="1308.938" y="2669.324" z="223.2578"/>
 			<spot x="1309.3856" y="2655.6938" z="223.0"/>
-			<spot x="1314.06" y="2759.74" z="223.25" walker_id="0BB4BECAC7A49A0094327BD8CE3C1D0C90F180CD"/>
+			<spot x="1314.06" y="2759.74" z="223.25" route="MOB_Housing_df_hiiv_np32"/>
 			<spot x="1315.1456" y="2650.0159" z="223.0"/>
 			<spot x="1316.412" y="2755.6511" z="223.25"/>
 			<spot x="1318.2133" y="2676.8772" z="223.0"/>
-			<spot x="1327.49" y="2663.08" z="223.0" h="119" walker_id="EFCE628F17076EE105C85A114CCB3C83A50B43BC"/>
+			<spot x="1327.49" y="2663.08" z="223.0" h="119" route="MOB_Housing_df_hiiv_np30"/>
 			<spot x="1332.7594" y="1520.839" z="69.125" random_walk="8"/>
 			<spot x="1337.3148" y="1532.4752" z="69.125" random_walk="8"/>
 			<spot x="1338.6653" y="1512.2134" z="69.125" random_walk="8"/>
 			<spot x="1343.1122" y="1537.8937" z="69.125" random_walk="8"/>
 			<spot x="1352.1409" y="1322.7957" z="69.125" random_walk="8"/>
-			<spot x="1359.94" y="1302.1" z="69.125" h="104" walker_id="417DD495EE9E5719580E8DAFCAA9882FE7AC7517"/>
+			<spot x="1359.94" y="1302.1" z="69.125" h="104" route="MOB_Housing_df_hiiv_np33"/>
 			<spot x="1364.1567" y="1308.5947" z="69.125" random_walk="8"/>
 			<spot x="1364.3313" y="1317.7573" z="69.125" random_walk="8"/>
 			<spot x="1367.356" y="2571.4824" z="222.875"/>
@@ -90,46 +90,46 @@
 			<spot x="1379.0602" y="2571.4329" z="222.875"/>
 			<spot x="1379.74" y="2561.1902" z="222.875"/>
 			<spot x="1391.6477" y="2628.8313" z="223.0"/>
-			<spot x="1393.06" y="2633.12" z="223.0" h="111" walker_id="2687D273EB2FC283D29842A6F17A1A8362243562"/>
+			<spot x="1393.06" y="2633.12" z="223.0" h="111" route="MOB_Housing_df_hiiv_np25"/>
 			<spot x="1394.9305" y="2639.6868" z="223.0"/>
-			<spot x="1432.19" y="2663.99" z="222.875" h="65" walker_id="A25B1C6ADD491C83AA74FF0086AF212E70B13299"/>
+			<spot x="1432.19" y="2663.99" z="222.875" h="65" route="MOB_Housing_df_hiiv_np26"/>
 			<spot x="1439.3022" y="2479.8086" z="222.875"/>
 			<spot x="1439.8779" y="2661.9883" z="222.875"/>
 			<spot x="1441.7957" y="2494.5105" z="222.875"/>
-			<spot x="1445.06" y="2503.79" z="222.75" walker_id="5A3228D1C20931F5F5B4347EA9E50641D86D78E6"/>
+			<spot x="1445.06" y="2503.79" z="222.75" route="MOB_Housing_df_hiiv_np11"/>
 			<spot x="1447.1099" y="2665.4563" z="222.875"/>
 			<spot x="1447.248" y="2656.79" z="222.875"/>
-			<spot x="1451.38" y="2484.46" z="222.84625" h="10" walker_id="D8D087E859341CBCC8AF41114046043ED413E288"/>
+			<spot x="1451.38" y="2484.46" z="222.84625" h="10" route="MOB_Housing_df_hiiv_np12"/>
 			<spot x="1453.3414" y="2496.1025" z="222.75"/>
 			<spot x="1454.2921" y="2661.188" z="222.875"/>
 			<spot x="1489.758" y="2627.4949" z="222.625"/>
 			<spot x="1494.6212" y="2633.1514" z="222.5862"/>
 			<spot x="1498.3143" y="2620.9106" z="222.375"/>
-			<spot x="1500.17" y="2608.78" z="222.57695" h="83" walker_id="E0594D8157496A0F03528E711C61C8F71AF5BCF1"/>
+			<spot x="1500.17" y="2608.78" z="222.57695" h="83" route="MOB_Housing_df_hiiv_np24"/>
 			<spot x="1508.9744" y="2628.4453" z="222.375"/>
 			<spot x="1511.7277" y="2531.8557" z="222.875"/>
 			<spot x="1521.8947" y="2513.7686" z="222.875"/>
 			<spot x="1522.5082" y="2526.341" z="222.875"/>
 			<spot x="1524.7595" y="2540.3796" z="222.875" random_walk="8"/>
-			<spot x="1533.86" y="2539.46" z="222.875" h="3" walker_id="6A3E86EE8D184C39F898B88DA6F57D060D107646"/>
+			<spot x="1533.86" y="2539.46" z="222.875" h="3" route="MOB_Housing_df_hiiv_np14"/>
 			<spot x="1557.3534" y="1163.6644" z="69" random_walk="8"/>
 			<spot x="1557.7642" y="1149.6049" z="69" random_walk="8"/>
 			<spot x="1569.5438" y="1158.6261" z="69" random_walk="8"/>
-			<spot x="1576.14" y="1143.2" z="69.0" h="105" walker_id="8C9A53C8670A23E6D8B34866034869D3EC8082AA"/>
+			<spot x="1576.14" y="1143.2" z="69.0" h="105" route="MOB_Housing_df_hiiv_np35"/>
 			<spot x="1580.9604" y="1149.0808" z="69" random_walk="8"/>
-			<spot x="1593.37" y="1108.04" z="69.0" walker_id="5ACC458DAA6D03B51249C25CB7B33F057F79FC46"/>
+			<spot x="1593.37" y="1108.04" z="69.0" route="MOB_Housing_df_hiiv_np36"/>
 			<spot x="1598.3628" y="1104.6743" z="69" random_walk="8"/>
 			<spot x="1602.1099" y="1116.5919" z="69" random_walk="8"/>
-			<spot x="1645.17" y="2593.96" z="223.37894" walker_id="993673349FE8324B124D8597A9592BD7BAC1187F"/>
-			<spot x="1646.12" y="2565.7" z="223.25" h="94" walker_id="462ABC8EC9AD13B240881C371046591A9C37CAD6"/>
-			<spot x="1663.3" y="2581.5" z="223.375" walker_id="272E3C32D1C74E73ABA378E693CB20885D55AC44"/>
+			<spot x="1645.17" y="2593.96" z="223.37894" route="MOB_Housing_df_hiiv_np21"/>
+			<spot x="1646.12" y="2565.7" z="223.25" h="94" route="MOB_Housing_df_hiiv_np20"/>
+			<spot x="1663.3" y="2581.5" z="223.375" route="MOB_Housing_df_hiiv_np19"/>
 			<spot x="1670.7689" y="2579.833" z="223.25" random_walk="8"/>
 			<spot x="1686.0598" y="660.27" z="69.0"/>
 			<spot x="1687.6581" y="674.572" z="69.0"/>
 			<spot x="1691.7554" y="684.66376" z="69.0"/>
 			<spot x="1702.7839" y="684.9146" z="69.0"/>
 			<spot x="1744.1223" y="624.6722" z="68.875"/>
-			<spot x="1745.06" y="1115.55" z="69.25" walker_id="AA9306A702CD36E4B65EF6287C4B8CA720E10344"/>
+			<spot x="1745.06" y="1115.55" z="69.25" route="MOB_Housing_df_hiiv_np37"/>
 			<spot x="1747.8542" y="615.70044" z="68.75"/>
 			<spot x="1748.9957" y="1124.4082" z="69"/>
 			<spot x="1754.438" y="624.48425" z="68.860275"/>
@@ -140,7 +140,7 @@
 			<spot x="1781.7433" y="1087.0267" z="69.0"/>
 			<spot x="1784.5685" y="861.4597" z="69.0"/>
 			<spot x="1785.0564" y="774.3402" z="69.1589"/>
-			<spot x="1785.06" y="1078.1" z="69.0" walker_id="40F774442921B62E1BFD2CAEFB633E8C19ECAA6A"/>
+			<spot x="1785.06" y="1078.1" z="69.0" route="MOB_Housing_df_hiiv_np38"/>
 			<spot x="1786.6069" y="1105.9713" z="69.0"/>
 			<spot x="1788.6311" y="792.9675" z="69.125"/>
 			<spot x="1788.6655" y="783.9073" z="69.125"/>
@@ -180,9 +180,9 @@
 			<spot x="1994.4973" y="2065.08" z="220.375"/>
 			<spot x="2013.0481" y="2120.4294" z="220.375" random_walk="8"/>
 			<spot x="2013.8816" y="2137.6094" z="220.34784" random_walk="8"/>
-			<spot x="2014.26" y="2079.08" z="220.375" walker_id="ACDF6189BEC38B12C2B2C0DFCA8884B388AE9F6F"/>
+			<spot x="2014.26" y="2079.08" z="220.375" route="MOB_Housing_df_hiiv_np"/>
 			<spot x="2021.9712" y="2128.356" z="220.375" random_walk="8"/>
-			<spot x="2039.29" y="2143.62" z="220.375" h="10" walker_id="45B53CDAC5D049B5349769C53B44E5F90978BA80"/>
+			<spot x="2039.29" y="2143.62" z="220.375" h="10" route="MOB_Housing_df_hiiv_np1"/>
 			<spot x="2085.971" y="1227.9269" z="69.125"/>
 			<spot x="2087.4429" y="1216.4122" z="69.125"/>
 			<spot x="2092.5068" y="1222.8688" z="69.125"/>
@@ -191,7 +191,7 @@
 			<spot x="2105.907" y="2186.1948" z="219.3692"/>
 			<spot x="2112.8767" y="1278.5698" z="69"/>
 			<spot x="2115.2917" y="2167.0947" z="219.75"/>
-			<spot x="2116.66" y="2185.34" z="219.625" h="111" walker_id="1E4739A9B92D07BC3D2054A9D455C669BBE7E60E"/>
+			<spot x="2116.66" y="2185.34" z="219.625" h="111" route="MOB_Housing_df_hiiv_np3"/>
 			<spot x="2138.4417" y="1174.8286" z="69.125" random_walk="8"/>
 			<spot x="2148.6655" y="1166.3013" z="69.125" random_walk="8"/>
 			<spot x="2175.9531" y="1107.0753" z="69.125" random_walk="8"/>
@@ -214,9 +214,9 @@
 			<spot x="2286.1611" y="1046.7816" z="69.125" random_walk="8"/>
 			<spot x="2304.573" y="437.19104" z="69.125"/>
 			<spot x="2310.8103" y="445.77118" z="69.125"/>
-			<spot x="2311.88" y="421.52" z="69.125" h="87" walker_id="3434DBBAE1785971CFCC37B147E8492372B7CE50"/>
+			<spot x="2311.88" y="421.52" z="69.125" h="87" route="MOB_Housing_df_hiiv_np53"/>
 			<spot x="2312.5127" y="532.2311" z="69.0"/>
-			<spot x="2314.43" y="515.65" z="69.02187" h="1" walker_id="3F3E30C49D006DC8DCCB182413009DE345A58952"/>
+			<spot x="2314.43" y="515.65" z="69.02187" h="1" route="MOB_Housing_df_hiiv_np51"/>
 			<spot x="2315.837" y="437.0524" z="69.125"/>
 			<spot x="2320.0833" y="426.69012" z="69.125"/>
 			<spot x="2320.2627" y="523.6564" z="68.7551"/>
@@ -230,13 +230,13 @@
 			<spot x="2341.6199" y="1027.4263" z="69.125" random_walk="8"/>
 			<spot x="2346.4597" y="394.74924" z="69.1116"/>
 			<spot x="2347.6086" y="1016.387" z="69.125" random_walk="8"/>
-			<spot x="2352.35" y="377.55" z="69.625" h="73" walker_id="8D6FD22892F6EEBCA5E240B415557BA8DFB65BC7"/>
+			<spot x="2352.35" y="377.55" z="69.625" h="73" route="MOB_Housing_df_hiiv_np54"/>
 			<spot x="2353.7915" y="350.60443" z="69.125"/>
 			<spot x="2354.9988" y="610.7698" z="69.2212" random_walk="8"/>
 			<spot x="2355.4294" y="390.17062" z="69.1116"/>
 			<spot x="2355.623" y="341.58997" z="69.25"/>
 			<spot x="2357.9456" y="379.52628" z="69.5"/>
-			<spot x="2361.9" y="326.77" z="69.5" walker_id="5BC2F17B9D80D882E17648BC798F834B0E3139C9"/>
+			<spot x="2361.9" y="326.77" z="69.5" route="MOB_Housing_df_hiiv_np55"/>
 			<spot x="2364.9236" y="338.4797" z="69.47"/>
 			<spot x="2366.7512" y="344.74567" z="69.25"/>
 			<spot x="2367.121" y="386.2642" z="69.125"/>
@@ -246,7 +246,7 @@
 			<spot x="2413.822" y="865.85443" z="69.125" random_walk="8"/>
 			<spot x="2414.4255" y="568.3294" z="69.15019"/>
 			<spot x="2415.025" y="857.3234" z="69.125" random_walk="8"/>
-			<spot x="2416.12" y="550.73" z="69.125" h="82" walker_id="61975D367DC3C2462F1A6FC00F46617C06F774C1"/>
+			<spot x="2416.12" y="550.73" z="69.125" h="82" route="MOB_Housing_df_hiiv_np52"/>
 			<spot x="2418.3337" y="850.82904" z="69.125" random_walk="8"/>
 			<spot x="2421.738" y="866.15015" z="68.875" random_walk="8"/>
 			<spot x="2421.9604" y="572.38214" z="69.125"/>
@@ -266,18 +266,18 @@
 			<spot x="2548.1584" y="775.0877" z="69.391205" random_walk="8"/>
 			<spot x="2549.8472" y="2467.2239" z="295.125" random_walk="8"/>
 			<spot x="2554.3252" y="2489.508" z="295.125" random_walk="8"/>
-			<spot x="2558.78" y="2477.92" z="295.125" h="12" walker_id="BD8B48BE3BBD462DDDF2BD0EACB953A9AD56AF09"/>
+			<spot x="2558.78" y="2477.92" z="295.125" h="12" route="MOB_Housing_df_hiiv_np5"/>
 			<spot x="2559.5066" y="2449.7349" z="295.125" random_walk="8"/>
 			<spot x="2690.0847" y="2297.7986" z="326.75" random_walk="8"/>
 			<spot x="2696.0293" y="2300.075" z="326.75" random_walk="8"/>
 			<spot x="2722.2358" y="2284.2866" z="326.2353" random_walk="8"/>
-			<spot x="2732.84" y="2282.26" z="326.3025" walker_id="733C97199A4FC1F18AC54C5F8AD1D1D52BCAC2E7"/>
+			<spot x="2732.84" y="2282.26" z="326.3025" route="MOB_Housing_df_hiiv_np6"/>
 			<spot x="2746.1052" y="2065.4216" z="336.78876"/>
 			<spot x="2760.4565" y="2103.4822" z="337.5"/>
 			<spot x="2768.0708" y="2011.7598" z="337.125" random_walk="8"/>
 			<spot x="2769.2993" y="2112.4739" z="337.5"/>
-			<spot x="2772.08" y="2019.06" z="337.125" h="107" walker_id="C61C72EBF41B95A86850DC74BBA3A213E9C8FF68"/>
-			<spot x="2783.78" y="2019.47" z="337.47064" walker_id="F1CDA022863F4B38861678A60B295D3209648135"/>
+			<spot x="2772.08" y="2019.06" z="337.125" h="107" route="MOB_Housing_df_hiiv_np7"/>
+			<spot x="2783.78" y="2019.47" z="337.47064" route="MOB_Housing_df_hiiv_np8"/>
 			<spot x="2797.1821" y="2011.0992" z="336.73962" random_walk="8"/>
 			<spot x="2821.8125" y="1977.5725" z="337.125" random_walk="8"/>
 			<spot x="2872.0166" y="1960.5181" z="337.125"/>
@@ -309,7 +309,7 @@
 		</spawn>
 		<!-- Alen -->
 		<spawn npc_id="830510" respawn_time="295">
-			<spot x="384.47" y="2682.31" z="210.25" h="56" walker_id="294D87753601A4751F7280EBD4E00D3A35A6E317"/>
+			<spot x="384.47" y="2682.31" z="210.25" h="56" route="NPC_Aipian_NP"/>
 		</spawn>
 		<!-- Alendrel -->
 		<spawn npc_id="830497" respawn_time="295">
@@ -341,7 +341,7 @@
 		</spawn>
 		<!-- Aniel -->
 		<spawn npc_id="830444" respawn_time="295">
-			<spot x="1057.15" y="1544.5985" z="97.875" h="117" walker_id="37CFA1CD40F58FC54559FDEA85D2FAD129F64DBA"/>
+			<spot x="1057.15" y="1544.5985" z="97.875" h="117" route="NPC_Aniel_NP"/>
 		</spawn>
 		<!-- Ankiah -->
 		<spawn npc_id="830367" respawn_time="295">
@@ -369,7 +369,7 @@
 		</spawn>
 		<!-- Aricina -->
 		<spawn npc_id="830404" respawn_time="295">
-			<spot x="349.26" y="983.67" z="165.0" h="7" walker_id="EBD9F98220A5647E99F6C969EC5B52496943A4AD"/>
+			<spot x="349.26" y="983.67" z="165.0" h="7" route="NPC_Aricina_NP"/>
 		</spawn>
 		<!-- Aridella -->
 		<spawn npc_id="830656" respawn_time="295">
@@ -393,7 +393,7 @@
 		</spawn>
 		<!-- Arniera -->
 		<spawn npc_id="830450" respawn_time="295">
-			<spot x="1632.68" y="516.88" z="80.8775" h="7" walker_id="DFBBA3306B302D0F45E2EBA46DDB81FB62E63DB4"/>
+			<spot x="1632.68" y="516.88" z="80.8775" h="7" route="NPC_Arniera_NP"/>
 		</spawn>
 		<!-- Aruza -->
 		<spawn npc_id="830392" respawn_time="295">
@@ -473,7 +473,7 @@
 		</spawn>
 		<!-- Azarinen -->
 		<spawn npc_id="830376" respawn_time="295">
-			<spot x="1047.27" y="1415.92" z="98.375" h="86" walker_id="5B19F8FDA4250D77C7EB42AE4C47021B07DA4BF8"/>
+			<spot x="1047.27" y="1415.92" z="98.375" h="86" route="NPC_Azarinen&amp;Horoison_NP"/>
 		</spawn>
 		<!-- Azerunerk -->
 		<spawn npc_id="830554" respawn_time="295">
@@ -513,7 +513,7 @@
 		</spawn>
 		<!-- Azniel -->
 		<spawn npc_id="830454" respawn_time="295">
-			<spot x="702.71" y="2121.03" z="164.5" h="7" walker_id="3989AAEE3A3261B5CD7F340794E1DCFAFB210F84"/>
+			<spot x="702.71" y="2121.03" z="164.5" h="7" route="NPC_Azniel_NP"/>
 		</spawn>
 		<!-- Azure Inlet Village Gardener -->
 		<spawn npc_id="831287" respawn_time="295">
@@ -521,21 +521,21 @@
 		</spawn>
 		<!-- Baby Brax -->
 		<spawn npc_id="219163" respawn_time="295">
-			<spot x="2441.24" y="435.53" z="97.22187" h="63" walker_id="59885CA7116EA964C1BBC30D0B7F6E1412AAF5BA"/>
-			<spot x="2441.24" y="435.53" z="97.22187" h="63" walker_id="59885CA7116EA964C1BBC30D0B7F6E1412AAF5BA"/>
+			<spot x="2441.24" y="435.53" z="97.22187" h="63" route="MOB_Housing_df_brax_party_np13"/>
+			<spot x="2441.24" y="435.53" z="97.22187" h="63" route="MOB_Housing_df_brax_party_np13"/>
 		</spawn>
 		<!-- Baby Brax -->
 		<spawn npc_id="219164" respawn_time="295">
-			<spot x="2441.24" y="435.53" z="97.22187" h="63" walker_id="59885CA7116EA964C1BBC30D0B7F6E1412AAF5BA"/>
-			<spot x="2441.24" y="435.53" z="97.22187" h="63" walker_id="59885CA7116EA964C1BBC30D0B7F6E1412AAF5BA"/>
+			<spot x="2441.24" y="435.53" z="97.22187" h="63" route="MOB_Housing_df_brax_party_np13"/>
+			<spot x="2441.24" y="435.53" z="97.22187" h="63" route="MOB_Housing_df_brax_party_np13"/>
 		</spawn>
 		<!-- Barbeta -->
 		<spawn npc_id="830974" respawn_time="295">
-			<spot x="1520.26" y="1100.72" z="76.0" h="105" walker_id="208E5CA9CA01E243E6E3DDA94532DD673AC0C587"/>
+			<spot x="1520.26" y="1100.72" z="76.0" h="105" route="NPC_begonia_NP"/>
 		</spawn>
 		<!-- Barlarun -->
 		<spawn npc_id="830914" respawn_time="295">
-			<spot x="1008.88" y="410.44" z="79.93" h="96" walker_id="98990B2DB1A7085CA11CDD784588CDEB58D3C7DA" walker_index="1"/>
+			<spot x="1008.88" y="410.44" z="79.93" h="96" route="NPC_barlarun&amp;dioti_NP" walker_index="1"/>
 		</spawn>
 		<!-- Baroniel -->
 		<spawn npc_id="830815" respawn_time="295">
@@ -547,23 +547,23 @@
 		</spawn>
 		<!-- Bedinel -->
 		<spawn npc_id="830984" respawn_time="295">
-			<spot x="2231.78" y="145.47" z="72.68938" h="71" walker_id="B565324F66B581F1B03E19CE0DD060D7BC0149C8" walker_index="3"/>
+			<spot x="2231.78" y="145.47" z="72.68938" h="71" route="NPC_beiman&amp;bedinel&amp;helrioran&amp;erga_NP" walker_index="3"/>
 		</spawn>
 		<!-- Beganel -->
 		<spawn npc_id="830960" respawn_time="295">
-			<spot x="2637.49" y="432.06" z="75.75" h="107" walker_id="8B1A15C089AE2B707B800092B47360F4F3A649A9"/>
+			<spot x="2637.49" y="432.06" z="75.75" h="107" route="NPC_telridan&amp;beganel&amp;osiroc&amp;teraina_NP"/>
 		</spawn>
 		<!-- Beiman -->
 		<spawn npc_id="830944" respawn_time="295">
-			<spot x="2231.78" y="145.47" z="72.68938" h="71" walker_id="B565324F66B581F1B03E19CE0DD060D7BC0149C8"/>
+			<spot x="2231.78" y="145.47" z="72.68938" h="71" route="NPC_beiman&amp;bedinel&amp;helrioran&amp;erga_NP"/>
 		</spawn>
 		<!-- Belga -->
 		<spawn npc_id="830967" respawn_time="295">
-			<spot x="1732.27" y="1442.71" z="118.03538" h="101" walker_id="168579B45D398F888C8718CB18FE0E477F34A7C5"/>
+			<spot x="1732.27" y="1442.71" z="118.03538" h="101" route="NPC_nelriman&amp;belga_NP"/>
 		</spawn>
 		<!-- Bellona -->
 		<spawn npc_id="830983" respawn_time="295">
-			<spot x="665.52" y="1977.45" z="168.90938" h="7" walker_id="EEFB2535AED41A65ED187A8C8E5D1577A109BE60"/>
+			<spot x="665.52" y="1977.45" z="168.90938" h="7" route="NPC_belrona_NP"/>
 		</spawn>
 		<!-- Bendis -->
 		<spawn npc_id="830737" respawn_time="295">
@@ -575,11 +575,11 @@
 		</spawn>
 		<!-- Berinif -->
 		<spawn npc_id="830947" respawn_time="295">
-			<spot x="2330.83" y="1516.42" z="85.125" h="101" walker_id="24D3AD01CDEC1A03030CA5955895668436EFD3D2"/>
+			<spot x="2330.83" y="1516.42" z="85.125" h="101" route="NPC_dajeif&amp;helrisia&amp;berinif&amp;nedira_NP"/>
 		</spawn>
 		<!-- Bernart -->
 		<spawn npc_id="830915" respawn_time="295">
-			<spot x="509.02" y="276.7" z="200.93875" h="80" walker_id="0B223D23216F70FAF76AAD692B2A18505E9F30DA" walker_index="1"/>
+			<spot x="509.02" y="276.7" z="200.93875" h="80" route="NPC_beosigel&amp;peinel_NP" walker_index="1"/>
 		</spawn>
 		<!-- Besiel -->
 		<spawn npc_id="830746" respawn_time="295">
@@ -591,7 +591,7 @@
 		</spawn>
 		<!-- Bodin -->
 		<spawn npc_id="830990" respawn_time="295">
-			<spot x="1180.17" y="320.36" z="70.343506" h="10" walker_id="1F01CCE8C054D4F8D2AB2421EF99C6CDB649F290"/>
+			<spot x="1180.17" y="320.36" z="70.343506" h="10" route="NPC_beidinel&amp;karoiman_NP"/>
 		</spawn>
 		<!-- Bortea -->
 		<spawn npc_id="830110" respawn_time="295">
@@ -643,7 +643,7 @@
 		</spawn>
 		<!-- Cerman -->
 		<spawn npc_id="830948" respawn_time="295">
-			<spot x="2821.07" y="912.13" z="94.80812" h="62" walker_id="B16793251A96179A06629B5CE031FF0D91E9B039"/>
+			<spot x="2821.07" y="912.13" z="94.80812" h="62" route="NPC_cerman&amp;peidora&amp;neraiman&amp;sarubia_NP"/>
 		</spawn>
 		<!-- Ceverun -->
 		<spawn npc_id="830518" respawn_time="295">
@@ -671,7 +671,7 @@
 		</spawn>
 		<!-- Colert -->
 		<spawn npc_id="830953" respawn_time="295">
-			<spot x="2911.0" y="1367.43" z="79.546" h="62" walker_id="7AD18A48E07AF2D9A335511588B7535F122B72DD"/>
+			<spot x="2911.0" y="1367.43" z="79.546" h="62" route="NPC_helreina&amp;cenirof_NP"/>
 		</spawn>
 		<!-- Conela -->
 		<spawn npc_id="830384" respawn_time="295">
@@ -679,11 +679,11 @@
 		</spawn>
 		<!-- Dagif -->
 		<spawn npc_id="830922" respawn_time="295">
-			<spot x="2330.83" y="1516.42" z="85.125" h="101" walker_id="24D3AD01CDEC1A03030CA5955895668436EFD3D2"/>
+			<spot x="2330.83" y="1516.42" z="85.125" h="101" route="NPC_dajeif&amp;helrisia&amp;berinif&amp;nedira_NP"/>
 		</spawn>
 		<!-- Dana -->
 		<spawn npc_id="830972" respawn_time="295">
-			<spot x="458.62" y="2686.29" z="213.61127" h="7" walker_id="ED3E3DCAE0E8C7D0E1864AE6BA37AC32301D683D"/>
+			<spot x="458.62" y="2686.29" z="213.61127" h="7" route="NPC_dana_NP"/>
 		</spawn>
 		<!-- Danella -->
 		<spawn npc_id="830743" respawn_time="295">
@@ -695,7 +695,7 @@
 		</spawn>
 		<!-- Daokel -->
 		<spawn npc_id="830918" respawn_time="295">
-			<spot x="1788.0" y="203.24" z="78.510216" h="83" walker_id="BFD7D84C2A47BF735F12BE791D2C59AF1041FE90"/>
+			<spot x="1788.0" y="203.24" z="78.510216" h="83" route="NPC_daokel&amp;tionel_NP"/>
 		</spawn>
 		<!-- Darina -->
 		<spawn npc_id="830436" respawn_time="295">
@@ -723,7 +723,7 @@
 		</spawn>
 		<!-- Delrodan -->
 		<spawn npc_id="830935" respawn_time="295">
-			<spot x="618.5" y="528.29" z="191.09375" h="7" walker_id="8F790C047F3D0E184FC6347A59739810E966ABFD"/>
+			<spot x="618.5" y="528.29" z="191.09375" h="7" route="NPC_delrodan_NP"/>
 		</spawn>
 		<!-- Delrof -->
 		<spawn npc_id="830800" respawn_time="295">
@@ -731,7 +731,7 @@
 		</spawn>
 		<!-- Denael -->
 		<spawn npc_id="830978" respawn_time="295">
-			<spot x="279.62" y="1848.26" z="142.33125" h="7" walker_id="741EA0A674435C3A50A98BDB9CF846659245FA56"/>
+			<spot x="279.62" y="1848.26" z="142.33125" h="7" route="NPC_denael_NP"/>
 		</spawn>
 		<!-- Denainkel -->
 		<spawn npc_id="830407" respawn_time="295">
@@ -743,11 +743,11 @@
 		</spawn>
 		<!-- Deran -->
 		<spawn npc_id="830729" respawn_time="295">
-			<spot x="2165.71" y="869.1" z="77.75" h="4" walker_id="2184283AB080C78A6902CE3ACBADDAC1C887F997"/>
+			<spot x="2165.71" y="869.1" z="77.75" h="4" route="NPC_deiranin&amp;diosia_NP"/>
 		</spawn>
 		<!-- Deriana -->
 		<spawn npc_id="830961" respawn_time="295">
-			<spot x="1890.08" y="1460.1" z="108.25" h="106" walker_id="D86A935E9D2C582ABCDDBECFA8AD7730D88A1220"/>
+			<spot x="1890.08" y="1460.1" z="108.25" h="106" route="NPC_diokel&amp;siniel&amp;ofo&amp;deriana_NP"/>
 		</spawn>
 		<!-- Desken -->
 		<spawn npc_id="830120" respawn_time="295">
@@ -755,11 +755,11 @@
 		</spawn>
 		<!-- Diaunon -->
 		<spawn npc_id="830413" respawn_time="295">
-			<spot x="2766.01" y="1395.84" z="78.749374" h="17" walker_id="3B7D483828FC9B1D3624AAE7F63C2ECEEA946D6B"/>
+			<spot x="2766.01" y="1395.84" z="78.749374" h="17" route="NPC_Diaunon_NP"/>
 		</spawn>
 		<!-- Dina -->
 		<spawn npc_id="830957" respawn_time="295">
-			<spot x="1605.87" y="930.33" z="76.76625" walker_id="AD27146A9009CCDDC94239D28ADEE2C413F91354"/>
+			<spot x="1605.87" y="930.33" z="76.76625" route="NPC_orositen&amp;Dina_NP"/>
 		</spawn>
 		<!-- Dinochis -->
 		<spawn npc_id="830757" respawn_time="295">
@@ -767,15 +767,15 @@
 		</spawn>
 		<!-- Diokel -->
 		<spawn npc_id="830946" respawn_time="295">
-			<spot x="1890.08" y="1460.1" z="108.25" h="106" walker_id="D86A935E9D2C582ABCDDBECFA8AD7730D88A1220"/>
+			<spot x="1890.08" y="1460.1" z="108.25" h="106" route="NPC_diokel&amp;siniel&amp;ofo&amp;deriana_NP"/>
 		</spawn>
 		<!-- Dioni -->
 		<spawn npc_id="830992" respawn_time="295">
-			<spot x="1918.8" y="1384.29" z="103.625" h="71" walker_id="799D565F385E5F45CEE94BBC083E48DD81A64E81"/>
+			<spot x="1918.8" y="1384.29" z="103.625" h="71" route="NPC_dioni&amp;pargidan_NP"/>
 		</spawn>
 		<!-- Diosia -->
 		<spawn npc_id="830754" respawn_time="295">
-			<spot x="2165.71" y="869.1" z="77.75" h="4" walker_id="2184283AB080C78A6902CE3ACBADDAC1C887F997"/>
+			<spot x="2165.71" y="869.1" z="77.75" h="4" route="NPC_deiranin&amp;diosia_NP"/>
 		</spawn>
 		<!-- Doami -->
 		<spawn npc_id="830414" respawn_time="295">
@@ -784,20 +784,20 @@
 		<!-- Docile Gorgon -->
 		<spawn npc_id="212997" respawn_time="295">
 			<spot x="1429.6785" y="1216.3628" z="73.647675" random_walk="8"/>
-			<spot x="1432.99" y="1240.04" z="77.875" walker_id="E33DC6BB39AC992B85BC25631959222A3F3795CD"/>
+			<spot x="1432.99" y="1240.04" z="77.875" route="MOB_D1_Gorgonre2D_1_n_np4"/>
 			<spot x="1433.6422" y="1227.5143" z="75.90613" random_walk="8"/>
 			<spot x="1446.3024" y="1205.7068" z="72.10725" random_walk="8"/>
 			<spot x="1455.8882" y="2567.1292" z="224.52628"/>
-			<spot x="1464.5078" y="2559.6255" z="224.5083" walker_id="0835B4788D2BE37C48E651C122772C8B5AD5C0F2"/>
-			<spot x="1464.62" y="2576.76" z="224.405" walker_id="6A8FD5696324FD03AB186EE2409583467526BC2D"/>
+			<spot x="1464.5078" y="2559.6255" z="224.5083" route="MOB_D1_Gorgonre2D_1_n_np"/>
+			<spot x="1464.62" y="2576.76" z="224.405" route="MOB_D1_Gorgonre2D_1_n_np1"/>
 			<spot x="1533.481" y="1125.5239" z="69.53183" random_walk="8"/>
-			<spot x="1547.42" y="1118.87" z="69.070625" walker_id="D453A9735F73EECE654F71C733C4D04DC5BB2DF2"/>
+			<spot x="1547.42" y="1118.87" z="69.070625" route="MOB_D1_Gorgonre2D_1_n_np5"/>
 			<spot x="1563.3416" y="1103.4025" z="69.0" random_walk="8"/>
 			<spot x="1670.9525" y="613.4532" z="73.196175"/>
 			<spot x="1674.3419" y="601.3207" z="71.50993"/>
 			<spot x="1686.2297" y="615.411" z="70.15499"/>
 			<spot x="1688.335" y="605.62146" z="70.00076"/>
-			<spot x="1788.19" y="1009.61" z="69.5" walker_id="21BAEECC54A5BF514F778DD658B898DF6F6F47D1"/>
+			<spot x="1788.19" y="1009.61" z="69.5" route="MOB_D1_Gorgonre2D_1_n_np7"/>
 			<spot x="1790.2368" y="1164.2605" z="70.87845"/>
 			<spot x="1791.2102" y="1022.7523" z="69.0"/>
 			<spot x="1799.7168" y="1026.2732" z="69.0"/>
@@ -807,9 +807,9 @@
 			<spot x="1894.1461" y="1027.5518" z="70.34267"/>
 			<spot x="1896.016" y="540.03" z="69.626" random_walk="8"/>
 			<spot x="1907.1722" y="553.54926" z="69.75" random_walk="8"/>
-			<spot x="1916.73" y="544.83" z="70.094376" walker_id="BDB9550C3AC1A4A5F5C069B7FBE8197FB9E0B230"/>
+			<spot x="1916.73" y="544.83" z="70.094376" route="MOB_D1_Gorgonre2D_1_n_np12"/>
 			<spot x="1969.5964" y="565.5277" z="71.46785" random_walk="8"/>
-			<spot x="1986.22" y="563.17" z="71.68001" walker_id="68CB1B5D6BE9086A90D08A9F7927754303D346C6"/>
+			<spot x="1986.22" y="563.17" z="71.68001" route="MOB_D1_Gorgonre2D_1_n_np14"/>
 			<spot x="1996.7961" y="564.8082" z="69.2987" random_walk="8"/>
 			<spot x="2002.6476" y="556.0227" z="70.33243" random_walk="8"/>
 			<spot x="2128.2827" y="563.7651" z="69.204544"/>
@@ -839,7 +839,7 @@
 		</spawn>
 		<!-- Donatis -->
 		<spawn npc_id="830954" respawn_time="295">
-			<spot x="1008.88" y="410.44" z="79.93" h="96" walker_id="98990B2DB1A7085CA11CDD784588CDEB58D3C7DA"/>
+			<spot x="1008.88" y="410.44" z="79.93" h="96" route="NPC_barlarun&amp;dioti_NP"/>
 		</spawn>
 		<!-- Donavetin -->
 		<spawn npc_id="830633" respawn_time="295">
@@ -847,11 +847,11 @@
 		</spawn>
 		<!-- Donis -->
 		<spawn npc_id="830981" respawn_time="295">
-			<spot x="2856.3584" y="2174.903" z="345.375" h="7" walker_id="0B0DD3683C65A441D90222BACDF7A9B190E16756"/>
+			<spot x="2856.3584" y="2174.903" z="345.375" h="7" route="NPC_doasini_NP"/>
 		</spawn>
 		<!-- Dorisiel -->
 		<spawn npc_id="830966" respawn_time="295">
-			<spot x="2831.95" y="173.77" z="73.29948" h="76" walker_id="8E3048F0D8F3A39F8FE1720A0C3A0026A2321DBB"/>
+			<spot x="2831.95" y="173.77" z="73.29948" h="76" route="NPC_gelnoif&amp;dorisiel_NP"/>
 		</spawn>
 		<!-- Dougal -->
 		<spawn npc_id="830805" respawn_time="295">
@@ -895,11 +895,11 @@
 		</spawn>
 		<!-- Elga -->
 		<spawn npc_id="830959" respawn_time="295">
-			<spot x="2231.78" y="145.47" z="72.68938" h="71" walker_id="B565324F66B581F1B03E19CE0DD060D7BC0149C8" walker_index="2"/>
+			<spot x="2231.78" y="145.47" z="72.68938" h="71" route="NPC_beiman&amp;bedinel&amp;helrioran&amp;erga_NP" walker_index="2"/>
 		</spawn>
 		<!-- Elizien -->
 		<spawn npc_id="830492" respawn_time="295">
-			<spot x="1169.67" y="2165.46" z="189.125" h="61" walker_id="8C6932ED323D67FBB165870C86C91F10E42774B4"/>
+			<spot x="1169.67" y="2165.46" z="189.125" h="61" route="NPC_Elizien&amp;Epikan&amp;Enialla_NP"/>
 		</spawn>
 		<!-- Ellene -->
 		<spawn npc_id="830142" respawn_time="295">
@@ -993,7 +993,7 @@
 		</spawn>
 		<!-- Engelise -->
 		<spawn npc_id="830494" respawn_time="295">
-			<spot x="1169.67" y="2165.46" z="189.125" h="61" walker_id="8C6932ED323D67FBB165870C86C91F10E42774B4"/>
+			<spot x="1169.67" y="2165.46" z="189.125" h="61" route="NPC_Elizien&amp;Epikan&amp;Enialla_NP"/>
 		</spawn>
 		<!-- Enika -->
 		<spawn npc_id="830131" respawn_time="295">
@@ -1017,7 +1017,7 @@
 		</spawn>
 		<!-- Etisia -->
 		<spawn npc_id="830965" respawn_time="295">
-			<spot x="2893.19" y="823.3" z="78.875" h="7" walker_id="911EB7D0307FA3B0C36028B37E03DD28694DDFD4"/>
+			<spot x="2893.19" y="823.3" z="78.875" h="7" route="NPC_kelraiman&amp;etisia_NP"/>
 		</spawn>
 		<!-- Evaret -->
 		<spawn npc_id="830723" respawn_time="295">
@@ -1029,7 +1029,7 @@
 		</spawn>
 		<!-- Ezel -->
 		<spawn npc_id="830432" respawn_time="295">
-			<spot x="2220.19" y="954.11" z="74.875" h="7" walker_id="BED386A59322427CCD13107995F8A3A452EBDF89"/>
+			<spot x="2220.19" y="954.11" z="74.875" h="7" route="NPC_Ezel_NP"/>
 		</spawn>
 		<!-- Florina -->
 		<spawn npc_id="830825" respawn_time="295">
@@ -1059,7 +1059,7 @@
 		</spawn>
 		<!-- Galina -->
 		<spawn npc_id="830989" respawn_time="295">
-			<spot x="961.38" y="632.86" z="136.91376" h="89" walker_id="6E3D1CD8F9EF330EC11584A9014B43A066E917CD"/>
+			<spot x="961.38" y="632.86" z="136.91376" h="89" route="NPC_greira&amp;terof_NP"/>
 		</spawn>
 		<!-- Gallant Guestbloom -->
 		<spawn npc_id="730524" respawn_time="295">
@@ -1099,7 +1099,7 @@
 		</spawn>
 		<!-- Gelnof -->
 		<spawn npc_id="830926" respawn_time="295">
-			<spot x="2831.95" y="173.77" z="73.29948" h="76" walker_id="8E3048F0D8F3A39F8FE1720A0C3A0026A2321DBB"/>
+			<spot x="2831.95" y="173.77" z="73.29948" h="76" route="NPC_gelnoif&amp;dorisiel_NP"/>
 		</spawn>
 		<!-- Geodof -->
 		<spawn npc_id="830718" respawn_time="295">
@@ -1107,7 +1107,7 @@
 		</spawn>
 		<!-- Gerif -->
 		<spawn npc_id="830942" respawn_time="295">
-			<spot x="336.89" y="2653.13" z="210.58313" h="7" walker_id="575994D615C4320A5FD825EB13EEF21FF8388708"/>
+			<spot x="336.89" y="2653.13" z="210.58313" h="7" route="NPC_gerif_NP"/>
 		</spawn>
 		<!-- Gerr -->
 		<spawn npc_id="830093" respawn_time="295">
@@ -1147,11 +1147,11 @@
 		</spawn>
 		<!-- Gregir -->
 		<spawn npc_id="830473" respawn_time="295">
-			<spot x="2720.3" y="2005.29" z="343.83875" h="7" walker_id="C36644E372F18B067C6C47305355733AE358F4F6"/>
+			<spot x="2720.3" y="2005.29" z="343.83875" h="7" route="NPC_Garitoon_NP"/>
 		</spawn>
 		<!-- Grei -->
 		<spawn npc_id="830751" respawn_time="295">
-			<spot x="925.36" y="949.86" z="143.79808" h="7" walker_id="24BB989F4C5DECD215CE153DF87C58D2782FBE59"/>
+			<spot x="925.36" y="949.86" z="143.79808" h="7" route="NPC_hegelrif&amp;greini_NP"/>
 		</spawn>
 		<!-- Grimhilde -->
 		<spawn npc_id="830084" respawn_time="295">
@@ -1223,15 +1223,15 @@
 		</spawn>
 		<!-- Harenia -->
 		<spawn npc_id="830973" respawn_time="295">
-			<spot x="440.19" y="1881.2" z="152.25" h="7" walker_id="D6266FF807C771CBD49FAE6A60773D28C961F1AD"/>
+			<spot x="440.19" y="1881.2" z="152.25" h="7" route="NPC_harenia_NP"/>
 		</spawn>
 		<!-- Harin -->
 		<spawn npc_id="830406" respawn_time="295">
-			<spot x="237.89" y="1274.61" z="157.71188" h="7" walker_id="FFB3A7ECB8D20DBB222A61D7DDDB6B41000A7E4C"/>
+			<spot x="237.89" y="1274.61" z="157.71188" h="7" route="NPC_Harin_NP"/>
 		</spawn>
 		<!-- Harison -->
 		<spawn npc_id="830375" respawn_time="295">
-			<spot x="1047.27" y="1415.92" z="98.375" h="86" walker_id="5B19F8FDA4250D77C7EB42AE4C47021B07DA4BF8"/>
+			<spot x="1047.27" y="1415.92" z="98.375" h="86" route="NPC_Azarinen&amp;Horoison_NP"/>
 		</spawn>
 		<!-- Hariton -->
 		<spawn npc_id="830532" respawn_time="295">
@@ -1239,11 +1239,11 @@
 		</spawn>
 		<!-- Hefman -->
 		<spawn npc_id="830939" respawn_time="295">
-			<spot x="1240.42" y="2156.06" z="194.5" h="7" walker_id="DFBAAE983DBAA080F528C0EFF23F24F9366B3B17"/>
+			<spot x="1240.42" y="2156.06" z="194.5" h="7" route="NPC_hefman_NP"/>
 		</spawn>
 		<!-- Hegelrif -->
 		<spawn npc_id="830726" respawn_time="295">
-			<spot x="925.36" y="949.86" z="143.79808" h="105" walker_id="24BB989F4C5DECD215CE153DF87C58D2782FBE59"/>
+			<spot x="925.36" y="949.86" z="143.79808" h="105" route="NPC_hegelrif&amp;greini_NP"/>
 		</spawn>
 		<!-- Heidern -->
 		<spawn npc_id="830115" respawn_time="295">
@@ -1251,7 +1251,7 @@
 		</spawn>
 		<!-- Helreina -->
 		<spawn npc_id="830993" respawn_time="295">
-			<spot x="2911.0" y="1367.43" z="79.546" h="62" walker_id="7AD18A48E07AF2D9A335511588B7535F122B72DD"/>
+			<spot x="2911.0" y="1367.43" z="79.546" h="62" route="NPC_helreina&amp;cenirof_NP"/>
 		</spawn>
 		<!-- Helrin -->
 		<spawn npc_id="830817" respawn_time="295">
@@ -1275,11 +1275,11 @@
 		</spawn>
 		<!-- Hildia -->
 		<spawn npc_id="830962" respawn_time="295">
-			<spot x="2330.83" y="1516.42" z="85.125" h="101" walker_id="24D3AD01CDEC1A03030CA5955895668436EFD3D2"/>
+			<spot x="2330.83" y="1516.42" z="85.125" h="101" route="NPC_dajeif&amp;helrisia&amp;berinif&amp;nedira_NP"/>
 		</spawn>
 		<!-- Hireken -->
 		<spawn npc_id="830397" respawn_time="295">
-			<spot x="751.93" y="914.29" z="138.63376" h="7" walker_id="0A7F6840AAA9D5E04DF6A8EB5A23E285A1DDABAA"/>
+			<spot x="751.93" y="914.29" z="138.63376" h="7" route="NPC_Hireken_NP"/>
 		</spawn>
 		<!-- Hopurunerk -->
 		<spawn npc_id="830160" respawn_time="295">
@@ -1295,7 +1295,7 @@
 		</spawn>
 		<!-- Hugos -->
 		<spawn npc_id="830919" respawn_time="295">
-			<spot x="2231.78" y="145.47" z="72.68938" h="71" walker_id="B565324F66B581F1B03E19CE0DD060D7BC0149C8" walker_index="1"/>
+			<spot x="2231.78" y="145.47" z="72.68938" h="71" route="NPC_beiman&amp;bedinel&amp;helrioran&amp;erga_NP" walker_index="1"/>
 		</spawn>
 		<!-- Ice Umbronite -->
 		<spawn npc_id="218872" respawn_time="1500">
@@ -1359,7 +1359,7 @@
 		</spawn>
 		<!-- Inzelli -->
 		<spawn npc_id="830396" respawn_time="295">
-			<spot x="865.23" y="732.4" z="134.0" h="7" walker_id="66BB94CA1FE248DAA3ECAC82038B822D412FD749"/>
+			<spot x="865.23" y="732.4" z="134.0" h="7" route="NPC_Anzelli_NP"/>
 		</spawn>
 		<!-- Iosyr -->
 		<spawn npc_id="830096" respawn_time="295">
@@ -1367,11 +1367,11 @@
 		</spawn>
 		<!-- Izuniden -->
 		<spawn npc_id="830435" respawn_time="295">
-			<spot x="1826.89" y="2489.41" z="239.1575" h="32" walker_id="8E860EF35B53E2BF08DD37D9C28D88CCB6C5F979"/>
+			<spot x="1826.89" y="2489.41" z="239.1575" h="32" route="NPC_Ijuniden_NP"/>
 		</spawn>
 		<!-- Youpara -->
 		<spawn npc_id="830458" respawn_time="295">
-			<spot x="1142.91" y="381.15" z="73.66991" h="110" walker_id="ACAEB6AE8344ACB9A978039975998C9AB96F94C0"/>
+			<spot x="1142.91" y="381.15" z="73.66991" h="110" route="NPC_Youpara_NP"/>
 		</spawn>
 		<!-- Jacques -->
 		<spawn npc_id="830116" respawn_time="295">
@@ -1427,7 +1427,7 @@
 		</spawn>
 		<!-- Jeren -->
 		<spawn npc_id="830979" respawn_time="295">
-			<spot x="2180.19" y="2135.05" z="233.56563" h="7" walker_id="178243BC7DB1CC2243FF0B1A4046420E632301A4"/>
+			<spot x="2180.19" y="2135.05" z="233.56563" h="7" route="NPC_jeinen_NP"/>
 		</spawn>
 		<!-- Jerenoa -->
 		<spawn npc_id="830821" respawn_time="295">
@@ -1439,11 +1439,11 @@
 		</spawn>
 		<!-- Jeronen -->
 		<spawn npc_id="830982" respawn_time="295">
-			<spot x="1487.04" y="2458.24" z="226.86" h="7" walker_id="72E21C85EE45D6E559E4145CC9FA7A66023D9210"/>
+			<spot x="1487.04" y="2458.24" z="226.86" h="7" route="NPC_jeronen_NP"/>
 		</spawn>
 		<!-- Jerrin -->
 		<spawn npc_id="830755" respawn_time="295">
-			<spot x="1640.95" y="922.89" z="72.375" h="7" walker_id="B505A1C5F9DCB357EA3028B4556196BDF1654E36"/>
+			<spot x="1640.95" y="922.89" z="72.375" h="7" route="NPC_paijekel&amp;jeirinin_NP"/>
 		</spawn>
 		<!-- Jeth -->
 		<spawn npc_id="205648" respawn_time="295">
@@ -1455,7 +1455,7 @@
 		</spawn>
 		<!-- Jisunia -->
 		<spawn npc_id="830424" respawn_time="295">
-			<spot x="1691.81" y="2663.32" z="229.11313" h="7" walker_id="03E45DCF520596A1CA24C6353D90387B2DFB551F"/>
+			<spot x="1691.81" y="2663.32" z="229.11313" h="7" route="NPC_Jisunia_NP"/>
 		</spawn>
 		<!-- Joris -->
 		<spawn npc_id="830741" respawn_time="295">
@@ -1463,7 +1463,7 @@
 		</spawn>
 		<!-- Josepina -->
 		<spawn npc_id="830759" respawn_time="295">
-			<spot x="1004.76" y="1569.82" z="100.61375" walker_id="41388345962CC8BAB562B8705A47F088F5523B5A" walker_index="1"/>
+			<spot x="1004.76" y="1569.82" z="100.61375" route="NPC_peidon&amp;josepina&amp;kelrof_NP" walker_index="1"/>
 		</spawn>
 		<!-- Juliene -->
 		<spawn npc_id="830138" respawn_time="295">
@@ -1479,15 +1479,15 @@
 		</spawn>
 		<!-- Kalvirok -->
 		<spawn npc_id="830371" respawn_time="295">
-			<spot x="1168.57" y="1518.9" z="97.25" walker_id="595FC6304A44332FF3C116B8706FF59B0D3F99E6"/>
+			<spot x="1168.57" y="1518.9" z="97.25" route="NPC_Niie&amp;Kalvirok_NP"/>
 		</spawn>
 		<!-- Karlonof -->
 		<spawn npc_id="830916" respawn_time="295">
-			<spot x="511.16" y="1084.18" z="163.8025" h="7" walker_id="29557B83FC5E1F64603EA22DCD9292515FEE48BF"/>
+			<spot x="511.16" y="1084.18" z="163.8025" h="7" route="NPC_karlonof&amp;orisia_NP"/>
 		</spawn>
 		<!-- Karomin -->
 		<spawn npc_id="830950" respawn_time="295">
-			<spot x="1180.17" y="320.36" z="70.343506" h="10" walker_id="1F01CCE8C054D4F8D2AB2421EF99C6CDB649F290"/>
+			<spot x="1180.17" y="320.36" z="70.343506" h="10" route="NPC_beidinel&amp;karoiman_NP"/>
 		</spawn>
 		<!-- Kartan -->
 		<spawn npc_id="830491" respawn_time="295">
@@ -1503,7 +1503,7 @@
 		</spawn>
 		<!-- Kazahanu -->
 		<spawn npc_id="830459" respawn_time="295">
-			<spot x="2267.9" y="727.01" z="73.0" h="7" walker_id="AA8FA09F08F48516C3DA385BDB932F7254D367E6"/>
+			<spot x="2267.9" y="727.01" z="73.0" h="7" route="NPC_Kazahanu_NP"/>
 		</spawn>
 		<!-- Keidin -->
 		<spawn npc_id="830813" respawn_time="295">
@@ -1523,7 +1523,7 @@
 		</spawn>
 		<!-- Kelmin -->
 		<spawn npc_id="830925" respawn_time="295">
-			<spot x="2893.19" y="823.3" z="78.875" h="26" walker_id="911EB7D0307FA3B0C36028B37E03DD28694DDFD4"/>
+			<spot x="2893.19" y="823.3" z="78.875" h="26" route="NPC_kelraiman&amp;etisia_NP"/>
 		</spawn>
 		<!-- Kelraif -->
 		<spawn npc_id="830735" respawn_time="295">
@@ -1531,7 +1531,7 @@
 		</spawn>
 		<!-- Kelrof -->
 		<spawn npc_id="830733" respawn_time="295">
-			<spot x="1004.76" y="1569.82" z="100.61375" walker_id="41388345962CC8BAB562B8705A47F088F5523B5A"/>
+			<spot x="1004.76" y="1569.82" z="100.61375" route="NPC_peidon&amp;josepina&amp;kelrof_NP"/>
 		</spawn>
 		<!-- Kerdorn -->
 		<spawn npc_id="830637" respawn_time="295">
@@ -1551,7 +1551,7 @@
 		</spawn>
 		<!-- Kieshi -->
 		<spawn npc_id="830412" respawn_time="295">
-			<spot x="2711.97" y="730.6" z="80.5" walker_id="D6B3C0389F799E891BE746D02F63C6A3AC7A66BB"/>
+			<spot x="2711.97" y="730.6" z="80.5" route="NPC_Kieshi_NP"/>
 		</spawn>
 		<!-- Kirca -->
 		<spawn npc_id="210339" respawn_time="295">
@@ -1753,7 +1753,7 @@
 		</spawn>
 		<!-- Lacusta -->
 		<spawn npc_id="830429" respawn_time="295">
-			<spot x="664.65" y="2064.86" z="163.625" h="7" walker_id="BFF8B1DA4C4ACA27C9A335613427AC010FB19ED1"/>
+			<spot x="664.65" y="2064.86" z="163.625" h="7" route="NPC_Roatino_NP"/>
 		</spawn>
 		<!-- Lagarunerk -->
 		<spawn npc_id="830141" respawn_time="295">
@@ -1769,7 +1769,7 @@
 		</spawn>
 		<!-- Lerrius -->
 		<spawn npc_id="830433" respawn_time="295">
-			<spot x="292.0" y="2309.14" z="197.25" h="26" walker_id="B937700B740A09702296A815E6D3BD5E86DC41D7"/>
+			<spot x="292.0" y="2309.14" z="197.25" h="26" route="NPC_Loriuten_NP"/>
 		</spawn>
 		<!-- Liben -->
 		<spawn npc_id="830107" respawn_time="295">
@@ -1797,11 +1797,11 @@
 		</spawn>
 		<!-- Lunakel -->
 		<spawn npc_id="830399" respawn_time="295">
-			<spot x="902.41" y="232.14" z="79.88375" h="7" walker_id="B47E112F2509973EB74CD576172E40E3059B20E6"/>
+			<spot x="902.41" y="232.14" z="79.88375" h="7" route="NPC_Moonkel_NP"/>
 		</spawn>
 		<!-- Luranger -->
 		<spawn npc_id="830421" respawn_time="295">
-			<spot x="803.25" y="826.6" z="137.1466" h="10" walker_id="ED99C186715F7FA36DBE037FE3A96629B2BBBAF6"/>
+			<spot x="803.25" y="826.6" z="137.1466" h="10" route="NPC_Luranger_NP"/>
 		</spawn>
 		<!-- Luthine -->
 		<spawn npc_id="830089" respawn_time="295">
@@ -1825,7 +1825,7 @@
 		</spawn>
 		<!-- Maidan -->
 		<spawn npc_id="830379" respawn_time="295">
-			<spot x="1101.79" y="1650.53" z="102.25" walker_id="3BBB2469696ED39A7B24CF818B08C97F84CEB8E9"/>
+			<spot x="1101.79" y="1650.53" z="102.25" route="NPC_Maidan&amp;Marirne_NP"/>
 		</spawn>
 		<!-- Mailbox -->
 		<spawn npc_id="700079" respawn_time="295">
@@ -1838,7 +1838,7 @@
 		</spawn>
 		<!-- Mainah -->
 		<spawn npc_id="830395" respawn_time="295">
-			<spot x="938.34" y="1596.99" z="101.0" walker_id="154BF17AF2B9EEDF77E8655E5DDC15F12F1B6A81"/>
+			<spot x="938.34" y="1596.99" z="101.0" route="NPC_Mainah_NP"/>
 		</spawn>
 		<!-- Mainer -->
 		<spawn npc_id="830219" respawn_time="295">
@@ -1846,7 +1846,7 @@
 		</spawn>
 		<!-- Maira -->
 		<spawn npc_id="830370" respawn_time="295">
-			<spot x="967.2" y="1413.81" z="103.24874" walker_id="CFCE1F05C55756796567757D1D598332C7A7A26E"/>
+			<spot x="967.2" y="1413.81" z="103.24874" route="NPC_Iateson&amp;Marra_NP"/>
 		</spawn>
 		<!-- Maito -->
 		<spawn npc_id="830489" respawn_time="295">
@@ -1858,7 +1858,7 @@
 		</spawn>
 		<!-- Majapas -->
 		<spawn npc_id="830453" respawn_time="295">
-			<spot x="982.32" y="783.28" z="132.625" h="50" walker_id="7FA142BFF40B7C2FC10DA953AD378EBE7CEFD68F"/>
+			<spot x="982.32" y="783.28" z="132.625" h="50" route="NPC_Majapas_NP"/>
 		</spawn>
 		<!-- Makrine -->
 		<spawn npc_id="830124" respawn_time="295">
@@ -1866,7 +1866,7 @@
 		</spawn>
 		<!-- Malevanken -->
 		<spawn npc_id="830405" respawn_time="295">
-			<spot x="382.11" y="1082.01" z="165.25" h="49" walker_id="85C325A13CF7633A35A1B26B98548316960699B8"/>
+			<spot x="382.11" y="1082.01" z="165.25" h="49" route="NPC_Malevanken_NP"/>
 		</spawn>
 		<!-- Manaella -->
 		<spawn npc_id="830579" respawn_time="295">
@@ -1922,7 +1922,7 @@
 		</spawn>
 		<!-- Marosiel -->
 		<spawn npc_id="830968" respawn_time="295">
-			<spot x="1619.17" y="203.78" z="71.2225" h="7" walker_id="CBBD9F54FEA175F2088E27F286F4B208B338FBEE"/>
+			<spot x="1619.17" y="203.78" z="71.2225" h="7" route="NPC_saidan&amp;marosiel_NP"/>
 		</spawn>
 		<!-- Marten -->
 		<spawn npc_id="830513" respawn_time="295">
@@ -1934,7 +1934,7 @@
 		</spawn>
 		<!-- Mechzen -->
 		<spawn npc_id="830416" respawn_time="295">
-			<spot x="1566.77" y="2124.46" z="221.22125" h="7" walker_id="1E97E67628ECF4E472EF1E10D2EAB7A16093A56F"/>
+			<spot x="1566.77" y="2124.46" z="221.22125" h="7" route="NPC_Mechzen_NP"/>
 		</spawn>
 		<!-- Melrinin -->
 		<spawn npc_id="830763" respawn_time="295">
@@ -1950,11 +1950,11 @@
 		</spawn>
 		<!-- Merine -->
 		<spawn npc_id="830380" respawn_time="295">
-			<spot x="1101.79" y="1650.53" z="102.25" walker_id="3BBB2469696ED39A7B24CF818B08C97F84CEB8E9"/>
+			<spot x="1101.79" y="1650.53" z="102.25" route="NPC_Maidan&amp;Marirne_NP"/>
 		</spawn>
 		<!-- Mersien -->
 		<spawn npc_id="830977" respawn_time="295">
-			<spot x="2819.85" y="1267.73" z="76.026245" walker_id="D6B1DBD31FDC62E2B228707CE47071E5EADBABFA"/>
+			<spot x="2819.85" y="1267.73" z="76.026245" route="NPC_mersien_NP"/>
 		</spawn>
 		<!-- Merzina -->
 		<spawn npc_id="830618" respawn_time="295">
@@ -2035,7 +2035,7 @@
 		</spawn>
 		<!-- Micellie -->
 		<spawn npc_id="830402" respawn_time="295">
-			<spot x="502.47" y="333.55" z="198.125" h="7" walker_id="A29AD6837EB1294B45E1DDE385A603D79626F933"/>
+			<spot x="502.47" y="333.55" z="198.125" h="7" route="NPC_Micellie_NP"/>
 		</spawn>
 		<!-- Mierinrinerk -->
 		<spawn npc_id="830553" respawn_time="295">
@@ -2091,7 +2091,7 @@
 		</spawn>
 		<!-- Miroslav -->
 		<spawn npc_id="830460" respawn_time="295">
-			<spot x="2068.74" y="134.47" z="70.125" h="7" walker_id="57F59D44D6558F5FD6A9562A1DE6EB6B1D190D37"/>
+			<spot x="2068.74" y="134.47" z="70.125" h="7" route="NPC_Marooha_NP"/>
 		</spawn>
 		<!-- Mistcloak Village Gardener -->
 		<spawn npc_id="831289" respawn_time="295">
@@ -2167,7 +2167,7 @@
 		</spawn>
 		<!-- Nanmara -->
 		<spawn npc_id="830430" respawn_time="295">
-			<spot x="1009.86" y="1533.74" z="99.13375" walker_id="36128CA899874C5C259C412D7B7F002D49ED47E1"/>
+			<spot x="1009.86" y="1533.74" z="99.13375" route="NPC_Nanmara_NP"/>
 		</spawn>
 		<!-- Naobel -->
 		<spawn npc_id="830090" respawn_time="295">
@@ -2179,11 +2179,11 @@
 		</spawn>
 		<!-- Nari -->
 		<spawn npc_id="830372" respawn_time="295">
-			<spot x="1168.57" y="1518.9" z="97.25" walker_id="595FC6304A44332FF3C116B8706FF59B0D3F99E6"/>
+			<spot x="1168.57" y="1518.9" z="97.25" route="NPC_Niie&amp;Kalvirok_NP"/>
 		</spawn>
 		<!-- Nariin -->
 		<spawn npc_id="830480" respawn_time="295">
-			<spot x="1641.36" y="938.76" z="72.375" h="118" walker_id="596DBE9725963741687DA4B564514A87CD0107F0"/>
+			<spot x="1641.36" y="938.76" z="72.375" h="118" route="NPC_Nariin_NP"/>
 		</spawn>
 		<!-- Narmien -->
 		<spawn npc_id="830640" respawn_time="295">
@@ -2203,7 +2203,7 @@
 		</spawn>
 		<!-- Nathon -->
 		<spawn npc_id="830461" respawn_time="295">
-			<spot x="1687.61" y="2104.53" z="223.10062" h="7" walker_id="030F5C2396E540CC566F3FF9D79143E80D38B49F"/>
+			<spot x="1687.61" y="2104.53" z="223.10062" h="7" route="NPC_Najuorn_NP"/>
 		</spawn>
 		<!-- Nazira -->
 		<spawn npc_id="830394" respawn_time="295">
@@ -2219,11 +2219,11 @@
 		</spawn>
 		<!-- Nedira -->
 		<spawn npc_id="830987" respawn_time="295">
-			<spot x="2330.83" y="1516.42" z="85.125" h="101" walker_id="24D3AD01CDEC1A03030CA5955895668436EFD3D2"/>
+			<spot x="2330.83" y="1516.42" z="85.125" h="101" route="NPC_dajeif&amp;helrisia&amp;berinif&amp;nedira_NP"/>
 		</spawn>
 		<!-- Neidira -->
 		<spawn npc_id="830749" respawn_time="295">
-			<spot x="1094.84" y="1500.41" z="98.608894" walker_id="8C3D5A410AC3D39CEC230227F049DB705774847F"/>
+			<spot x="1094.84" y="1500.41" z="98.608894" route="NPC_neidira&amp;pureia_NP"/>
 		</spawn>
 		<!-- Neirenda -->
 		<spawn npc_id="830498" respawn_time="295">
@@ -2231,15 +2231,15 @@
 		</spawn>
 		<!-- Nelriana -->
 		<spawn npc_id="830976" respawn_time="295">
-			<spot x="1703.83" y="1467.68" z="117.75" h="7" walker_id="0AAAD6EBFA2917E687E34CDBE88EF4CF2213A9F5"/>
+			<spot x="1703.83" y="1467.68" z="117.75" h="7" route="NPC_nelriana_NP"/>
 		</spawn>
 		<!-- Nelriga -->
 		<spawn npc_id="830964" respawn_time="295">
-			<spot x="2872.91" y="1339.11" z="75.55862" h="81" walker_id="90BA86D562C0ADD9CBCDF5224199E4277FF9E311"/>
+			<spot x="2872.91" y="1339.11" z="75.55862" h="81" route="NPC_rafots&amp;nelriga_NP"/>
 		</spawn>
 		<!-- Nelriman -->
 		<spawn npc_id="830927" respawn_time="295">
-			<spot x="1732.27" y="1442.71" z="118.03538" h="101" walker_id="168579B45D398F888C8718CB18FE0E477F34A7C5" walker_index="1"/>
+			<spot x="1732.27" y="1442.71" z="118.03538" h="101" route="NPC_nelriman&amp;belga_NP" walker_index="1"/>
 		</spawn>
 		<!-- Nemorunerk -->
 		<spawn npc_id="830215" respawn_time="295">
@@ -2247,7 +2247,7 @@
 		</spawn>
 		<!-- Neraiman -->
 		<spawn npc_id="830923" respawn_time="295">
-			<spot x="2821.07" y="912.13" z="94.80812" h="62" walker_id="B16793251A96179A06629B5CE031FF0D91E9B039" walker_index="2"/>
+			<spot x="2821.07" y="912.13" z="94.80812" h="62" route="NPC_cerman&amp;peidora&amp;neraiman&amp;sarubia_NP" walker_index="2"/>
 		</spawn>
 		<!-- Nerein -->
 		<spawn npc_id="830112" respawn_time="295">
@@ -2255,7 +2255,7 @@
 		</spawn>
 		<!-- Nerel -->
 		<spawn npc_id="830991" respawn_time="295">
-			<spot x="2859.86" y="386.87" z="79.75" h="7" walker_id="FB83613063382F4C20AAEEF8130E01AAC0A273A1"/>
+			<spot x="2859.86" y="386.87" z="79.75" h="7" route="NPC_nerel&amp;pamigal_NP"/>
 		</spawn>
 		<!-- Nerianel -->
 		<spawn npc_id="830827" respawn_time="295">
@@ -2267,7 +2267,7 @@
 		</spawn>
 		<!-- Niclais -->
 		<spawn npc_id="830930" respawn_time="295">
-			<spot x="1740.64" y="2165.17" z="226.34436" h="7" walker_id="0120C622A322E17595A6B3DBF2AC74CCB26F7024"/>
+			<spot x="1740.64" y="2165.17" z="226.34436" h="7" route="NPC_noiof_NP"/>
 		</spawn>
 		<!-- Nicolae -->
 		<spawn npc_id="830393" respawn_time="295">
@@ -2275,7 +2275,7 @@
 		</spawn>
 		<!-- Nicoris -->
 		<spawn npc_id="830980" respawn_time="295">
-			<spot x="844.34" y="2087.4" z="170.625" h="7" walker_id="3A3F859A551898B727C03A0EF5590DD761FE2DD9"/>
+			<spot x="844.34" y="2087.4" z="170.625" h="7" route="NPC_nedorape_NP"/>
 		</spawn>
 		<!-- Niriela -->
 		<spawn npc_id="830622" respawn_time="295">
@@ -2299,31 +2299,31 @@
 		</spawn>
 		<!-- Noikel -->
 		<spawn npc_id="830938" respawn_time="295">
-			<spot x="2073.16" y="2036.1" z="226.3887" h="7" walker_id="1AA7EC9959A3DFA1DC8455B6B613EB546B3CBECA"/>
+			<spot x="2073.16" y="2036.1" z="226.3887" h="7" route="NPC_noikel_NP"/>
 		</spawn>
 		<!-- Nojolf Kit -->
 		<spawn npc_id="219162" respawn_time="295">
-			<spot x="493.99" y="1498.32" z="154.81564" h="48" walker_id="2C8BF97497B779D961206105F22BD9364496E0A1"/>
-			<spot x="614.18" y="1807.29" z="158.24188" h="101" walker_id="2FF253B1BAAE3D33CE387EF489966C07C61B7D57"/>
-			<spot x="615.83" y="2584.96" z="220.29938" h="107" walker_id="695230E02E52B53039A891D3F511DA6DA46552A0"/>
+			<spot x="493.99" y="1498.32" z="154.81564" h="48" route="MOB_Housing_df_fox_party_np34"/>
+			<spot x="614.18" y="1807.29" z="158.24188" h="101" route="MOB_Housing_df_fox_party_np41"/>
+			<spot x="615.83" y="2584.96" z="220.29938" h="107" route="MOB_Housing_df_fox_party_np26"/>
 			<spot x="643.81836" y="1131.6274" z="156.4869"/>
 			<spot x="676.5456" y="1164.5521" z="159.1498"/>
 			<spot x="680.0938" y="1090.9707" z="142.35962" random_walk="8"/>
 			<spot x="700.01733" y="1103.9082" z="141.2274" random_walk="8"/>
-			<spot x="704.56" y="1127.71" z="145.93124" walker_id="0E96125D78758497FAD3F0E8F51C60B683B4B0BB"/>
-			<spot x="759.72" y="1570.53" z="122.86374" h="22" walker_id="F927E23F00E18227F3D1C04CD3D16DF011B6F5A0"/>
-			<spot x="892.98" y="470.94" z="110.380005" walker_id="82E57A4402E0F1914908B78DDAF9491444D44DFE"/>
+			<spot x="704.56" y="1127.71" z="145.93124" route="MOB_Housing_df_fox_np19"/>
+			<spot x="759.72" y="1570.53" z="122.86374" h="22" route="MOB_Housing_df_fox_party_np2"/>
+			<spot x="892.98" y="470.94" z="110.380005" route="MOB_Housing_df_fox_spg_np15"/>
 			<spot x="922.7346" y="473.67267" z="109.292984"/>
 			<spot x="927.96796" y="511.33997" z="108.091" random_walk="8"/>
-			<spot x="950.33" y="516.53" z="108.90314" walker_id="897B6ACFBC4CBC17E46C82163EB0657CD55092AB"/>
+			<spot x="950.33" y="516.53" z="108.90314" route="MOB_Housing_df_fox_np18"/>
 			<spot x="962.664" y="519.2434" z="109.64964" random_walk="8"/>
-			<spot x="963.7" y="2529.0" z="227.31876" h="118" walker_id="C7FBCFCF6753F4779A2B2FD2444B459ACC9C3842"/>
-			<spot x="1136.94" y="2528.27" z="236.71811" h="50" walker_id="5EA1E6075A07D8C8149A5820C8F13CE991C99BFF"/>
-			<spot x="1209.97" y="1443.91" z="99.50187" h="92" walker_id="AEF62F868A6209E7F9BC547C0EDEA288BFE5B37E"/>
-			<spot x="1441.15" y="2314.12" z="235.39752" h="10" walker_id="17940630CC13C061F5CFB0C658483CF7E704F691"/>
-			<spot x="1473.15" y="2349.67" z="237.96062" h="41" walker_id="3197E70AB09BB9A2B5EEB0FBFF198DA8466F0B88"/>
-			<spot x="2077.92" y="2248.36" z="240.82256" h="6" walker_id="2594FD23F4CF900259FB1D54FE2B375339EA9CA6"/>
-			<spot x="2560.88" y="2643.6" z="346.74295" h="60" walker_id="0E63E44D0359A9934B6A5AE11209CD8D4356F4C1"/>
+			<spot x="963.7" y="2529.0" z="227.31876" h="118" route="MOB_Housing_df_fox_party_np24"/>
+			<spot x="1136.94" y="2528.27" z="236.71811" h="50" route="MOB_Housing_df_fox_party_np21"/>
+			<spot x="1209.97" y="1443.91" z="99.50187" h="92" route="MOB_Housing_df_fox_party_np1"/>
+			<spot x="1441.15" y="2314.12" z="235.39752" h="10" route="MOB_Housing_df_fox_party_np8"/>
+			<spot x="1473.15" y="2349.67" z="237.96062" h="41" route="MOB_Housing_df_fox_party_np6"/>
+			<spot x="2077.92" y="2248.36" z="240.82256" h="6" route="MOB_Housing_df_fox_party_np39"/>
+			<spot x="2560.88" y="2643.6" z="346.74295" h="60" route="MOB_Housing_df_fox_party_np14"/>
 		</spawn>
 		<!-- Nora -->
 		<spawn npc_id="830111" respawn_time="295">
@@ -2343,7 +2343,7 @@
 		</spawn>
 		<!-- Oberoc -->
 		<spawn npc_id="830934" respawn_time="295">
-			<spot x="719.83" y="1030.09" z="135.13" h="7" walker_id="57FDC586FADD9DD1C39C06CB40E676A315BD2F29"/>
+			<spot x="719.83" y="1030.09" z="135.13" h="7" route="NPC_oberoc_NP"/>
 		</spawn>
 		<!-- Ogor -->
 		<spawn npc_id="830092" respawn_time="295">
@@ -2355,11 +2355,11 @@
 		</spawn>
 		<!-- Omaris -->
 		<spawn npc_id="830921" respawn_time="295">
-			<spot x="1890.08" y="1460.1" z="108.25" h="106" walker_id="D86A935E9D2C582ABCDDBECFA8AD7730D88A1220"/>
+			<spot x="1890.08" y="1460.1" z="108.25" h="106" route="NPC_diokel&amp;siniel&amp;ofo&amp;deriana_NP"/>
 		</spawn>
 		<!-- Oriel -->
 		<spawn npc_id="830970" respawn_time="295">
-			<spot x="2896.7" y="2552.75" z="374.34375" h="7" walker_id="22497161A259D7DCCE98A717D39EAB15700E74BF"/>
+			<spot x="2896.7" y="2552.75" z="374.34375" h="7" route="NPC_orenel_NP"/>
 		</spawn>
 		<!-- Osirif -->
 		<spawn npc_id="830802" respawn_time="295">
@@ -2367,7 +2367,7 @@
 		</spawn>
 		<!-- Osiroc -->
 		<spawn npc_id="830945" respawn_time="295">
-			<spot x="2637.49" y="432.06" z="75.75" h="107" walker_id="8B1A15C089AE2B707B800092B47360F4F3A649A9"/>
+			<spot x="2637.49" y="432.06" z="75.75" h="107" route="NPC_telridan&amp;beganel&amp;osiroc&amp;teraina_NP"/>
 		</spawn>
 		<!-- Osmundo -->
 		<spawn npc_id="830146" respawn_time="295">
@@ -2415,11 +2415,11 @@
 		</spawn>
 		<!-- Paitan -->
 		<spawn npc_id="830940" respawn_time="295">
-			<spot x="865.55" y="2752.65" z="229.04062" h="53" walker_id="07D38B400097E8FE0C9CE5CEA8153870B60FCFB8"/>
+			<spot x="865.55" y="2752.65" z="229.04062" h="53" route="NPC_paitan_NP"/>
 		</spawn>
 		<!-- Pamigal -->
 		<spawn npc_id="830951" respawn_time="295">
-			<spot x="2859.86" y="386.87" z="79.75" h="6" walker_id="FB83613063382F4C20AAEEF8130E01AAC0A273A1"/>
+			<spot x="2859.86" y="386.87" z="79.75" h="6" route="NPC_nerel&amp;pamigal_NP"/>
 		</spawn>
 		<!-- Pardi -->
 		<spawn npc_id="830455" respawn_time="295">
@@ -2427,11 +2427,11 @@
 		</spawn>
 		<!-- Pargidan -->
 		<spawn npc_id="830952" respawn_time="295">
-			<spot x="1918.8" y="1384.29" z="103.625" h="71" walker_id="799D565F385E5F45CEE94BBC083E48DD81A64E81"/>
+			<spot x="1918.8" y="1384.29" z="103.625" h="71" route="NPC_dioni&amp;pargidan_NP"/>
 		</spawn>
 		<!-- Paskel -->
 		<spawn npc_id="830730" respawn_time="295">
-			<spot x="1640.95" y="922.89" z="72.375" h="39" walker_id="B505A1C5F9DCB357EA3028B4556196BDF1654E36"/>
+			<spot x="1640.95" y="922.89" z="72.375" h="39" route="NPC_paijekel&amp;jeirinin_NP"/>
 		</spawn>
 		<!-- Paton -->
 		<spawn npc_id="830632" respawn_time="295">
@@ -2439,15 +2439,15 @@
 		</spawn>
 		<!-- Pavia -->
 		<spawn npc_id="830988" respawn_time="295">
-			<spot x="2821.07" y="912.13" z="94.80812" h="62" walker_id="B16793251A96179A06629B5CE031FF0D91E9B039" walker_index="3"/>
+			<spot x="2821.07" y="912.13" z="94.80812" h="62" route="NPC_cerman&amp;peidora&amp;neraiman&amp;sarubia_NP" walker_index="3"/>
 		</spawn>
 		<!-- Peidan -->
 		<spawn npc_id="830937" respawn_time="295">
-			<spot x="2277.46" y="1373.32" z="78.375" h="7" walker_id="43F1585F479BFD65D0345356B86754BDCEC4E10C"/>
+			<spot x="2277.46" y="1373.32" z="78.375" h="7" route="NPC_peidan_NP"/>
 		</spawn>
 		<!-- Peidoni -->
 		<spawn npc_id="830750" respawn_time="295">
-			<spot x="1004.76" y="1569.82" z="100.61375" walker_id="41388345962CC8BAB562B8705A47F088F5523B5A" walker_index="2"/>
+			<spot x="1004.76" y="1569.82" z="100.61375" route="NPC_peidon&amp;josepina&amp;kelrof_NP" walker_index="2"/>
 		</spawn>
 		<!-- Pelroniel -->
 		<spawn npc_id="830762" respawn_time="295">
@@ -2459,7 +2459,7 @@
 		</spawn>
 		<!-- Perken -->
 		<spawn npc_id="830955" respawn_time="295">
-			<spot x="509.02" y="276.7" z="200.93875" h="80" walker_id="0B223D23216F70FAF76AAD692B2A18505E9F30DA"/>
+			<spot x="509.02" y="276.7" z="200.93875" h="80" route="NPC_beosigel&amp;peinel_NP"/>
 		</spawn>
 		<!-- Pernon Coin Fountain -->
 		<spawn npc_id="730557" respawn_time="295">
@@ -2516,7 +2516,7 @@
 			<spot x="2476.0989" y="2494.4192" z="319" h="84"/>
 			<spot x="2479.6333" y="2492.7878" z="319.1160" h="62"/>
 			<spot x="2480.8040" y="2496.1011" z="319.1752" h="117"/>
-			<spot x="2482.72" y="2507.5" z="319.5" h="51" walker_id="7F2DBA67A90EBD51BB23CCC95458AD3F68EE8C40"/>
+			<spot x="2482.72" y="2507.5" z="319.5" h="51" route="MOB_Porguss_1_n_np4"/>
 			<spot x="2586.6226" y="2612.4580" z="350.5217" h="57"/>
 			<spot x="2588.7251" y="2630.5989" z="350.2404" h="32"/>
 			<spot x="2591.4102" y="2623.6555" z="350.0943" h="78"/>
@@ -2543,7 +2543,7 @@
 		</spawn>
 		<!-- Pureia -->
 		<spawn npc_id="830758" respawn_time="295">
-			<spot x="1094.84" y="1500.41" z="98.608894" walker_id="8C3D5A410AC3D39CEC230227F049DB705774847F"/>
+			<spot x="1094.84" y="1500.41" z="98.608894" route="NPC_neidira&amp;pureia_NP"/>
 		</spawn>
 		<!-- Qooqoo -->
 		<spawn npc_id="210340" respawn_time="295">
@@ -2559,7 +2559,7 @@
 		</spawn>
 		<!-- Rafos -->
 		<spawn npc_id="830924" respawn_time="295">
-			<spot x="2872.91" y="1339.11" z="75.55862" h="81" walker_id="90BA86D562C0ADD9CBCDF5224199E4277FF9E311"/>
+			<spot x="2872.91" y="1339.11" z="75.55862" h="81" route="NPC_rafots&amp;nelriga_NP"/>
 		</spawn>
 		<!-- Ragnald -->
 		<spawn npc_id="830505" respawn_time="295">
@@ -2595,7 +2595,7 @@
 		</spawn>
 		<!-- Raireson -->
 		<spawn npc_id="830369" respawn_time="295">
-			<spot x="967.2" y="1413.81" z="103.24874" walker_id="CFCE1F05C55756796567757D1D598332C7A7A26E"/>
+			<spot x="967.2" y="1413.81" z="103.24874" route="NPC_Iateson&amp;Marra_NP"/>
 		</spawn>
 		<!-- Raizen -->
 		<spawn npc_id="830122" respawn_time="295">
@@ -2607,11 +2607,11 @@
 		</spawn>
 		<!-- Randanken -->
 		<spawn npc_id="830403" respawn_time="295">
-			<spot x="504.1" y="513.13" z="194.67938" h="7" walker_id="A3D96F4466C2F69C679200E1D6B7645D37AC318D"/>
+			<spot x="504.1" y="513.13" z="194.67938" h="7" route="NPC_Randanken_NP"/>
 		</spawn>
 		<!-- Rares -->
 		<spawn npc_id="830451" respawn_time="295">
-			<spot x="1656.68" y="319.55" z="77.875" h="7" walker_id="4D6B777DC854FB7BC88B6E33804AF20A031B44E1"/>
+			<spot x="1656.68" y="319.55" z="77.875" h="7" route="NPC_Koanuden_NP"/>
 		</spawn>
 		<!-- Rarniel -->
 		<spawn npc_id="830486" respawn_time="295">
@@ -2643,7 +2643,7 @@
 		</spawn>
 		<!-- Saidan -->
 		<spawn npc_id="830928" respawn_time="295">
-			<spot x="1619.17" y="203.78" z="71.2225" h="78" walker_id="CBBD9F54FEA175F2088E27F286F4B208B338FBEE"/>
+			<spot x="1619.17" y="203.78" z="71.2225" h="78" route="NPC_saidan&amp;marosiel_NP"/>
 		</spawn>
 		<!-- Sailroc -->
 		<spawn npc_id="830814" respawn_time="295">
@@ -2659,7 +2659,7 @@
 		</spawn>
 		<!-- Sakeris -->
 		<spawn npc_id="830943" respawn_time="295">
-			<spot x="445.9" y="2299.33" z="196.04752" h="105" walker_id="5F36A2DC8F86D56B48CA725D263CE9740AE9BE39"/>
+			<spot x="445.9" y="2299.33" z="196.04752" h="105" route="NPC_soirof_NP"/>
 		</spawn>
 		<!-- Salee -->
 		<spawn npc_id="830374" respawn_time="295">
@@ -2674,7 +2674,7 @@
 		</spawn>
 		<!-- Saniel -->
 		<spawn npc_id="830971" respawn_time="295">
-			<spot x="2659.73" y="2577.34" z="355.54126" h="7" walker_id="09591F5DEFE66C324FC4EF5C8AF7A7375DE60DAF"/>
+			<spot x="2659.73" y="2577.34" z="355.54126" h="7" route="NPC_saniel_NP"/>
 		</spawn>
 		<!-- Sanina -->
 		<spawn npc_id="830474" respawn_time="295">
@@ -2686,7 +2686,7 @@
 		</spawn>
 		<!-- Sarazane -->
 		<spawn npc_id="830482" respawn_time="295">
-			<spot x="389.94" y="1661.12" z="128.0075" h="90" walker_id="09DEF1DE1C181B790C2A15BBCE2FDDAFB7961E4F"/>
+			<spot x="389.94" y="1661.12" z="128.0075" h="90" route="NPC_Sarazane_NP"/>
 		</spawn>
 		<!-- Sarek -->
 		<spawn npc_id="830818" respawn_time="295">
@@ -2714,7 +2714,7 @@
 		</spawn>
 		<!-- Saruba -->
 		<spawn npc_id="830963" respawn_time="295">
-			<spot x="2821.07" y="912.13" z="94.80812" h="62" walker_id="B16793251A96179A06629B5CE031FF0D91E9B039" walker_index="1"/>
+			<spot x="2821.07" y="912.13" z="94.80812" h="62" route="NPC_cerman&amp;peidora&amp;neraiman&amp;sarubia_NP" walker_index="1"/>
 		</spawn>
 		<!-- Sasarunerk -->
 		<spawn npc_id="830165" respawn_time="295">
@@ -2738,11 +2738,11 @@
 		</spawn>
 		<!-- Seimus -->
 		<spawn npc_id="830941" respawn_time="295">
-			<spot x="2434.75" y="2708.77" z="343.65625" h="7" walker_id="0560CA3E1CE5B1E8BA5BB64ABE4A7F23EB30CB18"/>
+			<spot x="2434.75" y="2708.77" z="343.65625" h="7" route="NPC_seiman_NP"/>
 		</spawn>
 		<!-- Selreif -->
 		<spawn npc_id="830931" respawn_time="295">
-			<spot x="2366.32" y="2111.82" z="255.28752" h="7" walker_id="9E8D3DA584A4AB399F4D01AC606B93FECEC81761"/>
+			<spot x="2366.32" y="2111.82" z="255.28752" h="7" route="NPC_selreif_NP"/>
 		</spawn>
 		<!-- Semorunerk -->
 		<spawn npc_id="830214" respawn_time="295">
@@ -2750,7 +2750,7 @@
 		</spawn>
 		<!-- Senislav -->
 		<spawn npc_id="830423" respawn_time="295">
-			<spot x="2237.03" y="865.28" z="72.6856" h="7" walker_id="CA417BB1D1D412756B631B9149B867575F0D76EF"/>
+			<spot x="2237.03" y="865.28" z="72.6856" h="7" route="NPC_Ruhtrak_NP"/>
 		</spawn>
 		<!-- Seorin -->
 		<spawn npc_id="830117" respawn_time="295">
@@ -2986,7 +2986,7 @@
 		</spawn>
 		<!-- Siniel -->
 		<spawn npc_id="830986" respawn_time="295">
-			<spot x="1890.08" y="1460.1" z="108.25" h="106" walker_id="D86A935E9D2C582ABCDDBECFA8AD7730D88A1220"/>
+			<spot x="1890.08" y="1460.1" z="108.25" h="106" route="NPC_diokel&amp;siniel&amp;ofo&amp;deriana_NP"/>
 		</spawn>
 		<!-- Sizmonerk -->
 		<spawn npc_id="830527" respawn_time="295">
@@ -3064,7 +3064,7 @@
 		</spawn>
 		<!-- Solda -->
 		<spawn npc_id="830478" respawn_time="295">
-			<spot x="373.89" y="1796.86" z="137.375" h="7" walker_id="2963AC99E169BCFA19FE60E6DFF36A0D36A0990C"/>
+			<spot x="373.89" y="1796.86" z="137.375" h="7" route="NPC_Solda_NP"/>
 		</spawn>
 		<!-- Sonor -->
 		<spawn npc_id="830427" respawn_time="295">
@@ -3125,11 +3125,11 @@
 		</spawn>
 		<!-- Stefantus -->
 		<spawn npc_id="830508" respawn_time="295">
-			<spot x="2824.12" y="2487.86" z="363.90625" h="7" walker_id="ACE569547197018D5A283F1CB25805B4B31A2017"/>
+			<spot x="2824.12" y="2487.86" z="363.90625" h="7" route="NPC_Haypean_NP"/>
 		</spawn>
 		<!-- Stepkan -->
 		<spawn npc_id="830493" respawn_time="295">
-			<spot x="1169.67" y="2165.46" z="189.125" h="61" walker_id="8C6932ED323D67FBB165870C86C91F10E42774B4"/>
+			<spot x="1169.67" y="2165.46" z="189.125" h="61" route="NPC_Elizien&amp;Epikan&amp;Enialla_NP"/>
 		</spawn>
 		<!-- Stonewall Village Gardener -->
 		<spawn npc_id="831296" respawn_time="295">
@@ -3222,23 +3222,23 @@
 		</spawn>
 		<!-- Teilman -->
 		<spawn npc_id="830975" respawn_time="295">
-			<spot x="1573.13" y="458.3" z="88.625" h="7" walker_id="00BF5AF932189B74CC18AC1EEC6F339D8584C253"/>
+			<spot x="1573.13" y="458.3" z="88.625" h="7" route="NPC_teisinel_NP"/>
 		</spawn>
 		<!-- Teinof -->
 		<spawn npc_id="830936" respawn_time="295">
-			<spot x="2279.91" y="277.35" z="74.875" h="7" walker_id="2FD120A4AB503768AB997984940CBEB0A581E664"/>
+			<spot x="2279.91" y="277.35" z="74.875" h="7" route="NPC_teinof_NP"/>
 		</spawn>
 		<!-- Telridan -->
 		<spawn npc_id="830920" respawn_time="295">
-			<spot x="2637.49" y="432.06" z="75.75" h="107" walker_id="8B1A15C089AE2B707B800092B47360F4F3A649A9"/>
+			<spot x="2637.49" y="432.06" z="75.75" h="107" route="NPC_telridan&amp;beganel&amp;osiroc&amp;teraina_NP"/>
 		</spawn>
 		<!-- Tenaira -->
 		<spawn npc_id="830747" respawn_time="295">
-			<spot x="1003.57" y="1490.79" z="99.625" walker_id="995BC78CF6A818E6B07193DFCBB102C5B1E36748"/>
+			<spot x="1003.57" y="1490.79" z="99.625" route="NPC_tenaira_NP"/>
 		</spawn>
 		<!-- Teraina -->
 		<spawn npc_id="830985" respawn_time="295">
-			<spot x="2637.49" y="432.06" z="75.75" h="107" walker_id="8B1A15C089AE2B707B800092B47360F4F3A649A9"/>
+			<spot x="2637.49" y="432.06" z="75.75" h="107" route="NPC_telridan&amp;beganel&amp;osiroc&amp;teraina_NP"/>
 		</spawn>
 		<!-- Terbokel -->
 		<spawn npc_id="830714" respawn_time="295">
@@ -3246,7 +3246,7 @@
 		</spawn>
 		<!-- Terof -->
 		<spawn npc_id="830949" respawn_time="295">
-			<spot x="961.38" y="632.86" z="136.91376" h="89" walker_id="6E3D1CD8F9EF330EC11584A9014B43A066E917CD"/>
+			<spot x="961.38" y="632.86" z="136.91376" h="89" route="NPC_greira&amp;terof_NP"/>
 		</spawn>
 		<!-- Thoraman -->
 		<spawn npc_id="830467" respawn_time="295">
@@ -3262,11 +3262,11 @@
 		</spawn>
 		<!-- Tiarado -->
 		<spawn npc_id="830447" respawn_time="295">
-			<spot x="1871.48" y="2551.23" z="240.81375" h="7" walker_id="8E95EADF51D0BE2D6EC2130F82C0CD5FC8D7B99D"/>
+			<spot x="1871.48" y="2551.23" z="240.81375" h="7" route="NPC_Tiarado_NP"/>
 		</spawn>
 		<!-- Tiariel -->
 		<spawn npc_id="830969" respawn_time="295">
-			<spot x="2721.57" y="1987.77" z="345.375" h="7" walker_id="DF7D9F7C610C09AC79E233F5E725667A2816956D"/>
+			<spot x="2721.57" y="1987.77" z="345.375" h="7" route="NPC_tiariel_NP"/>
 		</spawn>
 		<!-- Tienen -->
 		<spawn npc_id="830829" respawn_time="295">
@@ -3274,7 +3274,7 @@
 		</spawn>
 		<!-- Tionel -->
 		<spawn npc_id="830958" respawn_time="295">
-			<spot x="1788.0" y="203.24" z="78.510216" h="83" walker_id="BFD7D84C2A47BF735F12BE791D2C59AF1041FE90"/>
+			<spot x="1788.0" y="203.24" z="78.510216" h="83" route="NPC_daokel&amp;tionel_NP"/>
 		</spawn>
 		<!-- Tirakeon -->
 		<spawn npc_id="830631" respawn_time="295">
@@ -3290,7 +3290,7 @@
 		</spawn>
 		<!-- Tomsa -->
 		<spawn npc_id="830426" respawn_time="295">
-			<spot x="2095.19" y="977.76" z="80.875" h="7" walker_id="CF298A5F651D6A904CB48A9CBF6B16A743919960"/>
+			<spot x="2095.19" y="977.76" z="80.875" h="7" route="NPC_Jiurie_NP"/>
 		</spawn>
 		<!-- Torik -->
 		<spawn npc_id="830099" respawn_time="295">
@@ -3302,7 +3302,7 @@
 		</spawn>
 		<!-- Tosino -->
 		<spawn npc_id="830932" respawn_time="295">
-			<spot x="781.2" y="2666.1" z="211.75" h="53" walker_id="DFC3FF682D1AB0598F043722C5584D2252E6E093"/>
+			<spot x="781.2" y="2666.1" z="211.75" h="53" route="NPC_tosino_NP"/>
 		</spawn>
 		<!-- Trikel -->
 		<spawn npc_id="830812" respawn_time="295">
@@ -3314,11 +3314,11 @@
 		</spawn>
 		<!-- Tunkel -->
 		<spawn npc_id="830485" respawn_time="295">
-			<spot x="769.76" y="2658.71" z="211.54437" h="26" walker_id="D213537D29B2A45A8445DB2E62F02AEA900C946F"/>
+			<spot x="769.76" y="2658.71" z="211.54437" h="26" route="NPC_Tunkel_NP"/>
 		</spawn>
 		<!-- Ursiten -->
 		<spawn npc_id="830917" respawn_time="295">
-			<spot x="1605.87" y="930.33" z="76.76625" walker_id="AD27146A9009CCDDC94239D28ADEE2C413F91354"/>
+			<spot x="1605.87" y="930.33" z="76.76625" route="NPC_orositen&amp;Dina_NP"/>
 		</spawn>
 		<!-- Valkir -->
 		<spawn npc_id="830104" respawn_time="295">
@@ -3330,7 +3330,7 @@
 		</spawn>
 		<!-- Vartine -->
 		<spawn npc_id="830431" respawn_time="295">
-			<spot x="739.33" y="793.33" z="141.625" h="7" walker_id="D7F2722EC066C0C1A54D40D16A8D1BF4D0764EB0"/>
+			<spot x="739.33" y="793.33" z="141.625" h="7" route="NPC_Vaartine_NP"/>
 		</spawn>
 		<!-- Verdant Ridge Village Gardener -->
 		<spawn npc_id="831293" respawn_time="295">
@@ -3395,7 +3395,7 @@
 		</spawn>
 		<!-- Winok -->
 		<spawn npc_id="830956" respawn_time="295">
-			<spot x="511.16" y="1084.18" z="163.8025" h="57" walker_id="29557B83FC5E1F64603EA22DCD9292515FEE48BF"/>
+			<spot x="511.16" y="1084.18" z="163.8025" h="57" route="NPC_karlonof&amp;orisia_NP"/>
 		</spawn>
 		<!-- Winter Agrint -->
 		<spawn npc_id="218865">
@@ -3412,11 +3412,11 @@
 		</spawn>
 		<!-- Wulf -->
 		<spawn npc_id="830933" respawn_time="295">
-			<spot x="382.75" y="1653.8" z="126.65938" h="7" walker_id="DC781EB913C62D70EC63F35B301439DC6B53095B"/>
+			<spot x="382.75" y="1653.8" z="126.65938" h="7" route="NPC_gaf_NP"/>
 		</spawn>
 		<!-- Zael -->
 		<spawn npc_id="830446" respawn_time="295">
-			<spot x="1633.68" y="2472.5" z="227.375" h="7" walker_id="DFDE812922FF65D9F0A7CC2DF8B44F34EC7F5EA7"/>
+			<spot x="1633.68" y="2472.5" z="227.375" h="7" route="NPC_Zael_NP"/>
 		</spawn>
 		<!-- Zarkel -->
 		<spawn npc_id="830801" respawn_time="295">
@@ -3424,7 +3424,7 @@
 		</spawn>
 		<!-- Zeiden -->
 		<spawn npc_id="830929" respawn_time="295">
-			<spot x="968.26" y="2071.32" z="185.0825" h="7" walker_id="AEA49011A123FE0EA4ED6F1FD75C517AF4D4F250"/>
+			<spot x="968.26" y="2071.32" z="185.0825" h="7" route="NPC_weiden_NP"/>
 		</spawn>
 		<!-- Zephyr Village Gardener -->
 		<spawn npc_id="831292" respawn_time="295">

@@ -92,18 +92,18 @@
 		<!-- shulack mercenary veteran assaulter -->
 		<spawn npc_id="235569">
 			<spot x="1045.396" y="1222.3801" z="315.625" h="76"/>
-			<spot x="901.3201" y="876.802" z="278.4352" h="4" walker_id="9229AEDCBA60AB21BCCA485AE6AA5D8CB7FC9C1F"/>
-			<spot x="955.7106" y="924.274" z="296.63306" h="108" walker_id="CD104F2A0F783C3049CFC4A96581750097FDF5AF"/>
-			<spot x="1030.9761" y="421.37915" z="295.31448" h="90" walker_id="2E5A8621AE816EC168A93D05278E2395B4B03F6D"/>
+			<spot x="901.3201" y="876.802" z="278.4352" h="4" route="NPCPathB_section7"/>
+			<spot x="955.7106" y="924.274" z="296.63306" h="108" route="NPCPathIDLDF5_UNDER_02_Design2"/>
+			<spot x="1030.9761" y="421.37915" z="295.31448" h="90" route="NPCPathA_section10"/>
 			<spot x="1052.5671" y="1286.97" z="327.58954" h="46"/>
 			<spot x="1040.5594" y="1305.2727" z="327.75" h="102"/>
 		</spawn>
 		<!-- shulack mercenary watcher -->
 		<spawn npc_id="235565">
-			<spot x="1044.2186" y="1225.0408" z="315.625" h="77"/>
+			<spot x="1044.2186" y="1225.0408" z="315.625" h="77" route="NPCPathMob2"/>
 			<spot x="1036.2861" y="872.7924" z="281.10327" h="58"/>
 			<spot x="1040.706" y="426.77542" z="295.53564" h="60"/>
-			<spot x="1022.83636" y="426.50882" z="295.70526" h="0"/>
+			<spot x="1022.83" y="428.43" z="295.4026" h="0" route="NPCPathA_section2"/>
 			<spot x="1055.3204" y="1287.0828" z="327.89777" h="41"/>
 		</spawn>
 		<!-- shulack mercenary elite scout -->
@@ -150,12 +150,12 @@
 		</spawn>
 		<!-- Research Team Veteran Outrider -->
 		<spawn npc_id="235577">
-			<spot x="1025.73" y="501.92" z="285.27997" h="60" walker_id="idldf5_under_02_npcpathidldf5_under_02_design37"/>
-			<spot x="1080.7654" y="501.94965" z="285.27997" h="60" walker_id="idldf5_under_02_NPCPathIDLDF5_UNDER_02_Design48"/>
+			<spot x="1025.73" y="501.92" z="285.27997" h="60" route="NPCPathIDLDF5_UNDER_02_Design37"/>
+			<spot x="1080.7654" y="501.94965" z="285.27997" h="60" route="NPCPathIDLDF5_UNDER_02_Design48"/>
 		</spawn>
 		<!-- research team elite assassin -->
 		<spawn npc_id="235581">
-			<spot x="872.45166" y="965.0055" z="293.7218" h="49" walker_id="idldf5_under_02_NPCPathMob3"/>
+			<spot x="872.45166" y="965.0055" z="293.7218" h="49" route="NPCPathMob3"/>
 			<spot x="934.1963" y="927.6514" z="292.91888" h="52"/>
 			<spot x="854.1846" y="909.8371" z="292.7617" h="50"/>
 		</spawn>
@@ -238,7 +238,7 @@
 		</spawn>
 		<!-- Bodyguard Girakin -->
 		<spawn npc_id="235656">
-			<spot x="1057.59" y="899.17" z="282.5872" h="50" walker_id="idldf5_under_02_NPCPathIDLDF5_UNDER_02_Design9"/>
+			<spot x="1057.59" y="899.17" z="282.5872" h="50" route="NPCPathIDLDF5_UNDER_02_Design9"/>
 		</spawn>
 		<!-- Bodyguard Yatakin -->
 		<spawn npc_id="235655">

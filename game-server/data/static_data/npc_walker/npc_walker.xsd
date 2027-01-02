@@ -1,35 +1,53 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 	<xs:include schemaLocation="../import.xsd"/>
-	<xs:element name="npc_walker" type="Wlk" />
-	<xs:complexType name="Wlk">
+	<xs:element name="npc_walker" type="WalkersData"/>
+
+	<xs:complexType name="WalkersData">
 		<xs:sequence>
-			<xs:element ref="import" minOccurs="0" maxOccurs="unbounded" />
-			<xs:element minOccurs="0" maxOccurs="unbounded" name="walker_template" type="WlkTemplate" />
+			<xs:element ref="import" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="walker_map" type="WalkerMap" minOccurs="0" maxOccurs="unbounded">
+				<xs:unique name="unique-route-id">
+					<xs:selector xpath="route"/>
+					<xs:field xpath="@id"/>
+				</xs:unique>
+			</xs:element>
 		</xs:sequence>
 	</xs:complexType>
-	<xs:complexType name="WlkTemplate">
+
+	<xs:complexType name="WalkerMap">
 		<xs:sequence>
-			<xs:element minOccurs="0" maxOccurs="unbounded" name="routestep" type="RouteStep" />
+			<xs:element name="route" type="WalkerRoute" minOccurs="0" maxOccurs="unbounded"/>
 		</xs:sequence>
-		<xs:attribute name="route_id" type="xs:string" use="required" />
-		<xs:attribute name="pool" type="xs:int" default="1" />
-		<xs:attribute name="formation" type="formationType" use="optional" default="POINT" />
-		<xs:attribute name="rows" type="xs:string" use="optional" />
-		<xs:attribute name="loop_type" type="LoopType" use="optional" default="NORMAL"/>
+		<xs:attribute name="map_id" type="xs:int" use="required"/>
 	</xs:complexType>
+
+	<xs:complexType name="WalkerRoute">
+		<xs:sequence>
+			<xs:element name="step" type="RouteStep" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:string" use="required"/>
+		<xs:attribute name="rows" type="IntList"/>
+		<xs:attribute name="loop" type="LoopType" default="NORMAL"/>
+	</xs:complexType>
+
 	<xs:complexType name="RouteStep">
-		<xs:attribute name="x" type="xs:float" use="required" />
-		<xs:attribute name="y" type="xs:float" use="required" />
-		<xs:attribute name="z" type="xs:float" use="required" />
-		<xs:attribute name="rest_time" type="xs:int" use="optional" default="0" />
+		<xs:attribute name="x" type="xs:float" use="required"/>
+		<xs:attribute name="y" type="xs:float" use="required"/>
+		<xs:attribute name="z" type="xs:float" use="required"/>
+		<xs:attribute name="rest_time" type="xs:int" default="0"/>
+		<xs:attribute name="move_motion" type="xs:byte" default="0"/>
+		<xs:attribute name="stay_motion" type="xs:byte" default="0"/>
+		<xs:attribute name="arrival_motion" type="xs:byte" default="0"/>
+		<xs:attribute name="departure_motion" type="xs:byte" default="0"/>
+		<xs:attribute name="arrival_msg" type="xs:int" default="0"/>
+		<xs:attribute name="departure_msg" type="xs:int" default="0"/>
 	</xs:complexType>
-	<xs:simpleType name="formationType">
-		<xs:restriction base="xs:string">
-			<xs:enumeration value="POINT" />
-			<xs:enumeration value="SQUARE" />
-		</xs:restriction>
+
+	<xs:simpleType name="IntList">
+		<xs:list itemType="xs:int"/>
 	</xs:simpleType>
+
 	<xs:simpleType name="LoopType">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="NONE"/>

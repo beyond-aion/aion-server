@@ -7,7 +7,6 @@ import com.aionemu.gameserver.ai.manager.SimpleAttackManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
 import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.AIConfig;
-import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.controllers.attack.AggroList;
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.controllers.movement.NpcMoveController;
@@ -16,7 +15,6 @@ import com.aionemu.gameserver.model.TribeClass;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
-import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
 import com.aionemu.gameserver.model.skill.NpcSkillList;
 import com.aionemu.gameserver.model.stats.container.NpcLifeStats;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
@@ -106,8 +104,6 @@ public abstract class NpcAI extends AITemplate<Npc> {
 
 	@Override
 	protected void handleDeactivate() {
-		if (SiegeConfig.BALAUR_AUTO_ASSAULT && getOwner() instanceof SiegeNpc || getOwner().isRaidMonster())
-			return;
 		ActivateEventHandler.onDeactivate(this);
 	}
 
@@ -154,7 +150,6 @@ public abstract class NpcAI extends AITemplate<Npc> {
 				WorldType wt = getOwner().getWorldType();
 				yield wt == WorldType.ABYSS || wt != WorldType.ELYSEA && wt != WorldType.ASMODAE && apRewardingRaces.contains(getRace());
 			}
-			case REMOVE_EFFECTS_ON_MAP_REGION_DEACTIVATE -> !getOwner().isInInstance();
 			default -> false;
 		};
 	}
@@ -170,7 +165,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 				yield PositionUtil.isInRange(getOwner(), spawn.getX(), spawn.getY(), spawn.getZ(), 1);
 			}
 			case FOLLOWING -> FollowEventHandler.isInRange(this, getOwner().getTarget());
-			case WALKING, FORCED_WALKING -> getSubState() == AISubState.TALK || WalkManager.isArrivedAtPoint(this);
+			case WALKING, FORCED_WALKING -> WalkManager.isArrivedAtPoint(this);
 			default -> true;
 		};
 	}

@@ -47,7 +47,7 @@
 		</spawn>
 		<!-- Agamemnon -->
 		<spawn npc_id="203769" respawn_time="295">
-			<spot x="1649.3" y="1507.29" z="548.87134" h="90" walker_id="542CE08FFE3E598B798BC12A9058D3D6C35391FB"/>
+			<spot x="1649.3" y="1507.29" z="548.87134" h="90" route="LC1_SUB3_NPCPath_Acimemnon"/>
 		</spawn>
 		<!-- Aithra -->
 		<spawn npc_id="203754" respawn_time="295">
@@ -59,7 +59,7 @@
 		</spawn>
 		<!-- Akeas -->
 		<spawn npc_id="203722" respawn_time="295">
-			<spot x="1358.26" y="1511.87" z="569.07965" h="60" walker_id="3C3CD5FAF7ED1319189EB402556EB4C870A55653"/>
+			<spot x="1358.26" y="1511.87" z="569.07965" h="60" route="LC1_SUB1_NPCPath_Ikeas"/>
 		</spawn>
 		<!-- Akeri -->
 		<spawn npc_id="203768" respawn_time="295">
@@ -99,7 +99,7 @@
 		</spawn>
 		<!-- Andu -->
 		<spawn npc_id="798391" respawn_time="295">
-			<spot x="1623.15" y="1556.92" z="549.623" h="70" walker_id="B0B98681337984AA4042DE5DDC200E12DA9F89E6"/>
+			<spot x="1623.15" y="1556.92" z="549.623" h="70" route="LC1_NPC_Path_Andu"/>
 		</spawn>
 		<!-- Angparinerk -->
 		<spawn npc_id="798010" respawn_time="295">
@@ -123,11 +123,11 @@
 		</spawn>
 		<!-- Arion -->
 		<spawn npc_id="203871" respawn_time="295">
-			<spot x="1666.13" y="1357.54" z="557.2329" h="15" walker_id="688C63508BE3F16F153F73E9F8177EC6FA61D484"/>
+			<spot x="1666.13" y="1357.54" z="557.2329" h="15" route="LC1_SUB_G_NPCPath_Arion"/>
 		</spawn>
 		<!-- Atia -->
 		<spawn npc_id="203825" respawn_time="295">
-			<spot x="1892.94" y="1602.64" z="590.01184" walker_id="B66F7D9377C145CBFCD38FD86CE33CAB23FA1AFF"/>
+			<spot x="1892.94" y="1602.64" z="590.01184" route="LC1_SUB5_NPCPath_Atia"/>
 		</spawn>
 		<!-- Atifure -->
 		<spawn npc_id="203884" respawn_time="295">
@@ -139,7 +139,7 @@
 		</spawn>
 		<!-- Avrus -->
 		<spawn npc_id="203770" respawn_time="295">
-			<spot x="1811.71" y="1550.08" z="579.0594" h="90" walker_id="689B9E819118249397B2DD115443971D7B4D7C01"/>
+			<spot x="1811.71" y="1550.08" z="579.0594" h="90" route="LC1_SUB3_NPCPath_Avrus"/>
 		</spawn>
 		<!-- Ballos -->
 		<spawn npc_id="203826" respawn_time="295">
@@ -167,7 +167,7 @@
 		</spawn>
 		<!-- Benes -->
 		<spawn npc_id="203810" respawn_time="295">
-			<spot x="1946.97" y="1568.94" z="590.40906" h="60" walker_id="3C50A69DB5309DFA8B3916923BDF3F9D1BB9FF00"/>
+			<spot x="1946.97" y="1568.94" z="590.40906" h="60" route="LC1_SUB5_NPCPath_Benes"/>
 		</spawn>
 		<!-- Benorun -->
 		<spawn npc_id="203846" respawn_time="295">
@@ -228,7 +228,7 @@
 		</spawn>
 		<!-- Cinna -->
 		<spawn npc_id="798446" respawn_time="295">
-			<spot x="1624.85" y="1495.67" z="549.5507" h="90" walker_id="3C1E288F46F2F579A1B8B33BC040952B7924C96A"/>
+			<spot x="1624.85" y="1495.67" z="549.5507" h="90" route="LC1_NPC_Path_Gren"/>
 		</spawn>
 		<!-- Cinuos -->
 		<spawn npc_id="205549" respawn_time="295">
@@ -374,7 +374,7 @@
 		</spawn>
 		<!-- Etere -->
 		<spawn npc_id="203873" respawn_time="295">
-			<spot x="1529.58" y="1559.73" z="573.0382" h="38" walker_id="E96DFB914D0AC7D2967EBE97630CFF91E060D619"/>
+			<spot x="1529.58" y="1559.73" z="573.0382" h="38" route="LC1_SUB2_NPCPath_Etere"/>
 		</spawn>
 		<!-- Etonia -->
 		<spawn npc_id="798398" respawn_time="295">
@@ -422,7 +422,7 @@
 		</spawn>
 		<!-- Feyshunerk -->
 		<spawn npc_id="798019" respawn_time="295">
-			<spot x="1739.16" y="2078.01" z="517.9073" h="115" walker_id="993C49E2073739C592EF12654D6DA4DCD28D0A2C"/>
+			<spot x="1739.16" y="2078.01" z="517.9073" h="115" route="LC1_SUB8_NPCPath_Shugo_c11"/>
 		</spawn>
 		<!-- Fermina -->
 		<spawn npc_id="203771" respawn_time="295">
@@ -507,7 +507,7 @@
 		</spawn>
 		<!-- Hether -->
 		<spawn npc_id="203869" respawn_time="295">
-			<spot x="1918.91" y="1511.69" z="590.01105" h="60" walker_id="DE02101D412E196AF6C492B83BD7B3833239E64C"/>
+			<spot x="1918.91" y="1511.69" z="590.01105" h="60" route="LC1_SUB5_NPCPath_Eris"/>
 		</spawn>
 		<!-- Hikarunerk -->
 		<spawn npc_id="798378" respawn_time="295">
@@ -535,7 +535,7 @@
 		</spawn>
 		<!-- Iana -->
 		<spawn npc_id="203862" respawn_time="295">
-			<spot x="1811.11" y="2078.15" z="527.92944" h="87" walker_id="C27CF28B807915BE9AEBD1B131E682F45144D728"/>
+			<spot x="1811.11" y="2078.15" z="527.92944" h="87" route="LC1_SUB8_NPCPath_Iana"/>
 		</spawn>
 		<!-- Idomeneus -->
 		<spawn npc_id="203879" respawn_time="295">
@@ -595,7 +595,7 @@
 		</spawn>
 		<!-- Jordan -->
 		<spawn npc_id="203747" respawn_time="295">
-			<spot x="1576.14" y="1616.07" z="563.4386" h="96" walker_id="6D1D49B75608A076FFF882A987A0D83921633F01"/>
+			<spot x="1576.14" y="1616.07" z="563.4386" h="96" route="LC1_SUB2_NPCPath_Children"/>
 		</spawn>
 		<!-- Jucleas -->
 		<spawn npc_id="203752" respawn_time="295">
@@ -655,7 +655,7 @@
 		</spawn>
 		<!-- Kris -->
 		<spawn npc_id="203746" respawn_time="295">
-			<spot x="1576.14" y="1616.07" z="563.4386" h="60" walker_id="6D1D49B75608A076FFF882A987A0D83921633F01"/>
+			<spot x="1576.14" y="1616.07" z="563.4386" h="60" route="LC1_SUB2_NPCPath_Children"/>
 		</spawn>
 		<!-- Kumnen -->
 		<spawn npc_id="203743" respawn_time="295">
@@ -677,7 +677,7 @@
 		</spawn>
 		<!-- Laitos -->
 		<spawn npc_id="203867" respawn_time="295">
-			<spot x="1791.33" y="2175.36" z="527.9234" h="60" walker_id="44A3B0091FB102D32C144F88C78848605916010E"/>
+			<spot x="1791.33" y="2175.36" z="527.9234" h="60" route="LC1_SUB8_NPCPath_Laitos"/>
 		</spawn>
 		<!-- Layla -->
 		<spawn npc_id="203820" respawn_time="295">
@@ -685,7 +685,7 @@
 		</spawn>
 		<!-- Layrunerk -->
 		<spawn npc_id="798020" respawn_time="295">
-			<spot x="1845.3" y="2046.28" z="517.9073" h="22" walker_id="3B43AF5BB8AC7105CE689CB389DEFBE583B00039"/>
+			<spot x="1845.3" y="2046.28" z="517.9073" h="22" route="LC1_SUB8_NPCPath_Shugo_c12"/>
 		</spawn>
 		<!-- Lamid -->
 		<spawn npc_id="203895" respawn_time="295">
@@ -749,7 +749,7 @@
 		</spawn>
 		<!-- Libitina -->
 		<spawn npc_id="203870" respawn_time="295">
-			<spot x="1496.38" y="1446.33" z="572.8724" h="77" walker_id="D9E38819C01A85E27BE8CC955648D8F62E9AF497"/>
+			<spot x="1496.38" y="1446.33" z="572.8724" h="77" route="LC1_SUB2_NPCPath_Libitina"/>
 		</spawn>
 		<!-- Likesan -->
 		<spawn npc_id="203703" respawn_time="295">
@@ -765,7 +765,7 @@
 		</spawn>
 		<!-- Ludina -->
 		<spawn npc_id="203852" respawn_time="295">
-			<spot x="1827.2" y="2182.74" z="528.5118" h="83" walker_id="8317628F64AC2D04CAD64C0C17BB14FE8073E298"/>
+			<spot x="1827.2" y="2182.74" z="528.5118" h="83" route="LC1_SUB_Path_D_Ludina"/>
 		</spawn>
 		<!-- Luelas -->
 		<spawn npc_id="203785" respawn_time="295">
@@ -793,7 +793,7 @@
 		</spawn>
 		<!-- Lustiena -->
 		<spawn npc_id="203868" respawn_time="295">
-			<spot x="1655.63" y="1649.91" z="548.73425" h="87" walker_id="5A23467206A49934755C510330016D5D2698909F"/>
+			<spot x="1655.63" y="1649.91" z="548.73425" h="87" route="LC1_SUB3_NPCPath_Lustiena"/>
 		</spawn>
 		<!-- Macus -->
 		<spawn npc_id="203758" respawn_time="295">
@@ -873,7 +873,7 @@
 		</spawn>
 		<!-- Mich -->
 		<spawn npc_id="203745" respawn_time="295">
-			<spot x="1576.14" y="1616.07" z="563.4386" h="34" walker_id="6D1D49B75608A076FFF882A987A0D83921633F01"/>
+			<spot x="1576.14" y="1616.07" z="563.4386" h="34" route="LC1_SUB2_NPCPath_Children"/>
 		</spawn>
 		<!-- Mikarinerk -->
 		<spawn npc_id="798320" respawn_time="295">
@@ -945,7 +945,7 @@
 		</spawn>
 		<!-- Morgana -->
 		<spawn npc_id="203865" respawn_time="295">
-			<spot x="1787.93" y="2079.47" z="527.92944" h="30" walker_id="90DB30E57A5FABE649D38F8376D50F30387286F3"/>
+			<spot x="1787.93" y="2079.47" z="527.92944" h="30" route="LC1_SUB8_NPCPath_Morgana"/>
 		</spawn>
 		<!-- Mustapino -->
 		<spawn npc_id="203859" respawn_time="295">
@@ -961,7 +961,7 @@
 		</spawn>
 		<!-- Nephalion -->
 		<spawn npc_id="203824" respawn_time="295">
-			<spot x="1888.07" y="1412.61" z="590.0084" walker_id="11CEF6A55CF383F616878F6105E1E61DAFA57575"/>
+			<spot x="1888.07" y="1412.61" z="590.0084" route="LC1_SUB5_NPCPath_Nephalion"/>
 		</spawn>
 		<!-- Nepis -->
 		<spawn npc_id="203875" respawn_time="295">
@@ -977,7 +977,7 @@
 		</spawn>
 		<!-- Nidia -->
 		<spawn npc_id="203872" respawn_time="295">
-			<spot x="1988.21" y="1726.46" z="576.7586" h="60" walker_id="594BB47E13A83BEF5F4F064EE4E3090B275A3BBB"/>
+			<spot x="1988.21" y="1726.46" z="576.7586" h="60" route="LC1_SUB7_NPCPath_Nidia"/>
 		</spawn>
 		<!-- Nitato -->
 		<spawn npc_id="203774" respawn_time="295">
@@ -1217,7 +1217,7 @@
 		</spawn>
 		<!-- Thersites -->
 		<spawn npc_id="203893" respawn_time="295">
-			<spot x="1755.33" y="1401.62" z="575.85266" walker_id="EAAAD62D428C4327ABD8749DE6E7F05E90023832"/>
+			<spot x="1755.33" y="1401.62" z="575.85266" route="LC1_SUB5_NPCPath_Tersites"/>
 		</spawn>
 		<!-- Thorntail Scolopen -->
 		<spawn npc_id="211274" respawn_time="295">
@@ -1270,7 +1270,7 @@
 		</spawn>
 		<!-- Ulbert -->
 		<spawn npc_id="203723" respawn_time="295">
-			<spot x="1398.71" y="1512.01" z="572.99426" h="80" walker_id="B7035D40E51AB5562CA9A56DFC3D7695B32A63B9"/>
+			<spot x="1398.71" y="1512.01" z="572.99426" h="80" route="LC1_SUB1_NPCPath_Ulbert"/>
 		</spawn>
 		<!-- Undin -->
 		<spawn npc_id="798450" respawn_time="295">

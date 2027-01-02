@@ -2393,6 +2393,16 @@
 			<item id="187100018"/><!-- Marchutan's Plume: Magic Boost -->
 		</set>
 	</decomposable>
+	<decomposable item_id="188053304" override="true"><!-- Expeditionary Force Ceramium Medal Box -->
+		<set>
+			<item id="186000242" count="2" chance="25" /><!-- Ceramium Medal -->
+			<item id="186000242" chance="25" /><!-- Ceramium Medal -->
+			<item id="186000243" count="9" chance="12.5" /><!-- Fragmented Ceramium -->
+			<item id="186000243" count="7" chance="12.5" /><!-- Fragmented Ceramium -->
+			<item id="186000243" count="5" chance="12.5" /><!-- Fragmented Ceramium -->
+			<item id="186000243" count="3" chance="12.5" /><!-- Fragmented Ceramium -->
+		</set>
+	</decomposable>
 	<decomposable item_id="188053322" override="true"><!-- Levinshor Alliance Manastone Box -->
 		<set>
 			<item id="167000758" chance="7.31" /><!-- Manastone: HP +80 -->

@@ -15,7 +15,7 @@
 		</spawn>
 		<!-- Assistant Navigator Kurta -->
 		<spawn npc_id="233364">
-			<spot x="618.95" y="418.74" z="410.55127" h="45" walker_id="754E8ACC499A572DC8FFF17D699DB68D0FB91D84"/>
+			<spot x="618.95" y="418.74" z="410.55127" h="45" route="Path_IDDreadgion_03_DrakanFiNamedAB_60_Ae"/>
 		</spawn>
 		<!-- Balaur Supplies -->
 		<spawn npc_id="701440">
@@ -50,7 +50,7 @@
 		</spawn>
 		<!-- Chief Navigator Adhari -->
 		<spawn npc_id="233363">
-			<spot x="339.26" y="421.59" z="410.54947" h="107" walker_id="DAE92298B28D77CB9783C48171AF1CC345C252FB"/>
+			<spot x="339.26" y="421.59" z="410.54947" h="107" route="Path_IDDreadgion_03_DrakanFiNamedAA_60_Ae"/>
 		</spawn>
 		<!-- Drop Authority Surkana -->
 		<spawn npc_id="701448">
@@ -62,7 +62,7 @@
 		</spawn>
 		<!-- Engineer Tapisha -->
 		<spawn npc_id="233369">
-			<spot x="477.12" y="296.87" z="402.27844" walker_id="92A265A4B77BADC8E2C5EC28E7050E87AB478B74"/>
+			<spot x="477.12" y="296.87" z="402.27844" route="Path_IDDreadgion_03_DrakanPrNamedD_60_Ae"/>
 		</spawn>
 		<!-- First Mate Kamital -->
 		<spawn npc_id="233370">
@@ -78,7 +78,7 @@
 		</spawn>
 		<!-- Gatekeeper Payad -->
 		<spawn npc_id="233376">
-			<spot x="485.25" y="485.64" z="396.63977" walker_id="950B7528A703140FEFD381D79EF26F71BF2D4538"/>
+			<spot x="485.25" y="485.64" z="396.63977" route="Path_IDDreadgion_03_DrakanGi_NamedA_60_Ae"/>
 		</spawn>
 		<!-- Gravity Control Surkana -->
 		<spawn npc_id="701443">
@@ -114,14 +114,14 @@
 		</spawn>
 		<!-- Shulack Drudge -->
 		<spawn npc_id="800323">
-			<spot x="380.93" y="706.45" z="402.22354" h="108" walker_id="7A2D18740E0B9A6F387F0D68A6163D088C4952F7"/>
-			<spot x="381.44" y="707.49" z="402.22354" h="100" walker_id="5093F44B4EC1C06E630A6890C42FB15AFFD39FBC"/>
-			<spot x="404.4" y="713.43" z="402.2708" h="57" walker_id="6B38A3047F1AFE9E4F0962D297C566C50437AF28"/>
-			<spot x="405.44" y="711.31" z="402.34213" h="65" walker_id="7E820830C6553FED11AA007C899FCFA272CB1292"/>
-			<spot x="564.99" y="699.98" z="402.20923" h="117" walker_id="3C040A35475B079C4A219FE18FD9C2C396447C9B"/>
-			<spot x="565.45" y="701.53" z="402.21262" h="109" walker_id="A732CC63FE416EBB8BC0E1A352591C97FD597C51"/>
-			<spot x="588.2" y="713.44" z="402.22894" h="31" walker_id="B1CD578F1C1AF858E33135FA3D5BD8B231D31E69"/>
-			<spot x="589.0" y="711.31" z="402.22366" h="31" walker_id="F8FF295063F516BE1B458395B196D41A07FCCEF7"/>
+			<spot x="380.93" y="706.45" z="402.22354" h="108" route="Path_IDDreadgion_02_ShulackWorker_1"/>
+			<spot x="381.44" y="707.49" z="402.22354" h="100" route="Path_IDDreadgion_02_ShulackWorker_2"/>
+			<spot x="404.4" y="713.43" z="402.2708" h="57" route="Path_IDDreadgion_02_ShulackWorker_6"/>
+			<spot x="405.44" y="711.31" z="402.34213" h="65" route="Path_IDDreadgion_02_ShulackWorker_5"/>
+			<spot x="564.99" y="699.98" z="402.20923" h="117" route="Path_IDDreadgion_02_ShulackWorker_4"/>
+			<spot x="565.45" y="701.53" z="402.21262" h="109" route="Path_IDDreadgion_02_ShulackWorker_3"/>
+			<spot x="588.2" y="713.44" z="402.22894" h="31" route="Path_IDDreadgion_02_ShulackWorker_8"/>
+			<spot x="589.0" y="711.31" z="402.22366" h="31" route="Path_IDDreadgion_02_ShulackWorker_7"/>
 		</spawn>
 		<!-- Starboard Bulkhead -->
 		<spawn npc_id="730575">
@@ -145,25 +145,25 @@
 		</spawn>
 		<!-- Terath Archer -->
 		<spawn npc_id="233361">
-			<spot x="425.83" y="261.07" z="409.9911" h="28" walker_id="9D2EC24F659E4F094DFA2C6037CD7B4EE057D29D"/>
-			<spot x="547.09" y="264.8" z="409.75443" h="89" walker_id="2776E825D5229FE1DBF4B880C100291F5B03ADA6"/>
+			<spot x="425.83" y="261.07" z="409.9911" h="28" route="Path_IDDreadgion_03_DrakanBroadA_Vil_60_Ae_1"/>
+			<spot x="547.09" y="264.8" z="409.75443" h="89" route="Path_IDDreadgion_03_DrakanBroadA_Vil_60_Ae_2"/>
 		</spawn>
 		<!-- Terath Bloodletter -->
 		<spawn npc_id="233356">
-			<spot x="424.06" y="790.9" z="413.47162" h="69" walker_id="F47C4DBC066742B420EFA7C734844BEFFE3F2D35"/>
+			<spot x="424.06" y="790.9" z="413.47162" h="69" route="Path_DrakanF_6"/>
 			<spot x="463.050" y="810.786" z="416.655" h="11"/>
-			<spot x="463.68" y="901.13" z="405.27557" h="80" walker_id="A47DFA867C8B70A7E21EFD55A0F35C09F54C63A7"/>
+			<spot x="463.68" y="901.13" z="405.27557" h="80" route="Path_DrakanF_2"/>
 			<spot x="473.239" y="882.979" z="405.576" h="105"/>
-			<spot x="477.09" y="826.65" z="416.64258" h="25" walker_id="3EC7549E70A176548012ECF98813B67FAE977B00" walker_index="1"/>
+			<spot x="477.09" y="826.65" z="416.64258" h="25" route="Path_DrakanF_5" walker_index="1"/>
 			<spot x="480.500" y="765.719" z="388.664" h="90"/>
-			<spot x="485.89" y="867.1" z="402.45703" h="91" walker_id="AA92A3A22416BB07A21E952411EC0F675A362BBD"/>
-			<spot x="493.93" y="823.53" z="416.65036" h="30" walker_id="0386BCDBCF4638A78456FC34465E82C7A539BBD1" walker_index="1"/>
+			<spot x="485.89" y="867.1" z="402.45703" h="91" route="Path_DrakanF_1"/>
+			<spot x="493.93" y="823.53" z="416.65036" h="30" route="Path_DrakanF_4" walker_index="1"/>
 			<spot x="509.690" y="818.034" z="416.640" h="50"/>
-			<spot x="540.52" y="792.47" z="413.47455" h="105" walker_id="F43DD8B85134449911BE5B4628BACBF10D64D2BF"/>
+			<spot x="540.52" y="792.47" z="413.47455" h="105" route="Path_DrakanF_7"/>
 		</spawn>
 		<!-- Terath Executioner -->
 		<spawn npc_id="233348">
-			<spot x="337.28" y="461.09" z="408.12024" h="84" walker_id="DF495D74306C114AAEC271C0B017BEB583CC025C"/>
+			<spot x="337.28" y="461.09" z="408.12024" h="84" route="Path_IDDreadgion_02_Party3_1"/>
 			<spot x="355.248" y="235.275" z="410.812" h="82"/>
 			<spot x="384.296" y="543.639" z="410.036" h="99"/>
 			<spot x="585.570" y="552.526" z="410.086" h="16"/>
@@ -171,16 +171,16 @@
 		</spawn>
 		<!-- Terath Fleshmender -->
 		<spawn npc_id="233351">
-			<spot x="337.28" y="461.09" z="408.12024" h="84" walker_id="DF495D74306C114AAEC271C0B017BEB583CC025C"/>
+			<spot x="337.28" y="461.09" z="408.12024" h="84" route="Path_IDDreadgion_02_Party3_1"/>
 			<spot x="404.799" y="280.033" z="409.898" h="119"/>
 			<spot x="541.346" y="278.895" z="409.731"/>
-			<spot x="630.69" y="454.96" z="408.75854" h="94" walker_id="8ABC769CEE005C98DABB7F88CADA425852CBA4B6"/>
+			<spot x="630.69" y="454.96" z="408.75854" h="94" route="Path_IDDreadgion_02_Party3_2"/>
 		</spawn>
 		<!-- Terath Magician -->
 		<spawn npc_id="233350">
 			<spot x="416.395" y="281.699" z="409.731"/>
 			<spot x="553.193" y="281.245" z="409.731" h="90"/>
-			<spot x="630.69" y="454.96" z="408.75854" h="94" walker_id="8ABC769CEE005C98DABB7F88CADA425852CBA4B6"/>
+			<spot x="630.69" y="454.96" z="408.75854" h="94" route="Path_IDDreadgion_02_Party3_2"/>
 		</spawn>
 		<!-- Terath Medic -->
 		<spawn npc_id="233359">
@@ -192,12 +192,12 @@
 			<spot x="369.412" y="419.638" z="410.955" h="77"/>
 			<spot x="385.807" y="499.070" z="393.355" h="105"/>
 			<spot x="390.250" y="690.750" z="402.210" h="88"/>
-			<spot x="401.51" y="731.14" z="401.1904" h="67" walker_id="5D818AA642392F12C5C7F2B0D678439C859E64FE"/>
+			<spot x="401.51" y="731.14" z="401.1904" h="67" route="Path_DrakanNoble_12"/>
 			<spot x="404.306" y="558.246" z="410.046" h="55"/>
 			<spot x="470.172" y="482.965" z="398.720" h="15"/>
 			<spot x="474.098" y="304.180" z="402.445" h="13"/>
-			<spot x="484.04" y="527.03" z="397.39948" h="90" walker_id="1562A86049F9250FA9D64B29AFC4E4878A79B852"/>
-			<spot x="485.89" y="738.78" z="388.26105" h="91" walker_id="92EC42C151AC4B173A0C0B58A280A026D0B3A5C8"/>
+			<spot x="484.04" y="527.03" z="397.39948" h="90" route="Path_DrakanNoble_10"/>
+			<spot x="485.89" y="738.78" z="388.26105" h="91" route="Path_DrakanNoble_14"/>
 			<spot x="488.762" y="407.639" z="401.812" h="30"/>
 			<spot x="490.346" y="575.982" z="390.670" h="30"/>
 			<spot x="490.361" y="332.557" z="402.808" h="90"/>
@@ -210,8 +210,8 @@
 		<!-- Terath Prowler -->
 		<spawn npc_id="233353">
 			<spot x="330.999" y="408.558" z="411.758" h="5"/>
-			<spot x="368.06" y="552.29" z="408.1609" h="2" walker_id="8019202CFFB2C033248B14A6B88CAF9587980B7B"/>
-			<spot x="391.35" y="647.83" z="411.36816" h="84" walker_id="E825EA5914EB5EE0E976EC0DEF816E32889B3643"/>
+			<spot x="368.06" y="552.29" z="408.1609" h="2" route="Path_DrakanNoble_01"/>
+			<spot x="391.35" y="647.83" z="411.36816" h="84" route="Path_DrakanNoble_3"/>
 			<spot x="431.153" y="484.078" z="393.195" h="107"/>
 			<spot x="468.260" y="507.407" z="398.912" h="105"/>
 			<spot x="480.446" y="576.119" z="390.398" h="30"/>
@@ -220,25 +220,25 @@
 			<spot x="500.755" y="588.922" z="391.511" h="45"/>
 			<spot x="563.789" y="483.276" z="393.512" h="55"/>
 			<spot x="565.037" y="706.407" z="402.215"/>
-			<spot x="576.97" y="649.47" z="411.13776" h="97" walker_id="32CFC79AA813521B237A2F691DE3CF93595638CA"/>
-			<spot x="599.47" y="556.23" z="408.19034" h="119" walker_id="BB171840260EE79B1EBAE641CCC58DB76A76DFC2"/>
+			<spot x="576.97" y="649.47" z="411.13776" h="97" route="Path_DrakanNoble_6"/>
+			<spot x="599.47" y="556.23" z="408.19034" h="119" route="Path_DrakanNoble_7"/>
 			<spot x="604.524" y="418.812" z="410.601" h="90"/>
 		</spawn>
 		<!-- Terath Sentinel -->
 		<spawn npc_id="233349">
-			<spot x="355.82" y="391.04" z="412.69174" h="73" walker_id="AE4E003F62895B21D10F9E61F241188675239D45"/>
-			<spot x="402.65" y="337.12" z="402.37848" h="101" walker_id="76B3F26C1159462BF689AFB8B3AFFE3735C03776"/>
-			<spot x="408.93" y="319.22" z="403.54266" h="106" walker_id="435994EEBF4F6DA3B93322D55913863874B0F715"/>
-			<spot x="553.89" y="294.26" z="409.7311" h="28" walker_id="478D158A47150715225A26B50E8664941146039F"/>
-			<spot x="568.0" y="357.73" z="402.6215" h="32" walker_id="772799D5A0943342841F51676CE179B1A9BAD0AB"/>
-			<spot x="602.58" y="387.38" z="412.11993" h="104" walker_id="D45925DF5E43574A70C5ABA2ECB6D0E4CEF3DCB5"/>
+			<spot x="355.82" y="391.04" z="412.69174" h="73" route="Path_IDDreadgion_03_DrakanRa_Vil_60_Ae"/>
+			<spot x="402.65" y="337.12" z="402.37848" h="101" route="Path_IDDreadgion_03_Party1_1"/>
+			<spot x="408.93" y="319.22" z="403.54266" h="106" route="Path_IDDreadgion_03_DrakanRa_Vil_60_Ae_2"/>
+			<spot x="553.89" y="294.26" z="409.7311" h="28" route="Path_IDDreadgion_03_DrakanRa_Vil_60_Ae_4"/>
+			<spot x="568.0" y="357.73" z="402.6215" h="32" route="Path_IDDreadgion_03_Party2"/>
+			<spot x="602.58" y="387.38" z="412.11993" h="104" route="Path_IDDreadgion_03_DrakanRa_Vil_60_Ae2"/>
 		</spawn>
 		<!-- Terath Stalker -->
 		<spawn npc_id="233357">
-			<spot x="401.51" y="731.14" z="401.1904" h="67" walker_id="5D818AA642392F12C5C7F2B0D678439C859E64FE"/>
+			<spot x="401.51" y="731.14" z="401.1904" h="67" route="Path_DrakanNoble_12"/>
 			<spot x="474.291" y="869.049" z="405.571" h="15"/>
 			<spot x="490.625" y="765.950" z="388.664" h="90"/>
-			<spot x="512.32" y="894.11" z="405.19275" h="13" walker_id="BBD1EF5A8F8FEF65301006A608A05DE1BDA7545A"/>
+			<spot x="512.32" y="894.11" z="405.19275" h="13" route="Path_DrakanF_3"/>
 		</spawn>
 		<!-- Terath Thaumaturge -->
 		<spawn npc_id="233354">
@@ -250,7 +250,7 @@
 			<spot x="469.860" y="320.531" z="402.433" h="116"/>
 			<spot x="472.324" y="512.070" z="399.020" h="105"/>
 			<spot x="500.385" y="606.176" z="391.130" h="75"/>
-			<spot x="555.73" y="746.41" z="396.41095" h="44" walker_id="46CF1FB8F509BA2B449797C8153B57CCC7AAC62E"/>
+			<spot x="555.73" y="746.41" z="396.41095" h="44" route="Path_DrakanNoble_13"/>
 			<spot x="562.921" y="509.123" z="393.440" h="30"/>
 			<spot x="575.164" y="725.966" z="402.209" h="47"/>
 			<spot x="582.221" y="568.904" z="408.814" h="42"/>
@@ -260,30 +260,30 @@
 		<spawn npc_id="233352">
 			<spot x="361.279" y="405.023" z="410.820" h="33"/>
 			<spot x="370.359" y="575.020" z="410.643" h="107"/>
-			<spot x="386.8" y="714.31" z="402.2778" walker_id="625809CC8447A9567286C1CC5F9A4660C7C3C6A3"/>
+			<spot x="386.8" y="714.31" z="402.2778" route="Path_DrakanNoble_4"/>
 			<spot x="404.419" y="479.524" z="393.284" h="72"/>
-			<spot x="408.88" y="579.64" z="410.2306" h="2" walker_id="FA9EA518E49E3D2FF2A15CF225372094EBAB931A"/>
+			<spot x="408.88" y="579.64" z="410.2306" h="2" route="Path_DrakanNoble_2"/>
 			<spot x="426.720" y="494.277" z="393.330" h="40"/>
 			<spot x="480.045" y="332.772" z="402.889" h="90"/>
 			<spot x="480.964" y="407.833" z="401.810" h="30"/>
-			<spot x="485.89" y="738.78" z="388.26105" h="91" walker_id="92EC42C151AC4B173A0C0B58A280A026D0B3A5C8"/>
-			<spot x="487.24" y="605.3" z="390.9387" h="52" walker_id="55021695216D83A723480872600C167EE677900E"/>
+			<spot x="485.89" y="738.78" z="388.26105" h="91" route="Path_DrakanNoble_14"/>
+			<spot x="487.24" y="605.3" z="390.9387" h="52" route="Path_DrakanNoble_11"/>
 			<spot x="497.914" y="509.843" z="398.652" h="75"/>
 			<spot x="501.223" y="320.866" z="402.493" h="65"/>
 			<spot x="539.652" y="495.557" z="393.377" h="11"/>
-			<spot x="555.73" y="746.41" z="396.41095" h="44" walker_id="46CF1FB8F509BA2B449797C8153B57CCC7AAC62E"/>
-			<spot x="566.11" y="577.59" z="409.1387" walker_id="AFBB597FCE7D8CE04A6CFBE5FAE3D505E3245388"/>
-			<spot x="572.62" y="714.15" z="402.2764" h="58" walker_id="6FAECA4173E87F0B2C561EB27F1EE3E1C3B5A2AF"/>
+			<spot x="555.73" y="746.41" z="396.41095" h="44" route="Path_DrakanNoble_13"/>
+			<spot x="566.11" y="577.59" z="409.1387" route="Path_DrakanNoble_8"/>
+			<spot x="572.62" y="714.15" z="402.2764" h="58" route="Path_DrakanNoble_5"/>
 			<spot x="584.484" y="498.613" z="393.408" h="70"/>
 			<spot x="600.042" y="569.094" z="408.802" h="62"/>
 			<spot x="641.871" y="411.911" z="411.373" h="43"/>
 		</spawn>
 		<!-- Terath Warmonger -->
 		<spawn npc_id="233347">
-			<spot x="402.65" y="337.12" z="402.37848" h="101" walker_id="76B3F26C1159462BF689AFB8B3AFFE3735C03776"/>
+			<spot x="402.65" y="337.12" z="402.37848" h="101" route="Path_IDDreadgion_03_Party1_1"/>
 			<spot x="428.922" y="281.663" z="409.731" h="60"/>
 			<spot x="563.235" y="279.651" z="409.731" h="60"/>
-			<spot x="568.0" y="357.73" z="402.6215" h="32" walker_id="772799D5A0943342841F51676CE179B1A9BAD0AB"/>
+			<spot x="568.0" y="357.73" z="402.6215" h="32" route="Path_IDDreadgion_03_Party2"/>
 		</spawn>
 		<!-- Terath Worldwarper -->
 		<spawn npc_id="233358">

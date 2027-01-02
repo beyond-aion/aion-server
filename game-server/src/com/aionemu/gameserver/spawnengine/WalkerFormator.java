@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Npc;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
 
 /**
  * Forms the walker groups on initial spawn<br>
@@ -29,16 +29,16 @@ public class WalkerFormator {
 	public static boolean processClusteredNpc(Npc npc, int worldId, int instanceId) {
 		String walkerId = npc.getSpawn().getWalkerId();
 		if (walkerId != null) {
-			WalkerTemplate template = DataManager.WALKER_DATA.getWalkerTemplate(walkerId);
+			WalkerRoute template = DataManager.WALKER_DATA.getWalkerRoute(worldId, walkerId);
 			if (template == null) {
 				log.warn("Missing walker ID: {}", walkerId);
 				return false;
 			}
-			if (template.getPool() < 2)
+			if (template.getRows() == null || template.getRows().length == 0)
 				return false;
 
 			InstanceWalkerFormations formations = WalkerFormationsCache.getInstanceFormations(worldId, instanceId);
-			WalkerGroup wg = formations.getSpawnWalkerGroup(walkerId);
+			WalkerGroup wg = formations.getSpawnWalkerGroup(template.getRouteId());
 
 			if (wg != null) {
 				npc.setWalkerGroup(wg);
@@ -57,11 +57,6 @@ public class WalkerFormator {
 	public static void organizeAndSpawn(int worldId, int instanceId) {
 		InstanceWalkerFormations formations = WalkerFormationsCache.getInstanceFormations(worldId, instanceId);
 		formations.organizeAndSpawn();
-	}
-
-	public static void changeWalkerGroup(int worldId, int instanceId, WalkerGroup walkerGroup) {
-		InstanceWalkerFormations formations = WalkerFormationsCache.getInstanceFormations(worldId, instanceId);
-		formations.changeCluster(walkerGroup);
 	}
 
 	public static void onInstanceDestroy(int worldId, int instanceId) {

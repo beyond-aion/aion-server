@@ -2,6 +2,7 @@ package com.aionemu.gameserver.world;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
 
@@ -9,6 +10,8 @@ import com.aionemu.gameserver.ai.event.AIEventType;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
+import com.aionemu.gameserver.model.gameobjects.siege.SiegeNpc;
+import com.aionemu.gameserver.model.siege.SiegeModType;
 import com.aionemu.gameserver.model.templates.flypath.FlightPath;
 import com.aionemu.gameserver.model.templates.zone.ZoneClassName;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
@@ -32,7 +35,7 @@ public class MapRegion {
 	private final Set<VisibleObject> objects = ConcurrentHashMap.newKeySet();
 	private int playerCount;
 	private boolean regionActive = false;
-	private volatile boolean deactivationPending = false;
+	private ScheduledFuture<?> deactivationTask;
 
 	MapRegion(int id, WorldMapInstance parent, ZoneInstance[] zones) {
 		this.regionId = id;
@@ -63,20 +66,29 @@ public class MapRegion {
 	}
 
 	void add(VisibleObject object) {
-		if (objects.add(object) && object instanceof Player && incrementPlayerCount() == 1)
-			activate();
+		if (!objects.add(object))
+			return;
+		if (object instanceof Player) {
+			if (incrementPlayerCount() == 1)
+				activate();
+		} else if (isActiveSiegeNpc(object) && setRegionState(true)) {
+			ThreadPoolManager.getInstance().execute(() -> notifyCreatures(AIEventType.ACTIVATE));
+		}
 	}
 
 	void remove(VisibleObject object) {
-		if (objects.remove(object) && object instanceof Player && decrementPlayerCount() == 0)
+		if (!objects.remove(object))
+			return;
+		if (object instanceof Player) {
+			if (decrementPlayerCount() == 0)
+				scheduleDeactivation();
+		} else if (isActiveSiegeNpc(object)) {
 			scheduleDeactivation();
-	}
-
-	private synchronized int getPlayerCount() {
-		return playerCount;
+		}
 	}
 
 	private synchronized int incrementPlayerCount() {
+		cancelDeactivation();
 		return ++playerCount;
 	}
 
@@ -101,27 +113,53 @@ public class MapRegion {
 			ThreadPoolManager.getInstance().execute(() -> activatedRegions.forEach(r -> r.notifyCreatures(AIEventType.ACTIVATE)));
 	}
 
-	private void scheduleDeactivation() {
-		if (deactivationPending)
+	private synchronized void cancelDeactivation() {
+		if (deactivationTask != null) {
+			deactivationTask.cancel(false);
+			deactivationTask = null;
+		}
+	}
+
+	private synchronized void scheduleDeactivation() {
+		if (hasPlayersOrPendingDeactivation())
 			return;
-		deactivationPending = true;
-		ThreadPoolManager.getInstance().schedule(() -> {
-			deactivationPending = false;
-			if (getPlayerCount() == 0) {
-				for (MapRegion mapRegion : neighboursIncludingSelf)
-					mapRegion.tryDeactivate();
+		if (parent.getParent().isInstanceType() || parent.getMapId() == WorldMapType.TRANSIDIUM_ANNEX.getId())
+			return;
+		ScheduledFuture<?>[] self = new ScheduledFuture<?>[1];
+		self[0] = deactivationTask = ThreadPoolManager.getInstance().schedule(() -> {
+			synchronized (this) {
+				if (deactivationTask != self[0])
+					return;
+				deactivationTask = null;
 			}
+			for (MapRegion mapRegion : neighboursIncludingSelf)
+				mapRegion.tryDeactivate();
 		}, 60, TimeUnit.SECONDS);
 	}
 
 	private void tryDeactivate() {
-		if (parent.getParent().isInstanceType() || parent.getMapId() == WorldMapType.TRANSIDIUM_ANNEX.getId())
-			return;
-		if (!isActive() || anyNeighbourHasPlayers())
+		if (!isActive() || shouldStayActive())
 			return;
 		if (!setRegionState(false))
 			return;
+		if (shouldStayActive()) {
+			if (setRegionState(true))
+				notifyCreatures(AIEventType.ACTIVATE);
+			return;
+		}
 		notifyCreatures(AIEventType.DEACTIVATE);
+	}
+
+	private boolean isActiveSiegeNpc(VisibleObject object) {
+		return object instanceof SiegeNpc siegeNpc && siegeNpc.getSpawn().getSiegeModType() != SiegeModType.PEACE;
+	}
+
+	private boolean hasActiveSiegeNpc() {
+		for (VisibleObject object : objects) {
+			if (isActiveSiegeNpc(object))
+				return true;
+		}
+		return false;
 	}
 
 	private void notifyCreatures(AIEventType event) {
@@ -135,9 +173,15 @@ public class MapRegion {
 		return regionActive;
 	}
 
-	private boolean anyNeighbourHasPlayers() {
+	private synchronized boolean hasPlayersOrPendingDeactivation() {
+		return playerCount > 0 || deactivationTask != null;
+	}
+
+	private boolean shouldStayActive() {
+		if (hasActiveSiegeNpc())
+			return true;
 		for (MapRegion r : neighboursIncludingSelf) {
-			if (r.getPlayerCount() > 0)
+			if (r.hasPlayersOrPendingDeactivation())
 				return true;
 		}
 		return false;

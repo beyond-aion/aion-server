@@ -22,13 +22,13 @@
 		</spawn>
 		<!-- Special Lab Ambusher -->
 		<spawn npc_id="212169">
-			<spot x="304.1" y="227.29" z="143.53229" h="115" walker_id="AFDA1D3738B266B176BEDD4C52ED40FC72BD7629"/>
+			<spot x="304.1" y="227.29" z="143.53229" h="115" route="NPCPathIDLF3LP_Design_3.4"/>
 			<spot x="304.33" y="233.87" z="143.58783" h="81"/>
 		</spawn>
 		<!-- Special Lab Security Guard -->
 		<spawn npc_id="212171">
 			<spot x="334.012" y="219.472" z="144.15" h="39"/>
-			<spot x="315.78" y="230.19" z="144.14403" h="2" walker_id="4730AA2DDAE9042F39FD053CB2BEC2E2694BAA37"/>
+			<spot x="315.78" y="230.19" z="144.14403" h="2" route="idlf3lp_mpath_id1r_lehparfi_41_1"/>
 		</spawn>
 		<!-- Special Lab Vaegir -->
 		<spawn npc_id="212180">
@@ -41,7 +41,7 @@
 		</spawn>
 		<!-- Expert Lab Investigator -->
 		<spawn npc_id="212183">
-			<spot x="357.56" y="175.0" z="141.87166" h="1" walker_id="60A95470480156E6596EB2C6CA7BE6916F23A71A"/>
+			<spot x="357.56" y="175.0" z="141.87166" h="1" route="NPCPathIDLF3LP_Design4"/>
 		</spawn>
 		<!-- Expert Lab Scholar -->
 		<spawn npc_id="212176">
@@ -49,11 +49,11 @@
 		</spawn>
 		<!-- Expert Lab Scholar -->
 		<spawn npc_id="212177">
-			<spot x="329.43" y="225.87" z="144.14816" h="118" walker_id="88FBE602DBC64ACE16E80EC8DD525CE74DF5EAAB"/>
+			<spot x="329.43" y="225.87" z="144.14816" h="118" route="Path_IDLF3LP_ID1R_LehparWi_2"/>
 			<spot x="342.68" y="283.65" z="141.97722" h="93"/>
 			<spot x="357.171" y="275.845" z="141.969" h="11"/>
-			<spot x="331.49" y="275.94" z="141.98189" h="16" walker_id="D301AE3303D8FB2F4BF0F5294DBA3A6F88B2E60C"/>
-			<spot x="179.79" y="257.49" z="132.6022" h="93" walker_id="62B62CCB982FCFDC49DC40E4D18D68C7935BF47A"/>
+			<spot x="331.49" y="275.94" z="141.98189" h="16" route="IDLF3LP_2_ID2R_LehparWi_42_1"/>
+			<spot x="179.79" y="257.49" z="132.6022" h="93" route="NPCPathIDLF3LP_Design8"/>
 		</spawn>
 		<!-- Librarian Selima -->
 		<spawn npc_id="212174">
@@ -62,7 +62,7 @@
 		<!-- Special Lab Strategist -->
 		<spawn npc_id="212178">
 			<spot x="333.277" y="287.703" z="141.983" h="112"/>
-			<spot x="352.21" y="247.91" z="144.19699" h="59" walker_id="49BC034BB436CEEF58AB6F30FFE61D411C3A3D52"/>
+			<spot x="352.21" y="247.91" z="144.19699" h="59" route="Path_IDLF3LP_2_F_ID2R_LehparKn_42"/>
 			<spot x="354.396" y="256.722" z="141.984" h="1"/>
 		</spawn>
 		<!-- Special Lab Fencer -->
@@ -72,12 +72,12 @@
 		<!-- Special Lab Assassin -->
 		<spawn npc_id="212188">
 			<spot x="317.143" y="210.538" z="144.176" h="12"/>
-			<spot x="319.23" y="185.13" z="141.87166" h="2" walker_id="6982B20978BCA475C0A69EF9CA7AD2FFBD7939D0"/>
+			<spot x="319.23" y="185.13" z="141.87166" h="2" route="NPCPathIDLF3LP_Design_3.1"/>
 		</spawn>
 		<!-- Special Lab Assassin -->
 		<spawn npc_id="212189">
 			<spot x="338.191" y="168.033" z="141.872" h="75"/>
-			<spot x="365.94" y="184.91" z="141.87166" h="59" walker_id="50661B71210158840CD3C228DABBDA98DB1FCC4F"/>
+			<spot x="365.94" y="184.91" z="141.87166" h="59" route="NPCPathIDLF3LP_Design1"/>
 			<spot x="363.859" y="199.201" z="141.872" h="115"/>
 		</spawn>
 		<!-- Special Lab Sniper -->
@@ -99,7 +99,7 @@
 		<!-- Special Lab Footsoldier -->
 		<spawn npc_id="212186">
 			<spot x="316.285" y="193.252" z="141.872" h="102"/>
-			<spot x="343.88" y="200.75" z="141.87166" h="63" walker_id="4E0D9D253A6B9B29271428D2F5B9C4391CD210B6"/>
+			<spot x="343.88" y="200.75" z="141.87166" h="63" route="IDLF3LP_MPath_ID3R_LehparFi_41_1"/>
 		</spawn>
 		<!-- Special Lab Footsoldier -->
 		<spawn npc_id="212187">
@@ -111,10 +111,10 @@
 		</spawn>
 		<!-- Laboratory Rotron -->
 		<spawn npc_id="212199">
-			<spot x="197.01" y="225.66" z="132.6022" h="81" walker_id="1ACD54EBC0B61EB4EF0314994E6371C68B1B61BA"/>
-			<spot x="189.85" y="207.45" z="132.6022" h="95" walker_id="C942E2F486D6AD765BDF0A610B15E8E85A744E0C"/>
-			<spot x="183.85" y="242.49" z="132.8555" h="119" walker_id="CAE98A337BDF4FCAB93FDD6C15ECA52EC1DB2130"/>
-			<spot x="183.66" y="221.12" z="132.8555" h="104" walker_id="CC124FD60EDADB62F17CB24120C5F459E666C01F"/>
+			<spot x="197.01" y="225.66" z="132.6022" h="81" route="NPCPathIDLF3LP_Design7"/>
+			<spot x="189.85" y="207.45" z="132.6022" h="95" route="NPCPathIDLF3LP_Design6"/>
+			<spot x="183.85" y="242.49" z="132.8555" h="119" route="NPCPathIDLF3LP_Mob_3.17"/>
+			<spot x="183.66" y="221.12" z="132.8555" h="104" route="NPCPathIDLF3LP_Mob_3.16"/>
 		</spawn>
 		<!-- Pretor Lab Sentry -->
 		<spawn npc_id="212195">
@@ -122,18 +122,18 @@
 			<spot x="207.88" y="251.205" z="132.834" h="116"/>
 			<spot x="207.47" y="241.428" z="132.834" h="47"/>
 			<spot x="222.1" y="239.27" z="132.834" h="34"/>
-			<spot x="188.8" y="254.25" z="132.6022" h="30" walker_id="46992BBCA4A0E2EB2FFCDBFEEC9DB6281D7695C5"/>
-			<spot x="188.8" y="254.25" z="132.6022" h="30" walker_id="46992BBCA4A0E2EB2FFCDBFEEC9DB6281D7695C5"/>
-			<spot x="191.63" y="214.88" z="132.6022" h="41" walker_id="3EF986A7F93A1BCF245D88994AB6E063F2A5B92F"/>
+			<spot x="188.8" y="254.25" z="132.6022" h="30" route="IDLF3LP_MPath_ID4R_Pretor_43_2"/>
+			<spot x="188.8" y="254.25" z="132.6022" h="30" route="IDLF3LP_MPath_ID4R_Pretor_43_2"/>
+			<spot x="191.63" y="214.88" z="132.6022" h="41" route="IDLF3LP_MPath_ID4R_Pretor_43_1"/>
 		</spawn>
 		<!-- Pretor Lab Sentry -->
 		<spawn npc_id="212194">
 			<spot x="238.459" y="255.572" z="132.834" h="31"/>
-			<spot x="270.79" y="247.66" z="136.75626" h="62" walker_id="E5C40F660763D26085779F2FBE1E3B06F8F05D7B"/>
-			<spot x="270.56" y="213.82" z="136.75626" h="15" walker_id="3925FD2D503C24826C2F00DA543E27A10E5C4D33"/>
+			<spot x="270.79" y="247.66" z="136.75626" h="62" route="NPCPathIDLF3LP_Mob_3.13"/>
+			<spot x="270.56" y="213.82" z="136.75626" h="15" route="NPCPathIDLF3LP_Mob_3.12"/>
 			<spot x="236.04" y="239.28" z="132.83458" h="84"/>
-			<spot x="244.63" y="246.75" z="132.83458" h="63" walker_id="4F5E1234E9045A833FADF5D3CE65F66549BD66CE"/>
-			<spot x="244.63" y="246.75" z="132.83458" h="63" walker_id="4F5E1234E9045A833FADF5D3CE65F66549BD66CE"/>
+			<spot x="244.63" y="246.75" z="132.83458" h="63" route="IDLF3LP_MPath_ID4R_Pretor_42_1"/>
+			<spot x="244.63" y="246.75" z="132.83458" h="63" route="IDLF3LP_MPath_ID4R_Pretor_42_1"/>
 		</spawn>
 		<!-- Pretor Key Keeper -->
 		<spawn npc_id="212193">
@@ -175,7 +175,7 @@
 		<spawn npc_id="212204">
 			<spot x="180.177" y="299.928" z="124.855" h="76"/>
 			<spot x="197.486" y="298.678" z="124.855" h="96"/>
-			<spot x="192.21" y="340.39" z="124.85524" h="88" walker_id="DCDABD6DECD54087B566FF8D3B7B3C5F55DEB757"/>
+			<spot x="192.21" y="340.39" z="124.85524" h="88" route="NPCPathIDLF3LP_Design9"/>
 			<spot x="180.177" y="315.303" z="124.855" h="120"/>
 			<spot x="180.11" y="344.553" z="124.855" h="91"/>
 			<spot x="180.177" y="328.428" z="124.855" h="75"/>
@@ -212,12 +212,12 @@
 		</spawn>
 		<!-- Enhanced Pretor -->
 		<spawn npc_id="212203" respawn_time="295">
-			<spot x="189.1" y="330.5" z="124.85524" h="91" walker_id="70CCB1FE7D023565447D87F6870B5979D0AE12AC"/>
-			<spot x="189.1" y="330.5" z="124.85524" h="91" walker_id="70CCB1FE7D023565447D87F6870B5979D0AE12AC"/>
+			<spot x="189.1" y="330.5" z="124.85524" h="91" route="IDLF3LP_MPath_ID5R_Pretor_43_1"/>
+			<spot x="189.1" y="330.5" z="124.85524" h="91" route="IDLF3LP_MPath_ID5R_Pretor_43_1"/>
 		</spawn>
 		<!-- Special Lab Fighter -->
 		<spawn npc_id="212170">
-			<spot x="315.78" y="230.19" z="144.14403" h="2" walker_id="4730AA2DDAE9042F39FD053CB2BEC2E2694BAA37"/>
+			<spot x="315.78" y="230.19" z="144.14403" h="2" route="idlf3lp_mpath_id1r_lehparfi_41_1"/>
 		</spawn>
 		<!-- Aetherogenetics Lab Exit -->
 		<spawn npc_id="730035">

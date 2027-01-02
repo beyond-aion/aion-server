@@ -54,6 +54,7 @@ public class Npc extends Creature {
 	private NpcEquippedGear overriddenEquipment;
 	private SummonOwner summonOwner = null;
 	private int waypointMotion;
+	private boolean waypointRestMotion;
 
 	public Npc(NpcController controller, SpawnTemplate spawnTemplate, NpcTemplate objectTemplate) {
 		Objects.requireNonNull(objectTemplate);
@@ -431,5 +432,13 @@ public class Npc extends Creature {
 
 	public void setWaypointMotion(int waypointMotion) {
 		this.waypointMotion = waypointMotion;
+	}
+
+	public boolean hasWaypointRestMotion() {
+		return waypointRestMotion;
+	}
+
+	public void setWaypointRestMotion(boolean waypointRestMotion) {
+		this.waypointRestMotion = waypointRestMotion;
 	}
 }

@@ -116,7 +116,7 @@
 		</spawn>
 		<!-- Bodyguard Girakin -->
 		<spawn npc_id="235659">
-			<spot x="1056.3802" y="894.83295" z="282.5872" h="107" walker_id="idldf5_under_02_NPCPathIDLDF5_UNDER_02_Design9"/>
+			<spot x="1056.3802" y="894.83295" z="282.5872" h="107" route="NPCPathIDLDF5_UNDER_02_Design9"/>
 		</spawn>
 		<!-- Bodyguard Yatakin -->
 		<spawn npc_id="235658">
@@ -175,12 +175,12 @@
 		</spawn>
 		<!-- Research Team Scaleraider -->
 		<spawn npc_id="235603">
-			<spot x="1025.2028" y="502.88443" z="285.2798" h="87" walker_id="idldf5_under_02_npcpathidldf5_under_02_design37"/>
-			<spot x="1059.9327" y="504.71198" z="285.2798" h="87" walker_id="idldf5_under_02_NPCPathIDLDF5_UNDER_02_Design48"/>
+			<spot x="1025.2028" y="502.88443" z="285.2798" h="87" route="NPCPathIDLDF5_UNDER_02_Design37"/>
+			<spot x="1059.9327" y="504.71198" z="285.2798" h="87" route="NPCPathIDLDF5_UNDER_02_Design48"/>
 		</spawn>
 		<!-- Research Team Swiftclaw -->
 		<spawn npc_id="235607">
-			<spot x="878.39026" y="957.79333" z="293.697" h="33" walker_id="idldf5_under_02_NPCPathMob3"/>
+			<spot x="878.39026" y="957.79333" z="293.697" h="33" route="NPCPathMob3"/>
 			<spot x="933.32281" y="927.72565" z="292.9138" h="33"/>
 		</spawn>
 		<!-- Research Team Veteran Scalemage -->
@@ -200,11 +200,11 @@
 		</spawn>
 		<!-- Shulack Mercenary Assaulter -->
 		<spawn npc_id="235595">
-			<spot x="887.8015" y="873.6539" z="305.9994" h="20"/>
-			<spot x="955.7106" y="924.274" z="296.63306" h="108" walker_id="CD104F2A0F783C3049CFC4A96581750097FDF5AF"/>
-			<spot x="1030.6946" y="422.71655" z="295.3145" h="90" walker_id="2E5A8621AE816EC168A93D05278E2395B4B03F6D"/>
+			<spot x="885.77" y="867.45" z="305.4573" h="20" route="NPCPathIDLDF5_UNDER_02_Design15"/>
+			<spot x="955.7106" y="924.274" z="296.63306" h="108" route="NPCPathIDLDF5_UNDER_02_Design2"/>
+			<spot x="1030.6946" y="422.71655" z="295.3145" h="90" route="NPCPathA_section10"/>
 			<spot x="1050.134" y="1223.6217" z="315.6455" h="73"/>
-			<spot x="901.3201" y="876.802" z="278.4352" h="4" walker_id="9229AEDCBA60AB21BCCA485AE6AA5D8CB7FC9C1F"/>
+			<spot x="901.3201" y="876.802" z="278.4352" h="4" route="NPCPathB_section7"/>
 		</spawn>
 		<!-- Shulack Mercenary Cannon Chief -->
 		<spawn npc_id="235600">
@@ -239,10 +239,10 @@
 		</spawn>
 		<!-- Shulack Mercenary Watcher -->
 		<spawn npc_id="235591">
-			<spot x="1022.9583" y="428.14938" z="295.4048" h="77"/>
+			<spot x="1022.9583" y="428.14938" z="295.4048" h="77" route="NPCPathA_section2"/>
 			<spot x="1041.1873" y="428.19427" z="295.8142" h="60"/>
 			<spot x="1047.7731" y="1223.422" z="315.526" h="80"/>
-			<spot x="1055.4528" y="1286.7786" z="327.9647" h="30"/>
+			<spot x="1055.4528" y="1286.7786" z="327.9647" h="30" route="NPCPathIDLDF5_UNDER_02_Design49"/>
 		</spawn>
 		<!-- Siege Drill -->
 		<spawn npc_id="233331">

@@ -112,7 +112,7 @@
 		</spawn>
 		<!-- Alto -->
 		<spawn npc_id="203144" respawn_time="295">
-			<spot x="1262.0" y="2226.06" z="144.875" h="34" walker_id="11671C3B0419CA857EBD1D94188489F272ACA50E" walker_index="2"/>
+			<spot x="1262.0" y="2226.06" z="144.875" h="34" route="LF1A_9B_NPCPath_G_Alto" walker_index="2"/>
 		</spawn>
 		<!-- Anaka -->
 		<spawn npc_id="203102" respawn_time="295">
@@ -227,7 +227,7 @@
 		</spawn>
 		<!-- Aremine -->
 		<spawn npc_id="203112" respawn_time="295">
-			<spot x="1637.64" y="1519.37" z="119.585625" h="47" walker_id="1BEC8E09072E0592520673A90D90782DBC38D5F5"/>
+			<spot x="1637.64" y="1519.37" z="119.585625" h="47" route="LF1A_8_NpcPath_N_Aremine"/>
 		</spawn>
 		<!-- Atorinus -->
 		<spawn npc_id="203160" respawn_time="295">
@@ -243,7 +243,7 @@
 		</spawn>
 		<!-- Beris -->
 		<spawn npc_id="203133" respawn_time="295">
-			<spot x="1328.56" y="2183.68" z="143.5" h="120" walker_id="4D45E6CDB963CCEDF052BA1A4ED9466CB50ECBA1"/>
+			<spot x="1328.56" y="2183.68" z="143.5" h="120" route="LF1A_9B_NpcPath_N_Beris"/>
 		</spawn>
 		<!-- Blindeye -->
 		<spawn npc_id="210310" respawn_time="295">
@@ -533,7 +533,7 @@
 		</spawn>
 		<!-- Crack Tursin Tracker -->
 		<spawn npc_id="210185" respawn_time="300">
-			<spot x="2283.71" y="1121.35" z="162.61313" h="20" walker_id="784FD359F44A0820D7657B099AB2337BA3612021"/>
+			<spot x="2283.71" y="1121.35" z="162.61313" h="20" route="LF1A_12_MobPath_N_TKrallScoAe_19_5"/>
 			<spot x="2297.55" y="1084.78" z="158.521" h="119"/>
 			<spot x="2302.71" y="1167.43" z="166.653" h="3"/>
 			<spot x="2350.18" y="1078.09" z="169.625" h="1"/>
@@ -542,11 +542,11 @@
 			<spot x="2344.08" y="1264.04" z="176.135" h="97"/>
 			<spot x="2350.1772" y="1078.0883" z="169.625" h="13"/>
 			<spot x="2351.94" y="1159.81" z="158.875" h="69"/>
-			<spot x="2357.03" y="1183.6" z="166.54312" h="120" walker_id="A95883DB96C919540EAFBB2632033CCA356A426E"/>
+			<spot x="2357.03" y="1183.6" z="166.54312" h="120" route="LF1A_12_MobPath_N_TKrallScoAe_19_6"/>
 			<spot x="2420.51" y="1484.34" z="164.907" h="64"/>
 			<spot x="2479.08" y="1144.77" z="185.74" h="47"/>
 			<spot x="2487.03" y="1195.25" z="187.096" h="48"/>
-			<spot x="2506.13" y="1196.84" z="186.22188" h="92" walker_id="9F4929842F72BD0172EC54BC4FF7042CE6F338C7"/>
+			<spot x="2506.13" y="1196.84" z="186.22188" h="92" route="LF1A_12_MobPath_N_TKrallScoAe_20_1"/>
 			<spot x="2506.0615" y="1196.6599" z="186.2036" h="90"/>
 			<spot x="2524.61" y="1185.15" z="185.614" h="41"/>
 		</spawn>
@@ -555,10 +555,10 @@
 			<spot x="2191.9" y="1275.86" z="166.508" h="4"/>
 			<spot x="2194.52" y="1265.93" z="163.5925"/>
 			<spot x="2197.73" y="1255.81" z="163.5" h="2"/>
-			<spot x="2260.94" y="1295.25" z="168.39124" h="47" walker_id="C772B86207075EC3ADCF5F4F3F80A6CBDBD50ABA"/>
+			<spot x="2260.94" y="1295.25" z="168.39124" h="47" route="LF1A_12_MobPath_N_TKrallScoAe_20_3"/>
 			<spot x="2298.1" y="1277.93" z="171.116" h="55"/>
 			<spot x="2378.76" y="1316.37" z="188.792" h="3"/>
-			<spot x="2442.16" y="1178.4" z="188.375" h="23" walker_id="27416EB9A85DF62499E7B98ECF46B9F9A629F159"/>
+			<spot x="2442.16" y="1178.4" z="188.375" h="23" route="LF1A_12_MobPath_N_TKrallWatcher_20_1"/>
 		</spawn>
 		<!-- Cracked Kalgolem -->
 		<spawn npc_id="210105" respawn_time="295">
@@ -577,7 +577,7 @@
 		</spawn>
 		<!-- Crisius -->
 		<spawn npc_id="203113" respawn_time="295">
-			<spot x="1616.05" y="1536.63" z="119.631874" h="46" walker_id="3F198931D3012569B22C878800AC06AA231B18E8"/>
+			<spot x="1616.05" y="1536.63" z="140.1" h="46" route="LF1A_8_Path_G_FlyingGuard" aerial_spawn="true"/>
 		</spawn>
 		<!-- Crystal -->
 		<spawn npc_id="700116" respawn_time="295">
@@ -603,7 +603,7 @@
 		</spawn>
 		<!-- Despoina -->
 		<spawn npc_id="203114" respawn_time="295">
-			<spot x="1616.05" y="1536.63" z="119.631874" h="46" walker_id="3F198931D3012569B22C878800AC06AA231B18E8"/>
+			<spot x="1616.05" y="1536.63" z="140.1" h="46" route="LF1A_8_Path_G_FlyingGuard" aerial_spawn="true"/>
 		</spawn>
 		<!-- Drasia -->
 		<spawn npc_id="203094" respawn_time="295">
@@ -637,7 +637,7 @@
 			<spot x="855.477" y="2516.86" z="190.809" h="98"/>
 			<spot x="863.61" y="2425.35" z="191.7419"/>
 			<spot x="897.03" y="2266.05" z="179.2462"/>
-			<spot x="906.77" y="2444.06" z="188.4169" h="112" walker_id="000F8D0FB508B5496B669D5F0FB93819142BCCAB"/>
+			<spot x="906.77" y="2444.06" z="188.4169" h="112" route="LF1A_10B_MobPath_N_DBrownieWWa_13_1"/>
 		</spawn>
 		<!-- Dukaki Bruiser -->
 		<spawn npc_id="210099" respawn_time="295">
@@ -648,16 +648,16 @@
 			<spot x="717.499" y="2555.57" z="224.0" h="106"/>
 			<spot x="758.87524" y="2675.5225" z="219.275" h="114"/>
 			<spot x="785.69" y="2490.69" z="216.1831"/>
-			<spot x="889.5" y="2308.71" z="185.24574" h="98" walker_id="63180C58F4026DF85D545F141DF392FDA2ED8235"/>
+			<spot x="889.5" y="2308.71" z="185.24574" h="98" route="LF1A_10B_MobPath_N_DBrownieWWa_14_2"/>
 			<spot x="891.709" y="2068.63" z="157.197" h="97"/>
 			<spot x="891.96" y="2092.11" z="152.4887"/>
 			<spot x="892.067" y="2115.95" z="151.108" h="34"/>
 			<spot x="903.55" y="2186.03" z="156.63995"/>
 			<spot x="958.10" y="2335.02" z="177.6338"/>
-			<spot x="980.61" y="2459.53" z="184.5575" h="18" walker_id="EDF135FE499AAFFFD3E3DEB500C775E0E1A0C1D8"/>
-			<spot x="991.23" y="2202.23" z="153.82187" h="33" walker_id="F1B6ADD7A9C88D96918B5D2A5FBA3BA129357B48"/>
+			<spot x="980.61" y="2459.53" z="184.5575" h="18" route="LF1A_10A_MobPath_N_DBrownieWWa_14_2"/>
+			<spot x="991.23" y="2202.23" z="153.82187" h="33" route="LF1A_10A_MobPath_N_DBrownieWWa_14_1"/>
 			<spot x="992.57" y="2363.44" z="179.554" h="94"/>
-			<spot x="1013.57" y="2242.86" z="165.84003" h="42" walker_id="ED5EC035953C70C247A8DF3DD8973254817C30B3"/>
+			<spot x="1013.57" y="2242.86" z="165.84003" h="42" route="LF1A_10B_MobPath_N_DBrownieWWa_14_1"/>
 		</spawn>
 		<!-- Dukaki Champion -->
 		<spawn npc_id="210100" respawn_time="295">
@@ -670,16 +670,16 @@
 		</spawn>
 		<!-- Dukaki Flagbearer -->
 		<spawn npc_id="210068" respawn_time="295">
-			<spot x="1634.96" y="1070.63" z="114.40937" h="89" walker_id="07D4F487B8DA0B11B38D55250A6A11762911EDC4"/>
-			<spot x="1674.44" y="1080.25" z="116.54312" h="21" walker_id="03DDFD3C3601946AE370B07D0F9A9B5C89B3F972"/>
-			<spot x="1932.3" y="882.59" z="130.9119" h="98" walker_id="FE3F6DC85FF6E31542123BAC5E35E38DCE52AFE0"/>
+			<spot x="1634.96" y="1070.63" z="114.40937" h="89" route="LF1A_10C_N_MobPath_DBrownieMFl_16_5"/>
+			<spot x="1674.44" y="1080.25" z="116.54312" h="21" route="LF1A_10C_N_MobPath_DBrownieMFl_16"/>
+			<spot x="1932.3" y="882.59" z="130.9119" h="98" route="LF1A_10C_N_MobPath_DBrownieMFl_16_4"/>
 		</spawn>
 		<!-- Dukaki Flagbearer -->
 		<spawn npc_id="210069" respawn_time="295">
-			<spot x="2221.68" y="1234.53" z="162.24376" h="52" walker_id="25DF9899A66FDEF123A6D03336779397B2FF328F"/>
-			<spot x="2230.14" y="1318.12" z="170.83377" h="46" walker_id="B8432D6D723C343C7337991075F82EA4554090BB"/>
-			<spot x="2304.2" y="1082.27" z="158.775" h="108" walker_id="9ECD93698F313C1A9581733D32A42F144B06C1B6"/>
-			<spot x="2368.94" y="1312.91" z="185.98685" h="43" walker_id="E55CD2F15B9B6D7646A64BDBC98BE34F4D91D0DB"/>
+			<spot x="2221.68" y="1234.53" z="162.24376" h="52" route="LF1A_12_MobPath_N_DBrownieMFl_17_3"/>
+			<spot x="2230.14" y="1318.12" z="170.83377" h="46" route="LF1A_12_MobPath_N_DBrownieMFl_17_2"/>
+			<spot x="2304.2" y="1082.27" z="158.775" h="108" route="LF1A_12_MobPath_N_DBrownieMFl_17"/>
+			<spot x="2368.94" y="1312.91" z="185.98685" h="43" route="LF1A_12_MobPath_N_DBrownieMFl_17_4"/>
 		</spawn>
 		<!-- Dukaki Follower -->
 		<spawn npc_id="210695" respawn_time="295">
@@ -809,10 +809,10 @@
 		</spawn>
 		<!-- Dukaki Runner -->
 		<spawn npc_id="210067" respawn_time="295">
-			<spot x="778.58" y="2531.33" z="217.96375" h="36" walker_id="72ECFA5DB4C207826A5DB886A4D321425F7BD7B5"/>
-			<spot x="782.72" y="2598.84" z="218.6075" h="15" walker_id="20E56C55FE9ED4FFF9828617CCAC164FF4CEDDF9"/>
-			<spot x="934.48" y="2575.25" z="178.14188" h="78" walker_id="FE6FB84FDF8B977469230DDB0BBCFD0A1E88B910"/>
-			<spot x="1043.04" y="2338.83" z="171.36188" h="11" walker_id="67E88C58D668C9F1CF487C8C11A3A3DDB044DBE5"/>
+			<spot x="778.58" y="2531.33" z="217.96375" h="36" route="LF1A_10B_MobPath_N_DBrownieMFl_13_1"/>
+			<spot x="782.72" y="2598.84" z="218.6075" h="15" route="LF1A_10B_MobPath_N_DBrownieMFl_13_2"/>
+			<spot x="934.48" y="2575.25" z="178.14188" h="78" route="LF1A_10B_MobPath_N_DBrownieMFl_13_4"/>
+			<spot x="1043.04" y="2338.83" z="171.36188" h="11" route="LF1A_10B_MobPath_N_DBrownieMFl_13_3"/>
 		</spawn>
 		<!-- Dukaki Scrapper -->
 		<spawn npc_id="210093" respawn_time="295">
@@ -821,9 +821,9 @@
 			<spot x="860.98" y="2565.95" z="193.17624"/>
 			<spot x="893.18" y="2406.47" z="183.3163"/>
 			<spot x="920.32" y="2287.20" z="177.135"/>
-			<spot x="942.89" y="2418.84" z="185.8856" h="34" walker_id="FC071044323370998CECF4DA62532148D70E96EE"/>
-			<spot x="992.81" y="2420.27" z="179.91562" h="93" walker_id="1BFB8F3CF0C0142170170F3DB1DAEA026014E090"/>
-			<spot x="1013.83" y="2273.86" z="169.36813" h="29" walker_id="C5BD1D6F30BC563DD33B6D0BAA4F93CA1CB086FC"/>
+			<spot x="942.89" y="2418.84" z="185.8856" h="34" route="LF1A_10B_MobPath_N_DBrownieMWa_13_3"/>
+			<spot x="992.81" y="2420.27" z="179.91562" h="93" route="LF1A_10B_MobPath_N_DBrownieMWa_13_2"/>
+			<spot x="1013.83" y="2273.86" z="169.36813" h="29" route="LF1A_10B_MobPath_N_DBrownieMWa_13_1"/>
 		</spawn>
 		<!-- Dukaki Scrapper -->
 		<spawn npc_id="210094" respawn_time="295">
@@ -844,21 +844,21 @@
 			<spot x="861.95" y="2599.88" z="201.4944"/>
 			<spot x="877.593" y="2608.11" z="202.085" h="78"/>
 			<spot x="878.93" y="2367.88" z="188.509" h="15"/>
-			<spot x="882.56" y="2249.23" z="177.86188" h="50" walker_id="1B467E69B61C3EB1CCE248088E09C2718A927263"/>
-			<spot x="893.49" y="2035.83" z="163.21814" h="61" walker_id="2B8B12133CA8AF4EE46B370C8AA956E032318A6D"/>
+			<spot x="882.56" y="2249.23" z="177.86188" h="50" route="LF1A_10A_MobPath_N_DBrownieMSc_13_4"/>
+			<spot x="893.49" y="2035.83" z="163.21814" h="61" route="LF1A_10A_MobPath_N_DBrownieMSc_13_1"/>
 			<spot x="917.281" y="2248.07" z="179.17" h="19"/>
-			<spot x="918.97" y="2200.31" z="159.25" h="102" walker_id="7244E0B542E37913CA952C500B6F904F0A48F0AC"/>
+			<spot x="918.97" y="2200.31" z="159.25" h="102" route="LF1A_10A_MobPath_N_DBrownieMSc_13_3"/>
 			<spot x="952.374" y="2385.39" z="183.642" h="14"/>
 			<spot x="922.732" y="2427" z="188.109" h="102"/>
-			<spot x="929.72" y="2097.94" z="149.64503" h="116" walker_id="1405095F93502FE17156F5C3F7C9EB8490414402"/>
+			<spot x="929.72" y="2097.94" z="149.64503" h="116" route="LF1A_10A_MobPath_N_DBrownieMSc_13_2"/>
 			<spot x="952.37354" y="2385.3862" z="183.642" h="30"/>
 			<spot x="963.055" y="2393.03" z="182.497" h="50"/>
 			<spot x="969.366" y="2309.49" z="176.358" h="97"/>
 			<spot x="990.46" y="2238.95" z="157.1456"/>
-			<spot x="1004.55" y="2368.86" z="179.2544" h="11" walker_id="E822BFE6A962E0702D0D4291D68E7A6F56AC1AD3"/>
+			<spot x="1004.55" y="2368.86" z="179.2544" h="11" route="LF1A_10B_MobPath_N_DBrownieMSc_13_2"/>
 			<spot x="1013.7" y="2267.82" z="169.038" h="19"/>
-			<spot x="1026.64" y="2274.85" z="168.88812" h="11" walker_id="E633368E1FF853BD0F8CD8763EF65D57967B9AB8"/>
-			<spot x="1055.05" y="2367.86" z="175.35503" h="48" walker_id="4470E844AF49BD3D7EB3C5ACB6EFE8877524E03A"/>
+			<spot x="1026.64" y="2274.85" z="168.88812" h="11" route="LF1A_10B_MobPath_N_DBrownieMSc_13_3"/>
+			<spot x="1055.05" y="2367.86" z="175.35503" h="48" route="LF1A_10B_MobPath_N_DBrownieMSc_13_1"/>
 			<spot x="1059.34" y="2212.38" z="165.191" h="19"/>
 		</spawn>
 		<!-- Dukaki Tracker -->
@@ -895,7 +895,7 @@
 			<spot x="850.889" y="2668.9" z="219.876" h="38"/>
 			<spot x="856.183" y="2336.81" z="193.266" h="32"/>
 			<spot x="871.23" y="2495.18" z="190.298" h="110"/>
-			<spot x="897.03" y="2087.24" z="152.95312" h="58" walker_id="352B7917C932D991F138603F68AC380F9E132C59"/>
+			<spot x="897.03" y="2087.24" z="152.95312" h="58" route="LF1A_10A_MobPath_N_DBrownieWSc_13_1"/>
 			<spot x="917.10" y="2119.15" z="150.625"/>
 		</spawn>
 		<!-- Dukaki Watcher -->
@@ -911,14 +911,14 @@
 			<spot x="765.825" y="2527.72" z="218.353" h="120"/>
 			<spot x="801.917" y="2598.98" z="214.776" h="103"/>
 			<spot x="827.944" y="2628.52" z="213.3185" h="75"/>
-			<spot x="833.83" y="2454.63" z="195.97812" h="53" walker_id="FF565B385D4A337CF28707A60BA35E5F867A353F"/>
+			<spot x="833.83" y="2454.63" z="195.97812" h="53" route="LF1A_10B_MobPath_N_DBrownieWSc_14_2"/>
 			<spot x="895.307" y="2463.36" z="191.253" h="97"/>
 			<spot x="914.68" y="2474.30" z="188.75"/>
 			<spot x="934.85" y="2485.41" z="189.947" h="119"/>
-			<spot x="962.18" y="2511.64" z="188.705" h="60" walker_id="FD4D6C518753E556C2CBFDE678F58B474C2228EA"/>
-			<spot x="976.43" y="2381.01" z="180.38562" h="50" walker_id="1105A59576BBB0309F6ABB93737B436448B3AF30"/>
-			<spot x="1005.97" y="2387.23" z="178.67688" h="15" walker_id="E483658255718ED2249A31C0BB7B6B39C488B4AB"/>
-			<spot x="1034.51" y="2418.57" z="179.5" h="60" walker_id="2E0218CD2EE070316B3808F41BA38A072B417D61"/>
+			<spot x="962.18" y="2511.64" z="188.705" h="60" route="LF1A_10B_MobPath_N_DBrownieWSc_14_4"/>
+			<spot x="976.43" y="2381.01" z="180.38562" h="50" route="LF1A_10B_MobPath_N_DBrownieWSc_14_1"/>
+			<spot x="1005.97" y="2387.23" z="178.67688" h="15" route="LF1A_10B_MobPath_N_DBrownieWSc_14_3"/>
+			<spot x="1034.51" y="2418.57" z="179.5" h="60" route="LF1A_10B_MobPath_N_DBrownieWSc_14_5"/>
 		</spawn>
 		<!-- Dukaki Watcher -->
 		<spawn npc_id="214098" respawn_time="295">
@@ -1102,19 +1102,19 @@
 		</spawn>
 		<!-- Frillneck Hatchling -->
 		<spawn npc_id="210103" respawn_time="295">
-			<spot x="1496.41" y="1975.38" z="142.53876" h="7" walker_id="DC21AE6483CB4FD3CF52E205F964BF00A73CD0AE"/>
-			<spot x="1624.09" y="2151.2" z="178.95" h="103" walker_id="B320CD4EFE4FC6596CC6F3ACB81AC4A7B48BB3D8"/>
-			<spot x="1629.02" y="2101.31" z="166.99564" h="55" walker_id="EA2607756831898452DB899D51B9CD2A53AE347B"/>
-			<spot x="1637.88" y="1957.09" z="164.16687" h="60" walker_id="85803C4AA021FFBDC9AEF94918081E583EB5D50D"/>
-			<spot x="1721.36" y="2189.2" z="176.59001" h="90" walker_id="016C56EDD6FC0AA3119DA5F52886358F6642A2DD"/>
+			<spot x="1496.41" y="1975.38" z="142.53876" h="7" route="LF1A_9B_G_MobPath_FrillmamAB_14_1"/>
+			<spot x="1624.09" y="2151.2" z="178.95" h="103" route="LF1A_9B_G_MobPath_FrillmamAB_14_4"/>
+			<spot x="1629.02" y="2101.31" z="166.99564" h="55" route="LF1A_9B_G_MobPath_FrillmamAB_14_3"/>
+			<spot x="1637.88" y="1957.09" z="164.16687" h="60" route="LF1A_9B_G_MobPath_FrillmamAB_14_2"/>
+			<spot x="1721.36" y="2189.2" z="176.59001" h="90" route="LF1A_9B_G_MobPath_FrillmamAB_14_5"/>
 		</spawn>
 		<!-- Frillneck Mother -->
 		<spawn npc_id="210127" respawn_time="295">
-			<spot x="1496.41" y="1975.38" z="142.53876" h="7" walker_id="DC21AE6483CB4FD3CF52E205F964BF00A73CD0AE"/>
-			<spot x="1624.09" y="2151.2" z="178.95" h="103" walker_id="B320CD4EFE4FC6596CC6F3ACB81AC4A7B48BB3D8"/>
-			<spot x="1629.02" y="2101.31" z="166.99564" h="55" walker_id="EA2607756831898452DB899D51B9CD2A53AE347B"/>
-			<spot x="1637.88" y="1957.09" z="164.16687" h="60" walker_id="85803C4AA021FFBDC9AEF94918081E583EB5D50D"/>
-			<spot x="1721.36" y="2189.2" z="176.59001" h="90" walker_id="016C56EDD6FC0AA3119DA5F52886358F6642A2DD"/>
+			<spot x="1496.41" y="1975.38" z="142.53876" h="7" route="LF1A_9B_G_MobPath_FrillmamAB_14_1"/>
+			<spot x="1624.09" y="2151.2" z="178.95" h="103" route="LF1A_9B_G_MobPath_FrillmamAB_14_4"/>
+			<spot x="1629.02" y="2101.31" z="166.99564" h="55" route="LF1A_9B_G_MobPath_FrillmamAB_14_3"/>
+			<spot x="1637.88" y="1957.09" z="164.16687" h="60" route="LF1A_9B_G_MobPath_FrillmamAB_14_2"/>
+			<spot x="1721.36" y="2189.2" z="176.59001" h="90" route="LF1A_9B_G_MobPath_FrillmamAB_14_5"/>
 		</spawn>
 		<!-- Frost Wind Spirit -->
 		<spawn npc_id="210711" respawn_time="295">
@@ -1144,7 +1144,7 @@
 		</spawn>
 		<!-- Gaione -->
 		<spawn npc_id="203190" respawn_time="295">
-			<spot x="1588.08" y="1555.44" z="112.62" h="45" walker_id="6FA631B59C95D20EFC58B42F7B38948D6A08CD72"/>
+			<spot x="1588.08" y="1555.44" z="112.62" h="45" route="LF1A_8_NPCPath_N_Gaione"/>
 		</spawn>
 		<!-- Gano -->
 		<spawn npc_id="203123" respawn_time="295">
@@ -1217,7 +1217,7 @@
 		</spawn>
 		<!-- Goldentail Dorion -->
 		<spawn npc_id="799731" respawn_time="295">
-			<spot x="1659.97" y="1470.83" z="120.98054" h="112" walker_id="DE4007DD86D53461BF0FFCBDFD2DF82AFF21EDD8" walker_index="2"/>
+			<spot x="1659.97" y="1470.83" z="120.98054" h="112" route="LF1A_NPCPath_Ermona" walker_index="2"/>
 		</spawn>
 		<!-- Gossiper Jin -->
 		<spawn npc_id="700029" respawn_time="295">
@@ -1272,7 +1272,7 @@
 		</spawn>
 		<!-- High Priest Munuka -->
 		<spawn npc_id="216891" respawn_time="295">
-			<spot x="2226.78" y="944.58" z="140.41125" h="34" walker_id="4B87252FE6B9CB0F5A522EBED7969F11F3094841"/>
+			<spot x="2226.78" y="944.58" z="140.41125" h="34" route="LF1A_10C_MobPath_N_TKrallScoAe_18_6"/>
 		</spawn>
 		<!-- Hyacinte -->
 		<spawn npc_id="203097" respawn_time="295">
@@ -1328,11 +1328,11 @@
 		</spawn>
 		<!-- Jiyol -->
 		<spawn npc_id="799904" respawn_time="295">
-			<spot x="1709.06" y="1509.43" z="121.12215" h="57" walker_id="D61238C888C42EEA553062773B807E01753B60A1"/>
+			<spot x="1709.06" y="1509.43" z="121.12215" h="57" route="NPCPathLF1A_NPC_Militia"/>
 		</spawn>
 		<!-- Jumpy Shugo -->
 		<spawn npc_id="799746" respawn_time="295">
-			<spot x="1659.97" y="1470.83" z="120.98054" h="100" walker_id="DE4007DD86D53461BF0FFCBDFD2DF82AFF21EDD8" walker_index="3"/>
+			<spot x="1659.97" y="1470.83" z="120.98054" h="100" route="LF1A_NPCPath_Ermona" walker_index="3"/>
 		</spawn>
 		<!-- Kairon -->
 		<spawn npc_id="203109" respawn_time="295">
@@ -1345,18 +1345,18 @@
 		<!-- Kobold Cook -->
 		<spawn npc_id="210332" respawn_time="295">
 			<spot x="647.72" y="2552.02" z="226.116" h="90"/>
-			<spot x="777.71" y="2639.29" z="217.70563" h="2" walker_id="E383DFD324F434B05D1A14D4B64B24A30675C845"/>
-			<spot x="789.83" y="2555.98" z="215.625" h="102" walker_id="F73E5949081464D52FAE7CB125413A69AF93EC21"/>
+			<spot x="777.71" y="2639.29" z="217.70563" h="2" route="LF1A_10B_MobPath_N_DBrownieMWa_14n2_4"/>
+			<spot x="789.83" y="2555.98" z="215.625" h="102" route="LF1A_10B_MobPath_N_DBrownieMWa_14n2_1"/>
 			<spot x="862.65" y="2613.88" z="203.75" h="10"/>
 			<spot x="962.78" y="2467.26" z="186.697" h="90"/>
 		</spawn>
 		<!-- Kobold Cook -->
 		<spawn npc_id="210333" respawn_time="295">
-			<spot x="663.06" y="2658.1" z="240.875" h="40" walker_id="462A0982F6C44838506D0014A98075AF764C7929"/>
+			<spot x="663.06" y="2658.1" z="240.875" h="40" route="LF1A_10B_MobPath_N_DBrownieMWa_14n2_3"/>
 			<spot x="783.77" y="2645.13" z="218.458" h="13"/>
 			<spot x="788.35" y="2564.69" z="215.625" h="43"/>
 			<spot x="867.27" y="2615.41" z="203.75" h="109"/>
-			<spot x="962.21" y="2480.84" z="186.125" h="48" walker_id="9EC22D98B93D53AB6A222BFEE10BABDBC17D5FB9"/>
+			<spot x="962.21" y="2480.84" z="186.125" h="48" route="LF1A_10B_MobPath_N_DBrownieMWa_14n2_2"/>
 		</spawn>
 		<!-- Krall Supply Box -->
 		<spawn npc_id="700115" respawn_time="295">
@@ -1500,7 +1500,7 @@
 		</spawn>
 		<!-- Lightningfoot Tuka -->
 		<spawn npc_id="210317" respawn_time="295">
-			<spot x="1017.81" y="2260.56" z="168.30875" h="15" walker_id="B2490968DBFCD48A28E1FFB68E174A2C538BC92D" state="33"/>
+			<spot x="1017.81" y="2260.56" z="168.30875" h="15" route="LF1A_10A_N_MobPath_DBrownieMScQ_14"/>
 		</spawn>
 		<!-- Linorasa -->
 		<spawn npc_id="203168" respawn_time="295">
@@ -1550,7 +1550,7 @@
 		</spawn>
 		<!-- Lusis -->
 		<spawn npc_id="203134" respawn_time="295">
-			<spot x="1247.92" y="2271.06" z="142.93126" h="55" walker_id="62D95A1312D19752315A6B65589EDC8B2962CF55"/>
+			<spot x="1247.92" y="2271.06" z="142.93126" h="55" route="LF1A_9B_NpcPath_N_Lusis"/>
 		</spawn>
 		<!-- Mailbox -->
 		<spawn npc_id="700000" respawn_time="295">
@@ -1640,8 +1640,8 @@
 		</spawn>
 		<!-- Mountain Abex -->
 		<spawn npc_id="210270" respawn_time="295">
-			<spot x="1209.81" y="2712.4" z="205.17499" h="34" walker_id="D11A6C36E144C80060598BA3B630A920CF45758E"/>
-			<spot x="1219.46" y="2658.34" z="205.25" h="99" walker_id="129EEE7AEC8BE6B730C538D8710DFA6EF65CFAD4"/>
+			<spot x="1209.81" y="2712.4" z="205.17499" h="34" route="LF1A_11A1_N_MobPath_Fethlot_15_2"/>
+			<spot x="1219.46" y="2658.34" z="205.25" h="99" route="LF1A_11A1_N_MobPath_Fethlot_15"/>
 			<spot x="1285.23" y="2660.44" z="209.63250"/>
 		</spawn>
 		<!-- Mud Potcrab -->
@@ -1709,7 +1709,7 @@
 		</spawn>
 		<!-- Naia -->
 		<spawn npc_id="203127" respawn_time="295">
-			<spot x="1279.79" y="2235.79" z="143.01312" h="119" walker_id="E1B73580E391A64D586A8F96B3C93C7905B5A24D"/>
+			<spot x="1279.79" y="2235.79" z="143.01312" h="119" route="LF1A_9B_NpcPath_N_Naia"/>
 		</spawn>
 		<!-- Narsil -->
 		<spawn npc_id="799903" respawn_time="295">
@@ -1781,7 +1781,7 @@
 		</spawn>
 		<!-- Paksigue -->
 		<spawn npc_id="213006" respawn_time="60">
-			<spot x="1540.39" y="1441.59" z="105.4725" h="74" walker_id="5E6C37AEE6E92F903E356F3B8E522ACD5B3A60D6"/>
+			<spot x="1540.39" y="1441.59" z="105.4725" h="74" route="LF1A_8_N_MobPath_LF1A_Potcrab_13"/>
 		</spawn>
 		<!-- Palaemon -->
 		<spawn npc_id="203105" respawn_time="295">
@@ -1858,7 +1858,7 @@
 		</spawn>
 		<!-- Polor -->
 		<spawn npc_id="203142" respawn_time="295">
-			<spot x="1336.35" y="2236.33" z="146.45749" h="90" walker_id="462C9AF7BFB0346326B22998711C6ACE888044AC" state="1"/>
+			<spot x="1336.35" y="2236.33" z="146.45749" h="90" route="LF1A_9B_NPCPath_Poliane"/>
 		</spawn>
 		<!-- Poppy -->
 		<spawn npc_id="203191" respawn_time="295">
@@ -1869,9 +1869,9 @@
 			<spot x="624.84" y="2545.35" z="227.2413"/>
 			<spot x="673.70" y="2658.17" z="240.875"/>
 			<spot x="950.46" y="2479.80" z="187.75"/>
-			<spot x="1262.0" y="2226.06" z="144.875" h="80" walker_id="11671C3B0419CA857EBD1D94188489F272ACA50E"/>
-			<spot x="1262.0" y="2226.06" z="144.875" h="72" walker_id="11671C3B0419CA857EBD1D94188489F272ACA50E" walker_index="1"/>
-			<spot x="1262.0" y="2226.06" z="144.875" h="72" walker_id="11671C3B0419CA857EBD1D94188489F272ACA50E" walker_index="3"/>
+			<spot x="1262.0" y="2226.06" z="144.875" h="80" route="LF1A_9B_NPCPath_G_Alto"/>
+			<spot x="1262.0" y="2226.06" z="144.875" h="72" route="LF1A_9B_NPCPath_G_Alto" walker_index="1"/>
+			<spot x="1262.0" y="2226.06" z="144.875" h="72" route="LF1A_9B_NPCPath_G_Alto" walker_index="3"/>
 			<spot x="1297.04" y="2086.58" z="138.58875" h="12" random_walk="10"/>
 			<spot x="1308.67" y="2092.34" z="138.04062" h="107" random_walk="10"/>
 			<spot x="1308.6726" y="2092.3406" z="138.0404" h="100"/>
@@ -1983,7 +1983,7 @@
 			<spot x="2279.63" y="943.916" z="113.5484" h="50" random_walk="5"/>
 			<spot x="2283.1" y="735.938" z="101.18512" h="100" random_walk="5"/>
 			<spot x="2284.65" y="916.48" z="106.81314" h="13" random_walk="5"/>
-			<spot x="2285.16" y="916.69" z="106.74377" h="13" walker_id="65C3A911355D4D10CC173A3733774E8C177B49AC"/>
+			<spot x="2285.16" y="916.69" z="106.74377" h="13" route="LF1A_Kantas_Path_Starturtle_19"/>
 			<spot x="2300.75" y="842.87" z="99.203125" h="55" random_walk="5"/>
 			<spot x="2321.99" y="919.651" z="105.082" h="80" random_walk="5"/>
 			<spot x="2323.1" y="703.208" z="103.19223" h="35" random_walk="5"/>
@@ -2019,7 +2019,7 @@
 		<spawn npc_id="210357" respawn_time="300">
 			<spot x="2207.41" y="1248.4" z="163.5" h="86"/>
 			<spot x="2285.77" y="1241.35" z="158.611" h="60"/>
-			<spot x="2288.87" y="1205.47" z="167.78378" h="68" walker_id="9065E6321D0B8AC602466B45BC0316A94DF99FF3"/>
+			<spot x="2288.87" y="1205.47" z="167.78378" h="68" route="LF1A_12_MobPath_N_TKrallShaman_19"/>
 			<spot x="2368.83" y="1081.64" z="169.75" h="72"/>
 			<spot x="2369.70" y="1100.84" z="167.6513"/>
 			<spot x="2370.62" y="1119.91" z="165.75" h="46"/>
@@ -2045,7 +2045,7 @@
 		</spawn>
 		<!-- Serin -->
 		<spawn npc_id="203143" respawn_time="295">
-			<spot x="1336.35" y="2236.33" z="146.45749" h="110" walker_id="462C9AF7BFB0346326B22998711C6ACE888044AC" state="1"/>
+			<spot x="1336.35" y="2236.33" z="146.45749" h="110" route="LF1A_9B_NPCPath_Poliane"/>
 		</spawn>
 		<!-- Shaman -->
 		<spawn npc_id="210699" respawn_time="295">
@@ -2141,11 +2141,11 @@
 		<spawn npc_id="210073" respawn_time="295">
 			<spot x="2088.02" y="603.658" z="122.47" h="106"/>
 			<spot x="2091.11" y="610.541" z="122.562" h="107"/>
-			<spot x="2099.16" y="615.14" z="100.169945" h="76" walker_id="2D69274FC40C7E7CD3B04A083912656E16143FBB"/>
-			<spot x="2099.43" y="634.18" z="110.89119" h="19" walker_id="09E25ECABAD84B3E6AA4D1648842F7772463535F"/>
+			<spot x="2099.16" y="615.14" z="100.169945" h="76" route="LF1A_11BS_MobPath_LehparBoatswain_20_1"/>
+			<spot x="2099.43" y="634.18" z="110.89119" h="19" route="LF1A_11BS_N_LehparCrew_20_1"/>
 			<spot x="2099.72" y="613.648" z="122.843" h="76"/>
 			<spot x="2108.81" y="626.859" z="112.037" h="19"/>
-			<spot x="2113.55" y="631.25" z="100.12865" h="39" walker_id="46FA23B2557F49203D098B98B69FD241A05F3C77"/>
+			<spot x="2113.55" y="631.25" z="100.12865" h="39" route="NPCPathLF1A_Mob_v2.1"/>
 			<spot x="2116.38" y="630.41" z="114.453" h="32"/>
 			<spot x="2116.3799" y="630.40997" z="114.453" h="13"/>
 			<spot x="2141.13" y="656.55" z="116.352" h="35"/>
@@ -2305,7 +2305,7 @@
 		</spawn>
 		<!-- Spiros -->
 		<spawn npc_id="203111" respawn_time="295">
-			<spot x="1687.95" y="1483.38" z="121.5988" h="46" walker_id="612A4CAA69FB4E8F0DFD999011EBADC9DA72163A"/>
+			<spot x="1687.95" y="1483.38" z="121.5988" h="46" route="LF1A_8_NpcPath_N_Spiros"/>
 		</spawn>
 		<!-- Spy -->
 		<spawn npc_id="210076" respawn_time="295">
@@ -2317,7 +2317,7 @@
 			<spot x="1612.88" y="1281.97" z="100.41688" h="74" random_walk="6"/>
 			<spot x="1625.14" y="1295.73" z="101.409" h="9"/>
 			<spot x="1625.1438" y="1295.7279" z="101.409" h="2"/>
-			<spot x="1626.61" y="1283.09" z="101.93188" h="71" walker_id="58962BFB6EB68A0961C3ACEFD4BC5FD95AAC55AA"/>
+			<spot x="1626.61" y="1283.09" z="101.93188" h="71" route="LF1A_8_N_MobPath_LehparAs_9"/>
 			<spot x="1626.71" y="1298.34" z="101.42" h="38"/>
 			<spot x="1844.26" y="1387.88" z="101.00125" h="78" random_walk="6"/>
 			<spot x="1857.16" y="1423.46" z="99.743744" h="27" random_walk="6"/>
@@ -2551,7 +2551,7 @@
 		</spawn>
 		<!-- Tenos -->
 		<spawn npc_id="205294" respawn_time="295">
-			<spot x="1659.97" y="1470.83" z="120.98054" h="4" walker_id="DE4007DD86D53461BF0FFCBDFD2DF82AFF21EDD8" walker_index="4"/>
+			<spot x="1659.97" y="1470.83" z="120.98054" h="4" route="LF1A_NPCPath_Ermona" walker_index="4"/>
 		</spawn>
 		<!-- The Source of Conspiracy -->
 		<spawn npc_id="206007" respawn_time="295">
@@ -2559,17 +2559,17 @@
 		</spawn>
 		<!-- Thief -->
 		<spawn npc_id="210688" respawn_time="295">
-			<spot x="1118.68" y="1823.19" z="101.10518" h="75" walker_id="815458959982931FAD6BEFD79C2F3C1A5B0EB559"/>
+			<spot x="1118.68" y="1823.19" z="101.10518" h="75" route="LF1A_9A_N_MobPath_LehparAs_11_2"/>
 			<spot x="1144.19" y="1837.53" z="103.138" h="44"/>
-			<spot x="1158.67" y="1871.07" z="105.56687" h="56" walker_id="C8C2C41DCB186347ECBBDB49276BACD1A907FA19"/>
+			<spot x="1158.67" y="1871.07" z="105.56687" h="56" route="LF1A_9A_N_MobPath_LehparAs_11_3"/>
 			<spot x="1165.62" y="1867" z="105.476" h="49"/>
 			<spot x="1170.31" y="1690.08" z="103.544" h="28"/>
 			<spot x="1173.29" y="1766.95" z="102.888" h="4"/>
 			<spot x="1178.51" y="1751.74" z="103.532" h="6"/>
-			<spot x="1179.79" y="1783.38" z="103.262505" h="116" walker_id="730F6499A913690D74E651069794A870B8AFEA6F"/>
+			<spot x="1179.79" y="1783.38" z="103.262505" h="116" route="LF1A_9A_N_MobPath_LehparAs_11_4"/>
 			<spot x="1181.25" y="1815.3" z="103.235" h="15"/>
 			<spot x="1187.03" y="1835.02" z="103.33" h="3"/>
-			<spot x="1195.91" y="1800.12" z="103.871254" h="1" walker_id="0969572518FBBAC877B1657E0EB57D7A1CB55A56"/>
+			<spot x="1195.91" y="1800.12" z="103.871254" h="1" route="LF1A_9A_N_MobPath_LehparAs_11"/>
 			<spot x="1205.39" y="1814.65" z="106.261" h="119"/>
 			<spot x="1240.7" y="1819.48" z="113.679" h="50"/>
 			<spot x="1224.73" y="1838.97" z="119.073" h="76"/>
@@ -2580,7 +2580,7 @@
 			<spot x="1256.31" y="1868.78" z="122.654" h="26"/>
 			<spot x="1265.48" y="1826.36" z="116.144" h="62"/>
 			<spot x="1272.08" y="1851.53" z="121.193" h="33"/>
-			<spot x="1272.63" y="1798.71" z="115.039375" h="14" walker_id="0E3D597522D0A92748C71A3C01351E5B7EB986AC"/>
+			<spot x="1272.63" y="1798.71" z="115.039375" h="14" route="LF1A_9A_N_MobPath_LehparAs_11_5"/>
 			<spot x="1275.21" y="1917.47" z="124.957" h="67"/>
 			<spot x="1277.98" y="1937.47" z="126.116" h="77"/>
 			<spot x="1287.42" y="1899.81" z="123.179" h="74"/>
@@ -2664,32 +2664,32 @@
 		<!-- Tursin Loudmouth -->
 		<spawn npc_id="210157" respawn_time="295">
 			<spot x="650.39" y="2630.71" z="241" h="44"/>
-			<spot x="662.92" y="2479.53" z="224.375" h="35" walker_id="1078B8BC907F740BDA6F7F3780D89E92F5BF74A9" walker_index="1"/>
-			<spot x="710.41" y="2520.73" z="229.1" h="78" walker_id="ACEDDAFB1A0528D076F4D9633241D621390C507E"/>
+			<spot x="662.92" y="2479.53" z="224.375" h="35" route="LF1A_10B_MobPath_N_TKrallKeeper_15_9" walker_index="1"/>
+			<spot x="710.41" y="2520.73" z="229.1" h="78" route="LF1A_10B_MobPath_N_TKrallKeeper_15_11"/>
 			<spot x="723.03" y="2630.02" z="222.7563"/>
-			<spot x="801.51" y="2635.44" z="217.46062" h="25" walker_id="5042C2EE060E2BAB1724878AFD671C5A6A8BA017" walker_index="1"/>
+			<spot x="801.51" y="2635.44" z="217.46062" h="25" route="LF1A_10B_MobPath_N_TKrallKeeper_15_10" walker_index="1"/>
 			<spot x="844.198" y="2180.05" z="162.356" h="107"/>
-			<spot x="864.3" y="2592.54" z="199.27002" h="40" walker_id="39903E7372803801576CBD6D1C9C6DC5485089EC"/>
+			<spot x="864.3" y="2592.54" z="199.27002" h="40" route="LF1A_10B_MobPath_N_TKrallKeeper_15_2"/>
 			<spot x="881.262" y="2059.23" z="160.032" h="74"/>
 			<spot x="887.431" y="2146.11" z="152.721" h="72"/>
-			<spot x="888.68" y="2079.03" z="154.80437" h="94" walker_id="E80E57F8235B512B97D7853A8E87ADA3C642A0BE"/>
+			<spot x="888.68" y="2079.03" z="154.80437" h="94" route="LF1A_10A_MobPath_N_TKrallkeeper_15_6"/>
 			<spot x="889.778" y="2391.1" z="183.651" h="105"/>
-			<spot x="898.37" y="2343.63" z="190.22685" h="68" walker_id="3CD15F2EEC05FF3D9284728CD9A0FF3E9060FA7D"/>
+			<spot x="898.37" y="2343.63" z="190.22685" h="68" route="LF1A_10B_MobPath_N_TKrallkeeper_15_4"/>
 			<spot x="911.114" y="2135.52" z="150.845" h="3"/>
 			<spot x="917.87" y="2217.92" z="159.25"/>
-			<spot x="917.22" y="2400.32" z="183.60751" h="96" walker_id="FC9B727026F45F93C968030C5FBD9B7AFAF8DFD4"/>
-			<spot x="921.34" y="2368.24" z="184.32875" h="1" walker_id="406C20A95EF9F47AD6B31F0048E4E9F3584F8E2C"/>
-			<spot x="930.47" y="2078.95" z="155.07751" h="83" walker_id="79F4F8495E6561BD390C6959483953AFE70FE859"/>
-			<spot x="920.09" y="2064.34" z="153.1944" h="3" walker_id="D7633957EA099C10C9EE3D5BB08F2F1D8803E6E5"/>
-			<spot x="944.6" y="2117.65" z="149.875" h="60" walker_id="E814AD2FF97BB4EF4E334C7AAA792C79CA622235"/>
-			<spot x="950.93" y="2040.58" z="169.8025" h="1" walker_id="988A15752CD3FDCEA23BF7B704B714D573BFFF65"/>
+			<spot x="917.22" y="2400.32" z="183.60751" h="96" route="LF1A_10B_MobPath_N_TKrallkeeper_15_1"/>
+			<spot x="921.34" y="2368.24" z="184.32875" h="1" route="LF1A_10B_MobPath_N_TKrallkeeper_15_8"/>
+			<spot x="930.47" y="2078.95" z="155.07751" h="83" route="LF1A_10A_MobPath_N_TKrallkeeper_15_1"/>
+			<spot x="920.09" y="2064.34" z="153.1944" h="3" route="LF1A_10A_MobPath_N_TKrallWarrior_14_1"/>
+			<spot x="944.6" y="2117.65" z="149.875" h="60" route="LF1A_10A_MobPath_N_TKrallkeeper_15_4"/>
+			<spot x="950.93" y="2040.58" z="169.8025" h="1" route="LF1A_10A_MobPath_N_TKrallWarrior_14_13"/>
 			<spot x="957.521" y="2224.92" z="159.47" h="24"/>
-			<spot x="970.73" y="2167.07" z="153.41689" h="40" walker_id="8971159C5C27ACF86539DC38576289DCE73A3406"/>
-			<spot x="980.85" y="2352.48" z="179.47" h="119" walker_id="70C16EEE5C9DB87090071E28D060C95EE6F5D7D5"/>
-			<spot x="981.99" y="2129.75" z="152.00063" h="71" walker_id="DBF5F72165D91FE37E911F08BEEC08B2239E1120" walker_index="1"/>
+			<spot x="970.73" y="2167.07" z="153.41689" h="40" route="LF1A_10A_MobPath_N_TKrallkeeper_15_2"/>
+			<spot x="980.85" y="2352.48" z="179.47" h="119" route="LF1A_10B_MobPath_N_TKrallkeeper_15_6"/>
+			<spot x="981.99" y="2129.75" z="152.00063" h="71" route="LF1A_10A_MobPath_N_TKrallkeeper_15_5" walker_index="1"/>
 			<spot x="982.156" y="2269.7" z="175.997" h="23"/>
 			<spot x="982.847" y="2067.49" z="170.244" h="42"/>
-			<spot x="992.2" y="2221.15" z="158.54373" h="113" walker_id="2B9C5ADF2DC65FBD46EA03C3E575E3391BF9D7C8" walker_index="1"/>
+			<spot x="992.2" y="2221.15" z="158.54373" h="113" route="LF1A_10A_MobPath_N_TKrallkeeper_15_3" walker_index="1"/>
 		</spawn>
 		<!-- Tursin Loudmouth -->
 		<spawn npc_id="210164" respawn_time="295">
@@ -2708,24 +2708,24 @@
 		</spawn>
 		<!-- Tursin Loudmouth -->
 		<spawn npc_id="210740" respawn_time="295">
-			<spot x="844.6" y="2195.17" z="159.33563" h="41" walker_id="CEAAE4B702603273B3A31167E91817480348DC7A"/>
-			<spot x="877.03" y="2079.38" z="150.4344" h="90" walker_id="199F19EEB0C357E401BFD0B911E9C15FF842EF1E"/>
-			<spot x="885.1" y="2053.49" z="159.83624" h="89" walker_id="906548B8699A12D3D4241807F1AADB430CFB49E2"/>
-			<spot x="888.61" y="2429.0" z="183.0" h="120" walker_id="CEFBA268D0042A59EC9D12C8CF66AF4FC3403C75"/>
-			<spot x="930.47" y="2078.95" z="155.07751" h="83" walker_id="79F4F8495E6561BD390C6959483953AFE70FE859"/>
-			<spot x="922.69" y="2276.29" z="176.45688" h="108" walker_id="F9ACFEEA6F88074AE10674A01B6959380440CB22"/>
-			<spot x="929.57" y="2342.07" z="178.37062" h="98" walker_id="CBE12374DDFCB0A00383083F469E906F2C8F9041"/>
-			<spot x="930.64" y="2387.54" z="182.63626" h="117" walker_id="7EF8898F1361107F084280285A4F80B190F7A9B7"/>
-			<spot x="947.41" y="2095.18" z="147.30125" h="18" walker_id="69118BD69B3A06E20D1CDCB9C1809A7BE924D413"/>
-			<spot x="957.07" y="2311.07" z="178.50876" h="39" walker_id="BA8A14C9B3A2AA4DBDDC5A8CB4B527C5010B09EF"/>
-			<spot x="963.56" y="2134.47" z="146.10501" h="26" walker_id="A8799449761962B335748267DDA8BBAA3CAE4494"/>
-			<spot x="967.15" y="2199.63" z="152.2381" h="90" walker_id="93093738647540941112537D259A0B1EE5D5D6C4"/>
-			<spot x="978.61" y="2246.23" z="157.28937" h="3" walker_id="E4D8A4D2A1DDF057896C693E4AAAFEB029AD70FF"/>
-			<spot x="994.62" y="2297.34" z="169.29373" h="11" walker_id="82826BED346603004DEE5F48C9F6AE2D344A5032"/>
-			<spot x="997.31" y="2154.25" z="149.18375" h="117" walker_id="DDC666BF96FA53A847C7EAB0089A0E30836341F1"/>
-			<spot x="1001.27" y="2115.61" z="166.07622" h="12" walker_id="994049742C1AE3405C45EFF6369C678A4E945431"/>
-			<spot x="1023.65" y="2218.99" z="160.58125" h="38" walker_id="410C9AEA52486986BA61ABED484D916142382D5D"/>
-			<spot x="1039.17" y="2170.62" z="166.28876" h="111" walker_id="3684968765C08E216C5F34274366F93760D9B154"/>
+			<spot x="844.6" y="2195.17" z="159.33563" h="41" route="LF1A_10A_MobPath_N_TKrallWarrior_14_7"/>
+			<spot x="877.03" y="2079.38" z="150.4344" h="90" route="LF1A_10A_MobPath_N_TKrallWarrior_14_3"/>
+			<spot x="885.1" y="2053.49" z="159.83624" h="89" route="LF1A_10A_MobPath_N_TKrallWarrior_14_2"/>
+			<spot x="888.61" y="2429.0" z="183.0" h="120" route="LF1A_10B_MobPath_N_TKrallWarrior_14_1"/>
+			<spot x="930.47" y="2078.95" z="155.07751" h="83" route="LF1A_10A_MobPath_N_TKrallkeeper_15_1"/>
+			<spot x="922.69" y="2276.29" z="176.45688" h="108" route="LF1A_10A_MobPath_N_TKrallWarrior_14_8"/>
+			<spot x="929.57" y="2342.07" z="178.37062" h="98" route="LF1A_10B_MobPath_N_TKrallWarrior_14_3"/>
+			<spot x="930.64" y="2387.54" z="182.63626" h="117" route="LF1A_10B_MobPath_N_TKrallWarrior_14_4"/>
+			<spot x="947.41" y="2095.18" z="147.30125" h="18" route="LF1A_10A_MobPath_N_TKrallWarrior_14_10"/>
+			<spot x="957.07" y="2311.07" z="178.50876" h="39" route="LF1A_10B_MobPath_N_TKrallWarrior_14_5"/>
+			<spot x="963.56" y="2134.47" z="146.10501" h="26" route="LF1A_10A_MobPath_N_TKrallWarrior_14_4"/>
+			<spot x="967.15" y="2199.63" z="152.2381" h="90" route="LF1A_10A_MobPath_N_TKrallWarrior_14_6"/>
+			<spot x="978.61" y="2246.23" z="157.28937" h="3" route="LF1A_10A_MobPath_N_TKrallWarrior_14_9"/>
+			<spot x="994.62" y="2297.34" z="169.29373" h="11" route="LF1A_10B_MobPath_N_TKrallWarrior_14_2"/>
+			<spot x="997.31" y="2154.25" z="149.18375" h="117" route="LF1A_10A_MobPath_N_TKrallWarrior_14_11"/>
+			<spot x="1001.27" y="2115.61" z="166.07622" h="12" route="LF1A_10A_MobPath_N_TKrallWarrior_14_12"/>
+			<spot x="1023.65" y="2218.99" z="160.58125" h="38" route="LF1A_10A_MobPath_N_TKrallWarrior_14_14"/>
+			<spot x="1039.17" y="2170.62" z="166.28876" h="111" route="LF1A_10A_MobPath_N_TKrallWarrior_14_5"/>
 		</spawn>
 		<!-- Tursin Loudmouth Boss -->
 		<spawn npc_id="210158" respawn_time="295">
@@ -2958,31 +2958,31 @@
 		<spawn npc_id="210183" respawn_time="300">
 			<spot x="1770.8" y="855.431" z="124.661" h="47"/>
 			<spot x="1776.4865" y="875.68103" z="124.97" h="111"/>
-			<spot x="1779.29" y="1061.23" z="117.20999" h="110" walker_id="AC868D9B4262BCFAC67F9640297E2694D349C3E3"/>
-			<spot x="1801.5" y="851.55" z="126.15625" h="45" walker_id="38D7D82C2A0F093A63A0EF656255591A7E691816"/>
-			<spot x="1822.39" y="785.19" z="142.32562" h="55" walker_id="A7934D94244789922F5486E593EF2C9526D3A8B4"/>
-			<spot x="1838.51" y="823.32" z="141.4575" h="109" walker_id="3DC15DE6307E03518776EC79C79C5988CCBBCB40"/>
+			<spot x="1779.29" y="1061.23" z="117.20999" h="110" route="LF1A_10C_N_MobPath_TKrallScoAe_17"/>
+			<spot x="1801.5" y="851.55" z="126.15625" h="45" route="LF1A_10C_MobPath_G_TKrallScoAe_17_9"/>
+			<spot x="1822.39" y="785.19" z="142.32562" h="55" route="LF1A_10C_MobPath_N_TKrallWatAe_17"/>
+			<spot x="1838.51" y="823.32" z="141.4575" h="109" route="LF1A_10C_MobPath_N_TKrallScoAe_17_3"/>
 			<spot x="1880.56" y="810.009" z="142.25" h="66"/>
-			<spot x="1868.92" y="919.69" z="119.21187" h="113" walker_id="6E9FC41C7F0068B0A152280BFBBB3F3825EAFCD9" walker_index="1"/>
+			<spot x="1868.92" y="919.69" z="119.21187" h="113" route="LF1A_10C_MobPath_N_TKrallScoAe_17_2" walker_index="1"/>
 			<spot x="1869.86" y="1076.33" z="136.774" h="21"/>
-			<spot x="1873.78" y="998.96" z="115.37" h="119" walker_id="0DBD67914F1DF43E9B8247E8F5AB1EFFFFBFB6E7"/>
+			<spot x="1873.78" y="998.96" z="115.37" h="119" route="LF1A_10C_N_MobPath_TKrallScoAe_17_2"/>
 			<spot x="1878.77" y="783.233" z="142.125" h="32"/>
 			<spot x="1895.55" y="1034.38" z="133.246" h="81"/>
-			<spot x="1903.67" y="805.86" z="141.88376" h="36" walker_id="D10485107AE1C0C13013A567C00EEE48D473113C" walker_index="1"/>
+			<spot x="1903.67" y="805.86" z="141.88376" h="36" route="LF1A_10C_MobPath_N_TKrallScoAe_17_9" walker_index="1"/>
 			<spot x="1914.29" y="1022.97" z="133.153" h="108"/>
 			<spot x="1917.21" y="911.65" z="130.75" h="28"/>
 			<spot x="1940.09" y="1040.67" z="135.12" h="37"/>
 			<spot x="1951.93" y="1053.57" z="136.6613"/>
 			<spot x="1972.05" y="831.437" z="140.488" h="15"/>
-			<spot x="1985.83" y="770.28" z="129.73625" h="48" walker_id="CB097E4650A7AF9E588182293189D2658022C789"/>
+			<spot x="1985.83" y="770.28" z="129.73625" h="48" route="LF1A_10C_MobPath_G_TKrallScoAe_17_3"/>
 			<spot x="1992.7269" y="862.97577" z="138.125" h="100"/>
 			<spot x="1995.92" y="835.414" z="137.172" h="5"/>
-			<spot x="2019.06" y="882.72" z="138.9275" h="66" walker_id="3F471CC59515FD869F3D7D345C1D578CE8695A22"/>
+			<spot x="2019.06" y="882.72" z="138.9275" h="66" route="LF1A_10C_MobPath_G_TKrallScoAe_17_10"/>
 			<spot x="2026.82" y="941.487" z="139.375" h="11"/>
 			<spot x="2027.63" y="1019.64" z="139.206" h="1"/>
-			<spot x="2031.24" y="930.58" z="140.70749" h="19" walker_id="6C12CC7D3F3AB9E3306DD712D224906348028280"/>
+			<spot x="2031.24" y="930.58" z="140.70749" h="19" route="LF1A_10C_MobPath_N_TKrallScoAe_17_5"/>
 			<spot x="2040.86" y="956.927" z="137.857" h="45"/>
-			<spot x="2074.38" y="840.95" z="146.57748" h="61" walker_id="595FCC46F275C3E53D9FC81E7D79B7031542E71D"/>
+			<spot x="2074.38" y="840.95" z="146.57748" h="61" route="LF1A_10C_MobPath_N_TKrallScoAe_17_6"/>
 			<spot x="2089.19" y="853.73" z="147.25" h="109"/>
 			<spot x="2103.5342" y="852.87219" z="147.5217" h="67"/>
 			<spot x="2120.3" y="851.606" z="149.119" h="58"/>
@@ -2990,28 +2990,28 @@
 		<!-- Veteran Tursin Scout -->
 		<spawn npc_id="210184" respawn_time="300">
 			<spot x="2033.58" y="820.942" z="133.033" h="8"/>
-			<spot x="2039.7" y="843.34" z="132.16624" h="100" walker_id="9AAD91BE503CDB5BF8AC226326E13569A8ECE1F5"/>
-			<spot x="2049.87" y="988.22" z="138.62584" h="110" walker_id="56A1AF51433998AA3FD522B84767316FCD368069" walker_index="1"/>
+			<spot x="2039.7" y="843.34" z="132.16624" h="100" route="LF1A_10C_MobPath_N_TKrallScoAe_18"/>
+			<spot x="2049.87" y="988.22" z="138.62584" h="110" route="LF1A_10C_MobPath_N_TKrallWatAe_18" walker_index="1"/>
 			<spot x="2053.32" y="1049.07" z="126.701" h="103"/>
 			<spot x="2059.42" y="985.807" z="126.524" h="62"/>
 			<spot x="2065.92" y="1057.19" z="126.079" h="111"/>
 			<spot x="2066.89" y="934.561" z="127.099" h="56"/>
 			<spot x="2071.58" y="874.49" z="130.783" h="58"/>
 			<spot x="2072.74" y="1030.61" z="126" h="84"/>
-			<spot x="2078.88" y="962.25" z="125.765015" h="114" walker_id="41EB737D0BECC62E734DAAD5B60256CB969264A0"/>
-			<spot x="2082.23" y="1049.92" z="127.76875" h="78" walker_id="9274D9117BE1D83E2DF51D8CE4BF75759416F740"/>
+			<spot x="2078.88" y="962.25" z="125.765015" h="114" route="LF1A_10C_MobPath_N_TKrallScoAe_18_2"/>
+			<spot x="2082.23" y="1049.92" z="127.76875" h="78" route="LF1A_10C_MobPath_N_TKrallScoAe_18_4"/>
 			<spot x="2087.59" y="1101.22" z="128.128" h="114"/>
 			<spot x="2088.5" y="1104.11" z="128.382" h="101"/>
 			<spot x="2109.8391" y="938.20416" z="139.4872" h="15"/>
-			<spot x="2110.82" y="985.22" z="137.36623" h="19" walker_id="F1DAF24C4BB892E8FADF6C52388B38410D875BB1"/>
+			<spot x="2110.82" y="985.22" z="137.36623" h="19" route="LF1A_10C_MobPath_N_TKrallScoAe_18_3"/>
 			<spot x="2118.23" y="982.168" z="136.385" h="45"/>
 			<spot x="2121.55" y="1007.91" z="140.831" h="44"/>
-			<spot x="2121.86" y="1069.86" z="143.25876" h="12" walker_id="CD32BFB5D262BEB4541758894D1462F4482802E0"/>
+			<spot x="2121.86" y="1069.86" z="143.25876" h="12" route="LF1A_10C_MobPath_N_TKrallWatAe_18_2"/>
 			<spot x="2139.52" y="1068.02" z="147.066" h="14"/>
-			<spot x="2155.33" y="1048.76" z="148.97563" h="85" walker_id="047500FD0C19017AB43BB4D529349EAABE434F1C"/>
+			<spot x="2155.33" y="1048.76" z="148.97563" h="85" route="LF1A_10C_MobPath_N_TKrallScoAe_18_5"/>
 			<spot x="2251.49" y="1022.87" z="144.708" h="103"/>
-			<spot x="2394.77" y="1349.06" z="191.6325" h="74" walker_id="563F4A78B88D193FBD4FB3EEA61EAC1952FA0081"/>
-			<spot x="2397.85" y="1473.83" z="164.15562" h="24" walker_id="762C9F43D4B5D772900A813B64D09BF242E02A28"/>
+			<spot x="2394.77" y="1349.06" z="191.6325" h="74" route="LF1A_12_MobPath_N_TKrallScoAe_18"/>
+			<spot x="2397.85" y="1473.83" z="164.15562" h="24" route="LF1A_12_MobPath_N_TKrallScoAe_18_2"/>
 			<spot x="2481.27" y="1597.06" z="138.5" h="83"/>
 		</spawn>
 		<!-- Veteran Tursin Shaman -->
@@ -3106,7 +3106,7 @@
 			<spot x="1801.05" y="878.418" z="124.434" h="62"/>
 			<spot x="1801.0497" y="878.41821" z="124.4344" h="10"/>
 			<spot x="1822.90" y="1047.03" z="116.876495"/>
-			<spot x="1823.34" y="995.58" z="130.36499" h="6" walker_id="A64A045ABB95ACA72CD649D2835FDED8481EB021"/>
+			<spot x="1823.34" y="995.58" z="130.36499" h="6" route="LF1A_10C_N_MobPath_TKrallWatAe_16"/>
 			<spot x="1823.83" y="989.24" z="130.095" h="19"/>
 			<spot x="1851.09" y="1081.2" z="124.837" h="37"/>
 			<spot x="1863.14" y="1111.01" z="125.938" h="22"/>
@@ -3174,32 +3174,32 @@
 		</spawn>
 		<!-- Violent Wriggot -->
 		<spawn npc_id="210274" respawn_time="295">
-			<spot x="2206.91" y="1801.87" z="119.09749" h="59" walker_id="C2DC87CE37AEC9840D5E04EDEB7BEDF432319703"/>
-			<spot x="2207.14" y="1887.96" z="125.29625" h="49" walker_id="A3AA2484BB9725DC52B79955D319C59C09DBBC0B" walker_index="1"/>
-			<spot x="2219.15" y="1981.09" z="134.01498" h="93" walker_id="AFDB2EA85FF114D3F884847A43462767D000D1B7"/>
-			<spot x="2219.7" y="1889.31" z="124.78314" h="23" walker_id="A7D87A4A9C69E0B3756B2E5BBBABEE231742AD57"/>
-			<spot x="2236.78" y="1721.72" z="116.228745" h="103" walker_id="594DF772AEE4292B3879EC2F70F4F8CDB0246C8A"/>
-			<spot x="2240.63" y="1811.67" z="114.9044" h="97" walker_id="3CEDB881781698940B83AE37F925D8D17F01C93B"/>
-			<spot x="2259.77" y="1671.79" z="124.38937" h="72" walker_id="5CFCC910F765FBCB7EF7FB1BAC495927069D4F37"/>
-			<spot x="2263.23" y="1969.5" z="125.59625" h="57" walker_id="BA8143FC93759FF64F12B524E7F2199C95A0F4D2"/>
-			<spot x="2272.47" y="1958.78" z="123.92375" h="97" walker_id="D93875E8D7DB98E6B5A1A31B7CFBECD3AA6510CB"/>
-			<spot x="2274.98" y="1676.08" z="122.92876" h="31" walker_id="40CB202265987C352324BB564E7FF2D0CD99466C"/>
-			<spot x="2354.02" y="1935.67" z="116.74625" h="50" walker_id="F08DDBC88FACC7B4076A5F6F0BFCFF80AD1A4E55"/>
-			<spot x="2364.22" y="1998.61" z="123.791245" h="32" walker_id="6230F8CA8873B5CF70FF8F273AEBF38E2653D390"/>
-			<spot x="2384.73" y="1938.41" z="123.30375" h="35" walker_id="9DDE3DF389D15E6591902942F8217F79C566686F"/>
-			<spot x="2386.07" y="1623.44" z="123.24562" h="62" walker_id="D9ABF4D3E2C5AA944E75089A80B9F0BD822C2376"/>
-			<spot x="2399.82" y="1682.08" z="115.73376" h="39" walker_id="E554229FECFC2CE6707863FEB027C49C38101CAD"/>
-			<spot x="2424.7" y="1902.95" z="122.2531" h="96" walker_id="D9421DFB86D493E07D09E5F61A58387259CC65E1"/>
-			<spot x="2444.09" y="1691.67" z="123.90125" h="109" walker_id="80CBCE2408466CEC7EC13E4F0C44504ADF208991"/>
-			<spot x="2451.41" y="1874.01" z="116.6275" h="92" walker_id="112103CABD7182429849955F2A1E08937CD7B7FA"/>
-			<spot x="2470.36" y="1841.84" z="117.55752" h="86" walker_id="8C3D021E74EA27E1F0BE0CCBAC60DEFE239EB6B9"/>
-			<spot x="2487.84" y="1718.42" z="122.85501" h="43" walker_id="E5BBA04BDA9D4F8C0B92E70FA02857D94BE94B8E"/>
-			<spot x="2498.9" y="1888.84" z="124.104996" h="114" walker_id="3F889C7E885DF79351A3B65B0CE8EFEC51267576"/>
-			<spot x="2502.92" y="1873.78" z="122.75624" h="112" walker_id="481BDE873DCD697B3777BDA2C5ADF7E9861C055E" walker_index="1"/>
-			<spot x="2528.6" y="1860.74" z="126.583755" h="80" walker_id="6DE3166B53D47B240434998F5C48893BC0105242"/>
-			<spot x="2529.44" y="1786.51" z="121.96187" h="19" walker_id="12BA7B7FF554F5E16B412A33DD6DF6312809B677"/>
-			<spot x="2550.68" y="1674.2" z="129.905" h="72" walker_id="F2E73776D04E7511FC1AC3BDE7E7B5995EE50442"/>
-			<spot x="2563.13" y="1821.57" z="131.34811" h="105" walker_id="5A21021CE39D3650690DC1D616DBCD637AE1C484"/>
+			<spot x="2206.91" y="1801.87" z="119.09749" h="59" route="LF1A_11B2_MobPath_N_Millipede_18_3"/>
+			<spot x="2207.14" y="1887.96" z="125.29625" h="49" route="LF1A_11B2_MobPath_N_Millipede_18_5" walker_index="1"/>
+			<spot x="2219.15" y="1981.09" z="134.01498" h="93" route="LF1A_11B2_MobPath_N_Millipede_18_8"/>
+			<spot x="2219.7" y="1889.31" z="124.78314" h="23" route="LF1A_11B2_MobPath_N_Millipede_18_6"/>
+			<spot x="2236.78" y="1721.72" z="116.228745" h="103" route="LF1A_11B2_MobPath_N_Millipede_18_32"/>
+			<spot x="2240.63" y="1811.67" z="114.9044" h="97" route="LF1A_11B2_MobPath_N_Millipede_18_4"/>
+			<spot x="2259.77" y="1671.79" z="124.38937" h="72" route="LF1A_11B2_MobPath_N_Millipede_18_33"/>
+			<spot x="2263.23" y="1969.5" z="125.59625" h="57" route="LF1A_11B2_MobPath_N_Millipede_18_7"/>
+			<spot x="2272.47" y="1958.78" z="123.92375" h="97" route="LF1A_11B2_MobPath_N_Millipede_18_9"/>
+			<spot x="2274.98" y="1676.08" z="122.92876" h="31" route="LF1A_11B2_MobPath_N_Millipede_18_31"/>
+			<spot x="2354.02" y="1935.67" z="116.74625" h="50" route="LF1A_11B2_MobPath_N_Millipede_18_14"/>
+			<spot x="2364.22" y="1998.61" z="123.791245" h="32" route="LF1A_11B2_MobPath_N_Millipede_18_12"/>
+			<spot x="2384.73" y="1938.41" z="123.30375" h="35" route="LF1A_11B2_MobPath_N_Millipede_18_13"/>
+			<spot x="2386.07" y="1623.44" z="123.24562" h="62" route="LF1A_11B2_MobPath_N_Millipede_18_28"/>
+			<spot x="2399.82" y="1682.08" z="115.73376" h="39" route="LF1A_11B2_MobPath_N_Millipede_18_29"/>
+			<spot x="2424.7" y="1902.95" z="122.2531" h="96" route="LF1A_11B2_MobPath_N_Millipede_18_15"/>
+			<spot x="2444.09" y="1691.67" z="123.90125" h="109" route="LF1A_11B2_MobPath_N_Millipede_18_27"/>
+			<spot x="2451.41" y="1874.01" z="116.6275" h="92" route="LF1A_11B2_MobPath_N_Millipede_18_16"/>
+			<spot x="2470.36" y="1841.84" z="117.55752" h="86" route="LF1A_11B2_MobPath_N_Millipede_18_17"/>
+			<spot x="2487.84" y="1718.42" z="122.85501" h="43" route="LF1A_11B2_MobPath_N_Millipede_18_26"/>
+			<spot x="2498.9" y="1888.84" z="124.104996" h="114" route="LF1A_11B2_MobPath_N_Millipede_18_18"/>
+			<spot x="2502.92" y="1873.78" z="122.75624" h="112" route="LF1A_11B2_MobPath_N_Millipede_18_21" walker_index="1"/>
+			<spot x="2528.6" y="1860.74" z="126.583755" h="80" route="LF1A_11B2_MobPath_N_Millipede_18_22"/>
+			<spot x="2529.44" y="1786.51" z="121.96187" h="19" route="LF1A_11B2_MobPath_N_Millipede_18_19"/>
+			<spot x="2550.68" y="1674.2" z="129.905" h="72" route="LF1A_11B2_MobPath_N_Millipede_18_23"/>
+			<spot x="2563.13" y="1821.57" z="131.34811" h="105" route="LF1A_11B2_MobPath_N_Millipede_18_20"/>
 		</spawn>
 		<!-- Whirlpool Spirit -->
 		<spawn npc_id="210713" respawn_time="295">
@@ -3215,11 +3215,11 @@
 		</spawn>
 		<!-- White Dagg -->
 		<spawn npc_id="799737" respawn_time="295">
-			<spot x="1659.97" y="1470.83" z="120.98054" h="95" walker_id="DE4007DD86D53461BF0FFCBDFD2DF82AFF21EDD8"/>
+			<spot x="1659.97" y="1470.83" z="120.98054" h="95" route="LF1A_NPCPath_Ermona"/>
 		</spawn>
 		<!-- Wild Kitter -->
 		<spawn npc_id="799736" respawn_time="295">
-			<spot x="1659.97" y="1470.83" z="120.98054" h="102" walker_id="DE4007DD86D53461BF0FFCBDFD2DF82AFF21EDD8" walker_index="1"/>
+			<spot x="1659.97" y="1470.83" z="120.98054" h="102" route="LF1A_NPCPath_Ermona" walker_index="1"/>
 		</spawn>
 		<!-- Wild Spotted Tog -->
 		<spawn npc_id="210325" respawn_time="295">

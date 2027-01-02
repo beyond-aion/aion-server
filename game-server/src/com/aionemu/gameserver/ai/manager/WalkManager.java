@@ -13,10 +13,15 @@ import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
 import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
+import com.aionemu.gameserver.model.ChatType;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SHOW_NPC_MOTION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SHOW_NPC_MOTION.MotionType;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
+import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.utils.ThreadPoolManager;
 import com.aionemu.gameserver.world.geo.GeoService;
@@ -27,6 +32,7 @@ import com.aionemu.gameserver.world.geo.GeoService;
 public class WalkManager {
 
 	public static byte RANDOM_WALK_GEO_FLAGS = (byte) (CollisionIntention.CANT_SEE_COLLISIONS.getId() | CollisionIntention.WALK.getId() | CollisionIntention.PHYSICAL_SEE_THROUGH.getId());
+	private static final long DEPARTURE_MOTION_DELAY_MS = 1000;
 
 	/**
 	 * @return True, if the npc started walking. False if walking is disabled, not supported, or the npc is already walking.
@@ -51,23 +57,20 @@ public class WalkManager {
 		Npc owner = npcAI.getOwner();
 		if (!owner.isPathWalker())
 			return false;
-		if (owner.getMoveController().getWalkerTemplate() == null) {
-			WalkerTemplate template = DataManager.WALKER_DATA.getWalkerTemplate(owner.getSpawn().getWalkerId());
+		if (owner.getMoveController().getWalkerRoute() == null) {
+			WalkerRoute template = DataManager.WALKER_DATA.getWalkerRoute(owner.getPosition().getMapId(), owner.getSpawn().getWalkerId());
 			if (template == null)
 				return false;
-			owner.getMoveController().setWalkerTemplate(template, 0);
+			owner.getMoveController().setWalkerRoute(template, 0);
 		}
 		if (!npcAI.setStateIfNot(AIState.WALKING) || !npcAI.setSubStateIfNot(AISubState.WALK_PATH))
 			return false;
-		RouteStep nextStep = findNextRoutStep(owner);
+		RouteStep nextStep = findNextRouteStep(owner);
 		owner.getMoveController().setRouteStep(nextStep);
-		int spawnState = owner.getSpawn() != null ? owner.getSpawn().getState() : 0;
-		if ((spawnState & CreatureState.WEAPON_EQUIPPED.getId()) != 0)
-			EmoteManager.emoteStartRunning(owner, true);
-		else if (spawnState == CreatureState.ACTIVE.getId())
-			EmoteManager.emoteStartRunning(owner, false);
+		if (nextStep.getMoveMotion() != 0)
+			EmoteManager.applyWaypointMoveMotion(owner, nextStep.getMoveMotion());
 		else
-			EmoteManager.emoteStartWalking(owner);
+			applySpawnDefaultStance(owner);
 		owner.getMoveController().moveToNextPoint();
 		return true;
 	}
@@ -79,7 +82,7 @@ public class WalkManager {
 		npcAI.getOwner().getMoveController().forcedMoveToPoint(x, y, z);
 	}
 
-	protected static RouteStep findNextRoutStep(Npc owner) {
+	protected static RouteStep findNextRouteStep(Npc owner) {
 		RouteStep currentStep = owner.getMoveController().getCurrentStep();
 		RouteStep nextStep = null;
 		if (currentStep.getStepIndex() != 0) {
@@ -91,18 +94,18 @@ public class WalkManager {
 	}
 
 	protected static RouteStep findClosestRouteStep(Npc owner) {
-		List<RouteStep> route = owner.getMoveController().getWalkerTemplate().getRouteSteps();
+		List<RouteStep> route = owner.getMoveController().getWalkerRoute().getRouteSteps();
 		RouteStep nextStep = null;
 		if (owner.getWalkerGroup() != null) {
 			nextStep = route.get(owner.getWalkerGroup().getGroupStep());
 		} else {
-			double closestDist = 0;
+			double closestDist = Double.MAX_VALUE;
 			float x = owner.getX();
 			float y = owner.getY();
 			float z = owner.getZ();
 			for (RouteStep step : route) {
 				double stepDist = PositionUtil.getDistance(x, y, z, step.getX(), step.getY(), step.getZ());
-				if (closestDist == 0 || stepDist < closestDist) {
+				if (stepDist < closestDist) {
 					closestDist = stepDist;
 					nextStep = step;
 				}
@@ -113,7 +116,7 @@ public class WalkManager {
 
 	protected static RouteStep findNextRouteStepAfterPause(Npc owner, RouteStep currentStep) {
 		if (PositionUtil.isInRange(owner, currentStep.getX(), currentStep.getY(), currentStep.getZ(), 1)) {
-			List<RouteStep> route = owner.getMoveController().getWalkerTemplate().getRouteSteps();
+			List<RouteStep> route = owner.getMoveController().getWalkerRoute().getRouteSteps();
 			if (currentStep.isLastStep())
 				return route.get(0);
 			else
@@ -140,10 +143,6 @@ public class WalkManager {
 				case WALK_RANDOM:
 					chooseNextRandomPoint(npcAI);
 					break;
-				case TALK:
-					npcAI.setStateIfNot(AIState.IDLE);
-					npcAI.getOwner().getMoveController().abortMove();
-					break;
 			}
 		} else if (npcAI.isInState(AIState.FORCED_WALKING)) {
 			npcAI.getOwner().getMoveController().abortMove();
@@ -153,25 +152,85 @@ public class WalkManager {
 	}
 
 	protected static void chooseNextRouteStep(NpcAI npcAI) {
-		int walkPause = npcAI.getOwner().getMoveController().getCurrentStep().getRestTime();
+		Npc owner = npcAI.getOwner();
+		RouteStep cur = owner.getMoveController().getCurrentStep();
+		int walkPause = cur.getRestTime();
 		if (walkPause == 0) {
-			npcAI.getOwner().getMoveController().resetMove();
-			if (npcAI.getOwner().getMoveController().isNextRouteStepChosen())
-				npcAI.getOwner().getMoveController().moveToNextPoint();
+			owner.getMoveController().resetMove();
+			sendArrivalPackets(owner, cur, 0);
+			if (owner.getMoveController().isNextRouteStepChosen())
+				departToStep(npcAI, cur, owner.getMoveController().getCurrentStep());
 		} else {
-			npcAI.getOwner().getMoveController().abortMove();
-			if (npcAI.getOwner().getMoveController().isNextRouteStepChosen()) {
-				ThreadPoolManager.getInstance().schedule(new Runnable() {
-
-					@Override
-					public void run() {
-						if (npcAI.isInState(AIState.WALKING)) {
-							npcAI.getOwner().getMoveController().moveToNextPoint();
-						}
-					}
-				}, walkPause);
+			owner.getMoveController().abortMove();
+			sendArrivalPackets(owner, cur, walkPause);
+			if (owner.getMoveController().isNextRouteStepChosen()) {
+				RouteStep next = owner.getMoveController().getCurrentStep();
+				long departDelay = walkPause;
+				if (cur.getDepartureMotion() != 0 && walkPause >= DEPARTURE_MOTION_DELAY_MS
+					&& (walkPause > DEPARTURE_MOTION_DELAY_MS || (cur.getArrivalMotion() == 0 && cur.getStayMotion() == 0)))
+					departDelay = walkPause - DEPARTURE_MOTION_DELAY_MS;
+				ThreadPoolManager.getInstance().schedule(() -> {
+					if (npcAI.isInState(AIState.WALKING) && npcAI.getSubState() == AISubState.WALK_PATH
+						&& !owner.getMoveController().isStarted() && owner.getMoveController().getCurrentStep() == next)
+						departToStep(npcAI, cur, next);
+				}, departDelay);
 			}
 		}
+	}
+
+	private static void sendArrivalPackets(Npc owner, RouteStep step, int restTime) {
+		if (step.getArrivalMsg() != 0)
+			PacketSendUtility.broadcastPacket(owner, new SM_SYSTEM_MESSAGE(ChatType.NPC, owner, step.getArrivalMsg()));
+		if (step.getArrivalMotion() != 0)
+			PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.WAYPOINT, step.getArrivalMotion()));
+		if (restTime > 0 && step.getStayMotion() != 0) {
+			owner.setWaypointMotion(0);
+			owner.setWaypointRestMotion(true);
+			PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.REST, step.getStayMotion(), restTime));
+		}
+	}
+
+	private static void departToStep(NpcAI npcAI, RouteStep prev, RouteStep next) {
+		Npc owner = npcAI.getOwner();
+		if (prev.getDepartureMsg() != 0)
+			PacketSendUtility.broadcastPacket(owner, new SM_SYSTEM_MESSAGE(ChatType.NPC, owner, prev.getDepartureMsg()));
+		if (prev.getDepartureMotion() != 0)
+			PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.WAYPOINT, prev.getDepartureMotion()));
+
+		boolean moveChanged = next.getMoveMotion() != prev.getMoveMotion() || (next.getStepIndex() == 0 && next.getMoveMotion() != 0);
+		boolean hasRest = owner.hasWaypointRestMotion();
+		boolean sendMove = next.getMoveMotion() != 0 && (moveChanged || hasRest);
+
+		// Differs from retail: retail sends WAYPOINT and MOVE back-to-back in the same tick, which lets the client overwrite the
+		// one-shot index before the next render frame reads it. Delaying MOVE lets the departure animation start first.
+		if (prev.getDepartureMotion() != 0 && sendMove) {
+			ThreadPoolManager.getInstance().schedule(() -> {
+				if (npcAI.isInState(AIState.WALKING) && owner.isSpawned()) {
+					EmoteManager.applyWaypointMoveMotion(owner, next.getMoveMotion());
+					owner.getMoveController().moveToNextPoint();
+				}
+			}, DEPARTURE_MOTION_DELAY_MS);
+			return;
+		}
+		boolean clearOnDepart = hasRest || (moveChanged && next.getMoveMotion() == 0 && next.getArrivalMotion() == 0 && next.getStayMotion() == 0);
+		if (sendMove)
+			EmoteManager.applyWaypointMoveMotion(owner, next.getMoveMotion());
+		else if (clearOnDepart) {
+			EmoteManager.applyWaypointMoveMotion(owner, 0);
+			if (next.getMoveMotion() == 0)
+				applySpawnDefaultStance(owner);
+		}
+		owner.getMoveController().moveToNextPoint();
+	}
+
+	private static void applySpawnDefaultStance(Npc owner) {
+		int spawnState = owner.getSpawn() != null ? owner.getSpawn().getState() : 0;
+		if ((spawnState & CreatureState.WEAPON_EQUIPPED.getId()) != 0)
+			EmoteManager.emoteStartRunning(owner, true);
+		else if (spawnState == CreatureState.ACTIVE.getId())
+			EmoteManager.emoteStartRunning(owner, false);
+		else
+			EmoteManager.emoteStartWalking(owner);
 	}
 
 	private static void chooseNextRandomPoint(NpcAI npcAI) {

@@ -22,8 +22,9 @@ public class EmoteManager {
 	 */
 	public static void emoteStartAttacking(Npc owner, Creature target) {
 		owner.unsetState(CreatureState.WALK_MODE);
-		if (owner.getWaypointMotion() != 0) {
+		if (owner.getWaypointMotion() != 0 || owner.hasWaypointRestMotion()) {
 			owner.setWaypointMotion(0);
+			owner.setWaypointRestMotion(false);
 			PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.RESET, 0));
 		}
 		if (!owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
@@ -61,9 +62,10 @@ public class EmoteManager {
 		boolean stateChanged = wasWeaponEquipped || !owner.isInState(CreatureState.WALK_MODE);
 		owner.unsetState(CreatureState.WEAPON_EQUIPPED);
 		owner.setState(CreatureState.WALK_MODE);
-		if (owner.getWaypointMotion() != 0) {
+		if (owner.getWaypointMotion() != 0 || owner.hasWaypointRestMotion()) {
 			owner.setWaypointMotion(0);
-			PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.MOVE, 0));
+			owner.setWaypointRestMotion(false);
+			PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.RESET, 0));
 		}
 		if (stateChanged) {
 			PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED));
@@ -87,12 +89,48 @@ public class EmoteManager {
 			owner.unsetState(CreatureState.WEAPON_EQUIPPED);
 		if (motionChanged) {
 			owner.setWaypointMotion(motion);
+			owner.setWaypointRestMotion(false);
 			PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.MOVE, motion));
 		}
 		if (stateChanged) {
 			PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED));
 			if (wasWeaponEquipped != weaponEquipped)
 				PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, weaponEquipped ? EmotionType.ATTACKMODE_IN_MOVE : EmotionType.NEUTRALMODE_IN_MOVE));
+		}
+	}
+
+	/**
+	 * Applies a waypoint movement motion and updates weapon/walk stance accordingly.
+	 * Motion 0 clears any active movement or rest motion with {@link MotionType#RESET} without changing stance.
+	 */
+	public static void applyWaypointMoveMotion(Npc owner, int motion) {
+		if (motion == 0) {
+			if (owner.getWaypointMotion() != 0 || owner.hasWaypointRestMotion()) {
+				owner.setWaypointMotion(0);
+				owner.setWaypointRestMotion(false);
+				PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.RESET, 0));
+			}
+			return;
+		}
+		owner.setWaypointMotion(motion);
+		owner.setWaypointRestMotion(false);
+		PacketSendUtility.broadcastPacket(owner, new SM_SHOW_NPC_MOTION(owner.getObjectId(), MotionType.MOVE, motion));
+		boolean wantWeapon = motion >= 13;
+		boolean wantWalk = motion < 7;
+		boolean wasWeapon = owner.isInState(CreatureState.WEAPON_EQUIPPED);
+		boolean wasWalk = owner.isInState(CreatureState.WALK_MODE);
+		if (wantWeapon)
+			owner.setState(CreatureState.WEAPON_EQUIPPED);
+		else
+			owner.unsetState(CreatureState.WEAPON_EQUIPPED);
+		if (wantWalk)
+			owner.setState(CreatureState.WALK_MODE);
+		else
+			owner.unsetState(CreatureState.WALK_MODE);
+		if (wasWeapon != wantWeapon || wasWalk != wantWalk) {
+			PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, EmotionType.CHANGE_SPEED));
+			if (wasWeapon != wantWeapon)
+				PacketSendUtility.broadcastPacket(owner, new SM_EMOTION(owner, wantWeapon ? EmotionType.ATTACKMODE_IN_MOVE : EmotionType.NEUTRALMODE_IN_MOVE));
 		}
 	}
 

@@ -107,17 +107,17 @@
 		</spawn>
 		<!-- Frantic Phantomscorch Bonerival -->
 		<spawn npc_id="236155">
-			<spot x="730.24" y="250.46" z="1694.64" walker_id="301390000_NPCPath2nd_Monster_Path04" />
-			<spot x="839.37" y="299.41" z="1720.11" walker_id="301390000_NPCPath2nd_Monster_Path07" />
-			<spot x="648.02" y="211.84" z="1679.72" walker_id="301390000_NPCPath2nd_Monster_Path01" />
-			<spot x="745.23" y="226.79" z="1696.42" walker_id="301390000_NPCPath2nd_Monster_Path03" />
-			<spot x="692.96" y="219.05" z="1683.31" walker_id="301390000_NPCPath2nd_Monster_Path02" />
-			<spot x="635.45" y="829.37" z="1599.70" walker_id="301390000_NPCPath4th_Monster_Path01" />
+			<spot x="730.24" y="250.46" z="1694.64" route="NPCPath2nd_Monster_Path04" />
+			<spot x="839.37" y="299.41" z="1720.11" route="NPCPath2nd_Monster_Path07" />
+			<spot x="648.02" y="211.84" z="1679.72" route="NPCPath2nd_Monster_Path01" />
+			<spot x="745.23" y="226.79" z="1696.42" route="NPCPath2nd_Monster_Path03" />
+			<spot x="692.96" y="219.05" z="1683.31" route="NPCPath2nd_Monster_Path02" />
+			<spot x="635.45" y="829.37" z="1599.70" route="NPCPath4th_Monster_Path01" />
 		</spawn>
 		<!-- Frantic Phantomscorch Chimera -->
 		<spawn npc_id="236156">
-			<spot x="843.60" y="248.70" z="1711.82" walker_id="301390000_NPCPath2nd_Monster_Path08" />
-			<spot x="773.02" y="320.89" z="1698.46" walker_id="301390000_NPCPath2nd_Monster_Path05" />
+			<spot x="843.60" y="248.70" z="1711.82" route="NPCPath2nd_Monster_Path08" />
+			<spot x="773.02" y="320.89" z="1698.46" route="NPCPath2nd_Monster_Path05" />
 		</spawn>
 		<!-- Frantic Phantomscorch Contender -->
 		<spawn npc_id="236154">
@@ -241,8 +241,8 @@
 		</spawn>
 		<!-- Weakened Grotesque Deathchar Illdrudge -->
 		<spawn npc_id="236129">
-			<spot x="446.73" y="153.20" z="1682.22" h="60" walker_id="301390000_succubus_left" />
-			<spot x="446.73" y="209.39" z="1682.22" h="60" walker_id="301390000_succubus_right" />
+			<spot x="446.73" y="153.20" z="1682.22" h="60" route="NPCPath1st_Monster_Path02" />
+			<spot x="446.73" y="209.39" z="1682.22" h="60" route="NPCPath1st_Monster_Path01" />
 		</spawn>
 		<!-- Weakened Grotesque Deathchar Patroler -->
 		<spawn npc_id="236126">

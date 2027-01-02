@@ -62,7 +62,7 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 		return owner.isSpawned() && (!(owner instanceof Creature c) || !c.isDead());
 	}
 
-	protected boolean isStarted() {
+	public boolean isStarted() {
 		return started;
 	}
 
@@ -75,7 +75,7 @@ public abstract class CreatureMoveController<T extends VisibleObject> {
 
 	protected void setAndSendStartMove(Creature owner) {
 		setInMove(true);
-		movementMask = MovementMask.NPC_STARTMOVE;
+		movementMask = MovementMask.NPC_BASE;
 		PacketSendUtility.broadcastToSightedPlayers(owner, new SM_MOVE(owner));
 	}
 

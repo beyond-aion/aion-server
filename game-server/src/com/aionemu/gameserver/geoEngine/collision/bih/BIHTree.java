@@ -47,9 +47,13 @@ import com.aionemu.gameserver.geoEngine.scene.Mesh;
 public class BIHTree {
 
 	public static final int MAX_TREE_DEPTH = 100;
-	public static final int MAX_TRIS_PER_NODE = 21;
-	private static final int NODE_STRIDE = 3;
+	public static final int MAX_TRIS_PER_NODE = 8;
+	public static final int MIN_TRIS_FOR_TREE = 16;
+	private static final int INTERNAL_STRIDE = 2;
 	private static final int LEAF_AXIS = 3;
+	private static final int LEAF_SENTINEL = 0x3FFF;
+	private static final int SAH_BINS = 12;
+	private static final float QUANT_MAX = 65535f;
 	private static final float PLANE_EPS = 0.0001f;
 	private static final ThreadLocal<TraversalScratch> SCRATCH = ThreadLocal.withInitial(TraversalScratch::new);
 
@@ -57,52 +61,223 @@ public class BIHTree {
 
 		final Vector3f localOrigin = new Vector3f();
 		final Vector3f localDirection = new Vector3f();
+		final Ray localRay = new Ray(localOrigin, localDirection);
 		final Vector3f v1 = new Vector3f();
 		final Vector3f v2 = new Vector3f();
 		final Vector3f v3 = new Vector3f();
-		final int[] stackNodes = new int[128];
-		final float[] stackMin = new float[128];
-		final float[] stackMax = new float[128];
+		final int[] stackNodes = new int[MAX_TREE_DEPTH + 1];
+		final float[] stackMin = new float[MAX_TREE_DEPTH + 1];
+		final float[] stackMax = new float[MAX_TREE_DEPTH + 1];
 		final float[] origins = new float[3];
 		final float[] invDirections = new float[3];
 	}
 
 	/**
-	 * Flat DFS-preorder representation of the BIH tree (3 ints per node):
-	 * - Internal node: [0] = (rightChildOffset << 2) | axis (0..2), [1] = floatBits(leftPlane), [2] = floatBits(rightPlane); left child is at offset + 3.
-	 * - Leaf node: [0] = 3, [1] = leftIndex, [2] = rightIndex.
+	 * Flat DFS-preorder representation of the BIH tree:
+	 * - Internal node (2 ints): [0] = (rightChildOffset << 2) | axis (0..2), [1] = (leftPlaneQ << 16) | rightPlaneQ; left child is at offset + 2.
+	 *   Planes are conservatively quantized to [0..65535] relative to the padded mesh AABB (left rounded up, right rounded down).
+	 * - Compact leaf node (1 int): [0] = ((rightIndex - leftIndex) << 18) | (leftIndex << 2) | 3 (when leftIndex <= 65535 and count <= 16383).
+	 * - Extended leaf node (3 ints): [0] = (0x3FFF << 18) | 3, [1] = leftIndex, [2] = rightIndex.
 	 */
-	private int[] nodes;
+	private final int[] nodes;
 	private final Mesh mesh;
+	private final float minX, minY, minZ;
+	private final float scaleX, scaleY, scaleZ;
 
-	public BIHTree(Mesh mesh) {
+	private BIHTree(Mesh mesh, int[] nodes, float minX, float minY, float minZ, float scaleX, float scaleY, float scaleZ) {
 		this.mesh = mesh;
+		this.nodes = nodes;
+		this.minX = minX;
+		this.minY = minY;
+		this.minZ = minZ;
+		this.scaleX = scaleX;
+		this.scaleY = scaleY;
+		this.scaleZ = scaleZ;
 	}
 
-	public void construct() {
+	public static BIHTree construct(Mesh mesh) {
 		int numTris = mesh.getTriangleCount();
-		NodeBuilder builder = new NodeBuilder(max(NODE_STRIDE, (numTris / 6) * NODE_STRIDE));
+		if (numTris == 0)
+			return new BIHTree(mesh, new int[0], 0f, 0f, 0f, 0f, 0f, 0f);
+		NodeBuilder builder = new NodeBuilder(max(INTERNAL_STRIDE, (numTris * 3) / 5));
 		Vector3f v1 = new Vector3f(), v2 = new Vector3f(), v3 = new Vector3f();
 		Vector3f min = new Vector3f(), max = new Vector3f();
-		float ex, ey, ez, cx, cy, cz;
+		float bxMin, byMin, bzMin, bxMax, byMax, bzMax;
 		if (mesh.getBound() instanceof BoundingBox b) {
-			ex = b.getXExtent() * 2f;
-			ey = b.getYExtent() * 2f;
-			ez = b.getZExtent() * 2f;
-			cx = b.getCenterX();
-			cy = b.getCenterY();
-			cz = b.getCenterZ();
+			float cx = b.getCenterX(), cy = b.getCenterY(), cz = b.getCenterZ();
+			bxMin = cx - b.getXExtent();
+			byMin = cy - b.getYExtent();
+			bzMin = cz - b.getZExtent();
+			bxMax = cx + b.getXExtent();
+			byMax = cy + b.getYExtent();
+			bzMax = cz + b.getZExtent();
 		} else {
-			computeBounds(0, numTris - 1, min, max, v1, v2, v3);
-			ex = max.x - min.x;
-			ey = max.y - min.y;
-			ez = max.z - min.z;
-			cx = (min.x + max.x) * 0.5f;
-			cy = (min.y + max.y) * 0.5f;
-			cz = (min.z + max.z) * 0.5f;
+			computeBounds(mesh, 0, numTris - 1, min, max, v1, v2, v3);
+			bxMin = min.x;
+			byMin = min.y;
+			bzMin = min.z;
+			bxMax = max.x;
+			byMax = max.y;
+			bzMax = max.z;
 		}
-		createNode(0, numTris - 1, 0, ex, ey, ez, cx, cy, cz, builder, v1, v2, v3, min, max);
-		nodes = builder.toArray();
+		float qMinX = padDown(bxMin), qMaxX = padUp(bxMax);
+		float qMinY = padDown(byMin), qMaxY = padUp(byMax);
+		float qMinZ = padDown(bzMin), qMaxZ = padUp(bzMax);
+		float scaleX = (qMaxX - qMinX) > 1e-6f ? QUANT_MAX / (qMaxX - qMinX) : QUANT_MAX;
+		float scaleY = (qMaxY - qMinY) > 1e-6f ? QUANT_MAX / (qMaxY - qMinY) : QUANT_MAX;
+		float scaleZ = (qMaxZ - qMinZ) > 1e-6f ? QUANT_MAX / (qMaxZ - qMinZ) : QUANT_MAX;
+		SahScratch sah = new SahScratch(qMinX, qMinY, qMinZ, scaleX, scaleY, scaleZ);
+		createNode(mesh, 0, numTris - 1, 0, builder, v1, v2, v3, min, max, sah);
+		return new BIHTree(mesh, builder.toArray(), qMinX, qMinY, qMinZ, scaleX, scaleY, scaleZ);
+	}
+
+	private static final class SahScratch {
+
+		final float minX, minY, minZ;
+		final float scaleX, scaleY, scaleZ;
+		final int[] count = new int[SAH_BINS];
+		final float[] bMinX = new float[SAH_BINS], bMinY = new float[SAH_BINS], bMinZ = new float[SAH_BINS];
+		final float[] bMaxX = new float[SAH_BINS], bMaxY = new float[SAH_BINS], bMaxZ = new float[SAH_BINS];
+		final int[] leftCount = new int[SAH_BINS - 1];
+		final float[] leftArea = new float[SAH_BINS - 1];
+		float bestSplit;
+
+		SahScratch(float minX, float minY, float minZ, float scaleX, float scaleY, float scaleZ) {
+			this.minX = minX;
+			this.minY = minY;
+			this.minZ = minZ;
+			this.scaleX = scaleX;
+			this.scaleY = scaleY;
+			this.scaleZ = scaleZ;
+		}
+	}
+
+	private static float surfaceArea(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+		float dx = maxX - minX;
+		float dy = maxY - minY;
+		float dz = maxZ - minZ;
+		return dx * dy + dy * dz + dz * dx;
+	}
+
+	private static int findBestSahSplit(Mesh mesh, int l, int r, Vector3f v1, Vector3f v2, Vector3f v3, SahScratch sah) {
+		float cMinX = Float.POSITIVE_INFINITY, cMinY = Float.POSITIVE_INFINITY, cMinZ = Float.POSITIVE_INFINITY;
+		float cMaxX = Float.NEGATIVE_INFINITY, cMaxY = Float.NEGATIVE_INFINITY, cMaxZ = Float.NEGATIVE_INFINITY;
+		for (int i = l; i <= r; i++) {
+			mesh.getTriangle(i, v1, v2, v3);
+			float cx = v1.x + v2.x + v3.x;
+			float cy = v1.y + v2.y + v3.y;
+			float cz = v1.z + v2.z + v3.z;
+			if (cx < cMinX)
+				cMinX = cx;
+			if (cy < cMinY)
+				cMinY = cy;
+			if (cz < cMinZ)
+				cMinZ = cz;
+			if (cx > cMaxX)
+				cMaxX = cx;
+			if (cy > cMaxY)
+				cMaxY = cy;
+			if (cz > cMaxZ)
+				cMaxZ = cz;
+		}
+		int[] count = sah.count;
+		float[] bMinX = sah.bMinX, bMinY = sah.bMinY, bMinZ = sah.bMinZ;
+		float[] bMaxX = sah.bMaxX, bMaxY = sah.bMaxY, bMaxZ = sah.bMaxZ;
+		int[] leftCount = sah.leftCount;
+		float[] leftArea = sah.leftArea;
+
+		float bestCost = Float.POSITIVE_INFINITY;
+		int bestAxis = -1;
+		float bestSplit = 0f;
+
+		for (int axis = 0; axis < 3; axis++) {
+			float cMin = axis == 0 ? cMinX : axis == 1 ? cMinY : cMinZ;
+			float cMax = axis == 0 ? cMaxX : axis == 1 ? cMaxY : cMaxZ;
+			float extent = cMax - cMin;
+			if (!(extent > 3e-6f))
+				continue;
+			float scale = SAH_BINS / extent;
+			Arrays.fill(count, 0);
+			for (int b = 0; b < SAH_BINS; b++) {
+				bMinX[b] = bMinY[b] = bMinZ[b] = Float.POSITIVE_INFINITY;
+				bMaxX[b] = bMaxY[b] = bMaxZ[b] = Float.NEGATIVE_INFINITY;
+			}
+			for (int i = l; i <= r; i++) {
+				mesh.getTriangle(i, v1, v2, v3);
+				float c = v1.get(axis) + v2.get(axis) + v3.get(axis);
+				int b = clamp((int) ((c - cMin) * scale), 0, SAH_BINS - 1);
+				count[b]++;
+				float tMinX = min(v1.x, min(v2.x, v3.x)), tMaxX = max(v1.x, max(v2.x, v3.x));
+				float tMinY = min(v1.y, min(v2.y, v3.y)), tMaxY = max(v1.y, max(v2.y, v3.y));
+				float tMinZ = min(v1.z, min(v2.z, v3.z)), tMaxZ = max(v1.z, max(v2.z, v3.z));
+				if (tMinX < bMinX[b])
+					bMinX[b] = tMinX;
+				if (tMinY < bMinY[b])
+					bMinY[b] = tMinY;
+				if (tMinZ < bMinZ[b])
+					bMinZ[b] = tMinZ;
+				if (tMaxX > bMaxX[b])
+					bMaxX[b] = tMaxX;
+				if (tMaxY > bMaxY[b])
+					bMaxY[b] = tMaxY;
+				if (tMaxZ > bMaxZ[b])
+					bMaxZ[b] = tMaxZ;
+			}
+			float curMinX = Float.POSITIVE_INFINITY, curMinY = Float.POSITIVE_INFINITY, curMinZ = Float.POSITIVE_INFINITY;
+			float curMaxX = Float.NEGATIVE_INFINITY, curMaxY = Float.NEGATIVE_INFINITY, curMaxZ = Float.NEGATIVE_INFINITY;
+			int curCount = 0;
+			for (int b = 0; b < SAH_BINS - 1; b++) {
+				if (count[b] > 0) {
+					curCount += count[b];
+					if (bMinX[b] < curMinX)
+						curMinX = bMinX[b];
+					if (bMinY[b] < curMinY)
+						curMinY = bMinY[b];
+					if (bMinZ[b] < curMinZ)
+						curMinZ = bMinZ[b];
+					if (bMaxX[b] > curMaxX)
+						curMaxX = bMaxX[b];
+					if (bMaxY[b] > curMaxY)
+						curMaxY = bMaxY[b];
+					if (bMaxZ[b] > curMaxZ)
+						curMaxZ = bMaxZ[b];
+				}
+				leftCount[b] = curCount;
+				leftArea[b] = curCount > 0 ? surfaceArea(curMinX, curMinY, curMinZ, curMaxX, curMaxY, curMaxZ) : 0f;
+			}
+			curMinX = curMinY = curMinZ = Float.POSITIVE_INFINITY;
+			curMaxX = curMaxY = curMaxZ = Float.NEGATIVE_INFINITY;
+			curCount = 0;
+			for (int b = SAH_BINS - 1; b >= 1; b--) {
+				if (count[b] > 0) {
+					curCount += count[b];
+					if (bMinX[b] < curMinX)
+						curMinX = bMinX[b];
+					if (bMinY[b] < curMinY)
+						curMinY = bMinY[b];
+					if (bMinZ[b] < curMinZ)
+						curMinZ = bMinZ[b];
+					if (bMaxX[b] > curMaxX)
+						curMaxX = bMaxX[b];
+					if (bMaxY[b] > curMaxY)
+						curMaxY = bMaxY[b];
+					if (bMaxZ[b] > curMaxZ)
+						curMaxZ = bMaxZ[b];
+				}
+				int lc = leftCount[b - 1];
+				if (lc > 0 && curCount > 0) {
+					float rightArea = surfaceArea(curMinX, curMinY, curMinZ, curMaxX, curMaxY, curMaxZ);
+					float cost = lc * leftArea[b - 1] + curCount * rightArea;
+					if (cost < bestCost) {
+						bestCost = cost;
+						bestAxis = axis;
+						bestSplit = (cMin + b * (extent / SAH_BINS)) * (1f / 3f);
+					}
+				}
+			}
+		}
+		sah.bestSplit = bestSplit;
+		return bestAxis;
 	}
 
 	private static final class NodeBuilder {
@@ -114,9 +289,9 @@ public class BIHTree {
 			data = new int[initialCapacity];
 		}
 
-		int allocNode() {
+		int alloc(int ints) {
 			int offset = size;
-			int nextSize = offset + NODE_STRIDE;
+			int nextSize = offset + ints;
 			if (nextSize > data.length)
 				data = Arrays.copyOf(data, max(nextSize, data.length + (data.length >> 1)));
 			size = nextSize;
@@ -128,7 +303,7 @@ public class BIHTree {
 		}
 	}
 
-	private int sortTriangles(int l, int r, float split, int axis, Vector3f v1, Vector3f v2, Vector3f v3) {
+	private static int sortTriangles(Mesh mesh, int l, int r, float split, int axis, Vector3f v1, Vector3f v2, Vector3f v3) {
 		int pivot = l;
 		int j = r;
 
@@ -145,21 +320,7 @@ public class BIHTree {
 		return pivot;
 	}
 
-	private float findCentroidMidpoint(int l, int r, int axis, Vector3f v1, Vector3f v2, Vector3f v3) {
-		float minC = Float.POSITIVE_INFINITY;
-		float maxC = Float.NEGATIVE_INFINITY;
-		for (int i = l; i <= r; i++) {
-			mesh.getTriangle(i, v1, v2, v3);
-			float c = (v1.get(axis) + v2.get(axis) + v3.get(axis)) * (1f / 3f);
-			if (c < minC)
-				minC = c;
-			if (c > maxC)
-				maxC = c;
-		}
-		return minC < maxC ? (minC + maxC) * 0.5f : Float.NaN;
-	}
-
-	private void computeBounds(int l, int r, Vector3f min, Vector3f max, Vector3f v1, Vector3f v2, Vector3f v3) {
+	private static void computeBounds(Mesh mesh, int l, int r, Vector3f min, Vector3f max, Vector3f v1, Vector3f v2, Vector3f v3) {
 		min.set(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY);
 		max.set(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY);
 		for (int i = l; i <= r; i++) {
@@ -170,46 +331,61 @@ public class BIHTree {
 		}
 	}
 
-	private void createNode(int l, int r, int depth, float ex, float ey, float ez, float cx, float cy, float cz, NodeBuilder builder,
-		Vector3f v1, Vector3f v2, Vector3f v3, Vector3f min, Vector3f max) {
+	private static int quantizeUp(float value, int axis, SahScratch sah) {
+		double origin = axis == 0 ? sah.minX : axis == 1 ? sah.minY : sah.minZ;
+		double scale = axis == 0 ? sah.scaleX : axis == 1 ? sah.scaleY : sah.scaleZ;
+		int q = (int) ceil((padUp(value) - origin) * scale);
+		return clamp(q, 0, 65535);
+	}
+
+	private static int quantizeDown(float value, int axis, SahScratch sah) {
+		double origin = axis == 0 ? sah.minX : axis == 1 ? sah.minY : sah.minZ;
+		double scale = axis == 0 ? sah.scaleX : axis == 1 ? sah.scaleY : sah.scaleZ;
+		int q = (int) floor((padDown(value) - origin) * scale);
+		return clamp(q, 0, 65535);
+	}
+
+	private static void createNode(Mesh mesh, int l, int r, int depth, NodeBuilder builder, Vector3f v1, Vector3f v2, Vector3f v3, Vector3f min, Vector3f max,
+		SahScratch sah) {
 		if ((r - l) < MAX_TRIS_PER_NODE || depth > MAX_TREE_DEPTH) {
-			int offset = builder.allocNode();
-			builder.data[offset] = LEAF_AXIS;
-			builder.data[offset + 1] = l;
-			builder.data[offset + 2] = r;
+			int countMinus1 = r - l;
+			if (l <= 0xFFFF && countMinus1 < LEAF_SENTINEL) {
+				int offset = builder.alloc(1);
+				builder.data[offset] = (countMinus1 << 18) | (l << 2) | LEAF_AXIS;
+			} else {
+				int offset = builder.alloc(3);
+				builder.data[offset] = (LEAF_SENTINEL << 18) | LEAF_AXIS;
+				builder.data[offset + 1] = l;
+				builder.data[offset + 2] = r;
+			}
 			return;
 		}
 
-		int axis = ex >= ey ? (ex >= ez ? 0 : 2) : (ey >= ez ? 1 : 2);
-		float split = switch (axis) {
-			case 0 -> cx;
-			case 1 -> cy;
-			default -> cz;
-		};
-		int pivot = sortTriangles(l, r, split, axis, v1, v2, v3);
-		if (pivot <= l || pivot > r) {
-			float centroidMid = findCentroidMidpoint(l, r, axis, v1, v2, v3);
-			if (!Float.isNaN(centroidMid))
-				pivot = sortTriangles(l, r, centroidMid, axis, v1, v2, v3);
+		int axis = findBestSahSplit(mesh, l, r, v1, v2, v3, sah);
+		int pivot;
+		if (axis >= 0) {
+			pivot = sortTriangles(mesh, l, r, sah.bestSplit, axis, v1, v2, v3);
 			if (pivot <= l || pivot > r)
 				pivot = (l + r + 1) >>> 1;
+		} else {
+			axis = 0;
+			pivot = (l + r + 1) >>> 1;
 		}
 
-		int offset = builder.allocNode();
+		int offset = builder.alloc(INTERNAL_STRIDE);
 
-		// Left child (immediately follows at offset + NODE_STRIDE)
-		computeBounds(l, pivot - 1, min, max, v1, v2, v3);
-		builder.data[offset + 1] = Float.floatToRawIntBits(max.get(axis));
-		createNode(l, pivot - 1, depth + 1, max.x - min.x, max.y - min.y, max.z - min.z,
-			(min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f, (min.z + max.z) * 0.5f, builder, v1, v2, v3, min, max);
+		// Left child (immediately follows at offset + INTERNAL_STRIDE)
+		computeBounds(mesh, l, pivot - 1, min, max, v1, v2, v3);
+		int leftQ = quantizeUp(max.get(axis), axis, sah);
+		createNode(mesh, l, pivot - 1, depth + 1, builder, v1, v2, v3, min, max, sah);
 
 		// Right child
 		int rightOffset = builder.size;
 		builder.data[offset] = (rightOffset << 2) | axis;
-		computeBounds(pivot, r, min, max, v1, v2, v3);
-		builder.data[offset + 2] = Float.floatToRawIntBits(min.get(axis));
-		createNode(pivot, r, depth + 1, max.x - min.x, max.y - min.y, max.z - min.z,
-			(min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f, (min.z + max.z) * 0.5f, builder, v1, v2, v3, min, max);
+		computeBounds(mesh, pivot, r, min, max, v1, v2, v3);
+		int rightQ = quantizeDown(min.get(axis), axis, sah);
+		builder.data[offset + 1] = (leftQ << 16) | rightQ;
+		createNode(mesh, pivot, r, depth + 1, builder, v1, v2, v3, min, max, sah);
 	}
 
 	public static int collideLeaf(Mesh mesh, Ray ray, Geometry geometry, CollisionResults results) {
@@ -217,10 +393,16 @@ public class BIHTree {
 		if (numTris == 0)
 			return 0;
 		TraversalScratch scratch = SCRATCH.get();
-		return intersectTriangles(mesh, ray, ray.direction.length(), geometry, 0, numTris - 1, scratch.v1, scratch.v2, scratch.v3, results);
+		return intersectTriangles(mesh, ray, ray, ray.direction.length(), geometry, 0, numTris - 1, scratch.v1, scratch.v2, scratch.v3, results, false);
 	}
 
 	public int collideWith(Ray r, Geometry geometry, float sceneMin, float sceneMax, CollisionResults results) {
+		int[] nodes = this.nodes;
+		if (nodes.length == 0 || !(sceneMin <= sceneMax) || sceneMax < 0f || sceneMin == Float.POSITIVE_INFINITY || !(r.limit >= 0f))
+			return 0;
+		float dirLen = r.direction.length();
+		if (!(dirLen > 0f) || !Float.isFinite(dirLen))
+			return 0;
 		TraversalScratch scratch = SCRATCH.get();
 		int[] stackNodes = scratch.stackNodes;
 		float[] stackMin = scratch.stackMin;
@@ -234,32 +416,31 @@ public class BIHTree {
 			return 0;
 
 		float[] origins = scratch.origins;
-		origins[0] = localOrigin.x;
-		origins[1] = localOrigin.y;
-		origins[2] = localOrigin.z;
+		origins[0] = (localOrigin.x - minX) * scaleX;
+		origins[1] = (localOrigin.y - minY) * scaleY;
+		origins[2] = (localOrigin.z - minZ) * scaleZ;
 		float[] invDirections = scratch.invDirections;
-		invDirections[0] = !(abs(localDirection.x) >= 1e-12f) ? 0f : 1f / localDirection.x;
-		invDirections[1] = !(abs(localDirection.y) >= 1e-12f) ? 0f : 1f / localDirection.y;
-		invDirections[2] = !(abs(localDirection.z) >= 1e-12f) ? 0f : 1f / localDirection.z;
+		float scaledX = localDirection.x * scaleX;
+		invDirections[0] = abs(scaledX) >= 1e-12f ? 1f / scaledX : 0f;
+		float scaledY = localDirection.y * scaleY;
+		invDirections[1] = abs(scaledY) >= 1e-12f ? 1f / scaledY : 0f;
+		float scaledZ = localDirection.z * scaleZ;
+		invDirections[2] = abs(scaledZ) >= 1e-12f ? 1f / scaledZ : 0f;
 
 		Vector3f v1 = scratch.v1, v2 = scratch.v2, v3 = scratch.v3;
-		float dirLen = r.direction.length();
 		int cols = 0;
 
-		boolean closestOnly = results.isClosestOnly();
-		int[] nodes = this.nodes;
+		float tLimit = r.limit < Float.POSITIVE_INFINITY ? padUp(r.limit / dirLen) : Float.POSITIVE_INFINITY;
 		stackNodes[0] = 0;
 		stackMin[0] = max(0f, padDown(sceneMin));
-		stackMax[0] = sceneMax < Float.POSITIVE_INFINITY ? padUp(sceneMax) : sceneMax;
+		stackMax[0] = min(sceneMax < Float.POSITIVE_INFINITY ? padUp(sceneMax) : sceneMax, tLimit);
 		int sp = 1;
 		stackloop:
 		while (sp > 0) {
 			sp--;
 			int node = stackNodes[sp];
 			float tMin = stackMin[sp];
-			float tMax = stackMax[sp];
-			if (closestOnly && r.limit < Float.POSITIVE_INFINITY)
-				tMax = min(tMax, padUp(r.limit));
+			float tMax = min(stackMax[sp], tLimit);
 
 			if (tMax < tMin)
 				continue;
@@ -270,9 +451,10 @@ public class BIHTree {
 				// find the origin and direction value for the given axis
 				float origin = origins[a];
 				float invDirection = invDirections[a];
-				float leftPlane = padUp(Float.intBitsToFloat(nodes[node + 1]));
-				float rightPlane = padDown(Float.intBitsToFloat(nodes[node + 2]));
-				int nearNode = node + NODE_STRIDE;
+				int planes = nodes[node + 1];
+				float leftPlane = planes >>> 16;
+				float rightPlane = planes & 0xFFFF;
+				int nearNode = node + INTERNAL_STRIDE;
 				int farNode = header >>> 2;
 
 				if (invDirection == 0f) {
@@ -331,34 +513,55 @@ public class BIHTree {
 			}
 
 			// a leaf
-			cols += intersectTriangles(mesh, r, dirLen, geometry, nodes[node + 1], nodes[node + 2], v1, v2, v3, results);
-			if (cols > 0 && results.isOnlyFirst())
-				break;
+			int countMinus1 = header >>> 18;
+			int leftIndex, rightIndex;
+			if (countMinus1 != LEAF_SENTINEL) {
+				leftIndex = (header >>> 2) & 0xFFFF;
+				rightIndex = leftIndex + countMinus1;
+			} else {
+				leftIndex = nodes[node + 1];
+				rightIndex = nodes[node + 2];
+			}
+			int hit = intersectTriangles(mesh, r, scratch.localRay, dirLen, geometry, leftIndex, rightIndex, v1, v2, v3, results, true);
+			if (hit > 0) {
+				cols += hit;
+				if (results.isOnlyFirst())
+					break;
+				if (results.isClosestOnly() && r.limit < Float.POSITIVE_INFINITY)
+					tLimit = padUp(r.limit / dirLen);
+			}
 		}
 		return cols;
 	}
 
-	private static int intersectTriangles(Mesh mesh, Ray r, float dirLen, Geometry geometry, int leftIndex, int rightIndex, Vector3f v1, Vector3f v2, Vector3f v3,
-		CollisionResults results) {
+	private static int intersectTriangles(Mesh mesh, Ray worldRay, Ray intersectRay, float dirLen, Geometry geometry, int leftIndex, int rightIndex,
+		Vector3f v1, Vector3f v2, Vector3f v3, CollisionResults results, boolean localSpace) {
 		int cols = 0;
 		for (int i = leftIndex; i <= rightIndex; i++) {
 			mesh.getTriangle(i, v1, v2, v3);
-			geometry.transformPoint(v1, v1);
-			geometry.transformPoint(v2, v2);
-			geometry.transformPoint(v3, v3);
-			float t = r.intersects(v1, v2, v3);
+			if (!localSpace) {
+				geometry.transformPoint(v1, v1);
+				geometry.transformPoint(v2, v2);
+				geometry.transformPoint(v3, v3);
+			}
+			float t = intersectRay.intersects(v1, v2, v3);
 			if (!Float.isFinite(t))
 				continue;
 
 			float worldSpaceDist = t * dirLen;
 			// fix invisible walls
-			if (!(worldSpaceDist <= r.limit)) // inverted check to catch Infinity/NaN as well
+			if (!(worldSpaceDist <= worldRay.limit)) // inverted check to catch Infinity/NaN as well
 				continue;
-			if (results.isClosestOnly() && results.size() > 0 && worldSpaceDist >= r.limit)
+			if (results.isClosestOnly() && results.size() > 0 && worldSpaceDist >= worldRay.limit)
 				continue;
-			Vector3f contactPoint = new Vector3f(r.direction).multLocal(t).addLocal(r.origin);
+			Vector3f contactPoint = new Vector3f(worldRay.direction).multLocal(t).addLocal(worldRay.origin);
 			Vector3f planeNormal = null;
 			if (results.shouldCollectSurfaceNormals() || results.shouldInvalidateSlopingSurface()) {
+				if (localSpace) {
+					geometry.transformPoint(v1, v1);
+					geometry.transformPoint(v2, v2);
+					geometry.transformPoint(v3, v3);
+				}
 				float e1x = v2.x - v1.x, e1y = v2.y - v1.y, e1z = v2.z - v1.z;
 				float e2x = v3.x - v1.x, e2y = v3.y - v1.y, e2z = v3.z - v1.z;
 				float nx = e1y * e2z - e1z * e2y;
@@ -373,8 +576,8 @@ public class BIHTree {
 				}
 			}
 			results.addCollision(new CollisionResult(contactPoint, worldSpaceDist, planeNormal, geometry));
-			if (results.isClosestOnly() && worldSpaceDist < r.limit)
-				r.limit = worldSpaceDist;
+			if (results.isClosestOnly() && worldSpaceDist < worldRay.limit)
+				worldRay.limit = worldSpaceDist;
 			cols++;
 			if (results.isOnlyFirst())
 				break;

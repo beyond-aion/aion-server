@@ -41,13 +41,13 @@
 			<spot x="992.666" y="462.921" z="227.375" h="33"/>
 			<spot x="996.987" y="442.495" z="226.437" h="103"/>
 			<spot x="1014.42" y="562.314" z="242.734" h="3"/>
-			<spot x="1021.22" y="606.085" z="248.838" h="21" walker_id="82FAC5F53D9A548EC4DF64C7EB188C56392F4E10"/>
+			<spot x="1021.22" y="606.085" z="248.838" h="21" route="NPCPathIDF4Re_Drana_Stage21_3"/>
 			<spot x="1025.74" y="559.791" z="243.118" h="78"/>
 			<spot x="1026.9" y="481.053" z="245.257" h="60"/>
 			<spot x="1041" y="480.346" z="245.044" h="39"/>
 			<spot x="1062.13" y="441.89" z="243.119" h="19"/>
 			<spot x="1079.54" y="541.291" z="268.57" h="29"/>
-			<spot x="1081.9" y="591.5" z="266.655" h="34" walker_id="CD3ACD2B56D4485EC7589FB9D0C7690BEF276001"/>
+			<spot x="1081.9" y="591.5" z="266.655" h="34" route="NPCPathIDF4Re_Drana_Stage21_4"/>
 			<spot x="1079.87" y="645.369" z="266.428" h="60"/>
 			<spot x="1091.09" y="612.977" z="266.586" h="68"/>
 			<spot x="1093.87" y="586.212" z="267.642" h="69"/>
@@ -102,12 +102,12 @@
 		<!-- Esoterrace Anesthetist -->
 		<spawn npc_id="217228">
 			<spot x="1204.96" y="1080.45" z="189.364" h="106"/>
-			<spot x="1236.36" y="1170.77" z="192.1519" h="93" walker_id="2EC8A344F147482629E5BD4966FED691B265E5F0"/>
+			<spot x="1236.36" y="1170.77" z="192.1519" h="93" route="NPCPathIDF4Re_Drana_Stage8"/>
 			<spot x="1269.91" y="1181.91" z="188.325" h="75"/>
 			<spot x="1311.27" y="1086.05" z="193.231" h="30"/>
 			<spot x="1319.11" y="1086.1" z="193.231" h="30"/>
 			<spot x="1327.74" y="1215.26" z="188.325" h="11"/>
-			<spot x="1350.26" y="1215.68" z="188.32457" h="99" walker_id="3107C8BE4D6F12870DBC8BACBF6D2FB2F62D648F"/>
+			<spot x="1350.26" y="1215.68" z="188.32457" h="99" route="NPCPathIDF4Re_Drana_Stage6"/>
 		</spawn>
 		<!-- Esoterrace Apothecary -->
 		<spawn npc_id="217191">
@@ -130,7 +130,7 @@
 		<spawn npc_id="217182">
 			<spot x="1033.02" y="581.336" z="241.625" h="60"/>
 			<spot x="1116.73" y="526.369" z="266.577" h="63"/>
-			<spot x="1253.43" y="402.35" z="270.79" h="65" walker_id="2081DC233E19EAC2692818E301FE57F802C942D0"/>
+			<spot x="1253.43" y="402.35" z="270.79" h="65" route="NPCPathIDF4Re_Drana_Stage21_10"/>
 		</spawn>
 		<!-- Esoterrace Destroyer -->
 		<spawn npc_id="217187">
@@ -150,11 +150,11 @@
 		<!-- Esoterrace Foreman -->
 		<spawn npc_id="217181">
 			<spot x="980.688" y="566.061" z="241.426" h="94"/>
-			<spot x="1006.93" y="653.23" z="256.04813" h="119" walker_id="DBF023871A19B3FA529983E3EFB88AEAAC673D33"/>
+			<spot x="1006.93" y="653.23" z="256.04813" h="119" route="NPCPathIDF4Re_Drana_Stage21_6"/>
 			<spot x="1030.9" y="692.967" z="257.086" h="60"/>
-			<spot x="1100.92" y="564.51" z="266.5" h="25" walker_id="1E0B6995E33BD72589FAE56DB89862FA7DAD15EE"/>
-			<spot x="1104.85" y="501.3" z="266.05313" h="36" walker_id="A2AA5F94A250F06FBE047F867E19BD86E112EC4E"/>
-			<spot x="1322.97" y="437.85" z="278.76874" h="57" walker_id="71BA5F8DD4FF8FA62C4769010A493F2B3B21D1E3"/>
+			<spot x="1100.92" y="564.51" z="266.5" h="25" route="NPCPathIDF4Re_Drana_Stage21_40"/>
+			<spot x="1104.85" y="501.3" z="266.05313" h="36" route="NPCPathIDF4Re_Drana_Stage21_8"/>
+			<spot x="1322.97" y="437.85" z="278.76874" h="57" route="NPCPathIDF4Re_Drana_Stage21_9"/>
 		</spawn>
 		<!-- Esoterrace Gatherer -->
 		<spawn npc_id="217180">
@@ -172,7 +172,7 @@
 			<spot x="1039.72" y="661.259" z="256.921" h="97"/>
 			<spot x="1044.68" y="454.627" z="244.704" h="13"/>
 			<spot x="1104.83" y="517.993" z="267.479" h="8"/>
-			<spot x="1104.85" y="501.3" z="266.05313" h="36" walker_id="A2AA5F94A250F06FBE047F867E19BD86E112EC4E"/>
+			<spot x="1104.85" y="501.3" z="266.05313" h="36" route="NPCPathIDF4Re_Drana_Stage21_8"/>
 			<spot x="1109.96" y="553.127" z="266.5" h="33"/>
 			<spot x="1163.9" y="469.463" z="268.024" h="35"/>
 			<spot x="1251.04" y="457.509" z="279.475" h="15"/>
@@ -180,14 +180,14 @@
 		</spawn>
 		<!-- Esoterrace Hunter -->
 		<spawn npc_id="217183">
-			<spot x="1021.22" y="606.085" z="248.838" h="21" walker_id="82FAC5F53D9A548EC4DF64C7EB188C56392F4E10" walker_index="1"/>
+			<spot x="1021.22" y="606.085" z="248.838" h="21" route="NPCPathIDF4Re_Drana_Stage21_3" walker_index="1"/>
 			<spot x="1077.47" y="640.811" z="267.04" h="60"/>
-			<spot x="1081.9" y="591.5" z="266.655" h="34" walker_id="CD3ACD2B56D4485EC7589FB9D0C7690BEF276001" walker_index="1"/>
+			<spot x="1081.9" y="591.5" z="266.655" h="34" route="NPCPathIDF4Re_Drana_Stage21_4" walker_index="1"/>
 		</spawn>
 		<!-- Esoterrace Hunter -->
 		<spawn npc_id="217189">
 			<spot x="1004.59" y="916.248" z="326.265" h="82"/>
-			<spot x="1030.3" y="912.99" z="329.4151" h="91" walker_id="F721A412D911673C6535C91EBCBB3E3BF5372468"/>
+			<spot x="1030.3" y="912.99" z="329.4151" h="91" route="NPCPathIDF4Re_Drana_Stage21_39"/>
 			<spot x="1037.47" y="947.184" z="327.351" h="60"/>
 			<spot x="1096.13" y="959.561" z="316.421" h="105"/>
 			<spot x="1111.17" y="463.848" z="268.083" h="11"/>
@@ -238,7 +238,7 @@
 			<spot x="1320.61" y="1139.72" z="188.45" h="90"/>
 			<spot x="1350.67" y="1089.04" z="192.491" h="66"/>
 			<spot x="1357.92" y="1190.32" z="188.325" h="75"/>
-			<spot x="1374.1" y="1118.23" z="192.09915" h="77" walker_id="7EFD8EF447D4521D6A84C703342C37992DE5838F"/>
+			<spot x="1374.1" y="1118.23" z="192.09915" h="77" route="NPCPathIDF4Re_Drana_Stage12"/>
 		</spawn>
 		<!-- Esoterrace Reian Survivor -->
 		<spawn npc_id="799627">
@@ -252,17 +252,17 @@
 		</spawn>
 		<!-- Esoterrace Researcher -->
 		<spawn npc_id="217201">
-			<spot x="1255.76" y="1222.22" z="192.15828" h="19" walker_id="8CFC5DCA93364545CB48A1D0DE196A5CFF13C15E"/>
+			<spot x="1255.76" y="1222.22" z="192.15828" h="19" route="NPCPathIDF4Re_Drana_Stage9"/>
 			<spot x="1268.96" y="1178.45" z="188.325" h="30"/>
 			<spot x="1310.18" y="1170.68" z="188.647"/>
 			<spot x="1324.57" y="1216.81" z="188.325" h="30"/>
 			<spot x="1347.06" y="1087.92" z="192.483" h="1"/>
-			<spot x="1350.26" y="1215.68" z="188.32457" h="100" walker_id="3107C8BE4D6F12870DBC8BACBF6D2FB2F62D648F" walker_index="1"/>
-			<spot x="1376.16" y="1218.45" z="192.08157" h="41" walker_id="E83FBBDB3209467F596C249CEBED8B2981DA038D"/>
+			<spot x="1350.26" y="1215.68" z="188.32457" h="100" route="NPCPathIDF4Re_Drana_Stage6" walker_index="1"/>
+			<spot x="1376.16" y="1218.45" z="192.08157" h="41" route="NPCPathIDF4Re_Drana_Stage14"/>
 		</spawn>
 		<!-- Esoterrace Scientist -->
 		<spawn npc_id="217194">
-			<spot x="789.49" y="1084.74" z="362.88342" h="90" walker_id="407275FC96712148694696788C7379D0CFBCD85A"/>
+			<spot x="789.49" y="1084.74" z="362.88342" h="90" route="NPCPathIDF4Re_Drana_Stage21_23"/>
 			<spot x="996.387" y="960.535" z="323.933" h="15"/>
 			<spot x="1071.65" y="849.678" z="321.522" h="29"/>
 			<spot x="1100.96" y="873.867" z="318.971" h="60"/>
@@ -272,7 +272,7 @@
 		</spawn>
 		<!-- Esoterrace Technician -->
 		<spawn npc_id="217193">
-			<spot x="789.49" y="1084.74" z="362.88342" h="90" walker_id="407275FC96712148694696788C7379D0CFBCD85A" walker_index="1"/>
+			<spot x="789.49" y="1084.74" z="362.88342" h="90" route="NPCPathIDF4Re_Drana_Stage21_23" walker_index="1"/>
 			<spot x="975.053" y="977.535" z="324.79" h="30"/>
 			<spot x="975.42" y="862.157" z="326.265" h="10"/>
 			<spot x="1026.75" y="887.355" z="329.415" h="10"/>
@@ -298,7 +298,7 @@
 			<spot x="1028.9" y="664.844" z="256.875" h="60"/>
 			<spot x="1039.6" y="553.624" z="241.794" h="58"/>
 			<spot x="1045.2" y="495.804" z="245.056" h="81"/>
-			<spot x="1104.85" y="501.3" z="266.05313" h="36" walker_id="A2AA5F94A250F06FBE047F867E19BD86E112EC4E"/>
+			<spot x="1104.85" y="501.3" z="266.05313" h="36" route="NPCPathIDF4Re_Drana_Stage21_8"/>
 			<spot x="1108.05" y="559.339" z="266.5" h="90"/>
 			<spot x="1159.06" y="471.635" z="268.216" h="15"/>
 			<spot x="1277.27" y="467.364" z="280.75" h="92"/>
@@ -390,18 +390,18 @@
 		</spawn>
 		<!-- Lab Soul -->
 		<spawn npc_id="217186">
-			<spot x="811.06" y="876.87" z="348.75" walker_id="1EEBD4C7A4324418816AD98B67B8F705C9359F3D"/>
-			<spot x="982.24" y="943.37" z="326.26535" walker_id="5976E6353E963FB35E273C5F84B300104A8A1269"/>
-			<spot x="989.85" y="885.97" z="326.26535" h="91" walker_id="891973741AF70BC9E671C0C201F74A79844CF927"/>
+			<spot x="811.06" y="876.87" z="348.75" route="NPCPathIDF4Re_Drana_Stage21_37"/>
+			<spot x="982.24" y="943.37" z="326.26535" route="NPCPathIDF4Re_Drana_Stage21_41"/>
+			<spot x="989.85" y="885.97" z="326.26535" h="91" route="NPCPathIDF4Re_Drana_Stage21_18"/>
 			<spot x="1002.0" y="979.599" z="323.933" h="90"/>
-			<spot x="1088.16" y="849.45" z="321.5218" h="99" walker_id="3B4CE344468E8BBD016B282E723B8CE0A0967916"/>
-			<spot x="1088.7" y="974.97" z="322.39038" h="61" walker_id="761C8683D9CAB2A40D736522A7002FAB74DE7223"/>
-			<spot x="1125.31" y="893.5" z="316.55255" h="86" walker_id="747C9C9A669332AEEA6DDABA47EA4A67EBFCC7B8"/>
-			<spot x="1171.88" y="850.05" z="324.92496" h="30" walker_id="0FB0EC57A22AFF45A74C6FDCF2A27983552CB3B5"/>
+			<spot x="1088.16" y="849.45" z="321.5218" h="99" route="NPCPathIDF4Re_Drana_Stage21_13"/>
+			<spot x="1088.7" y="974.97" z="322.39038" h="61" route="NPCPathIDF4Re_Drana_Stage21_46aa1"/>
+			<spot x="1125.31" y="893.5" z="316.55255" h="86" route="NPCPathIDF4Re_Drana_Stage21_36"/>
+			<spot x="1171.88" y="850.05" z="324.92496" h="30" route="NPCPathIDF4Re_Drana_Stage21_12"/>
 			<spot x="1183.88" y="861.383" z="325.621" h="79"/>
-			<spot x="1232.33" y="886.31" z="323.59695" h="91" walker_id="382358BCAB6EF376FB668CE85BC697C90244DC9E"/>
+			<spot x="1232.33" y="886.31" z="323.59695" h="91" route="NPCPathIDF4Re_Drana_Stage21_15"/>
 			<spot x="1267.18" y="799.773" z="258.25" h="78"/>
-			<spot x="1271.8" y="855.09" z="257.96933" h="30" walker_id="53BB2EC038F60AED8C30CA7F2B76B80B7B3C53AE"/>
+			<spot x="1271.8" y="855.09" z="257.96933" h="30" route="NPCPathIDF4Re_Drana_NPC_SPG1"/>
 			<spot x="1278.45" y="886.354" z="318.875" h="30"/>
 		</spawn>
 		<!-- Lab Supervisor -->
@@ -417,7 +417,7 @@
 			<spot x="1254.85" y="1183.21" z="188.325" h="85"/>
 			<spot x="1259.3" y="1182.73" z="188.325" h="86"/>
 			<spot x="1261.28" y="1099.34" z="192.512" h="13"/>
-			<spot x="1315.54" y="1121.75" z="188.4148" h="30" walker_id="5E60389F1D9E1628BE4243EFCB1D2F83605A7A8E"/>
+			<spot x="1315.54" y="1121.75" z="188.4148" h="30" route="NPCPathIDF4Re_Drana_Stage7"/>
 			<spot x="1345.56" y="1115.94" z="188.325" h="10"/>
 			<spot x="1363.13" y="1137.93" z="188.325" h="80"/>
 			<spot x="1373.17" y="1149.84" z="188.325" h="83"/>
@@ -501,14 +501,14 @@
 		</spawn>
 		<!-- Shulack Worker -->
 		<spawn npc_id="799577">
-			<spot x="1003.63" y="885.26" z="326.26535" h="108" walker_id="482243F14AE4C4E2A3D37AA75C059CA063B0DE25"/>
-			<spot x="1003.95" y="889.9" z="326.26535" h="108" walker_id="5271573A3A1802B1F9179DE447ECF2198C59D989"/>
+			<spot x="1003.63" y="885.26" z="326.26535" h="108" route="NPCPathIDF4Re_Drana_Stage21_51b"/>
+			<spot x="1003.95" y="889.9" z="326.26535" h="108" route="NPCPathIDF4Re_Drana_Stage21_50a"/>
 			<spot x="1136.11" y="944.345" z="316.53"/>
 			<spot x="1145.05" y="943.668" z="316.53" h="114"/>
-			<spot x="1188.33" y="890.91" z="325.62115" h="91" walker_id="E92424F3A5BC6585D7C6BEBE0244448EBCC30735"/>
-			<spot x="1193.57" y="886.81" z="325.66507" h="78" walker_id="56221F224B8DE75C1DBD1CB8A52A61ADDC8D9E02"/>
-			<spot x="1220.17" y="900.51" z="323.59695" h="91" walker_id="0D6AB443655A054425315B45CA57C4C599CBA846"/>
-			<spot x="1229.76" y="894.21" z="323.59695" h="63" walker_id="DCF47C1A1161197C5392854A78ABD32B5DCA8059"/>
+			<spot x="1188.33" y="890.91" z="325.62115" h="91" route="NPCPathIDF4Re_Drana_Stage21_49a"/>
+			<spot x="1193.57" y="886.81" z="325.66507" h="78" route="NPCPathIDF4Re_Drana_Stage21_48a"/>
+			<spot x="1220.17" y="900.51" z="323.59695" h="91" route="NPCPathIDF4Re_Drana_Stage21_47"/>
+			<spot x="1229.76" y="894.21" z="323.59695" h="63" route="NPCPathIDF4Re_Drana_Stage21_46"/>
 		</spawn>
 		<!-- Shulack Worker -->
 		<spawn npc_id="799576">

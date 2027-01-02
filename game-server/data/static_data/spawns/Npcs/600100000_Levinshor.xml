@@ -526,22 +526,22 @@
 		<spawn npc_id="233925" respawn_time="295">
 			<spot x="1756.87" y="815.6077" z="242.2554" h="45" />
 			<spot x="1826.024" y="711.3105" z="232.4969" h="30" />
-			<spot x="1889.556" y="730.5342" z="234.4722" h="52" />
-			<spot x="1808.541" y="677.4718" z="232.1352" h="35" />
+			<spot x="1907.25" y="719.38" z="235.4525" h="52" route="NPCPathMob_I28" />
+			<spot x="1796.18" y="701.22" z="231.4362" h="35" route="NPCPathMob_I7" />
 			<spot x="1849.056" y="632.8463" z="238.2216" h="51" />
 			<spot x="1733.802" y="680.7059" z="229.9559" h="15" />
-			<spot x="1804.843" y="604.8491" z="232.7708" h="27" />
-			<spot x="1748.638" y="616.6277" z="234.0034" h="64" />
-			<spot x="1770.417" y="532.7218" z="235.3132" h="86" />
+			<spot x="1802.66" y="591.91" z="233.8438" h="27" route="NPCPathMob_I29" />
+			<spot x="1757.86" y="617.5" z="232.1755" h="64" route="NPCPathMob_I35" />
+			<spot x="1776.14" y="558.89" z="232.8838" h="86" route="NPCPathMob_I9" />
 			<spot x="1737.103" y="588.1219" z="232.25" h="54" />
 			<spot x="1943.221" y="494.5773" z="255.3178" />
 			<spot x="1887.534" y="456.4447" z="253.4543" h="75" />
-			<spot x="1967.911" y="345.4824" z="255.6236" h="117" />
-			<spot x="1929.955" y="296.8918" z="252.8722" h="46" />
+			<spot x="1967.27" y="345.72" z="255.625" h="117" route="NPCPathMob_I25" />
+			<spot x="1954.1" y="279.31" z="251.5819" h="46" route="NPCPathMob_I26" />
 			<spot x="1966.503" y="272.1875" z="251.2932" h="45" />
-			<spot x="1568.086" y="317.8766" z="255.1069" h="9" />
-			<spot x="1667.672" y="344.0295" z="244.7068" h="78" />
-			<spot x="1600.605" y="404.6131" z="255.6355" h="71" />
+			<spot x="1560.91" y="316.33" z="255.5887" h="9" route="NPCPathMob_I31" />
+			<spot x="1654.02" y="325.75" z="244.8569" h="78" route="NPCPathMob_I32" />
+			<spot x="1606.25" y="439.44" z="252.6756" h="71" route="NPCPathMob_I30" />
 		</spawn>
 		<!-- Denku Leafreader -->
 		<spawn npc_id="233926" respawn_time="295">
@@ -559,15 +559,15 @@
 			<spot x="1611.6703" y="516.95807" z="227.35963" h="30" />
 			<spot x="1641.3055" y="490.52252" z="233.84235" />
 			<spot x="1688.314" y="539.85095" z="232.23038" h="90" />
-			<spot x="1690.7126" y="707.0631" z="226.5" />
+			<spot x="1690.7126" y="707.0631" z="226.5" route="NPCPathMob_I11" />
 			<spot x="1712.4141" y="475.31134" z="234.625" h="30" />
 			<spot x="1725.998" y="566.99725" z="231.625" h="90" />
-			<spot x="1733.8608" y="685.12915" z="229.67943" />
+			<spot x="1733.8608" y="685.12915" z="229.67943" route="NPCPathMob_I12" />
 			<spot x="1727.842" y="824.3372" z="243.37367" h="30" />
-			<spot x="1828.4602" y="714.2778" z="232.03871" />
+			<spot x="1828.4602" y="714.2778" z="232.03871" route="NPCPathMob_I6" />
 			<spot x="1850.1776" y="636.0579" z="237.70995" h="52" />
-			<spot x="1929.8522" y="617.75244" z="253.8288" h="105" />
-			<spot x="1938.2649" y="487.3643" z="255.12582" />
+			<spot x="1929.8522" y="617.75244" z="253.8288" h="105" route="NPCPathLDF4_Advance_Mob1" />
+			<spot x="1938.2649" y="487.3643" z="255.12582" route="NPCPathMob_I1" />
 			<spot x="1963.5343" y="267.92572" z="250.97089" h="45" />
 		</spawn>
 		<!-- Denku Raider -->
@@ -583,12 +583,12 @@
 		<!-- Denku Scoundrel -->
 		<spawn npc_id="233921" respawn_time="295">
 			<spot x="1621.7357" y="379.1538" z="243.71092" h="105" />
-			<spot x="1650.931" y="546.282" z="227.24138" h="15" />
+			<spot x="1650.931" y="546.282" z="227.24138" h="15" route="NPCPathMob_I21" />
 			<spot x="1738.2451" y="413.81516" z="242.29997" />
-			<spot x="1813.835" y="512.3372" z="238.51076" />
-			<spot x="1827.3292" y="459.6286" z="240.85551" />
-			<spot x="1893.0491" y="611.6722" z="249.0205" />
-			<spot x="1895.0016" y="419.76456" z="251.65817" />
+			<spot x="1813.835" y="512.3372" z="238.51076" route="NPCPathMob_I8" />
+			<spot x="1827.3292" y="459.6286" z="240.85551" route="NPCPathMob_I10" />
+			<spot x="1893.0491" y="611.6722" z="249.0205" route="NPCPathMob_I5" />
+			<spot x="1895.0016" y="419.76456" z="251.65817" route="NPCPathMob_I2" />
 		</spawn>
 		<!-- Denku Scoundrel -->
 		<spawn npc_id="233922" respawn_time="295">
@@ -1315,12 +1315,12 @@
 		</spawn>
 		<!-- Pashid Destruction Unit Combatant -->
 		<spawn npc_id="234966" respawn_time="295">
-			<!-- <spot x="1384.44" y="338.93" z="252.33" walker_id="ldf4_advance_npcpath_ldf4_advance_v01_estriker_dr_fi_65_ae3" />
-			<spot x="1414.87" y="342.61" z="249.44" walker_id="ldf4_advance_npcpath_ldf4_advance_v01_estriker_dr_fi_65_ae4" /> -->
-			<spot x="420.8801" y="1573.4601" z="237.8175" walker_id="ldf4_advance_npcpath_ldf4_advance_v01_estriker_dr_fi_65_ae1" />
-			<spot x="443.9801" y="1590.6901" z="237.7044" walker_id="ldf4_advance_npcpath_ldf4_advance_v01_estriker_dr_fi_65_ae2" />
-			<spot x="1384.1459" y="338.85983" z="245.24088" h="15" />
-			<spot x="1414.2948" y="342.5996" z="247.55527" h="15" />
+			<!-- <spot x="1384.44" y="338.93" z="252.33" route="NPCPath_LDF4_Advance_v01_EStriker_Dr_Fi_65_Ae3" />
+			<spot x="1414.87" y="342.61" z="249.44" route="NPCPath_LDF4_Advance_v01_EStriker_Dr_Fi_65_Ae4" /> -->
+			<spot x="420.8801" y="1573.4601" z="237.8175" route="NPCPath_LDF4_Advance_v01_EStriker_Dr_Fi_65_Ae1" />
+			<spot x="443.9801" y="1590.6901" z="237.7044" route="NPCPath_LDF4_Advance_v01_EStriker_Dr_Fi_65_Ae2" />
+			<spot x="1384.1459" y="338.85983" z="245.24088" h="15" route="NPCPath_LDF4_Advance_v01_EStriker_Dr_Fi_65_Ae3" />
+			<spot x="1414.2948" y="342.5996" z="247.55527" h="15" route="NPCPath_LDF4_Advance_v01_EStriker_Dr_Fi_65_Ae4" />
 		</spawn>
 		<!-- Penfyr -->
 		<spawn npc_id="802587" respawn_time="295">
@@ -1877,26 +1877,26 @@
 		</spawn>
 		<!-- Tomul Bully -->
 		<spawn npc_id="233929" respawn_time="295">
-			<spot x="184.5901" y="1332.9301" z="225.4419" walker_id="ldf4_advance_npcpathmob_d2" />
+			<spot x="184.5901" y="1332.9301" z="225.4419" route="NPCPathMob_D2" />
 			<spot x="261.3653" y="1489.2521" z="226.0001" h="105" />
-			<spot x="306.6001" y="1562.3501" z="226.0001" walker_id="ldf4_advance_npcpathmob_d9" />
+			<spot x="306.6001" y="1562.3501" z="226.0001" route="NPCPathMob_D9" />
 			<spot x="339.4008" y="1717.0321" z="227.5749" />
 			<spot x="397.2101" y="1761.1101" z="225.7501" random_walk="1" />
-			<spot x="138.8001" y="1254.1301" z="226.9919" walker_id="ldf4_advance_npcpathmob_d1" />
+			<spot x="138.8001" y="1254.1301" z="226.9919" route="NPCPathMob_D1" />
 			<spot x="157.1451" y="1540.8151" z="225.8009" />
 			<spot x="159.3144" y="1313.1811" z="228.6167" h="105" />
-			<spot x="170.6901" y="1523.7301" z="226.6587" walker_id="ldf4_advance_npcpathmob_d7" />
-			<spot x="184.7801" y="1604.7001" z="226.2938" walker_id="ldf4_advance_npcpathmob_d8" />
-			<spot x="199.9501" y="1563.8901" z="225.8687" walker_id="ldf4_advance_npcpathmob_d6" />
+			<spot x="170.6901" y="1523.7301" z="226.6587" route="NPCPathMob_D7" />
+			<spot x="184.7801" y="1604.7001" z="226.2938" route="NPCPathMob_D8" />
+			<spot x="199.9501" y="1563.8901" z="225.8687" route="NPCPathMob_D6" />
 			<spot x="213.1205" y="1245.2396" z="234.5626" random_walk="3" />
-			<spot x="219.1501" y="1657.7001" z="230.7844" walker_id="ldf4_advance_npcpathmob_d12" />
-			<spot x="225.7601" y="1342.7401" z="225.2501" walker_id="ldf4_advance_npcpathmob_d3" />
+			<spot x="219.1501" y="1657.7001" z="230.7844" route="NPCPathMob_D12" />
+			<spot x="225.7601" y="1342.7401" z="225.2501" route="NPCPathMob_D3" />
 			<spot x="251.3825" y="1395.3151" z="230.6308" h="90" />
-			<spot x="251.2501" y="1297.1101" z="229.3231" walker_id="ldf4_advance_npcpathmob_d4" />
-			<spot x="301.8701" y="1726.2901" z="233.8651" walker_id="ldf4_advance_npcpathmob_d11" />
+			<spot x="251.2501" y="1297.1101" z="229.3231" route="NPCPathMob_D4" />
+			<spot x="301.8701" y="1726.2901" z="233.8651" route="NPCPathMob_D11" />
 			<spot x="313.9221" y="1504.0521" z="228.2029" h="30" />
 			<spot x="626.8166" y="1707.1811" z="227.7272" h="75" />
-			<spot x="399.0001" y="1698.6101" z="225.7744" walker_id="ldf4_advance_npcpathmob_d20" />
+			<spot x="399.0001" y="1698.6101" z="225.7744" route="NPCPathMob_D20" />
 		</spawn>
 		<!-- Tomul Bully -->
 		<spawn npc_id="233930" respawn_time="295">
@@ -1921,11 +1921,11 @@
 			<spot x="607.9624" y="1705.0031" z="226.5001" h="60" />
 			<spot x="418.0248" y="1792.2511" z="229.0172" h="45" />
 			<spot x="454.7401" y="1672.9701" z="228.6325" random_walk="1" />
-			<spot x="466.6901" y="1764.3601" z="226.7069" walker_id="ldf4_advance_npcpathmob_d14" />
-			<spot x="554.6801" y="1713.0301" z="227.5338" walker_id="ldf4_advance_npcpathmob_d15" />
-			<spot x="650.1901" y="1623.3201" z="232.9175" walker_id="ldf4_advance_npcpathmob_d17" />
-			<spot x="595.7901" y="1797.4801" z="227.2044" walker_id="ldf4_advance_npcpathmob_d19" />
-			<spot x="645.4101" y="1828.1801" z="228.3637" walker_id="ldf4_advance_npcpathmob_d18" />
+			<spot x="466.6901" y="1764.3601" z="226.7069" route="NPCPathMob_D14" />
+			<spot x="554.6801" y="1713.0301" z="227.5338" route="NPCPathMob_D15" />
+			<spot x="650.1901" y="1623.3201" z="232.9175" route="NPCPathMob_D17" />
+			<spot x="595.7901" y="1797.4801" z="227.2044" route="NPCPathMob_D19" />
+			<spot x="645.4101" y="1828.1801" z="228.3637" route="NPCPathMob_D18" />
 		</spawn>
 		<!-- Tomul Raider -->
 		<spawn npc_id="233936" respawn_time="295">
@@ -1952,12 +1952,12 @@
 			<spot x="233.1655" y="1340.9624" z="225.2501" h="30" />
 			<spot x="250.9236" y="1391.1824" z="229.8305" random_walk="1" />
 			<spot x="252.0114" y="1303.6089" z="228.3011" h="60" />
-			<spot x="259.3301" y="1563.0701" z="226.5419" walker_id="ldf4_advance_npcpathmob_d10" />
+			<spot x="259.3301" y="1563.0701" z="226.5419" route="NPCPathMob_D10" />
 			<spot x="273.3601" y="1725.2101" z="238.1863" h="30" />
-			<spot x="293.2401" y="1483.4201" z="227.2913" walker_id="ldf4_advance_npcpathmob_d5" />
+			<spot x="293.2401" y="1483.4201" z="227.2913" route="NPCPathMob_D5" />
 			<spot x="341.6539" y="1719.9136" z="227.4183" />
 			<spot x="394.0869" y="1757.1158" z="225.8751" random_walk="1" />
-			<spot x="399.0001" y="1698.6101" z="225.7744" walker_id="ldf4_advance_npcpathmob_d20" />
+			<spot x="399.0001" y="1698.6101" z="225.7744" route="NPCPathMob_D20" />
 			<spot x="631.1501" y="1705.1201" z="228.3069" h="20" />
 		</spawn>
 		<!-- Tomul Shaman -->
@@ -1972,15 +1972,15 @@
 		<!-- Tomul Waterpriest -->
 		<spawn npc_id="233933" respawn_time="295">
 			<spot x="331.5326" y="1807.8275" z="230.2019" h="15" />
-			<spot x="361.2801" y="1634.2101" z="226.6338" walker_id="ldf4_advance_npcpathmob_d13" />
+			<spot x="361.2801" y="1634.2101" z="226.6338" route="NPCPathMob_D13" />
 			<spot x="415.4957" y="1794.3585" z="229.0844" h="105" />
 			<spot x="456.9101" y="1670.2401" z="229.3151" random_walk="1" />
 			<spot x="462.2406" y="1765.5822" z="226.7611" />
 			<spot x="549.2801" y="1712.8147" z="228.7032" />
 			<spot x="599.1011" y="1801.4944" z="227.9494" h="75" />
-			<spot x="605.9801" y="1701.6101" z="226.5001" walker_id="ldf4_advance_npcpathmob_d16" />
+			<spot x="605.9801" y="1701.6101" z="226.5001" route="NPCPathMob_D16" />
 			<spot x="651.4429" y="1827.7745" z="228.2641" h="75" />
-			<spot x="650.1901" y="1623.3201" z="232.9175" walker_id="ldf4_advance_npcpathmob_d17" />
+			<spot x="650.1901" y="1623.3201" z="232.9175" route="NPCPathMob_D17" />
 		</spawn>
 		<!-- Tomul Waterpriest -->
 		<spawn npc_id="233934" respawn_time="295">

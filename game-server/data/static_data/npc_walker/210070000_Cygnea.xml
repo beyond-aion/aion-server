@@ -1,0 +1,1578 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc_walker xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="npc_walker.xsd">
+	<walker_map map_id="210070000">
+		<route id="NPCPath_LF5_C_NewSpecies_As_58_An_3">
+			<step x="869.45" y="533.90" z="568.3657" move_motion="1"/>
+			<step x="884.73" y="543.82" z="564.4313" move_motion="1"/>
+			<step x="902.84" y="544.18" z="561.0925" move_motion="1"/>
+			<step x="919.89" y="543.21" z="557.3956" move_motion="1"/>
+			<step x="934.41" y="540.68" z="554.3807" move_motion="1"/>
+			<step x="944.56" y="537.35" z="552.7263" move_motion="1"/>
+			<step x="973.46" y="530.94" z="550.6912" move_motion="1"/>
+			<step x="996.24" y="528.43" z="552.1819" rest_time="5000" move_motion="1"/>
+			<step x="975.05" y="538.58" z="550.6906" move_motion="1"/>
+			<step x="947.39" y="544.64" z="551.9894" move_motion="1"/>
+			<step x="936.27" y="548.02" z="553.9506" move_motion="1"/>
+			<step x="921.46" y="550.38" z="557.01" move_motion="1"/>
+			<step x="903.19" y="551.80" z="561.1519" move_motion="1"/>
+			<step x="883.43" y="550.80" z="563.8962" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_C_4.1" rows="1 1">
+			<step x="949.08" y="634.58" z="565" move_motion="1"/>
+			<step x="958.25" y="617.67" z="563.2087" move_motion="1"/>
+			<step x="964.85" y="596.03" z="556.9225" move_motion="1"/>
+			<step x="964.50" y="570.60" z="552.5938" move_motion="1"/>
+			<step x="970.05" y="586.30" z="555.15" move_motion="1"/>
+			<step x="973.66" y="611.24" z="563.3838" move_motion="1"/>
+			<step x="957.18" y="629.18" z="563.5" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.10">
+			<step x="130.02" y="1027.96" z="460" move_motion="1"/>
+			<step x="124.65" y="1029.60" z="460" move_motion="1"/>
+			<step x="116.74" y="1030.95" z="460" move_motion="1"/>
+			<step x="108.68" y="1030.80" z="459.95" move_motion="1"/>
+			<step x="101.36" y="1030.80" z="459.535" move_motion="1"/>
+			<step x="93.90" y="1030.20" z="459.7438" move_motion="1"/>
+			<step x="89.12" y="1026.62" z="459.5775" move_motion="1"/>
+			<step x="86.73" y="1019.90" z="458.8563" move_motion="1"/>
+			<step x="86.73" y="1017.07" z="458.4506" move_motion="1"/>
+			<step x="88.82" y="1018.26" z="458.5488" move_motion="1"/>
+			<step x="90.76" y="1021.99" z="459.1244" move_motion="1"/>
+			<step x="95.54" y="1024.68" z="459.735" move_motion="1"/>
+			<step x="101.21" y="1026.32" z="459.9306" move_motion="1"/>
+			<step x="106.89" y="1026.47" z="459.9706" move_motion="1"/>
+			<step x="113.01" y="1026.62" z="460" move_motion="1"/>
+			<step x="118.68" y="1026.77" z="460" move_motion="1"/>
+			<step x="123.75" y="1026.92" z="460" move_motion="1"/>
+			<step x="127.19" y="1026.92" z="460" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.12">
+			<step x="128.74" y="1009.31" z="460" move_motion="1"/>
+			<step x="124.11" y="1007.96" z="460.4725" move_motion="1"/>
+			<step x="117.84" y="1007.81" z="461.0356" move_motion="1"/>
+			<step x="114.71" y="1010.35" z="460.5956" move_motion="1"/>
+			<step x="111.72" y="1014.98" z="460.0463" move_motion="1"/>
+			<step x="108.29" y="1020.50" z="459.9244" move_motion="1"/>
+			<step x="105.60" y="1023.64" z="459.875" move_motion="1"/>
+			<step x="105.75" y="1029.90" z="459.8594" move_motion="1"/>
+			<step x="109.18" y="1035.28" z="459.9488" move_motion="1"/>
+			<step x="113.81" y="1035.28" z="460" move_motion="1"/>
+			<step x="117.54" y="1035.73" z="460" move_motion="1"/>
+			<step x="122.02" y="1036.92" z="460" move_motion="1"/>
+			<step x="125.90" y="1037.82" z="460" move_motion="1"/>
+			<step x="132.02" y="1038.86" z="460" move_motion="1"/>
+			<step x="136.65" y="1039.31" z="460" move_motion="1"/>
+			<step x="138.14" y="1036.32" z="460" move_motion="1"/>
+			<step x="138.89" y="1030.80" z="460" move_motion="1"/>
+			<step x="138.89" y="1023.78" z="460" move_motion="1"/>
+			<step x="137.84" y="1017.22" z="460" move_motion="1"/>
+			<step x="135.75" y="1014.23" z="460" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.14">
+			<step x="55.08" y="785.03" z="466.1181" move_motion="1"/>
+			<step x="58.20" y="785.27" z="465.8163" move_motion="1"/>
+			<step x="62.16" y="786.95" z="465.5" move_motion="1"/>
+			<step x="66.00" y="789.83" z="465.25" move_motion="1"/>
+			<step x="69.96" y="792.35" z="464.8994" move_motion="1"/>
+			<step x="73.08" y="793.31" z="464.6394" move_motion="1"/>
+			<step x="71.04" y="794.87" z="464.9788" move_motion="1"/>
+			<step x="67.80" y="797.27" z="465.4544" move_motion="1"/>
+			<step x="65.64" y="800.87" z="465.6794" move_motion="1"/>
+			<step x="63.24" y="806.38" z="466" move_motion="1"/>
+			<step x="61.08" y="809.86" z="466" move_motion="1"/>
+			<step x="58.32" y="812.02" z="465.895" move_motion="1"/>
+			<step x="55.44" y="814.66" z="465.875" move_motion="1"/>
+			<step x="51.48" y="815.86" z="465.875" move_motion="1"/>
+			<step x="47.40" y="813.94" z="465.875" move_motion="1"/>
+			<step x="45.12" y="811.18" z="465.8238" move_motion="1"/>
+			<step x="44.52" y="806.98" z="465.6862" move_motion="1"/>
+			<step x="45.24" y="801.59" z="465.8231" move_motion="1"/>
+			<step x="47.04" y="797.87" z="465.935" move_motion="1"/>
+			<step x="49.32" y="794.75" z="465.9531" move_motion="1"/>
+			<step x="51.48" y="790.55" z="466" move_motion="1"/>
+			<step x="52.44" y="787.31" z="466.1406" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.15">
+			<step x="486.06" y="746.59" z="410.2831" move_motion="1"/>
+			<step x="489.79" y="749.19" z="410.1381" move_motion="1"/>
+			<step x="494.77" y="754.47" z="409.2975" move_motion="1"/>
+			<step x="497.98" y="760.07" z="408.8794" move_motion="1"/>
+			<step x="494.87" y="765.87" z="409" move_motion="1"/>
+			<step x="495.60" y="771.68" z="408.925" move_motion="1"/>
+			<step x="495.60" y="778.94" z="409.0413" move_motion="1"/>
+			<step x="491.14" y="782.56" z="409.6787" move_motion="1"/>
+			<step x="488.45" y="785.36" z="409.9319" move_motion="1"/>
+			<step x="488.45" y="792.00" z="410.2906" move_motion="1"/>
+			<step x="492.39" y="799.36" z="409.5762" move_motion="1"/>
+			<step x="494.83" y="804.97" z="409.1375" move_motion="1"/>
+			<step x="499.08" y="811.19" z="409.1419" move_motion="1"/>
+			<step x="504.16" y="813.26" z="409.4637" move_motion="1"/>
+			<step x="509.03" y="815.02" z="409.6281" move_motion="1"/>
+			<step x="509.66" y="819.79" z="409.8406" move_motion="1"/>
+			<step x="500.85" y="818.24" z="409.5831" move_motion="1"/>
+			<step x="494.73" y="813.26" z="409.1244" move_motion="1"/>
+			<step x="488.51" y="813.67" z="409.4681" move_motion="1"/>
+			<step x="485.81" y="812.22" z="409.6369" move_motion="1"/>
+			<step x="485.30" y="809.32" z="409.8363" move_motion="1"/>
+			<step x="487.58" y="805.28" z="409.8475" move_motion="1"/>
+			<step x="489.13" y="801.65" z="409.8806" move_motion="1"/>
+			<step x="489.13" y="796.36" z="410.1631" move_motion="1"/>
+			<step x="487.27" y="791.80" z="410.4994" move_motion="1"/>
+			<step x="485.99" y="786.96" z="410.3112" move_motion="1"/>
+			<step x="484.75" y="783.95" z="410.0781" move_motion="1"/>
+			<step x="483.30" y="780.64" z="410.0875" move_motion="1"/>
+			<step x="483.09" y="778.15" z="410.1137" move_motion="1"/>
+			<step x="482.98" y="775.45" z="410.0931" move_motion="1"/>
+			<step x="481.84" y="773.28" z="410.185" move_motion="1"/>
+			<step x="479.36" y="772.03" z="410.9856" move_motion="1"/>
+			<step x="477.70" y="771.62" z="411.2494" move_motion="1"/>
+			<step x="476.56" y="770.37" z="411.2494" move_motion="1"/>
+			<step x="475.94" y="767.89" z="411.1181" move_motion="1"/>
+			<step x="476.35" y="763.53" z="410.8456" move_motion="1"/>
+			<step x="477.28" y="760.42" z="410.67" move_motion="1"/>
+			<step x="479.15" y="754.83" z="410.6781" move_motion="1"/>
+			<step x="480.39" y="751.09" z="410.7256" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.16">
+			<step x="539.55" y="743.99" z="411.4738" move_motion="1"/>
+			<step x="537.00" y="750.50" z="409.9063" move_motion="1"/>
+			<step x="528.58" y="752.79" z="408.3256" move_motion="1"/>
+			<step x="520.54" y="752.41" z="408.3238" move_motion="1"/>
+			<step x="513.01" y="751.52" z="408.6219" move_motion="1"/>
+			<step x="508.42" y="746.03" z="409.7181" move_motion="1"/>
+			<step x="508.42" y="737.61" z="411.6756" move_motion="1"/>
+			<step x="510.33" y="733.53" z="411.925" move_motion="1"/>
+			<step x="514.93" y="732.51" z="412.2181" move_motion="1"/>
+			<step x="521.31" y="732.64" z="412.46" move_motion="1"/>
+			<step x="528.96" y="732.89" z="412.5694" move_motion="1"/>
+			<step x="535.85" y="732.64" z="412.9012" move_motion="1"/>
+			<step x="541.85" y="727.91" z="414.2425" move_motion="1"/>
+			<step x="548.48" y="721.54" z="415.4325" move_motion="1"/>
+			<step x="552.57" y="715.41" z="416.1963" move_motion="1"/>
+			<step x="556.90" y="708.14" z="417.9012" move_motion="1"/>
+			<step x="560.09" y="708.39" z="418.5988" move_motion="1"/>
+			<step x="557.92" y="715.54" z="416.9462" move_motion="1"/>
+			<step x="555.37" y="721.28" z="415.7206" move_motion="1"/>
+			<step x="551.03" y="728.17" z="414.75" move_motion="1"/>
+			<step x="546.70" y="733.78" z="413.77" move_motion="1"/>
+			<step x="544.40" y="737.23" z="412.9444" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.18">
+			<step x="483.12" y="672.61" z="418.625" move_motion="1"/>
+			<step x="479.09" y="669.69" z="418.625" move_motion="1"/>
+			<step x="476.17" y="662.87" z="418.5544" move_motion="1"/>
+			<step x="474.63" y="658.28" z="418.1425" move_motion="1"/>
+			<step x="471.71" y="656.74" z="418.0925" move_motion="1"/>
+			<step x="469.62" y="652.43" z="417.6787" move_motion="1"/>
+			<step x="473.24" y="646.31" z="417.5775" move_motion="1"/>
+			<step x="477.97" y="646.17" z="417.8731" move_motion="1"/>
+			<step x="483.68" y="648.53" z="418.2556" move_motion="1"/>
+			<step x="487.58" y="652.71" z="418.2781" move_motion="1"/>
+			<step x="491.89" y="655.63" z="418.6181" move_motion="1"/>
+			<step x="495.65" y="655.63" z="418.625" move_motion="1"/>
+			<step x="499.96" y="659.25" z="418.625" move_motion="1"/>
+			<step x="503.30" y="665.51" z="418.625" move_motion="1"/>
+			<step x="506.64" y="668.57" z="418.625" move_motion="1"/>
+			<step x="510.54" y="673.72" z="418.625" move_motion="1"/>
+			<step x="507.34" y="675.95" z="418.625" move_motion="1"/>
+			<step x="500.66" y="676.09" z="418.625" move_motion="1"/>
+			<step x="495.79" y="675.53" z="418.625" move_motion="1"/>
+			<step x="493.14" y="674.97" z="418.625" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.19">
+			<step x="520.78" y="684.14" z="418.1338" move_motion="1"/>
+			<step x="524.82" y="688.19" z="418.375" move_motion="1"/>
+			<step x="529.49" y="690.67" z="418.125" move_motion="1"/>
+			<step x="534.87" y="692.54" z="418.075" move_motion="1"/>
+			<step x="539.43" y="695.54" z="417.9612" move_motion="1"/>
+			<step x="544.72" y="699.27" z="417.3175" move_motion="1"/>
+			<step x="548.86" y="703.31" z="417.3513" move_motion="1"/>
+			<step x="552.28" y="707.15" z="416.9619" move_motion="1"/>
+			<step x="553.73" y="709.94" z="416.7106" move_motion="1"/>
+			<step x="551.76" y="707.77" z="416.7781" move_motion="1"/>
+			<step x="548.55" y="703.73" z="417.2269" move_motion="1"/>
+			<step x="544.61" y="700.10" z="417.0894" move_motion="1"/>
+			<step x="539.64" y="695.96" z="417.8825" move_motion="1"/>
+			<step x="534.46" y="693.05" z="417.9919" move_motion="1"/>
+			<step x="529.17" y="691.19" z="418.125" move_motion="1"/>
+			<step x="524.93" y="688.70" z="418.375" move_motion="1"/>
+			<step x="520.06" y="685.08" z="418.1925" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.2">
+			<step x="168.43" y="887.37" z="443.4413" move_motion="1"/>
+			<step x="166.34" y="893.07" z="443.2712" move_motion="1"/>
+			<step x="164.01" y="898.89" z="443.3062" move_motion="1"/>
+			<step x="161.80" y="903.31" z="443.4444" move_motion="1"/>
+			<step x="158.31" y="907.96" z="443.6394" move_motion="1"/>
+			<step x="155.52" y="913.55" z="444.0688" move_motion="1"/>
+			<step x="155.75" y="920.06" z="444.5038" move_motion="1"/>
+			<step x="157.15" y="926.23" z="444.8894" move_motion="1"/>
+			<step x="159.01" y="932.75" z="445.4219" move_motion="1"/>
+			<step x="160.41" y="936.70" z="445.5619" move_motion="1"/>
+			<step x="163.08" y="941.36" z="446.2275" move_motion="1"/>
+			<step x="166.57" y="947.41" z="446.2856" move_motion="1"/>
+			<step x="174.72" y="949.38" z="447.295" move_motion="1"/>
+			<step x="182.16" y="949.62" z="448.0675" move_motion="1"/>
+			<step x="187.98" y="946.94" z="447.5013" move_motion="1"/>
+			<step x="193.33" y="942.05" z="447.375" move_motion="1"/>
+			<step x="197.17" y="935.65" z="447.03" move_motion="1"/>
+			<step x="201.59" y="929.02" z="446.6888" move_motion="1"/>
+			<step x="206.71" y="924.02" z="446.8869" move_motion="1"/>
+			<step x="209.27" y="916.22" z="445.8231" move_motion="1"/>
+			<step x="208.69" y="908.66" z="445.0413" move_motion="1"/>
+			<step x="206.25" y="901.68" z="444.625" move_motion="1"/>
+			<step x="202.53" y="896.68" z="444.625" move_motion="1"/>
+			<step x="197.17" y="891.91" z="444.625" move_motion="1"/>
+			<step x="192.98" y="885.51" z="444.875" move_motion="1"/>
+			<step x="189.73" y="877.13" z="445.3044" move_motion="1"/>
+			<step x="185.19" y="868.29" z="445.6756" move_motion="1"/>
+			<step x="180.30" y="864.68" z="445.5425" move_motion="1"/>
+			<step x="173.20" y="861.65" z="444.45" move_motion="1"/>
+			<step x="167.39" y="860.26" z="444.1088" move_motion="1"/>
+			<step x="163.55" y="855.72" z="444" move_motion="1"/>
+			<step x="164.00" y="847.87" z="443.7581" move_motion="1"/>
+			<step x="165.05" y="839.49" z="444.1569" move_motion="1"/>
+			<step x="167.03" y="832.16" z="444.8687" move_motion="1"/>
+			<step x="169.24" y="825.88" z="445.3275" move_motion="1"/>
+			<step x="172.27" y="819.48" z="445.6419" move_motion="1"/>
+			<step x="175.41" y="813.54" z="445.5594" move_motion="1"/>
+			<step x="178.43" y="806.91" z="446.1075" move_motion="1"/>
+			<step x="183.44" y="800.51" z="446.59" move_motion="1"/>
+			<step x="181.34" y="792.07" z="447.45" move_motion="1"/>
+			<step x="177.39" y="792.48" z="447.0569" move_motion="1"/>
+			<step x="174.01" y="801.21" z="445.9744" move_motion="1"/>
+			<step x="169.59" y="808.08" z="445.4006" move_motion="1"/>
+			<step x="166.33" y="814.71" z="445.435" move_motion="1"/>
+			<step x="163.89" y="818.90" z="445.375" move_motion="1"/>
+			<step x="161.21" y="825.88" z="445.015" move_motion="1"/>
+			<step x="158.19" y="834.84" z="444.5725" move_motion="1"/>
+			<step x="157.06" y="844.05" z="443.9969" move_motion="1"/>
+			<step x="157.06" y="851.96" z="444.0587" move_motion="1"/>
+			<step x="158.11" y="860.22" z="443.6319" move_motion="1"/>
+			<step x="161.25" y="866.65" z="443.6625" move_motion="1"/>
+			<step x="164.86" y="873.16" z="443.6062" move_motion="1"/>
+			<step x="167.42" y="879.10" z="443.645" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.24" rows="1 1">
+			<step x="285.94" y="912.52" z="437.79" move_motion="1"/>
+			<step x="293.96" y="924.41" z="437.5306" move_motion="1"/>
+			<step x="303.10" y="935.04" z="438.44" move_motion="1"/>
+			<step x="312.08" y="949.08" z="439.4425" move_motion="1"/>
+			<step x="324.76" y="963.58" z="440.375" move_motion="1"/>
+			<step x="337.53" y="977.95" z="442.21" move_motion="1"/>
+			<step x="333.74" y="968.75" z="440.9219" move_motion="1"/>
+			<step x="320.22" y="955.96" z="439.9975" move_motion="1"/>
+			<step x="309.57" y="941.54" z="438.8463" move_motion="1"/>
+			<step x="300.56" y="929.42" z="437.8025" move_motion="1"/>
+			<step x="291.64" y="918.51" z="437.3044" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.26" rows="1 1">
+			<step x="249.50" y="773.56" z="436.5038" move_motion="1"/>
+			<step x="254.87" y="786.86" z="436.6956" move_motion="1"/>
+			<step x="261.60" y="799.15" z="436.25" move_motion="1"/>
+			<step x="267.47" y="814.75" z="435.6581" move_motion="1"/>
+			<step x="276.86" y="831.58" z="435.455" move_motion="1"/>
+			<step x="286.36" y="848.28" z="435.5" move_motion="1"/>
+			<step x="284.57" y="838.50" z="435.79" move_motion="1"/>
+			<step x="274.01" y="823.18" z="435.6768" move_motion="1"/>
+			<step x="266.59" y="806.86" z="435.9831" move_motion="1"/>
+			<step x="260.29" y="793.12" z="436.43" move_motion="1"/>
+			<step x="253.83" y="780.60" z="436.6356" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.27" rows="1 1">
+			<step x="295.75" y="630.48" z="447.3479" move_motion="1"/>
+			<step x="288.57" y="642.91" z="450.0149" move_motion="1"/>
+			<step x="283.03" y="655.78" z="451.4343" move_motion="1"/>
+			<step x="274.35" y="670.00" z="452.3564" move_motion="1"/>
+			<step x="266.87" y="687.76" z="451.9116" move_motion="1"/>
+			<step x="259.56" y="705.53" z="450.4397" move_motion="1"/>
+			<step x="266.16" y="698.10" z="451.3823" move_motion="1"/>
+			<step x="271.74" y="680.34" z="452.2532" move_motion="1"/>
+			<step x="280.03" y="664.45" z="451.9922" move_motion="1"/>
+			<step x="286.97" y="651.03" z="450.9329" move_motion="1"/>
+			<step x="292.86" y="638.23" z="449.0662" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.28" rows="1 1">
+			<step x="318.06" y="787.46" z="426.3438" move_motion="1"/>
+			<step x="329.52" y="796.10" z="422.2325" move_motion="1"/>
+			<step x="341.61" y="803.17" z="417.6006" move_motion="1"/>
+			<step x="354.68" y="813.52" z="414.1525" move_motion="1"/>
+			<step x="371.39" y="823.10" z="410.9438" move_motion="1"/>
+			<step x="388.14" y="832.53" z="409.8582" move_motion="1"/>
+			<step x="381.57" y="825.07" z="410.5138" move_motion="1"/>
+			<step x="364.62" y="817.37" z="412.5012" move_motion="1"/>
+			<step x="349.86" y="807.21" z="415.2094" move_motion="1"/>
+			<step x="337.39" y="798.68" z="419.8194" move_motion="1"/>
+			<step x="325.40" y="791.27" z="424.2906" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.29" rows="1 1">
+			<step x="330.69" y="662.36" z="394.3831" move_motion="1"/>
+			<step x="342.81" y="670.12" z="395.9913" move_motion="1"/>
+			<step x="351.13" y="674.40" z="397.5956" move_motion="1"/>
+			<step x="372.39" y="679.14" z="401.5262" move_motion="1"/>
+			<step x="392.55" y="689.17" z="405.2838" move_motion="1"/>
+			<step x="408.07" y="693.38" z="408.1856" move_motion="1"/>
+			<step x="397.20" y="689.96" z="406.15" move_motion="1"/>
+			<step x="381.43" y="682.89" z="403.1988" move_motion="1"/>
+			<step x="359.72" y="675.49" z="398.9969" move_motion="1"/>
+			<step x="347.38" y="671.78" z="396.8838" move_motion="1"/>
+			<step x="337.44" y="665.46" z="395.305" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.30" rows="1 1">
+			<step x="277.87" y="523.37" z="393.9781" move_motion="1"/>
+			<step x="276.75" y="538.33" z="391.7769" move_motion="1"/>
+			<step x="276.42" y="552.38" z="389.3763" move_motion="1"/>
+			<step x="274.98" y="571.23" z="386.4713" move_motion="1"/>
+			<step x="269.13" y="587.25" z="385.2494" move_motion="1"/>
+			<step x="263.74" y="601.14" z="384.25" move_motion="1"/>
+			<step x="268.00" y="594.05" z="384.4969" move_motion="1"/>
+			<step x="274.87" y="579.45" z="385.6594" move_motion="1"/>
+			<step x="276.92" y="561.74" z="387.6575" move_motion="1"/>
+			<step x="278.32" y="545.86" z="390.1225" move_motion="1"/>
+			<step x="277.81" y="531.64" z="392.9662" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.31" rows="1 1">
+			<step x="297.45" y="299.48" z="423.2881" move_motion="1"/>
+			<step x="296.45" y="313.79" z="425.5144" move_motion="1"/>
+			<step x="297.11" y="327.79" z="426.4175" move_motion="1"/>
+			<step x="295.54" y="344.38" z="426.2787" move_motion="1"/>
+			<step x="296.61" y="363.62" z="423.8319" move_motion="1"/>
+			<step x="297.83" y="382.80" z="419.1606" move_motion="1"/>
+			<step x="300.50" y="373.22" z="420.73" move_motion="1"/>
+			<step x="297.73" y="354.82" z="425.1638" move_motion="1"/>
+			<step x="298.21" y="336.90" z="426.4569" move_motion="1"/>
+			<step x="298.58" y="321.79" z="425.9506" move_motion="1"/>
+			<step x="298.26" y="307.71" z="424.415" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.32" rows="1 1">
+			<step x="447.20" y="336.00" z="415.7" move_motion="1"/>
+			<step x="446.19" y="350.31" z="416.625" move_motion="1"/>
+			<step x="446.85" y="364.31" z="417.25" move_motion="1"/>
+			<step x="445.29" y="380.90" z="416.2744" move_motion="1"/>
+			<step x="446.35" y="400.14" z="415.2631" move_motion="1"/>
+			<step x="447.57" y="419.32" z="415.0156" move_motion="1"/>
+			<step x="450.25" y="409.74" z="415.5313" move_motion="1"/>
+			<step x="447.47" y="391.34" z="415.725" move_motion="1"/>
+			<step x="447.96" y="373.42" z="417.1588" move_motion="1"/>
+			<step x="448.32" y="358.31" z="417.0394" move_motion="1"/>
+			<step x="448.00" y="344.23" z="416.2644" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.33" rows="1 1">
+			<step x="318.51" y="292.84" z="419.4362" move_motion="1"/>
+			<step x="332.15" y="297.28" z="417.9813" move_motion="1"/>
+			<step x="345.89" y="300.02" z="416.5219" move_motion="1"/>
+			<step x="361.61" y="305.56" z="418.6121" move_motion="1"/>
+			<step x="380.54" y="309.18" z="417.1951" move_motion="1"/>
+			<step x="399.44" y="312.64" z="415.2" move_motion="1"/>
+			<step x="390.47" y="309.66" z="415.1824" move_motion="1"/>
+			<step x="372.27" y="305.96" z="419.083" move_motion="1"/>
+			<step x="355.00" y="301.16" z="417.9104" move_motion="1"/>
+			<step x="340.43" y="297.15" z="417.17" move_motion="1"/>
+			<step x="326.69" y="294.05" z="418.4138" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.34" rows="1 1">
+			<step x="443.45" y="452.84" z="415.4094" move_motion="1"/>
+			<step x="442.44" y="467.15" z="415.0531" move_motion="1"/>
+			<step x="443.10" y="481.15" z="415.7125" move_motion="1"/>
+			<step x="441.54" y="497.74" z="418.935" move_motion="1"/>
+			<step x="435.98" y="515.26" z="424.3488" move_motion="1"/>
+			<step x="428.35" y="534.00" z="430.7281" move_motion="1"/>
+			<step x="434.24" y="523.63" z="427.6944" move_motion="1"/>
+			<step x="440.36" y="508.84" z="421.9375" move_motion="1"/>
+			<step x="444.21" y="490.26" z="417.2988" move_motion="1"/>
+			<step x="444.57" y="475.16" z="415.2856" move_motion="1"/>
+			<step x="444.25" y="461.07" z="415.2656" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.35">
+			<step x="423.04" y="824.54" z="410.5837"/>
+			<step x="419.74" y="811.42" z="411.6088" move_motion="1"/>
+			<step x="410.95" y="801.40" z="410.8312" move_motion="1"/>
+			<step x="406.42" y="797.63" z="410.5262" move_motion="1"/>
+			<step x="399.39" y="779.20" z="410.4131" move_motion="1"/>
+			<step x="398.20" y="758.38" z="411.375" move_motion="1"/>
+			<step x="400.05" y="769.56" z="410.8019" move_motion="1"/>
+			<step x="403.01" y="788.43" z="410.4019" move_motion="1"/>
+			<step x="409.58" y="799.79" z="410.7238" move_motion="1"/>
+			<step x="417.05" y="805.99" z="411.4412" move_motion="1"/>
+			<step x="422.53" y="819.54" z="411.2787" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.36">
+			<step x="390.57" y="694.04" z="405.4513"/>
+			<step x="390.70" y="713.78" z="408.06" move_motion="1"/>
+			<step x="398.28" y="734.51" z="410.4069" move_motion="1"/>
+			<step x="397.95" y="754.29" z="411.2681" move_motion="1"/>
+			<step x="397.61" y="744.44" z="411.0519" move_motion="1"/>
+			<step x="394.98" y="724.35" z="409.5831" move_motion="1"/>
+			<step x="390.01" y="704.89" z="406.8632" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.37" rows="1 1">
+			<step x="203.80" y="269.52" z="438.0425" move_motion="1"/>
+			<step x="218.26" y="276.67" z="436.4419" move_motion="1"/>
+			<step x="231.40" y="282.32" z="435.7675" move_motion="1"/>
+			<step x="242.63" y="287.30" z="434.1338" move_motion="1"/>
+			<step x="253.13" y="291.01" z="432.1088" move_motion="1"/>
+			<step x="237.91" y="284.65" z="435.055" move_motion="1"/>
+			<step x="224.88" y="279.76" z="436.21" move_motion="1"/>
+			<step x="210.88" y="273.43" z="436.9256" move_motion="1"/>
+			<step x="196.58" y="266.58" z="439.105" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.38">
+			<step x="170.31" y="697.32" z="382.25"/>
+			<step x="176.81" y="687.71" z="383.2119"/>
+			<step x="184.47" y="679.28" z="384.545"/>
+			<step x="196.38" y="668.87" z="383.8513"/>
+			<step x="207.33" y="659.99" z="383.75"/>
+			<step x="220.97" y="650.70" z="383.75"/>
+			<step x="212.72" y="656.71" z="383.75"/>
+			<step x="201.97" y="664.80" z="383.75"/>
+			<step x="189.68" y="675.39" z="384.395"/>
+			<step x="180.73" y="683.89" z="384.0594"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.4">
+			<step x="172.73" y="888.50" z="443.5938" move_motion="1"/>
+			<step x="170.52" y="895.02" z="443.5" move_motion="1"/>
+			<step x="168.31" y="901.42" z="443.5887" move_motion="1"/>
+			<step x="165.75" y="906.65" z="443.775" move_motion="1"/>
+			<step x="162.56" y="910.75" z="443.9219" move_motion="1"/>
+			<step x="161.05" y="914.88" z="444.18" move_motion="1"/>
+			<step x="161.73" y="920.15" z="444.5019" move_motion="1"/>
+			<step x="162.83" y="925.80" z="444.875" move_motion="1"/>
+			<step x="164.41" y="931.20" z="445.2256" move_motion="1"/>
+			<step x="165.98" y="935.11" z="445.6919" move_motion="1"/>
+			<step x="168.42" y="940.25" z="446.4694" move_motion="1"/>
+			<step x="176.50" y="943.04" z="447.435" move_motion="1"/>
+			<step x="182.52" y="943.52" z="447.655" move_motion="1"/>
+			<step x="185.67" y="941.94" z="447.6569" move_motion="1"/>
+			<step x="188.97" y="938.94" z="447.7006" move_motion="1"/>
+			<step x="191.96" y="936.35" z="447.38" move_motion="1"/>
+			<step x="193.18" y="934.22" z="447.1537" move_motion="1"/>
+			<step x="197.50" y="927.30" z="446.8125" move_motion="1"/>
+			<step x="201.28" y="922.35" z="446.5" move_motion="1"/>
+			<step x="203.67" y="916.00" z="446.1456" move_motion="1"/>
+			<step x="202.96" y="910.16" z="445.41" move_motion="1"/>
+			<step x="200.84" y="903.77" z="444.7356" move_motion="1"/>
+			<step x="197.79" y="900.11" z="444.6381" move_motion="1"/>
+			<step x="193.68" y="896.51" z="444.77" move_motion="1"/>
+			<step x="188.29" y="888.17" z="444.75" move_motion="1"/>
+			<step x="185.02" y="878.82" z="445.2112" move_motion="1"/>
+			<step x="181.97" y="873.94" z="445.3769" move_motion="1"/>
+			<step x="178.26" y="871.55" z="444.67" move_motion="1"/>
+			<step x="171.00" y="868.40" z="444.1875" move_motion="1"/>
+			<step x="163.48" y="866.92" z="443.785" move_motion="1"/>
+			<step x="158.45" y="858.69" z="443.735" move_motion="1"/>
+			<step x="157.65" y="846.87" z="443.8969" move_motion="1"/>
+			<step x="158.42" y="838.39" z="444.5" move_motion="1"/>
+			<step x="160.65" y="830.51" z="444.7906" move_motion="1"/>
+			<step x="163.49" y="823.39" z="445.2881" move_motion="1"/>
+			<step x="166.74" y="816.93" z="445.375" move_motion="1"/>
+			<step x="169.54" y="810.02" z="445.4025" move_motion="1"/>
+			<step x="174.26" y="802.86" z="445.8375" move_motion="1"/>
+			<step x="177.82" y="794.57" z="446.9287" move_motion="1"/>
+			<step x="185.69" y="795.69" z="447.1444" move_motion="1"/>
+			<step x="183.11" y="800.74" z="446.5694" move_motion="1"/>
+			<step x="178.53" y="806.84" z="446.1325" move_motion="1"/>
+			<step x="175.23" y="813.97" z="445.575" move_motion="1"/>
+			<step x="171.68" y="819.36" z="445.585" move_motion="1"/>
+			<step x="168.92" y="823.71" z="445.4113" move_motion="1"/>
+			<step x="166.99" y="829.04" z="445.1219" move_motion="1"/>
+			<step x="164.08" y="836.90" z="444.4388" move_motion="1"/>
+			<step x="163.57" y="845.85" z="443.8844" move_motion="1"/>
+			<step x="162.80" y="852.40" z="443.95" move_motion="1"/>
+			<step x="164.22" y="859.01" z="444" move_motion="1"/>
+			<step x="166.99" y="865.11" z="444.0556" move_motion="1"/>
+			<step x="170.24" y="870.59" z="444.0881" move_motion="1"/>
+			<step x="171.55" y="878.49" z="443.8469" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.5">
+			<step x="99.54" y="976.52" z="454.3475" move_motion="1"/>
+			<step x="107.14" y="974.59" z="453.1838" move_motion="1"/>
+			<step x="113.26" y="971.95" z="450.9719" move_motion="1"/>
+			<step x="120.07" y="970.01" z="448.6131" move_motion="1"/>
+			<step x="129.41" y="967.84" z="447.1988" move_motion="1"/>
+			<step x="136.08" y="967.29" z="446.75" move_motion="1"/>
+			<step x="143.86" y="967.15" z="446.75" move_motion="1"/>
+			<step x="152.63" y="968.12" z="446.4606" move_motion="1"/>
+			<step x="156.91" y="967.50" z="446.375" move_motion="1"/>
+			<step x="156.77" y="966.39" z="446.3225" move_motion="1"/>
+			<step x="152.60" y="967.23" z="446.4625" move_motion="1"/>
+			<step x="144.07" y="967.00" z="446.75" move_motion="1"/>
+			<step x="135.87" y="967.00" z="446.7581" move_motion="1"/>
+			<step x="129.20" y="967.55" z="447.225" move_motion="1"/>
+			<step x="120.03" y="969.50" z="448.5862" move_motion="1"/>
+			<step x="113.62" y="971.60" z="450.7937" move_motion="1"/>
+			<step x="106.67" y="973.96" z="453.1144" move_motion="1"/>
+			<step x="99.45" y="975.63" z="454.2725" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.6">
+			<step x="156.99" y="776.20" z="450.9256" move_motion="1"/>
+			<step x="150.97" y="779.90" z="451.0706" move_motion="1"/>
+			<step x="146.31" y="785.65" z="451.2331" move_motion="1"/>
+			<step x="141.24" y="790.31" z="451.625" move_motion="1"/>
+			<step x="133.43" y="794.83" z="451.7125" move_motion="1"/>
+			<step x="128.09" y="797.29" z="452.1194" move_motion="1"/>
+			<step x="121.38" y="796.47" z="452.7025" move_motion="1"/>
+			<step x="118.91" y="791.95" z="453.0763" move_motion="1"/>
+			<step x="118.37" y="784.97" z="452.7106" move_motion="1"/>
+			<step x="118.64" y="779.90" z="452.59" move_motion="1"/>
+			<step x="120.28" y="775.24" z="452.28" move_motion="1"/>
+			<step x="126.17" y="773.32" z="451.8644" move_motion="1"/>
+			<step x="131.93" y="774.42" z="451.6294" move_motion="1"/>
+			<step x="137.13" y="771.41" z="451.625" move_motion="1"/>
+			<step x="140.97" y="766.75" z="451.625" move_motion="1"/>
+			<step x="145.76" y="766.20" z="451.625" move_motion="1"/>
+			<step x="150.97" y="768.12" z="451.625" move_motion="1"/>
+			<step x="154.80" y="769.90" z="451.625" move_motion="1"/>
+			<step x="157.27" y="772.91" z="451.2387" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.8">
+			<step x="73.70" y="908.43" z="444.8294" move_motion="1"/>
+			<step x="77.15" y="902.72" z="444.9813" move_motion="1"/>
+			<step x="83.40" y="895.60" z="444.5375" move_motion="1"/>
+			<step x="92.35" y="889.78" z="444.3312" move_motion="1"/>
+			<step x="97.31" y="886.76" z="443.9225" move_motion="1"/>
+			<step x="99.95" y="880.99" z="443.6869" move_motion="1"/>
+			<step x="102.16" y="870.71" z="443.375" move_motion="1"/>
+			<step x="106.98" y="864.59" z="443.25" move_motion="1"/>
+			<step x="114.92" y="860.29" z="443.3569" move_motion="1"/>
+			<step x="121.04" y="857.16" z="443.5525" move_motion="1"/>
+			<step x="130.81" y="857.03" z="443.135" move_motion="1"/>
+			<step x="138.75" y="860.94" z="442.625" move_motion="1"/>
+			<step x="145.13" y="868.62" z="442.3044" move_motion="1"/>
+			<step x="149.04" y="875.78" z="441.935" move_motion="1"/>
+			<step x="149.56" y="885.55" z="441.5281" move_motion="1"/>
+			<step x="146.95" y="893.89" z="441.6906" move_motion="1"/>
+			<step x="142.14" y="899.48" z="441.9912" move_motion="1"/>
+			<step x="137.45" y="904.43" z="442.6862" move_motion="1"/>
+			<step x="128.72" y="906.78" z="443.4063" move_motion="1"/>
+			<step x="119.22" y="907.43" z="443.4463" move_motion="1"/>
+			<step x="110.36" y="907.95" z="443.4806" move_motion="1"/>
+			<step x="101.90" y="909.64" z="444.205" move_motion="1"/>
+			<step x="93.69" y="909.77" z="444.1638" move_motion="1"/>
+			<step x="87.77" y="907.56" z="444.5144" move_motion="1"/>
+			<step x="82.56" y="906.26" z="444.84" move_motion="1"/>
+			<step x="78.91" y="908.60" z="444.8375" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P1_4.9">
+			<step x="54.96" y="976.73" z="455.57" move_motion="1"/>
+			<step x="60.47" y="974.90" z="454.75" move_motion="1"/>
+			<step x="70.26" y="977.19" z="455.25" move_motion="1"/>
+			<step x="76.53" y="977.80" z="455.25" move_motion="1"/>
+			<step x="80.51" y="982.39" z="455.25" move_motion="1"/>
+			<step x="83.88" y="992.49" z="455.3981" move_motion="1"/>
+			<step x="81.89" y="999.07" z="455.8169" move_motion="1"/>
+			<step x="76.99" y="998.92" z="455.6769" move_motion="1"/>
+			<step x="75.62" y="992.03" z="455.25" move_motion="1"/>
+			<step x="71.94" y="986.07" z="455.25" move_motion="1"/>
+			<step x="66.43" y="983.77" z="455.2356" move_motion="1"/>
+			<step x="59.55" y="980.71" z="455.0725" move_motion="1"/>
+			<step x="57.41" y="979.49" z="455.26" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.1">
+			<step x="1778.97" y="1789.17" z="198.5137" move_motion="1"/>
+			<step x="1784.19" y="1794.70" z="200.2481" move_motion="1"/>
+			<step x="1779.76" y="1808.93" z="200.7931" move_motion="1"/>
+			<step x="1770.59" y="1820.32" z="198.2181" move_motion="1"/>
+			<step x="1757.15" y="1810.52" z="193.5994" move_motion="1"/>
+			<step x="1747.34" y="1799.29" z="192.5106" move_motion="1"/>
+			<step x="1747.03" y="1788.37" z="192.5806" move_motion="1"/>
+			<step x="1758.89" y="1786.00" z="194.9169" move_motion="1"/>
+			<step x="1768.06" y="1780.94" z="195.8825" move_motion="1"/>
+			<step x="1772.80" y="1783.79" z="196.7119" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.10">
+			<step x="1458.40" y="2252.46" z="184" move_motion="1"/>
+			<step x="1470.37" y="2259.80" z="184" move_motion="1"/>
+			<step x="1478.48" y="2269.26" z="183.7962" move_motion="1"/>
+			<step x="1487.17" y="2277.56" z="183.8506" move_motion="1"/>
+			<step x="1501.46" y="2281.81" z="183.9206" move_motion="1"/>
+			<step x="1508.63" y="2285.81" z="183.6762" move_motion="1"/>
+			<step x="1505.93" y="2300.67" z="183.0875" move_motion="1"/>
+			<step x="1491.64" y="2302.41" z="182.9775" move_motion="1"/>
+			<step x="1483.15" y="2299.71" z="182.6438" move_motion="1"/>
+			<step x="1484.11" y="2286.00" z="183.2569" move_motion="1"/>
+			<step x="1485.08" y="2279.05" z="183.6844" move_motion="1"/>
+			<step x="1479.09" y="2270.75" z="183.75" move_motion="1"/>
+			<step x="1471.57" y="2263.99" z="184" move_motion="1"/>
+			<step x="1466.35" y="2259.55" z="184" move_motion="1"/>
+			<step x="1460.17" y="2255.11" z="184" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.11">
+			<step x="1295.56" y="2247.90" z="180.8625" move_motion="1"/>
+			<step x="1293.49" y="2273.66" z="185.1037" move_motion="1"/>
+			<step x="1298.33" y="2246.69" z="180.6294" move_motion="1"/>
+			<step x="1302.65" y="2242.03" z="180.0038" move_motion="1"/>
+			<step x="1332.04" y="2268.82" z="175.2162" move_motion="1"/>
+			<step x="1312.68" y="2243.06" z="180.0237" move_motion="1"/>
+			<step x="1345.00" y="2229.93" z="182.5088" move_motion="1"/>
+			<step x="1311.47" y="2238.05" z="179.7531" move_motion="1"/>
+			<step x="1300.92" y="2239.43" z="179.8037" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.12">
+			<step x="1517.90" y="2343.03" z="182.6869" move_motion="1"/>
+			<step x="1511.81" y="2307.66" z="182.875" move_motion="1"/>
+			<step x="1520.00" y="2329.74" z="182" move_motion="1"/>
+			<step x="1521.31" y="2347.69" z="183.6487" move_motion="1"/>
+			<step x="1517.74" y="2368.14" z="187.5175" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.13">
+			<step x="1421.91" y="2318.11" z="174.6263" move_motion="1"/>
+			<step x="1413.44" y="2317.32" z="173.965" move_motion="1"/>
+			<step x="1392.19" y="2321.06" z="174" move_motion="1"/>
+			<step x="1378.80" y="2313.18" z="173.875" move_motion="1"/>
+			<step x="1379.19" y="2310.03" z="173.875" move_motion="1"/>
+			<step x="1392.19" y="2316.73" z="173.9325" move_motion="1"/>
+			<step x="1412.26" y="2315.55" z="173.8913" move_motion="1"/>
+			<step x="1424.66" y="2316.92" z="174.6563" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.14">
+			<step x="1425.91" y="2345.03" z="176.3144" move_motion="1"/>
+			<step x="1407.80" y="2354.77" z="178.0606" move_motion="1"/>
+			<step x="1388.72" y="2357.11" z="179.5244" move_motion="1"/>
+			<step x="1367.10" y="2352.63" z="183.6056" move_motion="1"/>
+			<step x="1367.49" y="2350.48" z="183.2487" move_motion="1"/>
+			<step x="1391.06" y="2354.77" z="179.2319" move_motion="1"/>
+			<step x="1408.58" y="2353.41" z="177.9269" move_motion="1"/>
+			<step x="1423.97" y="2341.53" z="176.2519" move_motion="1"/>
+			<step x="1446.17" y="2322.25" z="176.6356" move_motion="1"/>
+			<step x="1448.70" y="2324.39" z="176.8181" move_motion="1"/>
+			<step x="1432.53" y="2338.61" z="176.0713" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.15">
+			<step x="1447.40" y="2348.15" z="178.2219" move_motion="1"/>
+			<step x="1445.31" y="2366.78" z="178.7281" move_motion="1"/>
+			<step x="1453.70" y="2403.80" z="184.2688" move_motion="1"/>
+			<step x="1456.53" y="2402.82" z="184.4413" move_motion="1"/>
+			<step x="1449.26" y="2368.52" z="179.4263" move_motion="1"/>
+			<step x="1450.41" y="2348.75" z="178.375" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.16">
+			<step x="1402.20" y="2240.59" z="184.375" move_motion="1"/>
+			<step x="1387.12" y="2252.13" z="184.43" move_motion="1"/>
+			<step x="1376.76" y="2276.68" z="186.7425" move_motion="1"/>
+			<step x="1384.01" y="2251.09" z="184.8619" move_motion="1"/>
+			<step x="1400.13" y="2239.41" z="184.375" move_motion="1"/>
+			<step x="1399.39" y="2225.36" z="185.1669" move_motion="1"/>
+			<step x="1401.61" y="2225.21" z="185.425" move_motion="1"/>
+			<step x="1402.65" y="2238.52" z="184.375" move_motion="1"/>
+			<step x="1420.99" y="2238.82" z="184.4487" move_motion="1"/>
+			<step x="1442.14" y="2247.25" z="184.375" move_motion="1"/>
+			<step x="1441.85" y="2248.88" z="184.375" move_motion="1"/>
+			<step x="1420.25" y="2241.78" z="184.3731" move_motion="1"/>
+			<step x="1405.31" y="2241.18" z="184.375" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.17">
+			<step x="1318.89" y="2328.36" z="185.2637" move_motion="1"/>
+			<step x="1329.43" y="2341.08" z="183.9781" move_motion="1"/>
+			<step x="1341.06" y="2342.78" z="183.7988" move_motion="1"/>
+			<step x="1361.21" y="2351.15" z="183.7687" move_motion="1"/>
+			<step x="1362.14" y="2348.67" z="183.5331" move_motion="1"/>
+			<step x="1342.30" y="2339.84" z="183.615" move_motion="1"/>
+			<step x="1330.21" y="2338.60" z="183.8619" move_motion="1"/>
+			<step x="1321.21" y="2327.59" z="184.9738" move_motion="1"/>
+			<step x="1311.60" y="2311.47" z="186.25" move_motion="1"/>
+			<step x="1302.61" y="2301.24" z="186.125" move_motion="1"/>
+			<step x="1298.43" y="2287.90" z="186.1187" move_motion="1"/>
+			<step x="1295.01" y="2287.90" z="186.2437" move_motion="1"/>
+			<step x="1299.67" y="2301.70" z="186.1456" move_motion="1"/>
+			<step x="1308.97" y="2312.55" z="186.25" move_motion="1"/>
+			<step x="1314.55" y="2321.54" z="185.8694" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.18">
+			<step x="1382.69" y="2386.71" z="182.7513" move_motion="1"/>
+			<step x="1384.39" y="2380.32" z="182.3706" move_motion="1"/>
+			<step x="1385.20" y="2373.97" z="181.7962" move_motion="1"/>
+			<step x="1385.82" y="2367.11" z="180.6613" move_motion="1"/>
+			<step x="1386.08" y="2360.29" z="179.8881" move_motion="1"/>
+			<step x="1386.53" y="2353.84" z="179.5919" move_motion="1"/>
+			<step x="1386.41" y="2350.45" z="179.7675" move_motion="1"/>
+			<step x="1389.95" y="2350.20" z="179.3688" move_motion="1"/>
+			<step x="1391.27" y="2358.06" z="179.4244" move_motion="1"/>
+			<step x="1391.98" y="2367.54" z="180.3188" move_motion="1"/>
+			<step x="1390.37" y="2376.06" z="181.6094" move_motion="1"/>
+			<step x="1389.77" y="2381.54" z="182.4281" move_motion="1"/>
+			<step x="1387.32" y="2386.76" z="182.6725" move_motion="1"/>
+			<step x="1385.23" y="2393.96" z="183.7137" move_motion="1"/>
+			<step x="1381.54" y="2397.30" z="184.955" move_motion="1"/>
+			<step x="1379.23" y="2403.61" z="186.1244" move_motion="1"/>
+			<step x="1377.34" y="2403.91" z="186.2856" move_motion="1"/>
+			<step x="1378.75" y="2398.11" z="185.4738" move_motion="1"/>
+			<step x="1380.64" y="2392.70" z="184.0112" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.19">
+			<step x="1721.37" y="1670.94" z="199.5364" move_motion="1"/>
+			<step x="1728.02" y="1682.44" z="198.8528" move_motion="1"/>
+			<step x="1733.46" y="1692.75" z="198.2524" move_motion="1"/>
+			<step x="1736.65" y="1699.60" z="198.75" move_motion="1"/>
+			<step x="1735.58" y="1712.24" z="198.4012" move_motion="1"/>
+			<step x="1742.31" y="1726.19" z="198.2425" move_motion="1"/>
+			<step x="1750.58" y="1733.40" z="198.0875" move_motion="1"/>
+			<step x="1764.52" y="1733.05" z="198" move_motion="1"/>
+			<step x="1751.29" y="1735.17" z="198.1175" move_motion="1"/>
+			<step x="1743.02" y="1727.85" z="198.3019" move_motion="1"/>
+			<step x="1735.46" y="1712.72" z="198.3975" move_motion="1"/>
+			<step x="1735.72" y="1698.57" z="198.6606" move_motion="1"/>
+			<step x="1728.63" y="1684.39" z="198.7498" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.2">
+			<step x="1749.32" y="1817.53" z="192.7737" move_motion="1"/>
+			<step x="1742.56" y="1809.25" z="190.9881" move_motion="1"/>
+			<step x="1735.93" y="1799.30" z="189.6975" move_motion="1"/>
+			<step x="1729.55" y="1793.27" z="189" move_motion="1"/>
+			<step x="1719.22" y="1802.07" z="189.5531" move_motion="1"/>
+			<step x="1710.55" y="1809.59" z="190" move_motion="1"/>
+			<step x="1710.81" y="1807.42" z="190" move_motion="1"/>
+			<step x="1718.33" y="1800.92" z="189.5369" move_motion="1"/>
+			<step x="1726.87" y="1793.40" z="189" move_motion="1"/>
+			<step x="1724.32" y="1788.68" z="188.875" move_motion="1"/>
+			<step x="1716.80" y="1779.75" z="188.3594" move_motion="1"/>
+			<step x="1711.83" y="1774.78" z="188.32" move_motion="1"/>
+			<step x="1715.40" y="1776.57" z="188.2856" move_motion="1"/>
+			<step x="1725.47" y="1786.77" z="188.875" move_motion="1"/>
+			<step x="1730.19" y="1791.61" z="189" move_motion="1"/>
+			<step x="1735.04" y="1786.13" z="189.57" move_motion="1"/>
+			<step x="1746.64" y="1777.33" z="191.7038" move_motion="1"/>
+			<step x="1756.71" y="1772.74" z="194.5731" move_motion="1"/>
+			<step x="1752.12" y="1776.31" z="192.8662" move_motion="1"/>
+			<step x="1744.98" y="1781.28" z="191.0587" move_motion="1"/>
+			<step x="1738.35" y="1787.28" z="190.1906" move_motion="1"/>
+			<step x="1733.38" y="1791.74" z="189.1025" move_motion="1"/>
+			<step x="1736.95" y="1796.46" z="189.8031" move_motion="1"/>
+			<step x="1741.54" y="1803.72" z="190.6925" move_motion="1"/>
+			<step x="1744.98" y="1808.57" z="191.0712" move_motion="1"/>
+			<step x="1749.32" y="1813.80" z="192.4025" move_motion="1"/>
+			<step x="1753.01" y="1818.39" z="193.0875" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.20" rows="1 1">
+			<step x="1820.41" y="1867.43" z="193.0712" move_motion="1"/>
+			<step x="1831.34" y="1873.15" z="193.1062" move_motion="1"/>
+			<step x="1841.60" y="1877.35" z="192.25" move_motion="1"/>
+			<step x="1851.85" y="1881.37" z="191.6644" move_motion="1"/>
+			<step x="1864.31" y="1886.32" z="191.105" move_motion="1"/>
+			<step x="1874.97" y="1892.25" z="191.0294" move_motion="1"/>
+			<step x="1884.34" y="1899.57" z="190.8194" move_motion="1"/>
+			<step x="1888.92" y="1908.04" z="190.865" move_motion="1"/>
+			<step x="1892.13" y="1918.01" z="192.1513" move_motion="1"/>
+			<step x="1886.52" y="1904.37" z="190.6669" move_motion="1"/>
+			<step x="1870.30" y="1889.83" z="191.0106" move_motion="1"/>
+			<step x="1847.03" y="1880.07" z="191.9269" move_motion="1"/>
+			<step x="1835.89" y="1876.02" z="192.6294" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.21" rows="1 1">
+			<step x="1884.81" y="1926.33" z="191.5775" move_motion="1"/>
+			<step x="1872.39" y="1938.43" z="187.1419" move_motion="1"/>
+			<step x="1859.44" y="1950.44" z="182.7425" move_motion="1"/>
+			<step x="1848.63" y="1959.05" z="181.0788" move_motion="1"/>
+			<step x="1836.71" y="1967.08" z="180.5806" move_motion="1"/>
+			<step x="1854.44" y="1954.45" z="181.805" move_motion="1"/>
+			<step x="1866.80" y="1943.15" z="185.0594" move_motion="1"/>
+			<step x="1878.67" y="1931.77" z="189.3631" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.22" rows="1 1">
+			<step x="1819.93" y="1975.49" z="178.5988" move_motion="1"/>
+			<step x="1803.92" y="1979.53" z="173.0144" move_motion="1"/>
+			<step x="1786.65" y="1981.88" z="170.4637" move_motion="1"/>
+			<step x="1767.12" y="1985.68" z="167.055" move_motion="1"/>
+			<step x="1749.94" y="1989.29" z="166.0806" move_motion="1"/>
+			<step x="1734.10" y="1993.21" z="166.7006" move_motion="1"/>
+			<step x="1758.88" y="1988.06" z="166.18" move_motion="1"/>
+			<step x="1777.98" y="1984.12" z="168.9887" move_motion="1"/>
+			<step x="1795.94" y="1981.01" z="171.6794" move_motion="1"/>
+			<step x="1812.54" y="1977.91" z="175.7081" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.23" rows="1 1">
+			<step x="1652.57" y="2022.05" z="166.8425" move_motion="1"/>
+			<step x="1642.20" y="2044.95" z="168.5" move_motion="1"/>
+			<step x="1633.37" y="2064.85" z="169.3425" move_motion="1"/>
+			<step x="1624.63" y="2086.55" z="169.3919" move_motion="1"/>
+			<step x="1617.91" y="2111.20" z="167.925" move_motion="1"/>
+			<step x="1628.30" y="2076.21" z="169.7312" move_motion="1"/>
+			<step x="1636.51" y="2055.00" z="168.7181" move_motion="1"/>
+			<step x="1644.22" y="2035.21" z="168.1869" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.24" rows="1 1">
+			<step x="1555.35" y="2229.26" z="180.6138" move_motion="1"/>
+			<step x="1567.72" y="2214.67" z="175.8694" move_motion="1"/>
+			<step x="1577.41" y="2200.83" z="171.5525" move_motion="1"/>
+			<step x="1589.21" y="2187.08" z="168.9919" move_motion="1"/>
+			<step x="1597.34" y="2167.55" z="167.0413" move_motion="1"/>
+			<step x="1604.67" y="2148.53" z="166.625" move_motion="1"/>
+			<step x="1611.23" y="2127.60" z="166.775" move_motion="1"/>
+			<step x="1600.86" y="2157.36" z="166.71" move_motion="1"/>
+			<step x="1583.57" y="2193.37" z="170.0144" move_motion="1"/>
+			<step x="1562.44" y="2220.07" z="177.8375" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.3">
+			<step x="1693.50" y="1766.71" z="190.7631" move_motion="1"/>
+			<step x="1686.33" y="1767.36" z="192.3119" move_motion="1"/>
+			<step x="1674.22" y="1767.23" z="195.4013" move_motion="1"/>
+			<step x="1665.37" y="1768.02" z="197.1975" move_motion="1"/>
+			<step x="1661.46" y="1766.84" z="197.8238" move_motion="1"/>
+			<step x="1663.15" y="1759.68" z="198.9481" move_motion="1"/>
+			<step x="1667.84" y="1751.48" z="198.2475" move_motion="1"/>
+			<step x="1670.58" y="1744.84" z="195.9363" move_motion="1"/>
+			<step x="1674.61" y="1742.49" z="192.9781" move_motion="1"/>
+			<step x="1681.39" y="1748.74" z="192.3675" move_motion="1"/>
+			<step x="1684.90" y="1754.60" z="192.4687" move_motion="1"/>
+			<step x="1689.07" y="1758.77" z="191.3969" move_motion="1"/>
+			<step x="1692.06" y="1762.94" z="190.7937" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.4">
+			<step x="1658.83" y="1723.65" z="191.2719" move_motion="1"/>
+			<step x="1650.23" y="1719.59" z="191.4263" move_motion="1"/>
+			<step x="1640.66" y="1715.70" z="192.4738" move_motion="1"/>
+			<step x="1632.54" y="1711.80" z="194.5362" move_motion="1"/>
+			<step x="1630.77" y="1710.81" z="194.93" move_motion="1"/>
+			<step x="1628.46" y="1709.46" z="195.3513" move_motion="1"/>
+			<step x="1626.38" y="1708.33" z="195.7025" move_motion="1"/>
+			<step x="1624.95" y="1705.03" z="196.1275" move_motion="1"/>
+			<step x="1630.35" y="1707.09" z="195.32" move_motion="1"/>
+			<step x="1632.58" y="1708.48" z="194.8675" move_motion="1"/>
+			<step x="1635.06" y="1709.89" z="194.2631" move_motion="1"/>
+			<step x="1637.41" y="1711.32" z="193.6556" move_motion="1"/>
+			<step x="1642.44" y="1714.24" z="192.5525" move_motion="1"/>
+			<step x="1649.58" y="1717.32" z="191.7263" move_motion="1"/>
+			<step x="1656.08" y="1720.89" z="191.4444" move_motion="1"/>
+			<step x="1663.54" y="1723.65" z="191.1756" move_motion="1"/>
+			<step x="1670.65" y="1726.40" z="190.3937" move_motion="1"/>
+			<step x="1678.12" y="1729.48" z="189.61" move_motion="1"/>
+			<step x="1681.85" y="1729.32" z="189.2594" move_motion="1"/>
+			<step x="1683.63" y="1723.64" z="189.2956" move_motion="1"/>
+			<step x="1680.39" y="1716.50" z="190.1944" move_motion="1"/>
+			<step x="1678.76" y="1708.06" z="191.5187" move_motion="1"/>
+			<step x="1678.12" y="1701.40" z="192.2875" move_motion="1"/>
+			<step x="1678.93" y="1699.13" z="192.4837" move_motion="1"/>
+			<step x="1681.20" y="1707.73" z="191.2588" move_motion="1"/>
+			<step x="1682.34" y="1713.09" z="190.3213" move_motion="1"/>
+			<step x="1684.12" y="1718.61" z="189.6969" move_motion="1"/>
+			<step x="1687.53" y="1729.81" z="188.7794" move_motion="1"/>
+			<step x="1693.21" y="1733.05" z="188.4837" move_motion="1"/>
+			<step x="1696.13" y="1731.11" z="188.375" move_motion="1"/>
+			<step x="1697.11" y="1723.80" z="188.3056" move_motion="1"/>
+			<step x="1698.40" y="1714.87" z="188.1" move_motion="1"/>
+			<step x="1699.22" y="1707.73" z="187.7819" move_motion="1"/>
+			<step x="1700.35" y="1704.00" z="187.5" move_motion="1"/>
+			<step x="1702.46" y="1706.60" z="187.6625" move_motion="1"/>
+			<step x="1701.81" y="1709.03" z="187.8144" move_motion="1"/>
+			<step x="1700.51" y="1722.02" z="188.1263" move_motion="1"/>
+			<step x="1699.38" y="1725.59" z="188.25" move_motion="1"/>
+			<step x="1699.22" y="1733.05" z="188.3262" move_motion="1"/>
+			<step x="1699.22" y="1739.06" z="188.125" move_motion="1"/>
+			<step x="1700.51" y="1745.88" z="188.125" move_motion="1"/>
+			<step x="1702.46" y="1753.02" z="188.125" move_motion="1"/>
+			<step x="1704.57" y="1760.81" z="188.125" move_motion="1"/>
+			<step x="1705.55" y="1762.76" z="188.1531" move_motion="1"/>
+			<step x="1706.68" y="1766.16" z="188.27" move_motion="1"/>
+			<step x="1703.27" y="1761.29" z="188.2162" move_motion="1"/>
+			<step x="1701.16" y="1754.80" z="188.125" move_motion="1"/>
+			<step x="1698.73" y="1748.96" z="188.125" move_motion="1"/>
+			<step x="1696.13" y="1741.66" z="188.125" move_motion="1"/>
+			<step x="1694.35" y="1736.95" z="188.3531" move_motion="1"/>
+			<step x="1689.15" y="1734.51" z="188.6062" move_motion="1"/>
+			<step x="1684.45" y="1733.22" z="188.9719" move_motion="1"/>
+			<step x="1677.14" y="1731.27" z="189.7325" move_motion="1"/>
+			<step x="1669.84" y="1729.32" z="190.395" move_motion="1"/>
+			<step x="1663.83" y="1726.40" z="191.1106" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.5">
+			<step x="1577.81" y="1759.29" z="199" move_motion="1"/>
+			<step x="1556.36" y="1748.12" z="199.375" move_motion="1"/>
+			<step x="1573.18" y="1767.78" z="199.8987"/>
+			<step x="1561.95" y="1779.99" z="200.625" move_motion="1"/>
+			<step x="1579.23" y="1783.96" z="199.8488" move_motion="1"/>
+			<step x="1583.00" y="1815.98" z="201" move_motion="1"/>
+			<step x="1595.54" y="1788.34" z="199" move_motion="1"/>
+			<step x="1609.44" y="1787.88" z="198.875" move_motion="1"/>
+			<step x="1595.39" y="1783.81" z="198.925" move_motion="1"/>
+			<step x="1585.87" y="1763.87" z="199.1169" move_motion="1"/>
+			<step x="1598.56" y="1740.75" z="199" move_motion="1"/>
+			<step x="1582.44" y="1757.91" z="199" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.6">
+			<step x="1757.83" y="1595.73" z="199.9406" move_motion="1"/>
+			<step x="1790.06" y="1608.62" z="195.1212" move_motion="1"/>
+			<step x="1813.38" y="1638.70" z="191.5" move_motion="1"/>
+			<step x="1791.28" y="1606.17" z="195.2737" move_motion="1"/>
+			<step x="1760.59" y="1593.89" z="199.6531" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.7">
+			<step x="1809.86" y="1666.21" z="192.1469" move_motion="1"/>
+			<step x="1808.93" y="1682.24" z="192.8987" move_motion="1"/>
+			<step x="1800.99" y="1723.79" z="198.5356" move_motion="1"/>
+			<step x="1798.66" y="1723.79" z="198.4031" move_motion="1"/>
+			<step x="1806.13" y="1683.33" z="193.2831" move_motion="1"/>
+			<step x="1807.37" y="1666.37" z="192.3356" move_motion="1"/>
+			<step x="1799.90" y="1663.57" z="191.3212" move_motion="1"/>
+			<step x="1786.52" y="1662.17" z="190.5538" move_motion="1"/>
+			<step x="1764.58" y="1657.94" z="188.5287" move_motion="1"/>
+			<step x="1747.93" y="1661.06" z="187.1869" move_motion="1"/>
+			<step x="1745.13" y="1657.17" z="187" move_motion="1"/>
+			<step x="1765.36" y="1654.99" z="188.375" move_motion="1"/>
+			<step x="1783.72" y="1658.72" z="190.26" move_motion="1"/>
+			<step x="1800.52" y="1660.59" z="191.0694" move_motion="1"/>
+			<step x="1811.41" y="1662.77" z="191.585" move_motion="1"/>
+			<step x="1803.01" y="1646.90" z="191.705" move_motion="1"/>
+			<step x="1794.14" y="1636.16" z="193.4825" move_motion="1"/>
+			<step x="1783.09" y="1623.56" z="195.8363" move_motion="1"/>
+			<step x="1767.22" y="1617.33" z="197.8894" move_motion="1"/>
+			<step x="1747.44" y="1616.58" z="200.1588" move_motion="1"/>
+			<step x="1736.39" y="1618.92" z="200.9181" move_motion="1"/>
+			<step x="1737.17" y="1613.94" z="201.0556" move_motion="1"/>
+			<step x="1747.60" y="1612.85" z="200.3469" move_motion="1"/>
+			<step x="1768.29" y="1615.18" z="197.9081" move_motion="1"/>
+			<step x="1784.01" y="1619.85" z="195.6237" move_motion="1"/>
+			<step x="1792.57" y="1629.03" z="194.0788" move_motion="1"/>
+			<step x="1802.84" y="1641.64" z="192.145" move_motion="1"/>
+			<step x="1811.55" y="1657.97" z="191.22" move_motion="1"/>
+			<step x="1814.19" y="1662.64" z="191.54" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.8">
+			<step x="1813.11" y="1662.95" z="191.5594" move_motion="1"/>
+			<step x="1812.17" y="1678.98" z="192.5506" move_motion="1"/>
+			<step x="1804.24" y="1720.53" z="198.2831" move_motion="1"/>
+			<step x="1801.90" y="1720.53" z="198.2831" move_motion="1"/>
+			<step x="1809.37" y="1680.07" z="192.7937" move_motion="1"/>
+			<step x="1810.62" y="1663.11" z="191.6387" move_motion="1"/>
+			<step x="1803.15" y="1660.31" z="191.1444" move_motion="1"/>
+			<step x="1789.76" y="1658.91" z="190.61" move_motion="1"/>
+			<step x="1767.82" y="1654.68" z="188.4063" move_motion="1"/>
+			<step x="1751.17" y="1657.80" z="187.2713" move_motion="1"/>
+			<step x="1748.37" y="1653.91" z="187.2556" move_motion="1"/>
+			<step x="1768.60" y="1651.73" z="188.5169" move_motion="1"/>
+			<step x="1786.96" y="1655.46" z="190.5938" move_motion="1"/>
+			<step x="1803.76" y="1657.33" z="191" move_motion="1"/>
+			<step x="1814.66" y="1659.51" z="191.375" move_motion="1"/>
+			<step x="1806.25" y="1643.64" z="191.7344" move_motion="1"/>
+			<step x="1797.38" y="1632.90" z="193.0775" move_motion="1"/>
+			<step x="1786.34" y="1620.30" z="195.3325" move_motion="1"/>
+			<step x="1770.46" y="1614.07" z="197.7844" move_motion="1"/>
+			<step x="1750.68" y="1613.32" z="199.9575" move_motion="1"/>
+			<step x="1739.64" y="1615.66" z="200.8975" move_motion="1"/>
+			<step x="1740.41" y="1610.68" z="201.0569" move_motion="1"/>
+			<step x="1750.84" y="1609.59" z="200.1706" move_motion="1"/>
+			<step x="1771.53" y="1611.92" z="197.7231" move_motion="1"/>
+			<step x="1787.25" y="1616.59" z="195.2969" move_motion="1"/>
+			<step x="1795.81" y="1625.77" z="193.55" move_motion="1"/>
+			<step x="1806.08" y="1638.38" z="191.7687" move_motion="1"/>
+			<step x="1814.79" y="1654.71" z="191.25" move_motion="1"/>
+			<step x="1817.44" y="1659.38" z="191.4262" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_D2_Mob_P2_4.9">
+			<step x="1707.70" y="1622.29" z="201.1526" move_motion="1"/>
+			<step x="1694.17" y="1621.60" z="200.7106" move_motion="1"/>
+			<step x="1685.74" y="1637.34" z="200.125" move_motion="1"/>
+			<step x="1690.99" y="1621.87" z="200.5" move_motion="1"/>
+			<step x="1673.59" y="1626.98" z="200.4744" move_motion="1"/>
+			<step x="1687.40" y="1620.08" z="200.375" move_motion="1"/>
+			<step x="1685.05" y="1609.86" z="200.375" move_motion="1"/>
+			<step x="1691.82" y="1616.35" z="200.4887" move_motion="1"/>
+			<step x="1707.43" y="1619.53" z="201.1526" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.1">
+			<step x="578.62" y="703.18" z="422.7275" move_motion="1"/>
+			<step x="582.25" y="700.69" z="423.2381" move_motion="1"/>
+			<step x="582.56" y="694.27" z="424.3075" move_motion="1"/>
+			<step x="578.21" y="685.05" z="425.1644" move_motion="1"/>
+			<step x="580.90" y="683.60" z="424.875" move_motion="1"/>
+			<step x="586.50" y="687.95" z="424.875" move_motion="1"/>
+			<step x="587.01" y="696.03" z="424.2475" move_motion="1"/>
+			<step x="587.53" y="702.97" z="423.8513" move_motion="1"/>
+			<step x="588.36" y="710.84" z="424.225" move_motion="1"/>
+			<step x="593.06" y="715.98" z="424.7513" move_motion="1"/>
+			<step x="599.56" y="718.55" z="424.75" move_motion="1"/>
+			<step x="605.15" y="719.38" z="424.75" move_motion="1"/>
+			<step x="608.57" y="725.60" z="424.75" move_motion="1"/>
+			<step x="611.06" y="732.85" z="424.75" move_motion="1"/>
+			<step x="611.57" y="739.27" z="424.75" move_motion="1"/>
+			<step x="612.09" y="749.84" z="424.75" move_motion="1"/>
+			<step x="615.99" y="757.88" z="424.875" move_motion="1"/>
+			<step x="615.37" y="765.96" z="424.875" move_motion="1"/>
+			<step x="612.26" y="774.46" z="424.4587" move_motion="1"/>
+			<step x="611.33" y="771.14" z="424.6369" move_motion="1"/>
+			<step x="610.50" y="764.41" z="424.875" move_motion="1"/>
+			<step x="608.32" y="757.37" z="424.75" move_motion="1"/>
+			<step x="606.67" y="749.29" z="424.75" move_motion="1"/>
+			<step x="606.98" y="742.86" z="424.75" move_motion="1"/>
+			<step x="606.98" y="737.58" z="424.75" move_motion="1"/>
+			<step x="605.53" y="732.50" z="424.75" move_motion="1"/>
+			<step x="603.66" y="726.91" z="424.75" move_motion="1"/>
+			<step x="597.91" y="722.32" z="424.75" move_motion="1"/>
+			<step x="593.04" y="719.22" z="424.75" move_motion="1"/>
+			<step x="589.52" y="715.59" z="424.655" move_motion="1"/>
+			<step x="586.00" y="711.24" z="424.185" move_motion="1"/>
+			<step x="584.44" y="709.50" z="423.805" move_motion="1"/>
+			<step x="581.85" y="706.91" z="423.095" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.3">
+			<step x="553.73" y="858.07" z="416.6088"/>
+			<step x="548.73" y="852.02" z="415.0938"/>
+			<step x="544.54" y="845.07" z="413.6681"/>
+			<step x="541.91" y="835.87" z="411.9694"/>
+			<step x="539.41" y="826.80" z="410.9762"/>
+			<step x="539.28" y="819.70" z="409.9975"/>
+			<step x="539.68" y="813.13" z="409.5"/>
+			<step x="543.85" y="805.46" z="409.375"/>
+			<step x="546.74" y="801.25" z="409.4213"/>
+			<step x="553.18" y="801.64" z="410.5675"/>
+			<step x="558.70" y="801.51" z="412.2693"/>
+			<step x="567.77" y="800.20" z="414.205"/>
+			<step x="575.10" y="800.60" z="415.7062"/>
+			<step x="582.72" y="803.50" z="417.26"/>
+			<step x="585.35" y="813.88" z="417.4594"/>
+			<step x="585.91" y="823.13" z="417.0488"/>
+			<step x="586.04" y="833.51" z="416.4081"/>
+			<step x="584.02" y="841.23" z="416.0013"/>
+			<step x="579.81" y="846.76" z="415.8869"/>
+			<step x="574.47" y="852.77" z="416.0481"/>
+			<step x="569.60" y="856.98" z="416.4975"/>
+			<step x="564.38" y="860.30" z="417.1575"/>
+			<step x="561.62" y="861.48" z="417.495"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.4">
+			<step x="550.56" y="891.83" z="424.2075" move_motion="1"/>
+			<step x="548.59" y="897.44" z="424.75" move_motion="1"/>
+			<step x="546.41" y="902.10" z="424.75" move_motion="1"/>
+			<step x="543.29" y="907.83" z="424.75" move_motion="1"/>
+			<step x="536.15" y="911.28" z="424.75" move_motion="1"/>
+			<step x="527.58" y="912.26" z="424.75" move_motion="1"/>
+			<step x="522.29" y="912.51" z="424.75" move_motion="1"/>
+			<step x="516.62" y="912.51" z="424.75" move_motion="1"/>
+			<step x="510.71" y="911.16" z="424.75" move_motion="1"/>
+			<step x="505.26" y="908.63" z="424.75" move_motion="1"/>
+			<step x="499.10" y="906.42" z="424.6512" move_motion="1"/>
+			<step x="493.32" y="905.92" z="424.63" move_motion="1"/>
+			<step x="488.41" y="906.82" z="424.625" move_motion="1"/>
+			<step x="482.25" y="907.68" z="424.75" move_motion="1"/>
+			<step x="477.08" y="907.80" z="424.75" move_motion="1"/>
+			<step x="472.77" y="907.31" z="424.5819" move_motion="1"/>
+			<step x="469.69" y="903.86" z="424.4806" move_motion="1"/>
+			<step x="469.82" y="899.31" z="424.6363" move_motion="1"/>
+			<step x="474.37" y="896.23" z="424.7269" move_motion="1"/>
+			<step x="481.14" y="893.52" z="424.655" move_motion="1"/>
+			<step x="489.39" y="892.04" z="424.625" move_motion="1"/>
+			<step x="495.92" y="890.44" z="424.75" move_motion="1"/>
+			<step x="500.10" y="888.97" z="424.75" move_motion="1"/>
+			<step x="504.66" y="885.15" z="424.75" move_motion="1"/>
+			<step x="509.76" y="880.12" z="424.75" move_motion="1"/>
+			<step x="514.93" y="879.75" z="424.75" move_motion="1"/>
+			<step x="521.21" y="880.49" z="424.75" move_motion="1"/>
+			<step x="526.93" y="884.23" z="424.75" move_motion="1"/>
+			<step x="532.60" y="888.78" z="424.75" move_motion="1"/>
+			<step x="539.24" y="890.50" z="424.6725" move_motion="1"/>
+			<step x="544.17" y="891.24" z="424.3063" move_motion="1"/>
+			<step x="547.49" y="889.77" z="423.8781" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.41" rows="2 1">
+			<step x="2124.45" y="2922.32" z="328.3869" move_motion="1"/>
+			<step x="2133.14" y="2912.39" z="326.6737" move_motion="1"/>
+			<step x="2142.98" y="2902.83" z="326.1888" move_motion="1"/>
+			<step x="2151.29" y="2893.53" z="325.3456" move_motion="1"/>
+			<step x="2156.52" y="2887.02" z="325.285" move_motion="1"/>
+			<step x="2146.90" y="2896.99" z="325.6237" move_motion="1"/>
+			<step x="2137.89" y="2906.64" z="326.375" move_motion="1"/>
+			<step x="2128.11" y="2916.71" z="327.2581" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.43" rows="2 1">
+			<step x="2103.72" y="2862.18" z="322.035" move_motion="1"/>
+			<step x="2112.41" y="2852.25" z="320.105" move_motion="1"/>
+			<step x="2122.25" y="2842.70" z="319" move_motion="1"/>
+			<step x="2130.55" y="2833.39" z="319.4407" move_motion="1"/>
+			<step x="2135.78" y="2826.88" z="320.9188" move_motion="1"/>
+			<step x="2126.17" y="2836.85" z="319.2475" move_motion="1"/>
+			<step x="2117.16" y="2846.50" z="319.0525" move_motion="1"/>
+			<step x="2107.37" y="2856.57" z="321.2787" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.44" rows="2 1">
+			<step x="2166.04" y="2844.36" z="322.48" move_motion="1"/>
+			<step x="2174.73" y="2834.43" z="322.2769" move_motion="1"/>
+			<step x="2184.57" y="2824.88" z="321.75" move_motion="1"/>
+			<step x="2192.88" y="2815.58" z="321.25" move_motion="1"/>
+			<step x="2198.11" y="2809.06" z="321.4268" move_motion="1"/>
+			<step x="2188.49" y="2819.03" z="321.3144" move_motion="1"/>
+			<step x="2179.49" y="2828.68" z="321.875" move_motion="1"/>
+			<step x="2169.70" y="2838.75" z="322.5469" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.45" rows="2 1">
+			<step x="2216.93" y="2785.62" z="323.0818" move_motion="1"/>
+			<step x="2229.00" y="2780.29" z="323.4375" move_motion="1"/>
+			<step x="2241.96" y="2775.79" z="322.7394" move_motion="1"/>
+			<step x="2253.42" y="2770.87" z="321.3769" move_motion="1"/>
+			<step x="2260.91" y="2767.18" z="320.3863" move_motion="1"/>
+			<step x="2247.98" y="2772.15" z="322.0106" move_motion="1"/>
+			<step x="2235.74" y="2777.09" z="323.1931" move_motion="1"/>
+			<step x="2222.61" y="2782.08" z="323.4131" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.46" rows="1 1">
+			<step x="1152.79" y="2913.28" z="291.25"/>
+			<step x="1144.51" y="2915.90" z="291.25"/>
+			<step x="1140.22" y="2923.41" z="291.25"/>
+			<step x="1142.07" y="2932.99" z="291.25"/>
+			<step x="1149.36" y="2936.07" z="291.375"/>
+			<step x="1158.10" y="2934.91" z="291.375"/>
+			<step x="1163.33" y="2925.85" z="291.375"/>
+			<step x="1160.53" y="2917.93" z="291.375"/>
+			<step x="1157.58" y="2915.13" z="291.2944"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.47" rows="2 1">
+			<step x="1161.30" y="2898.42" z="291.25"/>
+			<step x="1165.05" y="2890.76" z="291.25"/>
+			<step x="1165.85" y="2884.46" z="291.25"/>
+			<step x="1164.73" y="2874.65" z="291.25"/>
+			<step x="1162.90" y="2864.37" z="291.25"/>
+			<step x="1158.75" y="2857.27" z="291.2044"/>
+			<step x="1155.00" y="2850.02" z="290.6888"/>
+			<step x="1155.53" y="2842.72" z="290.1993"/>
+			<step x="1155.14" y="2846.75" z="290.4756"/>
+			<step x="1156.82" y="2853.28" z="290.91"/>
+			<step x="1160.72" y="2860.94" z="291.25"/>
+			<step x="1163.83" y="2869.79" z="291.25"/>
+			<step x="1165.35" y="2879.92" z="291.25"/>
+			<step x="1165.67" y="2887.73" z="291.25"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.7">
+			<step x="549.48" y="888.31" z="423.4788" move_motion="1"/>
+			<step x="546.94" y="894.28" z="424.6913" move_motion="1"/>
+			<step x="544.59" y="899.65" z="424.75" move_motion="1"/>
+			<step x="542.22" y="904.32" z="424.75" move_motion="1"/>
+			<step x="535.08" y="907.76" z="424.75" move_motion="1"/>
+			<step x="526.51" y="908.75" z="424.75" move_motion="1"/>
+			<step x="521.21" y="908.99" z="424.75" move_motion="1"/>
+			<step x="515.55" y="908.99" z="424.75" move_motion="1"/>
+			<step x="509.64" y="907.64" z="424.75" move_motion="1"/>
+			<step x="504.18" y="905.12" z="424.75" move_motion="1"/>
+			<step x="498.03" y="902.90" z="424.75" move_motion="1"/>
+			<step x="492.24" y="902.41" z="424.7244" move_motion="1"/>
+			<step x="487.33" y="903.30" z="424.6688" move_motion="1"/>
+			<step x="481.18" y="904.16" z="424.75" move_motion="1"/>
+			<step x="476.01" y="904.29" z="424.75" move_motion="1"/>
+			<step x="471.70" y="903.79" z="424.5" move_motion="1"/>
+			<step x="468.62" y="900.35" z="424.6675" move_motion="1"/>
+			<step x="468.74" y="895.79" z="424.9075" move_motion="1"/>
+			<step x="473.30" y="892.71" z="424.625" move_motion="1"/>
+			<step x="480.07" y="890.00" z="424.75" move_motion="1"/>
+			<step x="488.32" y="888.53" z="424.7169" move_motion="1"/>
+			<step x="494.84" y="886.93" z="424.75" move_motion="1"/>
+			<step x="499.03" y="885.45" z="424.75" move_motion="1"/>
+			<step x="503.59" y="881.63" z="424.75" move_motion="1"/>
+			<step x="508.68" y="876.60" z="424.75" move_motion="1"/>
+			<step x="513.85" y="876.23" z="424.75" move_motion="1"/>
+			<step x="520.13" y="876.97" z="424.75" move_motion="1"/>
+			<step x="525.86" y="880.71" z="424.75" move_motion="1"/>
+			<step x="531.52" y="885.26" z="424.75" move_motion="1"/>
+			<step x="538.17" y="886.99" z="424.6775" move_motion="1"/>
+			<step x="543.09" y="887.73" z="424.2556" move_motion="1"/>
+			<step x="546.42" y="886.25" z="423.7856" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.8">
+			<step x="334.71" y="737.93" z="409.7456" move_motion="1"/>
+			<step x="342.52" y="745.18" z="409.6988" move_motion="1"/>
+			<step x="349.86" y="749.11" z="409.8194" move_motion="1"/>
+			<step x="356.77" y="752.99" z="409.9219" move_motion="1"/>
+			<step x="364.55" y="755.56" z="410.2638" move_motion="1"/>
+			<step x="372.24" y="756.56" z="410.74" move_motion="1"/>
+			<step x="379.69" y="756.80" z="410.65" move_motion="1"/>
+			<step x="387.82" y="756.83" z="410.9269" rest_time="5000" move_motion="1"/>
+			<step x="380.92" y="758.11" z="410.7669" move_motion="1"/>
+			<step x="373.34" y="757.69" z="411.0231" move_motion="1"/>
+			<step x="364.00" y="756.46" z="410.2787" move_motion="1"/>
+			<step x="356.51" y="753.85" z="409.9681" move_motion="1"/>
+			<step x="349.69" y="749.55" z="409.8469" move_motion="1"/>
+			<step x="342.32" y="745.99" z="409.73" move_motion="1"/>
+			<step x="333.82" y="739.00" z="409.7613" move_motion="1"/>
+			<step x="329.21" y="734.73" z="409.75" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Design_4.9">
+			<step x="396.97" y="661.97" z="406.8694" move_motion="13"/>
+			<step x="401.41" y="658.47" z="407.4338" move_motion="13"/>
+			<step x="404.10" y="651.22" z="408.5675" move_motion="13"/>
+			<step x="403.16" y="645.15" z="408.1106" move_motion="13"/>
+			<step x="396.85" y="640.71" z="405.9794" move_motion="13"/>
+			<step x="389.49" y="641.41" z="404.5612" move_motion="13"/>
+			<step x="382.48" y="642.69" z="404.625" move_motion="13"/>
+			<step x="378.86" y="645.50" z="404.6963" move_motion="13"/>
+			<step x="377.46" y="649.94" z="404.5912" move_motion="13"/>
+			<step x="377.57" y="654.14" z="404.6694" move_motion="13"/>
+			<step x="380.03" y="659.64" z="405.455" move_motion="13"/>
+			<step x="385.17" y="663.26" z="405.7825" move_motion="13"/>
+			<step x="387.50" y="662.91" z="405.8069" move_motion="13"/>
+		</route>
+		<route id="NPCPathLF5_MOB_4.1">
+			<step x="957.02" y="490.10" z="562.5363" move_motion="1"/>
+			<step x="965.39" y="503.69" z="557.7219" move_motion="1"/>
+			<step x="971.40" y="516.66" z="553.6225" move_motion="1"/>
+			<step x="976.57" y="530.07" z="550.7456" move_motion="1"/>
+			<step x="966.35" y="511.62" z="555.3688" move_motion="1"/>
+			<step x="961.26" y="498.60" z="559.405" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_MOB_4.2">
+			<step x="934.90" y="478.13" z="566.8669" move_motion="1"/>
+			<step x="929.27" y="493.92" z="566.9493" move_motion="1"/>
+			<step x="921.14" y="507.09" z="567.6537" move_motion="1"/>
+			<step x="910.25" y="514.83" z="567.12" move_motion="1"/>
+			<step x="919.04" y="496.79" z="566.75" move_motion="1"/>
+			<step x="927.07" y="484.20" z="566.7044" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_MOB_4.3">
+			<step x="852.62" y="622.91" z="575.25" move_motion="1"/>
+			<step x="872.42" y="611.58" z="567.4937" move_motion="1"/>
+			<step x="883.68" y="598.14" z="565.77" move_motion="1"/>
+			<step x="890.64" y="582.13" z="562.5662" move_motion="1"/>
+			<step x="905.78" y="562.18" z="560.6663" move_motion="1"/>
+			<step x="897.75" y="576.68" z="560.7275" move_motion="1"/>
+			<step x="888.94" y="592.56" z="564.585" move_motion="1"/>
+			<step x="880.37" y="607.11" z="566.3194" move_motion="1"/>
+			<step x="867.07" y="621.51" z="573.2013" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_NPC_4.1">
+			<step x="1357.18" y="609.69" z="580.5319" move_motion="1"/>
+			<step x="1356.70" y="614.94" z="580.8675" move_motion="1"/>
+			<step x="1355.10" y="621.15" z="581.25" move_motion="1"/>
+			<step x="1349.79" y="623.32" z="581.25" move_motion="1"/>
+			<step x="1343.14" y="625.06" z="581.25" move_motion="1"/>
+			<step x="1337.12" y="626.39" z="581.25" move_motion="1"/>
+			<step x="1332.07" y="624.11" z="581.25" move_motion="1"/>
+			<step x="1327.51" y="620.69" z="581.25" move_motion="1"/>
+			<step x="1323.85" y="619.01" z="581.25" move_motion="1"/>
+			<step x="1321.99" y="620.21" z="581.25" move_motion="1"/>
+			<step x="1321.93" y="622.49" z="581.25" move_motion="1"/>
+			<step x="1328.71" y="624.95" z="581.25" move_motion="1"/>
+			<step x="1338.93" y="628.53" z="581.25" move_motion="1"/>
+			<step x="1346.77" y="626.25" z="581.25" move_motion="1"/>
+			<step x="1354.03" y="623.36" z="581.25" move_motion="1"/>
+			<step x="1356.61" y="622.82" z="581.25" move_motion="1"/>
+			<step x="1358.63" y="623.96" z="581.25" move_motion="1"/>
+			<step x="1362.53" y="625.64" z="581.25" move_motion="1"/>
+			<step x="1366.35" y="629.72" z="581.25" move_motion="1"/>
+			<step x="1370.97" y="637.41" z="581.3144" move_motion="1"/>
+			<step x="1373.49" y="637.41" z="581.25" move_motion="1"/>
+			<step x="1373.79" y="635.43" z="581.25" move_motion="1"/>
+			<step x="1368.69" y="627.92" z="581.25" move_motion="1"/>
+			<step x="1363.15" y="623.24" z="581.25" move_motion="1"/>
+			<step x="1357.90" y="621.25" z="581.25" move_motion="1"/>
+			<step x="1358.38" y="615.72" z="580.8575" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_NPC_4.2">
+			<step x="1376.32" y="621.38" z="581.0475" move_motion="1"/>
+			<step x="1376.88" y="632.39" z="581.25" move_motion="1"/>
+			<step x="1385.54" y="640.62" z="581.3" move_motion="1"/>
+			<step x="1380.04" y="631.96" z="581.25" move_motion="1"/>
+			<step x="1381.02" y="619.78" z="581.05" move_motion="1"/>
+			<step x="1375.34" y="604.07" z="580.92" move_motion="1"/>
+			<step x="1376.45" y="616.07" z="580.4119" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.12">
+			<step x="480.50" y="1883.04" z="466.6902" move_motion="1"/>
+			<step x="475.01" y="1886.94" z="466.6904" move_motion="1"/>
+			<step x="468.08" y="1892.27" z="466.6904" move_motion="1"/>
+			<step x="463.22" y="1898.64" z="466.6904" move_motion="1"/>
+			<step x="466.52" y="1896.77" z="466.6902" move_motion="1"/>
+			<step x="472.78" y="1890.34" z="466.6904" move_motion="1"/>
+			<step x="478.88" y="1885.89" z="466.6902" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.13" rows="1 1">
+			<step x="546.04" y="1893.75" z="466.75" move_motion="1"/>
+			<step x="546.39" y="1900.75" z="466.75" move_motion="1"/>
+			<step x="545.60" y="1910.41" z="466.9506" move_motion="1"/>
+			<step x="552.70" y="1918.90" z="466.5812" move_motion="1"/>
+			<step x="553.19" y="1905.29" z="466.75" move_motion="1"/>
+			<step x="553.69" y="1898.53" z="466.75" move_motion="1"/>
+			<step x="550.43" y="1895.87" z="466.75" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.14">
+			<step x="537.23" y="1928.54" z="466.8696" move_motion="1"/>
+			<step x="533.85" y="1923.85" z="466.8696" move_motion="1"/>
+			<step x="528.59" y="1920.77" z="466.8696" move_motion="1"/>
+			<step x="522.27" y="1919.37" z="466.8696" move_motion="1"/>
+			<step x="516.26" y="1919.71" z="466.9656" move_motion="1"/>
+			<step x="519.09" y="1919.32" z="466.8699" move_motion="1"/>
+			<step x="525.64" y="1920.05" z="466.8696" move_motion="1"/>
+			<step x="530.92" y="1922.01" z="466.8696" move_motion="1"/>
+			<step x="535.42" y="1925.82" z="466.8699" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.15">
+			<step x="456.95" y="1925.51" z="467.375" move_motion="1"/>
+			<step x="464.59" y="1922.52" z="467.4075" move_motion="1"/>
+			<step x="472.23" y="1925.23" z="467.1106" move_motion="1"/>
+			<step x="481.30" y="1926.93" z="466.9331" move_motion="1"/>
+			<step x="485.88" y="1935.07" z="467.4344" move_motion="1"/>
+			<step x="485.16" y="1943.15" z="467.3944" move_motion="1"/>
+			<step x="480.98" y="1948.38" z="467.2263" move_motion="1"/>
+			<step x="477.83" y="1953.99" z="467" move_motion="1"/>
+			<step x="473.46" y="1955.03" z="467.0338" move_motion="1"/>
+			<step x="467.05" y="1954.34" z="467.375" move_motion="1"/>
+			<step x="465.67" y="1940.68" z="467.5413" move_motion="1"/>
+			<step x="471.83" y="1926.81" z="467.1356" move_motion="1"/>
+			<step x="467.02" y="1924.83" z="467.375" move_motion="1"/>
+			<step x="461.04" y="1924.72" z="467.5" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.16">
+			<step x="527.63" y="1998.54" z="467.01" move_motion="1"/>
+			<step x="521.83" y="2001.43" z="467.7181" move_motion="1"/>
+			<step x="514.62" y="2001.39" z="468.4063" move_motion="1"/>
+			<step x="507.25" y="1996.37" z="466.9681" move_motion="1"/>
+			<step x="507.53" y="1987.80" z="466.9044" move_motion="1"/>
+			<step x="518.14" y="1987.85" z="466.75" move_motion="1"/>
+			<step x="527.61" y="1987.94" z="466.75" move_motion="1"/>
+			<step x="529.51" y="1989.61" z="466.75" move_motion="1"/>
+			<step x="529.55" y="1994.71" z="466.75" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.17">
+			<step x="551.91" y="1937.71" z="467.6013" move_motion="1"/>
+			<step x="553.49" y="1932.30" z="467.2687" move_motion="1"/>
+			<step x="556.73" y="1928.29" z="467.0181" move_motion="1"/>
+			<step x="563.27" y="1930.03" z="466.7956" move_motion="1"/>
+			<step x="566.60" y="1926.22" z="466.75" move_motion="1"/>
+			<step x="572.80" y="1924.98" z="466.8138" move_motion="1"/>
+			<step x="576.35" y="1930.43" z="467.6019" move_motion="1"/>
+			<step x="577.29" y="1939.79" z="469.375" move_motion="1"/>
+			<step x="577.39" y="1949.11" z="468.9238" move_motion="1"/>
+			<step x="576.00" y="1959.03" z="469.375" move_motion="1"/>
+			<step x="573.92" y="1958.18" z="468.8563" move_motion="1"/>
+			<step x="574.68" y="1949.88" z="468.5025" move_motion="1"/>
+			<step x="570.01" y="1949.53" z="466.755" move_motion="1"/>
+			<step x="567.45" y="1950.50" z="466.75" move_motion="1"/>
+			<step x="565.74" y="1953.29" z="466.75" move_motion="1"/>
+			<step x="562.15" y="1952.35" z="466.75" move_motion="1"/>
+			<step x="560.35" y="1955.63" z="466.75" move_motion="1"/>
+			<step x="558.05" y="1958.28" z="466.75" move_motion="1"/>
+			<step x="554.79" y="1955.73" z="466.75" move_motion="1"/>
+			<step x="553.76" y="1947.53" z="467.2322" move_motion="1"/>
+			<step x="553.06" y="1943.05" z="467.5006" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.18">
+			<step x="579.55" y="1895.57" z="466.6904" move_motion="1"/>
+			<step x="575.09" y="1891.36" z="466.6902" move_motion="1"/>
+			<step x="571.64" y="1889.12" z="466.6904" move_motion="1"/>
+			<step x="564.76" y="1890.43" z="466.6904" move_motion="1"/>
+			<step x="555.75" y="1884.07" z="466.6902" move_motion="1"/>
+			<step x="548.62" y="1879.53" z="466.6904" move_motion="1"/>
+			<step x="550.52" y="1875.99" z="466.6902" move_motion="1"/>
+			<step x="555.31" y="1878.61" z="466.6904" move_motion="1"/>
+			<step x="552.88" y="1882.22" z="466.6904" move_motion="1"/>
+			<step x="559.90" y="1887.20" z="466.6902" move_motion="1"/>
+			<step x="567.67" y="1892.79" z="466.6902" move_motion="1"/>
+			<step x="573.17" y="1894.05" z="466.6902" move_motion="1"/>
+			<step x="577.83" y="1896.28" z="466.6904" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP2_Guardian_NPC_4.6">
+			<step x="518.93" y="1900.55" z="466.71" move_motion="1"/>
+			<step x="518.82" y="1892.85" z="466.7014" move_motion="1"/>
+			<step x="518.82" y="1885.26" z="466.6931" move_motion="1"/>
+			<step x="518.71" y="1875.80" z="466.6829" move_motion="1"/>
+			<step x="518.55" y="1867.94" z="466.6741" move_motion="1"/>
+			<step x="518.55" y="1860.79" z="466.666" move_motion="1"/>
+			<step x="518.79" y="1864.70" z="466.6707" move_motion="1"/>
+			<step x="518.87" y="1871.80" z="466.6785" move_motion="1"/>
+			<step x="518.96" y="1880.73" z="466.688" move_motion="1"/>
+			<step x="518.97" y="1889.49" z="466.6978" move_motion="1"/>
+			<step x="519.04" y="1896.90" z="466.7061" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP3_Guardian_NPC_4.1" rows="2 1">
+			<step x="2182.76" y="2922.55" z="327.5557" move_motion="1"/>
+			<step x="2186.44" y="2914.30" z="326.5463" move_motion="1"/>
+			<step x="2187.85" y="2903.46" z="326.7406" move_motion="1"/>
+			<step x="2184.90" y="2894.48" z="326.6812" move_motion="1"/>
+			<step x="2178.49" y="2890.94" z="326.5663" move_motion="1"/>
+			<step x="2170.76" y="2891.04" z="326.06" move_motion="1"/>
+			<step x="2163.46" y="2890.94" z="325.75" move_motion="1"/>
+			<step x="2158.10" y="2889.08" z="325.5" move_motion="1"/>
+			<step x="2166.86" y="2890.01" z="325.9288" move_motion="1"/>
+			<step x="2174.20" y="2890.45" z="326.3594" move_motion="1"/>
+			<step x="2182.17" y="2892.32" z="326.6356" move_motion="1"/>
+			<step x="2186.79" y="2898.82" z="326.6987" move_motion="1"/>
+			<step x="2187.68" y="2909.13" z="326.6794" move_motion="1"/>
+			<step x="2184.97" y="2919.38" z="326.9869" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP_Guardian_NPC_4.1">
+			<step x="1188.85" y="1587.39" z="465.875" move_motion="1"/>
+			<step x="1189.74" y="1580.93" z="465.875" move_motion="1"/>
+			<step x="1191.19" y="1573.66" z="465.875" move_motion="1"/>
+			<step x="1192.49" y="1566.82" z="466.1902" move_motion="1"/>
+			<step x="1186.17" y="1566.25" z="465.8856" move_motion="1"/>
+			<step x="1180.34" y="1565.74" z="465.75" move_motion="1"/>
+			<step x="1176.73" y="1565.54" z="465.75" move_motion="1"/>
+			<step x="1174.90" y="1565.41" z="465.75" rest_time="5000" move_motion="1"/>
+			<step x="1179.26" y="1564.78" z="465.75" move_motion="1"/>
+			<step x="1185.80" y="1565.12" z="465.8625" move_motion="1"/>
+			<step x="1194.22" y="1565.73" z="466.3856" move_motion="1"/>
+			<step x="1192.69" y="1575.15" z="465.875" move_motion="1"/>
+			<step x="1191.10" y="1584.20" z="465.875" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_OP_Guardian_NPC_4.2">
+			<step x="1186.46" y="1607.01" z="466.3463" move_motion="1"/>
+			<step x="1191.60" y="1617.91" z="466.3694" move_motion="1"/>
+			<step x="1198.51" y="1629.11" z="466.1806" move_motion="1"/>
+			<step x="1210.28" y="1638.20" z="466.472" move_motion="1"/>
+			<step x="1210.83" y="1637.02" z="466.665" move_motion="1"/>
+			<step x="1200.19" y="1628.17" z="466.25" move_motion="1"/>
+			<step x="1196.46" y="1621.81" z="466.472" move_motion="1"/>
+			<step x="1191.14" y="1612.07" z="466.2544" move_motion="1"/>
+			<step x="1188.44" y="1604.54" z="466.25" move_motion="1"/>
+			<step x="1172.69" y="1606.36" z="466.2931" move_motion="1"/>
+			<step x="1172.48" y="1604.98" z="466.28" move_motion="1"/>
+			<step x="1185.27" y="1603.19" z="466.2956" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_D_4.1" rows="1 1">
+			<step x="114.11" y="1447.15" z="491.065" move_motion="1"/>
+			<step x="120.74" y="1442.36" z="489.8275" move_motion="1"/>
+			<step x="126.14" y="1435.91" z="487.4513" move_motion="1"/>
+			<step x="130.40" y="1431.02" z="485.3412" move_motion="1"/>
+			<step x="135.14" y="1426.12" z="483.1125" move_motion="1"/>
+			<step x="132.59" y="1428.75" z="484.29" move_motion="1"/>
+			<step x="128.31" y="1433.42" z="486.4025" move_motion="1"/>
+			<step x="123.35" y="1439.32" z="488.8269" move_motion="1"/>
+			<step x="117.12" y="1445.08" z="490.62" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_E_4.11">
+			<step x="1164.38" y="1378.66" z="503.8972" move_motion="1"/>
+			<step x="1160.62" y="1384.61" z="503.8972" move_motion="1"/>
+			<step x="1155.59" y="1390.85" z="503.8972" move_motion="1"/>
+			<step x="1163.50" y="1382.03" z="503.8972" move_motion="1"/>
+			<step x="1170.97" y="1372.66" z="503.8972" move_motion="1"/>
+			<step x="1177.09" y="1364.52" z="503.8972" move_motion="1"/>
+			<step x="1173.42" y="1368.25" z="503.8972" move_motion="1"/>
+			<step x="1167.97" y="1375.05" z="503.8972" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_E_4.12">
+			<step x="1292.78" y="1463.52" z="503.8799" move_motion="1"/>
+			<step x="1289.02" y="1469.47" z="503.8799" move_motion="1"/>
+			<step x="1284.00" y="1475.71" z="503.8799" move_motion="1"/>
+			<step x="1291.90" y="1466.89" z="503.8799" move_motion="1"/>
+			<step x="1299.37" y="1457.52" z="503.8799" move_motion="1"/>
+			<step x="1305.50" y="1449.38" z="503.8799" move_motion="1"/>
+			<step x="1301.82" y="1453.11" z="503.8799" move_motion="1"/>
+			<step x="1296.37" y="1459.91" z="503.8799" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_E_4.5">
+			<step x="1198.55" y="1288.57" z="507.5833" move_motion="1"/>
+			<step x="1192.58" y="1294.25" z="507.5833" move_motion="1"/>
+			<step x="1185.20" y="1304.31" z="507.5833" move_motion="1"/>
+			<step x="1178.34" y="1311.87" z="507.5833" move_motion="1"/>
+			<step x="1171.51" y="1320.96" z="507.5833" move_motion="1"/>
+			<step x="1164.19" y="1331.03" z="507.5833" move_motion="1"/>
+			<step x="1155.21" y="1342.07" z="507.5833" move_motion="1"/>
+			<step x="1148.38" y="1351.20" z="507.5833" move_motion="1"/>
+			<step x="1139.92" y="1362.61" z="507.5833" move_motion="1"/>
+			<step x="1125.75" y="1378.79" z="507.5833" move_motion="1"/>
+			<step x="1145.87" y="1395.48" z="503.8972" move_motion="1"/>
+			<step x="1164.64" y="1373.95" z="503.8972" move_motion="1"/>
+			<step x="1152.11" y="1348.16" z="507.5833" move_motion="1"/>
+			<step x="1161.34" y="1338.38" z="507.5833" move_motion="1"/>
+			<step x="1170.14" y="1327.77" z="507.5833" move_motion="1"/>
+			<step x="1175.11" y="1323.54" z="507.5833" move_motion="1"/>
+			<step x="1196.93" y="1335.87" z="503.8972" move_motion="1"/>
+			<step x="1209.17" y="1322.60" z="503.8972" move_motion="1"/>
+			<step x="1219.38" y="1312.05" z="503.8972" move_motion="1"/>
+			<step x="1220.61" y="1298.42" z="503.897" move_motion="1"/>
+			<step x="1205.44" y="1286.87" z="507.5833" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_E_4.6">
+			<step x="1345.52" y="1452.51" z="507.5659" move_motion="1"/>
+			<step x="1339.25" y="1461.51" z="507.5659" move_motion="1"/>
+			<step x="1332.25" y="1470.02" z="507.5659" move_motion="1"/>
+			<step x="1325.62" y="1477.98" z="507.5659" move_motion="1"/>
+			<step x="1318.53" y="1486.89" z="507.5659" move_motion="1"/>
+			<step x="1311.49" y="1496.10" z="507.5659" move_motion="1"/>
+			<step x="1304.80" y="1503.10" z="507.5659" move_motion="1"/>
+			<step x="1294.72" y="1492.92" z="507.5659" move_motion="1"/>
+			<step x="1283.08" y="1479.97" z="503.8799" move_motion="1"/>
+			<step x="1294.94" y="1466.50" z="503.8799" move_motion="1"/>
+			<step x="1304.40" y="1452.37" z="503.8799" move_motion="1"/>
+			<step x="1314.57" y="1441.35" z="503.8799" move_motion="1"/>
+			<step x="1323.44" y="1431.67" z="503.8799" move_motion="1"/>
+			<step x="1330.63" y="1423.01" z="503.8801" move_motion="1"/>
+			<step x="1339.77" y="1440.88" z="507.5659" move_motion="1"/>
+			<step x="1344.84" y="1446.56" z="507.5659" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_E_4.7">
+			<step x="1282.18" y="1346.09" z="495.8018" move_motion="1"/>
+			<step x="1271.21" y="1337.29" z="495.8013" move_motion="1"/>
+			<step x="1269.29" y="1339.95" z="495.8013" move_motion="1"/>
+			<step x="1284.32" y="1353.93" z="495.8015"/>
+			<step x="1298.63" y="1364.41" z="495.8013" move_motion="1"/>
+			<step x="1300.54" y="1362.55" z="495.8013" move_motion="1"/>
+			<step x="1293.73" y="1356.77" z="495.8013" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_E_4.8">
+			<step x="1318.28" y="1382.34" z="502.031" move_motion="1"/>
+			<step x="1307.30" y="1373.54" z="497.1367" move_motion="1"/>
+			<step x="1305.39" y="1376.20" z="497.2224" move_motion="1"/>
+			<step x="1320.41" y="1390.17" z="503.8682"/>
+			<step x="1334.72" y="1400.66" z="503.8792" move_motion="1"/>
+			<step x="1336.63" y="1398.80" z="503.8794" move_motion="1"/>
+			<step x="1329.82" y="1393.02" z="503.874" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_F_4.4" rows="1 1">
+			<step x="1913.98" y="1302.33" z="438.7719" move_motion="1"/>
+			<step x="1915.90" y="1290.13" z="438.0225" move_motion="1"/>
+			<step x="1919.70" y="1278.02" z="436.9838" move_motion="1"/>
+			<step x="1922.47" y="1265.53" z="437.1543" move_motion="1"/>
+			<step x="1921.30" y="1253.72" z="437.5" move_motion="1"/>
+			<step x="1919.13" y="1243.25" z="437.7969" move_motion="1"/>
+			<step x="1916.08" y="1235.51" z="438.4362" move_motion="1"/>
+			<step x="1919.82" y="1248.74" z="437.5113" move_motion="1"/>
+			<step x="1921.44" y="1259.38" z="437.4488" move_motion="1"/>
+			<step x="1920.73" y="1272.04" z="437" move_motion="1"/>
+			<step x="1917.48" y="1284.61" z="437.3531" move_motion="1"/>
+			<step x="1914.53" y="1297.06" z="438.5919" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_J_4.1">
+			<step x="494.26" y="2428.89" z="269.625" move_motion="1"/>
+			<step x="484.17" y="2435.58" z="269.625" move_motion="1"/>
+			<step x="471.54" y="2441.51" z="269.3444" move_motion="1"/>
+			<step x="458.98" y="2448.57" z="269.375" move_motion="1"/>
+			<step x="449.91" y="2449.70" z="269.3694" move_motion="1"/>
+			<step x="454.24" y="2446.71" z="269.36" move_motion="1"/>
+			<step x="463.82" y="2442.70" z="269.375" move_motion="1"/>
+			<step x="476.18" y="2436.51" z="269.4681" move_motion="1"/>
+			<step x="487.15" y="2430.30" z="269.625" move_motion="1"/>
+			<step x="497.04" y="2424.53" z="269.625" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_J_4.2">
+			<step x="440.99" y="2450.58" z="268.625" move_motion="1"/>
+			<step x="431.52" y="2451.34" z="268.655" move_motion="1"/>
+			<step x="421.30" y="2450.90" z="269.1437" move_motion="1"/>
+			<step x="413.87" y="2448.54" z="269.4763" move_motion="1"/>
+			<step x="406.99" y="2443.04" z="270.0706" move_motion="1"/>
+			<step x="399.67" y="2438.95" z="270.0737" move_motion="1"/>
+			<step x="391.60" y="2437.12" z="269.835" move_motion="1"/>
+			<step x="397.41" y="2436.36" z="269.7294" move_motion="1"/>
+			<step x="406.78" y="2439.38" z="269.45" move_motion="1"/>
+			<step x="414.31" y="2444.44" z="268.93" move_motion="1"/>
+			<step x="419.58" y="2447.66" z="269.005" move_motion="1"/>
+			<step x="427.22" y="2448.63" z="268.78" move_motion="1"/>
+			<step x="435.08" y="2448.63" z="268.625" move_motion="1"/>
+			<step x="443.15" y="2448.53" z="268.6969" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Quest_NPC_J_4.3">
+			<step x="382.97" y="2430.86" z="270.365" move_motion="1"/>
+			<step x="372.93" y="2437.78" z="272.2087" move_motion="1"/>
+			<step x="363.61" y="2443.44" z="273.3844" move_motion="1"/>
+			<step x="353.19" y="2445.68" z="274.5106" move_motion="1"/>
+			<step x="338.96" y="2442.66" z="275.75" move_motion="1"/>
+			<step x="332.72" y="2436.72" z="276.33" move_motion="1"/>
+			<step x="346.47" y="2440.71" z="275.1106" move_motion="1"/>
+			<step x="358.75" y="2440.71" z="273.5313" move_motion="1"/>
+			<step x="367.81" y="2438.18" z="272.3981" move_motion="1"/>
+			<step x="377.47" y="2432.60" z="271.3206" move_motion="1"/>
+			<step x="384.30" y="2425.78" z="270.2162" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Vil3_Guardian_NPC_4.1">
+			<step x="2356.17" y="1508.78" z="437.75" move_motion="1"/>
+			<step x="2349.02" y="1509.75" z="437.75" move_motion="1"/>
+			<step x="2341.07" y="1514.27" z="437.85" move_motion="1"/>
+			<step x="2334.95" y="1521.02" z="438.6944" move_motion="1"/>
+			<step x="2339.58" y="1519.82" z="438.0787" move_motion="1"/>
+			<step x="2345.93" y="1515.30" z="437.75" move_motion="1"/>
+			<step x="2352.68" y="1511.70" z="437.75" move_motion="1"/>
+		</route>
+		<route id="NPCPathLF5_Vil3_Guardian_NPC_4.2">
+			<step x="2369.99" y="1511.77" z="437.75" move_motion="1"/>
+			<step x="2378.45" y="1514.74" z="437.5" move_motion="1"/>
+			<step x="2385.48" y="1521.26" z="437.56" move_motion="1"/>
+			<step x="2391.20" y="1534.53" z="437.75" move_motion="1"/>
+			<step x="2386.28" y="1528.41" z="437.625" move_motion="1"/>
+			<step x="2380.51" y="1520.12" z="437.4925" move_motion="1"/>
+			<step x="2373.30" y="1515.88" z="437.625" move_motion="1"/>
+		</route>
+	</walker_map>
+</npc_walker>

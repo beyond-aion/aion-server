@@ -93,11 +93,11 @@
 			<spot x="412.236" y="425.887" z="163.911" h="42"/>
 			<spot x="428.126" y="538.215" z="163.926" h="106"/>
 			<spot x="429.359" y="395.379" z="165.78" h="40"/>
-			<spot x="450.57" y="401.41" z="165.78334" h="114" walker_id="5826FBF5D41BAB97A5BED3BC2B50F8FC0FC3FA3F"/>
+			<spot x="450.57" y="401.41" z="165.78334" h="114" route="P_MobPath_Divine_LizardAsRed_35_Ae_2"/>
 			<spot x="497.892" y="557.628" z="165.78" h="5"/>
 			<spot x="510.948" y="555.94" z="165.78" h="113"/>
 			<spot x="514.153" y="519.258" z="164.017" h="80"/>
-			<spot x="519.58" y="438.99" z="164.0166" h="70" walker_id="50F5B489043F5EC17D5A803F02BB36B360C173A9"/>
+			<spot x="519.58" y="438.99" z="164.0166" h="70" route="P_MobPath_Divine_LizardAsRed_35_Ae"/>
 			<spot x="536.821" y="515.06" z="164.017" h="97"/>
 		</spawn>
 		<!-- Ashikar Geomancer -->
@@ -110,8 +110,8 @@
 		</spawn>
 		<!-- Ashikar Sarhang -->
 		<spawn npc_id="214739">
-			<spot x="435.33" y="455.91" z="162.71124" h="104" walker_id="A74A9730111D7385C46027627A467FCBAA2DAE01"/>
-			<spot x="439.07" y="515.43" z="162.71393" h="29" walker_id="708934BF4E8AF4E08E6E99731B63FB55E494C66A"/>
+			<spot x="435.33" y="455.91" z="162.71124" h="104" route="P_MobPath_Divine_NagaMage_35_Ae_2"/>
+			<spot x="439.07" y="515.43" z="162.71393" h="29" route="P_MobPath_Divine_NagaMage_35_Ae"/>
 			<spot x="466.158" y="462.448" z="163.159" h="60"/>
 			<spot x="471.001" y="583.701" z="165.78" h="10"/>
 			<spot x="479.042" y="521.266" z="162.713" h="112"/>
@@ -125,10 +125,10 @@
 			<spot x="443.619" y="462.903" z="162.711" h="67"/>
 			<spot x="445.789" y="498.495" z="162.713" h="80"/>
 			<spot x="445.933" y="439.229" z="162.711" h="111"/>
-			<spot x="454.68" y="560.47" z="165.77994" h="30" walker_id="5A81F60DBDAD9FFF9B286B1CA912B9A9679B5B06"/>
+			<spot x="454.68" y="560.47" z="165.77994" h="30" route="P_MobPath_Divine_NagaFighter_35_Ae_2"/>
 			<spot x="456.441" y="582.222" z="165.78" h="92"/>
-			<spot x="462.71" y="514.26" z="162.81772" h="97" walker_id="E5652644EC029BFBEC6EDB29B4BC0B2FBE305166"/>
-			<spot x="463.13" y="450.12" z="162.787" h="1" walker_id="D3AABCD57D113D9362E5DE5D2ACF6AD9E7D51DFA"/>
+			<spot x="462.71" y="514.26" z="162.81772" h="97" route="P_MobPath_Divine_NagaFighter_35_Ae"/>
+			<spot x="463.13" y="450.12" z="162.787" h="1" route="P_MobPath_Divine_NagaFighter_35_Ae_3"/>
 			<spot x="482.81" y="441.085" z="162.711" h="82"/>
 			<spot x="505.849" y="507.879" z="162.711" h="86"/>
 		</spawn>
@@ -144,16 +144,16 @@
 		<!-- Ashikar Sentinel -->
 		<spawn npc_id="214733">
 			<spot x="391.75" y="489.278" z="164.017" h="92"/>
-			<spot x="400.62" y="449.85" z="164.01631" h="14" walker_id="2F57A936F42208BB1933DADE477D353AEA17496E"/>
+			<spot x="400.62" y="449.85" z="164.01631" h="14" route="P_MobPath_Divine_LizardFiRed_35_Ae_3"/>
 			<spot x="413.284" y="520.876" z="164.02" h="91"/>
 			<spot x="421.94" y="412.238" z="165.78" h="105"/>
 			<spot x="426.199" y="560.808" z="165.78" h="15"/>
 			<spot x="428.569" y="556.628" z="165.78" h="40"/>
-			<spot x="440.77" y="542.08" z="163.9218" h="41" walker_id="B8312B1248FE210ECE4883E5851E2EF439AB826B"/>
+			<spot x="440.77" y="542.08" z="163.9218" h="41" route="P_MobPath_Divine_LizardFiRed_35_Ae"/>
 			<spot x="456.519" y="417.354" z="163.927" h="56"/>
 			<spot x="469.346" y="417.377" z="163.928" h="59"/>
 			<spot x="495.193" y="395.406" z="165.782" h="62"/>
-			<spot x="504.89" y="532.31" z="164.00705" h="99" walker_id="4E83513365069EC1D38DEE06E9F201513CE1CA03"/>
+			<spot x="504.89" y="532.31" z="164.00705" h="99" route="P_MobPath_Divine_LizardFiRed_35_Ae_2"/>
 			<spot x="505.475" y="410.634" z="165.782" h="29"/>
 			<spot x="512.497" y="423.997" z="164.245" h="95"/>
 			<spot x="528.627" y="445.583" z="164.017" h="42"/>

@@ -100,11 +100,11 @@
 		</spawn>
 		<!-- Cockroach -->
 		<spawn npc_id="214714">
-			<spot x="521.24" y="535.72" z="952.4658" h="90" walker_id="DDE827EDAFD91E6A7812036A7C5D423183D94B75"/>
+			<spot x="521.24" y="535.72" z="952.4658" h="90" route="NPCPathIDShulackShip_NPC23"/>
 		</spawn>
 		<!-- Kobold Worker -->
 		<spawn npc_id="219012">
-			<spot x="521.24" y="535.72" z="952.4658" h="90" walker_id="DDE827EDAFD91E6A7812036A7C5D423183D94B75"/>
+			<spot x="521.24" y="535.72" z="952.4658" h="90" route="NPCPathIDShulackShip_NPC23"/>
 			<spot x="643.709" y="507.217" z="935.673" h="15"/>
 		</spawn>
 		<!-- Kobold Worker -->
@@ -146,9 +146,9 @@
 		</spawn>
 		<!-- Patrol Tog -->
 		<spawn npc_id="219017">
-			<spot x="264.91" y="504.16" z="947.01245" h="91" walker_id="F0C41DBD64F76956F019935E2E25FEC07CFC6A4E"/>
-			<spot x="287.94" y="502.4" z="949.72" h="20" walker_id="43063CAB74C560491D26DC293D7C23748FF5A35C"/>
-			<spot x="289.54" y="476.05" z="952.67065" h="20" walker_id="A898FE8CC79A372DD76A1C067E51D3EF6D652B3D"/>
+			<spot x="264.91" y="504.16" z="947.01245" h="91" route="NPCPathIDShulackShip_NPC2"/>
+			<spot x="287.94" y="502.4" z="949.72" h="20" route="NPCPathIDShulackShip_NPC4"/>
+			<spot x="289.54" y="476.05" z="952.67065" h="20" route="NPCPathIDShulackShip_NPC6"/>
 			<spot x="380.814" y="556.732" z="946.096" h="20"/>
 			<spot x="609.720" y="531.707" z="936.065"/>
 		</spawn>
@@ -187,7 +187,7 @@
 		</spawn>
 		<!-- Skurv Warrior -->
 		<spawn npc_id="219015">
-			<spot x="312.71" y="506.2" z="949.7203" h="60" walker_id="4A6804490830146F0442B73E4A42A551D66EFD57"/>
+			<spot x="312.71" y="506.2" z="949.7203" h="60" route="NPCPathIDShulackShip_NPC3"/>
 			<spot x="332.07" y="609.13" z="949.7481" h="5"/>
 			<spot x="337.04" y="513.59" z="949.7315" h="84"/>
 			<spot x="375.27" y="519.11" z="944.0652" h="91"/>
@@ -250,7 +250,7 @@
 		<spawn npc_id="218964">
 			<spot x="384.75" y="616.8" z="948.10394" h="61"/>
 			<spot x="458.536" y="578.219" z="958.078"/>
-			<spot x="460.42" y="515.32" z="958.70844" h="30" walker_id="BC8FB5E18247A116D0114E3DD4C6C866DA2B725E"/>
+			<spot x="460.42" y="515.32" z="958.70844" h="30" route="NPCPathIDShulackShip_NPC82"/>
 		</spawn>
 		<!-- Steel Rake Deck Hand -->
 		<spawn npc_id="218968">
@@ -280,7 +280,7 @@
 		</spawn>
 		<!-- Steel Rake Fencer -->
 		<spawn npc_id="218981">
-			<spot x="404.09" y="441.91" z="946.0594" h="57" walker_id="D153AEBE5B0735B32198138FFDF48B6C2B3DCF21"/>
+			<spot x="404.09" y="441.91" z="946.0594" h="57" route="NPCPathIDShulackShip_NPC19"/>
 		</spawn>
 		<!-- Steel Rake Fencer -->
 		<spawn npc_id="218984">
@@ -319,8 +319,8 @@
 		</spawn>
 		<!-- Steel Rake Healer -->
 		<spawn npc_id="219004">
-			<spot x="489.02" y="479.56" z="958.70844" h="61" walker_id="55393C1BF91CD989FC67D280649D12C01578C724"/>
-			<spot x="528.71" y="511.17" z="957.4749" h="43" walker_id="BF39665F048667A393A81C9EEA221FD4A29AD7DE"/>
+			<spot x="489.02" y="479.56" z="958.70844" h="61" route="NPCPathIDShulackShip_NPC25"/>
+			<spot x="528.71" y="511.17" z="957.4749" h="43" route="NPCPathIDShulackShip_NPC30"/>
 		</spawn>
 		<!-- Steel Rake Healer -->
 		<spawn npc_id="219010">
@@ -332,8 +332,8 @@
 		</spawn>
 		<!-- Steel Rake Shaman -->
 		<spawn npc_id="218996">
-			<spot x="289.23" y="536.31" z="952.6863" walker_id="1113109C600734D248DC3EDA0B658EF81CC276D9"/>
-			<spot x="462.41" y="446.44" z="946.0696" h="66" walker_id="6065D307BCC92796F723D2781987AF9EA7110B38"/>
+			<spot x="289.23" y="536.31" z="952.6863" route="NPCPathIDShulackShip_NPC7"/>
+			<spot x="462.41" y="446.44" z="946.0696" h="66" route="NPCPathIDShulackShip_NPC20"/>
 		</spawn>
 		<!-- Steel Rake Shaman -->
 		<spawn npc_id="219001">
@@ -383,7 +383,7 @@
 		<!-- Steel Rake Watcher -->
 		<spawn npc_id="218972">
 			<spot x="366.27" y="476.42" z="946.77" h="80"/>
-			<spot x="513.44" y="463.13" z="951.67816" h="64" walker_id="095CCE9E57820FA6F08E593B1972358FD03CF649"/>
+			<spot x="513.44" y="463.13" z="951.67816" h="64" route="NPCPathIDShulackShip_NPC72"/>
 			<spot x="557.12" y="510.92" z="951.70294" h="91"/>
 			<spot x="640.15" y="500.15" z="942.24" h="39"/>
 			<spot x="642.140" y="478.870" z="936.034" h="45"/>

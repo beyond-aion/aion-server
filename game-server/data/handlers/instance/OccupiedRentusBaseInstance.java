@@ -164,7 +164,7 @@ public class OccupiedRentusBaseInstance extends GeneralInstanceHandler {
 	public void onCreatureDetected(Npc detector, Creature detected) {
 		if (detected instanceof Player) {
 			if (detector.getNpcId() == 856056 && isXastaEventStarted.compareAndSet(false, true)) {
-				sp(236271, 521.33f, 499.49f, 179.946f, (byte) 27, 2000, "300620000_Xasta_Path");
+				sp(236271, 521.33f, 499.49f, 179.946f, (byte) 27, 2000, "NPCPathNamed_path1");
 				detector.getController().delete();
 				sendMsg(SM_SYSTEM_MESSAGE.STR_MSG_IDYUN_RASTA_SPAWN_01());
 				sendMsg(SM_SYSTEM_MESSAGE.STR_MSG_IDYUN_RASTA_SPAWN_02(), 2000);

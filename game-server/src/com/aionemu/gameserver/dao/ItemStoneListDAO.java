@@ -34,66 +34,73 @@ public class ItemStoneListDAO {
 	public static final String INSERT_QUERY = "INSERT INTO `item_stones` (`item_unique_id`, `item_id`, `slot`, `category`, `polishNumber`, `polishCharge`, `proc_count`) VALUES (?,?,?,?,?,?,?)";
 	public static final String UPDATE_QUERY = "UPDATE `item_stones` SET `item_id`=?, `slot`=?, `polishNumber`=?, `polishCharge`=?, `proc_count`=? where `item_unique_id`=? AND `category`=?";
 	public static final String DELETE_QUERY = "DELETE FROM `item_stones` WHERE `item_unique_id`=? AND slot=? AND category=?";
-	public static final String SELECT_QUERY = "SELECT `item_id`, `slot`, `category`, `polishNumber`, `polishCharge`, `proc_count` FROM `item_stones` WHERE `item_unique_id`=?";
+	private static final String SELECT_QUERY = "SELECT `item_unique_id`, `item_id`, `slot`, `category`, `polishNumber`, `polishCharge`, `proc_count` FROM `item_stones` WHERE `item_unique_id` IN (?%s)";
+	private static final int SELECT_BATCH_SIZE = 1000;
 
 	public static void load(Collection<Item> items) {
-		List<Item> validItems = items.stream().filter(i -> i.getItemTemplate().isArmor() || i.getItemTemplate().isWeapon()).collect(Collectors.toList());
+		Map<Integer, Item> validItems = new HashMap<>();
+		for (Item item : items) {
+			if (item.getItemTemplate().isArmor() || item.getItemTemplate().isWeapon())
+				validItems.put(item.getObjectId(), item);
+		}
 		if (validItems.isEmpty())
 			return;
-		try (Connection con = DatabaseFactory.getConnection(); PreparedStatement stmt = con.prepareStatement(SELECT_QUERY)) {
-			for (Item item : validItems) {
-				stmt.setInt(1, item.getObjectId());
-				try (ResultSet rset = stmt.executeQuery()) {
-					while (rset.next()) {
-						int itemId = rset.getInt("item_id");
-						int slot = rset.getInt("slot");
-						int stoneType = rset.getInt("category");
-						int activatedCount = rset.getInt("proc_count");
-						switch (stoneType) {
-							case 0:
-								if (item.getSockets(false) <= item.getItemStonesSize()) {
-									log.warn("Deleting manastone {} due to slot overload from {}", itemId, item);
-									deleteItemStone(con, item.getObjectId(), slot, stoneType);
-									continue;
-								}
-								if (DataManager.ITEM_DATA.getItemTemplate(itemId).getItemGroup() == ItemGroup.SPECIAL_MANASTONE
-									&& slot >= item.getItemTemplate().getSpecialSlots()) {
-									log.warn("Deleting special manastone {} from normal slot of {}", itemId, item);
-									deleteItemStone(con, item.getObjectId(), slot, stoneType);
-									continue;
-								}
-								item.getItemStones().add(new ManaStone(item.getObjectId(), itemId, slot, PersistentState.UPDATED));
-								break;
-							case 1:
-								item.addGodStone(itemId, activatedCount);
-								GodStone godstone = item.getGodStone();
-								if (godstone != null)
-									godstone.setPersistentState(PersistentState.UPDATED);
-								break;
-							case 2:
-								if (item.getSockets(true) <= item.getFusionStonesSize()) {
-									log.warn("Deleting manastone {} due to slot overload from fusioned item of {}", itemId, item);
-									deleteItemStone(con, item.getObjectId(), slot, stoneType);
-									continue;
-								}
-								if (DataManager.ITEM_DATA.getItemTemplate(itemId).getItemGroup() == ItemGroup.SPECIAL_MANASTONE
-									&& slot >= item.getFusionedItemTemplate().getSpecialSlots()) {
-									log.warn("Deleting special manastone {} from normal slot of fusioned item of {}", itemId, item);
-									deleteItemStone(con, item.getObjectId(), slot, stoneType);
-									continue;
-								}
-								item.getFusionStones().add(new ManaStone(item.getObjectId(), itemId, slot, PersistentState.UPDATED));
-								break;
-							case 3:
-								item.setIdianStone(
-									new IdianStone(itemId, PersistentState.UPDATE_REQUIRED, item, rset.getInt("polishNumber"), rset.getInt("polishCharge")));
-								break;
-						}
-					}
-				}
-			}
+		List<Integer> itemIds = new ArrayList<>(validItems.keySet());
+		try (Connection con = DatabaseFactory.getConnection()) {
+			for (int from = 0; from < itemIds.size(); from += SELECT_BATCH_SIZE)
+				loadBatch(con, validItems, itemIds.subList(from, Math.min(from + SELECT_BATCH_SIZE, itemIds.size())));
 		} catch (Exception e) {
-			log.error("Could not restore ItemStoneList data from DB: {}", e.getMessage(), e);
+			log.error("Could not restore ItemStoneList data from DB", e);
+		}
+	}
+
+	private static void loadBatch(Connection con, Map<Integer, Item> validItems, List<Integer> itemIds) throws SQLException {
+		String sql = SELECT_QUERY.formatted(",?".repeat(itemIds.size() - 1));
+		try (PreparedStatement stmt = con.prepareStatement(sql)) {
+			for (int i = 0; i < itemIds.size(); i++)
+				stmt.setInt(i + 1, itemIds.get(i));
+			try (ResultSet rset = stmt.executeQuery()) {
+				while (rset.next())
+					loadItemStone(con, validItems.get(rset.getInt("item_unique_id")), rset);
+			}
+		}
+	}
+
+	private static void loadItemStone(Connection con, Item item, ResultSet rset) throws SQLException {
+		int itemId = rset.getInt("item_id");
+		int slot = rset.getInt("slot");
+		int stoneType = rset.getInt("category");
+		switch (stoneType) {
+			case 0 -> {
+				if (item.getSockets(false) <= item.getItemStonesSize()) {
+					log.warn("Deleting manastone {} due to slot overload from {}", itemId, item);
+					deleteItemStone(con, item.getObjectId(), slot, stoneType);
+				} else if (DataManager.ITEM_DATA.getItemTemplate(itemId).getItemGroup() == ItemGroup.SPECIAL_MANASTONE
+					&& slot >= item.getItemTemplate().getSpecialSlots()) {
+					log.warn("Deleting special manastone {} from normal slot of {}", itemId, item);
+					deleteItemStone(con, item.getObjectId(), slot, stoneType);
+				} else
+					item.getItemStones().add(new ManaStone(item.getObjectId(), itemId, slot, PersistentState.UPDATED));
+			}
+			case 1 -> {
+				item.addGodStone(itemId, rset.getInt("proc_count"));
+				GodStone godstone = item.getGodStone();
+				if (godstone != null)
+					godstone.setPersistentState(PersistentState.UPDATED);
+			}
+			case 2 -> {
+				if (item.getSockets(true) <= item.getFusionStonesSize()) {
+					log.warn("Deleting manastone {} due to slot overload from fusioned item of {}", itemId, item);
+					deleteItemStone(con, item.getObjectId(), slot, stoneType);
+				} else if (DataManager.ITEM_DATA.getItemTemplate(itemId).getItemGroup() == ItemGroup.SPECIAL_MANASTONE
+					&& slot >= item.getFusionedItemTemplate().getSpecialSlots()) {
+					log.warn("Deleting special manastone {} from normal slot of fusioned item of {}", itemId, item);
+					deleteItemStone(con, item.getObjectId(), slot, stoneType);
+				} else
+					item.getFusionStones().add(new ManaStone(item.getObjectId(), itemId, slot, PersistentState.UPDATED));
+			}
+			case 3 -> item.setIdianStone(
+				new IdianStone(itemId, PersistentState.UPDATE_REQUIRED, item, rset.getInt("polishNumber"), rset.getInt("polishCharge")));
 		}
 	}
 

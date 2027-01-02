@@ -26,4 +26,11 @@ public abstract class VisibleObjectTemplate implements L10n {
 		return BoundRadius.ZERO;
 	}
 
+	/**
+	 * @return the talk/interaction distance of this object, or 0 if it cannot be interacted with
+	 */
+	public int getTalkDistance() {
+		return 0;
+	}
+
 }

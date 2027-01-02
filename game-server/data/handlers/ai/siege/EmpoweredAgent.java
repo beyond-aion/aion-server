@@ -14,7 +14,6 @@ import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.HpPhases;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
-import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
@@ -29,6 +28,7 @@ import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.stats.container.StatEnum;
 import com.aionemu.gameserver.model.templates.npcskill.NpcSkillTargetAttribute;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
+import com.aionemu.gameserver.model.templates.walker.RouteStep;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.services.siege.AgentSiege;
 import com.aionemu.gameserver.skillengine.SkillEngine;
@@ -69,11 +69,11 @@ public class EmpoweredAgent extends AbstractSiegeProtectorAI implements HpPhases
 		switch (getOwner().getNpcId()) {
 			case 235064 -> {
 				Collections.addAll(guardIds, 235334, 235335, 235336, 235337, 235338, 235339);
-				startWalking("600100000_npcpathgod_l");
+				startWalking("NPCPathGOD_L_4.2");
 			}
 			case 235065 -> {
 				Collections.addAll(guardIds, 235340, 235341, 235342, 235343, 235344, 235345);
-				startWalking("600100000_npcpathgod_d");
+				ThreadPoolManager.getInstance().schedule(() -> startWalking("NPCPathGOD_D_4.4"), 2000);
 			}
 		}
 	}
@@ -101,8 +101,10 @@ public class EmpoweredAgent extends AbstractSiegeProtectorAI implements HpPhases
 
 	@Override
 	protected void handleMoveArrived() {
+		RouteStep step = getOwner().getMoveController().getCurrentStep();
+		boolean reachedDestination = step != null && step.getRestTime() > 0 && isDestinationReached();
 		super.handleMoveArrived();
-		if (getOwner().getMoveController().getCurrentStep().isLastStep() && isDestinationReached() && isWalkingCompleted.compareAndSet(false, true))
+		if (reachedDestination && isWalkingCompleted.compareAndSet(false, true))
 			onDestinationArrived();
 	}
 
@@ -214,14 +216,6 @@ public class EmpoweredAgent extends AbstractSiegeProtectorAI implements HpPhases
 		despawnFlag();
 		cancelActivationTask();
 		super.handleDespawned();
-	}
-
-	@Override
-	public boolean ask(AIQuestion question) {
-		return switch (question) {
-			case ALLOW_RESPAWN, REMOVE_EFFECTS_ON_MAP_REGION_DEACTIVATE -> false;
-			default -> super.ask(question);
-		};
 	}
 
 	@Override

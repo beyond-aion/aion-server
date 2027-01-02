@@ -1,8 +1,11 @@
 package com.aionemu.gameserver.utils;
 
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+
 import com.aionemu.gameserver.controllers.movement.CreatureMoveController;
 import com.aionemu.gameserver.model.gameobjects.Creature;
-import com.aionemu.gameserver.model.gameobjects.HouseObject;
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
@@ -214,6 +217,20 @@ public class PositionUtil {
 	}
 
 	/**
+	 * Calculates each distance only once, since sorting fails if objects move meanwhile.
+	 *
+	 * @return The objects in a new list, those nearest to the center first.
+	 */
+	public static <T extends VisibleObject> List<T> sortByDistance(Collection<T> objects, VisibleObject center) {
+		record ObjectDistance<T>(T object, double distance) {}
+		return objects.stream()
+			.map(object -> new ObjectDistance<>(object, getDistance(center, object)))
+			.sorted(Comparator.comparingDouble(ObjectDistance::distance))
+			.map(ObjectDistance::object)
+			.toList();
+	}
+
+	/**
 	 * @return The distance between two points (3D coordinates)
 	 */
 	public static double getDistance(float x1, float y1, float z1, float x2, float y2, float z2) {
@@ -305,14 +322,12 @@ public class PositionUtil {
 		return offset;
 	}
 
-	public static boolean isInTalkRange(Creature creature, Npc npc) {
-		float range = npc.getObjectTemplate().getTalkDistance() + 1;
-		return isInRange(npc, creature, range, false);
+	public static boolean isInTalkRange(Creature creature, VisibleObject object) {
+		return object.getObjectTemplate() != null && isInTalkRange(creature, object, object.getObjectTemplate().getTalkDistance());
 	}
 
-	public static boolean isInTalkRange(Creature creature, HouseObject<?> houseObject) {
-		float range = houseObject.getObjectTemplate().getTalkingDistance() + 1;
-		return isInRange(houseObject, creature, range, false);
+	public static boolean isInTalkRange(Creature creature, VisibleObject object, float talkRange) {
+		return talkRange > 0 && isInRange(object, creature, talkRange + 0.01f, false);
 	}
 
 	/**

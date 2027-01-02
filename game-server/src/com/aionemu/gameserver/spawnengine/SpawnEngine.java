@@ -1,6 +1,8 @@
 package com.aionemu.gameserver.spawnengine;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import org.slf4j.Logger;
@@ -18,6 +20,7 @@ import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.riftspawns.RiftSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.siegespawns.SiegeSpawnTemplate;
 import com.aionemu.gameserver.model.templates.spawns.vortexspawns.VortexSpawnTemplate;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
 import com.aionemu.gameserver.services.HousingService;
 import com.aionemu.gameserver.services.rift.RiftManager;
 import com.aionemu.gameserver.world.World;
@@ -175,8 +178,25 @@ public class SpawnEngine {
 					}
 				}
 			}
-			if (eventTemplate == null)
+			if (eventTemplate == null) {
+				Map<String, Integer> rowlessWalkerCounts = new HashMap<>();
+				for (SpawnGroup spawn : worldSpawns) {
+					if (spawn.getEventTemplate() != null || spawn.getDifficultId() != 0 && spawn.getDifficultId() != difficultId || spawn.hasPool())
+						continue;
+					for (SpawnTemplate template : spawn.getSpawnTemplates()) {
+						String wid = template.getWalkerId();
+						if (wid != null) {
+							WalkerRoute route = DataManager.WALKER_DATA.getWalkerRoute(instance.getMapId(), wid);
+							if (route != null && (route.getRows() == null || route.getRows().length == 0)) {
+								String key = route.getRouteId() + ":" + ClusteredNpc.getPositionHash(template.getX(), template.getY());
+								if (rowlessWalkerCounts.merge(key, 1, Integer::sum) == 2)
+									log.warn("No rows defined for walker route {} on map {} (used by multiple spawn spots)", route.getRouteId(), instance.getMapId());
+							}
+						}
+					}
+				}
 				WalkerFormator.organizeAndSpawn(instance.getMapId(), instance.getInstanceId());
+			}
 		}
 		if (spawnedCounter > 0) {
 			if (eventTemplate == null)

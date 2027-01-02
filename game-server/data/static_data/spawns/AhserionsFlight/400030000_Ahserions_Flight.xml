@@ -41,7 +41,7 @@
 			<ahserion_stage_spawn stage="4">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="392.054" y="396.591" z="688.869" h="105" walker_id="gab1_sub_potal_1" />
+					<spot x="392.054" y="396.591" z="688.869" h="105" route="Potal_1" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -52,7 +52,7 @@
 			<ahserion_stage_spawn stage="5">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="392.065" y="396.602" z="688.869" h="105" walker_id="gab1_sub_potal_1" />
+					<spot x="392.065" y="396.602" z="688.869" h="105" route="Potal_1" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -83,7 +83,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="510.648" y="352.299" z="684.595" h="75" walker_id="gab1_sub_tank_1" />
+					<spot x="510.648" y="352.299" z="684.595" h="75" route="Tank_1" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="181">
@@ -104,7 +104,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="672.154" y="513.835" z="684.233" h="75" walker_id="gab1_sub_tank_3" />
+					<spot x="672.154" y="513.835" z="684.233" h="75" route="Tank_3" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="182">
@@ -125,7 +125,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="508.026" y="677.598" z="684.120" h="75" walker_id="gab1_sub_tank_4" />
+					<spot x="508.026" y="677.598" z="684.120" h="75" route="Tank_4" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="183">
@@ -146,7 +146,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="343.126" y="511.107" z="683.921" h="75" walker_id="gab1_sub_tank_2" />
+					<spot x="343.126" y="511.107" z="683.921" h="75" route="Tank_2" />
 				</spawn>
 			</ahserion_stage_spawn>
 		</ahserion_spawn>
@@ -190,7 +190,7 @@
 			<ahserion_stage_spawn stage="4">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="392.278" y="629.032" z="688.869" h="75" walker_id="gab1_sub_potal_2" />
+					<spot x="392.278" y="629.032" z="688.869" h="75" route="Potal_2" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -201,7 +201,7 @@
 			<ahserion_stage_spawn stage="5">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="392.125" y="629.241" z="688.869" h="75" walker_id="gab1_sub_potal_2" />
+					<spot x="392.125" y="629.241" z="688.869" h="75" route="Potal_2" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -232,7 +232,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="510.648" y="352.299" z="684.595" h="75" walker_id="gab1_sub_tank_1" />
+					<spot x="510.648" y="352.299" z="684.595" h="75" route="Tank_1" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="181">
@@ -253,7 +253,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="672.154" y="513.835" z="684.233" h="75" walker_id="gab1_sub_tank_3" />
+					<spot x="672.154" y="513.835" z="684.233" h="75" route="Tank_3" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="182">
@@ -274,7 +274,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="508.026" y="677.598" z="684.120" h="75" walker_id="gab1_sub_tank_4" />
+					<spot x="508.026" y="677.598" z="684.120" h="75" route="Tank_4" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="183">
@@ -295,7 +295,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="343.126" y="511.107" z="683.921" h="75" walker_id="gab1_sub_tank_2" />
+					<spot x="343.126" y="511.107" z="683.921" h="75" route="Tank_2" />
 				</spawn>
 			</ahserion_stage_spawn>
 		</ahserion_spawn>
@@ -339,7 +339,7 @@
 			<ahserion_stage_spawn stage="4">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="625.677" y="630.032" z="688.869" h="45" walker_id="gab1_sub_potal_4" />
+					<spot x="625.677" y="630.032" z="688.869" h="45" route="Potal_4" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -350,7 +350,7 @@
 			<ahserion_stage_spawn stage="5">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="625.727" y="630.084" z="688.869" h="45" walker_id="gab1_sub_potal_4" />
+					<spot x="625.727" y="630.084" z="688.869" h="45" route="Potal_4" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -381,7 +381,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="510.648" y="352.299" z="684.595" h="75" walker_id="gab1_sub_tank_1" />
+					<spot x="510.648" y="352.299" z="684.595" h="75" route="Tank_1" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="181">
@@ -402,7 +402,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="672.154" y="513.835" z="684.233" h="75" walker_id="gab1_sub_tank_3" />
+					<spot x="672.154" y="513.835" z="684.233" h="75" route="Tank_3" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="182">
@@ -423,7 +423,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="508.026" y="677.598" z="684.120" h="75" walker_id="gab1_sub_tank_4" />
+					<spot x="508.026" y="677.598" z="684.120" h="75" route="Tank_4" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="183">
@@ -444,7 +444,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="343.126" y="511.107" z="683.921" h="75" walker_id="gab1_sub_tank_2" />
+					<spot x="343.126" y="511.107" z="683.921" h="75" route="Tank_2" />
 				</spawn>
 			</ahserion_stage_spawn>
 		</ahserion_spawn>
@@ -488,7 +488,7 @@
 			<ahserion_stage_spawn stage="4">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="626.546" y="395.725" z="688.869" h="15" walker_id="gab1_sub_potal_3" />
+					<spot x="626.546" y="395.725" z="688.869" h="15" route="Potal_3" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -499,7 +499,7 @@
 			<ahserion_stage_spawn stage="5">
 				<!-- Ahserion Troopers Commander -->
 				<spawn npc_id="297184">
-					<spot x="626.574" y="395.676" z="688.869" h="15" walker_id="gab1_sub_potal_3" />
+					<spot x="626.574" y="395.676" z="688.869" h="15" route="Potal_3" />
 				</spawn>
 				<!-- Ahserion Troopers Assault Pod -->
 				<spawn npc_id="297352">
@@ -530,7 +530,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="510.648" y="352.299" z="684.595" h="75" walker_id="gab1_sub_tank_1" />
+					<spot x="510.648" y="352.299" z="684.595" h="75" route="Tank_1" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="181">
@@ -551,7 +551,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="672.154" y="513.835" z="684.233" h="75" walker_id="gab1_sub_tank_3" />
+					<spot x="672.154" y="513.835" z="684.233" h="75" route="Tank_3" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="182">
@@ -572,7 +572,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="508.026" y="677.598" z="684.120" h="75" walker_id="gab1_sub_tank_4" />
+					<spot x="508.026" y="677.598" z="684.120" h="75" route="Tank_4" />
 				</spawn>
 			</ahserion_stage_spawn>
 			<ahserion_stage_spawn stage="183">
@@ -593,7 +593,7 @@
 				</spawn>
 				<!-- Ahserion Reserve Assault Leader -->
 				<spawn npc_id="297185">
-					<spot x="343.126" y="511.107" z="683.921" h="75" walker_id="gab1_sub_tank_2" />
+					<spot x="343.126" y="511.107" z="683.921" h="75" route="Tank_2" />
 				</spawn>
 			</ahserion_stage_spawn>
 		</ahserion_spawn>
@@ -707,25 +707,25 @@
 				<!-- Ahserion Reserve Elite Striker -->
 				<spawn npc_id="277196">
 					<!-- Belus -->
-					<spot x="442.939" y="395.843" z="686.850" h="45" walker_id="gab1_sub_npcpath08_path9" />
-					<spot x="446.293" y="399.598" z="686.841" h="45" walker_id="gab1_sub_npcpath08_path10" />
-					<spot x="391.720" y="446.175" z="686.821" h="105" walker_id="gab1_sub_npcpath08_path11" />
-					<spot x="395.206" y="449.728" z="686.823" h="105" walker_id="gab1_sub_npcpath08_path12" />
+					<spot x="442.939" y="395.843" z="686.850" h="45" route="NPCPath08_Path9" />
+					<spot x="446.293" y="399.598" z="686.841" h="45" route="NPCPath08_Path10" />
+					<spot x="391.720" y="446.175" z="686.821" h="105" route="NPCPath08_Path11" />
+					<spot x="395.206" y="449.728" z="686.823" h="105" route="NPCPath08_Path12" />
 					<!-- Aspida -->
-					<spot x="394.496" y="575.874" z="686.846" h="15" walker_id="gab1_sub_npcpath08_path13" />
-					<spot x="391.264" y="579.172" z="686.845" h="15" walker_id="gab1_sub_npcpath08_path14" />
-					<spot x="442.352" y="629.749" z="686.835" h="15" walker_id="gab1_sub_npcpath08_path21" />
-					<spot x="445.584" y="626.450" z="686.834" h="15" walker_id="gab1_sub_npcpath08_path22" />
+					<spot x="394.496" y="575.874" z="686.846" h="15" route="NPCPath08_Path13" />
+					<spot x="391.264" y="579.172" z="686.845" h="15" route="NPCPath08_Path14" />
+					<spot x="442.352" y="629.749" z="686.835" h="15" route="NPCPath08_Path21" />
+					<spot x="445.584" y="626.450" z="686.834" h="15" route="NPCPath08_Path22" />
 					<!-- Atanatos -->
-					<spot x="574.820" y="631.068" z="686.849" h="105" walker_id="gab1_sub_npcpath08_path17" />
-					<spot x="570.932" y="627.208" z="686.849" h="105" walker_id="gab1_sub_npcpath08_path18" />
-					<spot x="622.202" y="576.450" z="686.797" h="45" walker_id="gab1_sub_npcpath08_path19" />
-					<spot x="626.326" y="580.716" z="686.794" h="45" walker_id="gab1_sub_npcpath08_path20" />
+					<spot x="574.820" y="631.068" z="686.849" h="105" route="NPCPath08_Path17" />
+					<spot x="570.932" y="627.208" z="686.849" h="105" route="NPCPath08_Path18" />
+					<spot x="622.202" y="576.450" z="686.797" h="45" route="NPCPath08_Path19" />
+					<spot x="626.326" y="580.716" z="686.794" h="45" route="NPCPath08_Path20" />
 					<!-- Disillon -->
-					<spot x="575.713" y="396.750" z="686.834" h="15" walker_id="gab1_sub_npcpath08_path4" />
-					<spot x="572.369" y="400.235" z="686.831" h="15" walker_id="gab1_sub_npcpath08_path6" />
-					<spot x="622.076" y="451.732" z="686.839" h="75" walker_id="gab1_sub_npcpath08_path7" />
-					<spot x="626.618" y="447.453" z="686.844" h="75" walker_id="gab1_sub_npcpath08_path8" />
+					<spot x="575.713" y="396.750" z="686.834" h="15" route="NPCPath08_Path4" />
+					<spot x="572.369" y="400.235" z="686.831" h="15" route="NPCPath08_Path6" />
+					<spot x="622.076" y="451.732" z="686.839" h="75" route="NPCPath08_Path7" />
+					<spot x="626.618" y="447.453" z="686.844" h="75" route="NPCPath08_Path8" />
 				</spawn>
 				<!-- Ahserion Reserve Magus -->
 				<spawn npc_id="277198">

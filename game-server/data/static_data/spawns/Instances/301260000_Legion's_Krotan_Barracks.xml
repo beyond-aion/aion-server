@@ -99,15 +99,15 @@
 		<spawn npc_id="233619">
 			<spot x="501.009" y="339.539" z="180.327" h="26"/>
 			<spot x="506.734" y="728.137" z="191.864" h="5"/>
-			<spot x="507.12" y="694.32" z="191.62462" h="55" walker_id="98B13F446A4E3DCD4D9A5E634E74AE5BFD8DEA9F"/>
-			<spot x="512.83" y="565.31" z="176.38977" h="40" walker_id="26829D7CEAD93B3FD481955CA0E0E76674BEC131"/>
+			<spot x="507.12" y="694.32" z="191.62462" h="55" route="P_MobPath_Crotan_DrakanFiHigh_65_Ae_3"/>
+			<spot x="512.83" y="565.31" z="176.38977" h="40" route="P_MobPath_Crotan_DrakanFiHigh_65_Ae_2"/>
 			<spot x="521.085" y="515.373" z="176.339" h="98"/>
 			<spot x="524.568" y="615.33" z="180.583" h="94"/>
-			<spot x="526.52" y="376.9" z="179.91246" h="117" walker_id="E681554EC288711595659C0B412AEDDC1777A770"/>
+			<spot x="526.52" y="376.9" z="179.91246" h="117" route="P_MobPath_Crotan_DrakanFiHigh_65_Ae"/>
 			<spot x="531.598" y="515.463" z="176.339" h="99"/>
 			<spot x="544.444" y="632.29" z="180.785" h="119"/>
 			<spot x="544.522" y="447.391" z="180.913" h="118"/>
-			<spot x="545.09" y="694.58" z="191.6523" h="9" walker_id="099F664E4735EC0745C1A7E09E8037362F115D0D"/>
+			<spot x="545.09" y="694.58" z="191.6523" h="9" route="P_MobPath_Crotan_DrakanFiHigh_65_Ae_4"/>
 			<spot x="547.342" y="544.272" z="176.894" h="82"/>
 			<spot x="547.576" y="586.453" z="176.894" h="35"/>
 			<spot x="548.461" y="313.676" z="180.799" h="53"/>
@@ -122,7 +122,7 @@
 			<spot x="511.106" y="324.5" z="179.912" h="20"/>
 			<spot x="522.829" y="652.106" z="180.634" h="43"/>
 			<spot x="524.488" y="551.509" z="176.39" h="38"/>
-			<spot x="526.41" y="587.26" z="176.38977" h="34" walker_id="BEC05F5A27E0448BA19B4FA680756FAC8312A6D8"/>
+			<spot x="526.41" y="587.26" z="176.38977" h="34" route="P_MobPath_Crotan_DrakanWiHigh_65_Ae"/>
 			<spot x="543.278" y="448.747" z="180.912" h="28"/>
 			<spot x="548.983" y="546.008" z="176.894" h="103"/>
 			<spot x="551.659" y="339.567" z="180.327" h="107"/>
@@ -144,14 +144,14 @@
 		<spawn npc_id="233609">
 			<spot x="615.855" y="573.966" z="191.192" h="86"/>
 			<spot x="633.262" y="562.816" z="189.766" h="67"/>
-			<spot x="636.62" y="362.96" z="196.47536" h="105" walker_id="A1998054824AE27CE7BE6AB8E1726606D57415A2"/>
-			<spot x="636.66" y="424.51" z="196.79149" h="33" walker_id="0EAFFCC2C870B662130D777017E7B08866A49127"/>
+			<spot x="636.62" y="362.96" z="196.47536" h="105" route="P_MobPath_Crotan_NagaWiHigh_65_Ae_2"/>
+			<spot x="636.66" y="424.51" z="196.79149" h="33" route="P_MobPath_Crotan_NagaWiHigh_65_Ae"/>
 			<spot x="644.807" y="586.418" z="189.766" h="109"/>
 		</spawn>
 		<!-- Baranath Magus -->
 		<spawn npc_id="233617">
 			<spot x="521.116" y="278.594" z="180.289" h="15"/>
-			<spot x="526.25" y="315.08" z="179.91246" h="79" walker_id="9D6A01087EE002B2E3603B9B3A39198FFC1D0385"/>
+			<spot x="526.25" y="315.08" z="179.91246" h="79" route="P_MobPath_Crotan_DrakanWi_65_Ae"/>
 			<spot x="544.604" y="415.199" z="180.926" h="44"/>
 			<spot x="546.954" y="311.839" z="180.799" h="113"/>
 		</spawn>
@@ -160,7 +160,7 @@
 			<spot x="503.324" y="545.449" z="176.894" h="75"/>
 			<spot x="504.869" y="586.314" z="176.894" h="105"/>
 			<spot x="510.776" y="415.784" z="180.897" h="81"/>
-			<spot x="512.99" y="631.98" z="180.084" h="118" walker_id="DEB80587420A2E269534306B32C80CFB7FB4AA8C"/>
+			<spot x="512.99" y="631.98" z="180.084" h="118" route="P_MobPath_Crotan_DrakanPrHigh_65_Ae"/>
 			<spot x="526.944" y="715.542" z="191.864" h="74"/>
 			<spot x="528.62" y="551.485" z="176.39" h="5"/>
 			<spot x="529.616" y="452.023" z="179.52" h="10"/>
@@ -179,7 +179,7 @@
 		</spawn>
 		<!-- Baranath Finder -->
 		<spawn npc_id="233616">
-			<spot x="517.4" y="343.02" z="179.91246" h="110" walker_id="9E8AEF091081723243FB8EB20651F2D581884A09"/>
+			<spot x="517.4" y="343.02" z="179.91246" h="110" route="P_MobPath_Crotan_DrakanAs_45_Ae"/>
 			<spot x="522.849" y="301.284" z="181.119" h="92"/>
 			<spot x="529.919" y="301.335" z="181.119" h="70"/>
 		</spawn>
@@ -196,9 +196,9 @@
 		</spawn>
 		<!-- Baranath Elite Healer -->
 		<spawn npc_id="233594">
-			<spot x="411.11" y="217.15" z="190.18983" h="100" walker_id="A26FAD4F14F175BCD436BCD276EBA1385435C414"/>
+			<spot x="411.11" y="217.15" z="190.18983" h="100" route="P_MobPath_Crotan_LizardPr_65_Ae_2"/>
 			<spot x="432.962" y="258.825" z="191.79" h="54"/>
-			<spot x="503.5" y="215.28" z="179.14668" h="51" walker_id="1313B8BAACB8855A9A4FE9530E1FD8CDF3EDC6DB"/>
+			<spot x="503.5" y="215.28" z="179.14668" h="51" route="P_MobPath_Crotan_LizardPr_65_Ae"/>
 			<spot x="552.192" y="199.631" z="179.147" h="46"/>
 		</spawn>
 		<!-- Baranath Elite Healer -->
@@ -209,7 +209,7 @@
 		</spawn>
 		<!-- Baranath Hospitaller -->
 		<spawn npc_id="233598">
-			<spot x="400.63" y="455.24" z="196.79149" h="56" walker_id="ED9AE8CE049D2CEA4956F1AA43A444D5FE21C4DA"/>
+			<spot x="400.63" y="455.24" z="196.79149" h="56" route="P_MobPath_Crotan_LizardPrHigh_65_Ae"/>
 			<spot x="408.476" y="540.809" z="189.79" h="114"/>
 			<spot x="418.461" y="563.056" z="189.766" h="85"/>
 			<spot x="427.799" y="652.107" z="185.244" h="21"/>
@@ -230,8 +230,8 @@
 		<!-- Baranath Juggernaut -->
 		<spawn npc_id="233595">
 			<spot x="405.055" y="280.878" z="190.362" h="41"/>
-			<spot x="410.48" y="242.19" z="190.36212" h="117" walker_id="C7637CEF258DAE6B48307BCF96FFA2D1627EE9FB"/>
-			<spot x="413.87" y="588.43" z="189.76634" h="37" walker_id="910FA6277436540792FA275EB4AA1B7A31DA66F2"/>
+			<spot x="410.48" y="242.19" z="190.36212" h="117" route="P_MobPath_Crotan_LizardFiHigh_65_Ae"/>
+			<spot x="413.87" y="588.43" z="189.76634" h="37" route="P_MobPath_Crotan_LizardFiHigh_65_Ae_2"/>
 			<spot x="416.462" y="604.486" z="189.766" h="38"/>
 			<spot x="418.962" y="540.787" z="189.79" h="117"/>
 			<spot x="423.733" y="654.491" z="185.245" h="15"/>
@@ -255,7 +255,7 @@
 		</spawn>
 		<!-- Baranath Justicar -->
 		<spawn npc_id="233610">
-			<spot x="598.35" y="695.74" z="184.01733" h="97" walker_id="F16759D03C90675D20F4C2AC9ECDA7EE3FD32673"/>
+			<spot x="598.35" y="695.74" z="184.01733" h="97" route="P_MobPath_Crotan_NagaPrHigh_65_Ae"/>
 			<spot x="626.529" y="583.275" z="190.089" h="15"/>
 			<spot x="639.054" y="281.284" z="190.362" h="40"/>
 			<spot x="643.316" y="540.466" z="189.79" h="65"/>
@@ -267,11 +267,11 @@
 			<spot x="407.23" y="377.996" z="197.608" h="89"/>
 			<spot x="415.307" y="238.848" z="190.362" h="75"/>
 			<spot x="417.269" y="377.996" z="197.607" h="28"/>
-			<spot x="417.27" y="440.58" z="196.79149" h="99" walker_id="39DA3696A57773C7BAB16DAA687B24CCA10BE027"/>
+			<spot x="417.27" y="440.58" z="196.79149" h="99" route="P_MobPath_Crotan_LizardFi_65_Ae"/>
 			<spot x="428.516" y="244.064" z="191.765" h="38"/>
 			<spot x="474.177" y="195.808" z="179.471" h="30"/>
 			<spot x="506.929" y="193.644" z="179.152" h="87"/>
-			<spot x="528.33" y="198.85" z="178.15144" h="37" walker_id="C20A80047D6687F4E833C124091B2B1ED948E4C3"/>
+			<spot x="528.33" y="198.85" z="178.15144" h="37" route="P_MobPath_Crotan_LizardFi_45_Ae_2"/>
 			<spot x="549.451" y="194.14" z="179.148" h="9"/>
 		</spawn>
 		<!-- Baranath Elite Combatant -->
@@ -320,12 +320,12 @@
 		<!-- Baranath Elite Patrol -->
 		<spawn npc_id="233593">
 			<spot x="398.296" y="258.568" z="190.688" h="93"/>
-			<spot x="406.98" y="424.89" z="196.79149" h="69" walker_id="FA3E3F489D80E39901EEF4D86FAE9DACBFC05607"/>
+			<spot x="406.98" y="424.89" z="196.79149" h="69" route="P_MobPath_Crotan_LizardRa_65_Ae"/>
 			<spot x="414.682" y="220.107" z="190.24" h="108"/>
 			<spot x="420.61" y="265.253" z="190.667" h="106"/>
 			<spot x="431.427" y="411.667" z="197.147" h="114"/>
 			<spot x="503.797" y="198.888" z="179.149" h="9"/>
-			<spot x="543.36" y="229.71" z="179.17125" h="17" walker_id="1831F5DECA79B6D400856AC7678A3BB447A3D734"/>
+			<spot x="543.36" y="229.71" z="179.17125" h="17" route="P_MobPath_Crotan_LizardRa_65_Ae_2"/>
 		</spawn>
 		<!-- Baranath Elite Patrol -->
 		<spawn npc_id="233768">
@@ -348,11 +348,11 @@
 		</spawn>
 		<!-- Baranath Scourge -->
 		<spawn npc_id="233603">
-			<spot x="628.3" y="439.14" z="196.79149" h="95" walker_id="0F7ED483EA7BF14E909DBE15197D7388A758568C"/>
+			<spot x="628.3" y="439.14" z="196.79149" h="95" route="P_MobPath_Crotan_NagaFi_65_Ae"/>
 			<spot x="630.239" y="239.239" z="190.362" h="4"/>
 			<spot x="631.579" y="378.211" z="197.615" h="64"/>
-			<spot x="637.94" y="572.55" z="189.76634" h="96" walker_id="B71794F257E4D523CF1E8DCDE603C906D99E7B8F"/>
-			<spot x="638.07" y="528.06" z="190.60767" h="22" walker_id="03F313E26B4C5845A8C8F6C2FB32CA0ED6678388"/>
+			<spot x="637.94" y="572.55" z="189.76634" h="96" route="P_MobPath_Crotan_NagaFiHigh_65_Ae"/>
+			<spot x="638.07" y="528.06" z="190.60767" h="22" route="P_MobPath_Crotan_NagaFiHigh_65_Ae_2"/>
 			<spot x="639.614" y="220.294" z="190.199" h="74"/>
 			<spot x="641.213" y="264.527" z="190.362" h="103"/>
 			<spot x="658.205" y="405.882" z="197.691" h="78"/>
@@ -366,13 +366,13 @@
 			<spot x="616.641" y="404.174" z="197.691" h="77"/>
 			<spot x="621.472" y="443.74" z="196.791" h="81"/>
 			<spot x="625.642" y="259.979" z="190.677" h="18"/>
-			<spot x="635.41" y="216.39" z="190.12515" h="61" walker_id="5CD06D4E5CDDBBC21DB2351DA39E78BC465994FC"/>
+			<spot x="635.41" y="216.39" z="190.12515" h="61" route="P_MobPath_Crotan_NagaKn_65_Ae_2"/>
 			<spot x="642.259" y="378.214" z="197.615" h="112"/>
-			<spot x="652.66" y="254.3" z="191.72858" h="98" walker_id="27D24CCA9387B123D2FCE695C105CFE4E00347D5"/>
+			<spot x="652.66" y="254.3" z="191.72858" h="98" route="P_MobPath_Crotan_NagaKn_45_Ae"/>
 		</spawn>
 		<!-- Baranath Skirmisher -->
 		<spawn npc_id="233597">
-			<spot x="413.86" y="528.06" z="190.60648" h="67" walker_id="2F14DA6A34AE825543A858C6A0B0F567C10ADCE0"/>
+			<spot x="413.86" y="528.06" z="190.60648" h="67" route="P_MobPath_Crotan_LizardRaHigh_65_Ae_2"/>
 			<spot x="418.333" y="560.701" z="189.766" h="28"/>
 			<spot x="420.564" y="587.347" z="190.071" h="62"/>
 		</spawn>
@@ -390,9 +390,9 @@
 			<spot x="395.2" y="568.071" z="191.202" h="16"/>
 			<spot x="395.209" y="566.013" z="191.202" h="32"/>
 			<spot x="397.463" y="418.453" z="196.791" h="18"/>
-			<spot x="412.11" y="362.96" z="196.47536" h="30" walker_id="5DFBC7CCFD122BC84D9FEF1771ACCFBFBD453CE8"/>
+			<spot x="412.11" y="362.96" z="196.47536" h="30" route="P_MobPath_Crotan_LizardAsHigh_65_Ae"/>
 			<spot x="430.182" y="599.112" z="191.242" h="50"/>
-			<spot x="453.08" y="695.57" z="183.97017" h="31" walker_id="B6C1B6DE90C2B1B959D9AB2DD37067D142F553A4"/>
+			<spot x="453.08" y="695.57" z="183.97017" h="31" route="P_MobPath_Crotan_LizardAsHigh_65_Ae_2"/>
 		</spawn>
 		<!-- Baranath Elite Skullcrusher -->
 		<spawn npc_id="233771">
@@ -409,12 +409,12 @@
 			<spot x="504.827" y="543.667" z="176.894" h="102"/>
 			<spot x="509.072" y="632.072" z="180.785" h="42"/>
 			<spot x="511.313" y="446.504" z="180.899" h="83"/>
-			<spot x="515.85" y="431.87" z="179.83812" h="13" walker_id="3737A6AA5A5F3D22757A32DD42BC58DE1192CF16"/>
-			<spot x="522.9" y="588.53" z="176.38977" h="48" walker_id="FF8A583765F4BBBE2D8FC7ABE4DDCF2D8636767C"/>
-			<spot x="525.06" y="703.97" z="191.86424" h="20" walker_id="7885C5BDA24BB76706958A4DCC1556F1CA884D84" walker_index="2"/>
-			<spot x="526.52" y="545.12" z="176.38977" h="111" walker_id="A2A0699EE10ECAD1DC929EE148D7DFEDF7176D2D"/>
-			<spot x="526.73" y="502.18" z="177.23941" h="52" walker_id="F8534175EEB43C925BD70AA881B238CC11472D52"/>
-			<spot x="528.0" y="699.62" z="191.85046" h="17" walker_id="4BE8C1D022D8B2FB03C5B12D86D68E96522E206D" walker_index="1"/>
+			<spot x="515.85" y="431.87" z="179.83812" h="13" route="P_MobPath_Crotan_DrakanAsHigh_65_Ae"/>
+			<spot x="522.9" y="588.53" z="176.38977" h="48" route="P_MobPath_Crotan_DrakanAsHigh_45_Ae_3"/>
+			<spot x="525.06" y="703.97" z="191.86424" h="20" route="P_MobPath_Crotan_DrakanWiHigh_65_Ae_2" walker_index="2"/>
+			<spot x="526.52" y="545.12" z="176.38977" h="111" route="P_MobPath_Crotan_DrakanAsHigh_65_Ae_2"/>
+			<spot x="526.73" y="502.18" z="177.23941" h="52" route="P_MobPath_Crotan_DrakanAsHigh_65_Ae_5"/>
+			<spot x="528.0" y="699.62" z="191.85046" h="17" route="P_MobPath_Crotan_DrakanAsHigh_65_Ae_4" walker_index="1"/>
 			<spot x="529.191" y="615.33" z="180.583" h="16"/>
 			<spot x="532.193" y="433.747" z="179.52" h="55"/>
 			<spot x="547.644" y="724.15" z="191.864" h="115"/>
@@ -429,7 +429,7 @@
 		<spawn npc_id="233605">
 			<spot x="582.488" y="188.025" z="179.536" h="44"/>
 			<spot x="620.155" y="274.754" z="191.742" h="37"/>
-			<spot x="634.89" y="252.0" z="190.36212" h="67" walker_id="0234D6E2AE29A5604B0D0292DF852E06819DC13E"/>
+			<spot x="634.89" y="252.0" z="190.36212" h="67" route="P_MobPath_Crotan_NagaWi_65_Ae"/>
 			<spot x="658.527" y="258.576" z="191.801" h="20"/>
 			<spot x="664.796" y="440.222" z="197.701" h="74"/>
 		</spawn>
@@ -443,16 +443,16 @@
 			<spot x="398.288" y="261.306" z="190.688" h="65"/>
 			<spot x="406.598" y="217.529" z="190.204" h="58"/>
 			<spot x="415.381" y="280.732" z="190.362" h="98"/>
-			<spot x="415.87" y="250.27" z="190.36212" h="76" walker_id="397EFE5E381C26D7DCDA28656AF4B330CD5D4875"/>
-			<spot x="418.93" y="408.44" z="196.79149" h="60" walker_id="B8355461EC33B47A97E42D8BE28BD045327DC83B"/>
+			<spot x="415.87" y="250.27" z="190.36212" h="76" route="P_MobPath_Crotan_LizardAs_65_Ae_2"/>
+			<spot x="418.93" y="408.44" z="196.79149" h="60" route="P_MobPath_Crotan_LizardAs_65_Ae"/>
 			<spot x="426.567" y="430.817" z="196.791" h="61"/>
 			<spot x="522.91" y="236.988" z="179.147" h="98"/>
 			<spot x="528.51" y="236.971" z="179.147" h="60"/>
-			<spot x="536.23" y="188.0" z="179.14726" h="14" walker_id="E1B5DB358AD7ED74CF0DF4C8477AC8A4E3B4FCCE"/>
+			<spot x="536.23" y="188.0" z="179.14726" h="14" route="P_MobPath_Crotan_LizardAs_65_Ae_3"/>
 		</spawn>
 		<!-- Baranath Trooper -->
 		<spawn npc_id="233767">
-			<spot x="393.09" y="432.41" z="196.79149" h="71" walker_id="163F8F7BC168A4C1D8C4D4582F6D32EF198EF2F1"/>
+			<spot x="393.09" y="432.41" z="196.79149" h="71" route="P_MobPath_Crotan_LizardAsSleep_45_Ae"/>
 			<spot x="440.511" y="422.54" z="197.694" h="75"/>
 		</spawn>
 	</spawn_map>

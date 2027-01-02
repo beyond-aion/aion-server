@@ -1,6 +1,7 @@
 package com.aionemu.gameserver.services.player;
 
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.aionemu.gameserver.configs.main.CustomConfig;
@@ -134,21 +135,23 @@ public class PlayerService {
 		player.setRecipeList(PlayerRecipesDAO.load(player.getObjectId()));
 
 		account.getAccountWarehouse().setOwner(player);
+		List<Item> items = new ArrayList<>();
 		InventoryDAO.loadStorage(playerObjId, player.getInventory());
-		ItemStoneListDAO.load(player.getInventory().getItems());
-		ItemStoneListDAO.load(player.getEquipment().getEquippedItemsWithoutStigma());
+		items.addAll(player.getInventory().getItems());
+		items.addAll(player.getEquipment().getEquippedItems());
 
 		InventoryDAO.loadStorage(playerObjId, player.getWarehouse());
-		ItemStoneListDAO.load(player.getWarehouse().getItems());
+		items.addAll(player.getWarehouse().getItems());
 
 		for (Storage petBag : player.getPetBags()) {
 			InventoryDAO.loadStorage(playerObjId, petBag);
-			ItemStoneListDAO.load(petBag.getItems());
+			items.addAll(petBag.getItems());
 		}
 		for (Storage cabinet : player.getCabinets()) {
 			InventoryDAO.loadStorage(playerObjId, cabinet);
-			ItemStoneListDAO.load(cabinet.getItems());
+			items.addAll(cabinet.getItems());
 		}
+		ItemStoneListDAO.load(items);
 
 		// Apply equipment stats (items and manastones were loaded in account)
 		player.getEquipment().onLoadApplyEquipmentStats();

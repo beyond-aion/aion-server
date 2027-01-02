@@ -67,11 +67,11 @@
 		</spawn>
 		<!-- Hyperion Defense Elite Fighter -->
 		<spawn npc_id="231090">
-			<spot x="135.99" y="158.15" z="120.503235" h="43" walker_id="69D9391948A9A0FA094E70BB267F912B81A13B75"/>
+			<spot x="135.99" y="158.15" z="120.503235" h="43" route="NPCPathVriRm_Path_01"/>
 		</spawn>
 		<!-- Hyperion Defense Elite Gunner -->
 		<spawn npc_id="231091">
-			<spot x="119.5" y="117.81" z="121.282326" h="105" walker_id="405AFDF7738F54D50EE62FDE96B47F9353B63E25"/>
+			<spot x="119.5" y="117.81" z="121.282326" h="105" route="NPCPathVriRm_Path_02"/>
 		</spawn>
 		<!-- Hyperion Defense Elite Magus -->
 		<spawn npc_id="231087">

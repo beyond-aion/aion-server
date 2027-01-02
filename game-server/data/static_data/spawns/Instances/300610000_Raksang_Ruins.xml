@@ -34,14 +34,14 @@
 			<spot x="622.493" y="189.423" z="924.685" h="43"/>
 			<spot x="490.916" y="321.978" z="928.948" h="43"/>
 			<spot x="517.491" y="292.664" z="928.948" h="43"/>
-			<spot x="496.05" y="317.59" z="929.1009" h="13"/> <!--walker_id="374D219E14A3B73F4B8071FECE82C91C0E0173E1"/> -->
+			<spot x="496.05" y="317.59" z="929.1009" h="13" route="IDRaksha_2F_DrakanHealerCBone_57_Ae_3_NP"/>
 			<spot x="882.869" y="912.246" z="778.083" h="90"/>
-            <spot x="941.38" y="903.66" z="765.2845" h="61"/> <!--walker_id="9FEBDA098710FEE689E654A533B05F3FD451CFC7"/> -->
+            <spot x="929.42" y="903.12" z="766.2905" h="61" route="IDRaksha_3F_DrakanKnightBone_57_Ae_6_NP"/>
         </spawn>
 		<!-- Draconute Scout -->
         <spawn npc_id="236005">
 			<spot x="508.1076" y="334.66324" z="927.9906" h="74"/>
-			<spot x="525.508" y="316.753" z="927.991"/>
+			<spot x="533.51" y="305.66" z="927.9907" route="NPCPathIDRaksha_solo_4.8_alias1"/>
             <spot x="884.560" y="842.253" z="729.728" h="21"/>
             <spot x="918.248" y="835.458" z="727.289" h="14"/>
             <spot x="965.551" y="908.533" z="763.235" h="39"/>
@@ -49,25 +49,25 @@
 			<spot x="874.323" y="871.808" z="731.553" h="96"/>
 			<spot x="1005.541" y="785.194" z="743.5843"/>
 			<spot x="1006.685" y="790.150" z="744.2923"/>
-			<spot x="1009.6345" y="770.4454" z="741.05225" h="6"/> <!--walker_id="773B2C7611493C2E00E9CC85FF954E0177C8653F"/> -->
-			<spot x="1016.22" y="823.06" z="748.989" h="23"/> <!--walker_id="9804768C91575465C6644125F57E041504FA1ABC"/> -->
+			<spot x="1009.6345" y="770.4454" z="741.05225" h="6" route="IDRaksha_3F_NagaMageBone_57_ae_2_NP"/>
+			<spot x="1016.22" y="823.06" z="748.989" h="23" route="IDRaksha_3F_NagaMageBone_57_ae_3_NP"/>
 			<spot x="1023.977" y="834.627" z="752.6318" h="70"/>
 			<spot x="1024.867" y="842.917" z="754.7268" h="70"/>
         </spawn>
 		<!-- Drill Camp Guard -->
 		<spawn npc_id="236008">
 			<spot x="627.854" y="193.670" z="924.613" h="43"/>
-			<spot x="518.129" y="264.249" z="927.991" h="44"/> <!-- walker_id="B4B58BFD1CD6850957702D9B2760AE8956F232C0"/> -->
+			<spot x="518.129" y="264.249" z="927.991" h="44" route="IDRaksah_2F_DrakanScoutCBone_57_Ae_4_NP"/>
 			<spot x="494.494" y="395.714" z="927.975" h="13"/>
 			<spot x="850.987" y="838.102" z="733.678" h="63"/>
-			<spot x="934.889" y="808.04" z="734.074" h="37"/><!-- walker_id="ADD98D2D1D549730AE834870CD625DD5EA0A0990"/> -->
+			<spot x="934.889" y="808.04" z="734.074" h="37" route="IDRaksha_3F_NagaMageBone_57_ae_1_NP"/>
 			<spot x="1008.264" y="801.727" z="745.416"/>
-			<spot x="990.963" y="884.157" z="762.558" h="100"/><!-- walker_id="ADD98D2D1D549730AE834870CD625DD5EA0A0991"/> -->
+			<spot x="1002.16" y="893.89" z="762.5576" h="100" route="NPCPathIDRaksha_MOB_3F1"/>
 			<spot x="963.905" y="892.576" z="762.916" h="10"/>
 			<spot x="920.353" y="897.538" z="769.492" h="30"/>
-			<spot x="837.073" y="893.177" z="783.885" h="116"/><!-- walker_id="ADD98D2D1D549730AE834870CD625DD5EA0A0992"/> -->
+			<spot x="847.48" y="892.2" z="782.6472" h="116" route="IDRaksha_3F_NagamageGhost_57_Ae_4_NP"/>
 			<spot x="830.994" y="902.133" z="784.567" h="100"/>
-			<spot x="467.299" y="357.509" z="927.975" h="44"/> <!--walker_id="F4A054E21314050E33421363A3D55C25568A326D"/> -->
+			<spot x="467.299" y="357.509" z="927.975" h="44" route="IDRaksah_2F_DrakanFighterCBone_57_Ae_7_NP"/>
 			<spot x="408.262" y="816.544" z="163.289" h="70"/>
 		</spawn>
 		<!-- Drill Instructor Diplito -->
@@ -168,17 +168,17 @@
 		</spawn>
 		<!-- Trained Fierce Lapilima -->
 		<spawn npc_id="236018">
-			<spot x="326.29" y="500.03" z="120.95"/>
+			<spot x="326.29" y="500.03" z="120.95" route="IDRaksha_5F_DrakanfighterGhost_58_Ae_1_NP1"/>
 			<spot x="273.58" y="773.69" z="147.51"/>
 			<spot x="269.15" y="663.09" z="148.8"/>
 			<spot x="267.51" y="662.08" z="148.7"/>
-			<spot x="324.19" y="492.51" z="121.02"/>
+			<spot x="324.19" y="492.51" z="121.02" route="IDRaksha_5F_DrakanfighterGhost_58_Ae_1_NP"/>
 			<spot x="272.12" y="775.30" z="147.51"/>
 		</spawn>
 		<!-- Trained Lava Petrahulk -->
 		<spawn npc_id="236019">
 			<spot x="257.8432" y="726.0732" z="144.3568" h="90"/>
-			<spot x="350.89" y="595.53" z="138.35"/>
+			<spot x="350.89" y="595.53" z="138.35" route="IDRaksah_5F_DrakanScoutCBone_58_Ae_1_NP"/>
 		</spawn>
 		<!-- Trained Vespine -->
         <spawn npc_id="236009">

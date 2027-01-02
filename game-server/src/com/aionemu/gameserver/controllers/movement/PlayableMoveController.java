@@ -62,7 +62,7 @@ public abstract class PlayableMoveController<T extends Creature> extends Creatur
 			// anything which stops his movement, like a knockback, unregisters him, and without registering him again every step he would never move
 			PlayerMoveTaskManager.getInstance().addPlayer(owner);
 			if (sendMovePacket) { // send a new direction right away, instead of letting the next scheduled position update send it
-				this.movementMask = MovementMask.NPC_STARTMOVE;
+				this.movementMask = MovementMask.NPC_BASE;
 				sendForcedMovePacket();
 			}
 		}

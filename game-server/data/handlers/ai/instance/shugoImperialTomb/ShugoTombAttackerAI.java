@@ -1,7 +1,5 @@
 package ai.instance.shugoImperialTomb;
 
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -53,14 +51,13 @@ public class ShugoTombAttackerAI extends GeneralNpcAI {
 
 	protected void handleHate() {
 		EmoteManager.emoteStopAttacking(getOwner());
-		List<Npc> towers = new ArrayList<>(
-			npc_ids.stream().flatMap(id -> getOwner().getPosition().getWorldMapInstance().getNpcs(id).stream())
-							.filter(npc -> npc != null && !npc.isDead() && PositionUtil.isInRange(getOwner(), npc, 30)).toList());
+		List<Npc> towers = npc_ids.stream().flatMap(id -> getOwner().getPosition().getWorldMapInstance().getNpcs(id).stream())
+			.filter(npc -> npc != null && !npc.isDead() && PositionUtil.isInRange(getOwner(), npc, 30)).toList();
 
 		if (towers.isEmpty())
 			AIActions.deleteOwner(this);
 
-		towers.sort(Comparator.comparingDouble(npc -> PositionUtil.getDistance(getOwner(), npc)));
+		towers = PositionUtil.sortByDistance(towers, getOwner());
 
 		int hateToAdd = 1000000;
 		for (Npc tower : towers) {

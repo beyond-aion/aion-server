@@ -28,14 +28,12 @@ public class WalkerGroup {
 	private static final Logger log = LoggerFactory.getLogger(WalkerGroup.class);
 
 	private final List<ClusteredNpc> members;
-	private final WalkerGroupType type;
 	private final float walkerXpos;
 	private final float walkerYpos;
 	private final float groupWalkSpeed;
 	private final float groupRunSpeedFight;
 	private final int[] memberSteps;
 	private volatile int groupStep;
-	private final String versionId;
 	private boolean isSpawned;
 
 	public WalkerGroup(List<ClusteredNpc> members) {
@@ -44,8 +42,6 @@ public class WalkerGroup {
 		memberSteps = new int[members.size()];
 		walkerXpos = members.getFirst().getX();
 		walkerYpos = members.getFirst().getY();
-		type = members.getFirst().getWalkTemplate().getType();
-		versionId = members.getFirst().getWalkTemplate().getVersionId();
 		float maxWalk = 0;
 		float maxRunFight = 0;
 		for (ClusteredNpc snpc : this.members) {
@@ -58,8 +54,8 @@ public class WalkerGroup {
 	}
 
 	public void form() {
-		if (getWalkType() == WalkerGroupType.SQUARE) {
-			int[] rows = members.getFirst().getWalkTemplate().getRows();
+		int[] rows = members.getFirst().getWalkTemplate().getRows();
+		if (rows != null && rows.length > 0) {
 			if (IntStream.of(rows).sum() != members.size()) {
 				log.warn("Invalid row sizes for walk cluster {}", members.getFirst().getWalkTemplate().getRouteId());
 			}
@@ -113,7 +109,7 @@ public class WalkerGroup {
 						coronalDist += rowDistances[i];
 				}
 			}
-		} else if (getWalkType() == WalkerGroupType.POINT) {
+		} else {
 			log.warn("No formation specified for walk cluster {}", members.getFirst().getWalkTemplate().getRouteId());
 		}
 	}
@@ -263,7 +259,7 @@ public class WalkerGroup {
 				synchronized (members) {
 					memberSteps[index] = Math.max(0, groupStep - 1);
 					RouteStep step = snpc.getWalkTemplate().getRouteStep(memberSteps[index]);
-					npc.getMoveController().setWalkerTemplate(snpc.getWalkTemplate(), memberSteps[index]);
+					npc.getMoveController().setWalkerRoute(snpc.getWalkTemplate(), memberSteps[index]);
 					snpc.setNpc(npc, step);
 					snpc.spawn(step.getZ());
 				}
@@ -295,16 +291,8 @@ public class WalkerGroup {
 		return members.size();
 	}
 
-	public WalkerGroupType getWalkType() {
-		return type;
-	}
-
 	public int getGroupStep() {
 		return groupStep;
-	}
-
-	public String getVersionId() {
-		return versionId;
 	}
 
 }

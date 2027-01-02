@@ -93,7 +93,7 @@ public class SiegeDrill extends NpcAI {
 			return;
 		}
 		if (isUsed.compareAndSet(false, true)) {
-			getOwner().getSpawn().setWalkerId("2A2D7F6EA351DCCEAA3CD097B9311ED308DCD2EC");
+			getOwner().getSpawn().setWalkerId("NPCPathBosses1");
 			WalkManager.startWalking(this);
 			getOwner().setState(CreatureState.ACTIVE, true);
 			PacketSendUtility.broadcastPacket(getOwner(), new SM_EMOTION(getOwner(), EmotionType.CHANGE_SPEED, 0, getObjectId()));

@@ -94,6 +94,17 @@ public class TribeRelationsData {
 	}
 
 	/**
+	 * @return True, if tribeName considers targetTribe friendly
+	 */
+	public boolean isFriendlyTo(TribeClass tribeName, TribeClass targetTribe) {
+		Tribe tribe = tribeNameMap.get(tribeName);
+		Tribe target = tribeNameMap.get(targetTribe);
+		if (tribe == null || target == null)
+			return false;
+		return tribe.getFriend().contains(targetTribe) || tribe.getFriend().contains(target.getBase());
+	}
+
+	/**
 	 * @return True, if tribeName can support tribeNameAskingForSupport
 	 */
 	public boolean canSupport(TribeClass tribeName, TribeClass tribeNameAskingForSupport) {

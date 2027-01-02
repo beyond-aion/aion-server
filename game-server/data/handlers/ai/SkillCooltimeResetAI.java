@@ -93,7 +93,7 @@ public class SkillCooltimeResetAI extends NpcAI {
 	}
 
 	private void sendRequest(Player player) {
-		AIActions.addRequest(this, player, 1300765, getObjectTemplate().getTalkDistance(), new AIRequest() {
+		AIActions.addRequest(this, player, 1300765, new AIRequest() {
 
 			@Override
 			public void acceptRequest(Creature requester, Player responder, int requestId) {

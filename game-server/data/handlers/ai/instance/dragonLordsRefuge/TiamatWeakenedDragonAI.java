@@ -219,7 +219,6 @@ public class TiamatWeakenedDragonAI extends AggressiveNpcAI implements HpPhases.
 	public boolean ask(AIQuestion question) {
 		return switch (question) {
 			case REWARD_LOOT -> false;
-			case CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKED, CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKING -> true;
 			default -> super.ask(question);
 		};
 	}

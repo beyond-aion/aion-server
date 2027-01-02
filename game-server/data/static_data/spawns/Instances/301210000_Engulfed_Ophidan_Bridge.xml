@@ -61,7 +61,7 @@
 		</spawn>
 		<!-- Guard Post Rearguard -->
 		<spawn npc_id="233487">
-			<spot x="676.92" y="471.99" z="599.625" h="12" walker_id="7C71330C83F9A1C833644C02E1DB8350A39BD40E"/>
+			<spot x="676.92" y="471.99" z="599.625" h="12" route="NPCPathWar_Vri_Pathfind01"/>
 		</spawn>
 		<!-- Guard Post Magus -->
 		<spawn npc_id="233484">
@@ -84,7 +84,7 @@
 		</spawn>
 		<!-- Southern Approach Post Scout -->
 		<spawn npc_id="233482">
-			<spot x="605.75" y="567.84" z="590.5" h="112" walker_id="589DE07A4C7516E8F8196D55E197663278B54B0A"/>
+			<spot x="605.75" y="567.84" z="590.5" h="112" route="NPCPathWar_Vri_Pathfind02"/>
 		</spawn>
 		<!-- Defense Post Scout -->
 		<spawn npc_id="233476">
@@ -92,7 +92,7 @@
 		</spawn>
 		<!-- Defense Post Rearguard -->
 		<spawn npc_id="233477">
-			<spot x="499.66" y="544.28" z="597.5" h="50" walker_id="437492625A9F64B5B26826FB789768B8E0B181E4"/>
+			<spot x="499.66" y="544.28" z="597.5" h="50" route="NPCPathWar_Vri_Pathfind03"/>
 		</spawn>
 		<!-- Defense Post Combatant -->
 		<spawn npc_id="233475">

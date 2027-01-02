@@ -10,7 +10,6 @@ import java.util.function.IntPredicate;
 import org.slf4j.LoggerFactory;
 
 import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.GeoDataConfig;
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.geoEngine.GeoWorldLoader;
@@ -29,6 +28,8 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.house.HouseDoorState;
+import com.aionemu.gameserver.model.templates.BoundRadius;
+import com.aionemu.gameserver.model.templates.npc.AbyssNpcType;
 import com.aionemu.gameserver.model.templates.npc.NpcTemplate;
 import com.aionemu.gameserver.utils.PositionUtil;
 import com.aionemu.gameserver.world.WorldMapType;
@@ -180,11 +181,6 @@ public class GeoService implements GameEngine {
 		return geoMaps.get(object.getWorldId()).getZ(object.getX(), object.getY(), zMax, zMin, object.getInstanceId(), true);
 	}
 
-	public CollisionResults getCollisions(VisibleObject object, float x, float y, float z) {
-		return geoMaps.get(object.getWorldId()).getCollisions(object.getX(), object.getY(), object.getZ() + getSeeCheckOffset(object), x, y, z,
-			object.getInstanceId(), CollisionIntention.DEFAULT_COLLISIONS.getId(), null);
-	}
-
 	public CollisionResults getCollisions(VisibleObject object, float objectZ, float x, float y, float z) {
 		return geoMaps.get(object.getWorldId()).getCollisions(object.getX(), object.getY(), objectZ, x, y, z, object.getInstanceId(),
 			CollisionIntention.DEFAULT_COLLISIONS.getId(), null);
@@ -194,48 +190,37 @@ public class GeoService implements GameEngine {
 	 * @return True if object has unobstructed view on its target.
 	 */
 	public boolean canSee(VisibleObject object, VisibleObject target) {
-		float objectSeeCheckZ = object.getZ() + getSeeCheckOffset(object);
-		float targetSeeCheckZ = target.getZ() + getSeeCheckOffset(target);
-		float x = object.getX();
-		float y = object.getY();
-		float targetX = target.getX();
-		float targetY = target.getY();
-		if (object instanceof Npc npc && npc.getAi().ask(AIQuestion.CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKING)) {
-			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(object, target));
-			x += (float) (Math.cos(rad) * object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-			y += (float) (Math.sin(rad) * object.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-		}
-		if (target instanceof Npc npc && npc.getAi().ask(AIQuestion.CONSIDER_BOUNDS_IN_CAN_SEE_CHECK_WHEN_ATTACKED)) {
-			double rad = Math.toRadians(PositionUtil.calculateAngleFrom(target, object));
-			targetX += (float) (Math.cos(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-			targetY += (float) (Math.sin(rad) * target.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide());
-		}
 		Race race = null;
 		int staticId = 0;
 		if (target.getSpawn() != null) {
 			staticId = target.getSpawn().getStaticId();
 		}
+		if (staticId == 0 && object.getSpawn() != null)
+			staticId = object.getSpawn().getStaticId(); // its own mesh must not block its view
 		if (object instanceof Creature creature) {
 			race = creature.getRace();
 		}
 		IgnoreProperties ignoreProperties = IgnoreProperties.of(race, staticId);
-		return geoMaps.get(object.getWorldId()).canSee(x, y, objectSeeCheckZ, targetX, targetY, targetSeeCheckZ, object.getInstanceId(), ignoreProperties);
+		return geoMaps.get(object.getWorldId()).canSee(createBody(object), createBody(target), object.getInstanceId(), ignoreProperties);
 	}
 
-	public boolean canSee(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
-		float zOffset = getSeeCheckOffset(object);
-		return geoMaps.get(object.getWorldId()).canSee(object.getX(), object.getY(), object.getZ() + zOffset, targetX, targetY, targetZ + zOffset,
-			object.getInstanceId(), ignoreProperties);
-	}
-
-	public float getSeeCheckOffset(VisibleObject object) {
-		float height = object.getObjectTemplate().getBoundRadius().getUpper();
+	private GeoMap.Body createBody(VisibleObject object) {
+		BoundRadius boundRadius = object.getObjectTemplate().getBoundRadius();
 		if (object instanceof Player p && p.isTransformed() && p.getTransformModel().cantMove()) {
 			NpcTemplate t = DataManager.NPC_DATA.getNpcTemplate(p.getTransformModel().getModelId());
 			if (t != null)
-				return t.getBoundRadius().getUpper();
+				boundRadius = t.getBoundRadius();
 		}
-		return height > 2.5f ? height / 2 : 1.25f;
+		float height = boundRadius.getUpper();
+		if (object instanceof Npc npc && npc.getAbyssNpcType() == AbyssNpcType.DOOR)
+			height /= 2; // otherwise the top of fortress gates would be visible over walls
+		return new GeoMap.Body(object.getX(), object.getY(), object.getZ(), Math.max(height, 2));
+	}
+
+	public boolean canSee(VisibleObject object, float targetX, float targetY, float targetZ, IgnoreProperties ignoreProperties) {
+		GeoMap.Body body = createBody(object);
+		return geoMaps.get(object.getWorldId()).canSee(body, new GeoMap.Body(targetX, targetY, targetZ, body.height()), object.getInstanceId(),
+			ignoreProperties);
 	}
 
 	public Vector3f getClosestCollision(Creature object, float x, float y, float z) {

@@ -1060,7 +1060,7 @@ public class ShugoImperialTombInstance extends GeneralInstanceHandler {
 			case START_STAGE_3_PHASE_1 -> {
 				switch (Rnd.nextInt(3)) {
 					case 0 -> sp(219530, 412.90878f, 60.187855f, 222.409f, "3005600056"); // Left
-					case 1 -> sp(219530, 423.48468f, 94.36587f, 214.3483f, "30056000060-B"); // Mid
+					case 1 -> sp(219530, 423.48468f, 94.36587f, 214.3483f, "3005600060-B"); // Mid
 					case 2 -> sp(219530, 390.72717f, 108.61628f, 222.40979f, "3005600066"); // Right
 				}
 			}

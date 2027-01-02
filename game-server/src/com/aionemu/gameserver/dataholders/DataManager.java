@@ -105,7 +105,6 @@ public final class DataManager {
 	public static TribeRelationsData TRIBE_RELATIONS_DATA;
 	public static VortexData VORTEX_DATA;
 	public static WalkerData WALKER_DATA;
-	public static WalkerVersionsData WALKER_VERSIONS_DATA;
 	public static WarehouseExpandData WAREHOUSEEXPANDER_DATA;
 	public static WindstreamData WINDSTREAM_DATA;
 	public static WorldMapsData WORLD_MAPS_DATA;
@@ -159,7 +158,6 @@ public final class DataManager {
 		XML_QUESTS = data.questsScriptData;
 		ZONE_DATA = data.zoneData;
 		WALKER_DATA = data.walkerData;
-		WALKER_VERSIONS_DATA = data.walkerVersionsData;
 		GOODSLIST_DATA = data.goodsListData;
 		TRIBE_RELATIONS_DATA = data.tribeRelationsData;
 		RECIPE_DATA = data.recipeData;

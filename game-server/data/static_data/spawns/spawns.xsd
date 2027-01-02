@@ -146,7 +146,7 @@
 		<xs:attribute name="h" type="HeadingType" default="0"/>
 		<xs:attribute name="static_id" type="xs:int" default="0"/>
 		<xs:attribute name="random_walk" type="xs:int" default="0"/>
-		<xs:attribute name="walker_id" type="xs:string"/>
+		<xs:attribute name="route" type="xs:string"/>
 		<xs:attribute name="walker_index" type="xs:int" default="0"/>
 		<xs:attribute name="fly" type="xs:int" default="0"/>
 		<xs:attribute name="anchor" type="xs:string"/>

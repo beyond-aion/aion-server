@@ -35,4 +35,8 @@ public class ResurrectEffect extends EffectTemplate {
 		if (effect.getEffected() instanceof Player && effect.getEffected().isDead())
 			super.calculate(effect, null, null);
 	}
+
+	public int getSkillId() {
+		return skillId;
+	}
 }

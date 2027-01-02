@@ -33,15 +33,15 @@
 		</spawn>
 		<!-- Indratu Aegis -->
 		<spawn npc_id="214126">
-			<spot x="427.96" y="425.38" z="1006.38916" h="105" walker_id="FE00846FCCB2532B3231CA87F553342372FAA921"/>
+			<spot x="427.96" y="425.38" z="1006.38916" h="105" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_7"/>
 			<spot x="505.828" y="557.285" z="1005.38" h="67"/>
-			<spot x="509.09" y="470.31" z="969.08093" h="21" walker_id="401CF658F718AD49023EF7E48E29070981478C39"/>
+			<spot x="509.09" y="470.31" z="969.08093" h="21" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_10"/>
 			<spot x="520.651" y="553.828" z="1000.05" h="107"/>
-			<spot x="524.67" y="548.16" z="998.47974" h="101" walker_id="928B39EE33C42278739596B338206DBD7B5061E9"/>
-			<spot x="541.14" y="529.82" z="992.62" h="36" walker_id="EAE492922997EBE35CB6E5CA70E57EB713A1DADE"/>
-			<spot x="544.94" y="485.67" z="981.0439" h="81" walker_id="428B04C33C03D608550FAA492AF03D9C01677092"/>
-			<spot x="603.05" y="412.4" z="1009.56537" h="77" walker_id="ECE72322EF1D04AA0F9527F963B505341D29FD09"/>
-			<spot x="640.62" y="333.3" z="1029.0873" h="105" walker_id="E74B53C368FDD4F56872AACFF9F11E7BC6A0B713"/>
+			<spot x="524.67" y="548.16" z="998.47974" h="101" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_4"/>
+			<spot x="541.14" y="529.82" z="992.62" h="36" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_5"/>
+			<spot x="544.94" y="485.67" z="981.0439" h="81" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_3"/>
+			<spot x="603.05" y="412.4" z="1009.56537" h="77" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_2"/>
+			<spot x="640.62" y="333.3" z="1029.0873" h="105" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_8"/>
 		</spawn>
 		<!-- Indratu Battle Mage -->
 		<spawn npc_id="214119">
@@ -72,9 +72,9 @@
 			<spot x="343.636" y="472" z="987.562" h="107"/>
 			<spot x="459.205" y="589.393" z="1011.48" h="21"/>
 			<spot x="479.725" y="602.534" z="1010.74" h="61"/>
-			<spot x="490.64" y="523.27" z="1029.2539" h="67" walker_id="1741ECA4FF2EB05E7B3F19947E4D354B7ED119CF" walker_index="1"/>
+			<spot x="490.64" y="523.27" z="1029.2539" h="67" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_2" walker_index="1"/>
 			<spot x="506.373" y="399.106" z="1008.66" h="102"/>
-			<spot x="513.0" y="534.05" z="1029.231" h="9" walker_id="BF2780DB5BF36AD820252C172C316894964B142E"/>
+			<spot x="513.0" y="534.05" z="1029.231" h="9" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_3"/>
 		</spawn>
 		<!-- Indratu Bloodblade -->
 		<spawn npc_id="214112">
@@ -94,20 +94,20 @@
 		</spawn>
 		<!-- Indratu Breeder -->
 		<spawn npc_id="214109">
-			<spot x="270.79" y="507.51" z="983.9035" h="7" walker_id="2B21AED7D307426F1C012F1334B2029BA39FAD4B"/>
-			<spot x="295.79" y="556.12" z="980.5742" h="34" walker_id="C1E160304A4A003FE5FBCFE4EC286011D8036BE0"/>
-			<spot x="330.96" y="455.72" z="987.06726" h="68" walker_id="7C78FBD56902A54D78DBBC37C1DC15FF3580B62D"/>
-			<spot x="427.96" y="425.38" z="1006.38916" h="105" walker_id="FE00846FCCB2532B3231CA87F553342372FAA921"/>
-			<spot x="565.31" y="659.76" z="1015.4302" h="116" walker_id="05777FD212535333276D22E195414B08BB57E1E3"/>
-			<spot x="603.05" y="412.4" z="1009.56537" h="77" walker_id="ECE72322EF1D04AA0F9527F963B505341D29FD09"/>
+			<spot x="270.79" y="507.51" z="983.9035" h="7" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_3"/>
+			<spot x="295.79" y="556.12" z="980.5742" h="34" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_13"/>
+			<spot x="330.96" y="455.72" z="987.06726" h="68" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_6"/>
+			<spot x="427.96" y="425.38" z="1006.38916" h="105" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_7"/>
+			<spot x="565.31" y="659.76" z="1015.4302" h="116" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_10"/>
+			<spot x="603.05" y="412.4" z="1009.56537" h="77" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_2"/>
 			<spot x="632.222" y="521.25" z="1016.17" h="35"/>
-			<spot x="640.62" y="333.3" z="1029.0873" h="105" walker_id="E74B53C368FDD4F56872AACFF9F11E7BC6A0B713"/>
-			<spot x="644.7" y="537.48" z="1015.80756" h="35" walker_id="9809313DCCC87CB1073486959F5C3574F0BA4FE3"/>
-			<spot x="665.83" y="584.99" z="1015.7873" h="80" walker_id="2961FFF0A3613EF06266E37CC2A9C736FB30DECC"/>
+			<spot x="640.62" y="333.3" z="1029.0873" h="105" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_8"/>
+			<spot x="644.7" y="537.48" z="1015.80756" h="35" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_12"/>
+			<spot x="665.83" y="584.99" z="1015.7873" h="80" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_4"/>
 		</spawn>
 		<!-- Indratu Deathpriest -->
 		<spawn npc_id="214121">
-			<spot x="525.59" y="684.42" z="1011.1299" h="16" walker_id="68C1B6A170B8A732E3368ACE5917AB0DDE8F0A27"/>
+			<spot x="525.59" y="684.42" z="1011.1299" h="16" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_1"/>
 			<spot x="627.174" y="371.839" z="1021.51" h="30"/>
 			<spot x="643.849" y="324.503" z="1030.94" h="28"/>
 			<spot x="651.813" y="321.876" z="1032.66" h="39"/>
@@ -130,7 +130,7 @@
 			<spot x="490.201" y="542.116" z="1007.58" h="117"/>
 			<spot x="491.718" y="657.008" z="1008.79" h="51"/>
 			<spot x="502.434" y="381.343" z="1008.14" h="13"/>
-			<spot x="511.55" y="647.62" z="1014.3941" h="116" walker_id="507587F04FBBAEE657A4E2651B38DF6502DE4461"/>
+			<spot x="511.55" y="647.62" z="1014.3941" h="116" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_9"/>
 		</spawn>
 		<!-- Indratu Dragonblade -->
 		<spawn npc_id="214106">
@@ -168,17 +168,17 @@
 		<!-- Indratu Elite Praetor -->
 		<spawn npc_id="214124">
 			<spot x="485.611" y="552.089" z="1007.58" h="112"/>
-			<spot x="491.08" y="487.42" z="967.40295" h="109" walker_id="A4E570ACD9B7D32671250D2F7127DAB6085CB488"/>
-			<spot x="491.08" y="487.42" z="967.40295" h="109" walker_id="A4E570ACD9B7D32671250D2F7127DAB6085CB488"/>
+			<spot x="491.08" y="487.42" z="967.40295" h="109" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_8"/>
+			<spot x="491.08" y="487.42" z="967.40295" h="109" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_8"/>
 			<spot x="512.039" y="480.638" z="966.155" h="91"/>
-			<spot x="523.73" y="475.99" z="966.7059" h="31" walker_id="4EFF4F9BDEB500E1E7B533CA78C67478C2D54D02"/>
+			<spot x="523.73" y="475.99" z="966.7059" h="31" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_9"/>
 			<spot x="534.52" y="562.607" z="996.702" h="101"/>
 			<spot x="541.152" y="552.994" z="996.702" h="40"/>
 		</spawn>
 		<!-- Indratu Excorcist -->
 		<spawn npc_id="214123">
 			<spot x="476.214" y="555.067" z="1014.49" h="109"/>
-			<spot x="546.1" y="401.93" z="1007.0058" h="6" walker_id="90A1360DCD5FD4785E4BA0E6F4CEAD53F66E897A"/>
+			<spot x="546.1" y="401.93" z="1007.0058" h="6" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_5"/>
 		</spawn>
 		<!-- Indratu Guard Tower -->
 		<spawn npc_id="214155">
@@ -201,7 +201,7 @@
 		<spawn npc_id="214108">
 			<spot x="480.29" y="649.073" z="1007.15" h="29"/>
 			<spot x="505.284" y="651.09" z="1014.63" h="22"/>
-			<spot x="518.33" y="691.82" z="1011.0134" h="76" walker_id="59E100BC2DA0732BDFE88C6421E2B31D79F2BA61"/>
+			<spot x="518.33" y="691.82" z="1011.0134" h="76" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_18"/>
 			<spot x="527.96" y="633.587" z="1013.24" h="30"/>
 			<spot x="540.212" y="631.016" z="1013.2" h="23"/>
 			<spot x="545.102" y="639.221" z="1013.22" h="9"/>
@@ -222,18 +222,18 @@
 		</spawn>
 		<!-- Indratu Mender -->
 		<spawn npc_id="214160">
-			<spot x="270.79" y="507.51" z="983.9035" h="7" walker_id="2B21AED7D307426F1C012F1334B2029BA39FAD4B"/>
-			<spot x="295.79" y="556.12" z="980.5742" h="34" walker_id="C1E160304A4A003FE5FBCFE4EC286011D8036BE0"/>
-			<spot x="330.96" y="455.72" z="987.06726" h="68" walker_id="7C78FBD56902A54D78DBBC37C1DC15FF3580B62D"/>
+			<spot x="270.79" y="507.51" z="983.9035" h="7" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_3"/>
+			<spot x="295.79" y="556.12" z="980.5742" h="34" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_13"/>
+			<spot x="330.96" y="455.72" z="987.06726" h="68" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_6"/>
 			<spot x="462.226" y="470.243" z="1009.49" h="80"/>
 			<spot x="464.982" y="461.254" z="1009.62" h="97"/>
 			<spot x="495.828" y="425.176" z="1010.41" h="18"/>
 			<spot x="510.79" y="459.849" z="1012.64" h="119"/>
 			<spot x="560.53" y="422.246" z="1007.01" h="83"/>
-			<spot x="565.31" y="659.76" z="1015.4302" h="116" walker_id="05777FD212535333276D22E195414B08BB57E1E3"/>
+			<spot x="565.31" y="659.76" z="1015.4302" h="116" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_10"/>
 			<spot x="626.608" y="525.128" z="1015.28" h="27"/>
-			<spot x="644.7" y="537.48" z="1015.80756" h="35" walker_id="9809313DCCC87CB1073486959F5C3574F0BA4FE3"/>
-			<spot x="665.83" y="584.99" z="1015.7873" h="80" walker_id="2961FFF0A3613EF06266E37CC2A9C736FB30DECC"/>
+			<spot x="644.7" y="537.48" z="1015.80756" h="35" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_12"/>
+			<spot x="665.83" y="584.99" z="1015.7873" h="80" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_4"/>
 			<spot x="670.454" y="522.756" z="1015.3" h="88"/>
 			<spot x="675.284" y="547.633" z="1016.78" h="82"/>
 		</spawn>
@@ -251,28 +251,28 @@
 		<spawn npc_id="214129">
 			<spot x="491" y="499" z="1014.86" h="12"/>
 			<spot x="509.663" y="512.74" z="1015.85" h="98"/>
-			<spot x="531.67" y="500.22" z="967.44" h="41" walker_id="2094B9190E9EDED72D8F6B085D4574BD977997B9"/>
+			<spot x="531.67" y="500.22" z="967.44" h="41" route="NPCPathIDLF3_Castle_Indratoo_3_Mob_7"/>
 			<spot x="532" y="497" z="967.403" h="60"/>
 			<spot x="534.398" y="503.827" z="967.403" h="55"/>
 		</spawn>
 		<!-- Indratu Sarvan -->
 		<spawn npc_id="214128">
-			<spot x="490.64" y="523.27" z="1029.2539" h="67" walker_id="1741ECA4FF2EB05E7B3F19947E4D354B7ED119CF" walker_index="1"/>
-			<spot x="513.0" y="534.05" z="1029.231" h="9" walker_id="BF2780DB5BF36AD820252C172C316894964B142E"/>
+			<spot x="490.64" y="523.27" z="1029.2539" h="67" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_2" walker_index="1"/>
+			<spot x="513.0" y="534.05" z="1029.231" h="9" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_3"/>
 		</spawn>
 		<!-- Indratu Stormblade -->
 		<spawn npc_id="214115">
 			<spot x="323.368" y="601.46" z="980.797" h="100"/>
 			<spot x="324.279" y="517.038" z="983.683" h="45"/>
 			<spot x="335.445" y="511.51" z="984.591" h="37"/>
-			<spot x="420.42" y="684.12" z="1001.3641" h="106" walker_id="93C34147FEC0935C591B27485F739A7574E70EC2"/>
-			<spot x="423.17" y="676.88" z="1000.3492" h="84" walker_id="EAC98B92703EFD696196F5E22CF9EF8C2802854C" walker_index="4"/>
-			<spot x="439.53" y="695.18" z="1004.692" h="56" walker_id="EF228127EA7CC8A633688551B09731F3062171ED" walker_index="1"/>
-			<spot x="442.28" y="687.94" z="1002.72565" h="2" walker_id="CE7C496C72552645A6E1EA0738A43EB05CE83723" walker_index="3"/>
-			<spot x="487.09" y="510.72" z="1014.5199" h="31" walker_id="02A8F89AAB94E83F6C73446FF67A492C446AB376"/>
-			<spot x="504.47" y="548.3" z="1014.52045" h="107" walker_id="74A9F53073DD1BF160B40C6AD84E0180F3EC036B"/>
-			<spot x="509.28" y="502.92" z="1014.48895" h="107" walker_id="DF6FD7C6048A471A7BFF2971F9C26957CB2C5F69"/>
-			<spot x="525.681" y="511.9" z="1014.52" h="64" walker_id="A7A87DFFC91CC329AD5FC941F2456DF45FEE9273" walker_index="2"/>
+			<spot x="420.42" y="684.12" z="1001.3641" h="106" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_15"/>
+			<spot x="423.17" y="676.88" z="1000.3492" h="84" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_16" walker_index="4"/>
+			<spot x="439.53" y="695.18" z="1004.692" h="56" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_14" walker_index="1"/>
+			<spot x="442.28" y="687.94" z="1002.72565" h="2" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_17" walker_index="3"/>
+			<spot x="487.09" y="510.72" z="1014.5199" h="31" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_1"/>
+			<spot x="504.47" y="548.3" z="1014.52045" h="107" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_6"/>
+			<spot x="509.28" y="502.92" z="1014.48895" h="107" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_5"/>
+			<spot x="525.681" y="511.9" z="1014.52" h="64" route="NPCPathIDLF3_Castle_Indratoo_2_Mob_4" walker_index="2"/>
 			<spot x="526.906" y="387.78" z="1006.85" h="36"/>
 			<spot x="599.514" y="369.814" z="1015.51" h="54"/>
 		</spawn>
@@ -306,7 +306,7 @@
 		</spawn>
 		<!-- Indratu Wardrake -->
 		<spawn npc_id="214111">
-			<spot x="518.33" y="691.82" z="1011.0134" h="76" walker_id="59E100BC2DA0732BDFE88C6421E2B31D79F2BA61"/>
+			<spot x="518.33" y="691.82" z="1011.0134" h="76" route="NPCPathIDLF3_Castle_Indratoo_1_Mob_18"/>
 			<spot x="544.638" y="654.022" z="1012.21" h="39"/>
 			<spot x="555.93" y="667.2" z="1014.6" h="15"/>
 			<spot x="560.396" y="671.998" z="1015.48" h="15"/>
