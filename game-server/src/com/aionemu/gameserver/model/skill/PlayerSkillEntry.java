@@ -17,11 +17,11 @@ public class PlayerSkillEntry extends SkillEntry implements Persistable {
 	public static final int MORPH_SKILL_ID = 40009;
 
 	private int skillType; // 0 normal skill , 1 stigma skill , 3 linked stigma skill
-	private volatile int currentXp; // for crafting skills
+	private volatile int currentXp; // for gathering and crafting skills
 	private PersistentState persistentState;
 
 	public PlayerSkillEntry(Player player, int skillId, int skillLvl, PersistentState persistentState) {
-		this(skillId, skillLvl, 0, persistentState);
+		this(skillId, skillLvl, 0, 0, persistentState);
 		List<SkillLearnTemplate> learnTemplates = DataManager.SKILL_TREE_DATA.getTemplatesForSkill(skillId, player.getPlayerClass(), player.getRace());
 		if (learnTemplates.isEmpty())
 			skillType = getSkillTemplate().getStigmaType() == StigmaType.NONE ? 0 : 1; // no way to tell if linked stigma
@@ -35,8 +35,9 @@ public class PlayerSkillEntry extends SkillEntry implements Persistable {
 		}
 	}
 
-	public PlayerSkillEntry(int skillId, int skillLvl, int skillType, PersistentState persistentState) {
+	public PlayerSkillEntry(int skillId, int skillLvl, int currentXp, int skillType, PersistentState persistentState) {
 		super(skillId, skillLvl);
+		this.currentXp = currentXp;
 		this.skillType = skillType;
 		this.persistentState = persistentState;
 	}
@@ -87,7 +88,7 @@ public class PlayerSkillEntry extends SkillEntry implements Persistable {
 		if (isTappingSkill())
 			return 1;
 		if (isCraftingSkill())
-			return getCurrentXp(); // not implemented in DB
+			return getCurrentXp();
 		return 0;
 	}
 
@@ -106,6 +107,11 @@ public class PlayerSkillEntry extends SkillEntry implements Persistable {
 	@Override
 	public void setSkillLvl(int skillLevel) {
 		super.setSkillLvl(skillLevel);
+		currentXp = 0; // counts from the start of the level
+		requestUpdate();
+	}
+
+	private void requestUpdate() {
 		if (getPersistentState() != PersistentState.NOACTION)
 			setPersistentState(PersistentState.UPDATE_REQUIRED);
 	}
@@ -130,6 +136,7 @@ public class PlayerSkillEntry extends SkillEntry implements Persistable {
 
 	public void setCurrentXp(int currentXp) {
 		this.currentXp = currentXp;
+		requestUpdate();
 	}
 
 	@Override

@@ -2,8 +2,8 @@ package com.aionemu.gameserver.skillengine.task;
 
 import static com.aionemu.gameserver.controllers.observer.ObserverType.*;
 
-import com.aionemu.commons.utils.Rnd;
-import com.aionemu.gameserver.configs.main.CraftConfig;
+import java.util.Map;
+
 import com.aionemu.gameserver.controllers.observer.ActionObserver;
 import com.aionemu.gameserver.model.gameobjects.Creature;
 import com.aionemu.gameserver.model.gameobjects.Gatherable;
@@ -13,37 +13,47 @@ import com.aionemu.gameserver.model.gameobjects.player.Rates;
 import com.aionemu.gameserver.model.templates.gather.GatherableTemplate;
 import com.aionemu.gameserver.model.templates.gather.Material;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_ANIMATION;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_ANIMATION.Animation;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_UPDATE;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHER_UPDATE.Action;
+import com.aionemu.gameserver.network.aion.serverpackets.SM_SYSTEM_MESSAGE;
 import com.aionemu.gameserver.services.item.ItemService;
 import com.aionemu.gameserver.skillengine.model.Effect;
 import com.aionemu.gameserver.skillengine.model.Skill;
+import com.aionemu.gameserver.utils.ChatUtil;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 
 /**
- * @author ATracer, Yeats
+ * @author ATracer, Yeats, Birthright
  */
 public class GatheringTask extends AbstractCraftTask {
+
+	private static final int PURPLE_CRIT_ROLL = 6;
 
 	private final GatherableTemplate template;
 	private final ActionObserver gathererObserver;
 	private final Material material;
-	private int showBarDelay;
-	private int executionSpeed;
 
 	public GatheringTask(Player requester, Gatherable gatherable, Material material, int skillLvlDiff) {
-		super(requester, gatherable, skillLvlDiff);
+		super(requester, gatherable, skillLvlDiff, material.getMaxSuccess(), material.getMaxFailure(), BAR_DELAY + BAR_SPEED);
 		this.template = gatherable.getObjectTemplate();
 		this.gathererObserver = createGathererObserver();
 		this.material = material;
-		this.delay = Rnd.get(200, 600);
-		int gatherInterval = 2500 - (skillLvlDiff * 60);
-		this.interval = Math.max(gatherInterval, 1200);
+	}
+
+	@Override
+	protected void onInteractionStart() {
+		requester.getObserveController().attach(gathererObserver);
+		sendUpdate(Action.START, maxSuccessValue, maxFailureValue, 0);
+		advance();
+		broadcastAnimation(Animation.START);
+		broadcastAnimation(Animation.LOOP);
 	}
 
 	@Override
 	protected void onInteractionAbort() {
-		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), template.getHarvestSkill(), 4));
-		PacketSendUtility.sendPacket(requester, new SM_GATHER_UPDATE(template, material, 0, 0, 5, 0, 0));
+		broadcastAnimation(Animation.CANCEL);
+		sendUpdate(Action.CANCEL);
 	}
 
 	@Override
@@ -53,83 +63,65 @@ public class GatheringTask extends AbstractCraftTask {
 	}
 
 	@Override
-	protected void onInteractionStart() {
-		requester.getObserveController().attach(gathererObserver);
-		PacketSendUtility.sendPacket(requester, new SM_GATHER_UPDATE(template, material, fullBarValue, fullBarValue, 0, 0, 0));
-		PacketSendUtility.sendPacket(requester, new SM_GATHER_UPDATE(template, material, 0, 0, 1, 0, 0));
-		// TODO: missing packet for initial failure/success
-		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), template.getHarvestSkill(), 0), true);
-		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), template.getHarvestSkill(), 1), true);
-	}
-
-	@Override
-	protected void sendInteractionUpdate() {
-		PacketSendUtility.sendPacket(requester, new SM_GATHER_UPDATE(template, material, currentSuccessValue, currentFailureValue, craftType.getProgressId(), executionSpeed, showBarDelay));
-	}
-
-	@Override
 	protected void onFailureFinish() {
-		PacketSendUtility.sendPacket(requester, new SM_GATHER_UPDATE(template, material, currentSuccessValue, currentFailureValue, 1, 0, 0));
-		PacketSendUtility.sendPacket(requester, new SM_GATHER_UPDATE(template, material, currentSuccessValue, currentFailureValue, 7, 0, 0));
-		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), template.getHarvestSkill(), 3), true);
+		((Gatherable) responder).getController().rewardSkillExp(requester, skillLvlDiff, false);
+		showFailure();
+	}
+
+	private void showFailure() {
+		broadcastAnimation(Animation.FAILURE);
+		sendUpdate(Action.FAILURE);
 	}
 
 	@Override
 	protected boolean onSuccessFinish() {
-		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), template.getHarvestSkill(), 2), true);
-		PacketSendUtility.sendPacket(requester, new SM_GATHER_UPDATE(template, material, currentSuccessValue, currentFailureValue, 6, 0, 0));
-		if (template.getEraseValue() > 0)
-			requester.getInventory().decreaseByItemId(template.getRequiredItemId(), template.getEraseValue());
+		// must come first, the player could have given the item away since the start
+		if (template.getEraseValue() > 0
+			&& !requester.getInventory().decreaseByItemIds(requester, Map.of(template.getRequiredItemId(), template.getEraseValue()))) {
+			PacketSendUtility.sendPacket(requester,
+				SM_SYSTEM_MESSAGE.STR_MSG_CANT_GATHERING_B_ITEM_CHECK(ChatUtil.l10n(template.getRequiredItemNameId())));
+			showFailure();
+			return true;
+		}
+		((Gatherable) responder).getController().rewardSkillExp(requester, skillLvlDiff, true);
+		broadcastAnimation(Animation.SUCCESS);
+		sendUpdate(Action.SUCCESS);
+		((Gatherable) responder).getController().rewardExp(requester, skillLvlDiff);
 		ItemService.addItem(requester, material.getItemId(), Rates.GATHERING_COUNT.calcResult(requester, 1));
 		requester.getPosition().getWorldMapInstance().getInstanceHandler().onGather(requester, (Gatherable) responder);
-		((Gatherable) responder).getController().rewardPlayer(requester);
 		return true;
 	}
 
 	@Override
-	protected final void analyzeInteraction() {
-		if (skillLvlDiff >= 41) {
-			currentSuccessValue = fullBarValue;
-			executionSpeed = 300;
-			showBarDelay = 500;
-			return;
-		} else if (skillLvlDiff < 0) {
-			currentFailureValue = fullBarValue;
-			return;
-		}
+	protected void sendInteractionUpdate() {
+		sendUpdate(switch (craftType) {
+			case NORMAL -> Action.PROGRESS;
+			case CRIT_BLUE -> Action.BLUE_CRIT;
+			case CRIT_PURPLE -> Action.PURPLE_CRIT;
+		});
+	}
 
-		craftType = CraftType.NORMAL;
-		float multi = Rnd.nextFloat(1f, 2f);
-		float failReduction = Math.max(1 - skillLvlDiff * 0.015f, 0.25f); // dynamic fail rate multiplier
-		boolean success = Rnd.chance() >= CraftConfig.MAX_GATHER_FAILURE_CHANCE * failReduction;
+	private void sendUpdate(Action action) {
+		sendUpdate(action, currentSuccessValue, currentFailureValue, BAR_SPEED);
+	}
 
-		if (success) {
-			float critChance = Rnd.chance();
-			if (critChance < (1 + skillLvlDiff / 10f)) { // PURPLE CRIT = 100%
-				craftType = CraftType.CRIT_PURPLE;
-				currentSuccessValue = fullBarValue;
-				executionSpeed = 300;
-				showBarDelay = 500;
-				return;
-			} else if (critChance < (5 + skillLvlDiff / 3f)) { // LIGHT BLUE CRIT = +10%
-				craftType = CraftType.CRIT_BLUE;
-			}
+	private void sendUpdate(Action action, int successValue, int failureValue, int barSpeed) {
+		PacketSendUtility.sendPacket(requester,
+			new SM_GATHER_UPDATE(requester, template, action, material, successValue, failureValue, barSpeed, BAR_DELAY));
+	}
 
-			int lvlBoni = skillLvlDiff > 10 ? ((skillLvlDiff - 10) * 2) : 0;
-			currentSuccessValue += Math.round(70 + ((craftType == CraftType.CRIT_BLUE ? 100 : 0) + (((skillLvlDiff + 1) / 2f) + lvlBoni) * 10) * multi);
-		} else {
-			currentFailureValue += Math.round(120 + (((skillLvlDiff + 1) / 2f * 10) * multi));
-		}
+	private void broadcastAnimation(Animation animation) {
+		PacketSendUtility.broadcastPacket(requester, new SM_GATHER_ANIMATION(requester.getObjectId(), responder.getObjectId(), animation), true);
+	}
 
-		if (currentSuccessValue > fullBarValue) {
-			currentSuccessValue = fullBarValue;
-		} else if (currentFailureValue > fullBarValue) {
-			currentFailureValue = fullBarValue;
-		}
+	@Override
+	protected int getPurpleCritRoll() {
+		return PURPLE_CRIT_ROLL;
+	}
 
-		int speed = 900 - (skillLvlDiff * 30);
-		executionSpeed = Math.max(speed, 300);
-		showBarDelay = Math.max(500, 1200 - (skillLvlDiff * 30));
+	@Override
+	protected int getMinFailureStep() {
+		return 1;
 	}
 
 	public int getGathererId() {

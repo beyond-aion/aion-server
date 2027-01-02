@@ -28,6 +28,9 @@
 		<xs:attribute name="itemid" type="xs:int"/>
 		<xs:attribute name="nameid" type="xs:int"/>
 		<xs:attribute name="id" type="xs:int"/>
+		<xs:attribute name="max_success" type="xs:int" use="required"/>
+		<xs:attribute name="max_failure" type="xs:int" use="required"/>
+		<xs:attribute name="difficulty" type="xs:int"/>
 	</xs:complexType>
 	<xs:complexType name="Component">
 		<xs:attribute name="itemid" type="xs:int"/>
@@ -39,6 +42,7 @@
 		</xs:sequence>
 	</xs:complexType>
 	<xs:complexType name="ComboProduct">
+		<xs:attribute name="chance" type="xs:int" use="required"/>
 		<xs:attribute name="itemid" type="xs:int"/>
 	</xs:complexType>
 </xs:schema>

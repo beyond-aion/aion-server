@@ -24,9 +24,4 @@ public class CraftConfig {
 	 */
 	@Property(key = "gameserver.craft.disable.tapping.cap", defaultValue = "false")
 	public static boolean DISABLE_AETHER_AND_ESSENCE_TAPPING_CAP;
-
-	@Property(key = "gameserver.craft.fail.chance", defaultValue = "33")
-	public static int MAX_CRAFT_FAILURE_CHANCE;
-	@Property(key = "gameserver.gather.fail.chance", defaultValue = "33")
-	public static int MAX_GATHER_FAILURE_CHANCE;
 }

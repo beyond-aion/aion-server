@@ -822,22 +822,44 @@ public abstract class Storage implements IStorage {
 		List<Item> changedItems = new ArrayList<>();
 		List<Item> removedItems = new ArrayList<>();
 		synchronized (this) { // all stacks at once, so another thread can't take from them in between
-			List<Item> items = itemStorage.getItemsById(itemId);
-			if (items.isEmpty())
+			if (itemStorage.getItemsById(itemId).isEmpty())
 				return false;
-			for (Item item : items) {
-				if (count == 0)
-					break;
-				count = decreaseItemCountLocked(item, count);
-				if (item.getItemCount() > 0 || item.getItemTemplate().isKinah())
-					changedItems.add(item);
-				else if (deleteLocked(item))
-					removedItems.add(item);
-			}
+			count = decreaseByItemIdLocked(itemId, count, changedItems, removedItems);
 		}
 		changedItems.forEach(item -> ItemPacketService.sendItemPacket(actor, storageType, item, ItemUpdateType.DEC_ITEM_USE));
 		removedItems.forEach(item -> onDeleted(item, deleteType, actor));
 		return count == 0;
+	}
+
+	/**
+	 * @param counts
+	 *          item ID -> count to take
+	 * @return False if there is not enough of any item, nothing is taken in this case
+	 */
+	public boolean decreaseByItemIds(Player actor, Map<Integer, Integer> counts) {
+		List<Item> changedItems = new ArrayList<>();
+		List<Item> removedItems = new ArrayList<>();
+		synchronized (this) {
+			if (counts.entrySet().stream().anyMatch(entry -> getItemCountByItemId(entry.getKey()) < entry.getValue()))
+				return false;
+			counts.forEach((itemId, count) -> decreaseByItemIdLocked(itemId, count, changedItems, removedItems));
+		}
+		changedItems.forEach(item -> ItemPacketService.sendItemPacket(actor, storageType, item, ItemUpdateType.DEC_ITEM_USE));
+		removedItems.forEach(item -> onDeleted(item, ItemDeleteType.USE, actor));
+		return true;
+	}
+
+	private long decreaseByItemIdLocked(int itemId, long count, List<Item> changedItems, List<Item> removedItems) {
+		for (Item item : itemStorage.getItemsById(itemId)) {
+			if (count == 0)
+				break;
+			count = decreaseItemCountLocked(item, count);
+			if (item.getItemCount() > 0 || item.getItemTemplate().isKinah())
+				changedItems.add(item);
+			else if (deleteLocked(item))
+				removedItems.add(item);
+		}
+		return count;
 	}
 
 	boolean decreaseByObjectId(int itemObjId, long count, Player actor) {

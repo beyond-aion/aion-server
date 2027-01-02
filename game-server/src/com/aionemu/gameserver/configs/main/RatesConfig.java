@@ -8,12 +8,6 @@ import com.aionemu.commons.configuration.Property;
 public class RatesConfig {
 
 	// Success rates
-	@Property(key = "gameserver.rates.crafting.crit_chances", defaultValue = "15.0, 30.0")
-	public static float[] CRAFT_CRIT_CHANCES;
-
-	@Property(key = "gameserver.rates.crafting.combo_crit_chances", defaultValue = "25.0, 50.0")
-	public static float[] CRAFT_COMBO_CHANCES;
-
 	@Property(key = "gameserver.rates.manastone_chances", defaultValue = "75.0, 75.0")
 	public static float[] MANASTONE_CHANCES;
 
@@ -27,6 +21,9 @@ public class RatesConfig {
 	public static float[] TEMPERING_CHANCES;
 
 	// Modifiers
+	@Property(key = "gameserver.rates.crafting.combo", defaultValue = "1.0, 2.0")
+	public static float[] CRAFT_COMBO_RATES;
+
 	@Property(key = "gameserver.rates.xp.solo", defaultValue = "1.0, 2.0")
 	public static float[] XP_SOLO_RATES;
 
