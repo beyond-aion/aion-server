@@ -342,6 +342,8 @@ public class TeleportService {
 	/**
 	 * Teleports the player to the nearest living npc with the given ID on his map. If there's none, he's teleported to its nearest spawn spot, or to
 	 * another map where it spawns.
+	 * <p>
+	 * Differs from retail, which teleports exactly onto the first created npc with that ID, no matter on which map it is.
 	 */
 	public static void teleportToNpc(Player player, int npcId) {
 		WorldMapInstance instance = player.getPosition().getWorldMapInstance();
