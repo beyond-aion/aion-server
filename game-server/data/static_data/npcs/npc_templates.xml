@@ -3215,7 +3215,7 @@
 		<bound_radius front="0.25" side="0.35" upper="2" />
 		<talk_info distance="5" is_dialog="true" can_talk_invisible="false" />
 	</npc_template>
-	<npc_template npc_id="203142" level="5" name="polor" name_id="351071" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="polorserin" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="203142" level="5" name="polor" name_id="351071" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
 			<speeds walk="2" group_walk="2.7" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>
@@ -3226,7 +3226,7 @@
 		</equipment>
 		<bound_radius front="0.2" side="0.28" upper="1.44" />
 	</npc_template>
-	<npc_template npc_id="203143" level="5" name="serin" name_id="351080" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="polorserin" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
+	<npc_template npc_id="203143" level="5" name="serin" name_id="351080" group_drop="NONE" rank="DISCIPLINED" rating="NORMAL" race="ELYOS" tribe="GENERAL" type="GENERAL" ai="general" srange="20" sangle="240" attack_speed="2000" hpgauge="3">
 		<stats maxHp="556">
 			<speeds walk="2" group_walk="2.4" run="6" run_fight="4.2" group_run_fight="4.2" />
 		</stats>

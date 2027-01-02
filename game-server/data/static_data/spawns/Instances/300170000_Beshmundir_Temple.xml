@@ -3,7 +3,7 @@
 	<spawn_map map_id="300170000">
 		<!-- Laksyaka Legatus -->
 		<spawn npc_id="216184" difficult_id="2">
-			<spot x="1375.29" y="294.29" z="245.04547" walker_id="733F73BEFB4A6DA7AC9D4C0288654D5A295FFF5C"/>
+			<spot x="1375.29" y="294.29" z="245.04547" route="Path_11"/>
 			<spot x="1396.93" y="314.783" z="246.724"/>
 			<spot x="1473.23" y="419.121" z="240.185" h="90"/>
 			<spot x="1480.98" y="1373.55" z="300.33"/>
@@ -15,19 +15,19 @@
 		<spawn npc_id="216265" difficult_id="1">
 			<spot x="1396.934" y="314.7834" z="246.7242" h="90"/>
 			<spot x="1473.227" y="419.1212" z="240.1852" h="90"/>
-			<spot x="1375.29" y="294.29" z="245.04547" walker_id="733F73BEFB4A6DA7AC9D4C0288654D5A295FFF5C"/>
+			<spot x="1375.29" y="294.29" z="245.04547" route="Path_11"/>
 		</spawn>
 		<!-- Laksyaka Officer -->
 		<spawn npc_id="216188" difficult_id="2">
 			<spot x="1397.22" y="260.482" z="246.769"/>
 			<spot x="1424.76" y="1416.23" z="300.33"/>
-			<spot x="1469.41" y="411.63" z="240.36838" walker_id="D2450EC6BDD42C0FBD28E2B455A6429E357581C7"/>
+			<spot x="1469.41" y="411.63" z="240.36838" route="Path_15"/>
 			<spot x="1480.7" y="417.538" z="240.274" h="90"/>
 			<spot x="1508.77" y="1485.76" z="304.8"/>
 		</spawn>
 		<!-- Laksyaka Officer -->
 		<spawn npc_id="216269" difficult_id="1">
-			<spot x="1469.41" y="411.63" z="240.36838" walker_id="D2450EC6BDD42C0FBD28E2B455A6429E357581C7"/>
+			<spot x="1469.41" y="411.63" z="240.36838" route="Path_15"/>
 			<spot x="1397.224" y="260.4819" z="246.7688" h="30"/>
 		</spawn>		
 		<!-- Laksyaka Magus -->
@@ -110,7 +110,7 @@
 			<spot x="1032.71" y="559.712" z="228.053" random_walk="1"/>
 			<spot x="1027.76" y="486.167" z="230.321" random_walk="1"/>
 			<spot x="1054.66" y="420.433" z="224.778" random_walk="1"/>
-			<spot x="1085.15" y="485.32" z="233.97133" walker_id="94A69226B61C78C34C13B7644EEB9754EEF6A57D"/>
+			<spot x="1085.15" y="485.32" z="233.97133" route="Path_39"/>
 			<spot x="1127.83" y="564.202" z="233.883" random_walk="1"/>
 			<spot x="1139.2178" y="558.65704" z="233.8821" random_walk="1"/>
 			<spot x="1158.4" y="429.014" z="232.86" random_walk="1"/>
@@ -120,7 +120,7 @@
 			<spot x="1032.71" y="559.712" z="228.053" random_walk="1"/>
 			<spot x="1027.76" y="486.167" z="230.321" random_walk="1"/>
 			<spot x="1054.66" y="420.433" z="224.778" random_walk="1"/>
-			<spot x="1085.15" y="485.32" z="233.97133" walker_id="94A69226B61C78C34C13B7644EEB9754EEF6A57D"/>
+			<spot x="1085.15" y="485.32" z="233.97133" route="Path_39"/>
 			<spot x="1127.83" y="564.202" z="233.883" random_walk="1"/>
 			<spot x="1139.2178" y="558.65704" z="233.8821" random_walk="4"/>
 			<spot x="1158.4" y="429.014" z="232.86" random_walk="1"/>
@@ -179,11 +179,11 @@
 		</spawn>
 		<!-- Vehala Eidolon -->
 		<spawn npc_id="216283" difficult_id="1">
-			<spot x="1088.02" y="245.91" z="230.2877" h="30" walker_id="2238CC8816D88C78B85656EF9CF0C2D14538DF07"/>
+			<spot x="1088.02" y="245.91" z="230.2877" h="30" route="Path_38"/>
 		</spawn>
 		<!-- Vehala Eidolon -->
 		<spawn npc_id="216202" difficult_id="2">
-			<spot x="1088.02" y="245.91" z="230.2877" h="30" walker_id="2238CC8816D88C78B85656EF9CF0C2D14538DF07"/>
+			<spot x="1088.02" y="245.91" z="230.2877" h="30" route="Path_38"/>
 		</spawn>
 		<!-- Vehala Spirit -->
 		<spawn npc_id="216281" difficult_id="1">
@@ -679,19 +679,19 @@
 		</spawn>
 		<!-- Laksyaka Deadeye -->
 		<spawn npc_id="216236" difficult_id="2">
-			<spot x="1449.67" y="1548.15" z="304.14304" walker_id="7FA24CCCDB32484C32956AFA2A199ABE03B995B4"/>
-			<spot x="1473.06" y="1503.76" z="301.33356" walker_id="4DC91ED430D3D971B5F49E24EC4D2FE2330F2A65"/>
-			<spot x="1475.9" y="1438.33" z="302.19366" walker_id="41948CF2820D86CA8BC7FF361D7C22745BD1CB63" walker_index="2"/>
-			<spot x="1475.52" y="1529.31" z="328.83624" walker_id="41677851A1D9E05823D6E573D712B5AAE3B94A02" walker_index="1"/>
-			<spot x="1476.0" y="1526.15" z="328.83624" walker_id="D276675BE88FE5F139AC857886EF67026F541560"/>
-			<spot x="1552.99" y="1445.19" z="301.33356" walker_id="3129D0B2D001C8B482599FE8A72FE8B43433F57D"/>
+			<spot x="1449.67" y="1548.15" z="304.14304" route="Path_28"/>
+			<spot x="1473.06" y="1503.76" z="301.33356" route="Path_30"/>
+			<spot x="1475.9" y="1438.33" z="302.19366" route="Path_29" walker_index="2"/>
+			<spot x="1475.52" y="1529.31" z="328.83624" route="Path_32" walker_index="1"/>
+			<spot x="1476.0" y="1526.15" z="328.83624" route="Path_33"/>
+			<spot x="1552.99" y="1445.19" z="301.33356" route="Path_31"/>
 		</spawn>
 		<!-- Laksyaka Deadeye -->
 		<spawn npc_id="216317" difficult_id="1">
-			<spot x="1473.06" y="1503.76" z="301.33356" walker_id="4DC91ED430D3D971B5F49E24EC4D2FE2330F2A65"/>
-			<spot x="1475.9" y="1438.33" z="302.19366" walker_id="41948CF2820D86CA8BC7FF361D7C22745BD1CB63" walker_index="2"/>
-			<spot x="1476.0" y="1526.15" z="328.83624" walker_id="D276675BE88FE5F139AC857886EF67026F541560"/>
-			<spot x="1552.99" y="1445.19" z="301.33356" walker_id="3129D0B2D001C8B482599FE8A72FE8B43433F57D"/>
+			<spot x="1473.06" y="1503.76" z="301.33356" route="Path_30"/>
+			<spot x="1475.9" y="1438.33" z="302.19366" route="Path_29" walker_index="2"/>
+			<spot x="1476.0" y="1526.15" z="328.83624" route="Path_33"/>
+			<spot x="1552.99" y="1445.19" z="301.33356" route="Path_31"/>
 		</spawn>
 		<!-- Laksyaka Agent -->
 		<spawn npc_id="216234" difficult_id="2">
@@ -1228,17 +1228,17 @@
 		</spawn>
 		<!-- Nightshade Archer -->
 		<spawn npc_id="216231" difficult_id="2">
-			<spot x="1177.67" y="1181.64" z="285.48123" walker_id="8BA74D1E31F01268CE09DCC766410BF7A4F763E7"/>
-			<spot x="1184.17" y="1230.6" z="283.775" walker_id="78E332131E05F816C56EA0AF0AB0695B97401494"/>
+			<spot x="1177.67" y="1181.64" z="285.48123" route="Path_16"/>
+			<spot x="1184.17" y="1230.6" z="283.775" route="Path_18"/>
 			<spot x="1200.39" y="1224.9" z="283.5"/>
 			<spot x="1204.66" y="1213.86" z="285.481"/>
-			<spot x="1207.3" y="1184.44" z="283.2337" walker_id="DBA5066020CA39E17BB035838023265693DA9375"/>
+			<spot x="1207.3" y="1184.44" z="283.2337" route="Path_40"/>
 		</spawn>
 		<!-- Nightshade Archer -->
 		<spawn npc_id="216312" difficult_id="1">
-			<spot x="1177.67" y="1181.64" z="285.48123" walker_id="8BA74D1E31F01268CE09DCC766410BF7A4F763E7"/>
-			<spot x="1184.17" y="1230.6" z="283.775" walker_id="78E332131E05F816C56EA0AF0AB0695B97401494"/>
-			<spot x="1207.3" y="1184.44" z="283.2337" walker_id="DBA5066020CA39E17BB035838023265693DA9375"/>
+			<spot x="1177.67" y="1181.64" z="285.48123" route="Path_16"/>
+			<spot x="1184.17" y="1230.6" z="283.775" route="Path_18"/>
+			<spot x="1207.3" y="1184.44" z="283.2337" route="Path_40"/>
 		</spawn>
 		<!-- Luminous Sparkie -->
 		<spawn npc_id="216222" difficult_id="2">
@@ -1574,32 +1574,32 @@
 		</spawn>
 		<!-- Laksyaka Sniper -->
 		<spawn npc_id="216187" difficult_id="2">
-			<spot x="1191.8" y="331.98" z="242.85822" walker_id="D56B175A49D36AD4821D137B7AF4E4BD927DE116"/>
-			<spot x="1209.97" y="319.65" z="243.46355" walker_id="21DED590CA485ABADFB254C2940E6279B2F1C999"/>
-			<spot x="1210.16" y="399.07" z="240.14963" walker_id="32F9CB9DF890575FB9BE2E94F7FAA2F5B991096C"/>
-			<spot x="1264.14" y="294.09" z="246.73996" walker_id="E6CB4D107D4B824651F1B4C04F9F1AA28664BA00"/>
-			<spot x="1324.36" y="264.44" z="246.72415" walker_id="EDA8FBFB20B7322D971840BD15CD89104ED531AA" walker_index="1"/>
-			<spot x="1389.43" y="311.74" z="246.72415" walker_id="CF4AC0AF997F6B6AB6ACEBAC12238FD59F1DB2FF"/>
-			<spot x="1434.8" y="429.03" z="240.23418" walker_id="DE6E7298EB24E3B85F9AA1A339BE6876AA439168" walker_index="1"/>
-			<spot x="1440.45" y="336.76" z="243.53496" walker_id="D3290CE6E4A6ECBE85ABA8C6E6BE999936E4EFE8"/>
-			<spot x="1446.66" y="355.48" z="243.53496" h="30" walker_id="0017DC670E410D8B2E962BDC55FB425E995C2B37"/>
-			<spot x="1472.97" y="369.46" z="240.18518" h="90" walker_id="1ABFB93C18D8DDFB44F9274E431A601B186D9D76"/>
-			<spot x="1497.98" y="1553.25" z="328.26303" walker_id="C66AE594DF79131BC045A4D3AA84C5FAE738CA3E"/>
-			<spot x="1514.55" y="1476.23" z="304.75302" h="77" walker_id="37230B9BD1594C2B9DCDD49189DE626BE3C76866"/>
-			<spot x="1594.63" y="1482.0" z="328.26303" walker_id="94EFF47704D099F8FF24422FD375C216C6C30DB4"/>
-			<spot x="1627.02" y="1430.3" z="304.33463" walker_id="DCE3AB85552F7BBAB855918FEC4B9113ECE5C8EA"/>
+			<spot x="1191.8" y="331.98" z="242.85822" route="Path_44"/>
+			<spot x="1209.97" y="319.65" z="243.46355" route="Path_42"/>
+			<spot x="1210.16" y="399.07" z="240.14963" route="Path_43"/>
+			<spot x="1264.14" y="294.09" z="246.73996" route="Path_41"/>
+			<spot x="1324.36" y="264.44" z="246.72415" route="Path_10" walker_index="1"/>
+			<spot x="1389.43" y="311.74" z="246.72415" route="Path_9"/>
+			<spot x="1434.8" y="429.03" z="240.23418" route="Path_2" walker_index="1"/>
+			<spot x="1440.45" y="336.76" z="243.53496" route="Path_4"/>
+			<spot x="1446.66" y="355.48" z="243.53496" h="30" route="Path_3"/>
+			<spot x="1472.97" y="369.46" z="240.18518" h="90" route="Path_1"/>
+			<spot x="1497.98" y="1553.25" z="328.26303" route="Path_37"/>
+			<spot x="1514.55" y="1476.23" z="304.75302" h="77" route="Path_34"/>
+			<spot x="1594.63" y="1482.0" z="328.26303" route="Path_36"/>
+			<spot x="1627.02" y="1430.3" z="304.33463" route="Path_35"/>
 		</spawn>
 		<!-- Laksyaka Sniper -->
 		<spawn npc_id="216268" difficult_id="1">
-			<spot x="1191.8" y="331.98" z="242.85822" walker_id="D56B175A49D36AD4821D137B7AF4E4BD927DE116"/>
-			<spot x="1209.97" y="319.65" z="243.46355" walker_id="21DED590CA485ABADFB254C2940E6279B2F1C999"/>
-			<spot x="1210.16" y="399.07" z="240.14963" walker_id="32F9CB9DF890575FB9BE2E94F7FAA2F5B991096C"/>
-			<spot x="1264.14" y="294.09" z="246.73996" walker_id="E6CB4D107D4B824651F1B4C04F9F1AA28664BA00"/>
-			<spot x="1324.36" y="264.44" z="246.72415" walker_id="EDA8FBFB20B7322D971840BD15CD89104ED531AA" walker_index="1"/>
-			<spot x="1389.43" y="311.74" z="246.72415" walker_id="CF4AC0AF997F6B6AB6ACEBAC12238FD59F1DB2FF"/>
-			<spot x="1434.8" y="429.03" z="240.23418" walker_id="DE6E7298EB24E3B85F9AA1A339BE6876AA439168" walker_index="1"/>
-			<spot x="1440.45" y="336.76" z="243.53496" walker_id="D3290CE6E4A6ECBE85ABA8C6E6BE999936E4EFE8"/>
-			<spot x="1472.97" y="369.46" z="240.18518" h="90" walker_id="1ABFB93C18D8DDFB44F9274E431A601B186D9D76"/>
+			<spot x="1191.8" y="331.98" z="242.85822" route="Path_44"/>
+			<spot x="1209.97" y="319.65" z="243.46355" route="Path_42"/>
+			<spot x="1210.16" y="399.07" z="240.14963" route="Path_43"/>
+			<spot x="1264.14" y="294.09" z="246.73996" route="Path_41"/>
+			<spot x="1324.36" y="264.44" z="246.72415" route="Path_10" walker_index="1"/>
+			<spot x="1389.43" y="311.74" z="246.72415" route="Path_9"/>
+			<spot x="1434.8" y="429.03" z="240.23418" route="Path_2" walker_index="1"/>
+			<spot x="1440.45" y="336.76" z="243.53496" route="Path_4"/>
+			<spot x="1472.97" y="369.46" z="240.18518" h="90" route="Path_1"/>
 		</spawn>
 		<!-- Judge Kramaka -->
 		<spawn npc_id="216181" difficult_id="2">

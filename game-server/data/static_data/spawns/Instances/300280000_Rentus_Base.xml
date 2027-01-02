@@ -38,7 +38,7 @@
 		</spawn>
 		<!-- Brigade General Vasharti -->
 		<spawn npc_id="217313">
-			<spot x="188.17" y="414.06" z="260.7549" h="86" />
+			<spot x="188.17" y="414.06" z="260.7549" h="86" route="Path_IDYun_Nmd_7Named_60_Ah" />
 		</spawn>
 		<!-- Building Debris -->
 		<spawn npc_id="701098">
@@ -168,47 +168,47 @@
 		</spawn> -->
 		<!-- Imprisoned Reian -->
 		<spawn npc_id="799658">
-			<spot x="531.65" y="505.15" z="145.9469" h="93" />
-			<spot x="500.6227" y="522.0927" z="146.117" h="20" />
-			<spot x="495.7893" y="500.9956" z="146.5198" h="96" />
-			<spot x="522.3748" y="472.7863" z="145.7408" h="40" />
-			<spot x="517.2458" y="472.3515" z="145.7888" h="16" />
+			<spot x="531.65" y="505.15" z="145.9469" h="93" route="Path_IDYun_Soldier_Hurt_54" />
+			<spot x="500.6227" y="522.0927" z="146.117" h="20" route="Path_IDYun_Soldier_Hurt_59" />
+			<spot x="495.7893" y="500.9956" z="146.5198" h="96" route="Path_IDYun_Soldier_Hurt_71" />
+			<spot x="522.3748" y="472.7863" z="145.7408" h="40" route="Path_IDYun_Soldier_Hurt_70" />
+			<spot x="517.2458" y="472.3515" z="145.7888" h="16" route="Path_IDYun_Soldier_Hurt_69" />
 			<spot x="543.58" y="469.91" z="145.8727" h="76" />
 			<spot x="479.014" y="482.1989" z="151.7465" h="100" />
 			<spot x="480.8162" y="485.0912" z="151.4893" h="6" />
 			<spot x="532.7" y="464.37" z="145.9357" h="33" />
-			<spot x="484.6209" y="449.3377" z="151.6604" h="60" />
+			<spot x="484.6209" y="449.3377" z="151.6604" h="60" route="Path_IDYun_Soldier_Hurt_62" />
 			<spot x="363.3515" y="458.0304" z="138.638" h="100" />
 			<spot x="357.9697" y="472.1309" z="138.7319" h="6" />
-			<spot x="364.56" y="647.18" z="151.1987" h="80" />
+			<spot x="364.56" y="647.18" z="151.1987" h="80" route="Path_IDYun_Soldier_Hurt_61" />
 			<spot x="305.29" y="630.68" z="150.4189" />
 			<spot x="313.6" y="646.98" z="150.5406" h="100" />
-			<spot x="310.8181" y="666.8422" z="156.1364" h="13" />
-			<spot x="288.0854" y="683.7206" z="163.922" h="10" />
-			<spot x="251.6833" y="703.0842" z="164.0863" h="10" />
-			<spot x="271.1071" y="741.6746" z="163.6215" h="110" />
-			<spot x="266.3171" y="738.5245" z="163.6216" h="80" />
+			<spot x="310.8181" y="666.8422" z="156.1364" h="13" route="Path_IDYun_Soldier_Hurt_66" />
+			<spot x="288.0854" y="683.7206" z="163.922" h="10" route="Path_IDYun_Soldier_Hurt_19" />
+			<spot x="251.6833" y="703.0842" z="164.0863" h="10" route="Path_IDYun_Soldier_Hurt_67" />
+			<spot x="271.1071" y="741.6746" z="163.6215" h="110" route="Path_IDYun_Soldier_Hurt_51" />
+			<spot x="266.3171" y="738.5245" z="163.6216" h="80" route="Path_IDYun_Soldier_Imprisoned_55" />
 			<spot x="232.1806" y="710.8404" z="164.512" h="33" />
 			<spot x="227.5023" y="726.381" z="164.647" h="106" />
 		</spawn>
 		<!-- Imprisoned Reian -->
 		<spawn npc_id="799660">
-			<spot x="533.91" y="502.27" z="145.7508" h="26" />
-			<spot x="498.6327" y="524.8527" z="145.6143" />
-			<spot x="494.7444" y="498.3727" z="146.657" />
-			<spot x="519.814" y="470.8576" z="145.9481" h="26" />
+			<spot x="533.91" y="502.27" z="145.7508" h="26" route="Path_IDYun_Soldier_Imprisoned_40" />
+			<spot x="498.6327" y="524.8527" z="145.6143" route="Path_IDYun_Soldier_Imprisoned_43" />
+			<spot x="494.7444" y="498.3727" z="146.657" route="Path_IDYun_Soldier_Imprisoned_57" />
+			<spot x="519.814" y="470.8576" z="145.9481" h="26" route="Path_IDYun_Soldier_Imprisoned_56" />
 			<spot x="534.43" y="462.63" z="145.9534" h="60" />
-			<spot x="476.0855" y="481.7142" z="152.1197" h="90" />
-			<spot x="481.9768" y="447.5434" z="151.7778" h="30" />
+			<spot x="476.0855" y="481.7142" z="152.1197" h="90" route="Path_IDYun_Soldier_Imprisoned_19" />
+			<spot x="481.9768" y="447.5434" z="151.7778" h="30" route="Path_IDYun_Soldier_Imprisoned_46" />
 			<spot x="365.8768" y="455.3957" z="138.6084" h="26" />
 			<spot x="360.9339" y="473.4547" z="138.7056" h="60" />
-			<spot x="365.97" y="644.36" z="151.0225" h="60" />
+			<spot x="365.97" y="644.36" z="151.0225" h="60" route="Path_IDYun_Soldier_Imprisoned_45" />
 			<spot x="312.0329" y="644.2022" z="150.5204" h="10" />
-			<spot x="313.2385" y="665.0348" z="155.6642" />
-			<spot x="290.5554" y="682.3806" z="163.9842" h="26" />
-			<spot x="285.1977" y="682.7635" z="164.6323" h="3" />
-			<spot x="254.1533" y="701.7441" z="164.0384" h="26" />
-			<spot x="269.1471" y="739.3945" z="163.6216" h="93" />
+			<spot x="313.2385" y="665.0348" z="155.6642" route="Path_IDYun_Soldier_Imprisoned_50" />
+			<spot x="290.5554" y="682.3806" z="163.9842" h="26" route="Path_IDYun_Soldier_Imprisoned_17" />
+			<spot x="285.1977" y="682.7635" z="164.6323" h="3" route="Path_IDYun_Soldier_Imprisoned_52" />
+			<spot x="254.1533" y="701.7441" z="164.0384" h="26" route="Path_IDYun_Soldier_Imprisoned_51" />
+			<spot x="269.1471" y="739.3945" z="163.6216" h="93" route="Path_IDYun_Soldier_Hurt_22" />
 			<spot x="230.5356" y="727.3301" z="164.6333" h="83" />
 		</spawn>
 		<!-- Kuhara the Volatile -->
@@ -416,31 +416,31 @@
 		</spawn>
 		<!-- Vasharti Elite Watcher -->
 		<spawn npc_id="236284">
-			<spot x="498.0027" y="530.5627" z="144.8052" h="47" walker_id="300280000_drakanfi_60_ae_sz3_43" />
+			<spot x="498.0027" y="530.5627" z="144.8052" h="47" route="Path_IDYun_DrakanFi_60_Ae_SZ3_43" />
 			<spot x="521.2422" y="477.1401" z="145.625" h="103" />
-			<spot x="365.4131" y="638.9127" z="150.9117" walker_id="300280000_drakanfi_60_ae_sz3_45" />
-			<spot x="283.0262" y="687.6262" z="164.1423" walker_id="300280000_drakanfi_60_ae_sz3_52" />
-			<spot x="265.5764" y="733.3135" z="163.6216" walker_id="300280000_drakanfi_60_ae_sz3_39" />
+			<spot x="365.4131" y="638.9127" z="150.9117" route="Path_IDYun_DrakanFi_60_Ae_SZ3_45" />
+			<spot x="283.0262" y="687.6262" z="164.1423" route="Path_IDYun_DrakanFi_60_Ae_SZ3_52" />
+			<spot x="265.5764" y="733.3135" z="163.6216" route="Path_IDYun_DrakanFi_60_Ae_SZ3_39" />
 			<spot x="186.728" y="475.6489" z="197.8309" h="23" />
 			<spot x="220.3854" y="466.8298" z="197.8309" h="23" />
 			<spot x="213.8062" y="451.9225" z="202.5115" h="23" />
 			<spot x="187.876" y="458.7109" z="202.5608" h="23" />
 			<spot x="178.5695" y="411.804" z="207.7295" h="23" />
 			<spot x="195.8514" y="407.1212" z="207.7295" h="23" />
-			<spot x="160.8323" y="366.6389" z="207.9451" walker_id="300280000_drakanfi_60_ae_sz3_48" />
+			<spot x="160.8323" y="366.6389" z="207.9451" route="Path_IDYun_DrakanFi_60_Ae_SZ3_48" />
 			<spot x="223.7747" y="353.1675" z="206.7805" h="96" />
 			<spot x="197.3855" y="341.7996" z="206.2427" h="43" />
 			<spot x="191.3276" y="317.6418" z="206.2427" h="66" />
 			<spot x="146.83" y="329.77" z="209.4436" h="76" />
 			<spot x="217.5107" y="311.9635" z="253.0552" h="23" />
 			<spot x="135.7522" y="317.9284" z="252.6286" h="100" />
-			<spot x="189.6792" y="305.7552" z="252.6286" walker_id="300280000_drakanfi_60_ae_sz3_49" />
+			<spot x="189.6792" y="305.7552" z="252.6286" route="Path_IDYun_DrakanFi_60_Ae_SZ3_49" />
 			<spot x="206.6404" y="291.1057" z="206.7802" h="13" />
-			<spot x="121.3064" y="321.134" z="252.6286" walker_id="300280000_drakanfi_60_ae_sz3_47" />
+			<spot x="121.3064" y="321.134" z="252.6286" route="Path_IDYun_DrakanFi_60_Ae_SZ3_47" />
 			<spot x="173.3004" y="259.9415" z="252.6286" h="40" />
 			<spot x="141.51" y="253.57" z="252.8675" h="40" />
-			<spot x="120.0402" y="279.1417" z="252.6286" walker_id="300280000_drakanfi_60_ae_sz3_50" />
-			<spot x="167.2692" y="229.1078" z="252.6286" walker_id="300280000_drakanfi_60_ae_sz3_51" />
+			<spot x="120.0402" y="279.1417" z="252.6286" route="Path_IDYun_DrakanFi_60_Ae_SZ3_50" />
+			<spot x="167.2692" y="229.1078" z="252.6286" route="Path_IDYun_DrakanFi_60_Ae_SZ3_51" />
 			<spot x="95.92403" y="279.4715" z="253.0552" h="43" />
 		</spawn>
 		<!-- Vasharti Legatus -->
@@ -458,50 +458,50 @@
 		</spawn>
 		<!-- Vasharti Mage -->
 		<spawn npc_id="236288">
-			<spot x="114.73" y="246.9" z="252.6289" walker_id="300280000_drakanwi_60_ae_sz6_1" />
-			<spot x="157.95" y="295.48" z="209.4441" walker_id="300280000_drakanwi_60_ae_sz5_1" />
-			<spot x="184.2" y="398.66" z="207.7295" walker_id="300280000_npcpathsz4_named1" />
-			<spot x="185.27" y="359.02" z="207.9453" walker_id="300280000_drakanwi_60_ae_sz5_2" />
-			<spot x="190.34" y="249.99" z="252.6289" walker_id="300280000_drakanwi_60_ae_sz6_2" />
+			<spot x="114.73" y="246.9" z="252.6289" route="Path_IDYun_DrakanWi_60_Ae_SZ6_1" />
+			<spot x="157.95" y="295.48" z="209.4441" route="Path_IDYun_DrakanWi_60_Ae_SZ5_1" />
+			<spot x="184.2" y="398.66" z="207.7295" route="NPCPathSZ4_Named1" />
+			<spot x="185.27" y="359.02" z="207.9453" route="Path_IDYun_DrakanWi_60_Ae_SZ5_2" />
+			<spot x="190.34" y="249.99" z="252.6289" route="Path_IDYun_DrakanWi_60_Ae_SZ6_2" />
 			<spot x="207.7906" y="324.2737" z="206.7875" h="25" />
 		</spawn>
 		<!-- Vasharti Swiftshot -->
 		<spawn npc_id="217325">
-			<spot x="13.33" y="379.2" z="288.39" walker_id="300280000_drakanrider_flying_60_ae_sz1_32" aerial_spawn="true" />
-			<spot x="45.58" y="399.4" z="270.3" walker_id="300280000_drakanrider_flying_60_ae_sz1_30" aerial_spawn="true" />
-			<spot x="59.19" y="309.08" z="299.51" walker_id="300280000_drakanrider_flying_60_ae_sz1_31" aerial_spawn="true" />
-			<spot x="129.4" y="518.97" z="193.66" walker_id="300280000_drakanrider_flying_60_ae_sz3_8" aerial_spawn="true" />
-			<spot x="134.99" y="706.5" z="213.09" walker_id="300280000_drakanrider_flying_60_ae_sz3_12" aerial_spawn="true" />
-			<spot x="152.12" y="548.44" z="189.4" walker_id="300280000_drakanrider_flying_60_ae_sz3_7" aerial_spawn="true" />
-			<spot x="163.38" y="399.67" z="313.3" walker_id="300280000_drakanrider_flying_60_ae_sz6_2" aerial_spawn="true" />
-			<spot x="199.38" y="363.21" z="297.11" walker_id="300280000_drakanrider_flying_60_ae_sz6_4" aerial_spawn="true" />
-			<spot x="204.39" y="653.73" z="221.1" walker_id="300280000_drakanrider_flying_60_ae_sz3_11" aerial_spawn="true" />
-			<spot x="226.68" y="420.65" z="301.37" walker_id="300280000_drakanrider_flying_60_ae_sz6_1" aerial_spawn="true" />
-			<spot x="233.75" y="268.57" z="329.62" walker_id="300280000_drakanrider_flying_60_ae_sz1_34" aerial_spawn="true" />
-			<spot x="268.26" y="494.49" z="189.4" walker_id="300280000_drakanrider_flying_60_ae_sz3_5" aerial_spawn="true" />
-			<spot x="281.86" y="300.73" z="280.93" walker_id="300280000_drakanrider_flying_60_ae_sz1_33" aerial_spawn="true" />
-			<spot x="351.62" y="397.69" z="211.13" walker_id="300280000_drakanrider_flying_60_ae_sz3_10" aerial_spawn="true" />
-			<spot x="369.11" y="544.9" z="160.5" walker_id="300280000_drakanrider_flying_60_ae_sz3_2" aerial_spawn="true" />
-			<spot x="423.79" y="586.4" z="160.1" walker_id="300280000_drakanrider_flying_60_ae_sz3_1" aerial_spawn="true" />
-			<spot x="433.97" y="595.67" z="176.51" walker_id="300280000_drakanrider_flying_60_ae_sz3_3" aerial_spawn="true" />
-			<spot x="456.24" y="451.03" z="199.54" walker_id="300280000_drakanrider_flying_60_ae_sz3_9" aerial_spawn="true" />
-			<spot x="542.75" y="645.61" z="191.71" walker_id="300280000_drakanrider_flying_60_ae_sz1_25" aerial_spawn="true" />
-			<spot x="585.38" y="655.14" z="199.17" walker_id="300280000_drakanrider_flying_60_ae_sz1_26" aerial_spawn="true" />
-			<spot x="605.79" y="220.26" z="65.4" walker_id="300280000_drakanrider_flying_60_ae_sz1_2" aerial_spawn="true" />
-			<spot x="630.42" y="638.33" z="199.65" walker_id="300280000_drakanrider_flying_60_ae_sz1_23" aerial_spawn="true" />
-			<spot x="682.35" y="724.91" z="202.99" walker_id="300280000_drakanrider_flying_60_ae_sz1_27" aerial_spawn="true" />
-			<spot x="719.94" y="131.04" z="84.92" walker_id="300280000_drakanrider_flying_60_ae_sz1_3" aerial_spawn="true" />
-			<spot x="731.09" y="556.75" z="188.85" walker_id="300280000_drakanrider_flying_60_ae_sz1_28" aerial_spawn="true" />
-			<spot x="757.4" y="438.11" z="141.52" walker_id="300280000_drakanrider_flying_60_ae_sz1_12" aerial_spawn="true" />
-			<spot x="758.05" y="298.84" z="133.51" walker_id="300280000_drakanrider_flying_60_ae_sz1_11" aerial_spawn="true" />
-			<spot x="796.7" y="569.15" z="186.7" walker_id="300280000_drakanrider_flying_60_ae_sz1_22" aerial_spawn="true" />
-			<spot x="807.38" y="152.49" z="105.39" walker_id="300280000_drakanrider_flying_60_ae_sz1_8" aerial_spawn="true" />
-			<spot x="873.09" y="539.67" z="171.42" walker_id="300280000_drakanrider_flying_60_ae_sz1_16" aerial_spawn="true" />
-			<spot x="881.95" y="731.48" z="192.76" walker_id="300280000_drakanrider_flying_60_ae_sz1_21" aerial_spawn="true" />
-			<spot x="893.78" y="386.87" z="146.1" walker_id="300280000_drakanrider_flying_60_ae_sz1_14" aerial_spawn="true" />
-			<spot x="967.85" y="217.45" z="118.24" walker_id="300280000_drakanrider_flying_60_ae_sz1_9" aerial_spawn="true" />
-			<spot x="982.01" y="444.73" z="163.25" walker_id="300280000_drakanrider_flying_60_ae_sz1_18" aerial_spawn="true" />
-			<spot x="1001.04" y="574.44" z="179.72" walker_id="300280000_drakanrider_flying_60_ae_sz1_20" aerial_spawn="true" />
+			<spot x="13.33" y="379.2" z="288.39" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_32" aerial_spawn="true" />
+			<spot x="45.58" y="399.4" z="270.3" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_30" aerial_spawn="true" />
+			<spot x="59.19" y="309.08" z="299.51" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_31" aerial_spawn="true" />
+			<spot x="129.4" y="518.97" z="193.66" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_8" aerial_spawn="true" />
+			<spot x="134.99" y="706.5" z="213.09" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_12" aerial_spawn="true" />
+			<spot x="152.12" y="548.44" z="189.4" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_7" aerial_spawn="true" />
+			<spot x="163.38" y="399.67" z="313.3" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ6_2" aerial_spawn="true" />
+			<spot x="199.38" y="363.21" z="297.11" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ6_4" aerial_spawn="true" />
+			<spot x="204.39" y="653.73" z="221.1" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_11" aerial_spawn="true" />
+			<spot x="226.68" y="420.65" z="301.37" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ6_1" aerial_spawn="true" />
+			<spot x="233.75" y="268.57" z="329.62" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_34" aerial_spawn="true" />
+			<spot x="268.26" y="494.49" z="189.4" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_5" aerial_spawn="true" />
+			<spot x="281.86" y="300.73" z="280.93" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_33" aerial_spawn="true" />
+			<spot x="351.62" y="397.69" z="211.13" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_10" aerial_spawn="true" />
+			<spot x="369.11" y="544.9" z="160.5" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_2" aerial_spawn="true" />
+			<spot x="423.79" y="586.4" z="160.1" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_1" aerial_spawn="true" />
+			<spot x="433.97" y="595.67" z="176.51" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_3" aerial_spawn="true" />
+			<spot x="456.24" y="451.03" z="199.54" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ3_9" aerial_spawn="true" />
+			<spot x="542.75" y="645.61" z="191.71" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_25" aerial_spawn="true" />
+			<spot x="585.38" y="655.14" z="199.17" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_26" aerial_spawn="true" />
+			<spot x="605.79" y="220.26" z="65.4" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_2" aerial_spawn="true" />
+			<spot x="630.42" y="638.33" z="199.65" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_23" aerial_spawn="true" />
+			<spot x="682.35" y="724.91" z="202.99" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_27" aerial_spawn="true" />
+			<spot x="719.94" y="131.04" z="84.92" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_3" aerial_spawn="true" />
+			<spot x="731.09" y="556.75" z="188.85" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_28" aerial_spawn="true" />
+			<spot x="757.4" y="438.11" z="141.52" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_12" aerial_spawn="true" />
+			<spot x="758.05" y="298.84" z="133.51" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_11" aerial_spawn="true" />
+			<spot x="796.7" y="569.15" z="186.7" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_22" aerial_spawn="true" />
+			<spot x="807.38" y="152.49" z="105.39" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_8" aerial_spawn="true" />
+			<spot x="873.09" y="539.67" z="171.42" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_16" aerial_spawn="true" />
+			<spot x="881.95" y="731.48" z="192.76" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_21" aerial_spawn="true" />
+			<spot x="893.78" y="386.87" z="146.1" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_14" aerial_spawn="true" />
+			<spot x="967.85" y="217.45" z="118.24" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_9" aerial_spawn="true" />
+			<spot x="982.01" y="444.73" z="163.25" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_18" aerial_spawn="true" />
+			<spot x="1001.04" y="574.44" z="179.72" route="Path_IDYun_DrakanRider_Flying_60_Ae_SZ1_20" aerial_spawn="true" />
 		</spawn>
 		<!-- <spawn npc_id="217325">
 			<spot x="602.808" y="537.6359" z="199.9435" h="116" aerial_spawn="true" />

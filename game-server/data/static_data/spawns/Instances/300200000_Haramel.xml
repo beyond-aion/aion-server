@@ -56,7 +56,7 @@
 		<!-- Dukaki Jailer -->
 		<spawn npc_id="216919">
 			<spot x="224.14" y="348.689" z="141.692" h="30"/>
-			<spot x="246.77" y="306.45" z="142.7657" h="30" walker_id="ED2A519A81A11417FA28A635D0399CAD67ACC2C7"/>
+			<spot x="246.77" y="306.45" z="142.7657" h="30" route="NPCPathIDNovice_Mob_19"/>
 		</spawn>
 		<!-- Dukaki Lifter -->
 		<spawn npc_id="216905">
@@ -72,26 +72,26 @@
 		<!-- Dukaki Protector -->
 		<spawn npc_id="216902">
 			<spot x="129.022" y="71.781" z="144.309"/>
-			<spot x="147.36" y="83.88" z="143.79619" h="100" walker_id="E0225B669326709504208907E5031E55B60392FE"/>
+			<spot x="147.36" y="83.88" z="143.79619" h="100" route="NPCPathIDNovice_Mob_50"/>
 			<spot x="151.61" y="144.946" z="144.246" h="103"/>
 			<spot x="201.425" y="222.132" z="87.6821" h="55"/>
 			<spot x="242.784" y="206.224" z="87.7082"/>
 		</spawn>
 		<!-- Dukaki Screamer -->
 		<spawn npc_id="216916">
-			<spot x="200.24" y="307.32" z="142.7657" h="30" walker_id="9242407665869A9E487D0647AAFC3C12C3FB97D1"/>
+			<spot x="200.24" y="307.32" z="142.7657" h="30" route="NPCPathIDNovice_Mob_42"/>
 		</spawn>
 		<!-- Dukaki Seeker -->
 		<spawn npc_id="216899">
 			<spot x="129.478" y="96.9962" z="144.311" h="110"/>
-			<spot x="177.61" y="146.19" z="141.70174" h="59" walker_id="ACA8D5843C879D6F28ED37AC6C76C0CD2FD4A256"/>
+			<spot x="177.61" y="146.19" z="141.70174" h="59" route="NPCPathIDNovice_Mob10"/>
 			<spot x="178.505" y="50.813" z="145.889" h="59"/>
 		</spawn>
 		<!-- Dukaki Watchman -->
 		<spawn npc_id="216901">
-			<spot x="141.76" y="104.12" z="144.38634" h="30" walker_id="8B17E52418DC89B7B6A2E8C233944E0299169EAF"/>
-			<spot x="150.24" y="58.04" z="143.79619" walker_id="9DFEA4E393982D7BF64065767E5186C2F8FE5CCA"/>
-			<spot x="221.29" y="148.12" z="137.05313" h="88" walker_id="10317C9AA75E0FC996461274B797BAA8383E0210"/>
+			<spot x="141.76" y="104.12" z="144.38634" h="30" route="NPCPathIDNovice_Mob_16"/>
+			<spot x="150.24" y="58.04" z="143.79619" route="NPCPathIDNovice_Mob_54"/>
+			<spot x="221.29" y="148.12" z="137.05313" h="88" route="NPCPathIDNovice_Mob_38"/>
 		</spawn>
 		<!-- Dukaki Weakarm -->
 		<spawn npc_id="216903">
@@ -163,7 +163,7 @@
 			<spot x="293.468" y="258.486" z="90.0806" h="10"/>
 			<spot x="308.855" y="258.71" z="89.0267" h="90"/>
 			<spot x="314.645" y="300.667" z="89.0267" h="90"/>
-			<spot x="325.82" y="254.05" z="90.08059" h="30" walker_id="ED7088F90ED47C5FCFFB45609C7F06E046E159C9"/>
+			<spot x="325.82" y="254.05" z="90.08059" h="30" route="NPCPathIDNovice_Mob_52"/>
 			<spot x="333.249" y="287.606" z="90.0806" h="90"/>
 		</spawn>
 		<!-- MuMu Ham the Grey -->
@@ -177,15 +177,15 @@
 		</spawn>
 		<!-- MuMu Mechanic -->
 		<spawn npc_id="217108">
-			<spot x="222.4" y="235.52" z="87.69642" h="64" walker_id="3895BEF6829CC31C4FD9FBFE72B43075C666AC54"/>
-			<spot x="229.41" y="191.03" z="87.68485" h="115" walker_id="0D41E6A3B700C6140B0B0404A9A27E0EDD860C0C"/>
+			<spot x="222.4" y="235.52" z="87.69642" h="64" route="NPCPathIDNovice_Mob_51"/>
+			<spot x="229.41" y="191.03" z="87.68485" h="115" route="NPCPathMain1"/>
 			<spot x="235.771" y="214.002" z="89.2787" h="4"/>
 		</spawn>
 		<!-- MuMu Porter -->
 		<spawn npc_id="216912">
-			<spot x="303.61" y="214.87" z="88.145256" h="73" walker_id="ECF66316C616A1442C26B67F204E2217C1A924EE"/>
-			<spot x="311.55" y="401.41" z="86.48563" h="38" walker_id="91EE87BC6737F77B7CE8528158439C6637D35C21"/>
-			<spot x="357.66" y="341.56" z="86.195" h="44" walker_id="5EA03725CF648128DED889AAA5BC33CF1CF217E2"/>
+			<spot x="303.61" y="214.87" z="88.145256" h="73" route="NPCPathIDNovice_Mob_6"/>
+			<spot x="311.55" y="401.41" z="86.48563" h="38" route="NPCPathIDNovice_Mob_9"/>
+			<spot x="357.66" y="341.56" z="86.195" h="44" route="NPCPathIDNovice_Mob_8"/>
 		</spawn>
 		<!-- Odella -->
 		<spawn npc_id="700834">

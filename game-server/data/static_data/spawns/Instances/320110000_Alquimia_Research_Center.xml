@@ -33,8 +33,8 @@
 		<spawn npc_id="213961">
 			<spot x="306.718" y="490.716" z="209.92" h="117"/>
 			<spot x="307.221" y="511.325" z="209.92" h="18"/>
-			<spot x="364.12" y="502.39" z="209.23999" h="111" walker_id="D839F8A93CC97B5AD4ED8CF3F718313A9070617E" walker_index="1"/>
-			<spot x="364.18" y="500.62" z="209.23999" h="20" walker_id="1530E3EA96CB473BB94FA2D5D2E5F506BB3D8B35"/>
+			<spot x="364.12" y="502.39" z="209.23999" h="111" route="IDDF3LP_MPath_IDDF3LP3_ReBS3_LehparRaD_45_2" walker_index="1"/>
+			<spot x="364.18" y="500.62" z="209.23999" h="20" route="IDDF3LP_MPath_IDDF3LP3_ReBS3_LehparRaD_45"/>
 		</spawn>
 		<!-- Expert Biologist -->
 		<spawn npc_id="213947">
@@ -95,9 +95,9 @@
 		</spawn>
 		<!-- Guard Kirrin -->
 		<spawn npc_id="213943" respawn_time="295">
-			<spot x="563.6" y="506.71" z="199.73503" h="59" walker_id="B25537018991A4C79334DF5A3602273575A3DA15"/>
-			<spot x="567.71" y="568.12" z="199.73503" h="94" walker_id="034C0381295C4DEEA238FC76C6BD1FD5EC17B396"/>
-			<spot x="587.61" y="521.11" z="199.73503" h="32" walker_id="CE5DE586C947F549EFBC51D13EF682A501BC434C"/>
+			<spot x="563.6" y="506.71" z="199.73503" h="59" route="IDDF3_MPath_IDDF3LP1_ReBS3_LehparRaD_44_2"/>
+			<spot x="567.71" y="568.12" z="199.73503" h="94" route="IDDF3LP_MPath_IDDF3LP1_ReBS3_LehparRaD_44"/>
+			<spot x="587.61" y="521.11" z="199.73503" h="32" route="IDDF3_MPath_IDDF3LP1_ReBS3_LehparRaD_44_1"/>
 		</spawn>
 		<!-- High Priest Esras -->
 		<spawn npc_id="214028">
@@ -127,7 +127,7 @@
 			<spot x="409.666" y="552.758" z="204.7" h="76"/>
 			<spot x="429.328" y="498.959" z="204.691" h="99"/>
 			<spot x="435.704" y="566.676" z="204.703" h="101"/>
-			<spot x="442.2" y="493.78" z="205.32932" h="52" walker_id="68BB2DB2E4C4C4D6FEF427E477E9F9A1A9C39BE8"/>
+			<spot x="442.2" y="493.78" z="205.32932" h="52" route="IDDF3LP_MPath_IDDF3LP2_AeB_LehparAsD_44"/>
 			<spot x="455.957" y="529.977" z="204.691" h="14"/>
 			<spot x="469.559" y="522.97" z="204.691" h="67"/>
 			<spot x="486.957" y="524.801" z="204.869" h="69"/>
@@ -180,12 +180,12 @@
 			<spot x="443.475" y="535.953" z="204.691" h="38"/>
 			<spot x="519.433" y="531.231" z="199.735" h="68"/>
 			<spot x="538.615" y="523.098" z="199.735" h="114"/>
-			<spot x="546.06" y="527.06" z="199.2548" h="56" walker_id="E829DC69CF3AA8B9E78C8D566FB2693C9C8E28DA"/>
+			<spot x="546.06" y="527.06" z="199.2548" h="56" route="IDDF3_MPath_ReBS3_LehparRaD_44"/>
 		</spawn>
 		<!-- Special Defender -->
 		<spawn npc_id="213952">
 			<spot x="401.991" y="533.995" z="204.691" h="52"/>
-			<spot x="430.94" y="550.37" z="204.69067" h="6" walker_id="5D90D97601F1CA12F36450A03376D74F32D941B8"/>
+			<spot x="430.94" y="550.37" z="204.69067" h="6" route="IDDF3LP_MPath_IDDF3LP2_KeB_LehparKnD_44"/>
 			<spot x="451.77" y="510.527" z="205.331" h="77"/>
 			<spot x="469.912" y="521.173" z="204.691" h="42"/>
 			<spot x="472.199" y="504.945" z="204.691" h="55"/>
@@ -228,12 +228,12 @@
 		</spawn>
 		<!-- Special Guardian -->
 		<spawn npc_id="213959">
-			<spot x="470.56" y="533.1" z="204.69067" h="115" walker_id="1290B66B116D694FB694C3DC9F8A843D410018CE"/>
+			<spot x="470.56" y="533.1" z="204.69067" h="115" route="IDDF3LP_MPath_IDDF3LP2_ReBS3_LehparRaD_45"/>
 		</spawn>
 		<!-- Special Guardian -->
 		<spawn npc_id="213954">
-			<spot x="422.22" y="557.9" z="204.69067" h="18" walker_id="DE2FA050E78265CCB3129CBC6836FD3A29755031"/>
-			<spot x="431.35" y="508.05" z="204.69067" h="76" walker_id="446008608434967E8210F99F4343F6605647A6CA"/>
+			<spot x="422.22" y="557.9" z="204.69067" h="18" route="IDDF3LP_MPath_IDDF3LP2_ReBS3_LehparRaD_44"/>
+			<spot x="431.35" y="508.05" z="204.69067" h="76" route="IDDF3LP_MPath_IDDF3LP2_ReBS3_LehparRaD_44_3"/>
 		</spawn>
 		<!-- Special Infantry -->
 		<spawn npc_id="213956">
@@ -276,9 +276,9 @@
 			<spot x="552.554" y="559.313" z="199.735" h="118"/>
 			<spot x="555.57" y="525.223" z="199.255" h="8"/>
 			<spot x="556.2" y="512.12" z="199.73503" h="96"/>
-			<spot x="563.6" y="506.71" z="199.73503" h="59" walker_id="B25537018991A4C79334DF5A3602273575A3DA15"/>
-			<spot x="567.71" y="568.12" z="199.73503" h="94" walker_id="034C0381295C4DEEA238FC76C6BD1FD5EC17B396"/>
-			<spot x="587.61" y="521.11" z="199.73503" h="32" walker_id="CE5DE586C947F549EFBC51D13EF682A501BC434C"/>
+			<spot x="563.6" y="506.71" z="199.73503" h="59" route="IDDF3_MPath_IDDF3LP1_ReBS3_LehparRaD_44_2"/>
+			<spot x="567.71" y="568.12" z="199.73503" h="94" route="IDDF3LP_MPath_IDDF3LP1_ReBS3_LehparRaD_44"/>
+			<spot x="587.61" y="521.11" z="199.73503" h="32" route="IDDF3_MPath_IDDF3LP1_ReBS3_LehparRaD_44_1"/>
 			<spot x="589.62" y="501.21" z="199.471" h="94"/>
 		</spawn>
 		<!-- Strahein -->

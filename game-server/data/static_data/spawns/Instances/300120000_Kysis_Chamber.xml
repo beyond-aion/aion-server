@@ -62,13 +62,13 @@
 		<spawn npc_id="215138">
 			<spot x="399.937" y="260.725" z="190.737" h="10"/>
 			<spot x="407.703" y="378.288" z="197.4" h="59"/>
-			<spot x="414.21" y="243.95" z="190.41614" h="106" walker_id="416639E25E9B1D920615DD7BC657045549996AAF"/>
-			<spot x="421.73" y="409.78" z="196.8455" h="84" walker_id="687441DF17F3DEB68E6815AF53C00B9D61038601"/>
+			<spot x="414.21" y="243.95" z="190.41614" h="106" route="NPCPath_A_Dkisas_LizardAs_45_Ae_4"/>
+			<spot x="421.73" y="409.78" z="196.8455" h="84" route="NPCPath_A_Dkisas_LizardAs_45_Ae_5"/>
 			<spot x="429.809" y="408.088" z="197.302" h="45"/>
 			<spot x="434.984" y="260.998" z="191.863" h="37"/>
-			<spot x="476.31" y="192.32" z="179.40671" h="35" walker_id="DD73A9C57E5FC4C3E10D5F944BF2FD80ED626E35"/>
+			<spot x="476.31" y="192.32" z="179.40671" h="35" route="NPCPath_A_Dkisas_LizardAs_45_Ae_7"/>
 			<spot x="502.724" y="199.57" z="179.203" h="67"/>
-			<spot x="543.36" y="209.83" z="178.11902" h="58" walker_id="1AA83877B491FF97461BA6604AA425CB0D9DAE4C"/>
+			<spot x="543.36" y="209.83" z="178.11902" h="58" route="NPCPath_C_Dkisas_LizardAs_45_Ae_2"/>
 		</spawn>
 		<!-- Ranx Assailant -->
 		<spawn npc_id="215333">
@@ -78,17 +78,17 @@
 		<spawn npc_id="215137">
 			<spot x="387.669" y="269.323" z="191.874" h="61"/>
 			<spot x="395.814" y="410.148" z="197.26" h="7"/>
-			<spot x="406.79" y="243.86" z="190.41614" h="10" walker_id="A45CF24A009C03E79664BC0871FE1DA97F5C28D9"/>
+			<spot x="406.79" y="243.86" z="190.41614" h="10" route="NPCPath_A_Dkisas_LizardFi_45_Ae_2"/>
 			<spot x="416.096" y="302.416" z="190.983" h="46"/>
 			<spot x="429.098" y="199.153" z="184.861" h="99"/>
-			<spot x="430.92" y="249.11" z="191.83636" h="2" walker_id="706B35F9F1830E499045CF360185CF1723EAF5D3"/>
+			<spot x="430.92" y="249.11" z="191.83636" h="2" route="NPCPath_Dkisas_LizardFi_45_Ae_1"/>
 			<spot x="506.785" y="192.445" z="179.207" h="31"/>
-			<spot x="511.18" y="192.4" z="179.20546" h="77" walker_id="CB4EBDFA398DADCD4F94C52A45BA1F35BEDB3395"/>
-			<spot x="511.96" y="210.64" z="178.20433" h="117" walker_id="806E48E03FEF8287DE80A5D237C6A8165C18A228"/>
+			<spot x="511.18" y="192.4" z="179.20546" h="77" route="NPCPath_C_Dkisas_LizardFi_45_Ae_3"/>
+			<spot x="511.96" y="210.64" z="178.20433" h="117" route="NPCPath_C_Dkisas_LizardFi_45_Ae_2"/>
 		</spawn>
 		<!-- Ranx Blade Captain -->
 		<spawn npc_id="215169">
-			<spot x="512.23" y="346.5" z="179.96648" h="20" walker_id="E93A3DF2E3316DB1DAB6BBB4C869EB55A2EE8972"/>
+			<spot x="512.23" y="346.5" z="179.96648" h="20" route="NPCPath_Named_Dkisas_DrakanFiKey_45_Ah"/>
 		</spawn>
 		<!-- Ranx Bloodclaw -->
 		<spawn npc_id="215337">
@@ -101,8 +101,8 @@
 		<!-- Ranx Bloodclaw -->
 		<spawn npc_id="215141">
 			<spot x="392.682" y="582.353" z="191.234" h="103"/>
-			<spot x="408.32" y="566.8" z="189.82034" h="32" walker_id="CA949CA7F7534BAED673C904347D89220F8F67A0"/>
-			<spot x="410.97" y="307.36" z="191.3981" h="92" walker_id="2D8E0988046FEF6DC7D1E693587EE50CC1890F4D"/>
+			<spot x="408.32" y="566.8" z="189.82034" h="32" route="NPCPath_A_M_Dkisas_LizardFiHigh_45_Ae"/>
+			<spot x="410.97" y="307.36" z="191.3981" h="92" route="NPCPath_A_Dkisas_LizardFiHigh_45_Ae_2"/>
 			<spot x="430.755" y="564.219" z="191.213" h="47"/>
 			<spot x="434.238" y="455.831" z="197.709" h="96"/>
 		</spawn>
@@ -112,18 +112,18 @@
 		</spawn>
 		<!-- Ranx Bloodmaster -->
 		<spawn npc_id="215149">
-			<spot x="504.78" y="203.66" z="179.20155" h="73" walker_id="CF243329A0E9207FDA58283352AF5BA7ECDF8EC4"/>
+			<spot x="504.78" y="203.66" z="179.20155" h="73" route="NPCPath_C_Dkisas_NagaFi_45_Ae_4"/>
 			<spot x="520.511" y="303.33" z="181.174" h="9"/>
 			<spot x="547.427" y="357.866" z="180.381" h="58"/>
 			<spot x="549.009" y="192.945" z="179.202" h="29"/>
-			<spot x="617.52" y="249.43" z="191.78966" h="85" walker_id="10C66224CC295B855A4AFD7252DB8D4624C41A34"/>
+			<spot x="617.52" y="249.43" z="191.78966" h="85" route="NPCPath_B_Dkisas_NagaFi_45_Ae_2"/>
 			<spot x="624.148" y="280.102" z="191.763" h="53"/>
-			<spot x="635.75" y="225.47" z="190.4032" h="120" walker_id="F46F54176B5E75BD73FF25C47E4730A4A10803DE"/>
+			<spot x="635.75" y="225.47" z="190.4032" h="120" route="NPCPath_B_Dkisas_NagaFi_45_Ae_4"/>
 			<spot x="652.995" y="243.927" z="191.813" h="45"/>
 		</spawn>
 		<!-- Ranx Bulwark -->
 		<spawn npc_id="215158">
-			<spot x="629.71" y="409.75" z="196.8455" h="33" walker_id="9E1C37D23634DAA75ACFFCBC5264814B720C7B45"/>
+			<spot x="629.71" y="409.75" z="196.8455" h="33" route="NPCPath_B_Dkisas_NagaKnKey_45_Ah"/>
 		</spawn>
 		<!-- Ranx Centurion -->
 		<spawn npc_id="215165">
@@ -132,13 +132,13 @@
 			<spot x="507.67" y="583.721" z="176.948" h="45"/>
 			<spot x="509.082" y="635.547" z="180.785" h="51"/>
 			<spot x="513.646" y="429.793" z="179.903" h="40"/>
-			<spot x="519.66" y="716.79" z="191.91826" h="117" walker_id="19E5B39E5D522310480013ABBB3E54F3E536F7B9"/>
-			<spot x="519.66" y="716.79" z="191.91826" h="117" walker_id="19E5B39E5D522310480013ABBB3E54F3E536F7B9"/>
+			<spot x="519.66" y="716.79" z="191.91826" h="117" route="NPCPath_C_M_Dkisas_DrakanFiHigh_45_Ae_1"/>
+			<spot x="519.66" y="716.79" z="191.91826" h="117" route="NPCPath_C_M_Dkisas_DrakanFiHigh_45_Ae_1"/>
 			<spot x="521.837" y="453.757" z="179.574" h="16"/>
 			<spot x="521.904" y="410.58" z="179.574" h="69"/>
 			<spot x="530.753" y="521.198" z="176.62" h="54"/>
 			<spot x="537.747" y="607.335" z="179.959" h="14"/>
-			<spot x="540.51" y="575.11" z="176.44377" h="49" walker_id="9D995F1D9F3EE71021655024092F57ADA6F4BEB0"/>
+			<spot x="540.51" y="575.11" z="176.44377" h="49" route="NPCPath_C_Dkisas_DrakanFiHigh_45_Ae_6"/>
 			<spot x="541.081" y="689.736" z="191.679" h="119"/>
 			<spot x="544.529" y="448.953" z="180.971" h="43"/>
 		</spawn>
@@ -148,7 +148,7 @@
 		</spawn>
 		<!-- Ranx Cleric -->
 		<spawn npc_id="215156">
-			<spot x="578.45" y="698.91" z="188.8745" h="63" walker_id="F73EDAC644288EBDEC521BD4C013A18352C80233"/>
+			<spot x="578.45" y="698.91" z="188.8745" h="63" route="NPCPath_B_Dkisas_NagaPrHigh_45_Ae_4"/>
 			<spot x="614.951" y="431.834" z="197.26" h="49"/>
 			<spot x="640.431" y="604.67" z="189.82" h="119"/>
 			<spot x="641.797" y="472.694" z="196.846" h="47"/>
@@ -156,9 +156,9 @@
 		<!-- Ranx Curser -->
 		<spawn npc_id="215167">
 			<spot x="504.705" y="726.637" z="191.918" h="94"/>
-			<spot x="515.53" y="558.92" z="176.49782" h="45" walker_id="134851D98B1E407D3A66AC40DF54FE22C6D7B852"/>
+			<spot x="515.53" y="558.92" z="176.49782" h="45" route="NPCPath_C_Dkisas_DrakanWiHigh_45_Ae_1"/>
 			<spot x="516.669" y="599.839" z="176.929" h="86"/>
-			<spot x="526.5" y="470.63" z="179.40044" h="113" walker_id="950ACD5E04ADBAF63DB33E652C5D250FB50906A7"/>
+			<spot x="526.5" y="470.63" z="179.40044" h="113" route="NPCPath_C_Dkisas_DrakanWiHigh_45_Ae_7"/>
 			<spot x="544.331" y="628.61" z="180.785" h="47"/>
 			<spot x="545.062" y="583.388" z="176.948" h="29"/>
 			<spot x="554.406" y="565.603" z="177.041" h="39"/>
@@ -178,15 +178,15 @@
 		<spawn npc_id="215154">
 			<spot x="632.527" y="472.7" z="196.846" h="115"/>
 			<spot x="636.634" y="604.582" z="189.82" h="1"/>
-			<spot x="637.41" y="496.6" z="193.23705" h="31" walker_id="670A2B0E67B032A55CE40979F6428957027F686B"/>
+			<spot x="637.41" y="496.6" z="193.23705" h="31" route="NPCPath_B_M_Dkisas_NagaKnHigh_45_Ae_1"/>
 			<spot x="655.564" y="597.676" z="191.242" h="21"/>
 		</spawn>
 		<!-- Ranx Dark Shaman -->
 		<spawn npc_id="215168">
 			<spot x="505.113" y="695.895" z="191.679" h="100"/>
 			<spot x="509.175" y="628.986" z="180.785" h="68"/>
-			<spot x="511.7" y="557.89" z="176.44377" h="41" walker_id="97FA70A312009A2750A0426C6B11F24302CDE7A0"/>
-			<spot x="511.91" y="416.58" z="180.94865" h="105" walker_id="F326AFD46BA97CDB58915C9731BB84065BCE9322"/>
+			<spot x="511.7" y="557.89" z="176.44377" h="41" route="NPCPath_C_Dkisas_DrakanPrHigh_45_Ae_8"/>
+			<spot x="511.91" y="416.58" z="180.94865" h="105" route="NPCPath_C_Dkisas_DrakanPrHigh_45_Ae_3"/>
 			<spot x="522.785" y="521.143" z="176.62" h="56"/>
 			<spot x="537.7" y="599.915" z="176.96" h="37"/>
 			<spot x="545.11" y="548.901" z="176.948" h="73"/>
@@ -205,9 +205,9 @@
 		<!-- Ranx Deathmaster -->
 		<spawn npc_id="215153">
 			<spot x="617.524" y="579.689" z="191.23" h="99"/>
-			<spot x="635.79" y="306.98" z="191.33243" h="21" walker_id="88BD9D8F9037EBCE275B9AD619CE913B659B4B3B"/>
-			<spot x="637.17" y="409.32" z="196.8455" h="53" walker_id="7C77609AAE6F47D4F2A1EC7A39EDFB1D78BAE9B3"/>
-			<spot x="638.32" y="565.53" z="189.82034" h="30" walker_id="FE682DE37B45316D444ACE47DF58A89174971C1D"/>
+			<spot x="635.79" y="306.98" z="191.33243" h="21" route="NPCPath_B_Dkisas_NagaFiHigh_45_Ae_4"/>
+			<spot x="637.17" y="409.32" z="196.8455" h="53" route="NPCPath_B_Dkisas_NagaFiHigh_45_Ae_5"/>
+			<spot x="638.32" y="565.53" z="189.82034" h="30" route="NPCPath_B_Dkisas_NagaFiHigh_45_Ae_1"/>
 			<spot x="659.46" y="431.992" z="197.26" h="95"/>
 		</spawn>
 		<!-- Ranx Dragoon -->
@@ -220,12 +220,12 @@
 		<spawn npc_id="215150">
 			<spot x="532.554" y="303.816" z="181.174" h="84"/>
 			<spot x="547.602" y="319.443" z="180.316" h="76"/>
-			<spot x="550.69" y="204.3" z="179.20142" h="5" walker_id="093600827440F6912F48FEA964C67A321F3EB85E"/>
+			<spot x="550.69" y="204.3" z="179.20142" h="5" route="NPCPath_C_Dkisas_NagaKn_45_Ae_4"/>
 			<spot x="552.73" y="200.297" z="179.201" h="78"/>
 			<spot x="609.214" y="439.123" z="197.676" h="85"/>
 			<spot x="618.057" y="199.285" z="184.916" h="45"/>
 			<spot x="630.646" y="301.928" z="190.905" h="107"/>
-			<spot x="631.39" y="245.88" z="190.41614" h="44" walker_id="DE1D6DE7CA5866DB7D04189380455891D91D0FB7"/>
+			<spot x="631.39" y="245.88" z="190.41614" h="44" route="NPCPath_B_Dkisas_NagaKn_45_Ae_1"/>
 			<spot x="642.599" y="377.881" z="197.336" h="113"/>
 			<spot x="643.429" y="396.938" z="198.053" h="91"/>
 			<spot x="665.837" y="425.042" z="197.676" h="108"/>
@@ -252,11 +252,11 @@
 		</spawn>
 		<!-- Ranx Harbinger -->
 		<spawn npc_id="215145">
-			<spot x="408.24" y="412.42" z="196.8455" h="26" walker_id="0D398988E016FEB3E5A67913F28222C9C64D3C53"/>
+			<spot x="408.24" y="412.42" z="196.8455" h="26" route="NPCPath_A_Dkisas_LizardFiKey_45_Ah"/>
 		</spawn>
 		<!-- Ranx Havildar -->
 		<spawn npc_id="215170">
-			<spot x="517.65" y="426.39" z="179.8928" h="8" walker_id="3427A9FC44C36F62FD635AC520A076BCBB282966"/>
+			<spot x="517.65" y="426.39" z="179.8928" h="8" route="NPCPath_Named_Dkisas_DrakanAsKey_45_Ah"/>
 		</spawn>
 		<!-- Ranx High Mage -->
 		<spawn npc_id="215159">
@@ -275,9 +275,9 @@
 		<!-- Ranx Majuri -->
 		<spawn npc_id="215155">
 			<spot x="626.811" y="565.563" z="191.168" h="93"/>
-			<spot x="637.41" y="496.6" z="193.23705" h="31" walker_id="670A2B0E67B032A55CE40979F6428957027F686B"/>
-			<spot x="638.52" y="623.13" z="189.03818" h="12" walker_id="BB6BCA107FE1F28A462FEB7B4DF68CF0B38EDC54"/>
-			<spot x="645.66" y="568.51" z="190.12492" h="32" walker_id="3C9E45F8AE40F264B7FA94349F968A800E9DAE4D"/>
+			<spot x="637.41" y="496.6" z="193.23705" h="31" route="NPCPath_B_M_Dkisas_NagaKnHigh_45_Ae_1"/>
+			<spot x="638.52" y="623.13" z="189.03818" h="12" route="NPCPath_B_Dkisas_NagaWiHigh_45_Ae_2"/>
+			<spot x="645.66" y="568.51" z="190.12492" h="32" route="NPCPath_B_Dkisas_NagaWiHigh_45_Ae_1"/>
 		</spawn>
 		<!-- Ranx Marine -->
 		<spawn npc_id="215161">
@@ -305,11 +305,11 @@
 		<!-- Ranx Priest -->
 		<spawn npc_id="215152">
 			<spot x="505.942" y="319.131" z="180.381" h="45"/>
-			<spot x="507.2" y="350.93" z="179.96648" h="12" walker_id="890804A4F2606D59A364D0D74EFBA38E33E07324"/>
+			<spot x="507.2" y="350.93" z="179.96648" h="12" route="NPCPath_C_Dkisas_NagaPr_45_Ae_1"/>
 			<spot x="621.747" y="271.04" z="191.785" h="46"/>
 			<spot x="622.448" y="189.843" z="185.018" h="58"/>
 			<spot x="632.518" y="377.908" z="197.334" h="62"/>
-			<spot x="643.17" y="280.1" z="190.72072" h="100" walker_id="0C62DCBD0D440D8F4E1E867C447D0F8ACC2DCECC"/>
+			<spot x="643.17" y="280.1" z="190.72072" h="100" route="NPCPath_B_Dkisas_NagaPr_45_Ae_2"/>
 			<spot x="653.192" y="277.02" z="191.808" h="75"/>
 		</spawn>
 		<!-- Ranx Sentinel -->
@@ -325,7 +325,7 @@
 		<spawn npc_id="215139">
 			<spot x="387.065" y="252.972" z="191.867" h="118"/>
 			<spot x="395.971" y="407.77" z="197.26" h="20"/>
-			<spot x="411.14" y="225.28" z="190.40074" h="82" walker_id="44141DD49C2D0EF593C21B8E337E9808462E00CE"/>
+			<spot x="411.14" y="225.28" z="190.40074" h="82" route="NPCPath_A_Dkisas_LizardRa_45_Ae_3"/>
 			<spot x="417.783" y="378.261" z="197.402" h="98"/>
 		</spawn>
 		<!-- Ranx Shadowblade -->
@@ -346,18 +346,18 @@
 			<spot x="392.707" y="580.214" z="191.234" h="53"/>
 			<spot x="401.997" y="565.105" z="191.171" h="77"/>
 			<spot x="407.42" y="472.629" z="196.846" h="113"/>
-			<spot x="408.32" y="566.8" z="189.82034" h="32" walker_id="CA949CA7F7534BAED673C904347D89220F8F67A0"/>
-			<spot x="413.01" y="496.72" z="193.2295" h="36" walker_id="1543C13FD382482002D25F639F6D50A7FA2A7696"/>
+			<spot x="408.32" y="566.8" z="189.82034" h="32" route="NPCPath_A_M_Dkisas_LizardFiHigh_45_Ae"/>
+			<spot x="413.01" y="496.72" z="193.2295" h="36" route="NPCPath_A_M_Dkisas_LizardAsHigh_45_Ae_1"/>
 			<spot x="416.163" y="604.967" z="189.82" h="69"/>
-			<spot x="428.36" y="597.68" z="191.24242" h="9" walker_id="C7CB89EB144609C408DD293234D339110C58C906" walker_index="1"/>
+			<spot x="428.36" y="597.68" z="191.24242" h="9" route="NPCPath_A_Dkisas_LizardAsHigh_45_Ae_5" walker_index="1"/>
 		</spawn>
 		<!-- Ranx Sharpeye -->
 		<spawn npc_id="215143">
 			<spot x="396.276" y="599.411" z="191.224" h="69"/>
-			<spot x="396.81" y="571.41" z="191.18591" h="24" walker_id="91CF1823428F1AB5444F2E9FD30483CB725A5956"/>
-			<spot x="413.01" y="496.72" z="193.2295" h="36" walker_id="1543C13FD382482002D25F639F6D50A7FA2A7696"/>
-			<spot x="414.24" y="629.94" z="187.95844" h="74" walker_id="5FA1F10BF5964A61445E6A58265C69792C7E8CEF"/>
-			<spot x="422.06" y="562.06" z="190.12492" h="57" walker_id="37DD113A45F167E5F652C073238F9D9DF8FA95BD"/>
+			<spot x="396.81" y="571.41" z="191.18591" h="24" route="NPCPath_A_Dkisas_LizardRaHigh_45_Ae_5"/>
+			<spot x="413.01" y="496.72" z="193.2295" h="36" route="NPCPath_A_M_Dkisas_LizardAsHigh_45_Ae_1"/>
+			<spot x="414.24" y="629.94" z="187.95844" h="74" route="NPCPath_A_Dkisas_LizardRaHigh_45_Ae_2"/>
+			<spot x="422.06" y="562.06" z="190.12492" h="57" route="NPCPath_A_Dkisas_LizardRaHigh_45_Ae_4"/>
 			<spot x="434.945" y="581.052" z="191.229" h="38"/>
 		</spawn>
 		<!-- Ranx Templar -->
@@ -365,9 +365,9 @@
 			<spot x="391.604" y="457.062" z="197.709" h="39"/>
 			<spot x="411.872" y="605.087" z="189.82" h="10"/>
 			<spot x="417.182" y="472.621" z="196.846" h="104"/>
-			<spot x="421.2" y="453.34" z="196.8455" h="63" walker_id="0DB8EEC294FBF0518F6E3CBEC054FD42C4010B89"/>
+			<spot x="421.2" y="453.34" z="196.8455" h="63" route="NPCPath_A_Dkisas_LizardPrHigh_45_Ae_5"/>
 			<spot x="432.45" y="565.772" z="191.229" h="102"/>
-			<spot x="473.92" y="699.1" z="188.87193" h="23" walker_id="A7241292ADC2F24B1AD91E27DDDEE1BE55B17B84"/>
+			<spot x="473.92" y="699.1" z="188.87193" h="23" route="NPCPath_A_Dkisas_LizardPrHigh_45_Ae_3"/>
 		</spawn>
 		<!-- Ranx Warmage -->
 		<spawn npc_id="215163">
@@ -384,12 +384,12 @@
 			<spot x="511.017" y="447.157" z="180.96" h="71"/>
 			<spot x="515.656" y="687.295" z="191.679" h="69"/>
 			<spot x="516.663" y="607.312" z="179.95" h="113"/>
-			<spot x="526.86" y="691.38" z="191.6512" h="89" walker_id="687558EE52B43FE34D6419942853D90DCF6650C7"/>
-			<spot x="526.86" y="691.38" z="191.6512" h="89" walker_id="687558EE52B43FE34D6419942853D90DCF6650C7"/>
+			<spot x="526.86" y="691.38" z="191.6512" h="89" route="NPCPath_C_M_Dkisas_DrakanAsHigh_45_Ae_1"/>
+			<spot x="526.86" y="691.38" z="191.6512" h="89" route="NPCPath_C_M_Dkisas_DrakanAsHigh_45_Ae_1"/>
 			<spot x="531.737" y="453.792" z="179.574" h="4"/>
 			<spot x="539.51" y="429.498" z="179.878" h="52"/>
-			<spot x="539.74" y="564.86" z="176.50462" h="102" walker_id="BFE7E3A565FD21F8FA05FF60C1AAB447B94C0952"/>
-			<spot x="541.88" y="447.87" z="180.95053" h="5" walker_id="B943B19CCC629717E1700569CFE8BBB9D3C148D7"/>
+			<spot x="539.74" y="564.86" z="176.50462" h="102" route="NPCPath_C_Dkisas_DrakanAsHigh_45_Ae_6"/>
+			<spot x="541.88" y="447.87" z="180.95053" h="5" route="NPCPath_C_Dkisas_DrakanAsHigh_45_Ae_5"/>
 			<spot x="544.48" y="636.103" z="180.785" h="115"/>
 			<spot x="547.309" y="725.803" z="191.918" h="115"/>
 		</spawn>
@@ -405,11 +405,11 @@
 		<!-- Ranx Willwarper -->
 		<spawn npc_id="215151">
 			<spot x="506.279" y="357.778" z="180.381" h="23"/>
-			<spot x="546.19" y="326.3" z="179.96648" h="120" walker_id="C042E2960279C6C778EDC1ACE1519165C6E7A127"/>
-			<spot x="578.17" y="192.23" z="179.42227" h="32" walker_id="C0C115320ABD9B709ED5609451794CEFF8FFEB68"/>
+			<spot x="546.19" y="326.3" z="179.96648" h="120" route="NPCPath_C_Dkisas_NagaWi_45_Ae_1"/>
+			<spot x="578.17" y="192.23" z="179.42227" h="32" route="NPCPath_B_Dkisas_NagaWi_45_Ae_4"/>
 			<spot x="631.56" y="396.641" z="198.053" h="105"/>
 			<spot x="640.911" y="302.036" z="190.917" h="57"/>
-			<spot x="653.98" y="273.31" z="191.79669" h="113" walker_id="F5CC413D44B729739516546683B7B4D04A327244"/>
+			<spot x="653.98" y="273.31" z="191.79669" h="113" route="NPCPath_B_Dkisas_NagaWi_45_Ae_2"/>
 		</spawn>
 	</spawn_map>
 </spawns>

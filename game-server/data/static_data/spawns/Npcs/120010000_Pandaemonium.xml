@@ -67,7 +67,7 @@
 		</spawn>
 		<!-- Amjuturan -->
 		<spawn npc_id="204142" respawn_time="295">
-			<spot x="1209.03" y="1407.66" z="208.125" h="57" walker_id="EC8D4473C68327621C8FFC38B86C033FFEC7EFE3"/>
+			<spot x="1209.03" y="1407.66" z="208.125" h="57" route="DC1_C_NPCPath_Amjuturan"/>
 		</spawn>
 		<!-- Annemari -->
 		<spawn npc_id="204241" respawn_time="295">
@@ -95,7 +95,7 @@
 		</spawn>
 		<!-- Argat -->
 		<spawn npc_id="204144" respawn_time="295">
-			<spot x="1046.24" y="1487.52" z="213.25636" h="103" walker_id="27B1F5968848460500DDDA46C975EC4DF74C30D0"/>
+			<spot x="1046.24" y="1487.52" z="213.25636" h="103" route="DC1_D_NPCPath_Argat"/>
 		</spawn>
 		<!-- Arlion -->
 		<spawn npc_id="204147" respawn_time="295">
@@ -131,7 +131,7 @@
 		</spawn>
 		<!-- Aur -->
 		<spawn npc_id="204143" respawn_time="295">
-			<spot x="985.7" y="1196.39" z="200.17903" walker_id="1E6F817AA0BF6DEB1F4BB6C0089F81F718EF4E2C"/>
+			<spot x="985.7" y="1196.39" z="200.17903" route="DC1_H_NPCPath_Aur"/>
 		</spawn>
 		<!-- Baerath -->
 		<spawn npc_id="204250" respawn_time="295">
@@ -267,7 +267,7 @@
 		</spawn>
 		<!-- Deyla -->
 		<spawn npc_id="204141" respawn_time="295">
-			<spot x="1193.99" y="1556.72" z="213.83618" h="98" walker_id="F66AEC4212B0965066CAADF7842077504DD51B0C"/>
+			<spot x="1193.99" y="1556.72" z="213.83618" h="98" route="DC1_C3_NPCPath_Deyla"/>
 		</spawn>
 		<!-- Delua -->
 		<spawn npc_id="204161" respawn_time="295">
@@ -279,7 +279,7 @@
 		</spawn>
 		<!-- Dengard -->
 		<spawn npc_id="204247" respawn_time="295">
-			<spot x="1466.91" y="1401.4" z="177.53754" h="16" walker_id="A980C623BFBBA6BC96AA6C8EBFD0AFB4D2AC122B"/>
+			<spot x="1466.91" y="1401.4" z="177.53754" h="16" route="DC1_A1_NPCPath_Dengard"/>
 		</spawn>
 		<!-- Denir -->
 		<spawn npc_id="204162" respawn_time="295">
@@ -359,7 +359,7 @@
 		</spawn>
 		<!-- Ersa -->
 		<spawn npc_id="204168" respawn_time="295">
-			<spot x="987.93" y="1069.09" z="201.46988" h="66" walker_id="CA1F0998E58D7C9951CC0CCE99208E8F1247F017"/>
+			<spot x="987.93" y="1069.09" z="201.46988" h="66" route="DC1_H_NPCPath_Ersa"/>
 		</spawn>
 		<!-- Etunapi -->
 		<spawn npc_id="204166" respawn_time="295">
@@ -379,11 +379,11 @@
 		</spawn> -->
 		<!-- Feden -->
 		<spawn npc_id="204169" respawn_time="295">
-			<spot x="1054.75" y="1151.71" z="201.52095" h="60" walker_id="182825632A766E4ABA5EF16C2CC6304EA1D12237"/>
+			<spot x="1054.75" y="1151.71" z="201.52095" h="60" route="DC1_H_NPCPath_Feden"/>
 		</spawn>
 		<!-- Feglie -->
 		<spawn npc_id="204171" respawn_time="295">
-			<spot x="956.29" y="1126.54" z="205.6513" h="64" walker_id="45B4AAB403C0B28BBCEEB0E2E008E1EE8DE9EC4C"/>
+			<spot x="956.29" y="1126.54" z="205.6513" h="64" route="DC1_H_NPCPath_Feglie"/>
 		</spawn>
 		<!-- Femme Fatale of History 10 -->
 		<spawn npc_id="748003" respawn_time="295">
@@ -579,7 +579,7 @@
 		</spawn>
 		<!-- Gwendag -->
 		<spawn npc_id="204178" respawn_time="295">
-			<spot x="1587.56" y="1411.7" z="192.21626" walker_id="3EDE9D9C1E59480CDF4E5DEC873B4137E17FD515"/>
+			<spot x="1587.56" y="1411.7" z="192.21626" route="DC1_A_NPCPath_Gwendag"/>
 		</spawn>
 		<!-- Habirunerk -->
 		<spawn npc_id="204284" respawn_time="295">
@@ -603,7 +603,7 @@
 		</spawn>
 		<!-- Hebennjot -->
 		<spawn npc_id="204179" respawn_time="295">
-			<spot x="1540.82" y="1402.27" z="201.68199" walker_id="F0130452C4307FCC08EA8562DB2871D095DBDD08"/>
+			<spot x="1540.82" y="1402.27" z="201.68199" route="DC1_A_NPCPath_Hebennjot"/>
 		</spawn>
 		<!-- Heidrun -->
 		<spawn npc_id="204232" respawn_time="295">
@@ -619,7 +619,7 @@
 		</spawn>
 		<!-- Hiyask -->
 		<spawn npc_id="204180" respawn_time="295">
-			<spot x="1587.69" y="1391.57" z="192.71611" h="90" walker_id="4878C90B094289A4855C20F5E600378631052754"/>
+			<spot x="1587.69" y="1391.57" z="192.71611" h="90" route="DC1_A_NPCPath_Hiyask"/>
 		</spawn>
 		<!-- Hika -->
 		<spawn npc_id="204194" respawn_time="295">
@@ -735,7 +735,7 @@
 		</spawn>
 		<!-- Kadisa -->
 		<spawn npc_id="204137" respawn_time="295">
-			<spot x="917.34" y="1416.26" z="212.8562" walker_id="2DF4172E6380C458DBAD999E2FB6707D41E7BB8E"/>
+			<spot x="917.34" y="1416.26" z="212.8562" route="DC1_D_NPCPath_Kadisa"/>
 		</spawn>
 		<!-- Kalsten -->
 		<spawn npc_id="204080" respawn_time="295">
@@ -775,7 +775,7 @@
 		</spawn>
 		<!-- Kenikin -->
 		<spawn npc_id="204188" respawn_time="295">
-			<spot x="1210.86" y="1397.3" z="208.125" walker_id="DD4E9AC62331759116CEF14D413D8B703AD820D9"/>
+			<spot x="1210.86" y="1397.3" z="208.125" route="DC1_C_NPCPath_Sehman"/>
 		</spawn>
 		<!-- Keruthis -->
 		<spawn npc_id="204187" respawn_time="295">
@@ -843,11 +843,11 @@
 		</spawn>
 		<!-- Lasesbini -->
 		<spawn npc_id="204189" respawn_time="295">
-			<spot x="1210.86" y="1397.3" z="208.125" h="45" walker_id="DD4E9AC62331759116CEF14D413D8B703AD820D9"/>
+			<spot x="1210.86" y="1397.3" z="208.125" h="45" route="DC1_C_NPCPath_Sehman"/>
 		</spawn>
 		<!-- Latatusk -->
 		<spawn npc_id="204096" respawn_time="295">
-			<spot x="1235.51" y="1529.5" z="214.13577" h="95" walker_id="855D700E7555F10694DB4C4817EA2BF86FE22695"/>
+			<spot x="1235.51" y="1529.5" z="214.13577" h="95" route="DC1_C3_NPCPath_Latatusk"/>
 		</spawn>
 		<!-- Legia -->
 		<spawn npc_id="832842" respawn_time="295">
@@ -891,7 +891,7 @@
 		</spawn>
 		<!-- Lusena -->
 		<spawn npc_id="204138" respawn_time="295">
-			<spot x="1336.38" y="1344.82" z="208.125" h="28" walker_id="810A9A6CE01B657F0B2253BDEE82D46FC9A36689"/>
+			<spot x="1336.38" y="1344.82" z="208.125" h="28" route="DC1_C_NPCPath_Lusena"/>
 		</spawn>
 		<!-- Machi -->
 		<spawn npc_id="801221" respawn_time="295">
@@ -940,7 +940,7 @@
 		</spawn>
 		<!-- Meirana -->
 		<spawn npc_id="204248" respawn_time="295">
-			<spot x="1467.14" y="1373.51" z="177.06662" h="71" walker_id="D436E0BC55F49E363F719A2CD0F47A59F88CDF3E"/>
+			<spot x="1467.14" y="1373.51" z="177.06662" h="71" route="DC1_A1_NPCPath_Meirana"/>
 		</spawn>
 		<!-- Mellow Ksellid -->
 		<spawn npc_id="799733" respawn_time="295">
@@ -1008,11 +1008,11 @@
 		</spawn>
 		<!-- Neusa -->
 		<spawn npc_id="204224" respawn_time="295">
-			<spot x="1353.08" y="1046.78" z="206.0264" h="31" walker_id="30DB0C61F44A8AC1CB343B8A7AC15C1DE84CAFA5"/>
+			<spot x="1353.08" y="1046.78" z="206.0264" h="31" route="DC1_G7_NPCPath_Neusa"/>
 		</spawn>
 		<!-- Niberan -->
 		<spawn npc_id="204145" respawn_time="295">
-			<spot x="899.53" y="1410.16" z="212.89183" h="6" walker_id="7CC26D8747C9B940740A81A646CF02A99D054DD8"/>
+			<spot x="899.53" y="1410.16" z="212.89183" h="6" route="DC1_D_NPCPath_Niberan"/>
 		</spawn>
 		<!-- Ninis -->
 		<spawn npc_id="798385" respawn_time="295">
@@ -1128,7 +1128,7 @@
 		</spawn>
 		<!-- Rebert -->
 		<spawn npc_id="204131" respawn_time="295">
-			<spot x="1046.6" y="1477.21" z="213.49191" h="86" walker_id="D65A7A39094583235A714DD15545839E30D0DBD0"/>
+			<spot x="1046.6" y="1477.21" z="213.49191" h="86" route="DC1_D_NPCPath_Douke"/>
 		</spawn>
 		<!-- Red Eye Larail -->
 		<spawn npc_id="799723" respawn_time="295">
@@ -1156,7 +1156,7 @@
 		</spawn>
 		<!-- Rillard -->
 		<spawn npc_id="798449" respawn_time="295">
-			<spot x="843.1" y="1428.74" z="219.42696" h="3" walker_id="AFA36EC333ADC0091D806840A139CD2EB8A15507"/>
+			<spot x="843.1" y="1428.74" z="219.42696" h="3" route="DC1_NPC_Path_Roen"/>
 		</spawn>
 		<!-- Rinlonerk -->
 		<spawn npc_id="798421" respawn_time="295">
@@ -1192,7 +1192,7 @@
 		</spawn>
 		<!-- Sehamm -->
 		<spawn npc_id="204195" respawn_time="295">
-			<spot x="1210.86" y="1397.3" z="208.125" h="107" walker_id="DD4E9AC62331759116CEF14D413D8B703AD820D9"/>
+			<spot x="1210.86" y="1397.3" z="208.125" h="107" route="DC1_C_NPCPath_Sehman"/>
 		</spawn>
 		<!-- Sekidona -->
 		<spawn npc_id="204148" respawn_time="295">
@@ -1204,7 +1204,7 @@
 		</spawn>
 		<!-- Selod -->
 		<spawn npc_id="204156" respawn_time="295">
-			<spot x="1063.13" y="1172.41" z="201.52097" walker_id="AF53C3BAD33312C86EECED5C9E02BF8469DA392C"/>
+			<spot x="1063.13" y="1172.41" z="201.52097" route="DC1_H_NPCPath_Selod"/>
 		</spawn>
 		<!-- Seriphim -->
 		<spawn npc_id="798304" respawn_time="295">
@@ -1220,8 +1220,8 @@
 		</spawn>
 		<!-- Shugo Porter -->
 		<spawn npc_id="798120" respawn_time="295">
-			<spot x="1077.76" y="1069.78" z="201.52489" h="37" walker_id="F349A2EC515322DA45F01EA612DDF8FEEEB70CEE"/>
-			<spot x="1078.03" y="1072.38" z="201.52081" h="44" walker_id="A665A216F2793B9FA77BAF79EB9D1CDFF4043CEE"/>
+			<spot x="1077.76" y="1069.78" z="201.52489" h="37" route="DC1_H_Shugo_DC1_14_2"/>
+			<spot x="1078.03" y="1072.38" z="201.52081" h="44" route="DC1_H_NPCPath_Shugo_DC1_14"/>
 		</spawn>
 		<!-- Shurenia -->
 		<spawn npc_id="204135" respawn_time="295">
@@ -1333,7 +1333,7 @@
 		</spawn>
 		<!-- Teo -->
 		<spawn npc_id="204222" respawn_time="295">
-			<spot x="1229.27" y="1121.29" z="208.88635" h="75" walker_id="8030B9F97C5C858155A80645E0246ECCF151EE1C"/>
+			<spot x="1229.27" y="1121.29" z="208.88635" h="75" route="DC1_G_NPCPath_Teo"/>
 		</spawn>
 		<!-- Teska -->
 		<spawn npc_id="204196" respawn_time="295">
@@ -1405,11 +1405,11 @@
 		</spawn>
 		<!-- Ustarn -->
 		<spawn npc_id="204257" respawn_time="295">
-			<spot x="1254.54" y="1526.92" z="214.18982" h="93" walker_id="010E67E0F154552B8417FC508A809C229E9907DC"/>
+			<spot x="1254.54" y="1526.92" z="214.18982" h="93" route="DC1_C3_NPCPath_Resberg"/>
 		</spawn>
 		<!-- Valensti -->
 		<spawn npc_id="204140" respawn_time="295">
-			<spot x="1352.98" y="1209.04" z="207.99028" h="45" walker_id="84006D3040AD86BD70409E71B3C3601A967A2121"/>
+			<spot x="1352.98" y="1209.04" z="207.99028" h="45" route="DC1_G_NPCPath_Valensti"/>
 		</spawn>
 		<!-- Ve -->
 		<spawn npc_id="204082" respawn_time="295">

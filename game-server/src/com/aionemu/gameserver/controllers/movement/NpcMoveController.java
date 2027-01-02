@@ -26,8 +26,8 @@ import com.aionemu.gameserver.model.geometry.Point3D;
 import com.aionemu.gameserver.model.stats.calc.Stat2;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate.LoopType;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute.LoopType;
 import com.aionemu.gameserver.model.templates.zone.Point2D;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_MOVE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_RENDER_PATH;
@@ -59,7 +59,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 	private List<Point3D> lastSteps;
 
-	private WalkerTemplate walkerTemplate;
+	private WalkerRoute walkerRoute;
 	private RouteStep currentStep;
 
 	public NpcMoveController(Npc owner) {
@@ -127,19 +127,35 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			destination = Destination.POINT;
 			updateLastMove();
 			if (owner.canPerformMove() && (pointX != 0 || pointY != 0)) {
-				heading = PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), pointX, pointY);
+				boolean samePoint = PositionUtil.isInRange(owner.getX(), owner.getY(), owner.getZ(), pointX, pointY, pointZ, 0.01f);
+				byte newHeading = samePoint ? owner.getHeading() : PositionUtil.getHeadingTowards(owner.getX(), owner.getY(), pointX, pointY);
+				int headingDiff = Math.abs(newHeading - owner.getHeading()) % 120;
+				if (headingDiff > 60)
+					headingDiff = 120 - headingDiff;
+				heading = newHeading;
+				owner.getPosition().setH(newHeading);
 				targetDestX = pointX;
 				targetDestY = pointY;
 				targetDestZ = pointZ;
-				movementMask = getMoveMask(false);
-				PacketSendUtility.broadcastPacket(owner, new SM_MOVE(owner));
+				if (owner.getAi().getSubState() == AISubState.WALK_PATH && currentStep != null) {
+					boolean isContinue = currentStep.getRestTime() == 0 && !isStop;
+					boolean isTurn = !samePoint && headingDiff > 4;
+					movementMask = (byte) (MovementMask.NPC_BASE | (isContinue ? MovementMask.NPC_CONTINUE : 0) | (isTurn ? MovementMask.NPC_TURN : 0)
+						| (owner.isFlying() ? MovementMask.GLIDE : 0));
+				} else {
+					movementMask = getMoveMask(false);
+				}
+				if (!samePoint)
+					PacketSendUtility.broadcastPacket(owner, new SM_MOVE(owner));
 			}
 			owner.getController().onStartMove();
 		}
 	}
 
 	@Override
-	public void moveToDestination() {
+	public synchronized void moveToDestination() {
+		if (!isStarted())
+			return;
 		if (owner.getAi().isLogging()) {
 			AILogger.moveinfo(owner, "moveToDestination destination: " + destination);
 		}
@@ -151,13 +167,13 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			if (owner.getAi().isLogging()) {
 				AILogger.moveinfo(owner, "moveToDestination can't perform move");
 			}
-			if (setStarted(false)) {
+			if (isInMove()) {
 				setAndSendStopMove(owner);
 				updateLastMove();
 			}
 			return;
 		}
-		if (setStarted(true)) {
+		if (!isInMove()) {
 			updateLastMove();
 			setAndSendStartMove(owner);
 		}
@@ -311,6 +327,8 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		World.getInstance().updatePosition(owner, newX, newY, newZ, heading, false);
 
 		byte newMask = getMoveMask(destinationChanged);
+		if (!destinationChanged && owner.getAi().getSubState() == AISubState.WALK_PATH && (movementMask & MovementMask.NPC_TURN) != 0)
+			newMask = movementMask;
 		if (movementMask != newMask || broadcastMove) {
 			if (movementMask != newMask) {
 				if (owner.getAi().isLogging()) {
@@ -324,21 +342,21 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 
 	private byte getMoveMask(boolean directionChanged) {
 		if (directionChanged)
-			return MovementMask.NPC_STARTMOVE;
+			return MovementMask.NPC_BASE;
 		else if (owner.getAi().getState() == AIState.RETURNING)
-			return MovementMask.NPC_RUN_FAST;
+			return (byte) (MovementMask.NPC_BASE | MovementMask.NPC_TURN);
 		else if (owner.getAi().getState() == AIState.FOLLOWING)
-			return MovementMask.NPC_WALK_SLOW;
+			return (byte) (MovementMask.NPC_BASE | MovementMask.NPC_CONTINUE | MovementMask.NPC_TURN);
 
 		byte mask = MovementMask.IMMEDIATE;
 		if (owner.getAi().getSubState() == AISubState.WALK_PATH && currentStep != null && currentStep.getRestTime() == 0 && !isStop) {
-			mask = MovementMask.NPC_WALK_FAST;
+			mask = (byte) (MovementMask.NPC_BASE | MovementMask.NPC_CONTINUE);
 		} else {
 			Stat2 stat = owner.getGameStats().getMovementSpeed();
 			if (owner.isInState(CreatureState.WEAPON_EQUIPPED)) {
-				mask = stat.getBonus() < 0 ? MovementMask.NPC_RUN_FAST : MovementMask.NPC_RUN_SLOW;
+				mask = (byte) (MovementMask.NPC_BASE | (stat.getBonus() < 0 ? MovementMask.NPC_TURN : MovementMask.NPC_ARC));
 			} else if (owner.isInState(CreatureState.WALK_MODE) || owner.isInState(CreatureState.ACTIVE)) {
-				mask = stat.getBonus() < 0 ? MovementMask.NPC_WALK_FAST : MovementMask.NPC_WALK_SLOW;
+				mask = (byte) (MovementMask.NPC_BASE | MovementMask.NPC_CONTINUE | (stat.getBonus() < 0 ? 0 : MovementMask.NPC_TURN));
 			}
 		}
 		if (owner.isFlying())
@@ -377,13 +395,13 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 		nextPointFromGeo = false;
 	}
 
-	public WalkerTemplate getWalkerTemplate() {
-		return walkerTemplate;
+	public WalkerRoute getWalkerRoute() {
+		return walkerRoute;
 	}
 
-	public void setWalkerTemplate(WalkerTemplate walkerTemplate, int stepIndex) {
-		this.walkerTemplate = walkerTemplate;
-		this.currentStep = walkerTemplate.getRouteStep(stepIndex);
+	public void setWalkerRoute(WalkerRoute walkerRoute, int stepIndex) {
+		this.walkerRoute = walkerRoute;
+		this.currentStep = walkerRoute != null ? walkerRoute.getRouteStep(stepIndex) : null;
 	}
 
 	public void setRouteStep(RouteStep step) {
@@ -395,7 +413,7 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			owner.getWalkerGroup().setStep(owner, step.getStepIndex());
 		} else {
 			this.pointZ = step.getZ();
-			this.isStop = walkerTemplate.getLoopType() == LoopType.NONE && step.isLastStep();
+			this.isStop = walkerRoute.getLoopType() == LoopType.NONE && step.isLastStep();
 		}
 		this.currentStep = step;
 		this.pointX = dest == null ? step.getX() : dest.getX();
@@ -422,18 +440,19 @@ public class NpcMoveController extends CreatureMoveController<Npc> {
 			WalkManager.stopWalking((NpcAI) owner.getAi());
 			return false;
 		}
-		if (walkerTemplate == null) {
+		if (walkerRoute == null) {
 			WalkManager.stopWalking((NpcAI) owner.getAi());
 			if (WalkerFormator.processClusteredNpc(owner, owner.getWorldId(), owner.getInstanceId()))
 				return false;
 
-			setWalkerTemplate(DataManager.WALKER_DATA.getWalkerTemplate(owner.getSpawn().getWalkerId()), 0);
-			if (walkerTemplate == null) {
-				log.warn("Bad Walker Id: {} - point: {}", owner.getSpawn().getWalkerId(), currentStep.getStepIndex());
+			WalkerRoute route = DataManager.WALKER_DATA.getWalkerRoute(owner.getWorldId(), owner.getSpawn().getWalkerId());
+			if (route == null) {
+				log.warn("Bad Walker Id: {} - point: {}", owner.getSpawn().getWalkerId(), currentStep != null ? currentStep.getStepIndex() : -1);
 				return false;
 			}
+			setWalkerRoute(route, 0);
 		}
-		List<RouteStep> routeSteps = walkerTemplate.getRouteSteps();
+		List<RouteStep> routeSteps = walkerRoute.getRouteSteps();
 		RouteStep nextStep = currentStep.isLastStep() ? routeSteps.get(0) : routeSteps.get(currentStep.getStepIndex() + 1);
 		setRouteStep(nextStep);
 		return true;

@@ -3,9 +3,9 @@
 	<spawn_map map_id="300510000">
 		<!-- protectorate elite officer -->
 		<spawn npc_id="219374">
-			<spot x="920.58" y="1069.0" z="495.62192" walker_id="8CB3EB6F69C0ADB12B827CE4470BF52627B85B90"/>
+			<spot x="920.58" y="1069.0" z="495.62192" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_11"/>
 			<spot x="949.2693" y="1086.1416" z="495.3840" h="90"/>
-			<spot x="953.23" y="1060.37" z="495.62122" h="60" walker_id="D4D5A15C1F7E2564990C486C4DF59D3C6F87D7D4" walker_index="1"/>
+			<spot x="953.23" y="1060.37" z="495.62122" h="60" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_10" walker_index="1"/>
 			<spot x="1070.2626" y="938.6526" z="495.0851"/>
 			<spot x="1074.1127" y="1232.2438" z="495.2705" h="90"/>
 			<spot x="1095.9150" y="1232.2438" z="495.2704" h="90"/>
@@ -14,14 +14,14 @@
 		<spawn npc_id="219375">
 			<spot x="1069.0236" y="1209.1133" z="495.2704"/>
 			<spot x="1070.1682" y="943.9033" z="495.0851"/>
-			<spot x="1080.73" y="960.03" z="495.34256" h="88" walker_id="C6A309D758EF684CC76E46712D6014A5E95BEF67"/>
-			<spot x="1087.73" y="896.9" z="495.3205" h="31" walker_id="13C74FD18112651C7F64B12E3F4C593F1CDB338B" walker_index="1"/>
+			<spot x="1080.73" y="960.03" z="495.34256" h="88" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_1"/>
+			<spot x="1087.73" y="896.9" z="495.3205" h="31" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_2" walker_index="1"/>
 		</spawn>
 		<!-- Protectorate Elite Surgeon -->
 		<spawn npc_id="219377">
 			<spot x="956.4491" y="1051.3767" z="495.3853" h="31"/>
-			<spot x="1083.39" y="1238.39" z="495.4717" h="93" walker_id="43419608916D160DED56AC3758ED92D79C7FF5C4"/>
-			<spot x="1087.53" y="1177.91" z="495.50967" h="35" walker_id="6A2113EE8F93F16F972D126D93784DF8561ABF6F" walker_index="1"/>
+			<spot x="1083.39" y="1238.39" z="495.4717" h="93" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_9"/>
+			<spot x="1087.53" y="1177.91" z="495.50967" h="35" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_8" walker_index="1"/>
 			<spot x="1101.7384" y="926.94714" z="495.0847" h="61"/>
 		</spawn>
 		<!-- protectorate elite scouting officer -->
@@ -38,21 +38,21 @@
 		</spawn>
 		<!-- Protectorate Elite Commander -->
 		<spawn npc_id="219378">
-			<spot x="920.58" y="1069.0" z="495.62192" walker_id="8CB3EB6F69C0ADB12B827CE4470BF52627B85B90"/>
-			<spot x="953.23" y="1060.37" z="495.62122" h="60" walker_id="D4D5A15C1F7E2564990C486C4DF59D3C6F87D7D4" walker_index="1"/>
-			<spot x="1080.73" y="960.03" z="495.34256" h="88" walker_id="C6A309D758EF684CC76E46712D6014A5E95BEF67"/>
-			<spot x="1083.39" y="1238.39" z="495.4717" h="93" walker_id="43419608916D160DED56AC3758ED92D79C7FF5C4"/>
-			<spot x="1087.53" y="1177.91" z="495.50967" h="35" walker_id="6A2113EE8F93F16F972D126D93784DF8561ABF6F" walker_index="1"/>
-			<spot x="1087.73" y="896.9" z="495.3205" h="31" walker_id="13C74FD18112651C7F64B12E3F4C593F1CDB338B" walker_index="1"/>
+			<spot x="920.58" y="1069.0" z="495.62192" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_11"/>
+			<spot x="953.23" y="1060.37" z="495.62122" h="60" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_10" walker_index="1"/>
+			<spot x="1080.73" y="960.03" z="495.34256" h="88" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_1"/>
+			<spot x="1083.39" y="1238.39" z="495.4717" h="93" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_9"/>
+			<spot x="1087.53" y="1177.91" z="495.50967" h="35" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_8" walker_index="1"/>
+			<spot x="1087.73" y="896.9" z="495.3205" h="31" route="Path_IDTiamat_S1_NoblePagatiRS_60_Ae_2" walker_index="1"/>
 		</spawn>
 		<!-- Worker Soul -->
 		<spawn npc_id="219379">
-			<spot x="1074.21" y="842.28" z="495.0493" walker_id="C744E810CE6BC052439FAEE215B723507E4EF9B1"/>
+			<spot x="1074.21" y="842.28" z="495.0493" route="Path_IDTiamat_S2_DrakanGolem_60_Ae_3"/>
 			<spot x="1074.3159" y="668.15717" z="441.0371"/>
 			<spot x="1076.7484" y="771.12439" z="495.0496" h="31"/>
-			<spot x="1084.6" y="641.61" z="440.98566" walker_id="1AFA5BCD1B8914D3E9542F4CF3A1679DA5CB1879"/>
-			<spot x="1091.46" y="662.28" z="440.99817" walker_id="020DE240E0C127E516939DE8521376EF394813FC"/>
-			<spot x="1094.94" y="783.13" z="495.04932" walker_id="95AAF1E677D89C94858FE1EFD8A7C60C37EFA88E" walker_index="1"/>
+			<spot x="1084.6" y="641.61" z="440.98566" route="Path_IDTiamat_S2_DrakanGolem_60_Ae_21"/>
+			<spot x="1091.46" y="662.28" z="440.99817" route="Path_IDTiamat_S2_DrakanGolem_60_Ae_20"/>
+			<spot x="1094.94" y="783.13" z="495.04932" route="Path_IDTiamat_S2_DrakanGolem_60_Ae_2" walker_index="1"/>
 			<spot x="1095.6788" y="771.12439" z="495.0496" h="31"/>
 		</spawn>
 		<!-- Cloaker -->
@@ -109,22 +109,22 @@
 		</spawn>
 		<!-- Captured Drakan Scientist -->
 		<spawn npc_id="800426">
-			<spot x="888.42" y="1390.02" z="397.42816"/>
-			<spot x="888.92" y="1254.37" z="397.42346" h="67"/>
-			<spot x="890.23" y="1372.82" z="397.4198"/>
+			<spot x="888.42" y="1390.02" z="397.42816" route="Path_IDTiamat_Drakan_Surama_4_2"/>
+			<spot x="888.92" y="1254.37" z="397.42346" h="67" route="Path_IDTiamat_Drakan_Surama_2_1"/>
+			<spot x="890.23" y="1372.82" z="397.4198" route="Path_IDTiamat_Drakan_Surama_2_2"/>
 		</spawn>
 		<!-- Captured Drakan Scientist -->
 		<spawn npc_id="800427">
-			<spot x="885.2" y="1248.2" z="397.42804" h="10"/>
-			<spot x="892.3" y="1264.1" z="397.42825" h="41"/>
-			<spot x="893.7" y="1382.82" z="397.4198"/>
+			<spot x="885.2" y="1248.2" z="397.42804" h="10" route="Path_IDTiamat_Drakan_Surama_4_1"/>
+			<spot x="892.3" y="1264.1" z="397.42825" h="41" route="Path_IDTiamat_Drakan_Surama_3_1"/>
+			<spot x="893.7" y="1382.82" z="397.4198" route="Path_IDTiamat_Drakan_Surama_3_2"/>
 		</spawn>
 		<!-- Captured Drakan Scientist -->
 		<spawn npc_id="800425">
-			<spot x="882.38" y="1262.39" z="397.4198" h="6"/>
-			<spot x="883.52" y="1380.92" z="397.42822"/>
-			<spot x="898.92" y="1380.92" z="397.42816"/>
-			<spot x="899.18" y="1255.34" z="397.428" h="16"/>
+			<spot x="882.38" y="1262.39" z="397.4198" h="6" route="Path_IDTiamat_Drakan_Surama_1_1"/>
+			<spot x="883.52" y="1380.92" z="397.42822" route="Path_IDTiamat_Drakan_Surama_1_2"/>
+			<spot x="898.92" y="1380.92" z="397.42816" route="Path_IDTiamat_Drakan_Surama_5_2"/>
+			<spot x="899.18" y="1255.34" z="397.428" h="16" route="Path_IDTiamat_Drakan_Surama_5_1"/>
 		</spawn>
 		<!-- Elite Reian Assaulter -->
 		<spawn npc_id="800376">
@@ -350,7 +350,7 @@
 		</spawn>
 		<!-- Murugan the Loyal -->
 		<spawn npc_id="800435">
-			<spot x="930.90997" y="1316.27" z="398.8267" h="54"/>
+			<spot x="930.90997" y="1316.27" z="398.8267" h="54" route="Path_IDTiamat_Murugan_1"/>
 		</spawn>
 		<!-- Murugan the Loyal -->
 		<spawn npc_id="800436">
@@ -367,7 +367,7 @@
 			<spot x="747.1557" y="1404.8142" z="495.1404"/>
 			<spot x="910.23291" y="1404.3674" z="495.1401" h="61"/>
 			<spot x="910.3197" y="1232.9373" z="495.1401" h="61"/>
-			<spot x="1004.76" y="1319.33" z="495.58142" walker_id="1DEAB87B751CF604902414134A12B6610AB83DA3"/>
+			<spot x="1004.76" y="1319.33" z="495.58142" route="Path_IDTiamat_S4_DrakanGuard_60_Ae_8"/>
 		</spawn>
 		<!-- laksyaka elite guard captain -->
 		<spawn npc_id="219392">
@@ -398,23 +398,23 @@
 		</spawn>
 		<!-- Laksyaka Elite Grenadier -->
 		<spawn npc_id="219394">
-			<spot x="787.67" y="1230.15" z="492.37967" walker_id="89A516DED29CB68DCEB808530911C8A2684480FD"/>
-			<spot x="787.67" y="1401.69" z="492.3811" walker_id="8FB053AA410C83D29B222AED173B682A605D3B84"/>
-			<spot x="861.22" y="1305.09" z="492.63977" walker_id="837DD8DFDCF8E4B44BD24953A5070B5B8CA9A54A"/>
-			<spot x="861.22" y="1333.9" z="492.6398" h="44" walker_id="D863521356DD9F68D673AA18E4FA60D43072B448"/>
+			<spot x="787.67" y="1230.15" z="492.37967" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_10"/>
+			<spot x="787.67" y="1401.69" z="492.3811" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_14"/>
+			<spot x="861.22" y="1305.09" z="492.63977" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_16"/>
+			<spot x="861.22" y="1333.9" z="492.6398" h="44" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_17"/>
 			<spot x="861.22113" y="1333.9044" z="492.6401"/>
-			<spot x="867.05" y="1236.31" z="492.37967" walker_id="FD31B06AEE4E5CEF2DCB553F933A11C81F500ED2" walker_index="1"/>
-			<spot x="867.05" y="1407.85" z="492.3811" walker_id="9C7F6EE1D470205FA9ABB20B888D5A4BB5DF3572" walker_index="1"/>
+			<spot x="867.05" y="1236.31" z="492.37967" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_11" walker_index="1"/>
+			<spot x="867.05" y="1407.85" z="492.3811" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_15" walker_index="1"/>
 			<spot x="1045.4712" y="1350.5201" z="496.792"/>
-			<spot x="1045.51" y="1288.33" z="496.72662" walker_id="93EFFCDB558F845F4E129FD1936208F1F1E0DC03"/>
-			<spot x="1045.51" y="1350.55" z="496.72662" h="59" walker_id="6307E15FBC67ADC48D6AFC3D5746479F905FBC4E"/>
-			<spot x="1067.07" y="1318.99" z="495.59735" walker_id="AB20F46D4899669BD0132021EF7B607244CB5257"/>
+			<spot x="1045.51" y="1288.33" z="496.72662" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_21"/>
+			<spot x="1045.51" y="1350.55" z="496.72662" h="59" route="Path_IDTiamat_S4_DrakanKnight_60_Ae_19"/>
+			<spot x="1067.07" y="1318.99" z="495.59735" route="Path_IDTiamat_S1_NobleDrakanSc_60_Ae_16"/>
 		</spawn>
 		<!-- Anuhart Elite Assault Commander -->
 		<spawn npc_id="219403">
-			<spot x="771.42" y="1034.66" z="501.379" walker_id="7BDBF511DE233CEEB9AB671A3765D41300511D9C"/>
-			<spot x="805.06" y="1102.5" z="501.38034" walker_id="196B555C42F10CC7C98E64C19396856CB0E81FF8" walker_index="1"/>
-			<spot x="838.19" y="1034.66" z="501.379" walker_id="EB9AC4D7801269C8A2F385CCEA6A4914CD3E55A6"/>
+			<spot x="771.42" y="1034.66" z="501.379" route="Path_IDTiamat_S5_DrakanKnight_60_Ae_3"/>
+			<spot x="805.06" y="1102.5" z="501.38034" route="Path_IDTiamat_S5_DrakanKnight_60_Ae_2" walker_index="1"/>
+			<spot x="838.19" y="1034.66" z="501.379" route="Path_IDTiamat_S5_DrakanKnight_60_Ae_1"/>
 		</spawn>
 		<!-- Anuhart Elite Fleshender -->
 		<spawn npc_id="219401">
@@ -441,7 +441,7 @@
 		<spawn npc_id="219409">
 			<spot x="992.60773" y="593.59802" z="439.9285" h="23"/>
 			<spot x="993.27405" y="598.06226" z="439.9287" h="87"/>
-			<spot x="1020.74" y="584.99" z="439.02438" walker_id="DF09890DD5196E4531268891A162F3B384E1DEB3"/>
+			<spot x="1020.74" y="584.99" z="439.02438" route="Path_IDTiamat_S2_SeniorResearcher_Talk_60_Ae_3"/>
 			<spot x="1081.8977" y="681.99408" z="441.2251" h="10"/>
 			<spot x="1086.5457" y="682.52734" z="441.2253" h="57"/>
 		</spawn>
@@ -512,7 +512,7 @@
 			<spot x="1008.2236" y="625.18719" z="447.5032"/>
 			<spot x="1018.3054" y="563.67786" z="447.5029"/>
 			<spot x="1032.9896" y="571.26886" z="439.9287" h="44"/>
-			<spot x="1050.58" y="595.97" z="440.45654" walker_id="4F4917C7EEB77D523E29CC72923282CC82C8E153"/>
+			<spot x="1050.58" y="595.97" z="440.45654" route="Path_IDTiamat_S2_SeniorResearcher_60_Ae_2"/>
 		</spawn>
 		<!-- Terath Elite Commander -->
 		<spawn npc_id="219385">
@@ -521,8 +521,8 @@
 		</spawn>
 		<!-- Protectorate Chief Navigator -->
 		<spawn npc_id="219384">
-			<spot x="980.19" y="348.6" z="401.1398" walker_id="4BF6AF1C2BC6B483D5CB42AE0E9BD6CE8698FEBE"/>
-			<spot x="1064.32" y="375.22" z="401.1488" walker_id="8D9008F6B5C2C8BAB03E39950A9F608B326CCD79"/>
+			<spot x="980.19" y="348.6" z="401.1398" route="Path_IDTiamat_S3_Chiefmate_60_Ae_3"/>
+			<spot x="1064.32" y="375.22" z="401.1488" route="Path_IDTiamat_S3_Chiefmate_60_Ae_1"/>
 			<spot x="1077.4164" y="351.22168" z="401.1492" h="41"/>
 		</spawn>
 		<!-- Terath Elite Magician -->
@@ -542,8 +542,8 @@
 		</spawn>
 		<!-- Terath Elite Recon Officer -->
 		<spawn npc_id="219387">
-			<spot x="1025.08" y="377.77" z="399.92307" walker_id="18B9ED986D75B2E83433B872C33E19823F70C165"/>
-			<spot x="1034.38" y="377.77" z="399.92307" walker_id="805A94948AFBD9FF711DBEAAC608D278A34CBE6B"/>
+			<spot x="1025.08" y="377.77" z="399.92307" route="Path_IDTiamat_S3_SardhaDrakanSc_60_Ae_7"/>
+			<spot x="1034.38" y="377.77" z="399.92307" route="Path_IDTiamat_S3_SardhaDrakanSc_60_Ae_5"/>
 		</spawn>
 		<!-- Terath Elite Fleshmender -->
 		<spawn npc_id="219388">
@@ -559,9 +559,9 @@
 		<spawn npc_id="219390">
 			<spot x="731.85425" y="1313.463" z="397.8801" h="51"/>
 			<spot x="734.20343" y="1323.9299" z="397.6218" h="67"/>
-			<spot x="827.91" y="1283.87" z="492.63934" walker_id="5F35707F477DA527D426E8EB9DFCF67BA002B466"/>
-			<spot x="827.91" y="1355.58" z="492.63968" walker_id="1A346AEF694A66103502D9DD893C496278C0F34D"/>
-			<spot x="863.89" y="1319.53" z="492.63968" walker_id="5D10E90F804113AE65E9969C750616C8AC3CD17F"/>
+			<spot x="827.91" y="1283.87" z="492.63934" route="Path_IDTiamat_S4_Evileye_60_Ae_17"/>
+			<spot x="827.91" y="1355.58" z="492.63968" route="Path_IDTiamat_S4_Evileye_60_Ae_18"/>
+			<spot x="863.89" y="1319.53" z="492.63968" route="Path_IDTiamat_S4_Evileye_60_Ae_1"/>
 			<spot x="880.78943" y="1255.3888" z="397.4282" h="16"/>
 			<spot x="884.71118" y="1387.8387" z="397.5891" h="97"/>
 			<spot x="895.12238" y="1376.1498" z="397.4285" h="57"/>

@@ -29,7 +29,7 @@ public class SpawnSpotTemplate {
 	@XmlAttribute(name = "random_walk")
 	private Integer randomWalk = 0;
 
-	@XmlAttribute(name = "walker_id")
+	@XmlAttribute(name = "route")
 	private String walkerId;
 
 	@XmlAttribute(name = "walker_index")
@@ -84,6 +84,11 @@ public class SpawnSpotTemplate {
 	void afterUnmarshal(Unmarshaller u, Object parent) {
 		if (ai != null)
 			ai = ai.intern();
+		if (randomWalk != null && randomWalk > 0 && walkerId != null && !walkerId.isEmpty()) {
+			String npc = parent instanceof Spawn spawn ? " for npc " + spawn.getNpcId() : "";
+			throw new IllegalArgumentException(
+				"Spawn spot" + npc + " at (" + x + ", " + y + ", " + z + ") cannot have both route \"" + walkerId + "\" and random_walk=" + randomWalk);
+		}
 	}
 
 	public SpawnSpotTemplate(float x, float y, float z, byte h, int randomWalk, String walkerId, Integer walkerIndex) {

@@ -12,7 +12,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.npcshout.NpcShout;
 import com.aionemu.gameserver.model.templates.npcshout.ShoutEventType;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
 import com.aionemu.gameserver.services.NpcShoutsService;
 
 /**
@@ -53,7 +53,7 @@ public final class ShoutEventHandler {
 			ShoutEventType shoutType = npc.getMoveController().isChangingDirection() ? ShoutEventType.WALK_DIRECTION : ShoutEventType.WALK_WAYPOINT;
 			List<NpcShout> shouts = DataManager.NPC_SHOUT_DATA.getNpcShouts(npc.getPosition().getMapId(), npc.getNpcId(), shoutType);
 			if (shouts == null || shouts.isEmpty()) {
-				WalkerTemplate tp = DataManager.WALKER_DATA.getWalkerTemplate(walkerId);
+				WalkerRoute tp = DataManager.WALKER_DATA.getWalkerRoute(npc.getPosition().getMapId(), walkerId);
 				int stepCount = tp.getRouteSteps().size();
 				if (Rnd.nextInt(stepCount) < 2) {
 					if (npc.getTarget() instanceof Player)

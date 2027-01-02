@@ -28,7 +28,7 @@ public class TerathDredgionInstance extends DredgionInstance {
 			sp(730559, 572.038f, 185.252f, 433.940f, (byte) 0, 10, 720000);
 			sendMsgByRace(1401424, Race.PC_ALL, 720000);
 			if (Rnd.chance() < 21) {
-				sp(233372, 476.63f, 312.16f, 402.89807f, (byte) 97, 720000, "5540A84BAD08498B96C315281F6418D0BD825175");
+				sp(233372, 476.63f, 312.16f, 402.89807f, (byte) 97, 720000, "Path_IDDreadgion_03_DrakanSc_ItemNamed_60_Ae");
 			}
 			if (Rnd.chance() < 21) {
 				sp(233373, 485.403f, 596.602f, 390.944f, (byte) 90, 720000);

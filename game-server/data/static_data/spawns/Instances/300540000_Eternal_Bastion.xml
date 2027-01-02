@@ -155,18 +155,18 @@
 		</spawn>
 		<!-- Pashid Elite Siege Rampager -->
 		<spawn npc_id="231123">
-			<spot x="825.150" y="564.660" z="239.291" h="81" walker_id="NPCPathIDLDF5b_td_Mob_S1_W2" />
-			<spot x="823.580" y="578.480" z="239.500" h="110" walker_id="NPCPathIDLDF5b_td_Mob_S1_W3" />
-			<spot x="563.980" y="428.560" z="222.750" h="17" walker_id="NPCPathIDLDF5b_td_Mob_S1_W1" />
+			<spot x="825.150" y="564.660" z="239.291" h="81" route="NPCPathIDLDF5b_td_Mob_S1_W2" />
+			<spot x="823.580" y="578.480" z="239.500" h="110" route="NPCPathIDLDF5b_td_Mob_S1_W3" />
+			<spot x="563.980" y="428.560" z="222.750" h="17" route="NPCPathIDLDF5b_td_Mob_S1_W1" />
 		</spawn>
 		<!-- Pashid Elite Siege Medic -->
 		<spawn npc_id="231128">
-			<spot x="457.410" y="267.290" z="246.625" h="83" walker_id="NPCPathIDLDF5b_TD_Mob_S2_P3" />
+			<spot x="457.410" y="267.290" z="246.625" h="83" route="NPCPathIDLDF5b_TD_Mob_S2_P3" />
 			<spot x="362.160" y="484.380" z="236.712" h="92" />
-			<spot x="434.720" y="263.660" z="246.500" h="67" walker_id="NPCPathIDLDF5b_TD_Mob_S2_P4" />
-			<spot x="605.590" y="504.180" z="217.875" h="36" walker_id="NPCPathIDLDF5b_TD_Mob_S2_P2" />
+			<spot x="434.720" y="263.660" z="246.500" h="67" route="NPCPathIDLDF5b_TD_Mob_S2_P4" />
+			<spot x="605.590" y="504.180" z="217.875" h="36" route="NPCPathIDLDF5b_TD_Mob_S2_P2" />
 			<spot x="781.810" y="761.570" z="199.152" h="70" />
-			<spot x="586.230" y="468.660" z="217.543" h="62" walker_id="NPCPathIDLDF5b_TD_Mob_S2_P1" />
+			<spot x="586.230" y="468.660" z="217.543" h="62" route="NPCPathIDLDF5b_TD_Mob_S2_P1" />
 		</spawn>
 		<!-- Pashid Siege Ambusher -->
 		<spawn npc_id="233309">
@@ -176,17 +176,17 @@
 		</spawn>
 		<!-- Pashid Siege Cavalry -->
 		<spawn npc_id="233310">
-			<spot x="316.330" y="403.080" z="226.729" h="46" walker_id="NPCPathIDldf5b_TD_Mob_load_07" />
-			<spot x="286.960" y="628.020" z="221.552" h="83" walker_id="NPCPathIDldf5b_TD_Mob_load_09" />
-			<spot x="560.500" y="175.660" z="221.688" h="46" walker_id="NPCPathIDldf5b_TD_Mob_load_03" />
-			<spot x="546.260" y="767.820" z="192.506" h="62" walker_id="NPCPathIDldf5b_TD_Mob_load_20" />
-			<spot x="418.010" y="301.120" z="233.379" h="52" walker_id="NPCPathIDldf5b_TD_Mob_load_05" />
-			<spot x="546.200" y="259.610" z="233.073" h="111" walker_id="NPCPathIDldf5b_TD_Mob_load_01" />
-			<spot x="658.010" y="632.000" z="192.879" h="83" walker_id="NPCPathIDldf5b_TD_Mob_load_10" />
-			<spot x="642.170" y="513.610" z="219.160" h="63" walker_id="NPCPathIDldf5b_TD_Mob_load_19" />
+			<spot x="316.330" y="403.080" z="226.729" h="46" route="NPCPathIDldf5b_TD_Mob_load_07" />
+			<spot x="286.960" y="628.020" z="221.552" h="83" route="NPCPathIDldf5b_TD_Mob_load_09" />
+			<spot x="560.500" y="175.660" z="221.688" h="46" route="NPCPathIDldf5b_TD_Mob_load_03" />
+			<spot x="546.260" y="767.820" z="192.506" h="62" route="NPCPathIDldf5b_TD_Mob_load_20" />
+			<spot x="418.010" y="301.120" z="233.379" h="52" route="NPCPathIDldf5b_TD_Mob_load_05" />
+			<spot x="546.200" y="259.610" z="233.073" h="111" route="NPCPathIDldf5b_TD_Mob_load_01" />
+			<spot x="658.010" y="632.000" z="192.879" h="83" route="NPCPathIDldf5b_TD_Mob_load_10" />
+			<spot x="642.170" y="513.610" z="219.160" h="63" route="NPCPathIDldf5b_TD_Mob_load_19" />
 			<spot x="665.004" y="635.744" z="175.106" h="100" />
-			<spot x="750.620" y="525.220" z="231.663" h="100" walker_id="NPCPathIDldf5b_TD_Mob_load_17" />
-			<spot x="288.330" y="551.590" z="231.271" h="88" walker_id="NPCPathIDldf5b_TD_Mob_load_08" />
+			<spot x="750.620" y="525.220" z="231.663" h="100" route="NPCPathIDldf5b_TD_Mob_load_17" />
+			<spot x="288.330" y="551.590" z="231.271" h="88" route="NPCPathIDldf5b_TD_Mob_load_08" />
 		</spawn>
 		<!-- Pashid Siege Healer -->
 		<spawn npc_id="233312">
@@ -217,8 +217,8 @@
 		</spawn>
 		<!-- Pashid Assault Flamethrower -->
 		<spawn npc_id="230785">
-			<spot x="432.090" y="568.930" z="214.994" walker_id="NPCPathIDldf5b_TD_Mob_load_18" />
-			<spot x="678.820" y="740.110" z="179.556" walker_id="NPCPathIDldf5b_TD_Mob_load_14" />
+			<spot x="432.090" y="568.930" z="214.994" route="NPCPathIDldf5b_TD_Mob_load_18" />
+			<spot x="678.820" y="740.110" z="179.556" route="NPCPathIDldf5b_TD_Mob_load_14" />
 		</spawn>
 		<!-- Pashid Assault Supply Officer -->
 		<spawn npc_id="230756">
@@ -227,17 +227,17 @@
 		</spawn>
 		<!-- Pashid Elite Siege Cavalry -->
 		<spawn npc_id="231126">
-			<spot x="432.330" y="629.690" z="214.525" h="59" walker_id="NPCPathIDLDF5b_TD_Mob_S4_RD2G2" />
-			<spot x="390.640" y="648.230" z="214.000" h="43" walker_id="NPCPathIDLDF5b_TD_Mob_S4_RD1" />
-			<spot x="400.520" y="489.400" z="233.979" h="15" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD4G2" />
+			<spot x="432.330" y="629.690" z="214.525" h="59" route="NPCPathIDLDF5b_TD_Mob_S4_RD2G2" />
+			<spot x="390.640" y="648.230" z="214.000" h="43" route="NPCPathIDLDF5b_TD_Mob_S4_RD1" />
+			<spot x="400.520" y="489.400" z="233.979" h="15" route="NPCPathIDLDF5b_TD_Mob_S5_RD4G2" />
 			<spot x="391.930" y="484.240" z="234.104" h="70" />
-			<spot x="455.060" y="685.250" z="214.191" walker_id="NPCPathIDLDF5b_TD_Mob_S4_RD4" />
+			<spot x="455.060" y="685.250" z="214.191" route="NPCPathIDLDF5b_TD_Mob_S4_RD4" />
 			<spot x="764.630" y="775.505" z="198.182" h="60" />
-			<spot x="771.520" y="762.330" z="198.025" h="71" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD1G2" />
+			<spot x="771.520" y="762.330" z="198.025" h="71" route="NPCPathIDLDF5b_TD_Mob_S5_RD1G2" />
 			<spot x="778.780" y="748.647" z="198.165" h="77" />
-			<spot x="443.190" y="653.520" z="214.000" h="82" walker_id="NPCPathIDLDF5b_TD_Mob_S4_RD3" />
-			<spot x="357.020" y="461.520" z="235.067" h="11" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD3G2" />
-			<spot x="706.690" y="750.860" z="188.269" h="59" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD2G2" />
+			<spot x="443.190" y="653.520" z="214.000" h="82" route="NPCPathIDLDF5b_TD_Mob_S4_RD3" />
+			<spot x="357.020" y="461.520" z="235.067" h="11" route="NPCPathIDLDF5b_TD_Mob_S5_RD3G2" />
+			<spot x="706.690" y="750.860" z="188.269" h="59" route="NPCPathIDLDF5b_TD_Mob_S5_RD2G2" />
 		</spawn>
 		<!-- Pashid Elite Siege Combatant -->
 		<spawn npc_id="231117">
@@ -260,14 +260,14 @@
 		</spawn>
 		<!-- Pashid Elite Siege Marksman -->
 		<spawn npc_id="231122">
-			<spot x="501.220" y="765.070" z="199.2122" h="110" walker_id="NPCPathIDLDF5b_TD_Mob_S3_R2" />
-			<spot x="606.270" y="822.100" z="187.138" h="65" walker_id="NPCPathIDLDF5b_TD_Mob_S3_R4" />
-			<spot x="590.870" y="822.570" z="187.286" h="100" walker_id="NPCPathIDLDF5b_TD_Mob_S3_R3" />
-			<spot x="602.510" y="849.340" z="192.044" h="91" walker_id="NPCPathIDLDF5b_TD_Mob_S3_R1" />
+			<spot x="501.220" y="765.070" z="199.2122" h="110" route="NPCPathIDLDF5b_TD_Mob_S3_R2" />
+			<spot x="606.270" y="822.100" z="187.138" h="65" route="NPCPathIDLDF5b_TD_Mob_S3_R4" />
+			<spot x="590.870" y="822.570" z="187.286" h="100" route="NPCPathIDLDF5b_TD_Mob_S3_R3" />
+			<spot x="602.510" y="849.340" z="192.044" h="91" route="NPCPathIDLDF5b_TD_Mob_S3_R1" />
 		</spawn>
 		<!-- Pashid Elite Siege Gunner -->
 		<spawn npc_id="233315">
-			<spot x="587.698" y="147.214" z="216.918" h="50" walker_id="NPCPathIDLDF5b_TD_Mob_Z1_S2_G5" />
+			<spot x="587.698" y="147.214" z="216.918" h="50" route="NPCPathIDLDF5b_TD_Mob_Z1_S2_G5" />
 		</spawn>
 		<!-- Pashid Elite Siege Protector -->
 		<spawn npc_id="231118">
@@ -303,30 +303,30 @@
 		<!-- Pashid Elite Siege Striker -->
 		<spawn npc_id="231127">
 			<spot x="372.387" y="660.430" z="215.776" h="43" />
-			<spot x="400.520" y="489.400" z="233.979" h="15" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD4G2" />
-			<spot x="400.520" y="489.400" z="233.979" h="15" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD4G2" />
+			<spot x="400.520" y="489.400" z="233.979" h="15" route="NPCPathIDLDF5b_TD_Mob_S5_RD4G2" />
+			<spot x="400.520" y="489.400" z="233.979" h="15" route="NPCPathIDLDF5b_TD_Mob_S5_RD4G2" />
 			<spot x="377.013" y="666.533" z="215.315" h="43" />
 			<spot x="394.598" y="607.759" z="213.875" h="30" />
-			<spot x="357.020" y="461.520" z="235.067" h="11" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD3G2" />
-			<spot x="357.020" y="461.520" z="235.067" h="11" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD3G2" />
-			<spot x="706.690" y="750.860" z="188.269" h="59" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD2G2" />
-			<spot x="706.690" y="750.860" z="188.269" h="59" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD2G2" />
+			<spot x="357.020" y="461.520" z="235.067" h="11" route="NPCPathIDLDF5b_TD_Mob_S5_RD3G2" />
+			<spot x="357.020" y="461.520" z="235.067" h="11" route="NPCPathIDLDF5b_TD_Mob_S5_RD3G2" />
+			<spot x="706.690" y="750.860" z="188.269" h="59" route="NPCPathIDLDF5b_TD_Mob_S5_RD2G2" />
+			<spot x="706.690" y="750.860" z="188.269" h="59" route="NPCPathIDLDF5b_TD_Mob_S5_RD2G2" />
 			<spot x="400.760" y="604.187" z="213.875" h="30" />
-			<spot x="771.520" y="762.330" z="198.025" h="71" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD1G2" />
-			<spot x="771.520" y="762.330" z="198.025" h="71" walker_id="NPCPathIDLDF5b_TD_Mob_S5_RD1G2" />
+			<spot x="771.520" y="762.330" z="198.025" h="71" route="NPCPathIDLDF5b_TD_Mob_S5_RD1G2" />
+			<spot x="771.520" y="762.330" z="198.025" h="71" route="NPCPathIDLDF5b_TD_Mob_S5_RD1G2" />
 			<spot x="453.788" y="697.257" z="214.297" h="83" />
 			<spot x="463.702" y="691.395" z="214.769" h="80" />
-			<spot x="432.330" y="629.690" z="214.525" h="59" walker_id="NPCPathIDLDF5b_TD_Mob_S4_RD2G2" />
-			<spot x="432.330" y="629.690" z="214.525" h="59" walker_id="NPCPathIDLDF5b_TD_Mob_S4_RD2G2" />
+			<spot x="432.330" y="629.690" z="214.525" h="59" route="NPCPathIDLDF5b_TD_Mob_S4_RD2G2" />
+			<spot x="432.330" y="629.690" z="214.525" h="59" route="NPCPathIDLDF5b_TD_Mob_S4_RD2G2" />
 			<spot x="485.138" y="718.164" z="213.679" h="13" />
 			<spot x="490.531" y="712.668" z="213.833" h="20" />
 		</spawn>
 		<!-- Pashid Elite Siege Summoner -->
 		<spawn npc_id="231125">
-			<spot x="310.66" y="694.48" z="212.37329" h="3" walker_id="NPCPathIDLDF5b_TD_Mob_S3_E1" />
-			<spot x="542.97" y="703.48" z="204.8475" h="27" walker_id="NPCPathIDLDF5b_TD_Mob_S3_E3" />
-			<spot x="294.82" y="721.71" z="205.75154" h="100" walker_id="NPCPathIDLDF5b_TD_Mob_S3_E2" />
-			<spot x="478.0" y="673.03" z="220.90729" h="36" walker_id="NPCPathIDLDF5b_TD_Mob_S3_E4" />
+			<spot x="310.66" y="694.48" z="212.37329" h="3" route="NPCPathIDLDF5b_TD_Mob_S3_E1" />
+			<spot x="542.97" y="703.48" z="204.8475" h="27" route="NPCPathIDLDF5b_TD_Mob_S3_E3" />
+			<spot x="294.82" y="721.71" z="205.75154" h="100" route="NPCPathIDLDF5b_TD_Mob_S3_E2" />
+			<spot x="478.0" y="673.03" z="220.90729" h="36" route="NPCPathIDLDF5b_TD_Mob_S3_E4" />
 		</spawn>
 		<!-- Pashid Siege Cannon -->
 		<spawn npc_id="231144">
@@ -340,19 +340,19 @@
 		<!-- Pashid Siege Engineer -->
 		<spawn npc_id="233311">
 			<spot x="281.652" y="637.521" z="220.223" h="90" />
-			<spot x="288.330" y="551.590" z="231.271" h="88" walker_id="NPCPathIDldf5b_TD_Mob_load_08" />
+			<spot x="288.330" y="551.590" z="231.271" h="88" route="NPCPathIDldf5b_TD_Mob_load_08" />
 			<spot x="289.971" y="635.721" z="220.335" h="90" />
 			<spot x="328.000" y="393.600" z="226.165" h="30" />
 			<spot x="374.300" y="329.860" z="228.134" h="110" />
 			<spot x="402.694" y="564.671" z="215.538" h="43" />
-			<spot x="546.260" y="767.820" z="192.506" h="62" walker_id="NPCPathIDldf5b_TD_Mob_load_20" />
-			<spot x="286.960" y="628.020" z="221.553" h="83" walker_id="NPCPathIDldf5b_TD_Mob_load_09" />
+			<spot x="546.260" y="767.820" z="192.506" h="62" route="NPCPathIDldf5b_TD_Mob_load_20" />
+			<spot x="286.960" y="628.020" z="221.553" h="83" route="NPCPathIDldf5b_TD_Mob_load_09" />
 			<spot x="407.576" y="562.077" z="214.690" h="43" />
 			<spot x="559.252" y="734.735" z="200.643" h="43" />
 			<spot x="594.807" y="782.141" z="186.700" h="87" />
 			<spot x="615.360" y="759.342" z="184.950" h="107" />
 			<spot x="620.998" y="767.145" z="184.519" h="107" />
-			<spot x="316.330" y="403.080" z="226.729" h="46" walker_id="NPCPathIDldf5b_TD_Mob_load_07" />
+			<spot x="316.330" y="403.080" z="226.729" h="46" route="NPCPathIDldf5b_TD_Mob_load_07" />
 			<spot x="671.849" y="739.707" z="179.098" h="43" />
 			<spot x="677.349" y="633.952" z="199.630" h="110" />
 			<spot x="690.879" y="642.080" z="203.870" h="110" />
@@ -361,14 +361,14 @@
 		<!-- Pashid Siege Mage -->
 		<spawn npc_id="231116">
 			<spot x="275.520" y="563.200" z="229.570" h="110" />
-			<spot x="525.610" y="230.730" z="230.875" h="25" walker_id="NPCPathIDldf5b_TD_Mob_load_02" />
+			<spot x="525.610" y="230.730" z="230.875" h="25" route="NPCPathIDldf5b_TD_Mob_load_02" />
 			<spot x="285.175" y="493.200" z="221.980" />
 			<spot x="291.042" y="493.811" z="221.663" h="60" />
-			<spot x="377.690" y="341.160" z="227.514" walker_id="NPCPathIDldf5b_TD_Mob_load_06" />
-			<spot x="470.690" y="299.680" z="244.813" walker_id="NPCPathIDldf5b_TD_Mob_load_04" />
+			<spot x="377.690" y="341.160" z="227.514" route="NPCPathIDldf5b_TD_Mob_load_06" />
+			<spot x="470.690" y="299.680" z="244.813" route="NPCPathIDldf5b_TD_Mob_load_04" />
 			<spot x="617.876" y="583.330" z="201.966" h="20" />
 			<spot x="625.246" y="578.909" z="202.627" h="80" />
-			<spot x="679.710" y="643.800" z="201.747" walker_id="NPCPathIDldf5b_TD_Mob_load_16" />
+			<spot x="679.710" y="643.800" z="201.747" route="NPCPathIDldf5b_TD_Mob_load_16" />
 		</spawn>
 		<!-- Pashid Assault Rider -->
 		<spawn npc_id="230753">

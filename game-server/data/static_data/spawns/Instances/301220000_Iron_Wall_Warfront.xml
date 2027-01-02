@@ -297,16 +297,16 @@
 		</spawn>
 		<!-- Pashid Pathfinder -->
 		<spawn npc_id="233560">
-            <spot x="295.41754" y="717.0768" z="221.05783" h="7"/>
-            <spot x="359.3793" y="465.72797" z="235.40024" h="7"/>
-            <spot x="424.63486" y="427.91107" z="266.29193" h="7"/>
-            <spot x="430.48514" y="272.69287" z="246.375" h="7"/>
-            <spot x="438.6075" y="388.02832" z="250.88786" h="7"/>
-            <spot x="444.09814" y="768.53687" z="202.52899" h="7"/>
-            <spot x="587.5898" y="485.56122" z="217.625" h="7"/>
-            <spot x="603.58606" y="878.7199" z="192.94951" h="7"/>
-            <spot x="760.75757" y="755.7517" z="195.7139" h="7"/>
-            <spot x="810.5639" y="586.4309" z="239.375" h="7"/>
+            <spot x="295.41754" y="717.0768" z="221.05783" h="7" route="NPCPathIDF5_TD_War_Base_02_R1"/>
+            <spot x="359.3793" y="465.72797" z="235.40024" h="7" route="NPCPathIDF5_TD_War_Base_09_R1"/>
+            <spot x="424.63486" y="427.91107" z="266.29193" h="7" route="NPCPathIDF5_TD_War_Base_07_R2"/>
+            <spot x="430.48514" y="272.69287" z="246.375" h="7" route="NPCPathIDF5_TD_War_Base_01_R1"/>
+            <spot x="438.6075" y="388.02832" z="250.88786" h="7" route="NPCPathIDF5_TD_War_Base_07_R1"/>
+            <spot x="444.09814" y="768.53687" z="202.52899" h="7" route="NPCPathIDF5_TD_War_Base_08_R1"/>
+            <spot x="587.5898" y="485.56122" z="217.625" h="7" route="NPCPathIDF5_TD_War_Base_03_R1"/>
+            <spot x="603.58606" y="878.7199" z="192.94951" h="7" route="NPCPathIDF5_TD_War_Base_04_R1"/>
+            <spot x="760.75757" y="755.7517" z="195.7139" h="7" route="NPCPathIDF5_TD_War_Base_10_R1"/>
+            <spot x="810.5639" y="586.4309" z="239.375" h="7" route="NPCPathIDF5_TD_War_Base_06_R1"/>
 		</spawn>
 		<!-- Pashid Scout -->
 		<spawn npc_id="233543">
@@ -371,15 +371,15 @@
 		<spawn npc_id="233547">
             <spot x="380.34576" y="463.14145" z="234.85864" h="32" random_walk="6"/>
             <spot x="607.41785" y="172.49728" z="216.21527" h="32"/>
-            <spot x="634.20557" y="267.91266" z="238.48415" h="32"/>
-            <spot x="665.9129" y="382.3857" z="240.78052" h="32"/>
-            <spot x="681.7172" y="332.1616" z="228.68288" h="32"/>
-            <spot x="710.8179" y="256.25467" z="253.43394" h="32"/>
+            <spot x="634.20557" y="267.91266" z="238.48415" h="32" route="NPCPathIDF5_TD_Mob_TD_Wi_05"/>
+            <spot x="665.9129" y="382.3857" z="240.78052" h="32" route="NPCPathIDF5_TD_Mob_TD_Wi_06"/>
+            <spot x="681.7172" y="332.1616" z="228.68288" h="32" route="NPCPathIDF5_TD_Mob_TD_Wi_07"/>
+            <spot x="710.8179" y="256.25467" z="253.43394" h="32" route="NPCPathIDF5_TD_Mob_TD_Wi_04"/>
             <spot x="750.5659" y="767.5317" z="195.54028" h="32" random_walk="6"/>
             <spot x="751.0188" y="721.1696" z="194.56367" h="32" random_walk="6"/>
-            <spot x="782.3974" y="321.5159" z="253.4339" h="32"/>
-            <spot x="787.17566" y="390.42236" z="243.66005" h="32"/>
-            <spot x="787.5737" y="356.95538" z="231.0965" h="32"/>
+            <spot x="782.3974" y="321.5159" z="253.4339" h="32" route="NPCPathIDF5_TD_Mob_TD_Wi_03"/>
+            <spot x="787.17566" y="390.42236" z="243.66005" h="32" route="NPCPathIDF5_TD_Mob_TD_Wi_01"/>
+            <spot x="787.5737" y="356.95538" z="231.0965" h="32" route="NPCPathIDF5_TD_Mob_TD_Wi_02"/>
 		</spawn>
 		<!-- Pashid Supplies -->
 		<spawn npc_id="233563">
@@ -399,22 +399,22 @@
 		</spawn>
 		<!-- Pashid Watcher -->
 		<spawn npc_id="233541">
-            <spot x="273.10254" y="603.73083" z="222.67548" h="32"/>
-            <spot x="373.95935" y="360.64584" z="226.21217" h="32"/>
-            <spot x="441.07785" y="650.49695" z="213.875" h="32"/>
-            <spot x="457.25476" y="573.1302" z="214.30437" h="32"/>
-            <spot x="491.98508" y="305.53348" z="243.18518" h="32"/>
-            <spot x="525.45026" y="450.37402" z="214.53436" h="32"/>
-            <spot x="539.8105" y="261.4992" z="232.54315" h="32"/>
-            <spot x="541.71" y="712.06506" z="202.86687" h="32"/>
-            <spot x="584.2153" y="239.8827" z="229.85542" h="32"/>
-            <spot x="606.7944" y="395.6467" z="223.72792" h="32"/>
-            <spot x="612.9802" y="774.74896" z="185.5" h="32"/>
-            <spot x="645.5549" y="514.7414" z="219.26852" h="32"/>
-            <spot x="668.6078" y="752.01764" z="182.0011" h="32"/>
-            <spot x="670.75494" y="454.93976" z="225.00754" h="32"/>
-            <spot x="702.91003" y="683.58734" z="204.63425" h="32"/>
-            <spot x="789.47656" y="493.35922" z="223.20409" h="32"/>
+            <spot x="273.10254" y="603.73083" z="222.67548" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_06"/>
+            <spot x="373.95935" y="360.64584" z="226.21217" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_07"/>
+            <spot x="441.07785" y="650.49695" z="213.875" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_01"/>
+            <spot x="457.25476" y="573.1302" z="214.30437" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_02"/>
+            <spot x="491.98508" y="305.53348" z="243.18518" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_08"/>
+            <spot x="525.45026" y="450.37402" z="214.53436" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_11"/>
+            <spot x="539.8105" y="261.4992" z="232.54315" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_09"/>
+            <spot x="541.71" y="712.06506" z="202.86687" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_03"/>
+            <spot x="584.2153" y="239.8827" z="229.85542" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_10"/>
+            <spot x="606.7944" y="395.6467" z="223.72792" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_12"/>
+            <spot x="612.9802" y="774.74896" z="185.5" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_04"/>
+            <spot x="645.5549" y="514.7414" z="219.26852" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_14"/>
+            <spot x="668.6078" y="752.01764" z="182.0011" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_05"/>
+            <spot x="670.75494" y="454.93976" z="225.00754" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_13"/>
+            <spot x="702.91003" y="683.58734" z="204.63425" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_16"/>
+            <spot x="789.47656" y="493.35922" z="223.20409" h="32" route="NPCPathIDF5_TD_War_Mob_Load_As_15"/>
 		</spawn>
 		<!-- Reserve Flamethrower -->
 		<spawn npc_id="233542">

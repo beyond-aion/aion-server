@@ -19,7 +19,7 @@
 		</spawn>
 		<!-- Bahapa -->
 		<spawn npc_id="235775">
-			<spot x="663.99" y="475.79" z="599.13" h="22" walker_id="idldf5_under_01_NPCPathBase_Path04"/>
+			<spot x="663.99" y="475.79" z="599.13" h="22" route="NPCPathBase_Path04"/>
 		</spawn>
 		<!-- Escapee Asachin -->
 		<spawn npc_id="235764">
@@ -31,12 +31,12 @@
 		</spawn>
 		<!-- North Defense Drakenclaw -->
 		<spawn npc_id="235728">
-			<spot x="532.87" y="423.5" z="620.25" h="22" walker_id="idldf5_under_01_NPCPathBase_Path01"/>
-			<spot x="536.77" y="448.68" z="620.25" h="22" walker_id="idldf5_under_01_NPCPathBase_Path01"/>
+			<spot x="532.87" y="423.5" z="620.25" h="22" route="NPCPathBase_Path01"/>
+			<spot x="534.55" y="449.83" z="620.25" h="27" route="NPCPathBase_Path02"/>
 		</spawn>
 		<!-- South Defense Drakenclaw -->
 		<spawn npc_id="235735">
-			<spot x="599.28" y="557.28" z="590.5004" h="22" walker_id="idldf5_under_01_NPCPathBase_Path06"/>
+			<spot x="599.28" y="557.28" z="590.5004" h="22" route="NPCPathBase_Path06"/>
 			<spot x="614.85016" y="547.5495" z="590.625" h="0"/>
 		</spawn>
 		<!-- Post Defense Drakenclaw -->
@@ -157,27 +157,27 @@
 		<!-- TODO: Find out how they work -->
 		<!-- idf5_u01_t_n_runaway_as_65_ah_s_p1 -->
 		<!-- <spawn npc_id="235785">
-			<spot x="580.58" y="562.43" z="595.36" h="22" walker_id="idldf5_under_01_PathRunway_Path05"/>
-			<spot x="674.68" y="508.6" z="599.49" h="22" walker_id="idldf5_under_01_PathRunway_Path04"/>
-			<spot x="750.86" y="511.67" z="582.11" h="22" walker_id="idldf5_under_01_PathRunway_Path01"/>
-			<spot x="662.34" y="446.09" z="603.5" h="22" walker_id="idldf5_under_01_PathRunway_Path02"/>
-			<spot x="535.88" y="462.84" z="621.12" h="22" walker_id="idldf5_under_01_PathRunway_Path03"/>
+			<spot x="580.58" y="562.43" z="595.36" h="22" route="PathRunway_Path05"/>
+			<spot x="674.68" y="508.6" z="599.49" h="22" route="PathRunway_Path04"/>
+			<spot x="750.86" y="511.67" z="582.11" h="22" route="PathRunway_Path01"/>
+			<spot x="662.34" y="446.09" z="603.5" h="22" route="PathRunway_Path02"/>
+			<spot x="535.88" y="462.84" z="621.12" h="22" route="PathRunway_Path03"/>
 		</spawn>-->
 		<!-- idf5_u01_t_n_runaway_pr_65_ah_s_p1 -->
 		<!-- <spawn npc_id="235784">
-			<spot x="580.58" y="562.43" z="595.36" h="22" walker_id="idldf5_under_01_PathRunway_Path05"/>
-			<spot x="674.68" y="508.6" z="599.49" h="22" walker_id="idldf5_under_01_PathRunway_Path04"/>
-			<spot x="750.86" y="511.67" z="582.11" h="22" walker_id="idldf5_under_01_PathRunway_Path01"/>
-			<spot x="662.34" y="446.09" z="603.5" h="22" walker_id="idldf5_under_01_PathRunway_Path02"/>
-			<spot x="535.88" y="462.84" z="621.12" h="22" walker_id="idldf5_under_01_PathRunway_Path03"/>
+			<spot x="580.58" y="562.43" z="595.36" h="22" route="PathRunway_Path05"/>
+			<spot x="674.68" y="508.6" z="599.49" h="22" route="PathRunway_Path04"/>
+			<spot x="750.86" y="511.67" z="582.11" h="22" route="PathRunway_Path01"/>
+			<spot x="662.34" y="446.09" z="603.5" h="22" route="PathRunway_Path02"/>
+			<spot x="535.88" y="462.84" z="621.12" h="22" route="PathRunway_Path03"/>
 		</spawn>-->
 		<!-- idf5_u01_t_n_runaway_wi_65_ah_s_p1 -->
 		<!-- <spawn npc_id="235783">
-			<spot x="580.58" y="562.43" z="595.36" h="22" walker_id="idldf5_under_01_PathRunway_Path05"/>
-			<spot x="674.68" y="508.6" z="599.49" h="22" walker_id="idldf5_under_01_PathRunway_Path04"/>
-			<spot x="750.86" y="511.67" z="582.11" h="22" walker_id="idldf5_under_01_PathRunway_Path01"/>
-			<spot x="662.34" y="446.09" z="603.5" h="22" walker_id="idldf5_under_01_PathRunway_Path02"/>
-			<spot x="535.88" y="462.84" z="621.12" h="22" walker_id="idldf5_under_01_PathRunway_Path03"/>
+			<spot x="580.58" y="562.43" z="595.36" h="22" route="PathRunway_Path05"/>
+			<spot x="674.68" y="508.6" z="599.49" h="22" route="PathRunway_Path04"/>
+			<spot x="750.86" y="511.67" z="582.11" h="22" route="PathRunway_Path01"/>
+			<spot x="662.34" y="446.09" z="603.5" h="22" route="PathRunway_Path02"/>
+			<spot x="535.88" y="462.84" z="621.12" h="22" route="PathRunway_Path03"/>
 		</spawn>-->
 		<!-- idf5_u01_n_p1_runaway_as_65_ah -->
 		<!-- <spawn npc_id="235764">

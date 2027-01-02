@@ -36,14 +36,14 @@
 		<!-- Crazy Captive -->
 		<spawn npc_id="217027">
 			<spot x="645.674" y="603.367" z="201.191"/>
-			<spot x="661.43" y="655.9" z="201.19109" h="82" walker_id="22C9084C6CF11AFD82B96F790A626EBAF092E1A9"/>
-			<spot x="662.55" y="611.88" z="201.19109" walker_id="B5E8561007C548FEBD2CEDA5C8AAF020401EAA3E"/>
+			<spot x="661.43" y="655.9" z="201.19109" h="82" route="NPCPathIDCromede_02Low18"/>
+			<spot x="662.55" y="611.88" z="201.19109" route="NPCPathIDCromede_02Low19"/>
 		</spawn>
 		<!-- Crazy Prisoner -->
 		<spawn npc_id="217026">
 			<spot x="645.38" y="646.174" z="201.191"/>
-			<spot x="651.69" y="645.27" z="201.19109" h="37" walker_id="9363352C298E673129AE2348D048690BA9BE9C06"/>
-			<spot x="652.28" y="606.74" z="201.19109" h="23" walker_id="2F7A45438ED06BE9B5DBCBF1AC642E0AEAD1A10B"/>
+			<spot x="651.69" y="645.27" z="201.19109" h="37" route="NPCPathIDCromede_02Low17"/>
+			<spot x="652.28" y="606.74" z="201.19109" h="23" route="NPCPathIDCromede_02Low16"/>
 			<spot x="663.677" y="645.438" z="201.191"/>
 		</spawn>
 		<!-- Divine Hisen -->
@@ -86,7 +86,7 @@
 		</spawn>
 		<!-- Dungeon Sentry -->
 		<spawn npc_id="217029">
-			<spot x="689.1" y="510.92" z="197.90062" h="89" walker_id="E34C0E02E06A4B636211A931C8C71B7D49B1B76C"/>
+			<spot x="689.1" y="510.92" z="197.90062" h="89" route="NPCPathIDCromede_Mob4"/>
 			<spot x="694.756" y="623.906" z="200.12" h="45"/>
 		</spawn>
 		<!-- Dungeon Sentry -->
@@ -104,8 +104,8 @@
 		</spawn>
 		<!-- Dungeon Servant -->
 		<spawn npc_id="216977">
-			<spot x="713.64" y="515.34" z="197.8742" h="29" walker_id="9E1B068DAFCD383982D70A67DFF99586BCA03C12"/>
-			<spot x="725.9" y="547.73" z="197.8742" h="110" walker_id="61DDC413E7D94C6428A9410E5DA627D5DA7C1D7C"/>
+			<spot x="713.64" y="515.34" z="197.8742" h="29" route="NPCPathIDCromede_02Low14"/>
+			<spot x="725.9" y="547.73" z="197.8742" h="110" route="NPCPathIDCromede_02Low15"/>
 		</spawn>
 		<!-- Emergency Exit -->
 		<spawn npc_id="700928">
@@ -116,11 +116,11 @@
 			<spot x="272.793" y="255.477" z="187.817" h="84"/>
 			<spot x="354.557" y="197.722" z="145.892" h="68"/>
 			<spot x="371.25" y="167.25" z="146.055" h="76"/>
-			<spot x="409.58" y="228.27" z="145.48969" h="76" walker_id="6690A6742B3B0587C49175ADA0B5A8BA2CAF04AF"/>
-			<spot x="475.87" y="255.23" z="139.05536" h="58" walker_id="5DB0DA0DC5791D7EC891B8B2C3184EFED3F14979"/>
-			<spot x="483.04" y="229.39" z="142.78369" h="51" walker_id="52667ED9D442575FD87C5131F7A2E80FB9FCA920"/>
-			<spot x="521.43" y="256.33" z="142.75778" h="61" walker_id="3010C8905B312797CBA67C739848572E054E4D37"/>
-			<spot x="525.91" y="231.37" z="143.78699" walker_id="28FF3EA2BB40A2E95B3A2E125FAD8420754692FD"/>
+			<spot x="409.58" y="228.27" z="145.48969" h="76" route="NPCPathIDCromede_World3"/>
+			<spot x="475.87" y="255.23" z="139.05536" h="58" route="NPCPathIDCromede_World4"/>
+			<spot x="483.04" y="229.39" z="142.78369" h="51" route="NPCPathIDCromede_9"/>
+			<spot x="521.43" y="256.33" z="142.75778" h="61" route="NPCPathIDCromede_10"/>
+			<spot x="525.91" y="231.37" z="143.78699" route="NPCPathIDCromede_11"/>
 		</spawn>
 		<!-- Fruit Basket -->
 		<spawn npc_id="730337">
@@ -261,11 +261,11 @@
 		</spawn>
 		<!-- Manor Defender -->
 		<spawn npc_id="217036">
-			<spot x="484.71" y="621.18" z="201.59508" h="30" walker_id="BFC8AC24ECC345374201E67AF75A28B927EA0F93"/>
+			<spot x="484.71" y="621.18" z="201.59508" h="30" route="NPCPathIDCromede_02Up2"/>
 			<spot x="546.253" y="623.723" z="215.356" h="6"/>
 			<spot x="563.566" y="662.796" z="215.356" h="75"/>
 			<spot x="595.122" y="641.473" z="208.447" h="90"/>
-			<spot x="626.35" y="583.74" z="208.99329" h="60" walker_id="CB4B91B75DDF1BCD2ABFB0DBCCFF702D6EC297DA"/>
+			<spot x="626.35" y="583.74" z="208.99329" h="60" route="NPCPathIDCromede_Mob6"/>
 		</spawn>
 		<!-- Manor Defender -->
 		<spawn npc_id="216990">
@@ -280,19 +280,19 @@
 		<!-- Manor Gardener -->
 		<spawn npc_id="216992">
 			<spot x="506.813" y="620.536" z="201.493" h="60"/>
-			<spot x="510.03" y="655.39" z="201.49315" walker_id="77AD8C3547BC8BC09D3AA6E81CDBFBAC8C071755"/>
+			<spot x="510.03" y="655.39" z="201.49315" route="NPCPathIDCromede_02Up40"/>
 			<spot x="533.52" y="627.239" z="201.622" h="90"/>
 		</spawn>
 		<!-- Manor Guard -->
 		<spawn npc_id="217035">
-			<spot x="531.93" y="612.34" z="201.58769" h="66" walker_id="38481FA4E35D92831EA463B4D2EE0B2990548B43"/>
-			<spot x="531.95" y="668.53" z="201.58733" h="71" walker_id="66D4CF300269DA679ECD40E10E70BB3F6375FC06"/>
+			<spot x="531.93" y="612.34" z="201.58769" h="66" route="NPCPathIDCromede_02Up4"/>
+			<spot x="531.95" y="668.53" z="201.58733" h="71" route="NPCPathIDCromede_02Up39"/>
 			<spot x="544.873" y="641.568" z="215.356" h="60"/>
 			<spot x="546.372" y="656.987" z="215.356" h="113"/>
 			<spot x="560.405" y="616.831" z="215.356" h="30"/>
 			<spot x="595.13" y="639.506" z="208.447" h="30"/>
-			<spot x="596.2" y="608.65" z="208.9933" h="102" walker_id="7164202066CC62CC99352FA29E3C01EADCE72F4D"/>
-			<spot x="610.89" y="640.55" z="208.98767" h="61" walker_id="EEB32996AC1E4B3A9E6744355E22B8637DC0FE1C"/>
+			<spot x="596.2" y="608.65" z="208.9933" h="102" route="NPCPathIDCromede_Mob5"/>
+			<spot x="610.89" y="640.55" z="208.98767" h="61" route="NPCPathIDCromede_02Up41"/>
 		</spawn>
 		<!-- Manor Guard -->
 		<spawn npc_id="216989">
@@ -319,13 +319,13 @@
 		</spawn>
 		<!-- Manor Kitchen Maid -->
 		<spawn npc_id="216996">
-			<spot x="586.67" y="640.22" z="208.44672" h="69" walker_id="93802EC16FD24BB6AF87971789D5874A89EF1E9C"/>
+			<spot x="586.67" y="640.22" z="208.44672" h="69" route="NPCPathIDCromede_02Up19"/>
 		</spawn>
 		<!-- Manor Librarian -->
 		<spawn npc_id="217034">
 			<spot x="556.696" y="817.423" z="225.782" h="46"/>
-			<spot x="558.03" y="768.84" z="215.55212" h="110" walker_id="CD288CDAF212268EF75AF4AF5B283EA4ABE6A1D7"/>
-			<spot x="559.79" y="813.7" z="225.78215" h="46" walker_id="5CA5ABF100113A92A2E80C7A6828F30F7991D01C"/>
+			<spot x="558.03" y="768.84" z="215.55212" h="110" route="NPCPathIDCromede_02Up44"/>
+			<spot x="559.79" y="813.7" z="225.78215" h="46" route="NPCPathIDCromede_02Up34"/>
 			<spot x="571.113" y="798.052" z="215.535" h="90"/>
 			<spot x="573.198" y="809.671" z="225.849" h="69"/>
 			<spot x="579.774" y="797.622" z="225.773" h="90"/>
@@ -345,29 +345,29 @@
 			<spot x="494.256" y="683.27" z="215.529" h="15"/>
 			<spot x="517.933" y="780.409" z="215.977" h="100"/>
 			<spot x="518.132" y="589.209" z="215.529" h="60"/>
-			<spot x="529.92" y="706.57" z="215.5286" h="101" walker_id="07E30734AA7D5C88A55AB494CE504A269CC2B661"/>
+			<spot x="529.92" y="706.57" z="215.5286" h="101" route="NPCPathIDCromede_02Up42"/>
 		</spawn>
 		<!-- Manor Scribe -->
 		<spawn npc_id="216988">
 			<spot x="557.71" y="754.998" z="225.773" h="90"/>
-			<spot x="562.42" y="783.82" z="215.88855" h="60" walker_id="43D45463DD3FEA3AF249837D1BEA21579F34D342"/>
+			<spot x="562.42" y="783.82" z="215.88855" h="60" route="NPCPathIDCromede_02Up32"/>
 			<spot x="571.524" y="769.923" z="215.566" h="90"/>
-			<spot x="577.69" y="824.1" z="225.7822" h="60" walker_id="6414EB8DB7103D93868700B9F97F8204DDBEBF0D"/>
+			<spot x="577.69" y="824.1" z="225.7822" h="60" route="NPCPathIDCromede_02Up33"/>
 		</spawn>
 		<!-- Manor Servant -->
 		<spawn npc_id="216983">
-			<spot x="498.8" y="692.41" z="215.5286" h="104" walker_id="3551F7CFFBF4AE98DDE7559CCAD467DCEDAC8C10"/>
+			<spot x="498.8" y="692.41" z="215.5286" h="104" route="NPCPathIDCromede_02Up28"/>
 			<spot x="507.044" y="780.744" z="215.977" h="81"/>
 			<spot x="507.197" y="589.255" z="215.529"/>
 			<spot x="535.164" y="702.714" z="215.55" h="75"/>
-			<spot x="551.64" y="642.19" z="215.00104" h="36" walker_id="948146F42DEF327E4682F03D5390C76AFF8324F5"/>
+			<spot x="551.64" y="642.19" z="215.00104" h="36" route="NPCPathIDCromede_02Up31"/>
 		</spawn>
 		<!-- Manor Servant -->
 		<spawn npc_id="216985">
-			<spot x="541.42" y="658.56" z="201.5158" h="90" walker_id="7D7B6A69727D0679C30497D8E6F6FF4B5DD6FD17"/>
+			<spot x="541.42" y="658.56" z="201.5158" h="90" route="NPCPathIDCromede_02Up36"/>
 			<spot x="580.634" y="634.365" z="208.138" h="30"/>
-			<spot x="595.81" y="658.46" z="208.98848" h="86" walker_id="E24060D65154E574B64299A9AF200DE4284865CC"/>
-			<spot x="596.8" y="618.68" z="208.98854" h="61" walker_id="7C03BC7A59D2B1EC6CE4F67AEAAF3F22C2B659F4"/>
+			<spot x="595.81" y="658.46" z="208.98848" h="86" route="NPCPathIDCromede_02Up45"/>
+			<spot x="596.8" y="618.68" z="208.98854" h="61" route="NPCPathIDCromede_02Up21"/>
 		</spawn>
 		<!-- Manor Visitor -->
 		<spawn npc_id="217117">
@@ -384,10 +384,10 @@
 		</spawn>
 		<!-- Net Arachna -->
 		<spawn npc_id="216964">
-			<spot x="347.36" y="254.79" z="192.566" h="62" walker_id="6ECE4B38B869EA5ECEAC524207CA1C3416A39BA7"/>
-			<spot x="422.64" y="325.98" z="174.64647" h="43" walker_id="49C83933C96576BD00992C92BDA655A1169E02EC"/>
-			<spot x="516.53" y="340.64" z="165.68266" h="34" walker_id="FC6F096670524E66969C16F6825B41C748B186F6"/>
-			<spot x="549.21" y="287.48" z="153.40291" h="43" walker_id="515BB906EB73E5950DBDB4C687A3879D2B49F7A5"/>
+			<spot x="347.36" y="254.79" z="192.566" h="62" route="NPCPathIDCromede_5"/>
+			<spot x="422.64" y="325.98" z="174.64647" h="43" route="NPCPathIDCromede_6"/>
+			<spot x="516.53" y="340.64" z="165.68266" h="34" route="NPCPathIDCromede_7"/>
+			<spot x="549.21" y="287.48" z="153.40291" h="43" route="NPCPathIDCromede_8"/>
 		</spawn>
 		<!-- Old Relic Chest -->
 		<spawn npc_id="730340">
@@ -395,7 +395,7 @@
 		</spawn>
 		<!-- Pet Tog -->
 		<spawn npc_id="216997">
-			<spot x="498.08" y="652.26" z="201.53165" h="91" walker_id="EF994F2B945E07816591E94DF257A397C65F0DE6"/>
+			<spot x="498.08" y="652.26" z="201.53165" h="91" route="NPCPathIDCromede_02Up1"/>
 		</spawn>
 		<!-- Petrahulk Gatekeeper -->
 		<spawn npc_id="216967">
@@ -474,7 +474,7 @@
 		</spawn>
 		<!-- Torture Tog -->
 		<spawn npc_id="217115">
-			<spot x="723.33" y="625.17" z="196.77457" h="60" walker_id="7AD09C632BCD0DAC421F418F100670408B83F592"/>
+			<spot x="723.33" y="625.17" z="196.77457" h="60" route="NPCPathIDCromede_02Low12"/>
 			<spot x="723.59" y="633.545" z="196.775" h="36"/>
 			<spot x="738.791" y="623.041" z="196.775" h="103"/>
 		</spawn>
@@ -502,7 +502,7 @@
 		</spawn>
 		<!-- Warden Baal -->
 		<spawn npc_id="216980">
-			<spot x="688.73" y="643.12" z="200.1199" h="91" walker_id="210DB2B1DCC922374630FD1C9B64D9FEB5CC390E"/>
+			<spot x="688.73" y="643.12" z="200.1199" h="91" route="NPCPathIDCromede_Mob3"/>
 		</spawn>
 		<!-- Watchdog Tog -->
 		<spawn npc_id="217131">
@@ -511,8 +511,8 @@
 		</spawn>
 		<!-- Watching Kalgolem -->
 		<spawn npc_id="216963">
-			<spot x="446.35" y="337.93" z="172.27985" h="106" walker_id="2FF98E4BBAAD804997D94B0D2AF23F8D1BDE9E82"/>
-			<spot x="477.34" y="335.29" z="170.51137" h="50" walker_id="BD29DAB70520B9045B705ABF8E7747502B4FF4AD"/>
+			<spot x="446.35" y="337.93" z="172.27985" h="106" route="NPCPathIDCromede_3"/>
+			<spot x="477.34" y="335.29" z="170.51137" h="50" route="NPCPathIDCromede_12"/>
 		</spawn>
 	</spawn_map>
 </spawns>

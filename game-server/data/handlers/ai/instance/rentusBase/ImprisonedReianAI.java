@@ -13,7 +13,7 @@ import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.gameobjects.state.CreatureState;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_EMOTION;
 import com.aionemu.gameserver.utils.PacketSendUtility;
 import com.aionemu.gameserver.utils.PositionUtil;
@@ -29,7 +29,7 @@ public class ImprisonedReianAI extends GeneralNpcAI {
 	private AtomicBoolean isSaved = new AtomicBoolean(false);
 	private AtomicBoolean isAsked = new AtomicBoolean(false);
 	private String walkerId;
-	private WalkerTemplate template;
+	private WalkerRoute template;
 
 	public ImprisonedReianAI(Npc owner) {
 		super(owner);
@@ -40,7 +40,7 @@ public class ImprisonedReianAI extends GeneralNpcAI {
 		walkerId = getSpawnTemplate().getWalkerId();
 		getSpawnTemplate().setWalkerId(null);
 		if (walkerId != null) {
-			template = DataManager.WALKER_DATA.getWalkerTemplate(walkerId);
+			template = DataManager.WALKER_DATA.getWalkerRoute(getOwner().getWorldId(), walkerId);
 		}
 		super.handleSpawned();
 	}

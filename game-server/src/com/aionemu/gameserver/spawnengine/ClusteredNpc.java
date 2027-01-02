@@ -2,7 +2,7 @@ package com.aionemu.gameserver.spawnengine;
 
 import com.aionemu.gameserver.model.gameobjects.Npc;
 import com.aionemu.gameserver.model.templates.walker.RouteStep;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
 
 /**
  * Stores for the spawn needed information, used for forming walker groups and spawning NPCs
@@ -13,11 +13,11 @@ public class ClusteredNpc extends WalkerGroupShift {
 
 	private Npc npc;
 	private int instance;
-	private WalkerTemplate walkTemplate;
+	private WalkerRoute walkTemplate;
 	private float x;
 	private float y;
 
-	public ClusteredNpc(Npc npc, int instance, WalkerTemplate walkTemplate) {
+	public ClusteredNpc(Npc npc, int instance, WalkerRoute walkTemplate) {
 		super(0, 0);
 		this.npc = npc;
 		this.instance = instance;
@@ -58,6 +58,10 @@ public class ClusteredNpc extends WalkerGroupShift {
 	}
 
 	public int getPositionHash() {
+		return getPositionHash(x, y);
+	}
+
+	public static int getPositionHash(float x, float y) {
 		final int prime = 31;
 		int result = 1;
 		result = prime * result + Float.floatToIntBits(x);
@@ -89,7 +93,7 @@ public class ClusteredNpc extends WalkerGroupShift {
 		this.y = y;
 	}
 
-	public WalkerTemplate getWalkTemplate() {
+	public WalkerRoute getWalkTemplate() {
 		return walkTemplate;
 	}
 

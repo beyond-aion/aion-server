@@ -3,14 +3,14 @@
 	<spawn_map map_id="310100000">
 		<!-- Azoturan Assassin -->
 		<spawn npc_id="214525">
-			<spot x="409.55" y="430.0" z="996.82056" h="17" walker_id="94A9B7287A0FC9D730C6ACD6994635DDD7A668F2"/>
-			<spot x="507.96" y="413.9" z="1051.0352" h="94" walker_id="386A62BE4DE650A8D248FF080A717375F1093FA5"/>
+			<spot x="409.55" y="430.0" z="996.82056" h="17" route="NPCPathIDLF3_Castle_Lehpar_Mob3_4"/>
+			<spot x="507.96" y="413.9" z="1051.0352" h="94" route="NPCPathIDLF3_Castle_Lehpar_Mob2_6"/>
 		</spawn>
 		<!-- Azoturan Assassin -->
 		<spawn npc_id="214524">
-			<spot x="451.62" y="468.43" z="1056.0632" h="9" walker_id="BE696FA372727FAF036105761EA351CE1C85EC9B"/>
-			<spot x="456.25" y="391.67" z="1014.9956" h="63" walker_id="AAEF1C540AF733A2DAAE8D6820B21D3E141D64A2"/>
-			<spot x="461.72" y="387.65" z="1056.0518" h="117" walker_id="09BFF87F8A77E43AD07E3A7E58F966CE25EB739F"/>
+			<spot x="451.62" y="468.43" z="1056.0632" h="9" route="NPCPathIDLF3_Castle_Lehpar_Mob2_0"/>
+			<spot x="456.25" y="391.67" z="1014.9956" h="63" route="NPCPathIDLF3_Castle_Lehpar_Mob3_5"/>
+			<spot x="461.72" y="387.65" z="1056.0518" h="117" route="NPCPathIDLF3_Castle_Lehpar_Mob2_1"/>
 			<spot x="486.707" y="444.791" z="1038.66" h="76"/>
 			<spot x="490.327" y="420.16" z="1038.66" h="14"/>
 		</spawn>
@@ -25,20 +25,20 @@
 		<!-- Azoturan Breeder -->
 		<spawn npc_id="214521">
 			<spot x="268.403" y="396.664" z="1019.93" h="79"/>
-			<spot x="478.78" y="282.78" z="1001.03796" h="118" walker_id="D6453F87636ABE6EE731F70DB3C79F9F7831C778"/>
-			<spot x="489.72" y="584.94" z="985.7907" h="17" walker_id="70D83E30489807DEF52173450A7102FA94FC7565"/>
+			<spot x="478.78" y="282.78" z="1001.03796" h="118" route="NPCPathIDLF3_Castle_Lehpar_Mob1_4"/>
+			<spot x="489.72" y="584.94" z="985.7907" h="17" route="NPCPathIDLF3_Castle_Lehpar_Mob1_15"/>
 			<spot x="599.03" y="673.405" z="969.731" h="81"/>
-			<spot x="643.41" y="362.68" z="998.8061" h="7" walker_id="C754A59A72517D9F47DF0401BAD35BCE5241723F"/>
+			<spot x="643.41" y="362.68" z="998.8061" h="7" route="NPCPathIDLF3_Castle_Lehpar_Mob1_12"/>
 		</spawn>
 		<!-- Azoturan Fighter -->
 		<spawn npc_id="214518">
 			<spot x="422.149" y="423.221" z="990.613" h="104"/>
-			<spot x="436.68" y="442.19" z="991.5393" h="40" walker_id="3531C29B56C3140B0F776B5771AE5FA43081A363"/>
-			<spot x="446.56" y="422.93" z="991.5393" h="39" walker_id="F3A12B22C2EA7560C1D694AC55E5E323AB36D15E"/>
+			<spot x="436.68" y="442.19" z="991.5393" h="40" route="NPCPathIDLF3_Castle_Lehpar_Mob3_3"/>
+			<spot x="446.56" y="422.93" z="991.5393" h="39" route="NPCPathIDLF3_Castle_Lehpar_Mob3_0"/>
 			<spot x="447.598" y="426.867" z="1038.63" h="33"/>
 			<spot x="453.492" y="399.746" z="990.716" h="99"/>
 			<spot x="453.639" y="390.515" z="1055.84" h="10"/>
-			<spot x="466.38" y="416.77" z="991.5393" h="67" walker_id="A2467715280F15E96FEFA6B67D6996ABEA63BC55"/>
+			<spot x="466.38" y="416.77" z="991.5393" h="67" route="NPCPathIDLF3_Castle_Lehpar_Mob3_1"/>
 			<spot x="471.414" y="486.67" z="1046.82" h="15"/>
 		</spawn>
 		<!-- Azoturan Fighter -->
@@ -46,25 +46,25 @@
 			<spot x="267.261" y="422.422" z="1017.96" h="64"/>
 			<spot x="348.479" y="380.703" z="1010.32" h="43"/>
 			<spot x="348.48" y="378.051" z="1010.29" h="5"/>
-			<spot x="362.36" y="411.62" z="1036.6184" h="4" walker_id="19E3B0C03A5E8F8BE5C99989AF4DEBF0B3592F3A"/>
+			<spot x="362.36" y="411.62" z="1036.6184" h="4" route="NPCPathIDLF3_Castle_Lehpar_Mob1_8"/>
 			<spot x="399.188" y="427.146" z="1036.57" h="48"/>
 			<spot x="400.808" y="414.183" z="1036.85" h="22"/>
 			<spot x="443.677" y="464.09" z="1055.84" h="81"/>
 			<spot x="445.128" y="451.543" z="993.373" h="56"/>
 			<spot x="460.363" y="485.254" z="1046.82" h="28"/>
-			<spot x="467.37" y="472.97" z="1046.8586" h="11" walker_id="68B1DAC000C5B9F9AC8F3DF583EB3B06D3719D6F"/>
+			<spot x="467.37" y="472.97" z="1046.8586" h="11" route="NPCPathIDLF3_Castle_Lehpar_Mob2_4"/>
 			<spot x="474.454" y="393.775" z="1056.01" h="55"/>
-			<spot x="479.13" y="388.2" z="1046.8596" h="60" walker_id="EFD3BAFD15C2A832E01FD40A466608FD073F35A4"/>
-			<spot x="479.89" y="431.13" z="1031.708" h="4" walker_id="F13F0234E19761629AF77954E53CA0FC3C49C664" walker_index="1"/>
-			<spot x="484.29" y="447.75" z="1038.6562" h="68" walker_id="F6B4F25E0270997560E1D8250E21076FF30040E2" walker_index="2"/>
-			<spot x="484.56" y="463.72" z="1043.0238" h="39" walker_id="BE5A0ECA7964038537953E5089F63A2E4982CED9"/>
-			<spot x="485.31" y="400.84" z="1022.5654" h="104" walker_id="DBB08B4A93DA442934A056B71A2B8B2CBE7CF37B" walker_index="1"/>
-			<spot x="489.3" y="418.0" z="1038.6572" h="67" walker_id="92ACDB3F716E0380D6AFE387413A19774618D695" walker_index="2"/>
+			<spot x="479.13" y="388.2" z="1046.8596" h="60" route="NPCPathIDLF3_Castle_Lehpar_Mob2_5"/>
+			<spot x="479.89" y="431.13" z="1031.708" h="4" route="NPCPathIDLF3_Castle_Lehpar_Mob2_8" walker_index="1"/>
+			<spot x="484.29" y="447.75" z="1038.6562" h="68" route="NPCPathIDLF3_Castle_Lehpar_Mob2_3" walker_index="2"/>
+			<spot x="484.56" y="463.72" z="1043.0238" h="39" route="NPCPathIDLF3_Castle_Lehpar_Mob2_7"/>
+			<spot x="485.31" y="400.84" z="1022.5654" h="104" route="NPCPathIDLF3_Castle_Lehpar_Mob3_2" walker_index="1"/>
+			<spot x="489.3" y="418.0" z="1038.6572" h="67" route="NPCPathIDLF3_Castle_Lehpar_Mob2_2" walker_index="2"/>
 			<spot x="544.527" y="445.237" z="1036.45" h="69"/>
 			<spot x="545.981" y="434.04" z="1035.91" h="96"/>
 			<spot x="569.092" y="665.56" z="970.785" h="40"/>
 			<spot x="569.18" y="660.399" z="970.185" h="91"/>
-			<spot x="590.42" y="479.4" z="991.876" h="63" walker_id="43CE9D62B0CCAE4BCF1DE3CDA08F8BA4B7C86E76"/>
+			<spot x="590.42" y="479.4" z="991.876" h="63" route="NPCPathIDLF3_Castle_Lehpar_Mob1_11"/>
 			<spot x="633.521" y="670.945" z="966.702" h="96"/>
 			<spot x="640.844" y="385.773" z="998.313" h="95"/>
 			<spot x="660.492" y="491.405" z="986.454" h="22"/>
@@ -86,33 +86,33 @@
 		<!-- Azoturan Outrider -->
 		<spawn npc_id="214523">
 			<spot x="423.577" y="428.044" z="990.597" h="97"/>
-			<spot x="436.68" y="442.19" z="991.5393" h="40" walker_id="3531C29B56C3140B0F776B5771AE5FA43081A363"/>
+			<spot x="436.68" y="442.19" z="991.5393" h="40" route="NPCPathIDLF3_Castle_Lehpar_Mob3_3"/>
 			<spot x="442.432" y="408.754" z="991.539" h="65"/>
 			<spot x="457.742" y="402.256" z="990.701" h="13"/>
 			<spot x="465.037" y="465.747" z="1056.01" h="107"/>
-			<spot x="466.38" y="416.77" z="991.5393" h="67" walker_id="A2467715280F15E96FEFA6B67D6996ABEA63BC55"/>
+			<spot x="466.38" y="416.77" z="991.5393" h="67" route="NPCPathIDLF3_Castle_Lehpar_Mob3_1"/>
 			<spot x="472.288" y="425.896" z="993.373" h="80"/>
 			<spot x="475.092" y="373.816" z="1046.82" h="58"/>
 			<spot x="488.117" y="434.492" z="1039.96" h="38"/>
-			<spot x="539.98" y="604.21" z="977.9417" h="20" walker_id="8D95A3739AECE139B3548F0D9482AFA0938A566B"/>
-			<spot x="558.56" y="300.31" z="1003.2568" walker_id="6AA58845E06FA44E31C991D333842321C8E93F6F"/>
-			<spot x="661.28" y="311.14" z="1007.79236" h="28" walker_id="E858DCA7C7BB500219395C8B80EB42F67323BDFC"/>
-			<spot x="673.64" y="486.19" z="987.6959" h="9" walker_id="F2BE6A2790666FA9C29470A6EF9D96BFFD7E59AE"/>
+			<spot x="539.98" y="604.21" z="977.9417" h="20" route="NPCPathIDLF3_Castle_Lehpar_Mob1_2"/>
+			<spot x="558.56" y="300.31" z="1003.2568" route="NPCPathIDLF3_Castle_Lehpar_Mob1_10"/>
+			<spot x="661.28" y="311.14" z="1007.79236" h="28" route="NPCPathIDLF3_Castle_Lehpar_Mob1_9"/>
+			<spot x="673.64" y="486.19" z="987.6959" h="9" route="NPCPathIDLF3_Castle_Lehpar_Mob1_5"/>
 		</spawn>
 		<!-- Azoturan Outrider -->
 		<spawn npc_id="214522">
 			<spot x="269.647" y="424.388" z="1017.43" h="54"/>
 			<spot x="295.338" y="472.049" z="1007.9" h="18"/>
 			<spot x="299.88" y="474.037" z="1007.4" h="67"/>
-			<spot x="318.96" y="436.81" z="1031.6688" h="58" walker_id="0A911EB01565A92FE5D78807DE94884C05285D81"/>
+			<spot x="318.96" y="436.81" z="1031.6688" h="58" route="NPCPathIDLF3_Castle_Lehpar_Mob1_13"/>
 			<spot x="359.952" y="412.026" z="1003.34" h="6"/>
 			<spot x="360.048" y="409.373" z="1003.52" h="71"/>
-			<spot x="360.19" y="348.96" z="1008.6501" h="66" walker_id="8481EC2E42DB470919FC905AE732AADFDE7BBE43"/>
-			<spot x="431.58" y="394.66" z="1008.71344" h="67" walker_id="24E47B952FD7A36C3A330BE3291C780BBF2207B2"/>
+			<spot x="360.19" y="348.96" z="1008.6501" h="66" route="NPCPathIDLF3_Castle_Lehpar_Mob1_6"/>
+			<spot x="431.58" y="394.66" z="1008.71344" h="67" route="NPCPathIDLF3_Castle_Lehpar_Mob3_6"/>
 			<spot x="439.037" y="428.714" z="991.539" h="76"/>
 			<spot x="476.714" y="436.77" z="1031.71" h="9"/>
 			<spot x="485.906" y="375.087" z="1046.82" h="8"/>
-			<spot x="575.63" y="429.22" z="1029.6913" h="53" walker_id="22B936103C316F7253C91EE688EC659CA2182DA4"/>
+			<spot x="575.63" y="429.22" z="1029.6913" h="53" route="NPCPathIDLF3_Castle_Lehpar_Mob1_18"/>
 			<spot x="636.356" y="669.18" z="966.351" h="66"/>
 			<spot x="658.639" y="489.113" z="986.784" h="101"/>
 			<spot x="658.813" y="535.448" z="981.477" h="47"/>
@@ -121,11 +121,11 @@
 		</spawn>
 		<!-- Azoturan Researcher -->
 		<spawn npc_id="214516">
-			<spot x="343.68" y="483.51" z="1000.6391" h="76" walker_id="FE4687B1B14DD3C737EAC9887AFC4989D4C19710"/>
+			<spot x="343.68" y="483.51" z="1000.6391" h="76" route="NPCPathIDLF3_Castle_Lehpar_Mob1_16"/>
 			<spot x="364.936" y="365.61" z="1007.32" h="29"/>
 			<spot x="376.941" y="328.343" z="1005.48" h="101"/>
 			<spot x="430.807" y="548.604" z="988.312" h="35"/>
-			<spot x="440.88" y="543.95" z="988.29065" h="35" walker_id="BC8F3F4188F109304C1945E48DB6A7D14DFD49F1"/>
+			<spot x="440.88" y="543.95" z="988.29065" h="35" route="NPCPathIDLF3_Castle_Lehpar_Mob1_14"/>
 			<spot x="451.723" y="289.315" z="999.904" h="78"/>
 			<spot x="537.819" y="553.164" z="987.159" h="67"/>
 			<spot x="538.747" y="298.659" z="1001.85" h="22"/>
@@ -147,7 +147,7 @@
 		<!-- Azoturan Scholar -->
 		<spawn npc_id="214520">
 			<spot x="432.519" y="401.201" z="991.259" h="84"/>
-			<spot x="446.56" y="422.93" z="991.5393" h="39" walker_id="F3A12B22C2EA7560C1D694AC55E5E323AB36D15E"/>
+			<spot x="446.56" y="422.93" z="991.5393" h="39" route="NPCPathIDLF3_Castle_Lehpar_Mob3_0"/>
 			<spot x="451.512" y="431.845" z="993.373" h="2"/>
 			<spot x="453.676" y="416.957" z="991.539" h="12"/>
 			<spot x="470.251" y="425.541" z="993.373" h="31"/>
@@ -160,9 +160,9 @@
 		</spawn>
 		<!-- Combat Kirrin -->
 		<spawn npc_id="214506">
-			<spot x="478.78" y="282.78" z="1001.03796" h="118" walker_id="D6453F87636ABE6EE731F70DB3C79F9F7831C778"/>
-			<spot x="489.72" y="584.94" z="985.7907" h="17" walker_id="70D83E30489807DEF52173450A7102FA94FC7565"/>
-			<spot x="643.41" y="362.68" z="998.8061" h="7" walker_id="C754A59A72517D9F47DF0401BAD35BCE5241723F"/>
+			<spot x="478.78" y="282.78" z="1001.03796" h="118" route="NPCPathIDLF3_Castle_Lehpar_Mob1_4"/>
+			<spot x="489.72" y="584.94" z="985.7907" h="17" route="NPCPathIDLF3_Castle_Lehpar_Mob1_15"/>
+			<spot x="643.41" y="362.68" z="998.8061" h="7" route="NPCPathIDLF3_Castle_Lehpar_Mob1_12"/>
 		</spawn>
 		<!-- Durable Pretor -->
 		<spawn npc_id="214513">
@@ -173,7 +173,7 @@
 			<spot x="563.625" y="338.692" z="998.945" h="18"/>
 			<spot x="574.517" y="460.604" z="993.918" h="98"/>
 			<spot x="583.894" y="432.078" z="994.836" h="69"/>
-			<spot x="585.71" y="341.3" z="999.91895" h="87" walker_id="2FAFDD171464AEC3566C322E4B57A7C8B11F722A"/>
+			<spot x="585.71" y="341.3" z="999.91895" h="87" route="NPCPathIDLF3_Castle_Lehpar_Mob1_17"/>
 		</spawn>
 		<!-- Durable Pretor -->
 		<spawn npc_id="214512">
@@ -219,16 +219,16 @@
 		</spawn>
 		<!-- Pretor Test Subject -->
 		<spawn npc_id="214510">
-			<spot x="343.68" y="483.51" z="1000.6391" h="76" walker_id="FE4687B1B14DD3C737EAC9887AFC4989D4C19710"/>
+			<spot x="343.68" y="483.51" z="1000.6391" h="76" route="NPCPathIDLF3_Castle_Lehpar_Mob1_16"/>
 			<spot x="362.57" y="365.599" z="1007.75" h="32"/>
 			<spot x="378.862" y="328.312" z="1005.02" h="63"/>
 			<spot x="432.914" y="549.109" z="988.075" h="1"/>
-			<spot x="440.88" y="543.95" z="988.29065" h="35" walker_id="BC8F3F4188F109304C1945E48DB6A7D14DFD49F1"/>
+			<spot x="440.88" y="543.95" z="988.29065" h="35" route="NPCPathIDLF3_Castle_Lehpar_Mob1_14"/>
 			<spot x="453.524" y="287.746" z="999.906" h="34"/>
-			<spot x="539.98" y="604.21" z="977.9417" h="20" walker_id="8D95A3739AECE139B3548F0D9482AFA0938A566B"/>
-			<spot x="558.56" y="300.31" z="1003.2568" walker_id="6AA58845E06FA44E31C991D333842321C8E93F6F"/>
-			<spot x="661.28" y="311.14" z="1007.79236" h="28" walker_id="E858DCA7C7BB500219395C8B80EB42F67323BDFC"/>
-			<spot x="673.64" y="486.19" z="987.6959" h="9" walker_id="F2BE6A2790666FA9C29470A6EF9D96BFFD7E59AE"/>
+			<spot x="539.98" y="604.21" z="977.9417" h="20" route="NPCPathIDLF3_Castle_Lehpar_Mob1_2"/>
+			<spot x="558.56" y="300.31" z="1003.2568" route="NPCPathIDLF3_Castle_Lehpar_Mob1_10"/>
+			<spot x="661.28" y="311.14" z="1007.79236" h="28" route="NPCPathIDLF3_Castle_Lehpar_Mob1_9"/>
+			<spot x="673.64" y="486.19" z="987.6959" h="9" route="NPCPathIDLF3_Castle_Lehpar_Mob1_5"/>
 		</spawn>
 		<!-- Pretor Test Subject -->
 		<spawn npc_id="214511">

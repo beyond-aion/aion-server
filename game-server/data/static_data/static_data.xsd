@@ -85,7 +85,6 @@
 	<xs:include schemaLocation="town_spawns/town_spawns.xsd" />
 	<xs:include schemaLocation="tribe/tribe_relations.xsd" />
 	<xs:include schemaLocation="vortex/dimensional_vortex.xsd" />
-	<xs:include schemaLocation="walker_versions.xsd" />
 	<xs:include schemaLocation="storage_expander/storage_expander.xsd" />
 	<xs:include schemaLocation="weather_table.xsd" />
 	<xs:include schemaLocation="windstreams/windstreams.xsd" />
@@ -183,7 +182,6 @@
 					<xs:element ref="tempering_templates" minOccurs="0" />
 					<xs:element ref="town_spawns_data" minOccurs="0" />
 					<xs:element ref="tribe_relations" minOccurs="0" />
-					<xs:element ref="walker_versions" minOccurs="0" />
 					<xs:element ref="warehouse_expander" minOccurs="0" />
 					<xs:element ref="weather_maps" minOccurs="0" />
 					<xs:element ref="windstreams" minOccurs="0" />

@@ -38,7 +38,7 @@ public class WoundedScarAI extends GeneralNpcAI {
 	@Override
 	protected void handleDialogStart(Player player) {
 		Npc owner = getOwner();
-		owner.getSpawn().setWalkerId("9C671D72B623B88FDFAFF9E2AF491976B84AE720");
+		owner.getSpawn().setWalkerId("IDLF1_E_Path_SKA_50");
 		owner.overrideNpcType(CreatureType.INVULNERABLE);
 		WalkManager.startWalking((NpcAI) owner.getAi());
 	}

@@ -23,9 +23,9 @@
 		</spawn>
 		<!-- Bakarma Bloodlock -->
 		<spawn npc_id="213447">
-			<spot x="587.07" y="465.77" z="442.77118" h="58" walker_id="61733C3ADD5634DE139E572C8BBF474906BDCB7B"/>
+			<spot x="587.07" y="465.77" z="442.77118" h="58" route="R02_Mobpath_G_IDDF3_EeB_NagaEleD_48"/>
 			<spot x="649.758" y="408.809" z="322.916" h="10"/>
-			<spot x="659.21" y="461.85" z="313.58002" h="4" walker_id="2AFF0647F4E0FE276DE404BC8E0C22DB6BA232FA"/>
+			<spot x="659.21" y="461.85" z="313.58002" h="4" route="R02_Mobpath_G_IDDF3_EeA_NagaEleD_48"/>
 		</spawn>
 		<!-- Bakarma Bloodlock -->
 		<spawn npc_id="213506">
@@ -51,26 +51,26 @@
 		</spawn>
 		<!-- Bakarma Breeder -->
 		<spawn npc_id="213398">
-			<spot x="332.05" y="542.31" z="509.71417" h="110" walker_id="503D0D542E1640E0BE7265A3CB0232A1828646B1"/>
-			<spot x="333.46" y="422.29" z="515.45135" h="52" walker_id="70113D0D6D55B22177F886066BF30A5E9053C0C3"/>
-			<spot x="369.43" y="463.66" z="508.86856" h="86" walker_id="B8EF516B695C83449676F9807429D2DC8AC566D6"/>
+			<spot x="332.05" y="542.31" z="509.71417" h="110" route="R00_Mobpath_G_IDDF3_LizardBreederD_46_2"/>
+			<spot x="333.46" y="422.29" z="515.45135" h="52" route="Hidden_Mobpath_G_IDDF3_LizardBreederD_46_2"/>
+			<spot x="369.43" y="463.66" z="508.86856" h="86" route="Hidden_Mobpath_G_IDDF3_LizardBreederD_46"/>
 		</spawn>
 		<!-- Bakarma Breeder -->
 		<spawn npc_id="213399">
-			<spot x="316.58" y="588.37" z="501.45804" h="95" walker_id="3A31682E343E29E1D24D0C9F2C8F475A83FADEE8"/>
-			<spot x="382.35" y="676.15" z="483.02045" h="58" walker_id="E8EDA4215975ADAA82CB96D16E41D3BF2D5D5F80"/>
+			<spot x="316.58" y="588.37" z="501.45804" h="95" route="R00_Mobpath_G_IDDF3_LizardBreederD_47_4"/>
+			<spot x="382.35" y="676.15" z="483.02045" h="58" route="R00_Mobpath_G_IDDF3_LizardBreederD_47"/>
 		</spawn>
 		<!-- Bakarma Bulwark -->
 		<spawn npc_id="213418">
-			<spot x="448.64" y="542.79" z="448.13055" h="32" walker_id="829105065857B15FF056568EAA10B995B1B073FC"/>
-			<spot x="634.59" y="433.39" z="311.8105" h="14" walker_id="F8BE32A85B68C3213DE960E59673F4132A23C726"/>
+			<spot x="448.64" y="542.79" z="448.13055" h="32" route="R01_Mobpath_G_IDDF3_FeB_NagaFiD_48_2"/>
+			<spot x="634.59" y="433.39" z="311.8105" h="14" route="R02_Mobpath_G_IDDF3_FeB_NagaFiD_48"/>
 		</spawn>
 		<!-- Bakarma Charger -->
 		<spawn npc_id="213585">
-			<spot x="462.18" y="591.09" z="510.85373" h="60" walker_id="D79D689DA6556E3EBAE165C5FC7CF1A6D5755D8B"/>
-			<spot x="472.02" y="574.45" z="511.04816" h="65" walker_id="AF214595D849EF642FEE86D24F11A1CB205E14B1"/>
-			<spot x="488.46" y="602.49" z="512.76685" h="94" walker_id="E5F70E2CD16326A4F455A8B1FD4FF499FC8E1097"/>
-			<spot x="496.14" y="590.9" z="512.0879" h="84" walker_id="232DAB8C5FAFC21DB5F9E69F0E2339BE7E467DB7"/>
+			<spot x="462.18" y="591.09" z="510.85373" h="60" route="04_Mobpath_N_IDDF3_PeB_LizardPrD_46_2"/>
+			<spot x="472.02" y="574.45" z="511.04816" h="65" route="04_Mobpath_N_IDDF3_WeA_NagaWiD_46_2"/>
+			<spot x="488.46" y="602.49" z="512.76685" h="94" route="04_Mobpath_N_IDDF3_WeA_NagaWiD_46"/>
+			<spot x="496.14" y="590.9" z="512.0879" h="84" route="04_Mobpath_N_IDDF3_AeB_LizardAsD_46_2"/>
 		</spawn>
 		<!-- Bakarma Clawguard -->
 		<spawn npc_id="213464">
@@ -80,8 +80,8 @@
 		</spawn>
 		<!-- Bakarma Comitatus -->
 		<spawn npc_id="213385">
-			<spot x="389.02" y="588.39" z="599.2681" h="31" walker_id="1D30CDFFE65A9E8AB0B768462AA98567CA368DA5"/>
-			<spot x="389.02" y="588.39" z="599.2681" h="31" walker_id="1D30CDFFE65A9E8AB0B768462AA98567CA368DA5"/>
+			<spot x="389.02" y="588.39" z="599.2681" h="31" route="01_Mobpath_G_Named_xx"/>
+			<spot x="389.02" y="588.39" z="599.2681" h="31" route="01_Mobpath_G_Named_xx"/>
 			<spot x="456.182" y="411.153" z="619.326" h="50"/>
 		</spawn>
 		<!-- Bakarma Comitatus -->
@@ -146,14 +146,14 @@
 		</spawn>
 		<!-- Bakarma Dragonpriest -->
 		<spawn npc_id="213432">
-			<spot x="150.59" y="586.37" z="499.8547" h="75" walker_id="23B9436353F97222A2F660F3133B4793BB0704F7"/>
+			<spot x="150.59" y="586.37" z="499.8547" h="75" route="06_Mobpath_N_IDDF3_PeA2_NagaPrD_47_2"/>
 			<spot x="618.778" y="436.293" z="312.211" h="119"/>
 			<spot x="635.85" y="409.279" z="319.486" h="33"/>
 			<spot x="651.668" y="428.197" z="310.133" h="57"/>
 		</spawn>
 		<!-- Bakarma Dragonpriest -->
 		<spawn npc_id="213431">
-			<spot x="439.5" y="542.44" z="513.13" h="98" walker_id="42AF03A53C2D4C261321772B2163C4F70F31CBF3"/>
+			<spot x="439.5" y="542.44" z="513.13" h="98" route="04_Mobpath_N_IDDF3_PeA2_NagaPrD_46"/>
 		</spawn>
 		<!-- Bakarma Dragonpriest -->
 		<spawn npc_id="213495">
@@ -176,14 +176,14 @@
 			<spot x="303.929" y="729.284" z="596.958" h="84"/>
 			<spot x="307.144" y="677.434" z="596.644" h="25"/>
 			<spot x="419.045" y="577.047" z="600.279" h="71"/>
-			<spot x="502.95" y="608.26" z="513.18365" h="8" walker_id="5B687EAEE80C7721A8149FA46018C6D93290DE16"/>
+			<spot x="502.95" y="608.26" z="513.18365" h="8" route="04_Mobpath_N_IDDF3_PeA2_NagaPrD_46_2"/>
 			<spot x="577.645" y="639.175" z="582.566" h="77"/>
 		</spawn>
 		<!-- Bakarma Fangguard -->
 		<spawn npc_id="213382">
 			<spot x="393.279" y="563.712" z="601.706" h="23"/>
-			<spot x="453.33" y="435.52" z="619.1208" h="89" walker_id="F560058FA3141364B72E6FDA3530D1E651628525"/>
-			<spot x="532.88" y="594.39" z="579.8558" h="11" walker_id="27FE0B5F6A01EDA4D33AEC86DEA01BAB1E8AF52E"/>
+			<spot x="453.33" y="435.52" z="619.1208" h="89" route="Start_Mobpath_N_IDDF3_FeC_LizardFiD_45"/>
+			<spot x="532.88" y="594.39" z="579.8558" h="11" route="03_Mobpath_N_IDDF3_FeA_LizardFiD_46"/>
 			<spot x="582.332" y="613.544" z="579.964" h="26"/>
 		</spawn>
 		<!-- Bakarma Fangguard -->
@@ -204,8 +204,8 @@
 		<!-- Bakarma Guardian -->
 		<spawn npc_id="213427">
 			<spot x="534.165" y="592.269" z="580.059" h="115"/>
-			<spot x="634.59" y="433.39" z="311.8105" h="14" walker_id="F8BE32A85B68C3213DE960E59673F4132A23C726"/>
-			<spot x="634.59" y="433.39" z="311.8105" h="14" walker_id="F8BE32A85B68C3213DE960E59673F4132A23C726"/>
+			<spot x="634.59" y="433.39" z="311.8105" h="14" route="R02_Mobpath_G_IDDF3_FeB_NagaFiD_48"/>
+			<spot x="634.59" y="433.39" z="311.8105" h="14" route="R02_Mobpath_G_IDDF3_FeB_NagaFiD_48"/>
 			<spot x="636.853" y="425.846" z="446.103" h="48"/>
 			<spot x="639.872" y="429.621" z="446.216" h="46"/>
 		</spawn>
@@ -255,16 +255,16 @@
 		</spawn>
 		<!-- Bakarma Lifegrabber -->
 		<spawn npc_id="213438">
-			<spot x="130.36" y="555.17" z="500.2161" h="16" walker_id="99C3CCE08582082A05F31C48F8849088849AA69F"/>
-			<spot x="531.78" y="603.74" z="453.65823" h="106" walker_id="5E664D34F8D53DE724FFAA0117590663DF0D0B8F"/>
+			<spot x="130.36" y="555.17" z="500.2161" h="16" route="06_Mobpath_N_IDDF3_WeA_NagaWiD_47"/>
+			<spot x="531.78" y="603.74" z="453.65823" h="106" route="R01_Mobpath_G_IDDF3_R01_Elementalearth2D_48"/>
 			<spot x="646.39" y="421.281" z="445.878" h="46"/>
 		</spawn>
 		<!-- Bakarma Lifegrabber -->
 		<spawn npc_id="213437">
-			<spot x="376.75" y="491.89" z="514.43567" h="12" walker_id="5FECD8239B2449530B2BC498559D4383D711E7F7"/>
-			<spot x="481.95" y="659.28" z="581.0788" h="38" walker_id="FE5DA7284BF14379E8DE4B19B4E5044CBEE67EE4"/>
+			<spot x="376.75" y="491.89" z="514.43567" h="12" route="R00_Mobpath_N_IDDF3_WeA_NagaWiD_46"/>
+			<spot x="481.95" y="659.28" z="581.0788" h="38" route="03_Mobpath_N_IDDF3_FeB_LizardFiD_46"/>
 			<spot x="532.164" y="613.409" z="578.922" h="117"/>
-			<spot x="533.27" y="656.62" z="526.8768" h="12" walker_id="45A4F64685DE32761274681502B0177A68F7C446"/>
+			<spot x="533.27" y="656.62" z="526.8768" h="12" route="04_Mobpath_N_IDDF3_WeA_NagaWiD_46_3"/>
 			<spot x="544.408" y="632.115" z="577.525" h="24"/>
 		</spawn>
 		<!-- Bakarma Lifegrabber -->
@@ -311,7 +311,7 @@
 		</spawn>
 		<!-- Bakarma Mistscale -->
 		<spawn npc_id="213390">
-			<spot x="175.02" y="540.71" z="504.74915" h="9" walker_id="43CBC5270718B2415DA55F01932D4515D7DBBDD8"/>
+			<spot x="175.02" y="540.71" z="504.74915" h="9" route="IDDF3_Dragon_06_Mobpath_N_Hidden_Named_xx"/>
 		</spawn>
 		<!-- Bakarma Mystic -->
 		<spawn npc_id="213410">
@@ -344,8 +344,8 @@
 		</spawn>
 		<!-- Bakarma Mutilator -->
 		<spawn npc_id="213422">
-			<spot x="243.47" y="473.75" z="504.406" h="24" walker_id="D67FF62A1F18B18FE0DB9D777410C889284674C9"/>
-			<spot x="278.63" y="551.79" z="509.9955" h="74" walker_id="77ABE64091388466073A2A52124223CEADFC5765"/>
+			<spot x="243.47" y="473.75" z="504.406" h="24" route="05_Mobpath_N_IDDF3_KeB_NagaKnD_46"/>
+			<spot x="278.63" y="551.79" z="509.9955" h="74" route="05_Mobpath_N_IDDF3_KeB_NagaKnD_46_2"/>
 		</spawn>
 		<!-- Bakarma Mutilator -->
 		<spawn npc_id="213487">
@@ -366,14 +366,14 @@
 		</spawn>
 		<!-- Bakarma Protector -->
 		<spawn npc_id="213416">
-			<spot x="377.91" y="505.31" z="512.02295" h="118" walker_id="DC42CEF6F5B04E4B2BC6150750F15025AD6F4A5C"/>
+			<spot x="377.91" y="505.31" z="512.02295" h="118" route="R00_Mobpath_N_IDDF3_FeB_NagaFiD_46_2"/>
 			<spot x="391.694" y="648.163" z="597.044" h="85"/>
-			<spot x="407.67" y="687.15" z="589.80914" h="69" walker_id="53BBE2CCAB1F4A4920F265FFA010CFA67EC248F8"/>
+			<spot x="407.67" y="687.15" z="589.80914" h="69" route="01_Mobpath_N_IDDF3_FeB_NagaFiD_46"/>
 		</spawn>
 		<!-- Bakarma Protector -->
 		<spawn npc_id="213417">
-			<spot x="185.6" y="661.42" z="524.2077" h="118" walker_id="DEE935924CAA736654130B51A0447D9C38A22D6E"/>
-			<spot x="208.51" y="667.91" z="523.9759" h="54" walker_id="96B5A80DCEB5BE2A9ACAA272E5F990CEA6E15387"/>
+			<spot x="185.6" y="661.42" z="524.2077" h="118" route="07_Mobpath_N_IDDF3_FeB_NagaFiD_47_3"/>
+			<spot x="208.51" y="667.91" z="523.9759" h="54" route="07_Mobpath_N_IDDF3_FeB_NagaFiD_47_2"/>
 			<spot x="301.663" y="576.162" z="506.792" h="107"/>
 		</spawn>
 		<!-- Bakarma Ranger -->
@@ -385,10 +385,10 @@
 		</spawn>
 		<!-- Bakarma Ranger -->
 		<spawn npc_id="213400">
-			<spot x="326.77" y="707.52" z="597.5364" h="3" walker_id="1ACBC927A8C09E036E4301B504FAB70B065B0D7F"/>
+			<spot x="326.77" y="707.52" z="597.5364" h="3" route="02_Mobpath_N_IDDF3_ReA_LizardRaD_45"/>
 			<spot x="452.308" y="453.474" z="624.766" h="69"/>
 			<spot x="476.231" y="454.369" z="627.602" h="52"/>
-			<spot x="589.48" y="550.97" z="570.71643" h="119" walker_id="977C116FE8B18ACCF3A1767DB4DAC0D8F8E4E11D"/>
+			<spot x="589.48" y="550.97" z="570.71643" h="119" route="03_Mobpath_N_IDDF3_FeB_NagaFiD_46"/>
 		</spawn>
 		<!-- Bakarma Ranger -->
 		<spawn npc_id="213471">
@@ -426,17 +426,17 @@
 		</spawn>
 		<!-- Bakarma Scaleguard -->
 		<spawn npc_id="213376">
-			<spot x="427.86" y="528.58" z="607.79517" h="103" walker_id="9B2F8871FB5DECB53EBBE2079E558FC9778F4545"/>
+			<spot x="427.86" y="528.58" z="607.79517" h="103" route="01_Mobpath_N_IDDF3_FeB_LizardFiD_45_1"/>
 		</spawn>
 		<!-- Bakarma Scaleguard -->
 		<spawn npc_id="213377">
 			<spot x="374.402" y="713.817" z="590.429" h="113"/>
-			<spot x="397.72" y="586.59" z="599.50134" h="29" walker_id="E1EB41994470AA185FCCD5380983BA5709E9DD02"/>
+			<spot x="397.72" y="586.59" z="599.50134" h="29" route="01_Mobpath_N_IDDF3_FeA_LizardFiD_46_2"/>
 			<spot x="471.847" y="405.821" z="614.573" h="6"/>
-			<spot x="485.74" y="683.39" z="583.09314" h="117" walker_id="0686481F6732815EDACD1A0465C56FC09EF66958"/>
+			<spot x="485.74" y="683.39" z="583.09314" h="117" route="03_Mobpath_N_IDDF3_FeA_LizardFiD_46_3"/>
 			<spot x="491.209" y="401.754" z="614.506" h="102"/>
-			<spot x="494.63" y="434.61" z="616.01495" h="73" walker_id="A0F26C9FA738F2720E373A9BB1002B9FCED1B937"/>
-			<spot x="578.84" y="600.8" z="578.42395" h="62" walker_id="F22EBC721E86607054B0F26E6F2890028D6CCA9F"/>
+			<spot x="494.63" y="434.61" z="616.01495" h="73" route="IDDF3_Dragon_Start_Mobpath_N_Named_xx"/>
+			<spot x="578.84" y="600.8" z="578.42395" h="62" route="03_Mobpath_N_IDDF3_FeA_LizardFiD_46_2"/>
 		</spawn>
 		<!-- Bakarma Scaleguard -->
 		<spawn npc_id="213457">
@@ -449,11 +449,11 @@
 		</spawn>
 		<!-- Bakarma Scourge -->
 		<spawn npc_id="213419">
-			<spot x="159.51" y="592.2" z="500.13522" h="62" walker_id="C0B73B860D30FB8F68FF8FDFDD8A813422B1E718"/>
+			<spot x="159.51" y="592.2" z="500.13522" h="62" route="06_Mobpath_N_IDDF3_KeA_NagaKnD_46"/>
 		</spawn>
 		<!-- Bakarma Scourge -->
 		<spawn npc_id="213420">
-			<spot x="156.78" y="575.72" z="500.6911" h="102" walker_id="6C8F75E1A9DEEE2A541758C21A6AC4DF5BCC0B98"/>
+			<spot x="156.78" y="575.72" z="500.6911" h="102" route="06_Mobpath_N_IDDF3_KeA_NagaKnD_47"/>
 			<spot x="387.096" y="679.215" z="481.508" h="60"/>
 			<spot x="387.146" y="670.519" z="482.009" h="62"/>
 			<spot x="425.281" y="648.717" z="472.901" h="19"/>
@@ -514,7 +514,7 @@
 		</spawn>
 		<!-- Bakarma Shadowshot -->
 		<spawn npc_id="213403">
-			<spot x="558.7" y="667.71" z="533.787" h="60" walker_id="0613AED75AC65B36E1A2A7FB16DB13C226A3214E"/>
+			<spot x="558.7" y="667.71" z="533.787" h="60" route="04_Mobpath_N_IDDF3_FeA_NagaFiD_46_2"/>
 		</spawn>
 		<!-- Bakarma Soultwister -->
 		<spawn npc_id="213500">
@@ -525,13 +525,13 @@
 		</spawn>
 		<!-- Bakarma Supplicant -->
 		<spawn npc_id="213428">
-			<spot x="214.42" y="457.72" z="511.09708" h="63" walker_id="1FB9092EC795A40AC5FB9BDD1D24BEC13CF84D50"/>
-			<spot x="256.37" y="443.77" z="512.824" h="99" walker_id="D7793E6E62F908E16A5BB749161E2AFE74A683C0"/>
+			<spot x="214.42" y="457.72" z="511.09708" h="63" route="05_Mobpath_N_IDDF3_CeA_NagaChD_46_2"/>
+			<spot x="256.37" y="443.77" z="512.824" h="99" route="05_Mobpath_N_IDDF3_CeA_NagaChD_46"/>
 		</spawn>
 		<!-- Bakarma Supplicant -->
 		<spawn npc_id="213429">
-			<spot x="115.05" y="583.05" z="494.3049" h="103" walker_id="E5CC90DE261240C5513DA99E66D29D151D49A663"/>
-			<spot x="459.78" y="664.96" z="456.94104" h="63" walker_id="F273F5821B753E16544164C5411CE7E6FED51030"/>
+			<spot x="115.05" y="583.05" z="494.3049" h="103" route="06_Mobpath_N_IDDF3_CeA_NagaChD_47"/>
+			<spot x="459.78" y="664.96" z="456.94104" h="63" route="R01_Mobpath_R01_N_IDDF3_CeA_NagaChD_47"/>
 		</spawn>
 		<!-- Balaur Aether-consuming Stone -->
 		<spawn npc_id="700295">
@@ -562,8 +562,8 @@
 		<!-- Bloodlock's Minion -->
 		<spawn npc_id="213449">
 			<spot x="451.308" y="674.278" z="466.267" h="64"/>
-			<spot x="587.07" y="465.77" z="442.77118" h="58" walker_id="61733C3ADD5634DE139E572C8BBF474906BDCB7B"/>
-			<spot x="659.21" y="461.85" z="313.58002" h="4" walker_id="2AFF0647F4E0FE276DE404BC8E0C22DB6BA232FA"/>
+			<spot x="587.07" y="465.77" z="442.77118" h="58" route="R02_Mobpath_G_IDDF3_EeB_NagaEleD_48"/>
+			<spot x="659.21" y="461.85" z="313.58002" h="4" route="R02_Mobpath_G_IDDF3_EeA_NagaEleD_48"/>
 		</spawn>
 		<!-- Bloodlock's Minion -->
 		<spawn npc_id="213451">
@@ -589,7 +589,7 @@
 		</spawn>
 		<!-- Breeze Spirit -->
 		<spawn npc_id="213603">
-			<spot x="467.63" y="640.2" z="445.62357" h="9" walker_id="84E030F1314F1E83A3FD397080A539EFC6B9BF63"/>
+			<spot x="467.63" y="640.2" z="445.62357" h="9" route="R01_Mobpath_G_IDDF3_R01_ElementalFire2D_47_4"/>
 		</spawn>
 		<!-- Commander Nimbarka -->
 		<spawn npc_id="213779">
@@ -601,8 +601,8 @@
 		</spawn>
 		<!-- Dew Spirit -->
 		<spawn npc_id="213599">
-			<spot x="494.71" y="542.61" z="442.41483" h="56" walker_id="15F97CB66A73C9892C36D628FF8B97FA90D4E42B"/>
-			<spot x="467.63" y="640.2" z="445.62357" h="9" walker_id="84E030F1314F1E83A3FD397080A539EFC6B9BF63"/>
+			<spot x="494.71" y="542.61" z="442.41483" h="56" route="r01_mobpath_g_iddf3_r01_elementalwater2d_47"/>
+			<spot x="467.63" y="640.2" z="445.62357" h="9" route="R01_Mobpath_G_IDDF3_R01_ElementalFire2D_47_4"/>
 		</spawn>
 		<!-- Draupnir Cave Exit -->
 		<spawn npc_id="700371">
@@ -614,7 +614,7 @@
 		</spawn>
 		<!-- Fetid Earth Spirit -->
 		<spawn npc_id="213602">
-			<spot x="527.8" y="575.2" z="443.2979" h="35" walker_id="F5FA13EA54B638B16670E79501E4D44C34901A77"/>
+			<spot x="527.8" y="575.2" z="443.2979" h="35" route="r01_mobpath_g_iddf3_r01_elementalearth2d_47"/>
 		</spawn>
 		<!-- Greatscholar Jaadis -->
 		<spawn npc_id="213775">
@@ -622,21 +622,21 @@
 		</spawn>
 		<!-- Gust Spirit -->
 		<spawn npc_id="213604">
-			<spot x="441.65" y="574.93" z="444.25986" h="30" walker_id="7BBC0F8EFD9028654D2E054F17D7BA96566A8CC2"/>
+			<spot x="441.65" y="574.93" z="444.25986" h="30" route="R01_Mobpath_G_IDDF3_R01_Elementalair2D_47"/>
 		</spawn>
 		<!-- Huge Ice Monitor -->
 		<spawn npc_id="213558">
-			<spot x="601.14" y="709.17" z="546.3961" h="72" walker_id="25248EE611AB4D102F4F0B64050DEACCEC149767"/>
+			<spot x="601.14" y="709.17" z="546.3961" h="72" route="PIT_Mobpath_G_IDDF3_PIT_BigVaranusD_46_2"/>
 		</spawn>
 		<!-- Huge Ice Monitor -->
 		<spawn npc_id="213559">
-			<spot x="483.9" y="733.71" z="577.2957" h="71" walker_id="9ED336ED5EB48F2C770130A545569753BAB7DF90"/>
-			<spot x="520.57" y="718.8" z="565.6668" h="5" walker_id="66510CCC3419A39B81992EAAC2E05462ABE5730C"/>
-			<spot x="601.14" y="709.17" z="546.3961" h="72" walker_id="25248EE611AB4D102F4F0B64050DEACCEC149767"/>
+			<spot x="483.9" y="733.71" z="577.2957" h="71" route="PIT_Mobpath_N_IDDF3_PIT_BigVaranusD_46"/>
+			<spot x="520.57" y="718.8" z="565.6668" h="5" route="PIT_Mobpath_G_IDDF3_PIT_BigVaranusD_46"/>
+			<spot x="601.14" y="709.17" z="546.3961" h="72" route="PIT_Mobpath_G_IDDF3_PIT_BigVaranusD_46_2"/>
 		</spawn>
 		<!-- Ice Monitor -->
 		<spawn npc_id="213560">
-			<spot x="520.57" y="718.8" z="565.6668" h="5" walker_id="66510CCC3419A39B81992EAAC2E05462ABE5730C"/>
+			<spot x="520.57" y="718.8" z="565.6668" h="5" route="PIT_Mobpath_G_IDDF3_PIT_BigVaranusD_46"/>
 		</spawn>
 		<!-- Instructor Afrane -->
 		<spawn npc_id="213776">
@@ -652,8 +652,8 @@
 		</spawn>
 		<!-- Lichen Spirit -->
 		<spawn npc_id="213601">
-			<spot x="527.8" y="575.2" z="443.2979" h="35" walker_id="F5FA13EA54B638B16670E79501E4D44C34901A77"/>
-			<spot x="467.63" y="640.2" z="445.62357" h="9" walker_id="84E030F1314F1E83A3FD397080A539EFC6B9BF63"/>
+			<spot x="527.8" y="575.2" z="443.2979" h="35" route="r01_mobpath_g_iddf3_r01_elementalearth2d_47"/>
+			<spot x="467.63" y="640.2" z="445.62357" h="9" route="R01_Mobpath_G_IDDF3_R01_ElementalFire2D_47_4"/>
 		</spawn>
 		<!-- Man Locked in the Wall -->
 		<spawn npc_id="700350">
@@ -668,7 +668,7 @@
 		</spawn>
 		<!-- Murk Spirit -->
 		<spawn npc_id="213600">
-			<spot x="494.71" y="542.61" z="442.41483" h="56" walker_id="15F97CB66A73C9892C36D628FF8B97FA90D4E42B"/>
+			<spot x="494.71" y="542.61" z="442.41483" h="56" route="r01_mobpath_g_iddf3_r01_elementalwater2d_47"/>
 		</spawn>
 		<!-- Ripley -->
 		<spawn npc_id="204828">
@@ -676,7 +676,7 @@
 		</spawn>
 		<!-- Scorching Spirit -->
 		<spawn npc_id="213598">
-			<spot x="513.26" y="642.04" z="446.57294" h="96" walker_id="0EA02DC03672D560078999FBD72144543D979447"/>
+			<spot x="513.26" y="642.04" z="446.57294" h="96" route="R01_Mobpath_G_IDDF3_R01_ElementalFire2D_47_3"/>
 			<spot x="519.95" y="652.73" z="447.0955" h="88"/>
 		</spawn>
 		<!-- Shadowmaster Takrin -->
@@ -694,11 +694,11 @@
 			<spot x="230.413" y="519.653" z="507.485" h="77"/>
 			<spot x="233.668" y="537.824" z="508.948" h="54"/>
 			<spot x="241.368" y="524.258" z="505.634" h="66"/>
-			<spot x="243.94" y="513.77" z="502.81558" h="19" walker_id="FCB79D131B44C0FE6690571AF1D72902D6EEDC23"/>
+			<spot x="243.94" y="513.77" z="502.81558" h="19" route="05_Mobpath_N_IDDF3_05_AddDrakyD_46_Ae_3"/>
 			<spot x="246.928" y="536.707" z="507.48" h="30"/>
-			<spot x="249.89" y="529.23" z="505.52002" h="85" walker_id="208BEC4BEC3536940121AC14D72F556F3548930D" walker_index="1"/>
+			<spot x="249.89" y="529.23" z="505.52002" h="85" route="05_Mobpath_N_IDDF3_05_AddDrakyD_46_Ae_2" walker_index="1"/>
 			<spot x="254.289" y="454.802" z="509.336" h="68"/>
-			<spot x="256.68" y="538.4" z="506.50262" h="79" walker_id="BC421F33B7F06DD8DD28D691305AE76AEFDAB0E1" walker_index="2"/>
+			<spot x="256.68" y="538.4" z="506.50262" h="79" route="05_Mobpath_N_IDDF3_05_AddDrakyD_46_Ae" walker_index="2"/>
 			<spot x="259.61" y="549.094" z="510.746" h="56"/>
 			<spot x="263.716" y="506.029" z="503.588" h="83"/>
 			<spot x="263.813" y="444.181" z="514.149" h="110"/>
@@ -709,20 +709,20 @@
 		</spawn>
 		<!-- Trained Drakie -->
 		<spawn npc_id="213395">
-			<spot x="316.58" y="588.37" z="501.45804" h="95" walker_id="3A31682E343E29E1D24D0C9F2C8F475A83FADEE8"/>
-			<spot x="382.35" y="676.15" z="483.02045" h="58" walker_id="E8EDA4215975ADAA82CB96D16E41D3BF2D5D5F80"/>
+			<spot x="316.58" y="588.37" z="501.45804" h="95" route="R00_Mobpath_G_IDDF3_LizardBreederD_47_4"/>
+			<spot x="382.35" y="676.15" z="483.02045" h="58" route="R00_Mobpath_G_IDDF3_LizardBreederD_47"/>
 		</spawn>
 		<!-- Trained Monitor -->
 		<spawn npc_id="213396">
-			<spot x="369.43" y="463.66" z="508.86856" h="86" walker_id="B8EF516B695C83449676F9807429D2DC8AC566D6"/>
+			<spot x="369.43" y="463.66" z="508.86856" h="86" route="Hidden_Mobpath_G_IDDF3_LizardBreederD_46"/>
 		</spawn>
 		<!-- Trained Monitor -->
 		<spawn npc_id="213397">
 			<spot x="353.038" y="534.821" z="511.695" h="99"/>
 			<spot x="369.712" y="515.946" z="511.452" h="55"/>
 			<spot x="395.322" y="509.37" z="514.072" h="3"/>
-			<spot x="332.05" y="542.31" z="509.71417" h="110" walker_id="503D0D542E1640E0BE7265A3CB0232A1828646B1"/>
-			<spot x="333.46" y="422.29" z="515.45135" h="52" walker_id="70113D0D6D55B22177F886066BF30A5E9053C0C3"/>
+			<spot x="332.05" y="542.31" z="509.71417" h="110" route="R00_Mobpath_G_IDDF3_LizardBreederD_46_2"/>
+			<spot x="333.46" y="422.29" z="515.45135" h="52" route="Hidden_Mobpath_G_IDDF3_LizardBreederD_46_2"/>
 		</spawn>
 		<!-- Unstable Drakie -->
 		<spawn npc_id="213564">

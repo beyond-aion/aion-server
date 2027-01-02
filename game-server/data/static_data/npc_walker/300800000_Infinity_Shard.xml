@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc_walker xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="npc_walker.xsd">
+	<walker_map map_id="300800000">
+		<route id="hyperionGuards1">
+			<step x="112.005295" y="122.89348" z="123.30229"/>
+			<step x="120.69054" y="117.69966" z="120.88851"/>
+			<step x="127.775856" y="115.93505" z="118.96325"/>
+			<step x="138.12816" y="117.79073" z="115.8554"/>
+			<step x="148.10255" y="125.30908" z="113.09625"/>
+			<step x="142.75093" y="134.98883" z="112.17429"/>
+		</route>
+		<route id="hyperionGuards2">
+			<step x="148.12657" y="150.3456" z="123.72856"/>
+			<step x="141.82242" y="157.06139" z="121.89706"/>
+			<step x="132.16104" y="160.69653" z="119.277855"/>
+			<step x="119.529" y="160.87508" z="115.9193"/>
+			<step x="110.66494" y="150.99382" z="113.244194"/>
+			<step x="115.02836" y="139.34903" z="112.17429"/>
+		</route>
+		<route id="NPCPathVriRm_Path_01" loop="WALK_BACK">
+			<step x="135.99" y="158.15" z="120.5032"/>
+			<step x="129.14" y="158.77" z="118.3662"/>
+			<step x="122.28" y="157.44" z="116.3435"/>
+		</route>
+		<route id="NPCPathVriRm_Path_02" loop="WALK_BACK">
+			<step x="119.50" y="117.81" z="121.2817"/>
+			<step x="125.93" y="116.27" z="119.4263"/>
+			<step x="132.46" y="116.00" z="117.5828"/>
+		</route>
+	</walker_map>
+</npc_walker>

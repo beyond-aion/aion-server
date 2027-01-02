@@ -87,7 +87,7 @@
 		</spawn>
 		<!-- Arekedil -->
 		<spawn npc_id="203574" respawn_time="295">
-			<spot x="1607.85" y="1718.85" z="252.25937" h="110" walker_id="60B7368E56C95DACD6DEF3C301996697E18609E6"/>
+			<spot x="1607.85" y="1718.85" z="252.25937" h="110" route="DF1A_NpcPath_NPC_Arekedil"/>
 		</spawn>
 		<!-- Ash -->
 		<spawn npc_id="799920" respawn_time="295">
@@ -95,7 +95,7 @@
 		</spawn>
 		<!-- Atir -->
 		<spawn npc_id="203666" respawn_time="295">
-			<spot x="1754.54" y="2017.66" z="248.25" h="32" walker_id="8CF7D53160844BBFBA73610216E8B422D46BD870"/>
+			<spot x="1754.54" y="2017.66" z="248.25" h="32" route="DF1A_NPCPath_Atir"/>
 		</spawn>
 		<!-- Aurtri -->
 		<spawn npc_id="203654" respawn_time="295">
@@ -197,9 +197,9 @@
 		<spawn npc_id="210474" respawn_time="295">
 			<spot x="1636.73" y="1275.1" z="280.885" h="68"/>
 			<spot x="1733.6" y="1243.78" z="267.807" h="24"/>
-			<spot x="1772.45" y="1230.34" z="272.79373" h="39" walker_id="9C6028B6F657A7EC24E1913594146ADB78D03F7B"/>
+			<spot x="1772.45" y="1230.34" z="272.79373" h="39" route="DF1A_10A_Mobpath_LycanWarS_12"/>
 			<spot x="1773.72" y="1206.7" z="273.985" h="115"/>
-			<spot x="1776.42" y="1131.69" z="270.16998" h="47" walker_id="2FC343F2E8C163AB3E7CE59B1F1BB8EF50094D52" walker_index="1"/>
+			<spot x="1776.42" y="1131.69" z="270.16998" h="47" route="DF1A_10A_Mobpath_LycanWarS_12_2" walker_index="1"/>
 		</spawn>
 		<!-- Black Claw Patrol -->
 		<spawn npc_id="210473" respawn_time="295">
@@ -209,8 +209,8 @@
 		</spawn>
 		<!-- Black Claw Searcher -->
 		<spawn npc_id="214032" respawn_time="295">
-			<spot x="1404.93" y="213.68" z="302.232" h="7" walker_id="83F97774C505DB6491456E39D898E145E28868A9"/>
-			<spot x="1482.84" y="309.85" z="289.86578" h="47" walker_id="48F2D101FD3983A3301AEB7F19D162EE268693A3"/>
+			<spot x="1404.93" y="213.68" z="302.232" h="7" route="DF1A_9C2_Mobpath_LycanSeeS_16_2"/>
+			<spot x="1482.84" y="309.85" z="289.86578" h="47" route="DF1A_9C2_Mobpath_LycanSeeS_16"/>
 			<spot x="1508.84" y="308.825" z="286.947" h="118"/>
 			<spot x="1659.43" y="183.397" z="295.735" h="44"/>
 		</spawn>
@@ -224,7 +224,7 @@
 			<spot x="1403.14" y="170.353" z="309.345" h="48"/>
 			<spot x="1421.1" y="130.416" z="308.863" h="12"/>
 			<spot x="1428.97" y="179.305" z="308.16" h="98"/>
-			<spot x="1440.16" y="120.35" z="311.3075" h="3" walker_id="8A89DC6DD4149413D6DFB59719F972246AE8849E"/>
+			<spot x="1440.16" y="120.35" z="311.3075" h="3" route="DF1A_9C2_Mobpath_LycanWarS_16"/>
 			<spot x="1443.7" y="141.364" z="313.111" h="68"/>
 			<spot x="1463.54" y="257.411" z="293.691" h="94"/>
 			<spot x="1493.2" y="193.995" z="293.2" h="62"/>
@@ -232,7 +232,7 @@
 		<!-- Black Claw Sharpeye -->
 		<spawn npc_id="210455" respawn_time="295">
 			<spot x="1543.7" y="145.024" z="288.686" h="49"/>
-			<spot x="1554.94" y="320.93" z="279.70752" h="12" walker_id="0ED3C641FEB36863C45C95BF048F94AE2ADB4F7D"/>
+			<spot x="1554.94" y="320.93" z="279.70752" h="12" route="DF1A_9C2_Mobpath_LycanWarS_15"/>
 			<spot x="1596.49" y="139.391" z="291.258" h="18"/>
 			<spot x="1611.29" y="177.207" z="286.34" h="27"/>
 		</spawn>
@@ -250,15 +250,15 @@
 		</spawn>
 		<!-- Black Claw Warrior -->
 		<spawn npc_id="214039" respawn_time="295">
-			<spot x="1340.68" y="318.03" z="305.70938" h="16" walker_id="CBC1CBFE3AE1159A49BF1C043C7E8845D150FB8F"/>
+			<spot x="1340.68" y="318.03" z="305.70938" h="16" route="DF1A_9C2_Mobpath_N_LycanFighterS_16_4"/>
 			<spot x="1410.87" y="139.721" z="309.855" h="16"/>
 			<spot x="1411.9" y="224.684" z="299.954" h="9"/>
 			<spot x="1467.5" y="203.587" z="293.406" h="82"/>
 			<spot x="1510.08" y="180.282" z="294.433" h="109"/>
 			<spot x="1531.37" y="233.24" z="285.578" h="84"/>
 			<spot x="1537" y="150.343" z="288.354" h="16"/>
-			<spot x="1562.62" y="205.28" z="284.41626" h="102" walker_id="E068DFE64BDE74D0AB843563F5FB7AE2CD539958"/>
-			<spot x="1601.19" y="144.09" z="290.0631" h="79" walker_id="344D6D1FA3BBF3C2F25BCAEA9383B8E7EF850F70"/>
+			<spot x="1562.62" y="205.28" z="284.41626" h="102" route="DF1A_9C2_Mobpath_N_LycanFighterS_16_6"/>
+			<spot x="1601.19" y="144.09" z="290.0631" h="79" route="DF1A_9C2_Mobpath_N_LycanFighterS_16"/>
 			<spot x="1630.85" y="209.337" z="289.742" h="61"/>
 			<spot x="1636.83" y="156.052" z="292.67" h="50"/>
 		</spawn>
@@ -424,7 +424,7 @@
 			<spot x="2322.7" y="2239.61" z="277.658" h="86"/>
 			<spot x="2410.43" y="2151.63" z="267.97" h="48"/>
 			<spot x="2411.27" y="2155.71" z="267.932" h="22"/>
-			<spot x="2411.57" y="2323.91" z="249.75" h="97" walker_id="2843931F3B629FD6EA634B6E8EBD771208B70E7E"/>
+			<spot x="2411.57" y="2323.91" z="249.75" h="97" route="DF1A_12_Mobpath_LycanWarS_18_8"/>
 			<spot x="2428.93" y="2099.24" z="277.761" h="68"/>
 			<spot x="2444.68" y="2281.33" z="248.375" h="10"/>
 			<spot x="2454" y="2109.94" z="277.629" h="76"/>
@@ -437,7 +437,7 @@
 		<spawn npc_id="210534" respawn_time="300">
 			<spot x="2348.9" y="2113.95" z="277.7" h="6"/>
 			<spot x="2359.77" y="2158.58" z="274.705" h="42"/>
-			<spot x="2418.48" y="2519.51" z="258.34814" h="46" walker_id="0ACC82C75DC5BD36B4DE64AB7D9DC1ABC3FC7F13"/>
+			<spot x="2418.48" y="2519.51" z="258.34814" h="46" route="DF1A_12_Mobpath_P_LycanWarS_19_4"/>
 			<spot x="2422.19" y="2370.22" z="250.40437" h="61"/>
 			<spot x="2441.47" y="2331.81" z="250.092" h="105"/>
 			<spot x="2461.69" y="2509.44" z="250.125" h="40"/>
@@ -456,18 +456,18 @@
 			<spot x="2070.56" y="2481.29" z="322.16" h="80"/>
 			<spot x="2083.81" y="2528.47" z="339.966" h="52"/>
 			<spot x="2085.76" y="2367.18" z="329.86" h="97"/>
-			<spot x="2136.52" y="2395.28" z="339.9525" h="90" walker_id="1A6DD2E2BA8B55A5F306CD20445FAA02FFCEA68C"/>
+			<spot x="2136.52" y="2395.28" z="339.9525" h="90" route="DF1A_10C_Mobpath_P_LycanWarS_18"/>
 			<spot x="2156.59" y="2424.54" z="338.098" h="33"/>
-			<spot x="2162.54" y="2474.95" z="335.3075" h="41" walker_id="10BA293C9CAE6B1592DB7A6412183DE1FBEA7102"/>
+			<spot x="2162.54" y="2474.95" z="335.3075" h="41" route="DF1A_10C_Mopath_LycanWarS_18_13"/>
 			<spot x="2237.55" y="2402.6" z="301.988" h="119"/>
 			<spot x="2239.28" y="2438.18" z="314.773" h="22"/>
 		</spawn>
 		<!-- Brutal Black Claw Breeder -->
 		<spawn npc_id="210542" respawn_time="300">
-			<spot x="2061.22" y="2476.95" z="321.875" h="34" walker_id="5ED3ED5BBBDCA3FFA7C87EDD6C5C048D8CA6B610"/>
-			<spot x="2151.59" y="2447.27" z="323.55124" h="67" walker_id="EB60B7AEC06B7261B5A695C7946EB93831A85B64"/>
+			<spot x="2061.22" y="2476.95" z="321.875" h="34" route="DF1A_10C_Mobpath_LycanHunS_18_4"/>
+			<spot x="2151.59" y="2447.27" z="323.55124" h="67" route="DF1A_10C_Mobpath_LycanHunS_18_2"/>
 			<spot x="2219.4" y="2486.34" z="336.425" h="116"/>
-			<spot x="2231.93" y="2347.97" z="297.89252" h="116" walker_id="1DDA1BA3341B3326809862154436F6F8A56DDB19"/>
+			<spot x="2231.93" y="2347.97" z="297.89252" h="116" route="DF1A_10C_Mobpath_LycanHunS_18"/>
 		</spawn>
 		<!-- Brutal Black Claw Captain -->
 		<spawn npc_id="210537" respawn_time="300">
@@ -482,17 +482,17 @@
 			<spot x="2250.21" y="2204.19" z="281.434" h="39"/>
 			<spot x="2296.4" y="2135.37" z="278" h="27"/>
 			<spot x="2322.11" y="2311.59" z="281.75" h="18"/>
-			<spot x="2333.19" y="2110.7" z="278.125" h="94" walker_id="E7D81E5929A2CB7BB11045778229D22BDB0B49BF"/>
-			<spot x="2450.72" y="2228.5" z="265.08002" h="60" walker_id="244A30E1992E47CAC16EC1ECD79DF3EFA97E20CA"/>
+			<spot x="2333.19" y="2110.7" z="278.125" h="94" route="DF1A_12_Mobpath_P_LycanShaS_18_2"/>
+			<spot x="2450.72" y="2228.5" z="265.08002" h="60" route="DF1A_12_Mobpath_LycanShaS_18"/>
 		</spawn>
 		<!-- Brutal Black Claw Hunter -->
 		<spawn npc_id="210552" respawn_time="295">
-			<spot x="1933.38" y="2554.77" z="323.21188" h="59" walker_id="EB5D2FBE0FE407948C5ED78D9F4344FF0272D4E5"/>
-			<spot x="1941.87" y="2417.13" z="303.08685" h="1" walker_id="A61999CF81289D0E46D7055B5795660684E8FE47"/>
+			<spot x="1933.38" y="2554.77" z="323.21188" h="59" route="DF1A_10C_Mobpath_LycanHunS_17_2"/>
+			<spot x="1941.87" y="2417.13" z="303.08685" h="1" route="DF1A_10C_Mobpath_LycanHunS_16_4"/>
 		</spawn>
 		<!-- Brutal Black Claw Hunter -->
 		<spawn npc_id="210551" respawn_time="300">
-			<spot x="1934.74" y="2332.28" z="307.37125" h="91" walker_id="2A3CE7B62A0AD94371E522BA3BA23084CF8C7F84"/>
+			<spot x="1934.74" y="2332.28" z="307.37125" h="91" route="DF1A_10C_Mobpath_LycanHunS_16_2"/>
 		</spawn>
 		<!-- Brutal Black Claw Priest -->
 		<spawn npc_id="210540" respawn_time="300">
@@ -502,11 +502,11 @@
 			<spot x="2352.26" y="2205.08" z="273.873" h="29"/>
 			<spot x="2395.83" y="2522.49" z="260.25" h="104"/>
 			<spot x="2441.19" y="2589.9" z="257.22" h="64"/>
-			<spot x="2442.03" y="2589.14" z="257.0675" h="64" walker_id="19C93BFF8174070C49E028B2C8FBE60E6194A9D2"/>
+			<spot x="2442.03" y="2589.14" z="257.0675" h="64" route="DF1A_12_Mobpath_GFP_LycanFigS_19"/>
 			<spot x="2445.94" y="2280.1" z="248.375" h="99"/>
 			<spot x="2477.48" y="2590.29" z="252.866" h="102"/>
 			<spot x="2506.49" y="2546.35" z="312.572" h="24"/>
-			<spot x="2559.73" y="2607.51" z="250.68562" h="81" walker_id="90F4C6C67AACF10B7C11648F43B6C402E49D5F5E"/>
+			<spot x="2559.73" y="2607.51" z="250.68562" h="81" route="DF1A_12_Mobpath_LycanPriS_19_2"/>
 		</spawn>
 		<!-- Brutal Black Claw Priest -->
 		<spawn npc_id="210541" respawn_time="300">
@@ -539,18 +539,18 @@
 			<spot x="2322.62" y="2148.52" z="276.875" h="36"/>
 			<spot x="2323.35" y="2159.55" z="277.153" h="16"/>
 			<spot x="2336.98" y="2202.33" z="276.688" h="4"/>
-			<spot x="2339.16" y="2204.92" z="276.005" h="88" walker_id="D32F6829D058D440C03FFA83874B6382C68DD48D"/>
+			<spot x="2339.16" y="2204.92" z="276.005" h="88" route="DF1A_12_Mobpath_FP_LycanFighterS_19"/>
 			<spot x="2357.89" y="2219.81" z="272.582" h="48"/>
 			<spot x="2374.17" y="2190.28" z="271.905" h="6"/>
 			<spot x="2415.01" y="2533.21" z="259.951" h="9"/>
 			<spot x="2416.2" y="2371.63" z="250.229" h="8"/>
 			<spot x="2423.49" y="2499.23" z="254.955" h="28"/>
-			<spot x="2429.15" y="2562.85" z="258.7844" h="86" walker_id="53614ED42A714C0E320055081E18E0232262A13F"/>
+			<spot x="2429.15" y="2562.85" z="258.7844" h="86" route="DF1A_12_Mobpath_LycanFigS_19"/>
 			<spot x="2438.41" y="2589.61" z="257.45" h="11"/>
-			<spot x="2445.34" y="2564.16" z="316.31287" h="117" walker_id="79ED917A25FFF436D66D37FDC7F6D66DBDB04C54"/>
-			<spot x="2469.91" y="2504.97" z="249.75938" h="30" walker_id="1B66BE2ADDFE07D4FEBDCC277164E5C2E583444B"/>
-			<spot x="2484.46" y="2457.69" z="250.42377" h="35" walker_id="1555BF3C1BDACE28C1BBC758898C173D8BD16ECB"/>
-			<spot x="2485.63" y="2632.03" z="318.572" h="48" walker_id="23C875D7D7813AAC3D22CB8A95EA6DB493F1BC46"/>
+			<spot x="2445.34" y="2564.16" z="316.31287" h="117" route="NPCPathDF1A_12_Mob2"/>
+			<spot x="2469.91" y="2504.97" z="249.75938" h="30" route="DF1A_12_Mobpath_LycanShaS_19_3"/>
+			<spot x="2484.46" y="2457.69" z="250.42377" h="35" route="DF1A_12_Mobpath_P_LycanFighterS_19"/>
+			<spot x="2485.63" y="2632.03" z="318.572" h="48" route="DF1A_12_Mobpath_LycanFigS_19_2"/>
 		</spawn>
 		<!-- Brutal Black Claw Scratcher -->
 		<spawn npc_id="210535" respawn_time="300">
@@ -577,7 +577,7 @@
 			<spot x="2188.28" y="2476.23" z="333.785" h="18"/>
 			<spot x="2189.67" y="2386.83" z="313.77" h="45"/>
 			<spot x="2196.54" y="2438.11" z="318.024" h="20"/>
-			<spot x="2196.78" y="2502.11" z="331.4237" h="13" walker_id="407D70E4AAE46CEFFD6C176671B8C4B5974F1152"/>
+			<spot x="2196.78" y="2502.11" z="331.4237" h="13" route="DF1A_10C_Mobpath_P_LycanFigS_18_2"/>
 			<spot x="2204.21" y="2442.04" z="316.601" h="94"/>
 			<spot x="2210.85" y="2361.99" z="303.735" h="40"/>
 			<spot x="2211.18" y="2475.03" z="334.203" h="104"/>
@@ -588,12 +588,12 @@
 		<!-- Brutal Black Claw Searcher -->
 		<spawn npc_id="210559" respawn_time="300">
 			<spot x="1968.68" y="2484.36" z="321.875" h="97"/>
-			<spot x="1982.03" y="2654.97" z="347.74625" h="59" walker_id="9B94FAA5181AA94550439B49C1D11E4D1F6278A6"/>
+			<spot x="1982.03" y="2654.97" z="347.74625" h="59" route="DF1A_10C_Mobpath_LycanWarS_17_2"/>
 			<spot x="1985.3" y="2604.49" z="338.148" h="88"/>
 			<spot x="1989.29" y="2578.7" z="334.955" h="3"/>
 			<spot x="1992.61" y="2658.8" z="348.539" h="120"/>
 			<spot x="2005.65" y="2629.73" z="349.367" h="83"/>
-			<spot x="2012.8" y="2411.05" z="308.5594" h="98" walker_id="90ADE735AB1EDDA8B05180BA482803FFD276D226"/>
+			<spot x="2012.8" y="2411.05" z="308.5594" h="98" route="DF1A_10C_Mobpath_LycanSeeS_17_6"/>
 			<spot x="2105.14" y="2425.23" z="337.965" h="21"/>
 		</spawn>
 		<!-- Brutal Black Claw Searcher -->
@@ -616,10 +616,10 @@
 			<spot x="2403.17" y="2522.47" z="260.081" h="102"/>
 			<spot x="2442.2" y="2592.84" z="257.454" h="112"/>
 			<spot x="2444.86" y="2534.4" z="255.588" h="56"/>
-			<spot x="2445.34" y="2564.16" z="316.31287" h="117" walker_id="79ED917A25FFF436D66D37FDC7F6D66DBDB04C54"/>
-			<spot x="2469.91" y="2504.97" z="249.75938" h="30" walker_id="1B66BE2ADDFE07D4FEBDCC277164E5C2E583444B"/>
+			<spot x="2445.34" y="2564.16" z="316.31287" h="117" route="NPCPathDF1A_12_Mob2"/>
+			<spot x="2469.91" y="2504.97" z="249.75938" h="30" route="DF1A_12_Mobpath_LycanShaS_19_3"/>
 			<spot x="2481.03" y="2589.54" z="252.092" h="105"/>
-			<spot x="2485.63" y="2632.03" z="318.572" h="48" walker_id="23C875D7D7813AAC3D22CB8A95EA6DB493F1BC46"/>
+			<spot x="2485.63" y="2632.03" z="318.572" h="48" route="DF1A_12_Mobpath_LycanFigS_19_2"/>
 			<spot x="2501.63" y="2590.42" z="250.955" h="37"/>
 			<spot x="2508.95" y="2546.75" z="312.847" h="101"/>
 			<spot x="2537.6" y="2525.91" z="268.473" h="103"/>
@@ -648,7 +648,7 @@
 		</spawn>
 		<!-- Brutal Black Claw Spellshifter -->
 		<spawn npc_id="210509" respawn_time="300">
-			<spot x="2058.0" y="2442.71" z="335.54437" h="75" walker_id="17F3396883487E60741F66213D5F0EC91945A4DC"/>
+			<spot x="2058.0" y="2442.71" z="335.54437" h="75" route="DF1A_10C_Mobpath_LycanShaS_17_2"/>
 			<spot x="2099.4" y="2563.26" z="341.375" h="8"/>
 			<spot x="2106.57" y="2501.81" z="342.035" h="46"/>
 			<spot x="2138.72" y="2381.25" z="341.297" h="25"/>
@@ -664,7 +664,7 @@
 		<!-- Brutal Black Claw Stalker -->
 		<spawn npc_id="210563" respawn_time="300">
 			<spot x="1921.07" y="2471.76" z="317.14" h="70"/>
-			<spot x="1929.99" y="2456.27" z="316.75125" h="70" walker_id="7B6FD1449DE1BE036CE312F882F0FA250A6F06F0"/>
+			<spot x="1929.99" y="2456.27" z="316.75125" h="70" route="DF1A_10C_Mobpath_LycanWarS_17_6"/>
 			<spot x="1935.63" y="2490.67" z="316.106" h="19"/>
 			<spot x="1980.85" y="2625.85" z="343.982" h="64"/>
 			<spot x="1986.73" y="2625.24" z="343.949" h="48"/>
@@ -674,11 +674,11 @@
 			<spot x="2017.48" y="2359.80" z="317.263" h="79"/>
 			<spot x="2020.87" y="2445.37" z="307.766" h="63"/>
 			<spot x="2023.74" y="2417.74" z="308.967" h="79"/>
-			<spot x="2049.61" y="2365.36" z="323.50406" h="105" walker_id="832FC3031A4E0ABCD8E438D04A1251F79F189D9B"/>
+			<spot x="2049.61" y="2365.36" z="323.50406" h="105" route="DF1A_10C_Mobpath_LycanWarriorS_17"/>
 			<spot x="2056.35" y="2351.06" z="325.603" h="92"/>
 			<spot x="2064.27" y="2359.31" z="325.537" h="25"/>
 			<spot x="2116.99" y="2411.96" z="339.876" h="83"/>
-			<spot x="2129.32" y="2535.65" z="340.45624" h="12" walker_id="3EAC976F03EB09CFD21CE63369A26E6BF35C1777"/>
+			<spot x="2129.32" y="2535.65" z="340.45624" h="12" route="DF1A_10C_Mobpath_LycanWarriorS_17_5"/>
 			<spot x="2147.26" y="2525.95" z="337.016" h="45"/>
 		</spawn>
 		<!-- Brutal Black Claw Stalker -->
@@ -686,8 +686,8 @@
 			<spot x="1810.29" y="2256.68" z="279.603" h="81"/>
 			<spot x="1846.85" y="2298.28" z="288.391" h="102"/>
 			<spot x="1877.41" y="2397.84" z="305.057" h="102"/>
-			<spot x="1878.96" y="2270.52" z="295.91998" h="62" walker_id="1741D45A383D38D4399521A408D3737B7945C498"/>
-			<spot x="1888.83" y="2363.0" z="302.64624" h="56" walker_id="FFA114FA06332D3EA87E241D1CDC3E4FD5F564FB"/>
+			<spot x="1878.96" y="2270.52" z="295.91998" h="62" route="DF1A_10C_Mobpath_LycanWarS_16_5"/>
+			<spot x="1888.83" y="2363.0" z="302.64624" h="56" route="DF1A_10C_Mobpath_LycanWarS_16_3"/>
 			<spot x="1893.6" y="2332.13" z="295.516" h="78"/>
 			<spot x="1899.17" y="2384.19" z="307.896" h="64"/>
 			<spot x="1903.31" y="2289.64" z="292.27" h="27"/>
@@ -697,17 +697,17 @@
 		</spawn>
 		<!-- Brutal Black Claw Tamer -->
 		<spawn npc_id="210544" respawn_time="300">
-			<spot x="2524.95" y="2636.01" z="317.92166" h="84" walker_id="FB3CACEBA3D04E5EC7F02A385046E634EE86BDB5"/>
-			<spot x="2582.04" y="2556.07" z="256.97937" h="103" walker_id="782AB70CB4FDA7B8D794BD52F33C3671D95C11C0"/>
+			<spot x="2524.95" y="2636.01" z="317.92166" h="84" route="DF1A_12_Mobpath_LycanHunS_19_6"/>
+			<spot x="2582.04" y="2556.07" z="256.97937" h="103" route="DF1A_12_Mobpath_FP_LycanHunterS_20"/>
 		</spawn>
 		<!-- Brutal Black Claw Tamer -->
 		<spawn npc_id="210543" respawn_time="300">
 			<spot x="2330.87" y="2137.07" z="275.821" h="80"/>
-			<spot x="2349.31" y="2139.68" z="274.94122" h="109" walker_id="970BF86881365639585C3F237724F42BF9A40615"/>
-			<spot x="2388.56" y="2161.47" z="270.0019" h="119" walker_id="B3A977A856240381DAA661F020E9E32D26FAD3A9"/>
+			<spot x="2349.31" y="2139.68" z="274.94122" h="109" route="DF1A_12_MobPathLycanHunS_19"/>
+			<spot x="2388.56" y="2161.47" z="270.0019" h="119" route="DF1A_12_Mobpath_LycanHun_19_3"/>
 			<spot x="2404.98" y="2189.42" z="269.728" h="34"/>
-			<spot x="2419.27" y="2389.33" z="250.93529" h="68" walker_id="DCC6C0A7D4BCEFBAD12D9465C3C7B54103596487"/>
-			<spot x="2507.6" y="2501.72" z="249.31749" h="28" walker_id="2918F02113C9DE934B77F9C56B41AFF132C6D280"/>
+			<spot x="2419.27" y="2389.33" z="250.93529" h="68" route="DF1A_12_Mobpath_GP_LycanHunS_19_4"/>
+			<spot x="2507.6" y="2501.72" z="249.31749" h="28" route="DF1A_12_Mobpath_PG_LycanHunterS_19"/>
 		</spawn>
 		<!-- Brutal Black Claw Tower Guard -->
 		<spawn npc_id="210613" respawn_time="295">
@@ -724,14 +724,14 @@
 		</spawn>
 		<!-- Brutal Black Claw Tracer -->
 		<spawn npc_id="211281" respawn_time="300">
-			<spot x="2276.38" y="2195.91" z="275.34564" h="22" walker_id="AF49439466FF18ADEBA5525C2F29D164A4357A58"/>
-			<spot x="2380.46" y="2303.94" z="255.2875" h="22" walker_id="9C8A4F018FCE0899511DBD99C3C95B1AE7835B7C"/>
+			<spot x="2276.38" y="2195.91" z="275.34564" h="22" route="DF1A_12_Mobpath_LycanHunS_19_2"/>
+			<spot x="2380.46" y="2303.94" z="255.2875" h="22" route="DF1A_12_Mobpath_LycanHun_18_8"/>
 			<spot x="2481.25" y="2141.75" z="277.75" h="62"/>
-			<spot x="2504.34" y="2335.55" z="248.375" h="22" walker_id="B431C0DA0C5816FF4F96FA8DF52AF55E879F56A7"/>
-			<spot x="2524.89" y="2152.88" z="279.3194" h="34" walker_id="ED4D27813DEDA669E4CDF70715DF811D10A20C02"/>
+			<spot x="2504.34" y="2335.55" z="248.375" h="22" route="DF1A_12_Mobpath_LycanHun_18_6"/>
+			<spot x="2524.89" y="2152.88" z="279.3194" h="34" route="DF1A_12_MobPath_LycanHun_18"/>
 			<spot x="2536.75" y="2159.75" z="279.75" h="5"/>
 			<spot x="2551.75" y="2183.75" z="281.078" h="72"/>
-			<spot x="2554.24" y="2163.69" z="280.54938" h="22" walker_id="4D4C1E66F656FAD3E0AF69ED9AD3D9789FBA52EF" walker_index="1"/>
+			<spot x="2554.24" y="2163.69" z="280.54938" h="22" route="DF1A_12_MobPath_LycanHun_18_2" walker_index="1"/>
 			<spot x="2558.25" y="2155.75" z="281.547" h="49"/>
 			<spot x="2588.83" y="2178.56" z="284.826" h="7"/>
 		</spawn>
@@ -749,7 +749,7 @@
 		</spawn>
 		<!-- Brutal Black Claw Warlock -->
 		<spawn npc_id="210539" respawn_time="300">
-			<spot x="2522.12" y="2605.16" z="315.68146" h="18" walker_id="EAC5F1BD3B3C4EA47C1FD2D89F7E1553D7C1F89A"/>
+			<spot x="2522.12" y="2605.16" z="315.68146" h="18" route="DF1A_12_Mobpath_P_LycanShaS_19"/>
 			<spot x="2529.32" y="2612.25" z="250.199" h="118"/>
 		</spawn>
 		<!-- Brutal Black Claw Warrior -->
@@ -778,7 +778,7 @@
 			<spot x="2021.17" y="2443.27" z="307.677" h="36"/>
 			<spot x="2038.08" y="2376.17" z="325.386" h="5"/>
 			<spot x="2046" y="2341.2" z="324.55" h="61"/>
-			<spot x="2059.58" y="2322.3" z="325.98126" h="5" walker_id="4C831D1009EB4DB3ABB80E2D9F9ED5609DBB6B56"/>
+			<spot x="2059.58" y="2322.3" z="325.98126" h="5" route="DF1A_10C_Mobpath_P_LycanFigS_17"/>
 			<spot x="2063.05" y="2316.27" z="326.500" h="30"/>
 		</spawn>
 		<!-- Brutal Black Claw Warrior -->
@@ -898,7 +898,7 @@
 		</spawn>
 		<!-- Commander Gattban -->
 		<spawn npc_id="210532" respawn_time="295">
-			<spot x="1721.12" y="2636.07" z="291.18" h="24" walker_id="AC3100CD991837B044BEC3BA3F805A33047F1317"/>
+			<spot x="1721.12" y="2636.07" z="291.18" h="24" route="DF1A_11BS_Mobpath_LehparWaChD_18"/>
 		</spawn>
 		<!-- Commander Mohen -->
 		<spawn npc_id="210431" respawn_time="1200">
@@ -1063,29 +1063,29 @@
 		</spawn>
 		<!-- Dungeon Guard -->
 		<spawn npc_id="203593" respawn_time="295">
-			<spot x="1678.74" y="1823.15" z="202.54794" h="48" walker_id="CF8FDEADA054351B969B4823F72A770E7850E916"/>
+			<spot x="1678.74" y="1823.15" z="202.54794" h="48" route="DF1A_NPCPath_NPC_Jailer 1"/>
 		</spawn>
 		<!-- Dungeon Guard -->
 		<spawn npc_id="203594" respawn_time="295">
-			<spot x="1678.74" y="1823.15" z="202.54794" h="48" walker_id="CF8FDEADA054351B969B4823F72A770E7850E916"/>
+			<spot x="1678.74" y="1823.15" z="202.54794" h="48" route="DF1A_NPCPath_NPC_Jailer 1"/>
 		</spawn>
 		<!-- Dungeon Guard -->
 		<spawn npc_id="203595" respawn_time="295">
-			<spot x="1717.05" y="1804.06" z="201.6486" h="48" walker_id="D4F76EE36A59C10F3E721B64B71714D28677DF03"/>
+			<spot x="1717.05" y="1804.06" z="201.6486" h="48" route="DF1A_NPCPath_NPC_Jailer 3"/>
 		</spawn>
 		<!-- Dungeon Guard -->
 		<spawn npc_id="203596" respawn_time="295">
-			<spot x="1717.05" y="1804.06" z="201.6486" h="48" walker_id="D4F76EE36A59C10F3E721B64B71714D28677DF03"/>
+			<spot x="1717.05" y="1804.06" z="201.6486" h="48" route="DF1A_NPCPath_NPC_Jailer 3"/>
 		</spawn>
 		<!-- Dungeon Guard -->
 		<spawn npc_id="203597" respawn_time="295">
-			<spot x="1709.91" y="1788.42" z="204.26881" h="53" walker_id="174F98F897CF49ADD54C5A555EC66426BB6B4E6B"/>
+			<spot x="1709.91" y="1788.42" z="204.26881" h="53" route="DF1A_NPCPath_Jailer_5"/>
 			<spot x="1719.84" y="1768.06" z="203.96" h="53"/>
 		</spawn>
 		<!-- Dungeon Guard -->
 		<spawn npc_id="203598" respawn_time="295">
-			<spot x="1707.38" y="1788.67" z="204.50829" h="48" walker_id="2400CA0862A83165F12AC3726DDD607011192847"/>
-			<spot x="1709.91" y="1788.42" z="204.26881" h="53" walker_id="174F98F897CF49ADD54C5A555EC66426BB6B4E6B"/>
+			<spot x="1707.38" y="1788.67" z="204.50829" h="48" route="DF1A_NPCPath_Jailer_6"/>
+			<spot x="1709.91" y="1788.42" z="204.26881" h="53" route="DF1A_NPCPath_Jailer_5"/>
 		</spawn>
 		<!-- Eggther -->
 		<spawn npc_id="203664" respawn_time="295">
@@ -1093,7 +1093,7 @@
 		</spawn>
 		<!-- Eida -->
 		<spawn npc_id="203583" respawn_time="295">
-			<spot x="1559.8" y="1861.69" z="272.6028" h="22" walker_id="157FFD4883AD6D668223E3A8FD6526DC9E7AE1D6"/>
+			<spot x="1559.8" y="1861.69" z="272.6028" h="22" route="DF1A_Npcpath_Eida"/>
 		</spawn>
 		<!-- Elk -->
 		<spawn npc_id="203623" respawn_time="295">
@@ -1135,14 +1135,14 @@
 		</spawn>
 		<!-- Fener -->
 		<spawn npc_id="203636" respawn_time="295">
-			<spot x="1953.98" y="729.91" z="265.2531" h="15" walker_id="261F100C0A3AEA6FC8218A7C6316AFDFCFEEE1FF"/>
+			<spot x="1953.98" y="729.91" z="265.2531" h="15" route="DF1A_NPCPath_Sramia"/>
 		</spawn>
 		<!-- Feral Black Claw Hunter -->
 		<spawn npc_id="210463" respawn_time="295">
 			<spot x="1660.70" y="2263.28" z="249.636" h="83"/>
 			<spot x="1667.90" y="2258.26" z="249.971" h="86"/>
 			<spot x="1690.14" y="2214.79" z="249.631" h="59"/>
-			<spot x="1766.44" y="2194.35" z="267.35437" h="39" walker_id="204851CF240468D1A30FAB50FEF38C44D978BFC9"/>
+			<spot x="1766.44" y="2194.35" z="267.35437" h="39" route="DF1A_9CS_Mobpath_LycanHunS_17"/>
 		</spawn>
 		<!-- Feral Black Claw Patrol -->
 		<spawn npc_id="210475" respawn_time="295">
@@ -1192,7 +1192,7 @@
 			<spot x="1703.96" y="2032.24" z="249.975" h="25"/>
 			<spot x="1704.02" y="2034.44" z="249.484" h="36"/>
 			<spot x="1710.51" y="2201.15" z="251.742" h="13"/>
-			<spot x="1729.78" y="2211.2" z="253.3975" h="99" walker_id="31D689BBAEBE4C9315D61139E3133C93A2E94B45"/>
+			<spot x="1729.78" y="2211.2" z="253.3975" h="99" route="DF1A_9CS_Mobpath_LycanFigS_16_2"/>
 			<spot x="1747.76" y="2099.09" z="254.399" h="68"/>
 		</spawn>
 		<!-- Fertilizer Sack -->
@@ -1245,14 +1245,14 @@
 		<!-- Fierce Tayga -->
 		<spawn npc_id="210545" respawn_time="295">
 			<spot x="2330.45" y="2139.03" z="275.847" h="61"/>
-			<spot x="2349.31" y="2139.68" z="274.94122" h="48" walker_id="970BF86881365639585C3F237724F42BF9A40615"/>
-			<spot x="2388.56" y="2161.47" z="270.0019" h="9" walker_id="B3A977A856240381DAA661F020E9E32D26FAD3A9"/>
+			<spot x="2349.31" y="2139.68" z="274.94122" h="48" route="DF1A_12_MobPathLycanHunS_19"/>
+			<spot x="2388.56" y="2161.47" z="270.0019" h="9" route="DF1A_12_Mobpath_LycanHun_19_3"/>
 			<spot x="2406.71" y="2190.32" z="269.436" h="11"/>
-			<spot x="2419.27" y="2389.33" z="250.93529" h="59" walker_id="DCC6C0A7D4BCEFBAD12D9465C3C7B54103596487"/>
-			<spot x="2507.6" y="2501.72" z="249.31749" h="112" walker_id="2918F02113C9DE934B77F9C56B41AFF132C6D280"/>
-			<spot x="2524.95" y="2636.01" z="317.92166" h="116" walker_id="FB3CACEBA3D04E5EC7F02A385046E634EE86BDB5"/>
+			<spot x="2419.27" y="2389.33" z="250.93529" h="59" route="DF1A_12_Mobpath_GP_LycanHunS_19_4"/>
+			<spot x="2507.6" y="2501.72" z="249.31749" h="112" route="DF1A_12_Mobpath_PG_LycanHunterS_19"/>
+			<spot x="2524.95" y="2636.01" z="317.92166" h="116" route="DF1A_12_Mobpath_LycanHunS_19_6"/>
 			<spot x="2579.13" y="2567.2" z="250.432" h="75"/>
-			<spot x="2582.04" y="2556.07" z="256.97937" h="18" walker_id="782AB70CB4FDA7B8D794BD52F33C3671D95C11C0"/>
+			<spot x="2582.04" y="2556.07" z="256.97937" h="18" route="DF1A_12_Mobpath_FP_LycanHunterS_20"/>
 		</spawn>
 		<!-- Fierce Tog -->
 		<spawn npc_id="210557" respawn_time="295">
@@ -1363,7 +1363,7 @@
 		</spawn>
 		<!-- Goldentail Dorion -->
 		<spawn npc_id="799731" respawn_time="295">
-			<spot x="1710.57" y="1755.34" z="251.82124" h="43" walker_id="982F3AD1B55A453E9DD14A43C5DA06D3B6DAC345" walker_index="2"/>
+			<spot x="1710.57" y="1755.34" z="251.82124" h="43" route="DF1A_NPCPath_Tiril" walker_index="2"/>
 		</spawn>
 		<!-- Goon -->
 		<spawn npc_id="210715" respawn_time="295">
@@ -1408,7 +1408,7 @@
 			<spot x="1367.16" y="1145.08" z="251.348" h="94"/>
 			<spot x="1369.35" y="1218.27" z="252.794" h="117" random_walk="10"/>
 			<spot x="1370.55" y="1178.03" z="248.911" h="73"/>
-			<spot x="1385.75" y="1199.74" z="255.59375" h="59" walker_id="D3686DD8F7A1F34D174F8B59073FA80E56E5B5B0"/>
+			<spot x="1385.75" y="1199.74" z="255.59375" h="59" route="DF1A_9A_MobPath_LehparWaD_12"/>
 		</spawn>
 		<!-- Grave Robbing Fencer -->
 		<spawn npc_id="210506" respawn_time="295">
@@ -1435,7 +1435,7 @@
 			<spot x="1398.15" y="515.071" z="321.749" h="118"/>
 			<spot x="1411.73" y="536.763" z="319" h="87"/>
 			<spot x="1433.67" y="462.046" z="295.688" h="16"/>
-			<spot x="1438.5" y="508.83" z="305.375" h="87" walker_id="E49B86DBFAED2BAF483D7A4F4CB70DF37049DE5C"/>
+			<spot x="1438.5" y="508.83" z="305.375" h="87" route="DF1A_10B_Mobpath_LehparAsD_14"/>
 			<spot x="1446.05" y="505.233" z="303.055" h="22"/>
 			<spot x="1463.2" y="444.743" z="291.682" h="3"/>
 			<spot x="1464.31" y="526.149" z="294.933" h="56"/>
@@ -1452,9 +1452,9 @@
 			<spot x="1316.39" y="447.545" z="328.361" h="73"/>
 			<spot x="1321.3" y="504.462" z="323.369" h="80"/>
 			<spot x="1332.19" y="468.4" z="324.379" h="50"/>
-			<spot x="1332.24" y="471.43" z="324.43344" h="30" walker_id="242563CD248A0400EA7B64EC256D954F80B5B7FE"/>
+			<spot x="1332.24" y="471.43" z="324.43344" h="30" route="DF1A_10B_Mobpath_LehparWaD_14_3"/>
 			<spot x="1343.47" y="513.467" z="324.89" h="28"/>
-			<spot x="1343.54" y="471.05" z="324.24054" h="19" walker_id="63D2A463845DD07641B3AFA44BF5549572B0E403"/>
+			<spot x="1343.54" y="471.05" z="324.24054" h="19" route="DF1A_10B_Mobpath_LehparWaD_15"/>
 			<spot x="1346.6" y="494.944" z="324.573" h="16"/>
 			<spot x="1365.72" y="509.598" z="323.469" h="28"/>
 			<spot x="1382.12" y="513.02" z="322.61" h="75"/>
@@ -1476,16 +1476,16 @@
 			<spot x="1249.64" y="1128.35" z="255.16875" h="111"/>
 			<spot x="1275.12" y="1139.92" z="251.25" h="69"/>
 			<spot x="1281.69" y="1137.35" z="251.25" h="4"/>
-			<spot x="1312.71" y="1244.09" z="252.33063" h="91" walker_id="C4AE7192E4A15FB99D4C13D6BD62CD74FC873E46"/>
+			<spot x="1312.71" y="1244.09" z="252.33063" h="91" route="DF1A_9A_MobPath_LehparAsD_11_3"/>
 			<spot x="1324.44" y="1218.27" z="248.917" h="64"/>
 			<spot x="1335.74" y="1218.87" z="250.397" h="92"/>
-			<spot x="1359.83" y="1187.97" z="249.2269" h="66" walker_id="E78DAF31C9E885B142D5A638CB9831D5F93F9623"/>
+			<spot x="1359.83" y="1187.97" z="249.2269" h="66" route="DF1A_9A_MobPath_LehparAsD_11"/>
 		</spawn>
 		<!-- Grave Robbing Smuggler -->
 		<spawn npc_id="210429" respawn_time="295">
 			<spot x="1293.47" y="1150.72" z="249.80682" h="53"/>
 			<spot x="1343.98" y="1182.83" z="247.87375" h="5"/>
-			<spot x="1385.75" y="1199.74" z="255.59375" h="59" walker_id="D3686DD8F7A1F34D174F8B59073FA80E56E5B5B0"/>
+			<spot x="1385.75" y="1199.74" z="255.59375" h="59" route="DF1A_9A_MobPath_LehparWaD_12"/>
 		</spawn>
 		<!-- Green Ribbit -->
 		<spawn npc_id="210573" respawn_time="295">
@@ -1599,7 +1599,7 @@
 		</spawn>
 		<!-- Gulux -->
 		<spawn npc_id="213005" respawn_time="300">
-			<spot x="1841.18" y="1709.42" z="247.375" h="37" walker_id="4340AA8C70D1687C86EC8ED757ADC02A5508FEBF"/>
+			<spot x="1841.18" y="1709.42" z="247.375" h="37" route="DF1A_8_Mobpath_N_DF1A_CyclopsRe_13"/>
 		</spawn>
 		<!-- Gunmarson -->
 		<spawn npc_id="203612" respawn_time="295">
@@ -1651,7 +1651,7 @@
 		<!-- Hero Spirit -->
 		<spawn npc_id="210722" respawn_time="295">
 			<spot x="2412.72" y="1649.46" z="293.974" h="53"/>
-			<spot x="2423.58" y="1638.02" z="290.73804" h="66" walker_id="32C0273309ABBB28F51C8019C5E9F46C00E53855"/>
+			<spot x="2423.58" y="1638.02" z="290.73804" h="66" route="DF1A_11B2_Mobpath_UndeadD_19_9"/>
 			<spot x="2584.58" y="1864.47" z="293.969" h="37"/>
 			<spot x="2660.47" y="1809.43" z="249.09" h="111" random_walk="10"/>
 			<spot x="2661.37" y="1862.39" z="293.969" h="17"/>
@@ -1687,7 +1687,7 @@
 		</spawn>
 		<!-- High Spellshifter Abija -->
 		<spawn npc_id="210751" respawn_time="295">
-			<spot x="1931.98" y="2389.17" z="301.07062" h="64" walker_id="FE38ACC711A7982946C6F70AA6A52E092EDC803C"/>
+			<spot x="1931.98" y="2389.17" z="301.07062" h="64" route="DF1A_10_Mobpath_LycanShamanSNamed_17"/>
 		</spawn>
 		<!-- Hunmir -->
 		<spawn npc_id="203633" respawn_time="295">
@@ -1845,7 +1845,7 @@
 		</spawn>
 		<!-- Irehilt -->
 		<spawn npc_id="203642" respawn_time="295">
-			<spot x="2299.61" y="541.94" z="316.58002" h="69" walker_id="F42BFDF82AF0D7E651A573584FA37A9E80052AC3"/>
+			<spot x="2299.61" y="541.94" z="316.58002" h="69" route="DF1A_Npcpath_Irehilt"/>
 		</spawn>
 		<!-- Irlein -->
 		<spawn npc_id="203693" respawn_time="295">
@@ -1873,7 +1873,7 @@
 		</spawn>
 		<!-- Jumpy Shugo -->
 		<spawn npc_id="799746" respawn_time="295">
-			<spot x="1710.57" y="1755.34" z="251.82124" h="41" walker_id="982F3AD1B55A453E9DD14A43C5DA06D3B6DAC345" walker_index="3"/>
+			<spot x="1710.57" y="1755.34" z="251.82124" h="41" route="DF1A_NPCPath_Tiril" walker_index="3"/>
 		</spawn>
 		<!-- Kaganta -->
 		<spawn npc_id="203602" respawn_time="295">
@@ -2003,7 +2003,7 @@
 		</spawn>
 		<!-- Lamir -->
 		<spawn npc_id="203620" respawn_time="295">
-			<spot x="1844.54" y="728.43" z="258.25" h="65" walker_id="D5FDAB278B07BC2E2F7B8DE87B90B60A96B47077"/>
+			<spot x="1844.54" y="728.43" z="258.25" h="65" route="DF1A_NPC_Lamir_Path"/>
 		</spawn>
 		<!-- Lanakin -->
 		<spawn npc_id="203626" respawn_time="295">
@@ -2332,7 +2332,7 @@
 			<spot x="1436.87" y="203.332" z="303.526" h="103"/>
 			<spot x="1437.68" y="225.447" z="298.033" h="45"/>
 			<spot x="1438.91" y="250.128" z="294.492" h="62"/>
-			<spot x="1440.16" y="120.35" z="311.3075" h="81" walker_id="8A89DC6DD4149413D6DFB59719F972246AE8849E"/>
+			<spot x="1440.16" y="120.35" z="311.3075" h="81" route="DF1A_9C2_Mobpath_LycanWarS_16"/>
 			<spot x="1440.2" y="274.099" z="291.601" h="80"/>
 			<spot x="1443.79" y="302.211" z="292.264" h="92"/>
 			<spot x="1455.58" y="325.047" z="296.309" h="5"/>
@@ -2387,17 +2387,17 @@
 		</spawn>
 		<!-- MuMu Lookout -->
 		<spawn npc_id="210453" respawn_time="295">
-			<spot x="1493.86" y="202.81" z="291.60687" h="41" walker_id="160ED219D99EC29FB2571D0202AED1E05A34BAFD"/>
-			<spot x="1545.59" y="158.01" z="300.1" h="59" walker_id="73892D743CE5537295F312C99ACAA740603BBF5E"/>
+			<spot x="1493.86" y="202.81" z="291.60687" h="41" route="DF1A_9C2_Mobpath_RatmanScoM_15_3"/>
+			<spot x="1545.59" y="158.01" z="300.1" h="59" route="DF1A_9C2_Mobpath_RatmanScoM_15_2"/>
 			<spot x="1586.87" y="284.82" z="285.112" h="118"/>
-			<spot x="1607.77" y="268.12" z="287.4046" h="114" walker_id="12F0FD09A60C0A70975A10132FF037D64FC4B1AD"/>
+			<spot x="1607.77" y="268.12" z="287.4046" h="114" route="DF1A_9C2_Mobpath_RatmanScoM_15"/>
 		</spawn>
 		<!-- MuMu Lookout -->
 		<spawn npc_id="210454" respawn_time="295">
-			<spot x="1368.13" y="282.35" z="302.91" h="2" walker_id="40E3362B28B1F14A083130F87B8FF754A3E3DDBF"/>
-			<spot x="1373.18" y="351.23" z="304.31064" h="85" walker_id="924090B772A6DA60036FF5924C2BD6141165AB1C"/>
-			<spot x="1571.85" y="217.71" z="284.375" h="75" walker_id="C739DA2655CB27A976EB6BE7D79462BC203997FB"/>
-			<spot x="1571.85" y="217.71" z="284.375" h="75" walker_id="C739DA2655CB27A976EB6BE7D79462BC203997FB"/>
+			<spot x="1368.13" y="282.35" z="302.91" h="2" route="DF1A_9C2_Mobpath_RatmanScoM_16"/>
+			<spot x="1373.18" y="351.23" z="304.31064" h="85" route="DF1A_9C2_Mobpath_RatmanScoM_16_2"/>
+			<spot x="1571.85" y="217.71" z="284.375" h="75" route="DF1A_9C2_Mobpath_RatmanChief_17"/>
+			<spot x="1571.85" y="217.71" z="284.375" h="75" route="DF1A_9C2_Mobpath_RatmanChief_17"/>
 		</spawn>
 		<!-- MuMu Lu -->
 		<spawn npc_id="210599" respawn_time="295">
@@ -2411,10 +2411,10 @@
 			<spot x="1706.23" y="1411.81" z="270.303" h="39"/>
 			<spot x="1712.33" y="1417.51" z="270.739" h="17"/>
 			<spot x="1716.25" y="1280.05" z="280.003" h="48"/>
-			<spot x="1731.66" y="1390.37" z="275.24188" h="20" walker_id="C4DBFCBE7BBD481FB6DB0BEE2E234BCC08292E62"/>
+			<spot x="1731.66" y="1390.37" z="275.24188" h="20" route="DF1A_10A_Mobpath_RatmanWarM_11"/>
 			<spot x="1734.77" y="1376.1" z="277.689" h="70"/>
 			<spot x="1741.82" y="1383.15" z="277.902" h="10"/>
-			<spot x="1743.19" y="1371.8" z="277.4875" h="101" walker_id="ABDFDC7B333B91A55E864A5EB049547BF3EA65DC"/>
+			<spot x="1743.19" y="1371.8" z="277.4875" h="101" route="DF1A_10A_Mobpath_RatmanWarM_11_2"/>
 			<spot x="1747.96" y="1316.84" z="279.487" h="94"/>
 			<spot x="1781.48" y="1339.72" z="281.372" h="67"/>
 		</spawn>
@@ -2423,13 +2423,13 @@
 			<spot x="1673.78" y="1211.23" z="274.303" h="16"/>
 			<spot x="1676.83" y="1230.46" z="270.2" h="91"/>
 			<spot x="1691.46" y="1162.43" z="281.091" h="15"/>
-			<spot x="1691.75" y="1184.0" z="277.4375" h="75" walker_id="B2FD75228F7735B0151734EB9FCDE9BE470DB822"/>
+			<spot x="1691.75" y="1184.0" z="277.4375" h="75" route="DF1A_10A_Mobpath_RatmanWarM_12"/>
 			<spot x="1731.44" y="1190.18" z="269.262" h="19"/>
 			<spot x="1744.12" y="1171.48" z="270.404" h="36"/>
 			<spot x="1754.15" y="1154.99" z="272.45" h="67"/>
 			<spot x="1758.58" y="1219.03" z="267.642" h="112"/>
 			<spot x="1763.92" y="1198" z="269.12" h="59"/>
-			<spot x="1776.42" y="1131.69" z="270.16998" h="47" walker_id="2FC343F2E8C163AB3E7CE59B1F1BB8EF50094D52"/>
+			<spot x="1776.42" y="1131.69" z="270.16998" h="47" route="DF1A_10A_Mobpath_LycanWarS_12_2"/>
 			<spot x="1792.98" y="1304.56" z="280.035" h="22"/>
 			<spot x="1794.69" y="1177.23" z="280.298" h="13"/>
 			<spot x="1813.34" y="1217.15" z="280.645" h="52"/>
@@ -2627,16 +2627,16 @@
 		</spawn>
 		<!-- Observatory Guard -->
 		<spawn npc_id="203661" respawn_time="295">
-			<spot x="1572.05" y="2565.03" z="285.5" h="20" walker_id="D8EDE036E6B26710430848B0B73B79CFC1F2A543"/>
+			<spot x="1572.05" y="2565.03" z="285.5" h="20" route="DF1A_Npcpath_Sanctuary_Guard_4"/>
 		</spawn>
 		<!-- Observatory Guard -->
 		<spawn npc_id="203663" respawn_time="295">
-			<spot x="1572.03" y="2568.86" z="285.5" h="5" walker_id="78FAEE4124280D0405E60DBC35AC91EF575E17D9"/>
+			<spot x="1572.03" y="2568.86" z="285.5" h="5" route="DF1A_NPCPath_DF1a_Sanctuary_Guard_3"/>
 		</spawn>
 		<!-- Observatory Guard -->
 		<spawn npc_id="203662" respawn_time="295">
-			<spot x="1572.05" y="2565.03" z="285.5" h="20" walker_id="D8EDE036E6B26710430848B0B73B79CFC1F2A543"/>
-			<spot x="1573.1" y="2560.94" z="285.7575" h="10" walker_id="46F5F51A4BF6E7D8D89D9BFF843D311592EF79ED"/>
+			<spot x="1572.05" y="2565.03" z="285.5" h="20" route="DF1A_Npcpath_Sanctuary_Guard_4"/>
+			<spot x="1573.1" y="2560.94" z="285.7575" h="10" route="DF1A_NPCPath_DF1a_Sanctuary_Guard_2"/>
 		</spawn>
 		<!-- Okaru Tree -->
 		<spawn npc_id="700057" respawn_time="295">
@@ -2809,7 +2809,7 @@
 		</spawn>
 		<!-- Rion -->
 		<spawn npc_id="203603" respawn_time="295">
-			<spot x="1724.35" y="1676.75" z="254.30313" h="118" walker_id="8C5082FC5C5D7718FBA94D7A952EB9F08850C5D0"/>
+			<spot x="1724.35" y="1676.75" z="254.30313" h="118" route="DF1A_Npcpath_Rion"/>
 		</spawn>
 		<!-- Rooty -->
 		<spawn npc_id="210595" respawn_time="295">
@@ -2826,7 +2826,7 @@
 		</spawn>
 		<!-- Rungnir -->
 		<spawn npc_id="203667" respawn_time="295">
-			<spot x="1743.29" y="2018.41" z="249.265" h="28" walker_id="365516764A125535AD066F43A94B0DDA35BC06D3"/>
+			<spot x="1743.29" y="2018.41" z="249.265" h="28" route="DF1A_NPCPath_Rungnir"/>
 		</spawn>
 		<!-- Ruthless Mosbear -->
 		<spawn npc_id="210581" respawn_time="295">
@@ -2911,11 +2911,11 @@
 		</spawn>
 		<!-- Shaman Gabacha -->
 		<spawn npc_id="216893" respawn_time="3300">
-			<spot x="1652.6" y="2225.49" z="250.875" h="62" walker_id="1C69DAA36FAD3834E083AE2BAE46FAB3F714BF66"/>
+			<spot x="1652.6" y="2225.49" z="250.875" h="62" route="DF1A_9CS_P_MobPath_LycanShamanSNamed_19"/>
 		</spawn>
 		<!-- Shania -->
 		<spawn npc_id="203621" respawn_time="295">
-			<spot x="1880.24" y="706.68" z="258.21" h="112" walker_id="BE9D882E3D9AFDEF96FFA5076FA3C28436E1A124"/>
+			<spot x="1880.24" y="706.68" z="258.21" h="112" route="DF1A_NPC_Sjania_Path"/>
 		</spawn>
 		<!-- Shezen -->
 		<spawn npc_id="804605" respawn_time="295">
@@ -2923,12 +2923,12 @@
 		</spawn>
 		<!-- Shugo Laborer -->
 		<spawn npc_id="798104" respawn_time="295">
-			<spot x="2628.57" y="1644.75" z="253.42188" h="7" walker_id="51AA479BFB5537E99E45B1A35522BA4F4841F143"/>
+			<spot x="2628.57" y="1644.75" z="253.42188" h="7" route="DF1A_Npcpath_Slave"/>
 		</spawn>
 		<!-- Shugo Porter -->
 		<spawn npc_id="798006" respawn_time="295">
-			<spot x="2709.46" y="1027.39" z="312.96112" h="37" walker_id="44D624FACF8A1BB1AE95400B8BFE12510CDDC2F0"/>
-			<spot x="2718.36" y="1025.09" z="312.95486" h="37" walker_id="C196BEBDFB9AFFCB30A1B95127FA57555A4AFD40"/>
+			<spot x="2709.46" y="1027.39" z="312.96112" h="37" route="DF1A_Npcpath_Shugo_12"/>
+			<spot x="2718.36" y="1025.09" z="312.95486" h="37" route="DF1A_Npcpath_Shugo_12_2"/>
 		</spawn>
 		<!-- Silverback Haku -->
 		<spawn npc_id="210626" respawn_time="3300">
@@ -2976,7 +2976,7 @@
 		<!-- Sorcerer Spirit -->
 		<spawn npc_id="210724" respawn_time="295">
 			<spot x="2413.03" y="1637.32" z="293.974" h="45"/>
-			<spot x="2422.78" y="1649.73" z="290.73804" h="23" walker_id="2B0D9B71D18E43535030C1EDA2DDD47C71A6B08E"/>
+			<spot x="2422.78" y="1649.73" z="290.73804" h="23" route="DF1A_11B2_Mobpath_UndeadDWiz_19_4"/>
 			<spot x="2565.3" y="1848.47" z="290.731" h="89"/>
 			<spot x="2630.16" y="1474.22" z="290.733" h="109"/>
 			<spot x="2671.43" y="1836.55" z="287.724" h="107"/>
@@ -3077,7 +3077,7 @@
 		</spawn>
 		<!-- Sramia -->
 		<spawn npc_id="203637" respawn_time="295">
-			<spot x="1953.98" y="729.91" z="265.2531" h="15" walker_id="261F100C0A3AEA6FC8218A7C6316AFDFCFEEE1FF"/>
+			<spot x="1953.98" y="729.91" z="265.2531" h="15" route="DF1A_NPCPath_Sramia"/>
 		</spawn>
 		<!-- Star Metal Ksellid -->
 		<spawn npc_id="210490" respawn_time="295">
@@ -3235,25 +3235,25 @@
 		</spawn>
 		<!-- Swift Tayga -->
 		<spawn npc_id="210514" respawn_time="295">
-			<spot x="2061.22" y="2476.95" z="321.875" h="34" walker_id="5ED3ED5BBBDCA3FFA7C87EDD6C5C048D8CA6B610"/>
-			<spot x="2151.59" y="2447.27" z="323.55124" h="67" walker_id="EB60B7AEC06B7261B5A695C7946EB93831A85B64"/>
+			<spot x="2061.22" y="2476.95" z="321.875" h="34" route="DF1A_10C_Mobpath_LycanHunS_18_4"/>
+			<spot x="2151.59" y="2447.27" z="323.55124" h="67" route="DF1A_10C_Mobpath_LycanHunS_18_2"/>
 			<spot x="2220.02" y="2485.85" z="336.512" h="53"/>
 			<spot x="2228.16" y="2386.92" z="301.693" h="105"/>
-			<spot x="2231.93" y="2347.97" z="297.89252" h="116" walker_id="1DDA1BA3341B3326809862154436F6F8A56DDB19"/>
-			<spot x="2276.38" y="2195.91" z="275.34564" h="22" walker_id="AF49439466FF18ADEBA5525C2F29D164A4357A58"/>
-			<spot x="2380.46" y="2303.94" z="255.2875" h="22" walker_id="9C8A4F018FCE0899511DBD99C3C95B1AE7835B7C"/>
-			<spot x="2504.34" y="2335.55" z="248.375" h="22" walker_id="B431C0DA0C5816FF4F96FA8DF52AF55E879F56A7"/>
-			<spot x="2524.89" y="2152.88" z="279.3194" h="34" walker_id="ED4D27813DEDA669E4CDF70715DF811D10A20C02"/>
-			<spot x="2554.24" y="2163.69" z="280.54938" h="22" walker_id="4D4C1E66F656FAD3E0AF69ED9AD3D9789FBA52EF" walker_index="1"/>
+			<spot x="2231.93" y="2347.97" z="297.89252" h="116" route="DF1A_10C_Mobpath_LycanHunS_18"/>
+			<spot x="2276.38" y="2195.91" z="275.34564" h="22" route="DF1A_12_Mobpath_LycanHunS_19_2"/>
+			<spot x="2380.46" y="2303.94" z="255.2875" h="22" route="DF1A_12_Mobpath_LycanHun_18_8"/>
+			<spot x="2504.34" y="2335.55" z="248.375" h="22" route="DF1A_12_Mobpath_LycanHun_18_6"/>
+			<spot x="2524.89" y="2152.88" z="279.3194" h="34" route="DF1A_12_MobPath_LycanHun_18"/>
+			<spot x="2554.24" y="2163.69" z="280.54938" h="22" route="DF1A_12_MobPath_LycanHun_18_2" walker_index="1"/>
 		</spawn>
 		<!-- Tamed Tayga -->
 		<spawn npc_id="210466" respawn_time="295">
-			<spot x="1933.38" y="2554.77" z="323.21188" h="59" walker_id="EB5D2FBE0FE407948C5ED78D9F4344FF0272D4E5"/>
-			<spot x="1941.87" y="2417.13" z="303.08685" h="1" walker_id="A61999CF81289D0E46D7055B5795660684E8FE47"/>
+			<spot x="1933.38" y="2554.77" z="323.21188" h="59" route="DF1A_10C_Mobpath_LycanHunS_17_2"/>
+			<spot x="1941.87" y="2417.13" z="303.08685" h="1" route="DF1A_10C_Mobpath_LycanHunS_16_4"/>
 		</spawn>
 		<!-- Tamed Tayga -->
 		<spawn npc_id="210465" respawn_time="295">
-			<spot x="1934.74" y="2332.28" z="307.37125" h="14" walker_id="2A3CE7B62A0AD94371E522BA3BA23084CF8C7F84"/>
+			<spot x="1934.74" y="2332.28" z="307.37125" h="14" route="DF1A_10C_Mobpath_LycanHunS_16_2"/>
 		</spawn>
 		<!-- Tamed Worg -->
 		<spawn npc_id="203359" respawn_time="295">
@@ -3264,7 +3264,7 @@
 		</spawn>
 		<!-- Tanja -->
 		<spawn npc_id="203584" respawn_time="295">
-			<spot x="1953.98" y="729.91" z="265.2531" h="79" walker_id="261F100C0A3AEA6FC8218A7C6316AFDFCFEEE1FF"/>
+			<spot x="1953.98" y="729.91" z="265.2531" h="79" route="DF1A_NPCPath_Sramia"/>
 		</spawn>
 		<!-- Taora -->
 		<spawn npc_id="203669" respawn_time="295">
@@ -3322,7 +3322,7 @@
 		</spawn>
 		<!-- Tiril -->
 		<spawn npc_id="205295" respawn_time="295">
-			<spot x="1710.57" y="1755.34" z="251.82124" h="37" walker_id="982F3AD1B55A453E9DD14A43C5DA06D3B6DAC345" walker_index="4"/>
+			<spot x="1710.57" y="1755.34" z="251.82124" h="37" route="DF1A_NPCPath_Tiril" walker_index="4"/>
 		</spawn>
 		<!-- Trader's Bodyguard -->
 		<spawn npc_id="203648" respawn_time="295">
@@ -3342,7 +3342,7 @@
 		</spawn>
 		<!-- Tulberg -->
 		<spawn npc_id="203562" respawn_time="295">
-			<spot x="1684.45" y="1755.38" z="259.1421" h="120" walker_id="6F438EF79C9E23A9532981B11A6901EE99A8E81B"/>
+			<spot x="1684.45" y="1755.38" z="259.1421" h="120" route="DF1A_Npcpath_Tulberg"/>
 		</spawn>
 		<!-- Tusked Mosbear -->
 		<spawn npc_id="210437" respawn_time="295">
@@ -3428,14 +3428,14 @@
 		<spawn npc_id="210498" respawn_time="295">
 			<spot x="1970.9" y="2554" z="338" h="91"/>
 			<spot x="1984.69" y="2686.74" z="352.558" h="110"/>
-			<spot x="2054.16" y="2537.71" z="339.36688" h="65" walker_id="B4A52480298C2D0F47A9E4BE7B5DB76D728A0F70"/>
+			<spot x="2054.16" y="2537.71" z="339.36688" h="65" route="DF1A_10C_Mobpath_RatmanWarM_17"/>
 			<spot x="2067.04" y="2418.22" z="334.902" h="59"/>
 			<spot x="2072.57" y="2418.73" z="334.727" h="57"/>
 			<spot x="2076.72" y="2421.82" z="335" h="94"/>
-			<spot x="2087.0" y="2398.9" z="329.93124" h="76" walker_id="16E4CD3E2CAF7FE1F042C8D9E42E9DD601FF4E7B"/>
-			<spot x="2265.12" y="2327.9" z="293.53372" h="108" walker_id="81BB0342EB4ECBAB643874C96953A07925856B75"/>
-			<spot x="2269.13" y="2184.05" z="275.8588" h="62" walker_id="9E863CCA4C0E77D0F602941EC06DE1D8AAD6EFF0"/>
-			<spot x="2315.65" y="2260.24" z="280.41187" h="32" walker_id="25AD7321CF186FAA170B67540780B17FF0A916D4"/>
+			<spot x="2087.0" y="2398.9" z="329.93124" h="76" route="DF1A_10C_Mobpath_G_RatmanWarM_17_2"/>
+			<spot x="2265.12" y="2327.9" z="293.53372" h="108" route="DF1A_12_Mobpath_RatmanWarM_17"/>
+			<spot x="2269.13" y="2184.05" z="275.8588" h="62" route="DF1A_12_Mobpath_RatmanWarM_17_3"/>
+			<spot x="2315.65" y="2260.24" z="280.41187" h="32" route="DF1A_12_Mobpath_RatmanWarM_17_2"/>
 			<spot x="2383.74" y="2216.88" z="268.792" h="74"/>
 			<spot x="2387.66" y="2213.48" z="268.89" h="15"/>
 			<spot x="2406.88" y="2104.39" z="282.057" h="24"/>
@@ -3446,11 +3446,11 @@
 		</spawn>
 		<!-- Veteran MuMu Lookout -->
 		<spawn npc_id="210499" respawn_time="295">
-			<spot x="2054.16" y="2537.71" z="339.36688" h="65" walker_id="B4A52480298C2D0F47A9E4BE7B5DB76D728A0F70"/>
-			<spot x="2087.0" y="2398.9" z="329.93124" h="76" walker_id="16E4CD3E2CAF7FE1F042C8D9E42E9DD601FF4E7B"/>
-			<spot x="2265.12" y="2327.9" z="293.53372" h="108" walker_id="81BB0342EB4ECBAB643874C96953A07925856B75"/>
-			<spot x="2269.13" y="2184.05" z="275.8588" h="62" walker_id="9E863CCA4C0E77D0F602941EC06DE1D8AAD6EFF0"/>
-			<spot x="2315.65" y="2260.24" z="280.41187" h="32" walker_id="25AD7321CF186FAA170B67540780B17FF0A916D4"/>
+			<spot x="2054.16" y="2537.71" z="339.36688" h="65" route="DF1A_10C_Mobpath_RatmanWarM_17"/>
+			<spot x="2087.0" y="2398.9" z="329.93124" h="76" route="DF1A_10C_Mobpath_G_RatmanWarM_17_2"/>
+			<spot x="2265.12" y="2327.9" z="293.53372" h="108" route="DF1A_12_Mobpath_RatmanWarM_17"/>
+			<spot x="2269.13" y="2184.05" z="275.8588" h="62" route="DF1A_12_Mobpath_RatmanWarM_17_3"/>
+			<spot x="2315.65" y="2260.24" z="280.41187" h="32" route="DF1A_12_Mobpath_RatmanWarM_17_2"/>
 		</spawn>
 		<!-- Veteran MuMu Patrol -->
 		<spawn npc_id="210472" respawn_time="295">
@@ -3458,13 +3458,13 @@
 			<spot x="1759.44" y="1333.73" z="279" h="39"/>
 			<spot x="1851.51" y="1024.89" z="257.905" h="72"/>
 			<spot x="1851.69" y="1028.25" z="257.91" h="104"/>
-			<spot x="1852.08" y="929.88" z="250.38" h="2" walker_id="D1D8D19A5F4177758AE5B0B313E7B2FB4B99D5D9"/>
+			<spot x="1852.08" y="929.88" z="250.38" h="2" route="DF1A_10A_Mobpath_RatmanWarM_13_5"/>
 			<spot x="1854.26" y="1012.51" z="257.547" h="114"/>
 			<spot x="1854.61" y="1139.77" z="268.597" h="31"/>
 			<spot x="1857.53" y="1037.09" z="257.695" h="3"/>
 			<spot x="1858.93" y="1119.88" z="264.587" h="109"/>
 			<spot x="1862.38" y="1089.43" z="264.547" h="64"/>
-			<spot x="1883.41" y="984.5" z="255.8125" h="63" walker_id="A0FB012F403F83DFF77A566F36FE3FB7BFE58E4A"/>
+			<spot x="1883.41" y="984.5" z="255.8125" h="63" route="DF1A_10A_Mobpath_RatmanWarM_13_8"/>
 			<spot x="1893.44" y="984.32" z="256.195" h="56"/>
 			<spot x="1912.2" y="1053.88" z="261.697" h="35"/>
 			<spot x="1912.58" y="1076.76" z="261.36" h="31"/>
@@ -3478,7 +3478,7 @@
 		</spawn>
 		<!-- Vogbadic -->
 		<spawn npc_id="203575" respawn_time="295">
-			<spot x="1624.41" y="1742.86" z="269.42313" h="115" walker_id="72D5D9991B22459F08693D52F2FFE9AAB0A8C4C4"/>
+			<spot x="1624.41" y="1742.86" z="269.42313" h="115" route="DF1A_NpcPath_NPC_Vogbadic"/>
 		</spawn>
 		<!-- Vovetirn -->
 		<spawn npc_id="203630" respawn_time="295">
@@ -3508,16 +3508,16 @@
 			<spot x="1580.04" y="2567.28" z="284.88" h="23"/>
 			<spot x="1582.45" y="2563.3" z="285.337" h="51"/>
 			<spot x="1609.78" y="2586.85" z="280.514" h="117"/>
-			<spot x="1618.83" y="2590.68" z="279.86313" h="1" walker_id="5A04DF7A2FBB4A2F5A203160F2C41452EC20865E"/>
-			<spot x="1618.83" y="2590.68" z="279.86313" h="1" walker_id="5A04DF7A2FBB4A2F5A203160F2C41452EC20865E"/>
+			<spot x="1618.83" y="2590.68" z="279.86313" h="1" route="DF1A_11BS_Mobpath_LehparWaD_17"/>
+			<spot x="1618.83" y="2590.68" z="279.86313" h="1" route="DF1A_11BS_Mobpath_LehparWaD_17"/>
 		</spawn>
 		<!-- Watch Bodyguard -->
 		<spawn npc_id="210528" respawn_time="295">
-			<spot x="1625.86" y="2592.8" z="279.70874" h="65" walker_id="90D8F95D646EA68A9CE15AACE5DF729AD3BDBFC2"/>
+			<spot x="1625.86" y="2592.8" z="279.70874" h="65" route="DF1A_11BS_Mobpath_LehparWaD_17_2"/>
 			<spot x="1670.66" y="2611.36" z="283.588" h="105"/>
 			<spot x="1671.88" y="2607.34" z="282.994" h="72"/>
 			<spot x="1682.63" y="2620.05" z="286.631" h="84"/>
-			<spot x="1693.13" y="2518.22" z="285.53" h="65" walker_id="342D35CD45F9499B48C2ECA672B89C5C5BAC0685"/>
+			<spot x="1693.13" y="2518.22" z="285.53" h="65" route="DF1A_11BS_Mobpath_LehparWaD_17_3"/>
 			<spot x="1693.33" y="2643.15" z="288.197" h="83"/>
 			<spot x="1700.12" y="2617.78" z="288.334" h="87"/>
 			<spot x="1717.14" y="2610.2" z="287.293" h="74"/>
@@ -3535,12 +3535,12 @@
 			<spot x="1581.14" y="2567.39" z="284.788" h="58"/>
 			<spot x="1582.43" y="2566.45" z="284.82" h="114"/>
 			<spot x="1588.05" y="2568.4" z="284.722" h="19"/>
-			<spot x="1618.83" y="2590.68" z="279.86313" h="1" walker_id="5A04DF7A2FBB4A2F5A203160F2C41452EC20865E"/>
-			<spot x="1618.83" y="2590.68" z="279.86313" h="1" walker_id="5A04DF7A2FBB4A2F5A203160F2C41452EC20865E"/>
+			<spot x="1618.83" y="2590.68" z="279.86313" h="1" route="DF1A_11BS_Mobpath_LehparWaD_17"/>
+			<spot x="1618.83" y="2590.68" z="279.86313" h="1" route="DF1A_11BS_Mobpath_LehparWaD_17"/>
 		</spawn>
 		<!-- Watch Shaman -->
 		<spawn npc_id="210530" respawn_time="295">
-			<spot x="1625.86" y="2592.8" z="279.70874" h="65" walker_id="90D8F95D646EA68A9CE15AACE5DF729AD3BDBFC2"/>
+			<spot x="1625.86" y="2592.8" z="279.70874" h="65" route="DF1A_11BS_Mobpath_LehparWaD_17_2"/>
 			<spot x="1670.86" y="2596.24" z="281.074" h="58"/>
 			<spot x="1678.43" y="2655.49" z="290.395" h="70"/>
 			<spot x="1681.16" y="2486.38" z="280.5" h="112"/>
@@ -3578,11 +3578,11 @@
 		</spawn>
 		<!-- White Dagg -->
 		<spawn npc_id="799737" respawn_time="295">
-			<spot x="1710.57" y="1755.34" z="251.82124" h="43" walker_id="982F3AD1B55A453E9DD14A43C5DA06D3B6DAC345"/>
+			<spot x="1710.57" y="1755.34" z="251.82124" h="43" route="DF1A_NPCPath_Tiril"/>
 		</spawn>
 		<!-- Wild Kitter -->
 		<spawn npc_id="799736" respawn_time="295">
-			<spot x="1710.57" y="1755.34" z="251.82124" h="43" walker_id="982F3AD1B55A453E9DD14A43C5DA06D3B6DAC345" walker_index="1"/>
+			<spot x="1710.57" y="1755.34" z="251.82124" h="43" route="DF1A_NPCPath_Tiril" walker_index="1"/>
 		</spawn>
 		<!-- Wild Tayga -->
 		<spawn npc_id="210547" respawn_time="295">

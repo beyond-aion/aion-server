@@ -281,7 +281,7 @@
 			<spot x="174.94292" y="1837.6" z="1489.6575" h="15"/>
 			<spot x="188.41708" y="1846.0885" z="1489.6472" h="95"/>
 			<spot x="217.37624" y="1848.2539" z="1489.2397" h="50"/>
-			<spot x="231.35635" y="1859.6932" z="1489.5444"/>
+			<spot x="231.35635" y="1859.6932" z="1489.5444" route="NPCPathv02_guard_path02"/>
 		</spawn>
 		<!-- Atair Hidestitcher -->
 		<spawn npc_id="880266" respawn_time="295">
@@ -375,7 +375,7 @@
 		</spawn>
 		<!-- Ataj Grunt -->
 		<spawn npc_id="880366" respawn_time="295">
-			<spot x="1818.8738" y="182.80898" z="1489.2771" h="60"/>
+			<spot x="1818.8738" y="182.80898" z="1489.2771" h="60" route="NPCPathv04_guard_path02"/>
 			<spot x="1834.4183" y="193.09851" z="1489.2983" h="110"/>
 			<spot x="1863.1027" y="196.49252" z="1489.627" h="35"/>
 			<spot x="1878.3051" y="203.80057" z="1489.7197" h="75"/>
@@ -473,7 +473,7 @@
 			<spot x="1843.1382" y="1870.92" z="1489.7024" h="110"/>
 			<spot x="1850.5702" y="1856.8954" z="1489.6328" h="65"/>
 			<spot x="1852.4633" y="1828.7561" z="1489.2141" h="25"/>
-			<spot x="1864.6029" y="1813.1947" z="1489.4844" h="90"/>
+			<spot x="1864.6029" y="1813.1947" z="1489.4844" h="90" route="NPCPathv03_guard_path02"/>
 		</spawn>
 		<!-- Atangal Hidestitcher -->
 		<spawn npc_id="880286" respawn_time="295">
@@ -565,7 +565,7 @@
 		</spawn>
 		<!-- Atasin Grunt -->
 		<spawn npc_id="277650" respawn_time="295">
-			<spot x="187.11482" y="229.68973" z="1489.3975" h="30"/>
+			<spot x="187.11482" y="229.68973" z="1489.3975" h="30" route="NPCPathv01_guard_path02"/>
 			<spot x="197.95869" y="214.96967" z="1489.301" h="77"/>
 			<spot x="200.78731" y="185.80554" z="1489.6606" h="5"/>
 			<spot x="211.37541" y="172.4435" z="1489.6643" h="50"/>
@@ -1279,162 +1279,162 @@
 		<!-- Move to siege spawns, when WalkerFormations are working for them -->
 		<!-- Siegebreak Infantry (Female WA) -->
 		<spawn npc_id="880913" respawn_time="295">
-			<spot x="1115.2736" y="918.4791" z="1530.0533" walker_id="10X11_outer_sw_to_w" />
-			<spot x="1115.2736" y="918.4791" z="1530.0533" walker_id="10X11_outer_sw_to_w" />
-			<spot x="1115.2736" y="918.4791" z="1530.0533" walker_id="10X11_outer_sw_to_w" />
-			<spot x="1046.4891" y="897.3760" z="1530.0533" walker_id="10X11_outer_w_to_sw" />
-			<spot x="1046.4891" y="897.3760" z="1530.0533" walker_id="10X11_outer_w_to_sw" />
-			<spot x="1046.4891" y="897.3760" z="1530.0533" walker_id="10X11_outer_w_to_sw" />
-			<spot x="933.0430" y="914.4155" z="1530.0533" walker_id="10X11_outer_nw_to_w" />
-			<spot x="933.0430" y="914.4155" z="1530.0533" walker_id="10X11_outer_nw_to_w" />
-			<spot x="933.0430" y="914.4155" z="1530.0533" walker_id="10X11_outer_nw_to_w" />
-			<spot x="999.9440" y="897.8226" z="1530.0533" walker_id="10X11_outer_w_to_nw" />
-			<spot x="999.9440" y="897.8226" z="1530.0533" walker_id="10X11_outer_w_to_nw" />
-			<spot x="999.9440" y="897.8226" z="1530.0533" walker_id="10X11_outer_w_to_nw" />
-			<spot x="917.3648" y="930.4061" z="1530.0533" walker_id="10X11_outer_nw_to_n" />
-			<spot x="917.3648" y="930.4061" z="1530.0533" walker_id="10X11_outer_nw_to_n" />
-			<spot x="917.3648" y="930.4061" z="1530.0533" walker_id="10X11_outer_nw_to_n" />
-			<spot x="898.1856" y="1007.9999" z="1530.0533" walker_id="10X11_outer_n_to_nw" />
-			<spot x="898.1856" y="1007.9999" z="1530.0533" walker_id="10X11_outer_n_to_nw" />
-			<spot x="898.1856" y="1007.9999" z="1530.0533" walker_id="10X11_outer_n_to_nw" />
-			<spot x="917.6498" y="1118.4469" z="1530.0533" walker_id="10X11_outer_ne_to_n" />
-			<spot x="917.6498" y="1118.4469" z="1530.0533" walker_id="10X11_outer_ne_to_n" />
-			<spot x="917.6498" y="1118.4469" z="1530.0533" walker_id="10X11_outer_ne_to_n" />
-			<spot x="898.17206" y="1043.1403" z="1530.0533" walker_id="10X11_outer_n_to_ne" />
-			<spot x="898.17206" y="1043.1403" z="1530.0533" walker_id="10X11_outer_n_to_ne" />
-			<spot x="898.17206" y="1043.1403" z="1530.0533" walker_id="10X11_outer_n_to_ne" />
-			<spot x="930.2841" y="1130.7922" z="1530.0533" walker_id="10X11_outer_ne_to_e" />
-			<spot x="930.2841" y="1130.7922" z="1530.0533" walker_id="10X11_outer_ne_to_e" />
-			<spot x="930.2841" y="1130.7922" z="1530.0533" walker_id="10X11_outer_ne_to_e" />
-			<spot x="1001.03973" y="1149.9111" z="1530.0533" walker_id="10X11_outer_e_to_ne" />
-			<spot x="1001.03973" y="1149.9111" z="1530.0533" walker_id="10X11_outer_e_to_ne" />
-			<spot x="1001.03973" y="1149.9111" z="1530.0533" walker_id="10X11_outer_e_to_ne" />
-			<spot x="1115.1144" y="1133.7657" z="1530.0533" walker_id="10X11_outer_se_to_e" />
-			<spot x="1115.1144" y="1133.7657" z="1530.0533" walker_id="10X11_outer_se_to_e" />
-			<spot x="1115.1144" y="1133.7657" z="1530.0533" walker_id="10X11_outer_se_to_e" />
-			<spot x="1047.967" y="1149.6648" z="1530.0533" walker_id="10X11_outer_e_to_se" />
-			<spot x="1047.967" y="1149.6648" z="1530.0533" walker_id="10X11_outer_e_to_se" />
-			<spot x="1047.967" y="1149.6648" z="1530.0533" walker_id="10X11_outer_e_to_se" />
-			<spot x="1130.8099" y="1117.7079" z="1530.0533" walker_id="10X11_outer_se_to_s" />
-			<spot x="1130.8099" y="1117.7079" z="1530.0533" walker_id="10X11_outer_se_to_s" />
-			<spot x="1130.8099" y="1117.7079" z="1530.0533" walker_id="10X11_outer_se_to_s" />
-			<spot x="1150.0151" y="1039.998" z="1530.0533" walker_id="10X11_outer_s_to_se" />
-			<spot x="1150.0151" y="1039.998" z="1530.0533" walker_id="10X11_outer_s_to_se" />
-			<spot x="1150.0151" y="1039.998" z="1530.0533" walker_id="10X11_outer_s_to_se" />
-			<spot x="1130.3008" y="929.4051" z="1530.0533" walker_id="10X11_outer_sw_to_s" />
-			<spot x="1130.3008" y="929.4051" z="1530.0533" walker_id="10X11_outer_sw_to_s" />
-			<spot x="1130.3008" y="929.4051" z="1530.0533" walker_id="10X11_outer_sw_to_s" />
-			<spot x="1149.7227" y="1007.81366" z="1530.0533" walker_id="10X11_outer_s_to_sw" />
-			<spot x="1149.7227" y="1007.81366" z="1530.0533" walker_id="10X11_outer_s_to_sw" />
-			<spot x="1149.7227" y="1007.81366" z="1530.0533" walker_id="10X11_outer_s_to_sw" />
-			<spot x="1023.4181" y="968.9875" z="1573.3844" walker_id="10X11_western_connecting_tunnel" />
-			<spot x="1023.4181" y="968.9875" z="1573.3844" walker_id="10X11_western_connecting_tunnel" />
-			<spot x="1024.177" y="1078.2911" z="1573.3844" walker_id="10X11_eastern_connecting_tunnel" />
-			<spot x="1024.177" y="1078.2911" z="1573.3844" walker_id="10X11_eastern_connecting_tunnel" />
-			<spot x="1012.8212" y="983.449" z="1571.4751" walker_id="10X11_throne_room_western_balustrade" />
-			<spot x="1012.8212" y="983.449" z="1571.4751" walker_id="10X11_throne_room_western_balustrade" />
-			<spot x="1033.8466" y="1064.3892" z="1571.4751" walker_id="10X11_throne_room_eastern_balustrade" />
-			<spot x="1033.8466" y="1064.3892" z="1571.4751" walker_id="10X11_throne_room_eastern_balustrade" />
-			<spot x="998.1915" y="1019.18176" z="1552.5522" walker_id="10X11_throne_room_circle" />
-			<spot x="998.1915" y="1019.18176" z="1552.5522" walker_id="10X11_throne_room_circle" />
+			<spot x="1115.2736" y="918.4791" z="1530.0533" route="10X11_outer_sw_to_w" />
+			<spot x="1115.2736" y="918.4791" z="1530.0533" route="10X11_outer_sw_to_w" />
+			<spot x="1115.2736" y="918.4791" z="1530.0533" route="10X11_outer_sw_to_w" />
+			<spot x="1046.4891" y="897.3760" z="1530.0533" route="10X11_outer_w_to_sw" />
+			<spot x="1046.4891" y="897.3760" z="1530.0533" route="10X11_outer_w_to_sw" />
+			<spot x="1046.4891" y="897.3760" z="1530.0533" route="10X11_outer_w_to_sw" />
+			<spot x="933.0430" y="914.4155" z="1530.0533" route="10X11_outer_nw_to_w" />
+			<spot x="933.0430" y="914.4155" z="1530.0533" route="10X11_outer_nw_to_w" />
+			<spot x="933.0430" y="914.4155" z="1530.0533" route="10X11_outer_nw_to_w" />
+			<spot x="999.9440" y="897.8226" z="1530.0533" route="10X11_outer_w_to_nw" />
+			<spot x="999.9440" y="897.8226" z="1530.0533" route="10X11_outer_w_to_nw" />
+			<spot x="999.9440" y="897.8226" z="1530.0533" route="10X11_outer_w_to_nw" />
+			<spot x="917.3648" y="930.4061" z="1530.0533" route="10X11_outer_nw_to_n" />
+			<spot x="917.3648" y="930.4061" z="1530.0533" route="10X11_outer_nw_to_n" />
+			<spot x="917.3648" y="930.4061" z="1530.0533" route="10X11_outer_nw_to_n" />
+			<spot x="898.1856" y="1007.9999" z="1530.0533" route="10X11_outer_n_to_nw" />
+			<spot x="898.1856" y="1007.9999" z="1530.0533" route="10X11_outer_n_to_nw" />
+			<spot x="898.1856" y="1007.9999" z="1530.0533" route="10X11_outer_n_to_nw" />
+			<spot x="917.6498" y="1118.4469" z="1530.0533" route="10X11_outer_ne_to_n" />
+			<spot x="917.6498" y="1118.4469" z="1530.0533" route="10X11_outer_ne_to_n" />
+			<spot x="917.6498" y="1118.4469" z="1530.0533" route="10X11_outer_ne_to_n" />
+			<spot x="898.17206" y="1043.1403" z="1530.0533" route="10X11_outer_n_to_ne" />
+			<spot x="898.17206" y="1043.1403" z="1530.0533" route="10X11_outer_n_to_ne" />
+			<spot x="898.17206" y="1043.1403" z="1530.0533" route="10X11_outer_n_to_ne" />
+			<spot x="930.2841" y="1130.7922" z="1530.0533" route="10X11_outer_ne_to_e" />
+			<spot x="930.2841" y="1130.7922" z="1530.0533" route="10X11_outer_ne_to_e" />
+			<spot x="930.2841" y="1130.7922" z="1530.0533" route="10X11_outer_ne_to_e" />
+			<spot x="1001.03973" y="1149.9111" z="1530.0533" route="10X11_outer_e_to_ne" />
+			<spot x="1001.03973" y="1149.9111" z="1530.0533" route="10X11_outer_e_to_ne" />
+			<spot x="1001.03973" y="1149.9111" z="1530.0533" route="10X11_outer_e_to_ne" />
+			<spot x="1115.1144" y="1133.7657" z="1530.0533" route="10X11_outer_se_to_e" />
+			<spot x="1115.1144" y="1133.7657" z="1530.0533" route="10X11_outer_se_to_e" />
+			<spot x="1115.1144" y="1133.7657" z="1530.0533" route="10X11_outer_se_to_e" />
+			<spot x="1047.967" y="1149.6648" z="1530.0533" route="10X11_outer_e_to_se" />
+			<spot x="1047.967" y="1149.6648" z="1530.0533" route="10X11_outer_e_to_se" />
+			<spot x="1047.967" y="1149.6648" z="1530.0533" route="10X11_outer_e_to_se" />
+			<spot x="1130.8099" y="1117.7079" z="1530.0533" route="10X11_outer_se_to_s" />
+			<spot x="1130.8099" y="1117.7079" z="1530.0533" route="10X11_outer_se_to_s" />
+			<spot x="1130.8099" y="1117.7079" z="1530.0533" route="10X11_outer_se_to_s" />
+			<spot x="1150.0151" y="1039.998" z="1530.0533" route="10X11_outer_s_to_se" />
+			<spot x="1150.0151" y="1039.998" z="1530.0533" route="10X11_outer_s_to_se" />
+			<spot x="1150.0151" y="1039.998" z="1530.0533" route="10X11_outer_s_to_se" />
+			<spot x="1130.3008" y="929.4051" z="1530.0533" route="10X11_outer_sw_to_s" />
+			<spot x="1130.3008" y="929.4051" z="1530.0533" route="10X11_outer_sw_to_s" />
+			<spot x="1130.3008" y="929.4051" z="1530.0533" route="10X11_outer_sw_to_s" />
+			<spot x="1149.7227" y="1007.81366" z="1530.0533" route="10X11_outer_s_to_sw" />
+			<spot x="1149.7227" y="1007.81366" z="1530.0533" route="10X11_outer_s_to_sw" />
+			<spot x="1149.7227" y="1007.81366" z="1530.0533" route="10X11_outer_s_to_sw" />
+			<spot x="1023.4181" y="968.9875" z="1573.3844" route="10X11_western_connecting_tunnel" />
+			<spot x="1023.4181" y="968.9875" z="1573.3844" route="10X11_western_connecting_tunnel" />
+			<spot x="1024.177" y="1078.2911" z="1573.3844" route="10X11_eastern_connecting_tunnel" />
+			<spot x="1024.177" y="1078.2911" z="1573.3844" route="10X11_eastern_connecting_tunnel" />
+			<spot x="1012.8212" y="983.449" z="1571.4751" route="10X11_throne_room_western_balustrade" />
+			<spot x="1012.8212" y="983.449" z="1571.4751" route="10X11_throne_room_western_balustrade" />
+			<spot x="1033.8466" y="1064.3892" z="1571.4751" route="10X11_throne_room_eastern_balustrade" />
+			<spot x="1033.8466" y="1064.3892" z="1571.4751" route="10X11_throne_room_eastern_balustrade" />
+			<spot x="998.1915" y="1019.18176" z="1552.5522" route="10X11_throne_room_circle" />
+			<spot x="998.1915" y="1019.18176" z="1552.5522" route="10X11_throne_room_circle" />
 		</spawn>
 		<!-- Siegebreak Backstabber (Male AS) -->
 		<spawn npc_id="880914" respawn_time="295">
-			<spot x="1023.4181" y="968.9875" z="1573.3844" walker_id="10X11_western_connecting_tunnel" walker_index="1" />
-			<spot x="1024.177" y="1078.2911" z="1573.3844" walker_id="10X11_eastern_connecting_tunnel" walker_index="1" />
-			<spot x="1012.8212" y="983.449" z="1571.4751" walker_id="10X11_throne_room_western_balustrade" walker_index="1" />
-			<spot x="1033.8466" y="1064.3892" z="1571.4751" walker_id="10X11_throne_room_eastern_balustrade" walker_index="1" />
+			<spot x="1023.4181" y="968.9875" z="1573.3844" route="10X11_western_connecting_tunnel" walker_index="1" />
+			<spot x="1024.177" y="1078.2911" z="1573.3844" route="10X11_eastern_connecting_tunnel" walker_index="1" />
+			<spot x="1012.8212" y="983.449" z="1571.4751" route="10X11_throne_room_western_balustrade" walker_index="1" />
+			<spot x="1033.8466" y="1064.3892" z="1571.4751" route="10X11_throne_room_eastern_balustrade" walker_index="1" />
 		</spawn>
 		<!-- Siegebreak Wingblade (Female AS) -->
 		<spawn npc_id="880915" respawn_time="295">
-			<spot x="1115.2736" y="918.4791" z="1530.0533" walker_id="10X11_outer_sw_to_w" />
-			<spot x="1115.2736" y="918.4791" z="1530.0533" walker_id="10X11_outer_sw_to_w" />
-			<spot x="1115.2736" y="918.4791" z="1530.0533" walker_id="10X11_outer_sw_to_w" />
-			<spot x="1046.4891" y="897.3760" z="1530.0533" walker_id="10X11_outer_w_to_sw" />
-			<spot x="1046.4891" y="897.3760" z="1530.0533" walker_id="10X11_outer_w_to_sw" />
-			<spot x="1046.4891" y="897.3760" z="1530.0533" walker_id="10X11_outer_w_to_sw" />
-			<spot x="933.0430" y="914.4155" z="1530.0533" walker_id="10X11_outer_nw_to_w" />
-			<spot x="933.0430" y="914.4155" z="1530.0533" walker_id="10X11_outer_nw_to_w" />
-			<spot x="933.0430" y="914.4155" z="1530.0533" walker_id="10X11_outer_nw_to_w" />
-			<spot x="999.9440" y="897.8226" z="1530.0533" walker_id="10X11_outer_w_to_nw" />
-			<spot x="999.9440" y="897.8226" z="1530.0533" walker_id="10X11_outer_w_to_nw" />
-			<spot x="999.9440" y="897.8226" z="1530.0533" walker_id="10X11_outer_w_to_nw" />
-			<spot x="917.3648" y="930.4061" z="1530.0533" walker_id="10X11_outer_nw_to_n" />
-			<spot x="917.3648" y="930.4061" z="1530.0533" walker_id="10X11_outer_nw_to_n" />
-			<spot x="917.3648" y="930.4061" z="1530.0533" walker_id="10X11_outer_nw_to_n" />
-			<spot x="898.1856" y="1007.9999" z="1530.0533" walker_id="10X11_outer_n_to_nw" />
-			<spot x="898.1856" y="1007.9999" z="1530.0533" walker_id="10X11_outer_n_to_nw" />
-			<spot x="898.1856" y="1007.9999" z="1530.0533" walker_id="10X11_outer_n_to_nw" />
-			<spot x="917.6498" y="1118.4469" z="1530.0533" walker_id="10X11_outer_ne_to_n" />
-			<spot x="917.6498" y="1118.4469" z="1530.0533" walker_id="10X11_outer_ne_to_n" />
-			<spot x="917.6498" y="1118.4469" z="1530.0533" walker_id="10X11_outer_ne_to_n" />
-			<spot x="898.17206" y="1043.1403" z="1530.0533" walker_id="10X11_outer_n_to_ne" />
-			<spot x="898.17206" y="1043.1403" z="1530.0533" walker_id="10X11_outer_n_to_ne" />
-			<spot x="898.17206" y="1043.1403" z="1530.0533" walker_id="10X11_outer_n_to_ne" />
-			<spot x="930.2841" y="1130.7922" z="1530.0533" walker_id="10X11_outer_ne_to_e" />
-			<spot x="930.2841" y="1130.7922" z="1530.0533" walker_id="10X11_outer_ne_to_e" />
-			<spot x="930.2841" y="1130.7922" z="1530.0533" walker_id="10X11_outer_ne_to_e" />
-			<spot x="1001.03973" y="1149.9111" z="1530.0533" walker_id="10X11_outer_e_to_ne" />
-			<spot x="1001.03973" y="1149.9111" z="1530.0533" walker_id="10X11_outer_e_to_ne" />
-			<spot x="1001.03973" y="1149.9111" z="1530.0533" walker_id="10X11_outer_e_to_ne" />
-			<spot x="1115.1144" y="1133.7657" z="1530.0533" walker_id="10X11_outer_se_to_e" />
-			<spot x="1115.1144" y="1133.7657" z="1530.0533" walker_id="10X11_outer_se_to_e" />
-			<spot x="1115.1144" y="1133.7657" z="1530.0533" walker_id="10X11_outer_se_to_e" />
-			<spot x="1047.967" y="1149.6648" z="1530.0533" walker_id="10X11_outer_e_to_se" />
-			<spot x="1047.967" y="1149.6648" z="1530.0533" walker_id="10X11_outer_e_to_se" />
-			<spot x="1047.967" y="1149.6648" z="1530.0533" walker_id="10X11_outer_e_to_se" />
-			<spot x="1130.8099" y="1117.7079" z="1530.0533" walker_id="10X11_outer_se_to_s" />
-			<spot x="1130.8099" y="1117.7079" z="1530.0533" walker_id="10X11_outer_se_to_s" />
-			<spot x="1130.8099" y="1117.7079" z="1530.0533" walker_id="10X11_outer_se_to_s" />
-			<spot x="1150.0151" y="1039.998" z="1530.0533" walker_id="10X11_outer_s_to_se" />
-			<spot x="1150.0151" y="1039.998" z="1530.0533" walker_id="10X11_outer_s_to_se" />
-			<spot x="1150.0151" y="1039.998" z="1530.0533" walker_id="10X11_outer_s_to_se" />
-			<spot x="1130.3008" y="929.4051" z="1530.0533" walker_id="10X11_outer_sw_to_s" />
-			<spot x="1130.3008" y="929.4051" z="1530.0533" walker_id="10X11_outer_sw_to_s" />
-			<spot x="1130.3008" y="929.4051" z="1530.0533" walker_id="10X11_outer_sw_to_s" />
-			<spot x="1149.7227" y="1007.81366" z="1530.0533" walker_id="10X11_outer_s_to_sw" />
-			<spot x="1149.7227" y="1007.81366" z="1530.0533" walker_id="10X11_outer_s_to_sw" />
-			<spot x="1149.7227" y="1007.81366" z="1530.0533" walker_id="10X11_outer_s_to_sw" />
-			<spot x="957.3826" y="941.76526" z="1552.0713" walker_id="10X11_outer_upper_nw_to_n" />
-			<spot x="957.3826" y="941.76526" z="1552.0713" walker_id="10X11_outer_upper_nw_to_n" />
-			<spot x="918.9458" y="1045.7766" z="1552.0298" walker_id="10X11_outer_upper_n_to_ne" />
-			<spot x="918.9458" y="1045.7766" z="1552.0298" walker_id="10X11_outer_upper_n_to_ne" />
-			<spot x="949.9818" y="1098.7278" z="1552.0298" walker_id="10X11_outer_upper_ne_to_e" />
-			<spot x="949.9818" y="1098.7278" z="1552.0298" walker_id="10X11_outer_upper_ne_to_e" />
-			<spot x="1088.8839" y="1107.739" z="1552.0713" walker_id="10X11_outer_upper_se_to_s" />
-			<spot x="1088.8839" y="1107.739" z="1552.0713" walker_id="10X11_outer_upper_se_to_s" />
-			<spot x="1128.6261" y="1002.676" z="1552.0298" walker_id="10X11_outer_upper_s_to_sw" />
-			<spot x="1128.6261" y="1002.676" z="1552.0298" walker_id="10X11_outer_upper_s_to_sw" />
-			<spot x="1098.6702" y="950.7006" z="1552.0298" walker_id="10X11_outer_upper_sw_to_w" />
-			<spot x="1098.6702" y="950.7006" z="1552.0298" walker_id="10X11_outer_upper_sw_to_w" />
-			<spot x="998.1915" y="1019.18176" z="1552.5522" walker_id="10X11_throne_room_circle" />
-			<spot x="998.1915" y="1019.18176" z="1552.5522" walker_id="10X11_throne_room_circle" />
+			<spot x="1115.2736" y="918.4791" z="1530.0533" route="10X11_outer_sw_to_w" />
+			<spot x="1115.2736" y="918.4791" z="1530.0533" route="10X11_outer_sw_to_w" />
+			<spot x="1115.2736" y="918.4791" z="1530.0533" route="10X11_outer_sw_to_w" />
+			<spot x="1046.4891" y="897.3760" z="1530.0533" route="10X11_outer_w_to_sw" />
+			<spot x="1046.4891" y="897.3760" z="1530.0533" route="10X11_outer_w_to_sw" />
+			<spot x="1046.4891" y="897.3760" z="1530.0533" route="10X11_outer_w_to_sw" />
+			<spot x="933.0430" y="914.4155" z="1530.0533" route="10X11_outer_nw_to_w" />
+			<spot x="933.0430" y="914.4155" z="1530.0533" route="10X11_outer_nw_to_w" />
+			<spot x="933.0430" y="914.4155" z="1530.0533" route="10X11_outer_nw_to_w" />
+			<spot x="999.9440" y="897.8226" z="1530.0533" route="10X11_outer_w_to_nw" />
+			<spot x="999.9440" y="897.8226" z="1530.0533" route="10X11_outer_w_to_nw" />
+			<spot x="999.9440" y="897.8226" z="1530.0533" route="10X11_outer_w_to_nw" />
+			<spot x="917.3648" y="930.4061" z="1530.0533" route="10X11_outer_nw_to_n" />
+			<spot x="917.3648" y="930.4061" z="1530.0533" route="10X11_outer_nw_to_n" />
+			<spot x="917.3648" y="930.4061" z="1530.0533" route="10X11_outer_nw_to_n" />
+			<spot x="898.1856" y="1007.9999" z="1530.0533" route="10X11_outer_n_to_nw" />
+			<spot x="898.1856" y="1007.9999" z="1530.0533" route="10X11_outer_n_to_nw" />
+			<spot x="898.1856" y="1007.9999" z="1530.0533" route="10X11_outer_n_to_nw" />
+			<spot x="917.6498" y="1118.4469" z="1530.0533" route="10X11_outer_ne_to_n" />
+			<spot x="917.6498" y="1118.4469" z="1530.0533" route="10X11_outer_ne_to_n" />
+			<spot x="917.6498" y="1118.4469" z="1530.0533" route="10X11_outer_ne_to_n" />
+			<spot x="898.17206" y="1043.1403" z="1530.0533" route="10X11_outer_n_to_ne" />
+			<spot x="898.17206" y="1043.1403" z="1530.0533" route="10X11_outer_n_to_ne" />
+			<spot x="898.17206" y="1043.1403" z="1530.0533" route="10X11_outer_n_to_ne" />
+			<spot x="930.2841" y="1130.7922" z="1530.0533" route="10X11_outer_ne_to_e" />
+			<spot x="930.2841" y="1130.7922" z="1530.0533" route="10X11_outer_ne_to_e" />
+			<spot x="930.2841" y="1130.7922" z="1530.0533" route="10X11_outer_ne_to_e" />
+			<spot x="1001.03973" y="1149.9111" z="1530.0533" route="10X11_outer_e_to_ne" />
+			<spot x="1001.03973" y="1149.9111" z="1530.0533" route="10X11_outer_e_to_ne" />
+			<spot x="1001.03973" y="1149.9111" z="1530.0533" route="10X11_outer_e_to_ne" />
+			<spot x="1115.1144" y="1133.7657" z="1530.0533" route="10X11_outer_se_to_e" />
+			<spot x="1115.1144" y="1133.7657" z="1530.0533" route="10X11_outer_se_to_e" />
+			<spot x="1115.1144" y="1133.7657" z="1530.0533" route="10X11_outer_se_to_e" />
+			<spot x="1047.967" y="1149.6648" z="1530.0533" route="10X11_outer_e_to_se" />
+			<spot x="1047.967" y="1149.6648" z="1530.0533" route="10X11_outer_e_to_se" />
+			<spot x="1047.967" y="1149.6648" z="1530.0533" route="10X11_outer_e_to_se" />
+			<spot x="1130.8099" y="1117.7079" z="1530.0533" route="10X11_outer_se_to_s" />
+			<spot x="1130.8099" y="1117.7079" z="1530.0533" route="10X11_outer_se_to_s" />
+			<spot x="1130.8099" y="1117.7079" z="1530.0533" route="10X11_outer_se_to_s" />
+			<spot x="1150.0151" y="1039.998" z="1530.0533" route="10X11_outer_s_to_se" />
+			<spot x="1150.0151" y="1039.998" z="1530.0533" route="10X11_outer_s_to_se" />
+			<spot x="1150.0151" y="1039.998" z="1530.0533" route="10X11_outer_s_to_se" />
+			<spot x="1130.3008" y="929.4051" z="1530.0533" route="10X11_outer_sw_to_s" />
+			<spot x="1130.3008" y="929.4051" z="1530.0533" route="10X11_outer_sw_to_s" />
+			<spot x="1130.3008" y="929.4051" z="1530.0533" route="10X11_outer_sw_to_s" />
+			<spot x="1149.7227" y="1007.81366" z="1530.0533" route="10X11_outer_s_to_sw" />
+			<spot x="1149.7227" y="1007.81366" z="1530.0533" route="10X11_outer_s_to_sw" />
+			<spot x="1149.7227" y="1007.81366" z="1530.0533" route="10X11_outer_s_to_sw" />
+			<spot x="957.3826" y="941.76526" z="1552.0713" route="10X11_outer_upper_nw_to_n" />
+			<spot x="957.3826" y="941.76526" z="1552.0713" route="10X11_outer_upper_nw_to_n" />
+			<spot x="918.9458" y="1045.7766" z="1552.0298" route="10X11_outer_upper_n_to_ne" />
+			<spot x="918.9458" y="1045.7766" z="1552.0298" route="10X11_outer_upper_n_to_ne" />
+			<spot x="949.9818" y="1098.7278" z="1552.0298" route="10X11_outer_upper_ne_to_e" />
+			<spot x="949.9818" y="1098.7278" z="1552.0298" route="10X11_outer_upper_ne_to_e" />
+			<spot x="1088.8839" y="1107.739" z="1552.0713" route="10X11_outer_upper_se_to_s" />
+			<spot x="1088.8839" y="1107.739" z="1552.0713" route="10X11_outer_upper_se_to_s" />
+			<spot x="1128.6261" y="1002.676" z="1552.0298" route="10X11_outer_upper_s_to_sw" />
+			<spot x="1128.6261" y="1002.676" z="1552.0298" route="10X11_outer_upper_s_to_sw" />
+			<spot x="1098.6702" y="950.7006" z="1552.0298" route="10X11_outer_upper_sw_to_w" />
+			<spot x="1098.6702" y="950.7006" z="1552.0298" route="10X11_outer_upper_sw_to_w" />
+			<spot x="998.1915" y="1019.18176" z="1552.5522" route="10X11_throne_room_circle" />
+			<spot x="998.1915" y="1019.18176" z="1552.5522" route="10X11_throne_room_circle" />
 		</spawn>
 		<!-- Siegebreak Reserve (Female GU) -->
 		<spawn npc_id="880917" respawn_time="295">
-			<spot x="1115.2736" y="918.4791" z="1530.0533" walker_id="10X11_outer_sw_to_w" walker_index="1" />
-			<spot x="1046.4891" y="897.3760" z="1530.0533" walker_id="10X11_outer_w_to_sw" walker_index="1" />
-			<spot x="933.0430" y="914.4155" z="1530.0533" walker_id="10X11_outer_nw_to_w" walker_index="1" />
-			<spot x="999.9440" y="897.8226" z="1530.0533" walker_id="10X11_outer_w_to_nw" walker_index="1" />
-			<spot x="917.3648" y="930.4061" z="1530.0533" walker_id="10X11_outer_nw_to_n" walker_index="1" />
-			<spot x="898.1856" y="1007.9999" z="1530.0533" walker_id="10X11_outer_n_to_nw" walker_index="1" />
-			<spot x="917.6498" y="1118.4469" z="1530.0533" walker_id="10X11_outer_ne_to_n" walker_index="1" />
-			<spot x="898.17206" y="1043.1403" z="1530.0533" walker_id="10X11_outer_n_to_ne" walker_index="1" />
-			<spot x="930.2841" y="1130.7922" z="1530.0533" walker_id="10X11_outer_ne_to_e" walker_index="1" />
-			<spot x="1001.03973" y="1149.9111" z="1530.0533" walker_id="10X11_outer_e_to_ne" walker_index="1" />
-			<spot x="1115.1144" y="1133.7657" z="1530.0533" walker_id="10X11_outer_se_to_e" walker_index="1" />
-			<spot x="1047.967" y="1149.6648" z="1530.0533" walker_id="10X11_outer_e_to_se" walker_index="1" />
-			<spot x="1130.8099" y="1117.7079" z="1530.0533" walker_id="10X11_outer_se_to_s" walker_index="1" />
-			<spot x="1150.0151" y="1039.998" z="1530.0533" walker_id="10X11_outer_s_to_se" walker_index="1" />
-			<spot x="1130.3008" y="929.4051" z="1530.0533" walker_id="10X11_outer_sw_to_s" walker_index="1" />
-			<spot x="1149.7227" y="1007.81366" z="1530.0533" walker_id="10X11_outer_s_to_sw" walker_index="1" />
-			<spot x="957.3826" y="941.76526" z="1552.0713" walker_id="10X11_outer_upper_nw_to_n" walker_index="1" />
-			<spot x="918.9458" y="1045.7766" z="1552.0298" walker_id="10X11_outer_upper_n_to_ne" walker_index="1" />
-			<spot x="949.9818" y="1098.7278" z="1552.0298" walker_id="10X11_outer_upper_ne_to_e" walker_index="1" />
-			<spot x="1088.8839" y="1107.739" z="1552.0713" walker_id="10X11_outer_upper_se_to_s" walker_index="1" />
-			<spot x="1128.6261" y="1002.676" z="1552.0298" walker_id="10X11_outer_upper_s_to_sw" walker_index="1" />
-			<spot x="1098.6702" y="950.7006" z="1552.0298" walker_id="10X11_outer_upper_sw_to_w" walker_index="1" />
-			<spot x="998.1915" y="1019.18176" z="1552.5522" walker_id="10X11_throne_room_circle" walker_index="1" />
+			<spot x="1115.2736" y="918.4791" z="1530.0533" route="10X11_outer_sw_to_w" walker_index="1" />
+			<spot x="1046.4891" y="897.3760" z="1530.0533" route="10X11_outer_w_to_sw" walker_index="1" />
+			<spot x="933.0430" y="914.4155" z="1530.0533" route="10X11_outer_nw_to_w" walker_index="1" />
+			<spot x="999.9440" y="897.8226" z="1530.0533" route="10X11_outer_w_to_nw" walker_index="1" />
+			<spot x="917.3648" y="930.4061" z="1530.0533" route="10X11_outer_nw_to_n" walker_index="1" />
+			<spot x="898.1856" y="1007.9999" z="1530.0533" route="10X11_outer_n_to_nw" walker_index="1" />
+			<spot x="917.6498" y="1118.4469" z="1530.0533" route="10X11_outer_ne_to_n" walker_index="1" />
+			<spot x="898.17206" y="1043.1403" z="1530.0533" route="10X11_outer_n_to_ne" walker_index="1" />
+			<spot x="930.2841" y="1130.7922" z="1530.0533" route="10X11_outer_ne_to_e" walker_index="1" />
+			<spot x="1001.03973" y="1149.9111" z="1530.0533" route="10X11_outer_e_to_ne" walker_index="1" />
+			<spot x="1115.1144" y="1133.7657" z="1530.0533" route="10X11_outer_se_to_e" walker_index="1" />
+			<spot x="1047.967" y="1149.6648" z="1530.0533" route="10X11_outer_e_to_se" walker_index="1" />
+			<spot x="1130.8099" y="1117.7079" z="1530.0533" route="10X11_outer_se_to_s" walker_index="1" />
+			<spot x="1150.0151" y="1039.998" z="1530.0533" route="10X11_outer_s_to_se" walker_index="1" />
+			<spot x="1130.3008" y="929.4051" z="1530.0533" route="10X11_outer_sw_to_s" walker_index="1" />
+			<spot x="1149.7227" y="1007.81366" z="1530.0533" route="10X11_outer_s_to_sw" walker_index="1" />
+			<spot x="957.3826" y="941.76526" z="1552.0713" route="10X11_outer_upper_nw_to_n" walker_index="1" />
+			<spot x="918.9458" y="1045.7766" z="1552.0298" route="10X11_outer_upper_n_to_ne" walker_index="1" />
+			<spot x="949.9818" y="1098.7278" z="1552.0298" route="10X11_outer_upper_ne_to_e" walker_index="1" />
+			<spot x="1088.8839" y="1107.739" z="1552.0713" route="10X11_outer_upper_se_to_s" walker_index="1" />
+			<spot x="1128.6261" y="1002.676" z="1552.0298" route="10X11_outer_upper_s_to_sw" walker_index="1" />
+			<spot x="1098.6702" y="950.7006" z="1552.0298" route="10X11_outer_upper_sw_to_w" walker_index="1" />
+			<spot x="998.1915" y="1019.18176" z="1552.5522" route="10X11_throne_room_circle" walker_index="1" />
 		</spawn>
 	</spawn_map>
 </spawns>

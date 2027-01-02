@@ -165,7 +165,7 @@ public abstract class NpcAI extends AITemplate<Npc> {
 				yield PositionUtil.isInRange(getOwner(), spawn.getX(), spawn.getY(), spawn.getZ(), 1);
 			}
 			case FOLLOWING -> FollowEventHandler.isInRange(this, getOwner().getTarget());
-			case WALKING, FORCED_WALKING -> getSubState() == AISubState.TALK || WalkManager.isArrivedAtPoint(this);
+			case WALKING, FORCED_WALKING -> WalkManager.isArrivedAtPoint(this);
 			default -> true;
 		};
 	}

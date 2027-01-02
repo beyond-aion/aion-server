@@ -45,7 +45,7 @@
 		</spawn>
 		<!-- Laksyaka Elite Medic -->
 		<spawn npc_id="219608">
-			<spot x="321.22" y="517.19" z="362.02667" h="15" walker_id="D96C5BAB145A0C1C8B2584087B783B2E4E4133EB"/>
+			<spot x="321.22" y="517.19" z="362.02667" h="15" route="NPCPathIDUnderpassRe_Mob_13"/>
 			<spot x="349.85" y="570.3" z="361.6428" h="5"/>
 			<spot x="484.24" y="611.58" z="352.9456" h="60"/>
 			<spot x="484.92" y="559.42" z="352.9456" h="60"/>
@@ -69,7 +69,7 @@
 			<spot x="369.23" y="599.58" z="360.7256" h="115"/>
 			<spot x="257.96" y="602.97" z="364.93622" h="115"/>
 			<spot x="285.15" y="438.45" z="364.93622" h="50"/>
-			<spot x="394.35" y="569.88" z="358.85605" h="5" walker_id="A897C4F3CB5B57F1C74B2B9AD64B0F0BFE132C2A"/>
+			<spot x="394.35" y="569.88" z="358.85605" h="5" route="NPCPathIDUnderpassRe_Mob_14"/>
 			<spot x="291.34" y="560.65" z="361.78036" h="5"/>
 			<spot x="264.55" y="657.91" z="364.93622" h="15"/>
 			<spot x="511.1" y="579.85" z="351.15314" h="20"/>
@@ -84,17 +84,17 @@
 		</spawn>
 		<!-- Laksyaka Infantry -->
 		<spawn npc_id="219605">
-			<spot x="312.65" y="562.8" z="362.02374" h="5" walker_id="E96C84992EFC909D6CF4C3F02CF1802E90184ACA"/>
+			<spot x="312.65" y="562.8" z="362.02374" h="5" route="NPCPathIDUnderpassRe_Mob_15"/>
 			<spot x="319.75" y="520.46" z="362.0178"/>
 			<spot x="439.75" y="551.81" z="353.8647" h="45"/>
 			<spot x="449.45" y="523.6" z="353.9424" h="30"/>
-			<spot x="485.0" y="522.43" z="352.94534" h="5" walker_id="F2C5D3423330D511C59BE8570F1F828B5024910B"/>
-			<spot x="485.28" y="649.33" z="352.94638" h="115" walker_id="82F05268D207B1F25C2B1E77B2A0ABD665E1F167"/>
+			<spot x="485.0" y="522.43" z="352.94534" h="5" route="NPCPathIDUnderpassRe_Mob_6"/>
+			<spot x="485.28" y="649.33" z="352.94638" h="115" route="NPCPathIDUnderpassRe_Mob_9"/>
 			<spot x="496.61" y="581.85" z="354.9114" h="90"/>
 			<spot x="496.62" y="589.46" z="354.9111" h="30"/>
 			<spot x="498.02" y="527.04" z="352.9463" h="80"/>
 			<spot x="500.44" y="645.08" z="352.9463" h="25"/>
-			<spot x="399.7" y="538.51" z="358.8649" h="15" walker_id="D13445B0AEF7E90DF980979E642065C040AC8CBB"/>
+			<spot x="399.7" y="538.51" z="358.8649" h="15" route="NPCPathIDUnderpassRe_Mob_12"/>
 			<spot x="275.82" y="458.51" z="364.93622"/>
 			<spot x="257.34" y="569.32" z="364.93622" h="10"/>
 			<spot x="269.58" y="679.52" z="364.93622" h="90"/>
@@ -108,29 +108,29 @@
 		</spawn>
 		<!-- Laksyaka Sniper -->
 		<spawn npc_id="219603">
-			<spot x="464.97" y="585.99" z="352.9456" h="90" walker_id="BCA38EDBAF8468DE2B27946C98875A9B44B6D4CD"/>
+			<spot x="464.97" y="585.99" z="352.9456" h="90" route="NPCPathIDUnderpassRe_Mob_Path_mid"/>
 		</spawn>
 		<!-- Laksyaka Ambusher -->
 		<spawn npc_id="219602">
 			<spot x="373.87" y="681.81" z="361.5149" h="105"/>
 			<spot x="484.92" y="614.22" z="352.9456" h="60"/>
 			<spot x="485.74" y="557.12" z="352.9456" h="60"/>
-			<spot x="558.97" y="592.25" z="351.15314" walker_id="5AB2E6FA51D795347DEB8A589B9549696F6AE547"/>
+			<spot x="558.97" y="592.25" z="351.15314" route="NPCPathIDUnderpassRe_Mob_2"/>
 		</spawn>
 		<!-- Laksyaka Magus -->
 		<spawn npc_id="219601">
 			<spot x="463.02" y="526.01" z="352.6992" h="30"/>
 			<spot x="464.41" y="645.86" z="352.699" h="90"/>
-			<spot x="544.81" y="578.36" z="351.15314" h="60" walker_id="8D2B21618EFDC9915CAE8F37AEE4EBF89E2BD745"/>
-			<spot x="616.34" y="585.54" z="343.8362" h="100" walker_id="172798255EE36B40B7E8662BA4E94DFF2E5048EF"/>
+			<spot x="544.81" y="578.36" z="351.15314" h="60" route="NPCPathIDUnderpassRe_Mob_3"/>
+			<spot x="616.34" y="585.54" z="343.8362" h="100" route="NPCPathIDUnderpassRe_Mob_1"/>
 			<spot x="318.46" y="703.29" z="361.7805" h="95"/>
 		</spawn>
 		<!-- Laksyaka Legatus -->
 		<spawn npc_id="219600">
 			<spot x="276.9040" y="711.0339" z="364.9362" h="95"/>
 			<spot x="320.33" y="707.18" z="361.7805" h="95"/>
-			<spot x="461.06" y="614.07" z="352.69846" h="15" walker_id="42B792BD21C82AD2A585713333E1541979A5A042"/>
-			<spot x="461.25" y="556.22" z="352.69846" h="105" walker_id="B4FCF7C6362DD600A20E8E05CFBCF9BD798C236B"/>
+			<spot x="461.06" y="614.07" z="352.69846" h="15" route="NPCPathIDUnderpassRe_Mob_8"/>
+			<spot x="461.25" y="556.22" z="352.69846" h="105" route="NPCPathIDUnderpassRe_Mob_7"/>
 		</spawn>
 		<!-- Laksyaka Legatus -->
 		<spawn npc_id="219634">
@@ -142,9 +142,9 @@
 		</spawn>
 		<!-- Laksyaka Sniper -->
 		<spawn npc_id="219637">
-			<spot x="335.23" y="697.46" z="362.00473" h="105" walker_id="A751ADD74C18F88898CC0ADB89939FC1F286D263"/>
-			<spot x="335.66" y="474.14" z="362.00903" h="25" walker_id="F829F5B1B5A08817D13E2F5559E4B12795AFA9CC"/>
-			<spot x="409.02" y="508.55" z="358.97653" h="25" walker_id="CC1EF38DC6F2DB2C5B1E87C51F2E4DE5B9F7F0F8"/>
+			<spot x="335.23" y="697.46" z="362.00473" h="105" route="NPCPathIDUnderpassRe_Mob_18"/>
+			<spot x="335.66" y="474.14" z="362.00903" h="25" route="NPCPathIDUnderpassRe_Mob_11"/>
+			<spot x="409.02" y="508.55" z="358.97653" h="25" route="NPCPathIDUnderpassRe_Mob_10"/>
 			<spot x="422.04" y="598.98" z="355.8784" h="115"/>
 			<spot x="451.89" y="611.11" z="352.6982"/>
 			<spot x="452.07" y="559.48" z="352.6985"/>

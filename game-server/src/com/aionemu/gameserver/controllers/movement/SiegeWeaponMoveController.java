@@ -93,7 +93,7 @@ public class SiegeWeaponMoveController extends SummonMoveController {
 		float newZ = (targetDestZ - ownerZ) * distFraction + ownerZ;
 		World.getInstance().updatePosition(owner, newX, newY, newZ, heading, true);
 		if (destinationChanged) {
-			movementMask = MovementMask.NPC_STARTMOVE;
+			movementMask = MovementMask.NPC_BASE;
 			PacketSendUtility.broadcastPacket(owner, new SM_MOVE(owner));
 		}
 	}

@@ -1,6 +1,7 @@
 package admincommands;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 import com.aionemu.gameserver.dataholders.DataManager;
 import com.aionemu.gameserver.model.gameobjects.Gatherable;
@@ -9,7 +10,7 @@ import com.aionemu.gameserver.model.gameobjects.VisibleObject;
 import com.aionemu.gameserver.model.gameobjects.player.Player;
 import com.aionemu.gameserver.model.templates.spawns.SpawnGroup;
 import com.aionemu.gameserver.model.templates.spawns.SpawnTemplate;
-import com.aionemu.gameserver.model.templates.walker.WalkerTemplate;
+import com.aionemu.gameserver.model.templates.walker.WalkerRoute;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_DELETE;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_GATHERABLE_INFO;
 import com.aionemu.gameserver.network.aion.serverpackets.SM_NPC_INFO;
@@ -27,7 +28,7 @@ public class SpawnUpdate extends AdminCommand {
 		super("spawnu", "Updates spawn data.", """
 			<x|y|z|h> [value] - Update X, Y, or Z coordinate or the heading of the selected NPC/gatherable (default: takes your current position, optional: the specified value).
 			<xyz|xyzh> - Update position or position and heading of the selected NPC/gatherable to your own one.
-			w [walker_id] - Set walker data of the selected NPC (default: remove walker data, optional: set NPC's walker ID).
+			w [route ID] - Set route of the selected NPC (default: remove route, optional: set NPC's route ID).
 			""");
 	}
 
@@ -40,7 +41,7 @@ public class SpawnUpdate extends AdminCommand {
 
 		VisibleObject target = admin.getTarget();
 		if (target instanceof Npc && params[0].equalsIgnoreCase("w")) {
-			updateWalker(admin, (Npc) target, params.length == 2 ? params[1].toUpperCase() : null);
+			updateWalker(admin, (Npc) target, params.length == 2 ? params[1] : null);
 			return;
 		}
 
@@ -104,18 +105,21 @@ public class SpawnUpdate extends AdminCommand {
 		SpawnTemplate spawn = target.getSpawn();
 		String oldId = spawn.getWalkerId();
 		if (oldId == null && walkerId == null) {
-			sendInfo(admin, "Npc has no walker_id that could be removed.");
+			sendInfo(admin, "Npc has no route that could be removed.");
 		} else {
 			if (walkerId != null) {
-				WalkerTemplate template = DataManager.WALKER_DATA.getWalkerTemplate(walkerId);
+				WalkerRoute template = DataManager.WALKER_DATA.getWalkerRoute(target.getWorldId(), walkerId);
 				if (template == null) {
 					sendInfo(admin, "No such template exists in npc_walker.xml.");
 					return;
 				}
+				walkerId = template.getRouteId();
 				List<SpawnGroup> allSpawns = DataManager.SPAWNS_DATA.getSpawnsByWorldId(target.getWorldId());
 				List<SpawnTemplate> allSpots = allSpawns.stream().flatMap(s -> s.getSpawnTemplates().stream()).toList();
-				List<SpawnTemplate> sameIds = allSpots.stream().filter(s -> s.getWalkerId().equals(walkerId)).toList();
-				if (sameIds.size() >= template.getPool()) {
+				String routeId = walkerId;
+				List<SpawnTemplate> sameIds = allSpots.stream().filter(s -> routeId.equalsIgnoreCase(s.getWalkerId())).toList();
+				int maxPool = template.getRows() != null && template.getRows().length > 0 ? IntStream.of(template.getRows()).sum() : 1;
+				if (sameIds.size() >= maxPool) {
 					sendInfo(admin, "Can not assign, walker pool reached the limit.");
 					return;
 				}
@@ -124,9 +128,9 @@ public class SpawnUpdate extends AdminCommand {
 			PacketSendUtility.sendPacket(admin, new SM_DELETE(target));
 			PacketSendUtility.sendPacket(admin, new SM_NPC_INFO(target, admin));
 			if (walkerId == null)
-				sendInfo(admin, "Removed walker_id " + oldId + " for NPC " + target.getNpcId() + ".");
+				sendInfo(admin, "Removed route " + oldId + " for NPC " + target.getNpcId() + ".");
 			else
-				sendInfo(admin, "Updated walker_id from " + oldId + " to " + walkerId + " for NPC " + target.getNpcId() + ".");
+				sendInfo(admin, "Updated route from " + oldId + " to " + walkerId + " for NPC " + target.getNpcId() + ".");
 			if (!DataManager.SPAWNS_DATA.saveSpawn(target, false))
 				sendInfo(admin, "Could not save spawn.");
 		}

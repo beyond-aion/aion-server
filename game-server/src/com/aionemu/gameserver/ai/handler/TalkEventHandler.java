@@ -48,6 +48,10 @@ public class TalkEventHandler {
 	public static void onSimpleTalk(NpcAI npcAI, Creature creature) {
 		if (npcAI.getOwner().getObjectTemplate().isDialogNpc()) {
 			npcAI.setSubStateIfNot(AISubState.TALK);
+			if (npcAI.isInState(AIState.WALKING)) {
+				npcAI.setStateIfNot(AIState.IDLE);
+				npcAI.getOwner().getMoveController().abortMove();
+			}
 			npcAI.getOwner().setTarget(creature);
 		}
 	}

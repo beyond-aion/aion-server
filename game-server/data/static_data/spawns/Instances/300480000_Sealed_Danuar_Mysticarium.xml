@@ -8,18 +8,18 @@
 		<!-- Captured Test Subject Spiritstrike -->
 		<spawn npc_id="219958">
 			<spot x="189.567" y="172.076" z="239.71" random_walk="3" />
-			<spot x="188.43" y="246.276" z="240.15" random_walk="3" />
-			<spot x="168.688" y="244.724" z="189.566" random_walk="3" />
+			<spot x="183.57" y="244.15" z="240.1472" route="NPCPathMonster1" />
+			<spot x="181.66" y="250.07" z="190.3022" route="NPCPathMonster9" />
 			<spot x="226.724" y="161.904" z="213.9" random_walk="2" />
 			<spot x="249.706" y="208.9" z="188.7" h="60" />
 		</spawn>
 		<!-- Captured Test Subject Ghostmage -->
 		<spawn npc_id="219959">
 			<spot x="130.368" y="209.38" z="188.7" h="115" />
-			<spot x="151.08" y="247.071" z="213.98" h="105" />
+			<spot x="151.39" y="246.73" z="213.9724" h="105" route="NPCPathMonster7" />
 			<spot x="227.16" y="247.42" z="214.4" h="75" />
 			<spot x="152.61" y="160.495" z="213.82" random_walk="2" />
-			<spot x="193.173" y="207.774" z="239.04" h="120" />
+			<spot x="194.88" y="207.62" z="239.6282" h="120" route="NPCPathMonster2" />
 		</spawn>
 		<!-- Sealed Danuar Mysticarium Exit -->
 		<spawn npc_id="702717">

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc_walker xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="npc_walker.xsd">
+	<walker_map map_id="300520000">
+		<route id="Path_IDTiamat_2_Mage_Y_F_Portal">
+			<step x="546.06" y="515.92" z="417.4041" move_motion="1"/>
+			<step x="546.36" y="515.89" z="417.4041" rest_time="86400000" move_motion="1"/>
+			<step x="546.04" y="515.94" z="417.4041" move_motion="1"/>
+		</route>
+		<route id="Path_IDTiamat_2_Mage_Y_M_Portal">
+			<step x="546.06" y="513.19" z="417.4043" move_motion="1"/>
+			<step x="546.37" y="513.22" z="417.4043" rest_time="86400000" move_motion="1"/>
+			<step x="546.06" y="513.19" z="417.4043" move_motion="1"/>
+		</route>
+		<route id="Path_IDTiamat_Kahrun_6T_6">
+			<step x="499.55" y="516.62" z="240.2668" move_motion="1"/>
+			<step x="500.49" y="516.62" z="240.2668" move_motion="1"/>
+			<step x="501.57" y="516.62" z="240.2668" rest_time="8000" move_motion="1"/>
+			<step x="500.49" y="516.62" z="240.2668" move_motion="1"/>
+			<step x="499.55" y="516.62" z="240.2668" move_motion="1"/>
+		</route>
+	</walker_map>
+</npc_walker>

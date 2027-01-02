@@ -169,15 +169,15 @@
 			<spot x="506.785" y="192.445" z="179.207" h="31"/>
 			<spot x="395.814" y="410.148" z="197.26" h="7"/>
 			<spot x="429.098" y="199.153" z="184.861" h="99"/>
-			<spot x="406.79" y="243.86" z="190.41614" h="10" walker_id="7167EB345B3D44DE65B16C8FD8F5E4B261AFC66E"/>
+			<spot x="406.79" y="243.86" z="190.41614" h="10" route="NPCPath_A_Dkisas_LizardFi_65_Ae_2"/>
 			<spot x="416.096" y="302.416" z="190.983" h="46"/>
-			<spot x="430.92" y="249.11" z="191.83636" h="2" walker_id="9BFBE7CA2791812DBA44FF369F6B5F9C8C200D72"/>
-			<spot x="511.96" y="210.64" z="178.20433" h="117" walker_id="806E48E03FEF8287DE80A5D237C6A8165C18A228"/>
-			<spot x="511.18" y="192.4" z="179.20546" h="77" walker_id="15786253630848A605E687CD1E85A107C0A21DAB"/>
+			<spot x="430.92" y="249.11" z="191.83636" h="2" route="NPCPath_Dkisas_LizardFi_65_Ae_1"/>
+			<spot x="511.96" y="210.64" z="178.20433" h="117" route="NPCPath_C_Dkisas_LizardFi_45_Ae_2"/>
+			<spot x="511.18" y="192.4" z="179.20546" h="77" route="NPCPath_C_Dkisas_LizardFi_65_Ae_3"/>
 		</spawn>
 		<!-- Baranath Sentinel -->
 		<spawn npc_id="233636">
-			<spot x="411.14" y="225.28" z="190.40074" h="82" walker_id="3E98A0E6C6E9CB266ED13B7BE9E736DD27E9D7FD"/>
+			<spot x="411.14" y="225.28" z="190.40074" h="82" route="NPCPath_A_Dkisas_LizardRa_65_Ae_3"/>
 			<spot x="387.065" y="252.972" z="191.867" h="118"/>
 			<spot x="395.971" y="407.77" z="197.26" h="20"/>
 			<spot x="417.783" y="378.261" z="197.402" h="98"/>
@@ -186,20 +186,20 @@
 		<spawn npc_id="233635">
 			<spot x="429.809" y="408.088" z="197.302" h="45"/>
 			<spot x="502.724" y="199.57" z="179.203" h="67"/>
-			<spot x="421.73" y="409.78" z="196.8455" h="84" walker_id="687441DF17F3DEB68E6815AF53C00B9D61038601"/>
+			<spot x="421.73" y="409.78" z="196.8455" h="84" route="NPCPath_A_Dkisas_LizardAs_45_Ae_5"/>
 			<spot x="434.984" y="260.998" z="191.863" h="37"/>
 			<spot x="407.703" y="378.288" z="197.4" h="59"/>
 			<spot x="399.937" y="260.725" z="190.737" h="10"/>
-			<spot x="414.21" y="243.95" z="190.41614" h="106" walker_id="D7118DF158F37C521A70F8942796624C0BEF1787"/>
-			<spot x="476.31" y="192.32" z="179.40671" h="35" walker_id="F92D39090847D4F3054E73858508B5204C1DADD5"/>
-			<spot x="543.36" y="209.83" z="178.11902" h="58" walker_id="1AA83877B491FF97461BA6604AA425CB0D9DAE4C"/>
+			<spot x="414.21" y="243.95" z="190.41614" h="106" route="NPCPath_A_Dkisas_LizardAs_65_Ae_4"/>
+			<spot x="476.31" y="192.32" z="179.40671" h="35" route="NPCPath_A_Dkisas_LizardAs_65_Ae_7"/>
+			<spot x="543.36" y="209.83" z="178.11902" h="58" route="NPCPath_C_Dkisas_LizardAs_45_Ae_2"/>
 		</spawn>
 		<!-- Baranath Bloodclaw -->
 		<spawn npc_id="233638">
 			<spot x="434.238" y="455.831" z="197.709" h="96"/>
-			<spot x="410.97" y="307.36" z="191.3981" h="92" walker_id="6884190567F29A04CDDE49769C5AA129B2E2FB61"/>
+			<spot x="410.97" y="307.36" z="191.3981" h="92" route="NPCPath_A_Dkisas_LizardFiHigh_65_Ae_2"/>
 			<spot x="430.755" y="564.219" z="191.213" h="47"/>
-			<spot x="408.32" y="566.8" z="189.82034" h="32" walker_id="CA949CA7F7534BAED673C904347D89220F8F67A0"/>
+			<spot x="408.32" y="566.8" z="189.82034" h="32" route="NPCPath_A_M_Dkisas_LizardFiHigh_45_Ae"/>
 			<spot x="392.682" y="582.353" z="191.234" h="103"/>
 		</spawn>
 		<!-- Baranath Geomancer -->
@@ -211,33 +211,33 @@
 		</spawn>
 		<!-- Baranath Sharpeye -->
 		<spawn npc_id="233640">
-			<spot x="414.24" y="629.94" z="187.95844" h="74" walker_id="5CE16FE7637DFBA61D6E4A923CD8352A3D4D83D4"/>
-			<spot x="413.01" y="496.72" z="193.2295" h="36" walker_id="8A3AA04DED1AA682FE959C38597CF8E52A787FCB"/>
+			<spot x="414.24" y="629.94" z="187.95844" h="74" route="NPCPath_A_Dkisas_LizardRaHigh_65_Ae_2"/>
+			<spot x="413.01" y="496.72" z="193.2295" h="36" route="NPCPath_A_M_Dkisas_LizardAsHigh_65_Ae_1"/>
 			<spot x="434.945" y="581.052" z="191.229" h="38"/>
-			<spot x="422.06" y="562.06" z="190.12492" h="57" walker_id="37DD113A45F167E5F652C073238F9D9DF8FA95BD"/>
-			<spot x="396.81" y="571.41" z="191.18591" h="24" walker_id="15EDD01E4F12EC14F59AAF9565F59BF158FC1241"/>
+			<spot x="422.06" y="562.06" z="190.12492" h="57" route="NPCPath_A_Dkisas_LizardRaHigh_45_Ae_4"/>
+			<spot x="396.81" y="571.41" z="191.18591" h="24" route="NPCPath_A_Dkisas_LizardRaHigh_65_Ae_5"/>
 			<spot x="396.276" y="599.411" z="191.224" h="69"/>
 		</spawn>
 		<!-- Baranath Shadowstriker -->
 		<spawn npc_id="233639">
 			<spot x="401.997" y="565.105" z="191.171" h="77"/>
-			<spot x="413.01" y="496.72" z="193.2295" h="36" walker_id="8A3AA04DED1AA682FE959C38597CF8E52A787FCB"/>
-			<spot x="428.36" y="597.68" z="191.24242" h="9" walker_id="2445AF7BE1846CDB2E2906E8C4BF054A8D8C336B" walker_index="1"/>
-			<spot x="408.32" y="566.8" z="189.82034" h="32" walker_id="CA949CA7F7534BAED673C904347D89220F8F67A0"/>
+			<spot x="413.01" y="496.72" z="193.2295" h="36" route="NPCPath_A_M_Dkisas_LizardAsHigh_65_Ae_1"/>
+			<spot x="428.36" y="597.68" z="191.24242" h="9" route="NPCPath_A_Dkisas_LizardAsHigh_65_Ae_5" walker_index="1"/>
+			<spot x="408.32" y="566.8" z="189.82034" h="32" route="NPCPath_A_M_Dkisas_LizardFiHigh_45_Ae"/>
 			<spot x="416.163" y="604.967" z="189.82" h="69"/>
 			<spot x="392.707" y="580.214" z="191.234" h="53"/>
 			<spot x="407.42" y="472.629" z="196.846" h="113"/>
 		</spawn>
 		<!-- Baranath Harbinger -->
 		<spawn npc_id="233642">
-			<spot x="408.24" y="412.42" z="196.8455" h="26" walker_id="B24EE4316327EDC465E63757D242B5879E965E17"/>
+			<spot x="408.24" y="412.42" z="196.8455" h="26" route="NPCPath_A_Dkisas_LizardFiKey_65_Ah"/>
 		</spawn>
 		<!-- Baranath Templar -->
 		<spawn npc_id="233641">
 			<spot x="391.604" y="457.062" z="197.709" h="39"/>
 			<spot x="417.182" y="472.621" z="196.846" h="104"/>
-			<spot x="473.92" y="699.1" z="188.87193" h="23" walker_id="C11C841695DE4FA609347F3B8516CC0AA0B7898F"/>
-			<spot x="421.2" y="453.34" z="196.8455" h="63" walker_id="0DB8EEC294FBF0518F6E3CBEC054FD42C4010B89"/>
+			<spot x="473.92" y="699.1" z="188.87193" h="23" route="NPCPath_A_Dkisas_LizardPrHigh_65_Ae_3"/>
+			<spot x="421.2" y="453.34" z="196.8455" h="63" route="NPCPath_A_Dkisas_LizardPrHigh_45_Ae_5"/>
 			<spot x="411.872" y="605.087" z="189.82" h="10"/>
 			<spot x="432.45" y="565.772" z="191.229" h="102"/>
 		</spawn>
@@ -247,12 +247,12 @@
 		</spawn>
 		<!-- Baranath Bloodmaster -->
 		<spawn npc_id="233646">
-			<spot x="635.75" y="225.47" z="190.4032" h="120" walker_id="B4E4837F8CE2972A318171096B3F606FD591A546"/>
+			<spot x="635.75" y="225.47" z="190.4032" h="120" route="NPCPath_B_Dkisas_NagaFi_65_Ae_4"/>
 			<spot x="547.427" y="357.866" z="180.381" h="58"/>
 			<spot x="652.995" y="243.927" z="191.813" h="45"/>
-			<spot x="617.52" y="249.43" z="191.78966" h="85" walker_id="C2435598B3FDC5C10813BD7438D4028FD2BB7B48"/>
+			<spot x="617.52" y="249.43" z="191.78966" h="85" route="NPCPath_B_Dkisas_NagaFi_65_Ae_2"/>
 			<spot x="624.148" y="280.102" z="191.763" h="53"/>
-			<spot x="504.78" y="203.66" z="179.20155" h="73" walker_id="1D2DCAAAF039A59E67FA45B07CF65538D9C385E5"/>
+			<spot x="504.78" y="203.66" z="179.20155" h="73" route="NPCPath_C_Dkisas_NagaFi_65_Ae_4"/>
 			<spot x="549.009" y="192.945" z="179.202" h="29"/>
 			<spot x="520.511" y="303.33" z="181.174" h="9"/>
 		</spawn>
@@ -261,16 +261,16 @@
 			<spot x="640.911" y="302.036" z="190.917" h="57"/>
 			<spot x="631.56" y="396.641" z="198.053" h="105"/>
 			<spot x="506.279" y="357.778" z="180.381" h="23"/>
-			<spot x="546.19" y="326.3" z="179.96648" h="120" walker_id="8209F3D2A4082EDFF7D9BA87701461878DD8FF67"/>
-			<spot x="653.98" y="273.31" z="191.79669" h="113" walker_id="18AC96C1909A72231FF41F3B0A60C1707AB959BA"/>
-			<spot x="578.17" y="192.23" z="179.42227" h="32" walker_id="5E7704A4D1FABE0F072A0D56DD0E0A93CCDFDE30"/>
+			<spot x="546.19" y="326.3" z="179.96648" h="120" route="NPCPath_C_Dkisas_NagaWi_65_Ae_1"/>
+			<spot x="653.98" y="273.31" z="191.79669" h="113" route="NPCPath_B_Dkisas_NagaWi_65_Ae_2"/>
+			<spot x="578.17" y="192.23" z="179.42227" h="32" route="NPCPath_B_Dkisas_NagaWi_65_Ae_4"/>
 		</spawn>
 		<!-- Baranath Dragoon -->
 		<spawn npc_id="233647">
 			<spot x="642.599" y="377.881" z="197.336" h="113"/>
 			<spot x="618.057" y="199.285" z="184.916" h="45"/>
-			<spot x="550.69" y="204.3" z="179.20142" h="5" walker_id="5AB3E8DA60AA29C37B3A495F88467A0DA24EDEDD"/>
-			<spot x="631.39" y="245.88" z="190.41614" h="44" walker_id="DE1D6DE7CA5866DB7D04189380455891D91D0FB7"/>
+			<spot x="550.69" y="204.3" z="179.20142" h="5" route="NPCPath_C_Dkisas_NagaKn_65_Ae_4"/>
+			<spot x="631.39" y="245.88" z="190.41614" h="44" route="NPCPath_B_Dkisas_NagaKn_45_Ae_1"/>
 			<spot x="630.646" y="301.928" z="190.905" h="107"/>
 			<spot x="552.73" y="200.297" z="179.201" h="78"/>
 			<spot x="532.554" y="303.816" z="181.174" h="84"/>
@@ -283,44 +283,44 @@
 		<spawn npc_id="233649">
 			<spot x="632.518" y="377.908" z="197.334" h="62"/>
 			<spot x="621.747" y="271.04" z="191.785" h="46"/>
-			<spot x="643.17" y="280.1" z="190.72072" h="100" walker_id="0C62DCBD0D440D8F4E1E867C447D0F8ACC2DCECC"/>
+			<spot x="643.17" y="280.1" z="190.72072" h="100" route="NPCPath_B_Dkisas_NagaPr_45_Ae_2"/>
 			<spot x="653.192" y="277.02" z="191.808" h="75"/>
 			<spot x="622.448" y="189.843" z="185.018" h="58"/>
-			<spot x="507.2" y="350.93" z="179.96648" h="12" walker_id="1D3BD5EEE884B9C3E4EA428FFC26427351B9E886"/>
+			<spot x="507.2" y="350.93" z="179.96648" h="12" route="NPCPath_C_Dkisas_NagaPr_65_Ae_1"/>
 			<spot x="505.942" y="319.131" z="180.381" h="45"/>
 		</spawn>
 		<!-- Baranath Deathmaster -->
 		<spawn npc_id="233650">
 			<spot x="617.524" y="579.689" z="191.23" h="99"/>
-			<spot x="638.32" y="565.53" z="189.82034" h="30" walker_id="4F5638AD6D8CB50DC2AF268F04816AA564C8644B"/>
+			<spot x="638.32" y="565.53" z="189.82034" h="30" route="NPCPath_B_Dkisas_NagaFiHigh_65_Ae_1"/>
 			<spot x="659.46" y="431.992" z="197.26" h="95"/>
-			<spot x="637.17" y="409.32" z="196.8455" h="53" walker_id="7C77609AAE6F47D4F2A1EC7A39EDFB1D78BAE9B3"/>
-			<spot x="635.79" y="306.98" z="191.33243" h="21" walker_id="D360D5414762341DD7AC4FE84A01DE39501F62BF"/>
+			<spot x="637.17" y="409.32" z="196.8455" h="53" route="NPCPath_B_Dkisas_NagaFiHigh_45_Ae_5"/>
+			<spot x="635.79" y="306.98" z="191.33243" h="21" route="NPCPath_B_Dkisas_NagaFiHigh_65_Ae_4"/>
 		</spawn>
 		<!-- Baranath Dark Blade -->
 		<spawn npc_id="233651">
 			<spot x="632.527" y="472.7" z="196.846" h="115"/>
 			<spot x="636.634" y="604.582" z="189.82" h="1"/>
-			<spot x="637.41" y="496.6" z="193.23705" h="31" walker_id="1EEB972D50A7524D9E070C83E858CE8ECE2BA5E8"/>
+			<spot x="637.41" y="496.6" z="193.23705" h="31" route="NPCPath_B_M_Dkisas_NagaKnHigh_65_Ae_1"/>
 			<spot x="655.564" y="597.676" z="191.242" h="21"/>
 		</spawn>
 		<!-- Baranath Majuri -->
 		<spawn npc_id="233652">
 			<spot x="626.811" y="565.563" z="191.168" h="93"/>
-			<spot x="637.41" y="496.6" z="193.23705" h="31" walker_id="1EEB972D50A7524D9E070C83E858CE8ECE2BA5E8"/>
-			<spot x="638.52" y="623.13" z="189.03818" h="12" walker_id="4750F759BD9ED1B8DA6F68FF0BD0B775563AC994"/>
-			<spot x="645.66" y="568.51" z="190.12492" h="32" walker_id="1CCBDF5F919AE9FB041A5ECE5F490BBDD5D7AB2F"/>
+			<spot x="637.41" y="496.6" z="193.23705" h="31" route="NPCPath_B_M_Dkisas_NagaKnHigh_65_Ae_1"/>
+			<spot x="638.52" y="623.13" z="189.03818" h="12" route="NPCPath_B_Dkisas_NagaWiHigh_65_Ae_2"/>
+			<spot x="645.66" y="568.51" z="190.12492" h="32" route="NPCPath_B_Dkisas_NagaWiHigh_65_Ae_1"/>
 		</spawn>
 		<!-- Baranath Cleric -->
 		<spawn npc_id="233653">
 			<spot x="640.431" y="604.67" z="189.82" h="119"/>
 			<spot x="614.951" y="431.834" z="197.26" h="49"/>
-			<spot x="578.45" y="698.91" z="188.8745" h="63" walker_id="7157BBAF31643B44ACA1E1B4540F187AEB4D71C4"/>
+			<spot x="578.45" y="698.91" z="188.8745" h="63" route="NPCPath_B_Dkisas_NagaPrHigh_65_Ae_4"/>
 			<spot x="641.797" y="472.694" z="196.846" h="47"/>
 		</spawn>
 		<!-- Baranath Bulwark -->
 		<spawn npc_id="233655">
-			<spot x="629.71" y="409.75" z="196.8455" h="33" walker_id="BE176064314A311B90C339D8177CBFD769F4ADD7"/>
+			<spot x="629.71" y="409.75" z="196.8455" h="33" route="NPCPath_B_Dkisas_NagaKnKey_65_Ah"/>
 		</spawn>
 		<!-- Baranath High Mage -->
 		<spawn npc_id="233656">
@@ -362,14 +362,14 @@
 			<spot x="507.67" y="583.721" z="176.948" h="45"/>
 			<spot x="497.935" y="567.558" z="177.041" h="90"/>
 			<spot x="541.081" y="689.736" z="191.679" h="119"/>
-			<spot x="519.66" y="716.79" z="191.91826" h="117" walker_id="B97F16A609D1DD8A5B0056F7C441AA6485A19322"/>
-			<spot x="519.66" y="716.79" z="191.91826" h="117" walker_id="B97F16A609D1DD8A5B0056F7C441AA6485A19322"/>
+			<spot x="519.66" y="716.79" z="191.91826" h="117" route="NPCPath_C_M_Dkisas_DrakanFiHigh_65_Ae_1"/>
+			<spot x="519.66" y="716.79" z="191.91826" h="117" route="NPCPath_C_M_Dkisas_DrakanFiHigh_65_Ae_1"/>
 			<spot x="521.904" y="410.58" z="179.574" h="69"/>
 			<spot x="521.837" y="453.757" z="179.574" h="16"/>
 			<spot x="509.082" y="635.547" z="180.785" h="51"/>
 			<spot x="499.901" y="713.65" z="191.681" h="100"/>
 			<spot x="513.646" y="429.793" z="179.903" h="40"/>
-			<spot x="540.51" y="575.11" z="176.44377" h="49" walker_id="F1657EDBFC91F2AFB77F8FDFE7ACB038C25A05A0"/>
+			<spot x="540.51" y="575.11" z="176.44377" h="49" route="NPCPath_C_Dkisas_DrakanFiHigh_65_Ae_6"/>
 			<spot x="537.747" y="607.335" z="179.959" h="14"/>
 			<spot x="530.753" y="521.198" z="176.62" h="54"/>
 			<spot x="544.529" y="448.953" z="180.971" h="43"/>
@@ -380,20 +380,20 @@
 			<spot x="516.663" y="607.312" z="179.95" h="113"/>
 			<spot x="531.737" y="453.792" z="179.574" h="4"/>
 			<spot x="498.016" y="564.611" z="177.041" h="15"/>
-			<spot x="541.88" y="447.87" z="180.95053" h="5" walker_id="B943B19CCC629717E1700569CFE8BBB9D3C148D7"/>
+			<spot x="541.88" y="447.87" z="180.95053" h="5" route="NPCPath_C_Dkisas_DrakanAsHigh_45_Ae_5"/>
 			<spot x="515.656" y="687.295" z="191.679" h="69"/>
-			<spot x="526.86" y="691.38" z="191.6512" h="89" walker_id="B087F3FF014198550596A5EB20CD0655F5D19143"/>
-			<spot x="526.86" y="691.38" z="191.6512" h="89" walker_id="B087F3FF014198550596A5EB20CD0655F5D19143"/>
+			<spot x="526.86" y="691.38" z="191.6512" h="89" route="NPCPath_C_M_Dkisas_DrakanAsHigh_65_Ae_1"/>
+			<spot x="526.86" y="691.38" z="191.6512" h="89" route="NPCPath_C_M_Dkisas_DrakanAsHigh_65_Ae_1"/>
 			<spot x="544.48" y="636.103" z="180.785" h="115"/>
 			<spot x="507.942" y="548.823" z="176.948" h="77"/>
 			<spot x="547.309" y="725.803" z="191.918" h="115"/>
 			<spot x="539.51" y="429.498" z="179.878" h="52"/>
-			<spot x="539.74" y="564.86" z="176.50462" h="102" walker_id="BFE7E3A565FD21F8FA05FF60C1AAB447B94C0952"/>
+			<spot x="539.74" y="564.86" z="176.50462" h="102" route="NPCPath_C_Dkisas_DrakanAsHigh_45_Ae_6"/>
 		</spawn>
 		<!-- Baranath Curser -->
 		<spawn npc_id="233664">
-			<spot x="526.5" y="470.63" z="179.40044" h="113" walker_id="CFF2E0D4CFF9FA9AFCE39C037D83300E703C08F9"/>
-			<spot x="515.53" y="558.92" z="176.49782" h="45" walker_id="134851D98B1E407D3A66AC40DF54FE22C6D7B852"/>
+			<spot x="526.5" y="470.63" z="179.40044" h="113" route="NPCPath_C_Dkisas_DrakanWiHigh_65_Ae_7"/>
+			<spot x="515.53" y="558.92" z="176.49782" h="45" route="NPCPath_C_Dkisas_DrakanWiHigh_45_Ae_1"/>
 			<spot x="544.331" y="628.61" z="180.785" h="47"/>
 			<spot x="516.669" y="599.839" z="176.929" h="86"/>
 			<spot x="545.062" y="583.388" z="176.948" h="29"/>
@@ -418,7 +418,7 @@
 		</spawn>
 		<!-- Baranath Havildar -->
 		<spawn npc_id="233667">
-			<spot x="517.65" y="426.39" z="179.8928" h="8" walker_id="5C75C7A1D3C6BD7242EC5337ACA61564876795D6"/>
+			<spot x="517.65" y="426.39" z="179.8928" h="8" route="NPCPath_Named_Dkisas_DrakanAsKey_65_Ah"/>
 		</spawn>
 		<!-- Baranath Esfor -->
 		<spawn npc_id="233668">
@@ -428,17 +428,17 @@
 		<spawn npc_id="233665">
 			<spot x="522.785" y="521.143" z="176.62" h="56"/>
 			<spot x="545.11" y="548.901" z="176.948" h="73"/>
-			<spot x="511.7" y="557.89" z="176.44377" h="41" walker_id="C74D11DB94D1B04C35FB108BF71B57C11BBED7F9"/>
+			<spot x="511.7" y="557.89" z="176.44377" h="41" route="NPCPath_C_Dkisas_DrakanPrHigh_65_Ae_8"/>
 			<spot x="505.113" y="695.895" z="191.679" h="100"/>
 			<spot x="537.7" y="599.915" z="176.96" h="37"/>
 			<spot x="554.386" y="568.359" z="177.041" h="37"/>
 			<spot x="509.175" y="628.986" z="180.785" h="68"/>
-			<spot x="511.91" y="416.58" z="180.94865" h="105" walker_id="C080ED578BDA265EB01303677C6354E8D650376D"/>
+			<spot x="511.91" y="416.58" z="180.94865" h="105" route="NPCPath_C_Dkisas_DrakanPrHigh_65_Ae_3"/>
 			<spot x="549.427" y="701.405" z="191.679" h="55"/>
 		</spawn>
 		<!-- Baranath Blade Captain -->
 		<spawn npc_id="233666">
-			<spot x="512.23" y="346.5" z="179.96648" h="20" walker_id="38A67BAB1326D52D8672C26F9D1FFF1BA28C7E7F"/>
+			<spot x="512.23" y="346.5" z="179.96648" h="20" route="NPCPath_Named_Dkisas_DrakanFiKey_65_Ah"/>
 		</spawn>
 	</spawn_map>
 </spawns>

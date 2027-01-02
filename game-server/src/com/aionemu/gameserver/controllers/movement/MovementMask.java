@@ -57,9 +57,8 @@ public class MovementMask {
 	 */
 	public static final byte ARC_MOVE = (byte) (POSITION | MANUAL | ARC); // 194
 
-	public static final byte NPC_WALK_SLOW = (byte) 0xEA;
-	public static final byte NPC_WALK_FAST = (byte) 0xE8;
-	public static final byte NPC_RUN_SLOW = (byte) 0xE4;
-	public static final byte NPC_RUN_FAST = (byte) 0xE2;
-	public static final byte NPC_STARTMOVE = (byte) 0xE0;
+	public static final byte NPC_BASE = (byte) 0xE0;
+	public static final byte NPC_TURN = (byte) 0x02;
+	public static final byte NPC_ARC = (byte) 0x04;
+	public static final byte NPC_CONTINUE = (byte) 0x08;
 }

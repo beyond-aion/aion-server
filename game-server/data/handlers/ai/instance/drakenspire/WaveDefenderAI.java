@@ -37,14 +37,14 @@ public class WaveDefenderAI extends AggressiveNpcAI {
 
 	private byte getHeading() {
 		return switch (getOwner().getSpawn().getWalkerId()) {
-			case "301390000_NPCPathFunction_Npc_Path07" -> 100;
-			case "301390000_NPCPathFunction_Npc_Path08" -> 110;
-			case "301390000_NPCPathFunction_Npc_Path09" -> 3;
-			case "301390000_NPCPathFunction_Npc_Path10" -> 10;
-			case "301390000_NPCPathFunction_Npc_Path13" -> 77;
-			case "301390000_NPCPathFunction_Npc_Path14" -> 64;
-			case "301390000_NPCPathFunction_Npc_Path15" -> 64;
-			case "301390000_NPCPathFunction_Npc_Path16" -> 55;
+			case "NPCPathFunction_Npc_Path07" -> 100;
+			case "NPCPathFunction_Npc_Path08" -> 110;
+			case "NPCPathFunction_Npc_Path09" -> 3;
+			case "NPCPathFunction_Npc_Path10" -> 10;
+			case "NPCPathFunction_Npc_Path13" -> 77;
+			case "NPCPathFunction_Npc_Path14" -> 64;
+			case "NPCPathFunction_Npc_Path15" -> 64;
+			case "NPCPathFunction_Npc_Path16" -> 55;
 			default -> 30;
 		};
 	}

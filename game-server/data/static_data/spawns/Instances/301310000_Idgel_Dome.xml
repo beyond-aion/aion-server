@@ -3,12 +3,12 @@
 	<spawn_map map_id="301310000">
 		<!--Unstable Ide Energy -->
 		<spawn npc_id="855008">
-			<spot x="288.04398" y="283.51678" z="92.962204" />
-			<spot x="303.85037" y="313.05411" z="79.86219" />
+			<spot x="288.04398" y="283.51678" z="92.962204" route="NPCPathInviNPC2" />
+			<spot x="303.85037" y="313.05411" z="79.86219" route="NPCPathInviNPC1" />
 			<spot x="262.40237" y="237.31337" z="85.375" />
-			<spot x="223.53351" y="206.04878" z="79.86219" />
+			<spot x="223.53351" y="206.04878" z="79.86219" route="NPCPathInviNPC4" />
 			<spot x="267.08759" y="280.76672" z="85.375" />
-			<spot x="239.78659" y="233.32512" z="92.962204" />
+			<spot x="239.78659" y="233.32512" z="92.962204" route="NPCPathInviNPC3" />
 		</spawn>
 		<!--Unstable Ide Energy -->
 		<spawn npc_id="855211">
@@ -41,8 +41,8 @@
 		</spawn>
 		<!--Sheban Intelligence Unit Hunter -->
 		<spawn npc_id="234187" respawn_time="240">
-			<spot x="222.82352" y="207.73462" z="79.86219" />
-			<spot x="305.59592" y="312.74222" z="79.86219" />
+			<spot x="222.82352" y="207.73462" z="79.86219" route="NPCPathMOB2" />
+			<spot x="305.59592" y="312.74222" z="79.86219" route="NPCPathMOB4" />
 		</spawn>
 		<!--Sheban Elite Sniper -->
 		<spawn npc_id="234752" respawn_time="240">
