@@ -14,7 +14,6 @@ import com.aionemu.gameserver.ai.AIState;
 import com.aionemu.gameserver.ai.HpPhases;
 import com.aionemu.gameserver.ai.manager.EmoteManager;
 import com.aionemu.gameserver.ai.manager.WalkManager;
-import com.aionemu.gameserver.ai.poll.AIQuestion;
 import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.model.EmotionType;
 import com.aionemu.gameserver.model.Race;
@@ -214,14 +213,6 @@ public class EmpoweredAgent extends AbstractSiegeProtectorAI implements HpPhases
 		despawnFlag();
 		cancelActivationTask();
 		super.handleDespawned();
-	}
-
-	@Override
-	public boolean ask(AIQuestion question) {
-		return switch (question) {
-			case ALLOW_RESPAWN, REMOVE_EFFECTS_ON_MAP_REGION_DEACTIVATE -> false;
-			default -> super.ask(question);
-		};
 	}
 
 	@Override

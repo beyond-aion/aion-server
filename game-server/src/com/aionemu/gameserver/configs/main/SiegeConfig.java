@@ -17,7 +17,7 @@ public class SiegeConfig {
 	/**
 	 * Balaur Assaults Enabled
 	 */
-	@Property(key = "gameserver.siege.assault.enable", defaultValue = "false")
+	@Property(key = "gameserver.siege.assault.enable", defaultValue = "true")
 	public static boolean BALAUR_AUTO_ASSAULT;
 	@Property(key = "gameserver.siege.assault.rate", defaultValue = "1")
 	public static float BALAUR_ASSAULT_RATE;
