@@ -9,8 +9,6 @@ import com.aionemu.gameserver.configs.main.SiegeConfig;
 import com.aionemu.gameserver.controllers.*;
 import com.aionemu.gameserver.controllers.effect.EffectController;
 import com.aionemu.gameserver.dataholders.DataManager;
-import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
-import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.Race;
 import com.aionemu.gameserver.model.gameobjects.*;
@@ -183,9 +181,7 @@ public class VisibleObjectSpawner {
 
 	public static Npc spawnFunctionalNpc(final Player owner, int npcId, SummonOwner summonOwner) {
 		NpcTemplate template = DataManager.NPC_DATA.getNpcTemplate(npcId);
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(owner.getHeading()));
-		Vector3f pos = GeoService.getInstance().getClosestCollision(owner, owner.getX() + (float) (Math.cos(radian) * 1),
-			owner.getY() + (float) (Math.sin(radian) * 1), owner.getZ());
+		Vector3f pos = GeoService.getInstance().findPlaceInDirection(owner, PositionUtil.convertHeadingToAngle(owner.getHeading()), 1);
 		byte heading = PositionUtil.getHeadingTowards(pos.getX(), pos.getY(), owner.getX(), owner.getY());
 		SpawnTemplate spawn = SpawnEngine.newSingleTimeSpawn(owner.getWorldId(), npcId, pos.getX(), pos.getY(), pos.getZ(), heading);
 		Npc functionalNpc = new Npc(new NpcController(), spawn, template);
@@ -231,10 +227,7 @@ public class VisibleObjectSpawner {
 	}
 
 	public static Summon spawnSummon(Player creator, int npcId, int skillId, int time) {
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(creator.getHeading()));
-		float x = creator.getX() + (float) (Math.cos(radian) * 2);
-		float y = creator.getY() + (float) (Math.sin(radian) * 2);
-		Vector3f pos = GeoService.getInstance().getClosestCollision(creator, x, y, creator.getZ(), true, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.of(creator.getRace()));
+		Vector3f pos = GeoService.getInstance().findPlaceInDirection(creator, PositionUtil.convertHeadingToAngle(creator.getHeading()), 3);
 		byte heading = creator.getHeading();
 		int worldId = creator.getWorldId();
 		int instanceId = creator.getInstanceId();
@@ -269,10 +262,7 @@ public class VisibleObjectSpawner {
 		pet.setKnownlist(new PlayerAwareKnownList(pet));
 
 		// a random reachable point up to 2m around the player
-		double angle = Math.random() * 2 * Math.PI;
-		double distance = Math.random() * PET_SPAWN_RADIUS;
-		Vector3f pos = GeoService.getInstance().getClosestCollision(player, player.getX() + (float) (Math.cos(angle) * distance),
-			player.getY() + (float) (Math.sin(angle) * distance), player.getZ());
+		Vector3f pos = GeoService.getInstance().findRandomPlace(player, 0, PET_SPAWN_RADIUS);
 		byte heading = player.getHeading();
 		int worldId = player.getWorldId();
 		int instanceId = player.getInstanceId();

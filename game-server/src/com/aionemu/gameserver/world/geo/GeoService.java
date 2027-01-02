@@ -45,6 +45,9 @@ public class GeoService implements GameEngine {
 	private static final int MAX_RANDOM_PLACES = 32;
 	private static final float MIN_DISTANCE_TO_OBSTACLE = 0.5f;
 	private static final float MAX_PLACE_HEIGHT_DIFFERENCE = 3;
+	private static final float MAX_CLIMB_HEIGHT = 1.5f;
+	private static final float MAX_GROUND_SEARCH_DISTANCE = 4;
+	private static final float MIN_BODY_HEIGHT = 1.5f;
 	private final Map<Integer, GeoMap> geoMaps = new HashMap<>();
 	private final Set<Integer> skillMaterialWorldIds = new HashSet<>();
 
@@ -130,6 +133,108 @@ public class GeoService implements GameEngine {
 			});
 		}
 		return place == null ? new Vector3f(x, y, z) : place;
+	}
+
+	/**
+	 * Finds a place on the ground in the given direction from the creature, like for a summon. The creature must be able to walk there. If something is
+	 * in the way, places 1 m closer each are tried.
+	 * 
+	 * @return The place or the position of the creature if there's none, for example because it's flying.
+	 */
+	public Vector3f findPlaceInDirection(Creature creature, float angle, int maxDistance) {
+		Vector3f pos = getGeoPosition(creature);
+		Vector3f direction = toDirection(angle);
+		if (GeoDataConfig.MODE != GeoDataConfig.Mode.ON)
+			return pos.addLocal(direction.multLocal(maxDistance));
+		for (int distance = maxDistance; distance > 0; distance--) {
+			Vector3f place = walk(creature, pos, direction, distance);
+			if (place != null)
+				return place;
+		}
+		return pos;
+	}
+
+	/**
+	 * Finds a random place around the creature where it can walk to, or fly to in a straight line if it's in the air. If the space is limited, the place
+	 * may also be closer than the minimum distance.
+	 * 
+	 * @return The place or the position of the creature if there's none.
+	 */
+	public Vector3f findRandomPlace(Creature creature, float minDistance, float maxDistance) {
+		Vector3f pos = getGeoPosition(creature);
+		for (int attempt = 0; attempt < MAX_RANDOM_PLACES; attempt++) {
+			Vector3f direction = toDirection(Rnd.nextFloat(360));
+			float min = minDistance * (MAX_RANDOM_PLACES - attempt) / MAX_RANDOM_PLACES;
+			float distance = min < maxDistance ? Rnd.nextFloat(min, maxDistance) : maxDistance;
+			if (GeoDataConfig.MODE != GeoDataConfig.Mode.ON)
+				return pos.addLocal(direction.multLocal(distance));
+			Vector3f place = isInAir(creature) ? fly(creature, pos, direction, distance) : walk(creature, pos, direction, distance);
+			if (place != null)
+				return place;
+		}
+		return pos;
+	}
+
+	private static Vector3f toDirection(float angle) {
+		double radian = Math.toRadians(angle);
+		return new Vector3f((float) Math.cos(radian), (float) Math.sin(radian), 0);
+	}
+
+	private Vector3f getGeoPosition(Creature creature) {
+		return creature instanceof Player player ? calculateCurrentGeoPosition(player) : new Vector3f(creature.getX(), creature.getY(), creature.getZ());
+	}
+
+	private static boolean isInAir(Creature creature) {
+		return creature.isFlying() || creature instanceof Npc npc && npc.getSpawn() != null && npc.getSpawn().isAerialSpawn();
+	}
+
+	/**
+	 * @return The position at the given distance and the same height or null if something is in the way.
+	 */
+	private Vector3f fly(Creature creature, Vector3f from, Vector3f direction, float distance) {
+		Vector3f target = from.add(direction.mult(distance));
+		return isBlocked(creature, from, target, 0, getBodyWidth(creature)) ? null : target;
+	}
+
+	/**
+	 * Goes along the ground in steps as long as the creature is wide. Every step is checked at body height, so it can pass over low
+	 * obstacles, but the place must also be visible at half of that height.
+	 * 
+	 * @return The position on the ground at the given distance or null if the creature can't walk there.
+	 */
+	private Vector3f walk(Creature creature, Vector3f from, Vector3f direction, float distance) {
+		Vector3f target = findGround(creature, from, direction, distance, from.getZ() + 1);
+		if (target == null || Math.abs(target.getZ() - from.getZ() - 1) >= MAX_GROUND_SEARCH_DISTANCE)
+			return null;
+		float width = getBodyWidth(creature);
+		float height = Math.max(creature.getObjectTemplate().getBoundRadius().getUpper(), MIN_BODY_HEIGHT);
+		float maxZ = Math.max(from.getZ(), target.getZ()) + 1;
+		Vector3f current = from;
+		for (float walked = width; current != target; walked += width) {
+			Vector3f next = walked < distance ? findGround(creature, from, direction, walked, maxZ) : target;
+			if (next == null || next.getZ() > current.getZ() + MAX_CLIMB_HEIGHT || isBlocked(creature, current, next, height, width))
+				return null;
+			current = next;
+		}
+		float halfHeight = creature.getObjectTemplate().getBoundRadius().getUpper() / 2;
+		return isBlocked(creature, from, target, halfHeight, 0) ? null : target;
+	}
+
+	private Vector3f findGround(Creature creature, Vector3f from, Vector3f direction, float distance, float maxZ) {
+		float x = from.getX() + direction.getX() * distance;
+		float y = from.getY() + direction.getY() * distance;
+		float z = getGroundZ(creature.getWorldId(), x, y, maxZ, creature.getInstanceId());
+		return Float.isNaN(z) ? null : new Vector3f(x, y, z);
+	}
+
+	private boolean isBlocked(Creature creature, Vector3f from, Vector3f to, float height, float extension) {
+		return isSegmentBlocked(creature, from.getX(), from.getY(), from.getZ() + height, to.getX(), to.getY(), to.getZ() + height, extension,
+			IgnoreProperties.of(creature.getRace()));
+	}
+
+	private static float getBodyWidth(Creature creature) {
+		float size = creature.getObjectTemplate().getBoundRadius().getMaxOfFrontAndSide();
+		return Math.max(creature instanceof Npc ? size : size * 2, BoundRadius.DEFAULT.getMaxOfFrontAndSide() * 2); // npc templates contain the full width
 	}
 
 	/**
@@ -257,7 +362,7 @@ public class GeoService implements GameEngine {
 
 	private Vector3f findMovementCollision(Creature creature, Vector3f startPos, float targetX, float targetY, byte intentions, IgnoreProperties ignoreProperties) {
 		GeoMap map = geoMaps.get(creature.getWorldId());
-		if (creature.isFlying() || creature instanceof Npc npc && npc.getSpawn() != null && npc.getSpawn().isAerialSpawn())
+		if (isInAir(creature))
 			return map.getClosestCollision(startPos.getX(), startPos.getY(), startPos.getZ(), targetX, targetY, startPos.getZ(), false,
 				creature.getInstanceId(), intentions, ignoreProperties);
 		return map.findMovementCollision(startPos, targetX, targetY, creature.getInstanceId(), intentions, ignoreProperties);
@@ -268,6 +373,11 @@ public class GeoService implements GameEngine {
 	 *         touching its edge blocks too.
 	 */
 	public boolean isSegmentBlocked(Creature creature, float x, float y, float z, float targetX, float targetY, float targetZ, float extension) {
+		return isSegmentBlocked(creature, x, y, z, targetX, targetY, targetZ, extension, IgnoreProperties.ANY_RACE);
+	}
+
+	private boolean isSegmentBlocked(Creature creature, float x, float y, float z, float targetX, float targetY, float targetZ, float extension,
+		IgnoreProperties ignoreProperties) {
 		if (extension != 0) {
 			Vector3f direction = new Vector3f(targetX - x, targetY - y, targetZ - z);
 			if (direction.length() > 0.001f) {
@@ -278,7 +388,7 @@ public class GeoService implements GameEngine {
 			}
 		}
 		return geoMaps.get(creature.getWorldId()).hasCollision(x, y, z, targetX, targetY, targetZ, creature.getInstanceId(),
-			CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.ANY_RACE);
+			CollisionIntention.DEFAULT_COLLISIONS.getId(), ignoreProperties);
 	}
 
 	public Vector3f calculateCurrentGeoPosition(Player player) {

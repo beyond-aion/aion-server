@@ -4,8 +4,6 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlType;
 
-import com.aionemu.gameserver.geoEngine.collision.CollisionIntention;
-import com.aionemu.gameserver.geoEngine.collision.IgnoreProperties;
 import com.aionemu.gameserver.geoEngine.math.Vector3f;
 import com.aionemu.gameserver.model.TaskId;
 import com.aionemu.gameserver.model.gameobjects.Creature;
@@ -32,13 +30,12 @@ public class SummonTrapEffect extends SummonEffect {
 		// should only be set if player has no target to avoid errors
 		if (effect.getEffector().getTarget() == null)
 			effect.getEffector().setTarget(effect.getEffector());
-		double radian = Math.toRadians(PositionUtil.convertHeadingToAngle(effect.getEffector().getHeading()));
 		float x = effect.getX();
 		float y = effect.getY();
 		float z = effect.getZ();
 		if (effect.getSkill().isFirstTargetSelf()) {
 			Creature effected = effect.getEffected();
-			Vector3f pos = GeoService.getInstance().getClosestCollision(effector, effected.getX() + (float) (Math.cos(radian) * 2), effected.getY() + (float) (Math.sin(radian) * 2), effected.getZ(), true, CollisionIntention.DEFAULT_COLLISIONS.getId(), IgnoreProperties.of(effector.getRace()));
+			Vector3f pos = GeoService.getInstance().findPlaceInDirection(effected, PositionUtil.convertHeadingToAngle(effector.getHeading()), 3);
 			x = pos.getX();
 			y = pos.getY();
 			z = pos.getZ();
